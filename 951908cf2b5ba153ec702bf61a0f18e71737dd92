@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ea3cd0_e7559c83",
+        "filename": "milo/ui/docs/guides/google_analytics_integration.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T06:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b83f5e5_9dd2dad7",
+      "revId": "951908cf2b5ba153ec702bf61a0f18e71737dd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ff9926c_6039f253",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c3c68d3_178c27d3",
+        "filename": "milo/ui/docs/guides/google_analytics_integration.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T06:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff9926c_6039f253",
+      "revId": "951908cf2b5ba153ec702bf61a0f18e71737dd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "627d843b_fb2bce0b",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-11-25T04:30:59Z",
       "side": 1,
       "message": "nit: First move this to before the policies links and Perhaps reword to:\nImportant note: NO PII SHOULD BE COLLECTED. In particular, no PII should be used in the page title and URL (including search params).",
+      "revId": "951908cf2b5ba153ec702bf61a0f18e71737dd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9e72b1_57e1c6ec",
+        "filename": "milo/ui/docs/guides/google_analytics_integration.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T06:48:38Z",
+      "side": 1,
+      "message": "Thanks. Your wording is much better than mine.",
+      "parentUuid": "627d843b_fb2bce0b",
       "revId": "951908cf2b5ba153ec702bf61a0f18e71737dd92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "271e4787_486d3b13",
+        "filename": "milo/ui/docs/guides/google_analytics_integration.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T06:48:38Z",
+      "side": 1,
+      "message": "I think relative link is better because it works locally.\n\nAbsolute links are also more likely to break (e.g. when we move luci-ui entirely to a different directory).",
+      "parentUuid": "6e0a6189_b2f66b63",
+      "revId": "951908cf2b5ba153ec702bf61a0f18e71737dd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94f6ab0f_28d13a15",
@@ -122,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c355643_0b687639",
+        "filename": "milo/ui/docs/guides/google_analytics_integration.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T06:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94f6ab0f_28d13a15",
+      "revId": "951908cf2b5ba153ec702bf61a0f18e71737dd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c650718_f797fbd0",
@@ -135,6 +225,24 @@
       "writtenOn": "2024-11-25T04:30:59Z",
       "side": 1,
       "message": "it would warn though right?",
+      "revId": "951908cf2b5ba153ec702bf61a0f18e71737dd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8d74e00_088961c2",
+        "filename": "milo/ui/src/generic_libs/components/google_analytics/doc.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T06:48:38Z",
+      "side": 1,
+      "message": "yes.",
+      "parentUuid": "8c650718_f797fbd0",
       "revId": "951908cf2b5ba153ec702bf61a0f18e71737dd92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -180,6 +288,24 @@
           ]
         }
       ],
+      "revId": "951908cf2b5ba153ec702bf61a0f18e71737dd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a056ab05_605e1657",
+        "filename": "milo/ui/src/generic_libs/components/google_analytics/doc.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T06:48:38Z",
+      "side": 1,
+      "message": "I prefer putting this at the bottom. When someone read this doc, they are more likely to be interested in how to use this than how this is designed.",
+      "parentUuid": "76dde1bd_936a70f2",
       "revId": "951908cf2b5ba153ec702bf61a0f18e71737dd92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
