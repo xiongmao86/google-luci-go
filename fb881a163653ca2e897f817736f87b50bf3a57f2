@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51605a62_b98da5b2",
+        "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T18:09:02Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to make `paginationModel` a state.\nIt can just be computed from `pagerCtx`.\n\nIf you do that, then we no longer need to handle the synchronisation between `paginationModel` and `pagerCtx`",
+      "range": {
+        "startLine": 39,
+        "startChar": 48,
+        "endLine": 39,
+        "endChar": 56
+      },
+      "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6867d649_c547b7a1",
+        "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T18:09:02Z",
+      "side": 1,
+      "message": "You can also update the `pageSizeUpdater` so that it does not trigger an update when the new page size is the same as the old one.\n\nPros:\n1. You can just call `setSearchParams(pageSizeUpdater(pagerCtx, newPaginationModel.pageSize));` unconditionally here.\n2. This is an improvement for all users of the param_pagers package.",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38675e4f_89b5d58a",
+        "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T18:09:02Z",
+      "side": 1,
+      "message": "To my understanding, under AIP-158, usually changing the page size does not invalidate the page tokens. Changing the filters will.\n\nSo you don\u0027t necessarily need to move back to the first page here.\nIt allows users to \"keep their progress\" when they navigate between the pages and suddenly want a new (larger) page size.\n\nThe downside is that if they go back to the previous page, adjacent pages either overlaps (if the new page size is larger) or leave gaps in between (if the new page size is smaller).\n\nThat\u0027s your choice. Feel free to keep it as is.",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 32
+      },
+      "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99f695c3_9418cedb",
+        "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T18:09:02Z",
+      "side": 1,
+      "message": "hmm...\n\nIdeally, we want to encapsulate this.\nWe don\u0027t want the caller to care about the house-keeping operation for `pagerCtx`.\nLet me see if I can think of a better way to address this.",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
