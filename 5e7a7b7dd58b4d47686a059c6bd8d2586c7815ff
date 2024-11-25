@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36fde8a1_a8dead0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-11-25T05:27:28Z",
+      "side": 1,
+      "message": "This should be a no-op by itself. See b/346882093#comment2",
+      "revId": "5e7a7b7dd58b4d47686a059c6bd8d2586c7815ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
