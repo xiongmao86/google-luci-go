@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5f07a20_b3c607d0",
+        "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T18:19:55Z",
+      "side": 1,
+      "message": "You should not do deep import here.\nImport from params_pager instead of from params_pager/context.\nIn the future, we will have a linter rule to prevent deep imports like this.\n\nYou will find that you cannot import `getState`.\nThis is on purpose.\nWe do not want to expose that.\n\nInstead, you should make a getter that exposes the configs (e.g. pageSizeOptions).\n\nSuggestion:\nmake a pagerCtx getter that returns\n```\ninterface PagerConfig {\n  readonly pageSizeOptions: readonly number[];\n  readonly defaultPageSize: number;\n  readonly pageSizeKey: string;\n  readonly pageTokenKey: string;\n}\n```",
+      "range": {
+        "startLine": 28,
+        "startChar": 41,
+        "endLine": 28,
+        "endChar": 48
+      },
+      "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51605a62_b98da5b2",
         "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
         "patchSetId": 4
@@ -19,6 +42,29 @@
         "startChar": 48,
         "endLine": 39,
         "endChar": 56
+      },
+      "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa777b32_0ea50b8a",
+        "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T18:19:55Z",
+      "side": 1,
+      "message": "We should keep `prevTokens` hidden. But you can make a getter that exposes the current page index.",
+      "range": {
+        "startLine": 40,
+        "startChar": 29,
+        "endLine": 40,
+        "endChar": 39
       },
       "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
