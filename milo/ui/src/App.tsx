@@ -50,6 +50,7 @@ import { createStaticTrustedURL } from '@/generic_libs/tools/utils';
 
 import { PermCheckProvider } from './common/components/perm_check_provider';
 import { parseReleaseNotes } from './core/components/release_notes/common';
+import { FeatureFlagsProvider } from './generic_libs/feature_flags/provider';
 import { useIsDevEnv } from './generic_libs/hooks/is_dev_env';
 import { SingletonStoreProvider } from './generic_libs/hooks/singleton';
 
@@ -149,9 +150,11 @@ export function App() {
         <SyncedSearchParamsProvider>
           <AuthStateInitializer>
             <PermCheckProvider>
-              <RecoverableErrorBoundary>
-                <BaseLayout />
-              </RecoverableErrorBoundary>
+              <FeatureFlagsProvider>
+                <RecoverableErrorBoundary>
+                  <BaseLayout />
+                </RecoverableErrorBoundary>
+              </FeatureFlagsProvider>
             </PermCheckProvider>
           </AuthStateInitializer>
         </SyncedSearchParamsProvider>
