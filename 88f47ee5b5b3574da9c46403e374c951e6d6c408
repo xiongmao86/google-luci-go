@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60487ad6_cc9b7565",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-11-25T21:31:34Z",
+      "side": 1,
+      "message": "-1\u0027ing so we don\u0027t accidentally land this before we\u0027re ready. I don\u0027t actually object to this CL.\n\nThis CL, when it lands, will absolutely require a fixup in the infra tree.\n\nPlease only land this CL once people are available to do this fixup work and get it approved quickly.",
+      "revId": "88f47ee5b5b3574da9c46403e374c951e6d6c408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
