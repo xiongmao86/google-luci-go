@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c42485b_139c41d9",
+        "filename": "milo/ui/src/clusters/tools/urlHandling/links.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T06:51:48Z",
+      "side": 1,
+      "message": "Do we want to use `clusters` here?\n\nI think `clusters` probably doesn\u0027t capture the full scope of LUCI Analysis.\nBut also I don\u0027t have a better suggestion...\nMaybe discuss this with the team?",
+      "range": {
+        "startLine": 34,
+        "startChar": 16,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "0a5cdf72246a53532ddac382122bd05a184aa7cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
