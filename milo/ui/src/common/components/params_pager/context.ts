@@ -159,6 +159,10 @@ export function getPageToken(pagerCtx: PagerContext, params: URLSearchParams) {
   return params.get(pagerCtx[stateSymbol].pageTokenKey) || '';
 }
 
+export function getPrevPageToken(pagerCtx: PagerContext) {
+  return getState(pagerCtx).prevTokens.at(-1) ?? '';
+}
+
 export function pageTokenUpdater(pagerCtx: PagerContext, newPageToken: string) {
   return (params: URLSearchParams) => {
     const searchParams = new URLSearchParams(params);
@@ -181,4 +185,31 @@ export function pageTokenUpdater(pagerCtx: PagerContext, newPageToken: string) {
  */
 export function emptyPageTokenUpdater(pagerCtx: PagerContext) {
   return pageTokenUpdater(pagerCtx, '');
+}
+
+export function handlePrevPage(pagerCtx: PagerContext) {
+  const state = getState(pagerCtx);
+  const prevPageToken = state.prevTokens.at(-1) ?? null;
+
+  // Add a check to ensure the token is not popped multiple times
+  // before the component rerenders.
+  if (state.prevTokens.at(-1) === prevPageToken) {
+    state.prevTokens.pop();
+    state.onPrevPage?.();
+  }
+}
+
+export function handleNextPage(
+  pagerCtx: PagerContext,
+  params: URLSearchParams,
+) {
+  const state = getState(pagerCtx);
+  const pageToken = getPageToken(pagerCtx, params);
+
+  // Add a check to ensure the token is not pushed multiple times
+  // before the component rerenders.
+  if (state.prevTokens.at(-1) !== pageToken) {
+    state.prevTokens.push(pageToken);
+    state.onNextPage?.();
+  }
 }
