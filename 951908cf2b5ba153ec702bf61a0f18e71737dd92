@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b83f5e5_9dd2dad7",
+        "filename": "milo/ui/docs/guides/google_analytics_integration.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-25T04:30:59Z",
+      "side": 1,
+      "message": "perhaps move this section to the end of the document.",
+      "revId": "951908cf2b5ba153ec702bf61a0f18e71737dd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff9926c_6039f253",
+        "filename": "milo/ui/docs/guides/google_analytics_integration.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-25T04:30:59Z",
+      "side": 1,
+      "message": "nit: Before using GA, please take a look at the following links:",
+      "revId": "951908cf2b5ba153ec702bf61a0f18e71737dd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "627d843b_fb2bce0b",
+        "filename": "milo/ui/docs/guides/google_analytics_integration.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-25T04:30:59Z",
+      "side": 1,
+      "message": "nit: First move this to before the policies links and Perhaps reword to:\nImportant note: NO PII SHOULD BE COLLECTED. In particular, no PII should be used in the page title and URL (including search params).",
+      "revId": "951908cf2b5ba153ec702bf61a0f18e71737dd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e0a6189_b2f66b63",
+        "filename": "milo/ui/docs/guides/google_analytics_integration.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-25T04:30:59Z",
+      "side": 1,
+      "message": "make this an absolute URL similar to below.",
+      "fixSuggestions": [
+        {
+          "fixId": "6d554d56_7fda1b07",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/docs/guides/google_analytics_integration.md",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "package. See the documentation [here](https://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/src/generic_libs/components/google_analytics/doc.md).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "951908cf2b5ba153ec702bf61a0f18e71737dd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94f6ab0f_28d13a15",
+        "filename": "milo/ui/docs/guides/google_analytics_integration.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-25T04:30:59Z",
+      "side": 1,
+      "message": "nit: briefly display a page",
+      "fixSuggestions": [
+        {
+          "fixId": "23bbfe48_20894529",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/docs/guides/google_analytics_integration.md",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": " * Before redirecting users to the new route, briefly display a page to\n"
+            }
+          ]
+        }
+      ],
+      "revId": "951908cf2b5ba153ec702bf61a0f18e71737dd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c650718_f797fbd0",
+        "filename": "milo/ui/src/generic_libs/components/google_analytics/doc.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-25T04:30:59Z",
+      "side": 1,
+      "message": "it would warn though right?",
+      "revId": "951908cf2b5ba153ec702bf61a0f18e71737dd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76dde1bd_936a70f2",
+        "filename": "milo/ui/src/generic_libs/components/google_analytics/doc.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-25T04:30:59Z",
+      "side": 1,
+      "message": "nit: move this to the top",
+      "fixSuggestions": [
+        {
+          "fixId": "be54b8bb_2bdf62ca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/generic_libs/components/google_analytics/doc.md",
+              "range": {
+                "startLine": 3,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": "## Design decisions\n * Do not track all search param keys by default.\n   * Reduces the chance of collecting PII into search params.\n   * Reduces the chance of generating excessive amount of page view events due\n     to frequent filter updates.\n * Allow parents to tweak tracking config via `\u003cContentGroup /\u003e`.\n   * Support reusing components in different places yet track them as separate\n     content groups.\n * Allow parents to add tracking search params via `\u003cTrackSearchParamKeys /\u003e`.\n   * Allow decoupling of the parent components and their child components.\n * Do not allow nested `\u003cTrackLeafRoutePageView /\u003e`.\n   * Triggering more than one page view events per user visit can be very\n     confusing.\n * Build trackers as components rather hooks.\n   * Pros: This allows us to provide contexts to the child components. This\n     enables the parents to add additional tracking config via\n     `\u003cContentGroup /\u003e` and `\u003cTrackSearchParamKeys /\u003e`.\n   * Cons: If the tracking component is rendered conditionally (e.g. due to\n     loading spinners), the tracking will be inconsistent. However, this is\n     usually not an issue since we typically declare the trackers in a\n     logic-less component.\n\n"
+            },
+            {
+              "path": "milo/ui/src/generic_libs/components/google_analytics/doc.md",
+              "range": {
+                "startLine": 167,
+                "startChar": 0,
+                "endLine": 189,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "951908cf2b5ba153ec702bf61a0f18e71737dd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
