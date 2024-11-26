@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91a3e10a_2b4304ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-26T09:31:50Z",
+      "side": 1,
+      "message": "I found a very weird bug where when my windows is at 646px wide the table side scrolling bar continues to appear and disappear causing the bottom of the page to flicker up and down.\nhttp://screencast/cast/NDY3NDMyMzgwMDM5MTY4MHw4NWJjN2U0NS1hMQ\n\nThis does not happen in the current main.",
+      "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5f07a20_b3c607d0",
