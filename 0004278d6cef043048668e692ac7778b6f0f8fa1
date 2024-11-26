@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d4887c_03b294d2",
+        "filename": "common/git/footer/footer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-11-26T23:46:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "530d9d3a_37c168e6",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "0004278d6cef043048668e692ac7778b6f0f8fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73f726ca_87e8a972",
@@ -39,6 +63,30 @@
       "side": 1,
       "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cv/internal/userhtml` to fix this.\n\nPlease fix.",
       "parentUuid": "3a78395b_a0daa39e",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "0004278d6cef043048668e692ac7778b6f0f8fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29aad30d_3a3d811a",
+        "filename": "cv/internal/userhtml/log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-11-26T23:46:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73f726ca_87e8a972",
       "range": {
         "startLine": 26,
         "startChar": 0,
