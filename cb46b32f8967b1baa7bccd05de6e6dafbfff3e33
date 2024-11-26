@@ -80,6 +80,29 @@
       },
       "revId": "cb46b32f8967b1baa7bccd05de6e6dafbfff3e33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26cd627d_c6bd524e",
+        "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T20:45:56Z",
+      "side": 1,
+      "message": "Do you still need this file? It doesn\u0027t seem to get used anymore?",
+      "range": {
+        "startLine": 31,
+        "startChar": 16,
+        "endLine": 31,
+        "endChar": 34
+      },
+      "revId": "cb46b32f8967b1baa7bccd05de6e6dafbfff3e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
