@@ -16,6 +16,24 @@
       "message": "Why? This is the handler for `report-bots` cron, and I don\u0027t think it needs NamedCachesAggregator.\n\nDo you mean to register the handler for named cache update?\n\nIIRC the plan is to add a new cron here at the Go side since it\u0027s updating new entities. Then I think you should add a cron in `server/cmd/cron.yaml` and then register it here.",
       "revId": "36b1f94cbc560146cbae8d02be5afd1188d1908d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34aa6aaa_2e24bf20",
+        "filename": "swarming/server/cmd/monitor/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-11-26T17:46:14Z",
+      "side": 1,
+      "message": "My reasoning was to use the current `scan.Bots()` instead of creating a new one. That way we only scan the bots once. This really depends on the frequency needed for this cron, it looks like `report-bots` runs every minutes which might be too frequent for NamedCachesAggregator.",
+      "parentUuid": "0a36e428_ff898af4",
+      "revId": "36b1f94cbc560146cbae8d02be5afd1188d1908d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
