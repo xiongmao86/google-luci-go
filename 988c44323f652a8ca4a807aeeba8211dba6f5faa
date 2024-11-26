@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "174a8d55_c49a19c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-11-26T21:05:03Z",
+      "side": 1,
+      "message": "production",
+      "range": {
+        "startLine": 9,
+        "startChar": 49,
+        "endLine": 9,
+        "endChar": 60
+      },
+      "revId": "988c44323f652a8ca4a807aeeba8211dba6f5faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "539d3068_9724288a",
+        "filename": "cv/internal/configs/prjcfg/refresher/refresh.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-11-26T21:05:03Z",
+      "side": 1,
+      "message": "is this still needed? If yes, then `ConfigFileName()` in prjcfg/util.go should also use this symbol.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 41
+      },
+      "revId": "988c44323f652a8ca4a807aeeba8211dba6f5faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
