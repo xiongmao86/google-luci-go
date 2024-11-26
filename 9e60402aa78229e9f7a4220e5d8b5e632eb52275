@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edece2db_ed369ec4",
+        "filename": "milo/ui/src/App.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T04:33:17Z",
+      "side": 1,
+      "message": "Also add this to FakeContextProvider.",
+      "range": {
+        "startLine": 151,
+        "startChar": 13,
+        "endLine": 151,
+        "endChar": 33
+      },
+      "revId": "9e60402aa78229e9f7a4220e5d8b5e632eb52275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67053991_e95d070d",
+        "filename": "milo/ui/src/common/feature_flags/context.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T04:33:17Z",
+      "side": 1,
+      "message": "nit: maybe also log a warning when the percentage is \u003e\u003d 80 (or throw error in dev mode?)",
+      "range": {
+        "startLine": 148,
+        "startChar": 31,
+        "endLine": 148,
+        "endChar": 41
+      },
+      "revId": "9e60402aa78229e9f7a4220e5d8b5e632eb52275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef345e7_2add0d53",
+        "filename": "milo/ui/src/generic_libs/tools/string_utils/string_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T04:33:17Z",
+      "side": 1,
+      "message": "having negative number here means you cannot use it (at least not in the current way) to compute activation threshold.\n\n-X % 100 is going to give you a negative number, which is always less than whatever percentage we define on the flag config.",
+      "range": {
+        "startLine": 55,
+        "startChar": 32,
+        "endLine": 55,
+        "endChar": 40
+      },
+      "revId": "9e60402aa78229e9f7a4220e5d8b5e632eb52275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
