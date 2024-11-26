@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a475e1d7_1c2e36c9",
+        "filename": "milo/ui/dev_utils/import_map_plugin.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T03:52:51Z",
+      "side": 1,
+      "message": "Oh I see. Added an explanation on why we need a content hash to begin with.",
+      "parentUuid": "1b37872c_12c5e9f8",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "dd8fb9bf99ce224a29c84b6aecb0afbe537b4f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "880232e8_df9bd633",
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "can we document this part as it is not easily inferred.",
       "parentUuid": "4b5b48e0_d0f36673",
+      "range": {
+        "startLine": 98,
+        "startChar": 7,
+        "endLine": 102,
+        "endChar": 0
+      },
+      "revId": "dd8fb9bf99ce224a29c84b6aecb0afbe537b4f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef9a4fa_9162087b",
+        "filename": "milo/ui/dev_utils/import_map_plugin.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T03:52:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7fcac4c_7b907280",
       "range": {
         "startLine": 98,
         "startChar": 7,
