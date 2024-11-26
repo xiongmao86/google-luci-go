@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f318d1_0cbcc121",
+        "filename": "milo/ui/src/generic_libs/tools/string_utils/string_utils.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T05:04:10Z",
+      "side": 1,
+      "message": "I don\u0027t fully understand how the algorithm works.\nBut does it require the accumulator being an integer?\n\nDoes it work with float? Will `acc` below be converted to a float?",
+      "range": {
+        "startLine": 53,
+        "startChar": 44,
+        "endLine": 53,
+        "endChar": 48
+      },
+      "revId": "4fc31afb87f5524228cb3a41267a8edcf8737bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
