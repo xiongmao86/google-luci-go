@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2fa2fdd0_c210f6e7",
+        "filename": "milo/ui/src/core/routes/routes.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T20:37:31Z",
+      "side": 1,
+      "message": "move this to `@/fleet/routes`.\nSee my other comment.\n(and keep the style fixes for this file)",
+      "range": {
+        "startLine": 298,
+        "startChar": 4,
+        "endLine": 298,
+        "endChar": 39
+      },
+      "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ed39769_3bdb5df3",
         "filename": "milo/ui/src/fleet/layouts/fleet_labs_layout.tsx",
         "patchSetId": 5
@@ -89,6 +112,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e935c943_7dfa48ea",
+        "filename": "milo/ui/src/fleet/layouts/header.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T20:37:31Z",
+      "side": 1,
+      "message": "move this asset to `@/fleet/assets` so you can change this without an approval from us.\n\n(it can be placed anywhere in `./src`, but somewhere under `./src/fleet` is probably the best option.)\n\nMilo icons are in `@/common/assets/` are mostly due to legacy reasons. They should\u0027ve been moved as well. I never got around to do it.",
+      "range": {
+        "startLine": 30,
+        "startChar": 34,
+        "endLine": 30,
+        "endChar": 40
+      },
+      "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f20c8db0_8fd84e2d",
         "filename": "milo/ui/src/fleet/layouts/header.tsx",
         "patchSetId": 5
@@ -100,6 +146,24 @@
       "writtenOn": "2024-11-26T17:57:03Z",
       "side": 1,
       "message": "If possible, I think adding a test for checking that users get different views when they\u0027re logged in vs. not would be useful - this is because this would be a flow that could really hurt user experience if its breaks.",
+      "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d02d05eb_98331e12",
+        "filename": "milo/ui/src/fleet/layouts/header.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T20:37:31Z",
+      "side": 1,
+      "message": "Also, you may consider using `\u003cLoginStatus /\u003e` from `@/common/components/user`.\n\nIf you want to change the style slightly, feel free to make that component customisable by passing in `sx`. Let me know if you need an example on this.\nBut also happy for you to keep your own impl if you want more freedom to change the design later.",
+      "parentUuid": "f20c8db0_8fd84e2d",
       "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +186,52 @@
         "startChar": 0,
         "endLine": 52,
         "endChar": 8
+      },
+      "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42bafaa3_2bc4dcc2",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T20:37:31Z",
+      "side": 1,
+      "message": "is this intentional?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 28
+      },
+      "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb49e132_ee0361af",
+        "filename": "milo/ui/src/fleet/routes.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T20:37:31Z",
+      "side": 1,
+      "message": "You can add your `import(\u0027@/fleet/root\u0027)` here instead of in `@/core/routes`.\nThat way, you can change it in the future without requiring an approval from the LUCI UI maintainers.\n\n```suggestion\nexport const fleetRoutes: RouteObject[] \u003d [\n  // Prototype of a new unified UI for fleet management.\n  // See: go/streamline-fleet-UI\n  {\n    path: \u0027\u0027,\n    lazy: () \u003d\u003e import(\u0027@/fleet/root\u0027),\n    children: [\n      {\n        path: \u0027labs\u0027,\n        lazy: () \u003d\u003e import(\u0027@/fleet/layouts/fleet_labs_layout\u0027),\n        children: [\n          { path: \u0027devices\u0027, lazy: () \u003d\u003e import(\u0027@/fleet/pages/device_list_page\u0027) },\n          { path: \u0027sandbox\u0027, lazy: () \u003d\u003e import(\u0027@/fleet/pages/sandbox_page\u0027) },\n        ],\n      },\n    ],\n  },\n];\n\n```",
+      "range": {
+        "startLine": 21,
+        "startChar": 42,
+        "endLine": 33,
+        "endChar": 0
       },
       "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
