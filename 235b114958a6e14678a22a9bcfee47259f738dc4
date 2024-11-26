@@ -1,0 +1,69 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05a4147a_038864a6",
+        "filename": "cv/internal/configs/prjcfg/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-11-26T23:15:13Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cv/internal/configs/prjcfg` to fix this.\n\nPlease fix.",
+      "parentUuid": "fccc0eff_f6d62746",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "235b114958a6e14678a22a9bcfee47259f738dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6adac4_2cfc48ed",
+        "filename": "cv/internal/configs/prjcfg/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-11-26T23:15:13Z",
+      "side": 1,
+      "message": "HasSuffix",
+      "range": {
+        "startLine": 48,
+        "startChar": 38,
+        "endLine": 48,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f27041a9_2656c408",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/configs/prjcfg/util.go",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "\tif appid :\u003d info.AppID(ctx); strings.HasSuffix(appid, \"-dev\") {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "235b114958a6e14678a22a9bcfee47259f738dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
