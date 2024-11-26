@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9d68068_b3c52651",
+        "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-26T21:20:47Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "fe889980_c2b18a46",
+      "range": {
+        "startLine": 28,
+        "startChar": 41,
+        "endLine": 28,
+        "endChar": 48
+      },
+      "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51605a62_b98da5b2",
