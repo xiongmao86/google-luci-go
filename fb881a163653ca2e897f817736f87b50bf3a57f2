@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "078cb888_3983e1d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-26T15:54:56Z",
+      "side": 1,
+      "message": "Thanks for the comment. Updated the description accordingly.",
+      "parentUuid": "70c9c077_0503e95b",
+      "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b9bc0642_3bc61a68",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -77,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49fe300d_22ee74f3",
+        "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-26T15:54:56Z",
+      "side": 1,
+      "message": "I actually created a getter just for pageSizeOptions. I think I can export only that as the rest is not needed for now at least.",
+      "parentUuid": "e5f07a20_b3c607d0",
+      "range": {
+        "startLine": 28,
+        "startChar": 41,
+        "endLine": 28,
+        "endChar": 48
+      },
+      "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51605a62_b98da5b2",
         "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
         "patchSetId": 4
@@ -88,6 +130,30 @@
       "writtenOn": "2024-11-25T18:09:02Z",
       "side": 1,
       "message": "I don\u0027t think we need to make `paginationModel` a state.\nIt can just be computed from `pagerCtx`.\n\nIf you do that, then we no longer need to handle the synchronisation between `paginationModel` and `pagerCtx`",
+      "range": {
+        "startLine": 39,
+        "startChar": 48,
+        "endLine": 39,
+        "endChar": 56
+      },
+      "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba1a0a7_cec3d8a9",
+        "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-26T15:54:56Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "51605a62_b98da5b2",
       "range": {
         "startLine": 39,
         "startChar": 48,
@@ -121,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64332107_e3373f6b",
+        "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-26T15:54:56Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "aa777b32_0ea50b8a",
+      "range": {
+        "startLine": 40,
+        "startChar": 29,
+        "endLine": 40,
+        "endChar": 39
+      },
+      "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6867d649_c547b7a1",
@@ -144,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f22e667c_87eb4491",
+        "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-26T15:54:56Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "6867d649_c547b7a1",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38675e4f_89b5d58a",
@@ -157,6 +271,30 @@
       "writtenOn": "2024-11-25T18:09:02Z",
       "side": 1,
       "message": "To my understanding, under AIP-158, usually changing the page size does not invalidate the page tokens. Changing the filters will.\n\nSo you don\u0027t necessarily need to move back to the first page here.\nIt allows users to \"keep their progress\" when they navigate between the pages and suddenly want a new (larger) page size.\n\nThe downside is that if they go back to the previous page, adjacent pages either overlaps (if the new page size is larger) or leave gaps in between (if the new page size is smaller).\n\nThat\u0027s your choice. Feel free to keep it as is.",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 32
+      },
+      "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "070afe48_be0e64ae",
+        "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-26T15:54:56Z",
+      "side": 1,
+      "message": "Thanks for mentioning AIP-158, I see know. It actually acts a bit strange, but I will figure it out. For now I just removed the navigating to the first page part.",
+      "parentUuid": "38675e4f_89b5d58a",
       "range": {
         "startLine": 54,
         "startChar": 6,
@@ -204,6 +342,30 @@
       "side": 1,
       "message": "You can keep `handlePrev/NextPage` as is (maybe rename them to `trackPrev/NextPageToken`?).\n\nThen add another set of handlers: `navigateToPrev/NextPage`.\n`navigateToPrev/NextPage` will just call `setSearchParams` and `handlePrev/NextPage` internally. Then re-export it via `params_pager/index.ts` (i.e. those functions can be used from the outside of `params_pager`).\n\nAlso, note that `pageTokenUpdater` is not supposed to be used outside of the param_pager package because it requires a house keeping operation for previous page tokens. When used incorrectly, it can break params_pager.",
       "parentUuid": "99f695c3_9418cedb",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85f2706f_9bfe8e5f",
+        "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-26T15:54:56Z",
+      "side": 1,
+      "message": "I have adjusted this part according to your recent changes. Would appreciate if you have a look.",
+      "parentUuid": "4e4b5eee_436ea545",
       "range": {
         "startLine": 59,
         "startChar": 6,
