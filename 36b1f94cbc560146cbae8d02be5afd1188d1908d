@@ -52,6 +52,24 @@
       "parentUuid": "34aa6aaa_2e24bf20",
       "revId": "36b1f94cbc560146cbae8d02be5afd1188d1908d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a462f728_b9e5410e",
+        "filename": "swarming/server/cmd/monitor/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-11-26T18:35:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b343df9_d0477cb9",
+      "revId": "36b1f94cbc560146cbae8d02be5afd1188d1908d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
