@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac3c65e9_f9f149f1",
+        "filename": "milo/ui/dev_utils/import_map_plugin.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T02:46:52Z",
+      "side": 1,
+      "message": "Well. That\u0027s really hard to say. Because we don\u0027t know whether we will have new standards for the web.\nBut if it does ends up changing, at least we only break the source map.",
+      "parentUuid": "319ccfca_1aba2d1b",
+      "revId": "dd8fb9bf99ce224a29c84b6aecb0afbe537b4f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b404af78_a1c2e113",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-11-26T02:27:42Z",
       "side": 1,
       "message": "q: why is the hash always the same here?",
+      "revId": "dd8fb9bf99ce224a29c84b6aecb0afbe537b4f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b878fb2_d4a83991",
+        "filename": "milo/ui/dev_utils/import_map_plugin.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T02:46:52Z",
+      "side": 1,
+      "message": "Added explanation.",
+      "parentUuid": "b404af78_a1c2e113",
       "revId": "dd8fb9bf99ce224a29c84b6aecb0afbe537b4f0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "425e59db_ab410aac",
+        "filename": "milo/ui/dev_utils/import_map_plugin.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T02:46:52Z",
+      "side": 1,
+      "message": "I think it\u0027s quite self-explanatory?\n1. create a hash from the content.\n2. replace the hash tag in the file name with the actual content hash.\n3. record that mapping from the old filename to the new filename in a dictionary.",
+      "parentUuid": "04ed7cb9_b3e90645",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "dd8fb9bf99ce224a29c84b6aecb0afbe537b4f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "880232e8_df9bd633",
         "filename": "milo/ui/dev_utils/import_map_plugin.ts",
         "patchSetId": 1
@@ -71,6 +131,30 @@
       "writtenOn": "2024-11-26T02:27:42Z",
       "side": 1,
       "message": "also unclear about this part, are we only expecting certain files to be there?",
+      "range": {
+        "startLine": 98,
+        "startChar": 7,
+        "endLine": 102,
+        "endChar": 0
+      },
+      "revId": "dd8fb9bf99ce224a29c84b6aecb0afbe537b4f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b5b48e0_d0f36673",
+        "filename": "milo/ui/dev_utils/import_map_plugin.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T02:46:52Z",
+      "side": 1,
+      "message": "Normally, no.\nAll JS files should have a JS sourcemap.\n\nBut it\u0027s possible that another plugin can create a sourcemap for a file that\u0027s not process by the regular pipeline (e.g. virtual modules?).\nIn that case, there\u0027s nothing we can do.\n\nAnd we don\u0027t need to do anything for it if it\u0027s not using the `HASH_TAG` anyway.",
+      "parentUuid": "880232e8_df9bd633",
       "range": {
         "startLine": 98,
         "startChar": 7,
