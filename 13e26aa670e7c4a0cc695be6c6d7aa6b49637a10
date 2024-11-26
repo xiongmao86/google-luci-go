@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a089ba9_16d76bdb",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-11-26T04:16:13Z",
+      "side": 1,
+      "message": "prefer: the number of requests in the batch (%d) exceeds %d\n\n(prefer to rewrite to remove the colon (:) which suggests it is a nested error)",
+      "range": {
+        "startLine": 118,
+        "startChar": 46,
+        "endLine": 118,
+        "endChar": 51
+      },
+      "revId": "13e26aa670e7c4a0cc695be6c6d7aa6b49637a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c635ed4e_6d09a8a7",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-11-26T04:16:13Z",
+      "side": 1,
+      "message": "prefer: the size of properties (%d) exceeds ...\n\n(prefer to rewrite to remove the colon (:) which suggests it is a nested error)",
+      "range": {
+        "startLine": 154,
+        "startChar": 35,
+        "endLine": 154,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "06e94f1d_9c8d4a14",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/pbutil/common.go",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Reason(\"the size of properties (%d) exceeds the maximum size of %d bytes\", size, maxSize).Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "13e26aa670e7c4a0cc695be6c6d7aa6b49637a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
