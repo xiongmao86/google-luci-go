@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d94e3d_e9346320",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-11-26T00:18:57Z",
+      "side": 1,
+      "message": "patterns",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "0af47a8d4df611521dd70e66188a573d796f74c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0641f82d_483c789a",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-11-26T00:18:57Z",
+      "side": 1,
+      "message": "specifies",
+      "range": {
+        "startLine": 738,
+        "startChar": 27,
+        "endLine": 738,
+        "endChar": 34
+      },
+      "revId": "0af47a8d4df611521dd70e66188a573d796f74c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8207d73_2d749dc3",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-11-26T00:18:57Z",
+      "side": 1,
+      "message": "shouldn\u0027t it this be `.*` to allow empty value, like below?\n\n```\nThis is my CL\n\nDISABLE_clang_tidy:\n```",
+      "range": {
+        "startLine": 743,
+        "startChar": 64,
+        "endLine": 743,
+        "endChar": 65
+      },
+      "revId": "0af47a8d4df611521dd70e66188a573d796f74c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
