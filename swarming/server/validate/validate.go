@@ -119,6 +119,7 @@ func CipdPackageName(pkg string) error {
 	if pkg == "" {
 		return errors.New("required")
 	}
+
 	expanded, err := cipdExpander.Expand(pkg)
 	if err != nil {
 		return errors.Annotate(err, "bad package name template %q", pkg).Err()
