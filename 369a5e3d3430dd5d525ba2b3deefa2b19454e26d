@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c85e37f_0f47358e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-26T17:57:03Z",
+      "side": 1,
+      "message": "Nice work! This is looking good - two high level bits of feedback:\n\n1. Consider if there might be any tests we want to add for any of this functionality\n2. It would be helpful to have either a demo or a screenshot in the CL description given that styling is a major part of this CL",
+      "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ed39769_3bdb5df3",
+        "filename": "milo/ui/src/fleet/layouts/fleet_labs_layout.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-26T17:57:03Z",
+      "side": 1,
+      "message": "Nit: We should probably decide on a convention for how we want to handle CSS colors in our codebase - \n\nIf you\u0027re up for it, I think we should consider using HSL for representing colors. This is because HSL tends to be a lot more human intuitive than either hex codes or RGB to edit (ie: people can usually instinctively understand that changing lightness / L changes how dark a color is for example).",
+      "range": {
+        "startLine": 24,
+        "startChar": 28,
+        "endLine": 24,
+        "endChar": 46
+      },
+      "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd0c9395_3b89b7cd",
+        "filename": "milo/ui/src/fleet/layouts/fleet_layout.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-26T17:57:03Z",
+      "side": 1,
+      "message": "I think we may want to think about whether we want to just hide the sidebar for MVP or keep it but add links to other tools users might want to use.\n\nFor our MVP, we pretty much only have the device list page, so there\u0027s not much need for a sidebar to allow navigating to other pages within the Fleet Console.\n\nHowever, I think a sidebar could still be very useful for allowing users to navigate to other tools that are relevant to Fleet Management. I feel like, for example, maybe TestHaus, FLOPS docs, dashboards, etc could be useful things to link. \n\nI\u0027ll ask around a bit to see if users have ideas for what\u0027s useful for them to have included here. For now, I think we can proceed assuming we\u0027ll be able to find useful things to link to in the sidebar later.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4873b483_ecbb5bdb",
+        "filename": "milo/ui/src/fleet/layouts/fleet_layout.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-26T17:57:03Z",
+      "side": 1,
+      "message": "Thanks for adding the cookie consent bar!",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f20c8db0_8fd84e2d",
+        "filename": "milo/ui/src/fleet/layouts/header.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-26T17:57:03Z",
+      "side": 1,
+      "message": "If possible, I think adding a test for checking that users get different views when they\u0027re logged in vs. not would be useful - this is because this would be a flow that could really hurt user experience if its breaks.",
+      "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "782607cf_7bdaa64a",
+        "filename": "milo/ui/src/fleet/layouts/sidebar.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-26T17:57:03Z",
+      "side": 1,
+      "message": "While this link is useful for developers, I think we probably want to remove this for now - the sandbox page isn\u0027t really intended to be user facing. \n\nIf we wanted / thought it was really useful to have a link to it, one thing we could do could be to make the link only visible when the UI is run locally, but that\u0027s not critical.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 8
+      },
+      "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
