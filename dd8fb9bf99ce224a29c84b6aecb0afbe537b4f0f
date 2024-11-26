@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b37872c_12c5e9f8",
+        "filename": "milo/ui/dev_utils/import_map_plugin.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-26T03:46:12Z",
+      "side": 1,
+      "message": "I guess I am not sure why we are doing this step, it might be easier to just record the steps in a top level documentation of the plugin.",
+      "parentUuid": "425e59db_ab410aac",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "dd8fb9bf99ce224a29c84b6aecb0afbe537b4f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "880232e8_df9bd633",
         "filename": "milo/ui/dev_utils/import_map_plugin.ts",
         "patchSetId": 1
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "Normally, no.\nAll JS files should have a JS sourcemap.\n\nBut it\u0027s possible that another plugin can create a sourcemap for a file that\u0027s not process by the regular pipeline (e.g. virtual modules?).\nIn that case, there\u0027s nothing we can do.\n\nAnd we don\u0027t need to do anything for it if it\u0027s not using the `HASH_TAG` anyway.",
       "parentUuid": "880232e8_df9bd633",
+      "range": {
+        "startLine": 98,
+        "startChar": 7,
+        "endLine": 102,
+        "endChar": 0
+      },
+      "revId": "dd8fb9bf99ce224a29c84b6aecb0afbe537b4f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7fcac4c_7b907280",
+        "filename": "milo/ui/dev_utils/import_map_plugin.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-26T03:46:12Z",
+      "side": 1,
+      "message": "can we document this part as it is not easily inferred.",
+      "parentUuid": "4b5b48e0_d0f36673",
       "range": {
         "startLine": 98,
         "startChar": 7,
