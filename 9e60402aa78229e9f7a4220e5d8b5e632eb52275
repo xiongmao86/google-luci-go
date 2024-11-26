@@ -140,6 +140,30 @@
       },
       "revId": "9e60402aa78229e9f7a4220e5d8b5e632eb52275",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72623fd1_a13c17aa",
+        "filename": "milo/ui/src/generic_libs/tools/string_utils/string_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-26T05:01:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dd8e67cd_3c2cd7d3",
+      "range": {
+        "startLine": 55,
+        "startChar": 32,
+        "endLine": 55,
+        "endChar": 40
+      },
+      "revId": "9e60402aa78229e9f7a4220e5d8b5e632eb52275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
