@@ -34,6 +34,52 @@
       "parentUuid": "227aca2a_66403ccd",
       "revId": "cb46b32f8967b1baa7bccd05de6e6dafbfff3e33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "facefa39_8758a326",
+        "filename": "milo/ui/src/common/components/params_pager/context.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T20:21:14Z",
+      "side": 1,
+      "message": "You don\u0027t need this. You can access pageSizeOptions via `pagerCtx.options.pageSizeOptions` directly. It\u0027s a public interface of `PagerContext`",
+      "range": {
+        "startLine": 209,
+        "startChar": 16,
+        "endLine": 209,
+        "endChar": 34
+      },
+      "revId": "cb46b32f8967b1baa7bccd05de6e6dafbfff3e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "300b92f9_8c307b91",
+        "filename": "milo/ui/src/common/components/params_pager/context.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T20:21:14Z",
+      "side": 1,
+      "message": "Two points:\nPoint 1: Consider rename this to `...Updater` because calling this function by itself doesn\u0027t really do anything.\n\nPoint 2: Consider just calling `pageTokenUpdater(pagerCtx, prevToken)` directly instead of having this wrapper. The `getPrevPageToken(pagerCtx) || \u0027\u0027` behavior is not very obvious. If you call it directly:\n1. The behavior of calling this function on the first page is very obvious.\n2. You may not need `|| \u0027\u0027` in some cases when `if (prevToken \u003d\u003d\u003d null) {` gives you type-narrowing.\n\nBut I don\u0027t hold Point 2 very strongly. Feel free to pick the approach you think is the best.\n\nIf you decide to make changes to this function, apply the same change to L229 as well.",
+      "range": {
+        "startLine": 225,
+        "startChar": 16,
+        "endLine": 225,
+        "endChar": 34
+      },
+      "revId": "cb46b32f8967b1baa7bccd05de6e6dafbfff3e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

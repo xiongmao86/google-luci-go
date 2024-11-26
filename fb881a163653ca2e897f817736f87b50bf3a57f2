@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe889980_c2b18a46",
+        "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T20:21:14Z",
+      "side": 1,
+      "message": "Sorry my comment above was outdated. For pageSizeOptions you can directly get it from `pagerCtx.options.pageSizeOptions`. A getter is not needed there either.\n\nBut my points regarding deep import still hold.",
+      "parentUuid": "49fe300d_22ee74f3",
+      "range": {
+        "startLine": 28,
+        "startChar": 41,
+        "endLine": 28,
+        "endChar": 48
+      },
+      "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51605a62_b98da5b2",
         "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
         "patchSetId": 4
@@ -323,6 +347,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84409945_f5b846bc",
+        "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T20:21:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "070afe48_be0e64ae",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 32
+      },
+      "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99f695c3_9418cedb",
@@ -384,6 +432,30 @@
       "side": 1,
       "message": "I have adjusted this part according to your recent changes. Would appreciate if you have a look.",
       "parentUuid": "4e4b5eee_436ea545",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16f1b22b_2d8bfa03",
+        "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T20:21:14Z",
+      "side": 1,
+      "message": "The comment I made above is outdated after the recent change. Let\u0027s discuss in another thread.",
+      "parentUuid": "85f2706f_9bfe8e5f",
       "range": {
         "startLine": 59,
         "startChar": 6,
