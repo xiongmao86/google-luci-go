@@ -213,6 +213,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8691c97_0f1b2435",
+        "filename": "milo/ui/src/generic_libs/feature_flags/context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-26T04:15:05Z",
+      "side": 1,
+      "message": "This will be used to trrack the flags activiated in a certain page. I will add a follow up CL to use this set in the dialog which users will be able to use in each page.",
+      "parentUuid": "baa121ce_3a4ecca5",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 68
+      },
+      "revId": "6a97cf5e02a9882f422c146bcc628ed3e4dffa55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88f77f0c_f65b44ac",
@@ -368,6 +392,30 @@
       "side": 1,
       "message": "I don\u0027t think this works the way you wanted it to.\nIf we set flag rollout percentage to 79, 79/80 ~\u003d98.8% of the users will have that feature activated.",
       "parentUuid": "a274ec9d_2ffc7a1e",
+      "range": {
+        "startLine": 113,
+        "startChar": 58,
+        "endLine": 113,
+        "endChar": 60
+      },
+      "revId": "6a97cf5e02a9882f422c146bcc628ed3e4dffa55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f289e0f1_c5b6c763",
+        "filename": "milo/ui/src/generic_libs/feature_flags/context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-26T04:15:05Z",
+      "side": 1,
+      "message": "yeah I think you are right, I fixed it.",
+      "parentUuid": "f3eb1a4f_dc0f4c41",
       "range": {
         "startLine": 113,
         "startChar": 58,
