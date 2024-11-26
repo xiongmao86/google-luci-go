@@ -21,12 +21,15 @@ import {
   GridToolbarColumnsButton,
   GridToolbarContainer,
   useGridApiRef,
-  GridPaginationModel,
 } from '@mui/x-data-grid';
 import * as React from 'react';
 
+import { PagerContext } from '@/common/components/params_pager';
+import { getState } from '@/common/components/params_pager/context';
+
+import { usePaginationModel } from './hooks';
+
 const UNKNOWN_ROW_COUNT = -1;
-const DEFAULT_PAGE_SIZE_OPTIONS = [10, 25, 50];
 
 // This is done for proper typing
 // For more info refer to: https://mui.com/x/common-concepts/custom-components/#using-module-augmentation
@@ -48,19 +51,22 @@ export const DataTable = ({
   rows,
   nextPageToken,
   isLoading,
-  paginationModel,
-  onPaginationModelChange,
+  pagerCtx,
 }: {
   columns: GridColDef[];
   rows: { [key: string]: string }[];
   nextPageToken: string;
   isLoading: boolean;
-  paginationModel: GridPaginationModel;
-  onPaginationModelChange: (model: GridPaginationModel) => void;
+  pagerCtx: PagerContext;
 }) => {
   const apiRef = useGridApiRef();
   const [columnsButtonEl, setColumnsButtonEl] =
     React.useState<HTMLButtonElement | null>(null);
+
+  const [paginationModel, onPaginationModelChange] = usePaginationModel({
+    pagerCtx,
+    nextPageToken,
+  });
 
   // This is a way to autosize columns to fit its content,
   // TODO(vaghinak): call autosizeColumns when data is fetched from backend
@@ -114,7 +120,7 @@ export const DataTable = ({
       disableColumnMenu
       rowCount={isLastPage ? rowCount : UNKNOWN_ROW_COUNT}
       paginationMode="server"
-      pageSizeOptions={DEFAULT_PAGE_SIZE_OPTIONS}
+      pageSizeOptions={getState(pagerCtx).pageSizeOptions}
       paginationMeta={{ hasNextPage: hasNextPage }}
       paginationModel={paginationModel}
       onPaginationModelChange={onPaginationModelChange}
