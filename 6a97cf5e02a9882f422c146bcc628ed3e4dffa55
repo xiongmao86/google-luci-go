@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "baa121ce_3a4ecca5",
+        "filename": "milo/ui/src/generic_libs/feature_flags/context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T02:31:31Z",
+      "side": 1,
+      "message": "And why do we need the set?",
+      "parentUuid": "93cec0ca_95648110",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 68
+      },
+      "revId": "6a97cf5e02a9882f422c146bcc628ed3e4dffa55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88f77f0c_f65b44ac",
         "filename": "milo/ui/src/generic_libs/feature_flags/context.ts",
         "patchSetId": 2
@@ -320,6 +344,30 @@
       "side": 1,
       "message": "I added an explanation, basically the flag should be considered fully rolled out after 80%, so 90-100 means that the flag is fully rollout and should be removed.\nThis is a decision to encourage teams to cleanup their flags quickly once they are considered fully rolled out.",
       "parentUuid": "c998c2c8_5390b856",
+      "range": {
+        "startLine": 113,
+        "startChar": 58,
+        "endLine": 113,
+        "endChar": 60
+      },
+      "revId": "6a97cf5e02a9882f422c146bcc628ed3e4dffa55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3eb1a4f_dc0f4c41",
+        "filename": "milo/ui/src/generic_libs/feature_flags/context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T02:31:31Z",
+      "side": 1,
+      "message": "I don\u0027t think this works the way you wanted it to.\nIf we set flag rollout percentage to 79, 79/80 ~\u003d98.8% of the users will have that feature activated.",
+      "parentUuid": "a274ec9d_2ffc7a1e",
       "range": {
         "startLine": 113,
         "startChar": 58,

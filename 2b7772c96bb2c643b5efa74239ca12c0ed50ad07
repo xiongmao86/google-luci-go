@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad78a67_ecc8de71",
+        "filename": "milo/ui/src/common/feature_flags/context.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-26T02:31:31Z",
+      "side": 1,
+      "message": "nit: use JSDoc syntax so it works with IDE integration.",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 4
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "567febad_86a335f1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/common/feature_flags/context.ts",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "  /**\n   * The namespace that the flag belongs to, used in calculating flag status.\n   * For example, `bisection` can be a namespace for a set of flags.\n   */\n"
+            },
+            {
+              "path": "milo/ui/src/common/feature_flags/context.ts",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "  /**\n   * The flag name which identify the flag in the namespace.\n   * For example, `newColors`.\n   */\n"
+            },
+            {
+              "path": "milo/ui/src/common/feature_flags/context.ts",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "  /**\n   * The rollout percentage, this is the threshold which will be used\n   * to check whether the flag is on or not.\n   * Note that a rollout of more than 80% is considered fully rolled out,\n   * In other words, all users will have the feature turned on if the rollout\n   * percentage reaches 80%.\n   * This is to encourage teams to clean up their flags early as\n   * 80% should give developers good signal of the status of their\n   * flag.\n   */\n"
+            },
+            {
+              "path": "milo/ui/src/common/feature_flags/context.ts",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  /**\n   * What is this flag doing, this is displayed to users so that they\n   * can control which flags to turn on and off.\n   */\n"
+            },
+            {
+              "path": "milo/ui/src/common/feature_flags/context.ts",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "  /**\n   * The bug tracking this flags rollout.\n   */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2b7772c96bb2c643b5efa74239ca12c0ed50ad07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
