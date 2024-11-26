@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "319ccfca_1aba2d1b",
+        "filename": "milo/ui/dev_utils/import_map_plugin.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-26T02:27:42Z",
+      "side": 1,
+      "message": "q: how stable is this for extraction?",
+      "revId": "dd8fb9bf99ce224a29c84b6aecb0afbe537b4f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b404af78_a1c2e113",
+        "filename": "milo/ui/dev_utils/import_map_plugin.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-26T02:27:42Z",
+      "side": 1,
+      "message": "q: why is the hash always the same here?",
+      "revId": "dd8fb9bf99ce224a29c84b6aecb0afbe537b4f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ed7cb9_b3e90645",
+        "filename": "milo/ui/dev_utils/import_map_plugin.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-26T02:27:42Z",
+      "side": 1,
+      "message": "can you explain this part? I am not following what we are doing here.",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "dd8fb9bf99ce224a29c84b6aecb0afbe537b4f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "880232e8_df9bd633",
+        "filename": "milo/ui/dev_utils/import_map_plugin.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-26T02:27:42Z",
+      "side": 1,
+      "message": "also unclear about this part, are we only expecting certain files to be there?",
+      "range": {
+        "startLine": 98,
+        "startChar": 7,
+        "endLine": 102,
+        "endChar": 0
+      },
+      "revId": "dd8fb9bf99ce224a29c84b6aecb0afbe537b4f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
