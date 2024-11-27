@@ -660,10 +660,16 @@ type quotaManagerMock struct {
 	userLimit   *cfgpb.UserLimit
 	runQuotaErr error
 
-	debitRunQuotaCalls int
+	debitRunQuotaCalls  int
+	creditRunQuotaCalls int
 }
 
 func (qm *quotaManagerMock) DebitRunQuota(ctx context.Context, r *run.Run) (*quotapb.OpResult, *cfgpb.UserLimit, error) {
 	qm.debitRunQuotaCalls++
+	return qm.runQuotaOp, qm.userLimit, qm.runQuotaErr
+}
+
+func (qm *quotaManagerMock) CreditRunQuota(ctx context.Context, r *run.Run) (*quotapb.OpResult, *cfgpb.UserLimit, error) {
+	qm.creditRunQuotaCalls++
 	return qm.runQuotaOp, qm.userLimit, qm.runQuotaErr
 }
