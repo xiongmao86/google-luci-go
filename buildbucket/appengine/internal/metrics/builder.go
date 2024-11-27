@@ -21,6 +21,7 @@ import (
 	"sync"
 	"time"
 
+	"go.chromium.org/luci/common/clock/testclock"
 	"golang.org/x/sync/errgroup"
 
 	"go.chromium.org/luci/common/clock"
@@ -217,14 +218,39 @@ func reportBuildCount(ctx context.Context, project, bucket, legacyBucket, builde
 		Eq("experimental", false).
 		Eq("tags", "builder:"+builder)
 	eg, eCtx := errgroup.WithContext(ctx)
-	eg.Go(func() (err error) {
-		nScheduled, err = datastore.Count(eCtx, q.Eq("status_v2", pb.Status_SCHEDULED))
-		return
-	})
-	eg.Go(func() (err error) {
-		nStarted, err = datastore.Count(eCtx, q.Eq("status_v2", pb.Status_STARTED))
-		return
-	})
+	errRunBatch := datastore.RunBatch(
+		eCtx, 64, q.Eq("status_v2", pb.Status_SCHEDULED),
+		func(build *model.Build) error {
+			// Process scheduled time of pending builds
+			// and add to V2.Age metric
+			var scheduledTimeDuration float64
+			scheduledTimeDuration = time.Until(build.Proto.CreateTime.AsTime()).Seconds()
+			V2.Age.Add(ctx, scheduledTimeDuration, pb.Status_name[int32(pb.Status_SCHEDULED)])
+			fmt.Println("this is the runbatch creatime", build.Proto.CreateTime.AsTime())
+			fmt.Println("this is the scheduled tiem duration", scheduledTimeDuration)
+			fmt.Println(testclock.TestTimeUTC.Truncate(time.Millisecond))
+			// +1 scheduled status count of build
+			nScheduled++
+			return nil
+		},
+	)
+
+	if errRunBatch != nil {
+		return errRunBatch
+	}
+
+	errRunBatch = datastore.RunBatch(
+		eCtx, 64, q.Eq("status_v2", pb.Status_STARTED),
+		func(build *model.Build) error {
+			// +1 started status count of build
+			nStarted++
+			return nil
+		},
+	)
+
+	if errRunBatch != nil {
+		return errRunBatch
+	}
 
 	base := pb.CustomMetricBase_CUSTOM_METRIC_BASE_COUNT
 	cms, cmNames := getBuilderDefinedMetricsPerBase(ctx, base, bldrDefinedMetrics)
@@ -241,7 +267,17 @@ func reportBuildCount(ctx context.Context, project, bucket, legacyBucket, builde
 			eg.Go(func() (err error) {
 				mu.Lock()
 				defer mu.Unlock()
-				cmCounts[name][status], err = datastore.Count(eCtx, q.Eq("status_v2", status).Eq("custom_builder_count_metrics", name))
+				errRunBatch := datastore.RunBatch(
+					eCtx, 64, q.Eq("status_v2", status).Eq("custom_builder_count_metrics", name),
+					func(build *model.Build) error {
+						// Update cmCounts
+						cmCounts[name][status] = cmCounts[name][status] + 1
+						return nil
+					},
+				)
+				if errRunBatch != nil {
+					return errRunBatch
+				}
 				return
 			})
 		}
