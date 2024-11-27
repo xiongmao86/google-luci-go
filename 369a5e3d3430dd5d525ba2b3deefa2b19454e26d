@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f32198_349f2b03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-27T12:18:48Z",
+      "side": 1,
+      "message": "Good points, I thought I added the screenshots but I guess I didn\u0027t press save 😐, I\u0027ll check twice next time.",
+      "parentUuid": "1c85e37f_0f47358e",
+      "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fa2fdd0_c210f6e7",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-11-26T20:37:31Z",
       "side": 1,
       "message": "move this to `@/fleet/routes`.\nSee my other comment.\n(and keep the style fixes for this file)",
+      "range": {
+        "startLine": 298,
+        "startChar": 4,
+        "endLine": 298,
+        "endChar": 39
+      },
+      "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a732e9b3_8ece70b8",
+        "filename": "milo/ui/src/core/routes/routes.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-27T12:18:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fa2fdd0_c210f6e7",
       "range": {
         "startLine": 298,
         "startChar": 4,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac50b4a7_99c1d6f5",
+        "filename": "milo/ui/src/fleet/layouts/fleet_labs_layout.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-27T12:18:48Z",
+      "side": 1,
+      "message": "I like HSL for one off colors, I think the ideal solution will be to use [the colors specified by android T\u0026D desings](https://carbon.googleplex.com/android-tools-and-data/pages/color/implimentation?edit\u003dtrue) for most things and access them via MUI (I.E. `color.red[500]`)",
+      "parentUuid": "2ed39769_3bdb5df3",
+      "range": {
+        "startLine": 24,
+        "startChar": 28,
+        "endLine": 24,
+        "endChar": 46
+      },
+      "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd0c9395_3b89b7cd",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-11-26T17:57:03Z",
       "side": 1,
       "message": "I think we may want to think about whether we want to just hide the sidebar for MVP or keep it but add links to other tools users might want to use.\n\nFor our MVP, we pretty much only have the device list page, so there\u0027s not much need for a sidebar to allow navigating to other pages within the Fleet Console.\n\nHowever, I think a sidebar could still be very useful for allowing users to navigate to other tools that are relevant to Fleet Management. I feel like, for example, maybe TestHaus, FLOPS docs, dashboards, etc could be useful things to link. \n\nI\u0027ll ask around a bit to see if users have ideas for what\u0027s useful for them to have included here. For now, I think we can proceed assuming we\u0027ll be able to find useful things to link to in the sidebar later.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80791148_18a55d1b",
+        "filename": "milo/ui/src/fleet/layouts/fleet_layout.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-27T12:18:48Z",
+      "side": 1,
+      "message": "Ok sounds good, so for now I\u0027ll just leave it in with only the devices page and we can add items or remove it entirely in a future cl.",
+      "parentUuid": "cd0c9395_3b89b7cd",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -133,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2cbfbae_7096f327",
+        "filename": "milo/ui/src/fleet/layouts/header.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-27T12:18:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e935c943_7dfa48ea",
+      "range": {
+        "startLine": 30,
+        "startChar": 34,
+        "endLine": 30,
+        "endChar": 40
+      },
+      "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f20c8db0_8fd84e2d",
@@ -168,6 +282,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65e98400_aef42f94",
+        "filename": "milo/ui/src/fleet/layouts/header.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-27T12:18:48Z",
+      "side": 1,
+      "message": "I think I prefer keeping a separate implementation. I think the two are likely to diverge further in the future and I would rather not modify and add complexity to LoginStatus if we are not going to use it long term.",
+      "parentUuid": "d02d05eb_98331e12",
+      "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "782607cf_7bdaa64a",
@@ -181,6 +313,30 @@
       "writtenOn": "2024-11-26T17:57:03Z",
       "side": 1,
       "message": "While this link is useful for developers, I think we probably want to remove this for now - the sandbox page isn\u0027t really intended to be user facing. \n\nIf we wanted / thought it was really useful to have a link to it, one thing we could do could be to make the link only visible when the UI is run locally, but that\u0027s not critical.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 8
+      },
+      "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c12d1f_edc6cb6d",
+        "filename": "milo/ui/src/fleet/layouts/sidebar.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-27T12:18:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "782607cf_7bdaa64a",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -214,6 +370,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a2f4a6_585c5b73",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-27T12:18:48Z",
+      "side": 1,
+      "message": "Yes but it should have been deleted",
+      "parentUuid": "42bafaa3_2bc4dcc2",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 28
+      },
+      "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb49e132_ee0361af",
@@ -227,6 +407,30 @@
       "writtenOn": "2024-11-26T20:37:31Z",
       "side": 1,
       "message": "You can add your `import(\u0027@/fleet/root\u0027)` here instead of in `@/core/routes`.\nThat way, you can change it in the future without requiring an approval from the LUCI UI maintainers.\n\n```suggestion\nexport const fleetRoutes: RouteObject[] \u003d [\n  // Prototype of a new unified UI for fleet management.\n  // See: go/streamline-fleet-UI\n  {\n    path: \u0027\u0027,\n    lazy: () \u003d\u003e import(\u0027@/fleet/root\u0027),\n    children: [\n      {\n        path: \u0027labs\u0027,\n        lazy: () \u003d\u003e import(\u0027@/fleet/layouts/fleet_labs_layout\u0027),\n        children: [\n          { path: \u0027devices\u0027, lazy: () \u003d\u003e import(\u0027@/fleet/pages/device_list_page\u0027) },\n          { path: \u0027sandbox\u0027, lazy: () \u003d\u003e import(\u0027@/fleet/pages/sandbox_page\u0027) },\n        ],\n      },\n    ],\n  },\n];\n\n```",
+      "range": {
+        "startLine": 21,
+        "startChar": 42,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "369a5e3d3430dd5d525ba2b3deefa2b19454e26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d06a72e7_167c87b9",
+        "filename": "milo/ui/src/fleet/routes.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-27T12:18:48Z",
+      "side": 1,
+      "message": "Ahhh that is how you do it, I was trying to get this to work but I didn\u0027t think of `path: \u0027\u0027` thanks.",
+      "parentUuid": "eb49e132_ee0361af",
       "range": {
         "startLine": 21,
         "startChar": 42,
