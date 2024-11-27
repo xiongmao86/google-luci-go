@@ -16,6 +16,29 @@
       "message": "LGTM, thanks for adding tests!",
       "revId": "ffd3975859a8869cba72fd60c196b102d6d7321c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b36bfb07_d7d57dfb",
+        "filename": "milo/ui/src/fleet/layouts/header.test.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-27T22:57:18Z",
+      "side": 1,
+      "message": "nit: 2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "ffd3975859a8869cba72fd60c196b102d6d7321c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
