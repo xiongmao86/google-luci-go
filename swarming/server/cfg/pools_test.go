@@ -16,6 +16,8 @@ package cfg
 
 import (
 	"context"
+	"fmt"
+	"strings"
 	"testing"
 
 	"go.chromium.org/luci/common/errors"
@@ -25,18 +27,71 @@ import (
 	"go.chromium.org/luci/config/validation"
 
 	configpb "go.chromium.org/luci/swarming/proto/config"
+	"go.chromium.org/luci/swarming/server/validate"
 )
 
+var goodTaskTemplate = &configpb.TaskTemplate{
+	Cache: []*configpb.TaskTemplate_CacheEntry{
+		{
+			Name: "c1",
+			Path: "a/b",
+		},
+	},
+	CipdPackage: []*configpb.TaskTemplate_CipdPackage{
+		{
+			Pkg:     "a",
+			Version: "latest",
+			Path:    "c/d",
+		},
+	},
+	Env: []*configpb.TaskTemplate_Env{
+		{
+			Var:   "ev",
+			Value: "b",
+			Prefix: []string{
+				"e/f",
+			},
+			Soft: true,
+		},
+	},
+}
+
 var goodPoolsCfg = &configpb.PoolsCfg{
+	TaskTemplate: []*configpb.TaskTemplate{
+		{
+			Name:        "t1",
+			Cache:       goodTaskTemplate.Cache,
+			CipdPackage: goodTaskTemplate.CipdPackage,
+			Env:         goodTaskTemplate.Env,
+		},
+	},
+	TaskTemplateDeployment: []*configpb.TaskTemplateDeployment{
+		{
+			Name:         "d1",
+			Prod:         goodTaskTemplate,
+			Canary:       goodTaskTemplate,
+			CanaryChance: 1000,
+		},
+	},
 	Pool: []*configpb.Pool{
 		{
 			Name:             []string{"a"},
 			Realm:            "test:1",
 			DefaultTaskRealm: "test:default",
+			TaskDeploymentScheme: &configpb.Pool_TaskTemplateDeployment{
+				TaskTemplateDeployment: "d1",
+			},
 		},
 		{
 			Name:  []string{"b", "c"},
 			Realm: "test:2",
+			TaskDeploymentScheme: &configpb.Pool_TaskTemplateDeploymentInline{
+				TaskTemplateDeploymentInline: &configpb.TaskTemplateDeployment{
+					Prod:         goodTaskTemplate,
+					Canary:       goodTaskTemplate,
+					CanaryChance: 100,
+				},
+			},
 		},
 	},
 }
@@ -97,6 +152,7 @@ func TestPoolsValidation(t *testing.T) {
 			cfg *configpb.PoolsCfg
 			err string
 		}{
+			// pool
 			{
 				cfg: onePool(&configpb.Pool{
 					Name:       []string{"a"},
@@ -153,6 +209,209 @@ func TestPoolsValidation(t *testing.T) {
 					DefaultTaskRealm: "not-global",
 				}),
 				err: "(pool #1 (a)): bad `default_task_realm` field: bad global realm name \"not-global\" - should be <project>:<realm>",
+			},
+			{
+				cfg: onePool(&configpb.Pool{
+					Name:  []string{"a"},
+					Realm: "test:1",
+					TaskDeploymentScheme: &configpb.Pool_TaskTemplateDeployment{
+						TaskTemplateDeployment: "b",
+					},
+				}),
+				err: "(pool #1 (a)): unknown `task_template_deployment`: \"b\"",
+			},
+			{
+				cfg: onePool(&configpb.Pool{
+					Name:  []string{"a"},
+					Realm: "test:1",
+					TaskDeploymentScheme: &configpb.Pool_TaskTemplateDeploymentInline{
+						TaskTemplateDeploymentInline: &configpb.TaskTemplateDeployment{
+							Name: "b",
+						},
+					},
+				}),
+				err: "(pool #1 (a) / task_template_deployment_inline): name cannot be specified",
+			},
+			// task_template
+			{
+				cfg: &configpb.PoolsCfg{
+					TaskTemplate: []*configpb.TaskTemplate{
+						{},
+					},
+				},
+				err: "(task_template #1 ()): name is empty",
+			},
+			{
+				cfg: &configpb.PoolsCfg{
+					TaskTemplate: []*configpb.TaskTemplate{
+						{
+							Name: "a",
+						},
+						{
+							Name: "a",
+						},
+					},
+				},
+				err: `(task_template #2 (a)): template "a" was already declared`,
+			},
+			{
+				cfg: &configpb.PoolsCfg{
+					TaskTemplate: []*configpb.TaskTemplate{
+						{
+							Name: "a",
+							Cache: []*configpb.TaskTemplate_CacheEntry{
+								{
+									Name: "a",
+								},
+							},
+						},
+					},
+				},
+				err: "(task_template #1 (a) / cache): cache path 0: cannot be empty",
+			},
+			{
+				cfg: &configpb.PoolsCfg{
+					TaskTemplate: []*configpb.TaskTemplate{
+						{
+							Name: "a",
+							CipdPackage: []*configpb.TaskTemplate_CipdPackage{
+								{
+									Pkg: "a",
+								},
+							},
+						},
+					},
+				},
+				err: "(task_template #1 (a) / cipd_package): package 0: version: required",
+			},
+			{
+				cfg: &configpb.PoolsCfg{
+					TaskTemplate: []*configpb.TaskTemplate{
+						{
+							Name: "a",
+							Cache: []*configpb.TaskTemplate_CacheEntry{
+								{
+									Name: "a",
+									Path: "a/b",
+								},
+							},
+							CipdPackage: []*configpb.TaskTemplate_CipdPackage{
+								{
+									Pkg:     "a",
+									Version: "latest",
+									Path:    "a/b",
+								},
+							},
+						},
+					},
+				},
+				err: (`(task_template #1 (a) / cipd_package): package 0: path` +
+					` "a/b" is mapped to a named cache and cannot be a target of CIPD installation`),
+			},
+			{
+				cfg: &configpb.PoolsCfg{
+					TaskTemplate: []*configpb.TaskTemplate{
+						{
+							Name: "a",
+							Env: []*configpb.TaskTemplate_Env{
+								{
+									Value: "a",
+								},
+							},
+						},
+					},
+				},
+				err: "(task_template #1 (a) / env / env #1 ): var is empty",
+			},
+			{
+				cfg: &configpb.PoolsCfg{
+					TaskTemplate: []*configpb.TaskTemplate{
+						{
+							Name: "a",
+							Env: []*configpb.TaskTemplate_Env{
+								{
+									Var:   "a",
+									Value: strings.Repeat("a", validate.MaxEnvValueLength+1),
+								},
+							},
+						},
+					},
+				},
+				err: fmt.Sprintf("(task_template #1 (a) / env / env #1 a): value: too long %q: 1025 > 1024", strings.Repeat("a", validate.MaxEnvValueLength+1)),
+			},
+			{
+				cfg: &configpb.PoolsCfg{
+					TaskTemplate: []*configpb.TaskTemplate{
+						{
+							Name: "a",
+							Env: []*configpb.TaskTemplate_Env{
+								{
+									Var:    "a",
+									Prefix: []string{"a/../b"},
+								},
+							},
+						},
+					},
+				},
+				err: `(task_template #1 (a) / env / env #1 a): prefix: "a/../b" is not normalized. Normalized is "b"`,
+			},
+			// task_template_deployment
+			{
+				cfg: &configpb.PoolsCfg{
+					TaskTemplateDeployment: []*configpb.TaskTemplateDeployment{
+						{},
+					},
+				},
+				err: "(task_template_deployment #1 ()): name is empty",
+			},
+			{
+				cfg: &configpb.PoolsCfg{
+					TaskTemplateDeployment: []*configpb.TaskTemplateDeployment{
+						{
+							Name: "a",
+						},
+						{
+							Name: "a",
+						},
+					},
+				},
+				err: `(task_template_deployment #2 (a)): deployment "a" was already declared`,
+			},
+			{
+				cfg: &configpb.PoolsCfg{
+					TaskTemplateDeployment: []*configpb.TaskTemplateDeployment{
+						{
+							Name:         "a",
+							CanaryChance: 10000,
+							Canary:       &configpb.TaskTemplate{},
+						},
+					},
+				},
+				err: `(task_template_deployment #1 (a)): canary_chance out of range [0,9999]`,
+			},
+			{
+				cfg: &configpb.PoolsCfg{
+					TaskTemplateDeployment: []*configpb.TaskTemplateDeployment{
+						{
+							Name:         "a",
+							CanaryChance: 1000,
+						},
+					},
+				},
+				err: `(task_template_deployment #1 (a)): canary_chance specified without a canary`,
+			},
+			{
+				cfg: &configpb.PoolsCfg{
+					TaskTemplateDeployment: []*configpb.TaskTemplateDeployment{
+						{
+							Name: "a",
+							Prod: &configpb.TaskTemplate{
+								Name: "b",
+							},
+						},
+					},
+				},
+				err: `(task_template_deployment #1 (a) / prod): name cannot be specified`,
 			},
 		}
 		for _, cs := range testCases {
