@@ -22,6 +22,30 @@
       },
       "revId": "0a5cdf72246a53532ddac382122bd05a184aa7cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "503c9599_7c89e9d6",
+        "filename": "milo/ui/src/clusters/tools/urlHandling/links.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-27T04:01:13Z",
+      "side": 1,
+      "message": "After discussions we decided to rename it to `/tests/` and then later we will move other pages under this domain.",
+      "parentUuid": "2c42485b_139c41d9",
+      "range": {
+        "startLine": 34,
+        "startChar": 16,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "0a5cdf72246a53532ddac382122bd05a184aa7cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
