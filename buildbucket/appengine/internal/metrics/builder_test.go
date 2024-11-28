@@ -19,19 +19,19 @@ import (
 	"testing"
 	"time"
 
-	"google.golang.org/protobuf/types/known/timestamppb"
-
+	modeldefs "go.chromium.org/luci/buildbucket/appengine/model/defs"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/common/tsmon"
+	"go.chromium.org/luci/common/tsmon/distribution"
 	"go.chromium.org/luci/common/tsmon/target"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/buildbucket/appengine/model"
-	modeldefs "go.chromium.org/luci/buildbucket/appengine/model/defs"
 	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
@@ -261,6 +261,42 @@ func TestReportBuilderMetrics(t *testing.T) {
 					assert.Loosely(t, store.Get(target("b1"), V2.MaxAgeScheduled, nil), should.NotBeNilInterface)
 				})
 			})
+		})
+
+		t.Run("report BuildCount", func(t *ftt.Test) {
+			assert.Loosely(t, createBuilder("b1"), should.BeNil)
+
+			ts := clock.Now()
+			createTime := ts.Add(-3 * time.Minute)
+
+			B := func(status pb.Status, changedAt time.Time) *model.Build {
+				return &model.Build{
+					Proto: &pb.Build{
+						Builder: &pb.BuilderID{
+							Project: prj,
+							Bucket:  bkt,
+							Builder: "b1",
+						}, Status: status,
+						UpdateTime: timestamppb.New(changedAt),
+						CreateTime: timestamppb.New(createTime),
+					},
+					Tags: []string{"builder:b1"},
+				}
+			}
+			count := func(s string) any {
+				return store.Get(target("b1"), V2.BuildCount, []any{s})
+			}
+
+			builds := []*model.Build{
+				B(pb.Status_SCHEDULED, ts.Add(-2*time.Minute)),
+				B(pb.Status_STARTED, ts.Add(-1*time.Minute)),
+			}
+			assert.Loosely(t, datastore.Put(ctx, builds), should.BeNil)
+			assert.Loosely(t, ReportBuilderMetrics(ctx), should.BeNil)
+			assert.Loosely(t, count("SCHEDULED"), should.Equal(1))
+			assert.Loosely(t, count("STARTED"), should.Equal(1))
+			age := store.Get(target("b1"), V2.Age, []any{"SCHEDULED"})
+			assert.Loosely(t, age.(*distribution.Distribution).Sum(), should.Equal(ts.Sub(createTime).Seconds()))
 		})
 
 		t.Run("report ConsecutiveFailures", func(t *ftt.Test) {
