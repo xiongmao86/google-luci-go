@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06011e20_9bd5463f",
+        "filename": "milo/ui/src/common/layouts/app_bar/available_flags/available_flags.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-28T20:57:58Z",
+      "side": 1,
+      "message": "I don\u0027t think this will always give you the thing you want.\n\nConsider what happens with the following sequence\n1. ComponentA uses flag my:flag is mounted.\n2. ComponentB uses flag my:flag is mounted.\n3. ComponentA is unmounted.\n\nYou no longer have my:flag as an available status.\nEven though it\u0027s still used by ComponentB",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "137f0e0b3dfdfc498b0db834bf57b2f1762464d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33707679_b1b66178",
+        "filename": "milo/ui/src/common/layouts/app_bar/available_flags/available_flags.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-28T20:57:58Z",
+      "side": 1,
+      "message": "Hmm... Is `ScienceIcon` better here?\nSince the feature flags are kind of experimental/cutting edge features?\n\nNot for this CL but maybe in the future we can also display a count of activated feature flags at the bottom right corner of the icon.",
+      "range": {
+        "startLine": 73,
+        "startChar": 9,
+        "endLine": 73,
+        "endChar": 19
+      },
+      "revId": "137f0e0b3dfdfc498b0db834bf57b2f1762464d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94657f1b_20393fb9",
+        "filename": "milo/ui/src/common/layouts/app_bar/available_flags/available_flags.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-28T20:57:58Z",
+      "side": 1,
+      "message": "nit: maybe pick either `:` or `-` as the divider in all cases?\nWhichever one we picked shall not be used in namespace/name themselves.\nWe can do escapes as well but that\u0027s probably not worth the effort.\n\nBTW, in a lot of programming languages, namespace and function/class symbols are divided by `::`.",
+      "range": {
+        "startLine": 113,
+        "startChar": 56,
+        "endLine": 113,
+        "endChar": 57
+      },
+      "revId": "137f0e0b3dfdfc498b0db834bf57b2f1762464d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
