@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb13a4d3_626ae8bd",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-11-28T05:38:16Z",
+      "side": 1,
+      "message": "nit: you could define `const expansionThreshold \u003d 10;` in the file and reference that in both lines 244 and 257.",
+      "revId": "bcc20e40e1663c6bd6d36494ed8ff9835a1b6c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
