@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc15fad_e9f1bd83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-28T06:11:36Z",
+      "side": 1,
+      "message": "This change does not change any functionality, simply migrates the libraries used",
+      "revId": "c1ce98ab6b0a4ce7ca0c82a98f6c3866caac912b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
