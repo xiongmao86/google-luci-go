@@ -1,0 +1,67 @@
+// Copyright 2024 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+
+import { useFeatureFlag } from '@/common/feature_flags/context';
+import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider';
+
+import { AvailableFlags } from './available_flags';
+
+function TestComponent() {
+  const flag = useFeatureFlag({
+    description: 'Test flag',
+    namespace: 'flagKey',
+    name: 'test-flag',
+    percentage: 0,
+    trackingBug: '123455',
+  });
+  return <>{flag ? 'flag is on' : 'flag is off'}</>;
+}
+
+describe('<AvailableFlags />', () => {
+  afterEach(() => {
+    localStorage.clear();
+  });
+
+  it('should display available flags in the page', async () => {
+    render(
+      <FakeContextProvider>
+        <AvailableFlags />
+        <TestComponent />
+      </FakeContextProvider>,
+    );
+    expect(screen.getByText('flag is off')).toBeVisible();
+    await userEvent.click(screen.getByTitle('Toggle feature flags'));
+    expect(screen.getByText('Feature flags')).toBeVisible();
+    expect(screen.getByText('flagKey:test-flag')).toBeVisible();
+    expect(screen.getByText('Test flag')).toBeVisible();
+  });
+
+  it('should switch flag status when toggle clicked', async () => {
+    render(
+      <FakeContextProvider>
+        <AvailableFlags />
+        <TestComponent />
+      </FakeContextProvider>,
+    );
+    expect(screen.getByText('flag is off')).toBeVisible();
+    await userEvent.click(screen.getByTitle('Toggle feature flags'));
+    await userEvent.click(screen.getByTitle('flagKey-test-flag switch'));
+    await (() => {
+      expect(screen.getByText('flag is on')).toBeVisible();
+    });
+  });
+});

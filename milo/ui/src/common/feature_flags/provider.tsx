@@ -45,12 +45,20 @@ export function FeatureFlagsProvider({ children }: Props) {
     [],
   );
 
+  const getFlagStatus = useCallback(
+    (flagConfig: FeatureFlagConfig) => {
+      return availableFlags.get(`${flagConfig.namespace}:${flagConfig.name}`);
+    },
+    [availableFlags],
+  );
+
   return (
     <FlagsCtx.Provider
       value={{
         availableFlags,
         addFlagToAvailableFlags,
         removeFlagFromAvailableFlags,
+        getFlagStatus,
       }}
     >
       {children}

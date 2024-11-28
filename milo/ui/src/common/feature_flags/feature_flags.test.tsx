@@ -37,6 +37,7 @@ describe('Feature flags', () => {
   afterEach(() => {
     localStorage.clear();
   });
+
   it('should enable feature when above threshold', () => {
     render(
       <FakeContextProvider>
