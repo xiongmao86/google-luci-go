@@ -78,20 +78,38 @@ func validatePoolsCfg(ctx *validation.Context, cfg *configpb.PoolsCfg) {
 
 	// task_template
 	ctx.Enter("task_template")
-	tmpMap := make(map[string]*configpb.TaskTemplate, len(cfg.TaskTemplate))
 	for i, tmp := range cfg.TaskTemplate {
 		ctx.Enter("#%d (%s)", i+1, tmp.Name)
 		if tmp.Name == "" {
 			ctx.Errorf("name is empty")
 		}
-		if _, ok := tmpMap[tmp.Name]; ok {
-			ctx.Errorf("template %q was already declared", tmp.Name)
-		}
 		validateTemplate(ctx, tmp, true)
-		tmpMap[tmp.Name] = tmp
 		ctx.Exit()
 	}
-	ctx.Exit()
+
+	// reslove the templates with their inclusions.
+	ctx.Enter("resolve inclusion")
+	// Should only flatten the templates if they pass the preliminary validation.
+	shouldFlatten := ctx.Finalize() == nil
+	tmpMap, merr := resolveTemplates(cfg, shouldFlatten)
+	if merr.AsError() != nil {
+		for _, err := range merr.Unwrap() {
+			ctx.Error(err)
+		}
+	}
+
+	if ctx.Finalize() == nil {
+		// The templates are flattened.
+		// Validate them again to check if any conflicts are brought in
+		// by the included templates.
+		for name, tmp := range tmpMap {
+			ctx.Enter("%s", name)
+			validateTemplate(ctx, tmp.tmp, true)
+			ctx.Exit()
+		}
+	}
+	ctx.Exit() // exit "resolve inclusion"
+	ctx.Exit() // exit task_template
 
 	// task_template_deployment
 	ctx.Enter("task_template_deployment")
@@ -104,7 +122,7 @@ func validatePoolsCfg(ctx *validation.Context, cfg *configpb.PoolsCfg) {
 		if _, ok := dplMap[dpl.Name]; ok {
 			ctx.Errorf("deployment %q was already declared", dpl.Name)
 		}
-		validateDeployment(ctx, dpl)
+		validateDeployment(ctx, dpl, tmpMap)
 		dplMap[dpl.Name] = dpl
 		ctx.Exit()
 	}
@@ -158,7 +176,8 @@ func validatePoolsCfg(ctx *validation.Context, cfg *configpb.PoolsCfg) {
 			if dpl.Name != "" {
 				ctx.Errorf("name cannot be specified")
 			}
-			validateDeployment(ctx, dpl)
+
+			validateDeployment(ctx, dpl, tmpMap)
 			ctx.Exit()
 		}
 
@@ -208,8 +227,6 @@ func validateTemplate(ctx *validation.Context, tmp *configpb.TaskTemplate, hasNa
 	ctx.Enter("env")
 	validateEnv(ctx, tmp.Env)
 	ctx.Exit()
-
-	// TODO(chanli): validate inclusion
 }
 
 func validateEnv(ctx *validation.Context, envs []*configpb.TaskTemplate_Env) {
@@ -240,7 +257,172 @@ func validateEnv(ctx *validation.Context, envs []*configpb.TaskTemplate_Env) {
 	}
 }
 
-func validateDeployment(ctx *validation.Context, dpl *configpb.TaskTemplateDeployment) {
+type templateResolvement struct {
+	tmp      *configpb.TaskTemplate
+	resolved bool
+}
+
+func resolveTemplates(cfg *configpb.PoolsCfg, shouldFlatten bool) (tmpMap map[string]templateResolvement, merr errors.MultiError) {
+	tmpMap = make(map[string]templateResolvement, len(cfg.TaskTemplate))
+	keys := make([]string, len(cfg.TaskTemplate))
+	for i, tmp := range cfg.TaskTemplate {
+		if _, ok := tmpMap[tmp.Name]; ok {
+			merr.MaybeAdd(errors.Reason("template %q was already declared", tmp.Name).Err())
+			shouldFlatten = false
+			continue
+		}
+		tmpMap[tmp.Name] = templateResolvement{
+			tmp:      tmp,
+			resolved: len(tmp.Include) == 0,
+		}
+		keys[i] = tmp.Name
+	}
+
+	if !shouldFlatten {
+		return
+	}
+
+	// Iterate through keys to have deterministic order.
+	for _, name := range keys {
+		visited := stringset.New(len(tmpMap))
+		if err := resolveTemplate(tmpMap[name], tmpMap, visited); err != nil {
+			merr.MaybeAdd(err)
+			break
+		}
+	}
+
+	return tmpMap, merr
+}
+
+// resolveTemplate updates tmp with the other templates it includes.
+func resolveTemplate(base templateResolvement, tmpMap map[string]templateResolvement, visited stringset.Set) error {
+	if base.resolved {
+		return nil
+	}
+	name := base.tmp.Name
+	if !visited.Add(name) {
+		return errors.Reason("encounter inclusion circle for template %q", name).Err()
+	}
+
+	for _, inc := range base.tmp.Include {
+		if inc == base.tmp.Name {
+			return errors.Reason("template %q includes self", name).Err()
+		}
+		sub, ok := tmpMap[inc]
+		if !ok {
+			return errors.Reason("includes unknown template %q", inc).Err()
+		}
+
+		if !sub.resolved {
+			if err := resolveTemplate(sub, tmpMap, visited); err != nil {
+				return err
+			}
+		}
+
+		if err := flattenTaskTemplate(base.tmp, sub.tmp); err != nil {
+			return err
+		}
+	}
+
+	base.resolved = true
+	return nil
+}
+
+func flattenTaskTemplate(base, sub *configpb.TaskTemplate) error {
+	// include
+	base.Include = append(base.Include, sub.Include...)
+	includeSet := stringset.New(len(base.Include))
+	for _, inc := range base.Include {
+		if inc == base.Name {
+			return errors.Reason("includes self").Err()
+		}
+		if !includeSet.Add(inc) {
+			return errors.Reason("template %q already includes %q", base.Name, inc).Err()
+		}
+	}
+	// caches
+	baseCacheMap := make(map[string]*configpb.TaskTemplate_CacheEntry, len(base.Cache))
+	for _, c := range base.Cache {
+		baseCacheMap[c.Name] = c
+	}
+	subCacheMap := make(map[string]*configpb.TaskTemplate_CacheEntry, len(sub.Cache))
+	for _, c := range sub.Cache {
+		subCacheMap[c.Name] = c
+	}
+	caches := sub.Cache
+	// If the same cache is configured in both base and sub, use the value from base.
+	for _, c := range caches {
+		if bc, ok := baseCacheMap[c.Name]; ok {
+			c.Path = bc.Path
+		}
+	}
+	// Add the caches that are only configured by base.
+	for name, bc := range baseCacheMap {
+		if _, ok := subCacheMap[name]; !ok {
+			caches = append(caches, bc)
+		}
+	}
+	base.Cache = caches
+
+	// cipd_package
+	type pathName struct {
+		pkg  string
+		path string
+	}
+	pn := func(p *configpb.TaskTemplate_CipdPackage) pathName {
+		return pathName{
+			pkg:  p.Pkg,
+			path: p.Path,
+		}
+	}
+	basePkgMap := make(map[pathName]*configpb.TaskTemplate_CipdPackage, len(base.CipdPackage))
+	for _, p := range base.CipdPackage {
+		basePkgMap[pn(p)] = p
+	}
+	subPkgMap := make(map[pathName]*configpb.TaskTemplate_CipdPackage, len(sub.CipdPackage))
+	for _, p := range sub.CipdPackage {
+		subPkgMap[pn(p)] = p
+	}
+	pkgs := sub.CipdPackage
+	for _, p := range pkgs {
+		if bp, ok := basePkgMap[pn(p)]; ok {
+			p.Version = bp.Version
+		}
+	}
+	for pn, bp := range basePkgMap {
+		if _, ok := subPkgMap[pn]; !ok {
+			pkgs = append(pkgs, bp)
+		}
+	}
+	base.CipdPackage = pkgs
+
+	// env
+	baseEnvMap := make(map[string]*configpb.TaskTemplate_Env, len(base.Env))
+	for _, e := range base.Env {
+		baseEnvMap[e.Var] = e
+	}
+	subEnvMap := make(map[string]*configpb.TaskTemplate_Env, len(sub.Env))
+	for _, e := range sub.Env {
+		subEnvMap[e.Var] = e
+	}
+	envs := sub.Env
+	for _, e := range envs {
+		if be, ok := baseEnvMap[e.Var]; ok {
+			e.Value = be.Value
+			e.Soft = be.Soft
+			e.Prefix = append(e.Prefix, be.Prefix...)
+		}
+	}
+	for _, e := range baseEnvMap {
+		if _, ok := subEnvMap[e.Var]; !ok {
+			envs = append(envs, e)
+		}
+	}
+	base.Env = envs
+	return nil
+}
+
+func validateDeployment(ctx *validation.Context, dpl *configpb.TaskTemplateDeployment, tmpMap map[string]templateResolvement) {
 	if dpl.CanaryChance < 0 || dpl.CanaryChance > 9999 {
 		ctx.Errorf("canary_chance out of range [0,9999]")
 	}
@@ -248,13 +430,28 @@ func validateDeployment(ctx *validation.Context, dpl *configpb.TaskTemplateDeplo
 		ctx.Errorf("canary_chance specified without a canary")
 	}
 
+	// flatten the templates in deployment.
+	// Assume tmpMap has been flattened.
+	temInDpl := func(tmp *configpb.TaskTemplate) {
+		for _, inc := range tmp.Include {
+			sub, ok := tmpMap[inc]
+			if !ok {
+				ctx.Error(errors.Reason("includes unknown template %q", inc).Err())
+			}
+			if err := flattenTaskTemplate(tmp, sub.tmp); err != nil {
+				ctx.Error(err)
+			}
+		}
+	}
 	if dpl.Prod != nil {
 		ctx.Enter("prod")
+		temInDpl(dpl.Prod)
 		validateTemplate(ctx, dpl.Prod, false)
 		ctx.Exit()
 	}
 	if dpl.Canary != nil {
 		ctx.Enter("canary")
+		temInDpl(dpl.Canary)
 		validateTemplate(ctx, dpl.Canary, false)
 		ctx.Exit()
 	}
