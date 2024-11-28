@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4e28ab6_f276afed",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-11-28T05:18:26Z",
+      "side": 1,
+      "message": "nit: the icon should be different expanding vs collapsing.",
+      "revId": "337a2fc9290f175d455ae102b4452587e836a6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
