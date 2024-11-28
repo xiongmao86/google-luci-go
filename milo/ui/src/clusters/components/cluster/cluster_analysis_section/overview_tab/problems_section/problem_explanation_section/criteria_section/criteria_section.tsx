@@ -78,31 +78,29 @@ export const CriteriaSection = ({ policy, showActivationCriteria }: Props) => {
     return <CentralizedProgress />;
   }
 
-  return (
-    <>
-      {cluster &&
-        criteria.map((criterium, i) => {
-          return (
-            <Box
-              key={`${criterium.metricId}:${criterium.durationKey}`}
-              sx={{ paddingBottom: '8px' }}
-            >
-              <Chip
-                variant="outlined"
-                color={criterium.satisfied ? 'success' : 'default'}
-                label={criteriumLabel(criterium)}
-              />
-              {i < criteria.length - 1 && (
-                // A policy activates if ANY of the possible metric thresholds is met (i.e. OR of criteria),
-                // whereas deactivation only occurs if ALL possible metric thresholds are no longer met
-                // (i.e. an AND of criteria).
-                <Typography component="span" sx={{ paddingLeft: '0.5rem' }}>
-                  {showActivationCriteria ? 'OR' : 'AND'}
-                </Typography>
-              )}
-            </Box>
-          );
-        })}
-    </>
-  );
+  return (<>
+    {cluster &&
+      criteria.map((criterium, i) => {
+        return (
+          (<Box
+            key={`${criterium.metricId}:${criterium.durationKey}`}
+            sx={{ paddingBottom: '8px' }}
+          >
+            <Chip
+              variant="outlined"
+              color={criterium.satisfied ? 'success' : 'default'}
+              label={criteriumLabel(criterium)}
+            />
+            {i < criteria.length - 1 && (
+              // A policy activates if ANY of the possible metric thresholds is met (i.e. OR of criteria),
+              // whereas deactivation only occurs if ALL possible metric thresholds are no longer met
+              // (i.e. an AND of criteria).
+              (<Typography component="span" sx={{ paddingLeft: '0.5rem' }}>
+                {showActivationCriteria ? 'OR' : 'AND'}
+              </Typography>)
+            )}
+          </Box>)
+        );
+      })}
+  </>);
 };

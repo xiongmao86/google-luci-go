@@ -15,7 +15,7 @@
 import Alert from '@mui/material/Alert';
 import AlertTitle from '@mui/material/AlertTitle';
 import Container from '@mui/material/Container';
-import Grid from '@mui/material/Grid';
+import Grid from '@mui/material/Grid2';
 import LinearProgress from '@mui/material/LinearProgress';
 import Link from '@mui/material/Link';
 import Paper from '@mui/material/Paper';
@@ -86,7 +86,7 @@ export const BugPage = () => {
   }
 
   return (
-    <Container>
+    (<Container>
       <PageMeta title={`Bug | ${id}`} />
       <Paper
         elevation={3}
@@ -109,7 +109,7 @@ export const BugPage = () => {
                 rules={data.rules}
               />
             ) : (
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Alert severity="info" sx={{ mb: 2 }}>
                   <AlertTitle>
                     Could not find a rule for this bug (or you may not have
@@ -119,8 +119,7 @@ export const BugPage = () => {
                     // Because of the design of the RPC, it cannot tell us if there are
                     // rules we do not have access to. If the user is not logged in,
                     // assume a rule exists and prompt the user to log in.
-                    <>
-                      Please{' '}
+                    (<>Please{' '}
                       <Link
                         data-testid="error_login_link"
                         href={getLoginUrl(
@@ -128,9 +127,8 @@ export const BugPage = () => {
                         )}
                       >
                         log in
-                      </Link>{' '}
-                      to view this information.
-                    </>
+                      </Link>{' '}to view this information.
+                                          </>)
                   ) : (
                     <>
                       <strong>
@@ -148,7 +146,7 @@ export const BugPage = () => {
           </Grid>
         )}
       </Paper>
-    </Container>
+    </Container>)
   );
 };
 
