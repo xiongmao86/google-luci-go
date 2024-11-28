@@ -46,6 +46,30 @@
       },
       "revId": "c2dd7bf1b96daa1d030ee06e51f02813be112447",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f25aa7d9_6d0b3f2d",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/alert_tabs.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-28T21:27:00Z",
+      "side": 1,
+      "message": "Do we need to handle the case where\n`a.consecutiveFailures \u003e parentConsecutiveFailures`?",
+      "parentUuid": "ccd17462_d0f2d41f",
+      "range": {
+        "startLine": 366,
+        "startChar": 30,
+        "endLine": 366,
+        "endChar": 31
+      },
+      "revId": "c2dd7bf1b96daa1d030ee06e51f02813be112447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
