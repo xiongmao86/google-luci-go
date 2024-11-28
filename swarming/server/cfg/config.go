@@ -194,9 +194,9 @@ type Config struct {
 
 	settings  *configpb.SettingsCfg
 	traffic   map[string]*configpb.TrafficMigration_Route
-	poolMap   map[string]*Pool // pool name => config
-	poolNames []string         // sorted list of pool names
-	botGroups *botGroups       // can map bot ID to a bot group config
+	poolsCfg  *Pools     // with a pool name => config map and shared task templates
+	poolNames []string   // sorted list of pool names
+	botGroups *botGroups // can map bot ID to a bot group config
 }
 
 // Settings are settings proto with defaults filled in.
@@ -206,7 +206,8 @@ func (cfg *Config) Settings() *configpb.SettingsCfg {
 
 // Pool returns a config for the given pool or nil if there's no such pool.
 func (cfg *Config) Pool(name string) *Pool {
-	return cfg.poolMap[name]
+	// TODO(b/355012812): add task_template and task_template_deployment
+	return cfg.poolsCfg.Pools[name]
 }
 
 // Pools returns a sorted list of all known pools.
@@ -629,10 +630,11 @@ func fetchFromDatastore(ctx context.Context) (*Config, error) {
 // buildQueriableConfig transforms config protos into data structures optimized
 // for config queries.
 func buildQueriableConfig(ctx context.Context, ent *configBundle) (*Config, error) {
-	pools, err := newPoolsConfig(ent.Bundle.Pools)
+	poolsCfg, err := newPoolsConfig(ent.Bundle.Pools)
 	if err != nil {
 		return nil, errors.Annotate(err, "bad pools.cfg").Err()
 	}
+	pools := poolsCfg.Pools
 	poolNames := make([]string, 0, len(pools))
 	for name := range pools {
 		poolNames = append(poolNames, name)
@@ -657,7 +659,7 @@ func buildQueriableConfig(ctx context.Context, ent *configBundle) (*Config, erro
 		Refreshed:   clock.Now(ctx),
 		settings:    settings,
 		traffic:     traffic,
-		poolMap:     pools,
+		poolsCfg:    poolsCfg,
 		poolNames:   poolNames,
 		botGroups:   botGroups,
 	}, nil
