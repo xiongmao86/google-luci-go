@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e68c38_fdf3db8b",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-29T11:09:28Z",
+      "side": 1,
+      "message": "Please also use the DeviceState enum ))",
+      "fixSuggestions": [
+        {
+          "fixId": "27d00049_97595ea1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/device_table/columns.ts",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "  DeviceState,\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/device_table/columns.ts",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "    getValue: (device: Device) \u003d\u003e DeviceState[device.state],\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a9e9c76082dbd82f6c0f6bf3be8b0616022a8e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
