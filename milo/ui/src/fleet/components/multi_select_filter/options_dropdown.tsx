@@ -7,6 +7,7 @@ import {
   Divider,
   Typography,
   MenuProps,
+  colors,
 } from '@mui/material';
 import { useState } from 'react';
 
@@ -21,6 +22,7 @@ export type OptionsDropdownProps = MenuProps & {
   selectedOptions: SelectedFilters;
   setSelectedOptions: React.Dispatch<React.SetStateAction<SelectedFilters>>;
   anchorOrigin?: PopoverOrigin | undefined;
+  matches?: Record<string, number[]>;
 };
 
 export function OptionsDropdown({
@@ -35,6 +37,7 @@ export function OptionsDropdown({
     horizontal: 'right',
   },
   onKeyDown,
+  matches,
   ...menuProps
 }: OptionsDropdownProps) {
   const [tempSelectedOptions, setTempSelectedOptions] =
@@ -121,7 +124,22 @@ export function OptionsDropdown({
                 }
                 tabIndex={-1}
               />
-              <Typography variant="body2">{o2.label}</Typography>
+              <Typography variant="body2">
+                {matches?.[o2.value]
+                  ? o2.label.split('').map((letter, i) => (
+                      <span
+                        key={`item-${o2.value}-${idx}-letter-${i}`}
+                        css={{
+                          color: matches[o2.value].includes(i)
+                            ? colors.blue[600]
+                            : '',
+                        }}
+                      >
+                        {letter}
+                      </span>
+                    ))
+                  : o2.label}
+              </Typography>
             </button>
           </MenuItem>
         ))}
