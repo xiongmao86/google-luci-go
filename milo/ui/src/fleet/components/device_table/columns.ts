@@ -19,12 +19,12 @@ import {
 } from '@/proto/infra/fleetconsole/api/fleetconsolerpc/service.pb';
 
 interface Dimension {
-  id: string, // unique id used for sorting and filtering
-  displayName: string,
-  getValue: (device: Device) => string
+  id: string; // unique id used for sorting and filtering
+  displayName: string;
+  getValue: (device: Device) => string;
 }
 
-export const BASE_DIMENSIONS : Dimension[] = [
+export const BASE_DIMENSIONS: Dimension[] = [
   {
     id: 'id',
     displayName: 'ID',
@@ -54,5 +54,5 @@ export const BASE_DIMENSIONS : Dimension[] = [
     id: 'address.port',
     displayName: 'Port',
     getValue: (device: Device) => String(device.address?.port) || '',
-  }
-]
+  },
+];

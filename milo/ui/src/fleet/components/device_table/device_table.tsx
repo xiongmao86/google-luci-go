@@ -14,7 +14,9 @@
 
 import { GrpcError } from '@chopsui/prpc-client';
 import { Alert } from '@mui/material';
+import { GridColDef, GridSortModel } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 
 import {
   getPageSize,
@@ -30,8 +32,6 @@ import {
 
 import { DataTable, generateColDefs } from '../data_table';
 
-import { GridColDef, GridSortModel } from '@mui/x-data-grid';
-import { useState } from 'react';
 import { BASE_DIMENSIONS } from './columns';
 
 const DEFAULT_PAGE_SIZE_OPTIONS = [10, 25, 50];
@@ -53,10 +53,13 @@ function processDeviceData({ devices }: { devices: readonly Device[] }): {
   rows: Record<string, string>[];
 } {
   const rows: Record<string, string>[] = [];
-  const columns: { [key: string]: string } = BASE_DIMENSIONS.reduce((acc: { [key: string]: string }, dim) => {
-    acc[dim.id] = dim.displayName;
-    return acc;
-  }, {});
+  const columns: { [key: string]: string } = BASE_DIMENSIONS.reduce(
+    (acc: { [key: string]: string }, dim) => {
+      acc[dim.id] = dim.displayName;
+      return acc;
+    },
+    {},
+  );
 
   devices.forEach((device) => {
     const row: Record<string, string> = Object.fromEntries(
@@ -66,7 +69,10 @@ function processDeviceData({ devices }: { devices: readonly Device[] }): {
     if (device.deviceSpec) {
       for (const label of Object.keys(device.deviceSpec.labels)) {
         // TODO(b/378634266): should be discussed how to show multiple values
-        row[label] = device.deviceSpec.labels[label].values.concat().sort((a, b) => a.length < b.length ? -1 : 1)[0].toString();
+        row[label] = device.deviceSpec.labels[label].values
+          .concat()
+          .sort((a, b) => (a.length < b.length ? -1 : 1))[0]
+          .toString();
         // TODO(vaghinak): later this will be replaced with the GetDimensions api
         if (!columns[label]) {
           columns[label] = label;
@@ -86,18 +92,22 @@ export function DeviceTable() {
     pageSizeOptions: DEFAULT_PAGE_SIZE_OPTIONS,
     defaultPageSize: DEFAULT_PAGE_SIZE,
   });
-  const [sortModel, setSortModel] = useState<GridSortModel>([])
+  const [sortModel, setSortModel] = useState<GridSortModel>([]);
 
   const getOrderByFromSortModel = () => {
     if (sortModel.length !== 1) {
       return '';
     }
     const sortItem = sortModel[0];
-    const baseDimension = BASE_DIMENSIONS.filter(dim => dim.id === sortItem.field)[0]
+    const baseDimension = BASE_DIMENSIONS.filter(
+      (dim) => dim.id === sortItem.field,
+    )[0];
 
-    const sortKey = baseDimension ? baseDimension.id : `labels.${sortItem.field}`
+    const sortKey = baseDimension
+      ? baseDimension.id
+      : `labels.${sortItem.field}`;
 
-    return sortItem.sort === 'desc' ? `${sortKey} desc` : sortKey
+    return sortItem.sort === 'desc' ? `${sortKey} desc` : sortKey;
   };
 
   const client = useFleetConsoleClient();
@@ -106,7 +116,7 @@ export function DeviceTable() {
       ListDevicesRequest.fromPartial({
         pageSize: getPageSize(pagerCtx, searchParams),
         pageToken: getPageToken(pagerCtx, searchParams),
-        orderBy: getOrderByFromSortModel()
+        orderBy: getOrderByFromSortModel(),
       }),
     ),
   );
