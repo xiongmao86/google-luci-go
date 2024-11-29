@@ -25,14 +25,14 @@ import { useFleetConsoleClient } from '@/fleet/hooks/prpc_clients';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 import {
   Device,
-  ListDevicesRequest,
+  ListDevicesRequest
 } from '@/proto/infra/fleetconsole/api/fleetconsolerpc/service.pb';
 
-import { DataTable, generateColDefs } from '../data_table';
+import { DataTable } from '../data_table';
 
-import { GridColDef, GridSortModel } from '@mui/x-data-grid';
+import { GridSortModel } from '@mui/x-data-grid';
 import { useState } from 'react';
-import { BASE_DIMENSIONS } from './columns';
+import { BASE_DIMENSIONS, getColumns } from './columns';
 
 const DEFAULT_PAGE_SIZE_OPTIONS = [10, 25, 50];
 const DEFAULT_PAGE_SIZE = 25;
@@ -48,15 +48,8 @@ function getErrorMessage(error: unknown): string {
   return 'Unknown error';
 }
 
-function processDeviceData({ devices }: { devices: readonly Device[] }): {
-  columns: GridColDef[];
-  rows: Record<string, string>[];
-} {
+function getDeviceRows( devices : readonly Device[]): Record<string, string>[] {
   const rows: Record<string, string>[] = [];
-  const columns: { [key: string]: string } = BASE_DIMENSIONS.reduce((acc: { [key: string]: string }, dim) => {
-    acc[dim.id] = dim.displayName;
-    return acc;
-  }, {});
 
   devices.forEach((device) => {
     const row: Record<string, string> = Object.fromEntries(
@@ -67,17 +60,13 @@ function processDeviceData({ devices }: { devices: readonly Device[] }): {
       for (const label of Object.keys(device.deviceSpec.labels)) {
         // TODO(b/378634266): should be discussed how to show multiple values
         row[label] = device.deviceSpec.labels[label].values.concat().sort((a, b) => a.length < b.length ? -1 : 1)[0].toString();
-        // TODO(vaghinak): later this will be replaced with the GetDimensions api
-        if (!columns[label]) {
-          columns[label] = label;
-        }
       }
     }
 
     rows.push(row);
   });
 
-  return { columns: generateColDefs(columns), rows };
+  return rows;
 }
 
 export function DeviceTable() {
@@ -111,12 +100,16 @@ export function DeviceTable() {
     ),
   );
 
+  const { data: dimensionData, isLoading: areDimensionsLoading, isError: areDimensionsError} = useQuery(client.GetDeviceDimensions.query({}));
+
   const { devices = [], nextPageToken = '' } = data || {};
-  const { columns, rows } = processDeviceData({ devices });
+  const rows = getDeviceRows(devices);
+
+  const columns = dimensionData ? getColumns(Object.keys(dimensionData.baseDimensions).concat(Object.keys(dimensionData.labels))) : [];
 
   return (
     <>
-      {isError ? (
+      {isError || areDimensionsError ? (
         <Alert severity="error">
           {' '}
           Something went wrong: {getErrorMessage(error)}
@@ -124,7 +117,7 @@ export function DeviceTable() {
       ) : (
         <DataTable
           nextPageToken={nextPageToken}
-          isLoading={isLoading}
+          isLoading={isLoading || areDimensionsLoading}
           pagerCtx={pagerCtx}
           columns={columns}
           sortModel={sortModel}

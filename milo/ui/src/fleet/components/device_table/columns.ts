@@ -17,6 +17,7 @@ import {
   DeviceState,
   DeviceType,
 } from '@/proto/infra/fleetconsole/api/fleetconsolerpc/service.pb';
+import { GridColDef } from '@mui/x-data-grid';
 
 interface Dimension {
   id: string, // unique id used for sorting and filtering
@@ -56,3 +57,15 @@ export const BASE_DIMENSIONS : Dimension[] = [
     getValue: (device: Device) => String(device.address?.port) || '',
   }
 ]
+
+export const getColumns = (columndIds: string[]): GridColDef[] => {
+  const columns: GridColDef[] = columndIds.map(id => ({
+    field: id,
+    headerName: BASE_DIMENSIONS.find(dim => dim.id === id)?.displayName || id,
+    editable: false,
+    minWidth: 70,
+    maxWidth: 700,
+  }));
+  
+  return columns;
+}
