@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e56f0d08_01e5a2b9",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-29T10:37:06Z",
+      "side": 1,
+      "message": "This was my mistake, but as you are changing this part could please also change this to use the DeviceState?",
+      "fixSuggestions": [
+        {
+          "fixId": "d71a8085_588f62dd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/device_table/columns.ts",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "  DeviceState,\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/device_table/columns.ts",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "    getValue: (device: Device) \u003d\u003e DeviceState[device.state],\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7396dda484f95d9312f7bbc465e26c18515a4c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
