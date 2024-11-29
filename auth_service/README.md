@@ -1,10 +1,32 @@
 # Auth Service
 
 Auth Service manages and distributes data and configuration used for
-authorization decisions performed by services in a LUCI cluster. It is part
-of the control plane, and as such it is **not directly involved** in authorizing
-every request to LUCI. Auth Service merely tells other services how to do it,
-and they do it themselves.
+authorization decisions performed by services in a LUCI cluster.
+
+This is the replacement of the [GAE v1 version of Auth Service](https://chromium.googlesource.com/infra/luci/luci-py/+/HEAD/appengine/auth_service).
+
+#### Table of contents
+- [Overview](#overview)
+- [Configuration distributed by Auth Service aka AuthDB](#configuration-distributed-by-auth-service-aka-authdb)
+    - [Groups graph](#groups-graph)
+    - [IP allowlists](#ip-allowlists)
+    - [OAuth client ID allowlist](#oauth-client-id-allowlist)
+    - [Security configuration for internal LUCI RPCs](#security-configuration-for-internal-luci-rpcs)
+- [API surfaces](#api-surfaces)
+    - [Groups API](#groups-api)
+    - [AuthDB replication](#authdb-replication)
+    - [Hooking up a LUCI service to receive AuthDB updates](#hooking-up-a-luci-service-to-receive-authdb-updates)
+- [External dependencies](#external-dependencies)
+- [Developer guide](#developer-guide)
+    - [Running locally](#running-locally)
+    - [Uploading to GAE for adhoc testing](#uploading-to-gae-for-adhoc-testing)
+    - [Production deployment](#production-deployment)
+
+## Overview
+
+It is part of the control plane, and as such it is **not directly involved** in
+authorizing every request to LUCI. Auth Service merely tells other services how
+to do it, and they do it themselves.
 
 There's one Auth Service per LUCI cluster. When a new LUCI service joins the
 cluster it is configured with the location of Auth Service, and Auth Service is
@@ -24,15 +46,13 @@ If Auth Service goes down, everything remains operational, except the
 authorization configuration becomes essentially "frozen" until Auth Service
 comes back online and resumes distributing it.
 
-[TOC]
-
 ## Configuration distributed by Auth Service (aka AuthDB)
 
 This section describes what exactly is "data and configuration used for
 authorization decisions".
 
 See AuthDB message in
-[replication.proto](../components/components/auth/proto/replication.proto) for
+[replication.proto](../server/auth/service/protocol/components/auth/proto/replication.proto) for
 all details.
 
 ### Groups graph
@@ -51,41 +71,36 @@ of authentication stage. It looks like `<type>:<id>` and can represent:
   * `user:<email>` - Google Accounts (end users and service accounts).
   * `anonymous:anonymous` - callers that didn't provide any credentials.
   * `project:<project>` - a LUCI service acting in a context of some LUCI
-    project when calling some other LUCI service. **Work in progress**.
+    project when calling some other LUCI service.
   * `bot:<hostname>` - used only by Swarming, individual bots pulling tasks.
-  * `bot:whitelisted-ip` - callers authenticated exclusively through an IP
-    allowlist. **Deprecated**.
-  * `service:<app-id>` - GAE application authenticated via
-    `X-Appengine-Inbound-Appid` header. **Deprecated**.
+  * **[Deprecated]** `bot:whitelisted-ip` - callers authenticated exclusively
+    through an IP allowlist.
+  * **[Deprecated]** `service:<app-id>` - GAE application authenticated via
+    `X-Appengine-Inbound-Appid` header.
 
-Note that various UIs and configs may omit `user:` prefix, it is implied if no
-other prefix is provided. For example, `*@example.com` in UI actually means
+Note that various UIs and configs may omit `user:` prefix; it is implied if no
+other prefix is provided. For example, `*@example.com` in a UI actually means
 `user:*@example.com`.
-
 
 ### IP allowlists
 
-An IP allowlist as a named set of IPv4 and IPv6 addresses. They are primarily
+An IP allowlist is a named set of IPv4 and IPv6 addresses. They are primarily
 used in Swarming when authorizing RPCs from bots. IP allowlists are defined in
-`ip_allowlist.cfg` configuration file.
-
+the `ip_allowlist.cfg` service configuration file.
 
 ### OAuth client ID allowlist
 
-This is a list of Google [OAuth client IDs] recognized by the LUCI cluster. It
-lists various OAuth clients (standalone binaries, web apps, AppScripts, etc.)
-that are allowed to send end-user OAuth access tokens to LUCI. OAuth client ID
-allowlist is defined in `oauth.cfg` configuration file.
+This is a list of Google [OAuth client IDs](https://www.oauth.com/oauth2-servers/client-registration/client-id-secret/)
+recognized by the LUCI cluster. It lists various OAuth clients (standalone
+binaries, web apps, AppScripts, etc) that are allowed to send end-user OAuth
+access tokens to LUCI. The OAuth client ID allowlist is defined in the
+`oauth.cfg` service configuration file.
 
-[OAuth client IDs]: https://www.oauth.com/oauth2-servers/client-registration/client-id-secret/
-
-
-### Security configuration for internal LUCI RPCs.
+### Security configuration for internal LUCI RPCs
 
 These are various bits of configuration (defined partially in `oauth.cfg` and in
-`security.cfg` config files) that are centrally distributed to services in
-a LUCI cluster. Used to establish mutual trust between them.
-
+`security.cfg` service config files) that are centrally distributed to services
+in a LUCI cluster. Used to establish mutual trust between them.
 
 ## API surfaces
 
@@ -115,7 +130,6 @@ information.
 [go.chromium.org/luci/server]: https://godoc.org/go.chromium.org/luci/server
 [go.chromium.org/luci/server/auth]: https://godoc.org/go.chromium.org/luci/server/auth
 
-
 ### AuthDB replication
 
 All authorization configuration internally is stored in a single Cloud Datastore
@@ -144,46 +158,34 @@ of AuthDB client implementations (in historical order):
     [go.chromium.org/luci/server].
 
 
-### Hooking up a LUCI service to receive AuthDB updates {#linking}
+### Hooking up a LUCI service to receive AuthDB updates
 
 In all cases the goal is to let Auth Service know the identity of a new service
 and let the new service know the location of Auth Service. How this looks
 depends on where the new service is running and what client library it uses.
 
-Python GAE services should use [components.auth] library. Once the service is
-deployed, perform this one-time setup:
-  * If you are member of `administrators` group, open
-    `https://<auth-service>.appspot.com/auth/services` in a browser, put app ID
-    of the new service in `Add service` section and click `Generate linking
-    URL`.
-  * If you are not a member of `administrators` group, ask an administrator to
-    do it on your behalf and share the resulting link with you.
-  * If you are GAE admin of the new service, follow the link, it will ask for
-    confirmation. Confirm. If it succeeds, you are done.
-  * If you are not a GAE admin, ask the admin to visit the link.
-  * During this process the new service receives an initial snapshot of AuthDB
-    and registers a web hook to be called when AuthDB changes.
-
-Go GAE services should use [go.chromium.org/luci/server/auth] and hooking them
-to an Auth Service looks different:
+Go GAE services should use [go.chromium.org/luci/server]:
   * Make sure Google Cloud Pub/Sub API is enabled in the cloud project that
     contains the new service.
   * Add GAE service account (`<appid>@appspot.gserviceaccount.com`) of the
-    new service to `auth-trusted-services` group (or ask an administrator to do
-    it for you).
-  * As a GAE admin, open `https://<appid>.appspot.com/admin/portal/auth_service`
-    and put `https://<auth-service>.appspot.com` into `Auth Service URL` field.
-  * Click `Save Settings`. If it succeeds, you are done.
-  * During this process the new service receives an initial snapshot of AuthDB,
-    creates a new PubSub subscription, asks Auth Service to grant it access to
-    the AuthDB notification PubSub topic and subscribes to this topic, so it
-    knows when to refetch AuthDB from `/.../authdb/revisions/...` endpoint.
+    new service to `auth-trusted-services` group by filing a [go/peepsec-bug](https://goto.google.com/peepsec-bug).
+  * In the GAE service's config file (`app.yaml` for the `default` service,
+  `<service-name>.yaml` for additional services), pass the `-auth-service-host`
+  flag in the app's entrypoint.
+    * as an example, see LUCI Analysis's [app.yaml](../analysis/frontend/app.yaml).
+  * Beneath the surface `-auth-service-host` is used to derive a Google Storage
+    path to look for AuthDB snapshots (it can also be provided directly via
+    `-auth-db-dump`). When the server starts it tries to fetch AuthDB from
+    there. On permission errors, it asks Auth Service to authorize the service
+    to subscribe to PubSub notifications for the latest AuthDB revision and
+    grant it access to the AuthDB dump in GCS and tries again. This normally
+    happens only on the first run. 
+    * By subscribing to the AuthDB revision PubSub topic, the new service
+    will know when to refetch the AuthDB from GCS.
 
-Go GKE/GCE services should use [go.chromium.org/luci/server]. There's no notion
-of "GAE admin" for them, and no dynamic settings. Instead the configuration is
-done through command line flags:
+Go GKE/GCE services should use [go.chromium.org/luci/server]:
   * Add the service account of the new service to `auth-trusted-services` group
-    (or ask an administrator to do it for you).
+    group by filing a [go/peepsec-bug](https://goto.google.com/peepsec-bug).
   * Pass `-auth-service-host <auth-service>.appspot.com` flag when launching the
     server binary.
   * If it starts and responds to `/healthz` checks, you are done.
@@ -198,12 +200,6 @@ done through command line flags:
     always possible to fetch it from Google Storage (i.e. Google Storage becomes
     a hard dependency, which has very high availability).
 
-
-## Initial setup
-
-...
-
-
 ## External dependencies
 
 Auth Service depends on following services:
@@ -214,16 +210,11 @@ Auth Service depends on following services:
   * Cloud IAM: managing PubSub ACLs to allow authorized clients to subscribe.
   * LUCI Config: receiving own configuration files.
 
-Auth Service
-------------
+---
 
-Auth Service will manages and distribute data and configuration used for authorization decisions performed by services in a LUCI cluster.
+## Developer guide
 
-This is a replacement the [GAE v1 version of Auth Service](https://chromium.googlesource.com/infra/luci/luci-py/+/HEAD/appengine/auth_service).
-
-
-Running locally
----------------
+### Running locally
 
 Targeting the real datastore:
 
@@ -235,16 +226,13 @@ go run main.go -cloud-project chrome-infra-auth-dev
 
 The server will be available at http://localhost:8800.
 
-
-Uploading to GAE for adhoc testing
-----------------------------------
+### Uploading to GAE for adhoc testing
 
 Prefer to test everything locally. If you must deploy to GAE, use:
 
 ```
 cd auth_service
 gae.py upload --target ${USER} -A chrome-infra-auth-dev --app-dir services defaultv2 backendv2
-
 ```
 
 This will upload versions for both `defaultv2` and `backendv2` services,
@@ -256,8 +244,7 @@ or `gcloud app services set-traffic` to switch the serving version of
 `backend`. They are deployed from Python code.
 
 
-Production deployment
----------------------
+### Production deployment
 
 Deployment to staging and production are performed by [gae-deploy] builder.
 Deploying directly to production using `gae.py` is strongly ill-advised.
