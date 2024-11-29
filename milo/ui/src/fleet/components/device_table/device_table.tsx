@@ -48,25 +48,19 @@ function getErrorMessage(error: unknown): string {
   return 'Unknown error';
 }
 
-function getDeviceRows( devices : readonly Device[]): Record<string, string>[] {
-  const rows: Record<string, string>[] = [];
+function getRow(device: Device): Record<string, string> {
+  const row: Record<string, string> = Object.fromEntries(
+    BASE_DIMENSIONS.map((dim) => [dim.id, dim.getValue(device)]),
+  );
 
-  devices.forEach((device) => {
-    const row: Record<string, string> = Object.fromEntries(
-      BASE_DIMENSIONS.map((dim) => [dim.id, dim.getValue(device)]),
-    );
-
-    if (device.deviceSpec) {
-      for (const label of Object.keys(device.deviceSpec.labels)) {
-        // TODO(b/378634266): should be discussed how to show multiple values
-        row[label] = device.deviceSpec.labels[label].values.concat().sort((a, b) => a.length < b.length ? -1 : 1)[0].toString();
-      }
+  if (device.deviceSpec) {
+    for (const label of Object.keys(device.deviceSpec.labels)) {
+      // TODO(b/378634266): should be discussed how to show multiple values
+      row[label] = device.deviceSpec.labels[label].values.concat().sort((a, b) => a.length < b.length ? -1 : 1)[0].toString();
     }
+  }
 
-    rows.push(row);
-  });
-
-  return rows;
+  return row;
 }
 
 export function DeviceTable() {
@@ -90,7 +84,7 @@ export function DeviceTable() {
   };
 
   const client = useFleetConsoleClient();
-  const { data, isLoading, isError, error } = useQuery(
+  const devicesQuery = useQuery(
     client.ListDevices.query(
       ListDevicesRequest.fromPartial({
         pageSize: getPageSize(pagerCtx, searchParams),
@@ -100,29 +94,28 @@ export function DeviceTable() {
     ),
   );
 
-  const { data: dimensionData, isLoading: areDimensionsLoading, isError: areDimensionsError} = useQuery(client.GetDeviceDimensions.query({}));
+  const dimensionsQuery = useQuery(client.GetDeviceDimensions.query({}));
 
-  const { devices = [], nextPageToken = '' } = data || {};
-  const rows = getDeviceRows(devices);
+  const { devices = [], nextPageToken = '' } = devicesQuery.data || {};
 
-  const columns = dimensionData ? getColumns(Object.keys(dimensionData.baseDimensions).concat(Object.keys(dimensionData.labels))) : [];
+  const columns = dimensionsQuery.data ? getColumns(Object.keys(dimensionsQuery.data.baseDimensions).concat(Object.keys(dimensionsQuery.data.labels))) : [];
 
   return (
     <>
-      {isError || areDimensionsError ? (
+      {devicesQuery.isError || dimensionsQuery.isError ? (
         <Alert severity="error">
           {' '}
-          Something went wrong: {getErrorMessage(error)}
+          Something went wrong: {getErrorMessage(devicesQuery.error || dimensionsQuery.error)}
         </Alert>
       ) : (
         <DataTable
           nextPageToken={nextPageToken}
-          isLoading={isLoading || areDimensionsLoading}
+          isLoading={devicesQuery.isLoading || dimensionsQuery.isLoading}
           pagerCtx={pagerCtx}
           columns={columns}
           sortModel={sortModel}
           onSortModelChange={setSortModel}
-          rows={rows}
+          rows={devices.map(getRow)}
         />
       )}
     </>
