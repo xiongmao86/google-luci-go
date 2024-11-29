@@ -66,6 +66,6 @@ export const getColumns = (columndIds: string[]): GridColDef[] => {
     minWidth: 70,
     maxWidth: 700,
   }));
-  
+
   return columns;
 }
