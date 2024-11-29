@@ -149,12 +149,12 @@ It is distributed in a such diverse way for backward compatibility with variety
 of AuthDB client implementations (in historical order):
   * Web hooks are how Python GAE services consume AuthDB via [components.auth]
     client library.
-  * PubSub and `/auth_service/api/v1/authdb/revisions/...` endpoint is how
+  * PubSub and `/auth_service/api/v1/authdb/revisions/...` endpoint is how some
     Go GAE services consume AuthDB via [go.chromium.org/luci/server/auth]
     client.
   * `/auth_service/api/v1/authdb/revisions/...` is also polled by Gerrit `cria/`
     groups plugin.
-  * Google Storage dump is consumed by Go GKE services (that don't have
+  * Google Storage dump is consumed by both Go GAE service and GKE services (that don't have
     non-ephemeral storage to cache AuthDB in). This is also done via
     [go.chromium.org/luci/server/auth] client configured by
     [go.chromium.org/luci/server].
@@ -166,40 +166,28 @@ In all cases the goal is to let Auth Service know the identity of a new service
 and let the new service know the location of Auth Service. How this looks
 depends on where the new service is running and what client library it uses.
 
-Python GAE services should use [components.auth] library. Once the service is
-deployed, perform this one-time setup:
-  * If you are member of `administrators` group, open
-    `https://<auth-service>.appspot.com/auth/services` in a browser, put app ID
-    of the new service in `Add service` section and click `Generate linking
-    URL`.
-  * If you are not a member of `administrators` group, ask an administrator to
-    do it on your behalf and share the resulting link with you.
-  * If you are GAE admin of the new service, follow the link, it will ask for
-    confirmation. Confirm. If it succeeds, you are done.
-  * If you are not a GAE admin, ask the admin to visit the link.
-  * During this process the new service receives an initial snapshot of AuthDB
-    and registers a web hook to be called when AuthDB changes.
-
-Go GAE services should use [go.chromium.org/luci/server/auth] and hooking them
-to an Auth Service looks different:
+Go GAE services should use [go.chromium.org/luci/server]:
   * Make sure Google Cloud Pub/Sub API is enabled in the cloud project that
     contains the new service.
   * Add GAE service account (`<appid>@appspot.gserviceaccount.com`) of the
-    new service to `auth-trusted-services` group (or ask an administrator to do
-    it for you).
-  * As a GAE admin, open `https://<appid>.appspot.com/admin/portal/auth_service`
-    and put `https://<auth-service>.appspot.com` into `Auth Service URL` field.
-  * Click `Save Settings`. If it succeeds, you are done.
-  * During this process the new service receives an initial snapshot of AuthDB,
-    creates a new PubSub subscription, asks Auth Service to grant it access to
-    the AuthDB notification PubSub topic and subscribes to this topic, so it
-    knows when to refetch AuthDB from `/.../authdb/revisions/...` endpoint.
+    new service to `auth-trusted-services` group by filing a [go/peepsec-bug](https://goto.google.com/peepsec-bug).
+  * In the GAE service's config file (`app.yaml` for the `default` service,
+  `<service-name>.yaml` for additional services), pass the `-auth-service-host`
+  flag in the app's entrypoint.
+    * as an example, see LUCI Analysis's [app.yaml](../analysis/frontend/app.yaml).
+  * Beneath the surface `-auth-service-host` is used to derive a Google Storage
+    path to look for AuthDB snapshots (it can also be provided directly via
+    `-auth-db-dump`). When the server starts it tries to fetch AuthDB from
+    there. On permission errors, it asks Auth Service to authorize the service
+    to subscribe to PubSub notifications for the latest AuthDB revision and
+    grant it access to the AuthDB dump in GCS and tries again. This normally
+    happens only on the first run. 
+    * By subscribing to the AuthDB revision PubSub topic, the new service
+    will know when to refetch the AuthDB from GCS.
 
-Go GKE/GCE services should use [go.chromium.org/luci/server]. There's no notion
-of "GAE admin" for them, and no dynamic settings. Instead the configuration is
-done through command line flags:
+Go GKE/GCE services should use [go.chromium.org/luci/server]:
   * Add the service account of the new service to `auth-trusted-services` group
-    (or ask an administrator to do it for you).
+    group by filing a [go/peepsec-bug](https://goto.google.com/peepsec-bug).
   * Pass `-auth-service-host <auth-service>.appspot.com` flag when launching the
     server binary.
   * If it starts and responds to `/healthz` checks, you are done.
