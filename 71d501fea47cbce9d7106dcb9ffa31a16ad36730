@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ab577e_1115834c",
+        "filename": "auth_service/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-12-01T22:27:50Z",
+      "side": 1,
+      "message": "```suggestion\nNote that various UIs and configs may omit the `user:` prefix; it is implied if no\n```",
+      "revId": "71d501fea47cbce9d7106dcb9ffa31a16ad36730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
