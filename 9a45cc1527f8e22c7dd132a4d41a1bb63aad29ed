@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c3dfa73_5d4f61ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-12-01T22:10:45Z",
+      "side": 1,
+      "message": "Thank you for doing it like this! So much easier. :fold",
+      "revId": "9a45cc1527f8e22c7dd132a4d41a1bb63aad29ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc346bf_6ae244b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-12-01T22:10:45Z",
+      "side": 1,
+      "message": "Thank you for doing it like this! So much easier!",
+      "revId": "9a45cc1527f8e22c7dd132a4d41a1bb63aad29ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
