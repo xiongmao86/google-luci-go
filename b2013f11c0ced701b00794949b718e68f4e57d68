@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d374a81d_179737ea",
+        "filename": "auth_service/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-12-01T22:52:12Z",
+      "side": 1,
+      "message": "This dot point is a bit confusing to read, because there\u0027s a lot going on and some of the tenses are mixed up. I had a shot at some changes, but would probably benefit from some rewriting.\n\n```suggestion\n  * The `-auth-service-host` flag is used to derive a Google Storage path to look for AuthDB snapshots. The GCS storage path can can also be provided directly by using `-auth-db-dump`. When the server starts, it will attempt to fetch the AuthDB from the configured path. If there are permission errors, Auth Service will request authorization to subscribe to PubSub notifications for the latest AuthDB revision and grant access to the AuthDB dump in GCS and try again. This normally\n    happens only on the first run.\n```",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 35
+      },
+      "revId": "b2013f11c0ced701b00794949b718e68f4e57d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "333ee35f_e26c4a4c",
+        "filename": "auth_service/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-12-01T22:52:12Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 184,
+        "startChar": 34,
+        "endLine": 184,
+        "endChar": 35
+      },
+      "revId": "b2013f11c0ced701b00794949b718e68f4e57d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
