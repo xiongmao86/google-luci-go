@@ -46,6 +46,30 @@
       },
       "revId": "3ffcf7bf258df873c09e53648c8b0e788f3456af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d16d01_af961f27",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/summary_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-02T04:57:21Z",
+      "side": 1,
+      "message": "Reopen after landing CL",
+      "parentUuid": "2d31b708_0852e81b",
+      "range": {
+        "startLine": 132,
+        "startChar": 10,
+        "endLine": 133,
+        "endChar": 28
+      },
+      "revId": "3ffcf7bf258df873c09e53648c8b0e788f3456af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
