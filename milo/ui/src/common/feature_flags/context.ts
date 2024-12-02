@@ -12,7 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { createContext, useContext, useEffect, useMemo } from 'react';
+import {
+  createContext,
+  Dispatch,
+  SetStateAction,
+  useContext,
+  useEffect,
+  useMemo,
+} from 'react';
 import { useLocalStorage } from 'react-use';
 
 import { useAuthState } from '@/common/components/auth_state_provider';
@@ -61,12 +68,19 @@ export interface FeatureFlagConfig {
 export interface FeatureFlagStatus {
   config: FeatureFlagConfig;
   activeStatus: boolean;
+  setOverrideStatus: Dispatch<SetStateAction<string | undefined>>;
+}
+
+export interface ActiveFlag {
+  status: FeatureFlagStatus;
+  countUsed: number;
 }
 
 interface FeatureFlagsContext {
-  availableFlags: Map<string, FeatureFlagStatus>;
+  availableFlags: Map<string, ActiveFlag>;
   addFlagToAvailableFlags: (flagStatus: FeatureFlagStatus) => void;
   removeFlagFromAvailableFlags: (config: FeatureFlagConfig) => void;
+  getFlagStatus: (config: FeatureFlagConfig) => FeatureFlagStatus | undefined;
 }
 
 export const FlagsCtx = createContext<FeatureFlagsContext | null>(null);
@@ -101,8 +115,29 @@ export function useRemoveFlagFromAvailableFlags() {
   return ctx.removeFlagFromAvailableFlags;
 }
 
+export function useGetFlagStatus() {
+  const ctx = useContext(FlagsCtx);
+  if (!ctx) {
+    throw new Error(
+      'useGetFlagStatus can only be used in a FeatureFlagsProvider',
+    );
+  }
+  return ctx.getFlagStatus;
+}
+
 /**
  * Accepts a feature flag config and returns a boolean of whether the flag is on or off.
+ *
+ * Important: Using the same namespace and key with different data will cause the first
+ * usage of the hook to take precedence over all other declarations.
+ *
+ * To avoid any unexpected behaviour, please declare the flag config in a common file
+ * and reuse the same instance and values.
+ *
+ * Using this flag in a large list of items can cause performance problems
+ * if each item resolves the flag separately.
+ * A better use would be to fetch the flag value in a parent
+ * component then pass it down to all children in the list.
  */
 export function useFeatureFlag(featureFlagConfig: FeatureFlagConfig): boolean {
   const { identity } = useAuthState();
@@ -125,8 +160,10 @@ export function useFeatureFlag(featureFlagConfig: FeatureFlagConfig): boolean {
   ]);
 
   // Check the local storage to see if the user has overriden the feature flag value.
-  const [overrideValue] = useLocalStorage(
+  const [overrideValue, setValue] = useLocalStorage(
     `featureFlag:${stableFeatureFlagsConfig.namespace}:${stableFeatureFlagsConfig.name}`,
+    '',
+    { raw: true },
   );
   const flagStatus = useMemo(() => {
     if (overrideValue) {
@@ -145,11 +182,11 @@ export function useFeatureFlag(featureFlagConfig: FeatureFlagConfig): boolean {
     // the flag should be removed.
     const userActivationThreshold = Math.abs(flagHash % 100) + 1;
 
-    if (stableFeatureFlagsConfig.percentage) {
+    if (stableFeatureFlagsConfig.percentage >= 80) {
       logging.warn(
         `Flag ${stableFeatureFlagsConfig.namespace}:${stableFeatureFlagsConfig.name} ` +
           `is rolled out to ${stableFeatureFlagsConfig.percentage}, any percentage over 80 ` +
-          `will be capped at 80, if you need to rollout to more than 80% of usrs, then ` +
+          `will be capped at 80, if you need to rollout to more than 80% of users, then ` +
           `consider removing the flag as most users will now have it active ` +
           `and you should have a good signal.`,
       );
@@ -170,6 +207,7 @@ export function useFeatureFlag(featureFlagConfig: FeatureFlagConfig): boolean {
     addFlagToAvailableFlags({
       config: stableFeatureFlagsConfig,
       activeStatus: flagStatus,
+      setOverrideStatus: setValue,
     });
     return () => removeFlagFromAvailableFlags(stableFeatureFlagsConfig);
   }, [
@@ -177,6 +215,7 @@ export function useFeatureFlag(featureFlagConfig: FeatureFlagConfig): boolean {
     stableFeatureFlagsConfig,
     flagStatus,
     removeFlagFromAvailableFlags,
+    setValue,
   ]);
 
   // we always return false if the user is not logged in.
