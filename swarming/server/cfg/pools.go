@@ -42,14 +42,26 @@ type Pool struct {
 	// TODO(vadimsh): Implement task templates.
 }
 
-// newPoolsConfig converts pools.cfg proto it a queryable map.
+type Pools struct {
+	Pools       map[string]*Pool // a map "pool name => its config"
+	Deployments map[string]*configpb.TaskTemplateDeployment
+}
+
+// newPoolsConfig converts pools.cfg proto to a queryable map with shared task
+// templates and task template deployments.
 //
 // pools.cfg here already passed the validation when it was first ingested. It
 // is possible the server code itself changed and the existing config is no
 // longer correct in some bad way. An error is returned in that case.
 //
-// On success returns a map "pool name => its config".
-func newPoolsConfig(cfg *configpb.PoolsCfg) (map[string]*Pool, error) {
+// On success returns *Pools with
+// * map "pool name => its config". For each pool config,
+//   - if it has inlined task template deployment, the task templates in the
+//     deployment will be resolved.
+//   - otherwise it'll just keep the task template deployment name.
+//
+// * a map of shared task template deployments containing resolved task templates.
+func newPoolsConfig(cfg *configpb.PoolsCfg) (*Pools, error) {
 	pools := map[string]*Pool{}
 	for _, pb := range cfg.Pool {
 		cfg, err := newPool(pb)
@@ -60,7 +72,7 @@ func newPoolsConfig(cfg *configpb.PoolsCfg) (map[string]*Pool, error) {
 			pools[name] = cfg
 		}
 	}
-	return pools, nil
+	return &Pools{Pools: pools}, nil
 }
 
 // newPool processes a single configpb.Pool definition.
