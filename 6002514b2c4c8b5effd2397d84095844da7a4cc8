@@ -22,6 +22,30 @@
       },
       "revId": "6002514b2c4c8b5effd2397d84095844da7a4cc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e1f18e3_8587e2e2",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2024-12-02T18:30:26Z",
+      "side": 1,
+      "message": "Oh, I explicitly removed it since the values seem very clear. Any reason of preferring the comments?",
+      "parentUuid": "06c9cbf1_12590a28",
+      "range": {
+        "startLine": 35,
+        "startChar": 51,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "6002514b2c4c8b5effd2397d84095844da7a4cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
