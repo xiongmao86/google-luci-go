@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a1a5917_87dd4bd9",
+        "filename": "milo/ui/src/common/feature_flags/context.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-02T05:41:21Z",
+      "side": 1,
+      "message": "This is no different that using a constant to pass the config, if you call the creation function twice with 2 different configs each with different percentages but the same namespace and name, then you will run into issues as to which value gets applied.\nUsers of the hook will need to handle this consistency either way and will need to centralize where they create there flags.",
+      "parentUuid": "49a3c06e_9a80df30",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 68
+      },
+      "revId": "0ebc9254d2592a13a12a519f73f603d90fb60df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "486b24ad_e24787cc",
         "filename": "milo/ui/src/common/feature_flags/context.ts",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-02T04:40:25Z",
       "side": 1,
       "message": "does `useLocalStorage` sync updates for multiple components?\n\nCan we add a test case for this? (if there\u0027s not one already).",
+      "range": {
+        "startLine": 158,
+        "startChar": 36,
+        "endLine": 158,
+        "endChar": 51
+      },
+      "revId": "0ebc9254d2592a13a12a519f73f603d90fb60df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6372d081_0b450b9f",
+        "filename": "milo/ui/src/common/feature_flags/context.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-02T05:41:21Z",
+      "side": 1,
+      "message": "yes it does, added a test case.",
+      "parentUuid": "486b24ad_e24787cc",
       "range": {
         "startLine": 158,
         "startChar": 36,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "529f6bae_83cd7a16",
+        "filename": "milo/ui/src/common/feature_flags/provider.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-02T05:41:21Z",
+      "side": 1,
+      "message": "yes, it will not have good performacne in case of lists were each component in the list checks the flag, a better approach of users of this hook is to fetch the flag status in the parent component then pass it to child components, instead of each of them evaluating it separately.\nI will document this behaviour.",
+      "parentUuid": "705cc0c0_975ed4b1",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "0ebc9254d2592a13a12a519f73f603d90fb60df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15476719_bcdf1117",
         "filename": "milo/ui/src/common/feature_flags/provider.tsx",
         "patchSetId": 5
@@ -83,6 +155,30 @@
       "writtenOn": "2024-12-02T04:40:25Z",
       "side": 1,
       "message": "You can avoid type coercion by\n* moving L36 to L34,\n* check the return type in an `if` statement\n* if the return type is undefined, assign a default value to the variable and to the key in the map.",
+      "range": {
+        "startLine": 40,
+        "startChar": 28,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "0ebc9254d2592a13a12a519f73f603d90fb60df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "281a334d_99c8261e",
+        "filename": "milo/ui/src/common/feature_flags/provider.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-02T05:41:21Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to do this here, this appears to be an issue on the typescript side.\nMost languages would narrow down their warnings if the check on the key passes and then you try and fetch the key. any thing additional here seems too much as we are already making sure the key exists in the map.",
+      "parentUuid": "15476719_bcdf1117",
       "range": {
         "startLine": 40,
         "startChar": 28,
@@ -106,6 +202,30 @@
       "writtenOn": "2024-12-02T04:40:25Z",
       "side": 1,
       "message": "why do we need to use `useMemo` here?",
+      "range": {
+        "startLine": 41,
+        "startChar": 21,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "0ebc9254d2592a13a12a519f73f603d90fb60df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d66049_31543613",
+        "filename": "milo/ui/src/common/layouts/app_bar/available_flags/available_flags.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-02T05:41:21Z",
+      "side": 1,
+      "message": "when I did not do this I have a loop in the flag while extracting the values from the map, this just ensures that the flag values are only update when the available flags list updates.",
+      "parentUuid": "fca54908_965f7ffe",
       "range": {
         "startLine": 41,
         "startChar": 21,
