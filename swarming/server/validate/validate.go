@@ -119,6 +119,7 @@ func CipdPackageName(pkg string) error {
 	if pkg == "" {
 		return errors.New("required")
 	}
+
 	expanded, err := cipdExpander.Expand(pkg)
 	if err != nil {
 		return errors.Annotate(err, "bad package name template %q", pkg).Err()
@@ -349,7 +350,7 @@ func Path(p string, maxLen int) error {
 	}
 }
 
-// Length checks the value deos not exceed the limit.
+// Length checks the value does not exceed the limit.
 func Length(val string, limit int) error {
 	if len(val) > limit {
 		return errors.Reason("too long %q: %d > %d", val, len(val), limit).Err()
