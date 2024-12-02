@@ -67,8 +67,12 @@ var goodPoolsCfg = &configpb.PoolsCfg{
 	},
 	TaskTemplateDeployment: []*configpb.TaskTemplateDeployment{
 		{
-			Name:         "d1",
-			Prod:         goodTaskTemplate,
+			Name: "d1",
+			Prod: &configpb.TaskTemplate{
+				Include: []string{
+					"t1",
+				},
+			},
 			Canary:       goodTaskTemplate,
 			CanaryChance: 1000,
 		},
@@ -256,20 +260,6 @@ func TestPoolsValidation(t *testing.T) {
 					err: []string{"(task_template / #1 ()): name is empty"},
 				},
 				{
-					name: "template_duplicate",
-					cfg: &configpb.PoolsCfg{
-						TaskTemplate: []*configpb.TaskTemplate{
-							{
-								Name: "a",
-							},
-							{
-								Name: "a",
-							},
-						},
-					},
-					err: []string{`(task_template / #2 (a)): template "a" was already declared`},
-				},
-				{
 					name: "template_cache",
 					cfg: &configpb.PoolsCfg{
 						TaskTemplate: []*configpb.TaskTemplate{
@@ -377,6 +367,148 @@ func TestPoolsValidation(t *testing.T) {
 					},
 					err: []string{`(task_template / #1 (a) / env / #1 a): prefix: "a/../b" is not normalized. Normalized is "b"`},
 				},
+				// task template inclusions
+				{
+					name: "template_duplicate",
+					cfg: &configpb.PoolsCfg{
+						TaskTemplate: []*configpb.TaskTemplate{
+							{
+								Name: "a",
+							},
+							{
+								Name: "a",
+							},
+						},
+					},
+					err: []string{`(task_template / resolve inclusion): template "a" was already declared`},
+				},
+				{
+					name: "template_include_self",
+					cfg: &configpb.PoolsCfg{
+						TaskTemplate: []*configpb.TaskTemplate{
+							{
+								Name: "a",
+								Include: []string{
+									"a",
+								},
+							},
+						},
+					},
+					err: []string{`(task_template / resolve inclusion): template "a" includes self`},
+				},
+				{
+					name: "template_include_unknown",
+					cfg: &configpb.PoolsCfg{
+						TaskTemplate: []*configpb.TaskTemplate{
+							{
+								Name: "a",
+								Include: []string{
+									"b",
+								},
+							},
+						},
+					},
+					err: []string{`(task_template / resolve inclusion): includes unknown template "b"`},
+				},
+				{
+					name: "template_include_duplicated",
+					cfg: &configpb.PoolsCfg{
+						TaskTemplate: []*configpb.TaskTemplate{
+							{
+								Name: "a",
+								Include: []string{
+									"b",
+									"b",
+								},
+							},
+							{
+								Name: "b",
+							},
+						},
+					},
+					err: []string{`(task_template / resolve inclusion): template "a" already includes "b"`},
+				},
+				{
+					name: "template_include_circle",
+					cfg: &configpb.PoolsCfg{
+						TaskTemplate: []*configpb.TaskTemplate{
+							{
+								Name: "a",
+								Include: []string{
+									"b",
+								},
+							},
+							{
+								Name: "b",
+								Include: []string{
+									"c",
+								},
+							},
+							{
+								Name: "c",
+								Include: []string{
+									"a",
+								},
+							},
+						},
+					},
+					err: []string{`(task_template / resolve inclusion): encounter inclusion circle for template "a"`},
+				},
+				{
+					name: "template_diamond_inclusion",
+					cfg: &configpb.PoolsCfg{
+						TaskTemplate: []*configpb.TaskTemplate{
+							{
+								Name: "a",
+								Include: []string{
+									"b",
+									"c",
+								},
+							},
+							{
+								Name: "b",
+								Include: []string{
+									"c",
+								},
+							},
+							{
+								Name: "c",
+							},
+						},
+					},
+					err: []string{`(task_template / resolve inclusion): template "a" already includes "c"`},
+				},
+				// conflicts from inclusion
+				{
+					name: "template_invalid_after_resolve",
+					cfg: &configpb.PoolsCfg{
+						TaskTemplate: []*configpb.TaskTemplate{
+							{
+								Name: "a",
+								Include: []string{
+									"b",
+								},
+								Cache: []*configpb.TaskTemplate_CacheEntry{
+									{
+										Name: "a",
+										Path: "a/b",
+									},
+								},
+							},
+							{
+								Name: "b",
+								CipdPackage: []*configpb.TaskTemplate_CipdPackage{
+									{
+										Pkg:     "a",
+										Version: "latest",
+										Path:    "a/b",
+									},
+								},
+							},
+						},
+					},
+					err: []string{`(task_template / resolve inclusion / a / cipd_package): package 0 (a): path "a/b" is mapped to a named cache and cannot be a target of CIPD installation`},
+				},
 				// task_template_deployment
 				{
 					name: "deployment_no_name",
@@ -450,6 +582,339 @@ func TestPoolsValidation(t *testing.T) {
 					assert.Loosely(t, call(tc.cfg), should.Resemble(tc.err))
 				})
 			}
+		})
+	})
+}
+
+func TestResolveTemplates(t *testing.T) {
+	t.Parallel()
+	ftt.Run("Works", t, func(t *ftt.Test) {
+		t.Run("simple inclusion", func(t *ftt.Test) {
+			cfg := &configpb.PoolsCfg{
+				TaskTemplate: []*configpb.TaskTemplate{
+					{
+						Name: "a",
+						Include: []string{
+							"b",
+						},
+					},
+					{
+						Name:        "b",
+						Cache:       goodTaskTemplate.Cache,
+						CipdPackage: goodTaskTemplate.CipdPackage,
+						Env:         goodTaskTemplate.Env,
+					},
+					{
+						Name: "c",
+						Include: []string{
+							"b",
+						},
+					},
+				},
+			}
+			tmpMap, err := resolveTemplates(cfg, true)
+			assert.That(t, err.AsError(), should.ErrLike(nil))
+			assert.That(t, tmpMap["a"].tmp.Cache, should.Match(goodTaskTemplate.Cache))
+			assert.That(t, tmpMap["a"].tmp.CipdPackage, should.Match(goodTaskTemplate.CipdPackage))
+			assert.That(t, tmpMap["a"].tmp.Env, should.Match(goodTaskTemplate.Env))
+			assert.That(t, tmpMap["c"].tmp.Cache, should.Match(goodTaskTemplate.Cache))
+			assert.That(t, tmpMap["c"].tmp.CipdPackage, should.Match(goodTaskTemplate.CipdPackage))
+			assert.That(t, tmpMap["c"].tmp.Env, should.Match(goodTaskTemplate.Env))
+		})
+		t.Run("Add fields from included templates", func(t *ftt.Test) {
+			cfg := &configpb.PoolsCfg{
+				TaskTemplate: []*configpb.TaskTemplate{
+					{
+						Name: "a",
+						Include: []string{
+							"b",
+						},
+						Cache: []*configpb.TaskTemplate_CacheEntry{
+							{
+								Name: "c1",
+								Path: "a/b",
+							},
+						},
+						CipdPackage: []*configpb.TaskTemplate_CipdPackage{
+							{
+								Pkg:     "p1",
+								Version: "latest",
+								Path:    "c/d",
+							},
+						},
+						Env: []*configpb.TaskTemplate_Env{
+							{
+								Var:   "ev1",
+								Value: "ev1",
+								Prefix: []string{
+									"e/f",
+								},
+								Soft: true,
+							},
+						},
+					},
+					{
+						Name: "b",
+						Cache: []*configpb.TaskTemplate_CacheEntry{
+							{
+								Name: "c2",
+								Path: "a/c",
+							},
+						},
+						CipdPackage: []*configpb.TaskTemplate_CipdPackage{
+							{
+								Pkg:     "p2",
+								Version: "latest",
+								Path:    "c/f",
+							},
+						},
+						Env: []*configpb.TaskTemplate_Env{
+							{
+								Var:   "ev2",
+								Value: "ev2",
+								Prefix: []string{
+									"e/f",
+								},
+								Soft: true,
+							},
+						},
+					},
+				},
+			}
+			tmpMap, err := resolveTemplates(cfg, true)
+			assert.That(t, err.AsError(), should.ErrLike(nil))
+			expected := &configpb.TaskTemplate{
+				Name: "a",
+				Include: []string{
+					"b",
+				},
+				Cache: []*configpb.TaskTemplate_CacheEntry{
+					{
+						Name: "c2",
+						Path: "a/c",
+					},
+					{
+						Name: "c1",
+						Path: "a/b",
+					},
+				},
+				CipdPackage: []*configpb.TaskTemplate_CipdPackage{
+					{
+						Pkg:     "p2",
+						Version: "latest",
+						Path:    "c/f",
+					},
+					{
+						Pkg:     "p1",
+						Version: "latest",
+						Path:    "c/d",
+					},
+				},
+				Env: []*configpb.TaskTemplate_Env{
+					{
+						Var:   "ev2",
+						Value: "ev2",
+						Prefix: []string{
+							"e/f",
+						},
+						Soft: true,
+					},
+					{
+						Var:   "ev1",
+						Value: "ev1",
+						Prefix: []string{
+							"e/f",
+						},
+						Soft: true,
+					},
+				},
+			}
+			assert.That(t, tmpMap["a"].tmp, should.Match(expected))
+		})
+		t.Run("override fields from included templates", func(t *ftt.Test) {
+			cfg := &configpb.PoolsCfg{
+				TaskTemplate: []*configpb.TaskTemplate{
+					{
+						Name: "a",
+						Include: []string{
+							"b",
+						},
+						Cache: []*configpb.TaskTemplate_CacheEntry{
+							{
+								Name: "c1",
+								Path: "a/b",
+							},
+						},
+						CipdPackage: []*configpb.TaskTemplate_CipdPackage{
+							{
+								Pkg:     "p1",
+								Version: "prod",
+								Path:    "c/d",
+							},
+							{
+								Pkg:     "p2",
+								Version: "prod",
+								Path:    "c/f",
+							},
+						},
+						Env: []*configpb.TaskTemplate_Env{
+							{
+								Var:   "ev1",
+								Value: "ev1",
+								Prefix: []string{
+									"e/f",
+								},
+								Soft: true,
+							},
+						},
+					},
+					{
+						Name: "b",
+						Cache: []*configpb.TaskTemplate_CacheEntry{
+							{
+								Name: "c1",
+								Path: "a/c",
+							},
+						},
+						CipdPackage: []*configpb.TaskTemplate_CipdPackage{
+							// Same (Pkg, Path) as base, will be overrided.
+							{
+								Pkg:     "p1",
+								Version: "latest",
+								Path:    "c/d",
+							},
+							// Same Pkg different Path from base, will not be
+							// overrided.
+							{
+								Pkg:     "p2",
+								Version: "prod",
+								Path:    "c/g",
+							},
+						},
+						Env: []*configpb.TaskTemplate_Env{
+							{
+								Var:   "ev1",
+								Value: "ev2",
+								Prefix: []string{
+									"e/g",
+								},
+								Soft: true,
+							},
+						},
+					},
+				},
+			}
+			tmpMap, err := resolveTemplates(cfg, true)
+			assert.That(t, err.AsError(), should.ErrLike(nil))
+			expected := &configpb.TaskTemplate{
+				Name: "a",
+				Include: []string{
+					"b",
+				},
+				Cache: []*configpb.TaskTemplate_CacheEntry{
+					{
+						Name: "c1",
+						Path: "a/b",
+					},
+				},
+				CipdPackage: []*configpb.TaskTemplate_CipdPackage{
+					{
+						Pkg:     "p1",
+						Version: "prod",
+						Path:    "c/d",
+					},
+					{
+						Pkg:     "p2",
+						Version: "prod",
+						Path:    "c/g",
+					},
+					{
+						Pkg:     "p2",
+						Version: "prod",
+						Path:    "c/f",
+					},
+				},
+				Env: []*configpb.TaskTemplate_Env{
+					{
+						Var:   "ev1",
+						Value: "ev1",
+						Prefix: []string{
+							"e/g",
+							"e/f",
+						},
+						Soft: true,
+					},
+				},
+			}
+			assert.That(t, tmpMap["a"].tmp, should.Match(expected))
+		})
+		t.Run("merge_from_multiple_templates", func(t *ftt.Test) {
+			cfg := &configpb.PoolsCfg{
+				TaskTemplate: []*configpb.TaskTemplate{
+					{
+						Name: "a",
+						Include: []string{
+							"b",
+							"c",
+						},
+					},
+					{
+						Name: "b",
+						Include: []string{
+							"d",
+						},
+						Cache: []*configpb.TaskTemplate_CacheEntry{
+							{
+								Name: "c1",
+								Path: "a/b",
+							},
+						},
+					},
+					{
+						Name: "c",
+						Cache: []*configpb.TaskTemplate_CacheEntry{
+							{
+								Name: "c1",
+								Path: "a/c",
+							},
+						},
+					},
+					{
+						Name: "d",
+						Cache: []*configpb.TaskTemplate_CacheEntry{
+							{
+								Name: "c1",
+								Path: "a/d",
+							},
+							{
+								Name: "c2",
+								Path: "a/d2",
+							},
+						},
+					},
+				},
+			}
+			tmpMap, err := resolveTemplates(cfg, true)
+			assert.That(t, err.AsError(), should.ErrLike(nil))
+			expected := &configpb.TaskTemplate{
+				Name: "a",
+				Include: []string{
+					"b",
+					"c",
+					"d",
+				},
+				Cache: []*configpb.TaskTemplate_CacheEntry{
+					{
+						Name: "c1",
+						Path: "a/b",
+					},
+					{
+						Name: "c2",
+						Path: "a/d2",
+					},
+				},
+			}
+			assert.That(t, tmpMap["a"].tmp, should.Match(expected))
 		})
 	})
 }
