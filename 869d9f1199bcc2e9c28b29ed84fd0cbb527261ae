@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "869d9f1199bcc2e9c28b29ed84fd0cbb527261ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32a74b3d_323d7514",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-02T21:01:16Z",
+      "side": 1,
+      "message": "nit: `pb.TaskTemplateDeployment` to be consistent with the rest of the code here that doesn\u0027t use getters unnecessarily. Generally, getters make sense only if there\u0027s a possibility of the receiver being nil, which is not the case here.",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "869d9f1199bcc2e9c28b29ed84fd0cbb527261ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c393cfeb_1946cc00",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-02T21:01:16Z",
+      "side": 1,
+      "message": "why not just:\n\n```\nfor _, err :\u003d range merr {\n  ...\n}\n```\n\nIf it is nil, nothing will happen.",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 11
+      },
+      "revId": "869d9f1199bcc2e9c28b29ed84fd0cbb527261ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "118ab514_3b092055",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-02T21:01:16Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 27
+      },
+      "revId": "869d9f1199bcc2e9c28b29ed84fd0cbb527261ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
