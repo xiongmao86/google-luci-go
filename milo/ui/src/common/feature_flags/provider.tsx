@@ -14,20 +14,38 @@
 
 import { ReactNode, useCallback, useState } from 'react';
 
-import { FeatureFlagConfig, FeatureFlagStatus, FlagsCtx } from './context';
+import {
+  ActiveFlag,
+  FeatureFlagConfig,
+  FeatureFlagStatus,
+  FlagsCtx,
+} from './context';
 
 interface Props {
   children: ReactNode;
 }
 
 export function FeatureFlagsProvider({ children }: Props) {
-  const [availableFlags, setAvailableFlags] = useState<
-    Map<string, FeatureFlagStatus>
-  >(new Map());
+  const [availableFlags, setAvailableFlags] = useState<Map<string, ActiveFlag>>(
+    new Map(),
+  );
   const addFlagToAvailableFlags = useCallback((status: FeatureFlagStatus) => {
     setAvailableFlags((prevFlags) => {
       const newFlags = new Map(prevFlags);
-      newFlags.set(`${status.config.namespace}:${status.config.name}`, status);
+      if (newFlags.has(`${status.config.namespace}:${status.config.name}`)) {
+        const activeFlag = newFlags.get(
+          `${status.config.namespace}:${status.config.name}`,
+        );
+        newFlags.set(`${status.config.namespace}:${status.config.name}`, {
+          status: activeFlag!.status,
+          countUsed: activeFlag!.countUsed + 1,
+        });
+      } else {
+        newFlags.set(`${status.config.namespace}:${status.config.name}`, {
+          status,
+          countUsed: 1,
+        });
+      }
       return newFlags;
     });
   }, []);
@@ -38,19 +56,36 @@ export function FeatureFlagsProvider({ children }: Props) {
       // but this just ensures that we defend against shallow comparisons.
       setAvailableFlags((prevFlags) => {
         const newFlags = new Map(prevFlags);
-        newFlags.delete(`${config.namespace}:${config.name}`);
+        if (newFlags.has(`${config.namespace}:${config.name}`)) {
+          const activeFlag = newFlags.get(`${config.namespace}:${config.name}`);
+          if (activeFlag!.countUsed <= 1) {
+            newFlags.delete(`${config.namespace}:${config.name}`);
+          } else {
+            newFlags.set(`${config.namespace}:${config.name}`, {
+              status: activeFlag!.status,
+              countUsed: activeFlag!.countUsed - 1,
+            });
+          }
+        }
         return newFlags;
       });
     },
     [],
   );
-
+  const getFlagStatus = useCallback(
+    (flagConfig: FeatureFlagConfig) => {
+      return availableFlags.get(`${flagConfig.namespace}:${flagConfig.name}`)
+        ?.status;
+    },
+    [availableFlags],
+  );
   return (
     <FlagsCtx.Provider
       value={{
         availableFlags,
         addFlagToAvailableFlags,
         removeFlagFromAvailableFlags,
+        getFlagStatus,
       }}
     >
       {children}
