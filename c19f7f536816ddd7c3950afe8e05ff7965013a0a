@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6602f9ea_66c03dff",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/add_filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-12-02T11:28:57Z",
+      "side": 1,
+      "message": "nit: can remove",
+      "revId": "c19f7f536816ddd7c3950afe8e05ff7965013a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
