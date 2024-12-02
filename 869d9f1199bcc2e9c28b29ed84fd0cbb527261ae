@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfeae02d_32b59df3",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-02T21:35:23Z",
+      "side": 1,
+      "message": "Ah, makes sense then 😊",
+      "parentUuid": "126e7a1f_1786c3fb",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "869d9f1199bcc2e9c28b29ed84fd0cbb527261ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c393cfeb_1946cc00",
