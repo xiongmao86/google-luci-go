@@ -39,6 +39,30 @@
       },
       "revId": "c1ce98ab6b0a4ce7ca0c82a98f6c3866caac912b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "754fb8fa_3e8cd8d0",
+        "filename": "milo/ui/src/clusters/components/cluster/cluster_analysis_section/overview_tab/problems_section/problem_explanation_section/criteria_section/criteria_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-02T04:00:10Z",
+      "side": 1,
+      "message": "ran eslint",
+      "parentUuid": "29bc4fbc_7606417c",
+      "range": {
+        "startLine": 81,
+        "startChar": 9,
+        "endLine": 81,
+        "endChar": 12
+      },
+      "revId": "c1ce98ab6b0a4ce7ca0c82a98f6c3866caac912b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
