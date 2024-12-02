@@ -91,6 +91,29 @@
       },
       "revId": "eb9d38af4b3a37166b562bbf21d82eb24be649af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a4f40ad_3361101f",
+        "filename": "milo/ui/src/fleet/components/data_table/data_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2024-12-02T09:22:14Z",
+      "side": 1,
+      "message": "do we support numbers? I thought we stringify all the data for now",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 35
+      },
+      "revId": "eb9d38af4b3a37166b562bbf21d82eb24be649af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
