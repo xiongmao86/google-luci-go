@@ -492,12 +492,16 @@ export function GroupsForm({ name, refetchList }: GroupsFormProps) {
                     submitValues={() => submitField('nested')}
                   />
                   <div>
-                    {successEditedGroup &&
-                      <Alert severity="success">Group updated</Alert>
-                    }
-                    {errorMessage &&
-                      <Alert severity="error">{errorMessage}</Alert>
-                    }
+                    {successEditedGroup && (
+                      <Alert severity="success" sx={{ mt: 1.5 }}>
+                        Group updated
+                      </Alert>
+                    )}
+                    {errorMessage && (
+                      <Alert severity="error" sx={{ mt: 1.5 }}>
+                        {errorMessage}
+                      </Alert>
+                    )}
                   </div>
                   {isUpdating && <CircularProgress></CircularProgress>}
                   {name !== 'administrators' && (
