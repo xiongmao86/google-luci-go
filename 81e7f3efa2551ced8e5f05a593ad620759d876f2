@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "81e7f3efa2551ced8e5f05a593ad620759d876f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "403489bd_5565c2d3",
+        "filename": "swarming/server/cfg/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-02T21:06:18Z",
+      "side": 1,
+      "message": "considering `pools` is used only twice now, it is fine to just use `poolsCfg.Pools` in its place",
+      "range": {
+        "startLine": 638,
+        "startChar": 1,
+        "endLine": 638,
+        "endChar": 24
+      },
+      "revId": "81e7f3efa2551ced8e5f05a593ad620759d876f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d127f7fd_fdcc4d4a",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-02T21:06:18Z",
+      "side": 1,
+      "message": "this doesn\u0027t need to be publicly exported (nor any of its fields)",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 10
+      },
+      "revId": "81e7f3efa2551ced8e5f05a593ad620759d876f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
