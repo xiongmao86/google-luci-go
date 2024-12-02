@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "486b24ad_e24787cc",
+        "filename": "milo/ui/src/common/feature_flags/context.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-02T04:40:25Z",
+      "side": 1,
+      "message": "does `useLocalStorage` sync updates for multiple components?\n\nCan we add a test case for this? (if there\u0027s not one already).",
+      "range": {
+        "startLine": 158,
+        "startChar": 36,
+        "endLine": 158,
+        "endChar": 51
+      },
+      "revId": "0ebc9254d2592a13a12a519f73f603d90fb60df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "705cc0c0_975ed4b1",
+        "filename": "milo/ui/src/common/feature_flags/provider.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-02T04:40:25Z",
+      "side": 1,
+      "message": "I think this can lead to performance problems.\n\n1. Each component instance that uses a feature flag re-renders when the feature flag context updates.\n2. Each component instance that uses a feature flag triggers a feature flag context updates themselves.\n\nIf we render a list of components, adding/removing a component to that list will lead to all components being rerendered.",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "0ebc9254d2592a13a12a519f73f603d90fb60df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15476719_bcdf1117",
+        "filename": "milo/ui/src/common/feature_flags/provider.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-02T04:40:25Z",
+      "side": 1,
+      "message": "You can avoid type coercion by\n* moving L36 to L34,\n* check the return type in an `if` statement\n* if the return type is undefined, assign a default value to the variable and to the key in the map.",
+      "range": {
+        "startLine": 40,
+        "startChar": 28,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "0ebc9254d2592a13a12a519f73f603d90fb60df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca54908_965f7ffe",
+        "filename": "milo/ui/src/common/layouts/app_bar/available_flags/available_flags.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-02T04:40:25Z",
+      "side": 1,
+      "message": "why do we need to use `useMemo` here?",
+      "range": {
+        "startLine": 41,
+        "startChar": 21,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "0ebc9254d2592a13a12a519f73f603d90fb60df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
