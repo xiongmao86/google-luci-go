@@ -18,14 +18,15 @@ import { useQuery } from '@tanstack/react-query';
 import { Link as RouterLink } from 'react-router-dom';
 
 import { BUILD_STATUS_CLASS_MAP } from '@/build/constants';
-import { useBatchedBuildsClient } from '@/build/hooks/prpc_clients';
 import { SpecifiedStatus } from '@/build/types';
+import { usePrpcServiceClient } from '@/common/hooks/prpc_query';
 import { getBuildURLPathFromBuildId } from '@/common/tools/url_utils';
 import { BuilderID } from '@/proto/go.chromium.org/luci/buildbucket/proto/builder_common.pb';
-import { SearchBuildsRequest } from '@/proto/go.chromium.org/luci/buildbucket/proto/builds_service.pb';
+import {
+  BuildsClientImpl,
+  SearchBuildsRequest,
+} from '@/proto/go.chromium.org/luci/buildbucket/proto/builds_service.pb';
 import { Status } from '@/proto/go.chromium.org/luci/buildbucket/proto/common.pb';
-
-import { useMaxBatchSize, useNumOfBuilds } from './context';
 
 const SEARCH_BUILD_FIELD_MASK = Object.freeze(['status', 'id']);
 
@@ -77,9 +78,11 @@ export interface RecentBuildsProps {
 }
 
 export function RecentBuilds({ builder }: RecentBuildsProps) {
-  const numOfBuilds = useNumOfBuilds();
-  const maxBatchSize = useMaxBatchSize();
-  const client = useBatchedBuildsClient(maxBatchSize);
+  const client = usePrpcServiceClient({
+    host: SETTINGS.buildbucket.host,
+    ClientImpl: BuildsClientImpl,
+  });
+
   const { data, isLoading, error, isError } = useQuery(
     client.SearchBuilds.query(
       SearchBuildsRequest.fromPartial({
@@ -91,7 +94,7 @@ export function RecentBuilds({ builder }: RecentBuildsProps) {
         mask: {
           fields: SEARCH_BUILD_FIELD_MASK,
         },
-        pageSize: numOfBuilds,
+        pageSize: 10,
       }),
     ),
   );
@@ -107,9 +110,7 @@ export function RecentBuilds({ builder }: RecentBuildsProps) {
     <Container
       css={{
         // Ensure the first cell has enough space to render the label.
-        gridTemplateColumns: `minmax(auto, 1fr) repeat(${
-          numOfBuilds - 1
-        }, 1fr)`,
+        gridTemplateColumns: `minmax(auto, 1fr) repeat(${10 - 1}, 1fr)`,
       }}
     >
       {data.builds.map((build) => {
