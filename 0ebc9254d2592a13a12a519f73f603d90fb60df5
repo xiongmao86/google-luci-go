@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49a3c06e_9a80df30",
+        "filename": "milo/ui/src/common/feature_flags/context.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-02T04:46:03Z",
+      "side": 1,
+      "message": "you can split the creation of a feature flag config and the use of it into two function calls. Then the caller no longer needs to be careful with this.\n\nThe worst thing will happen in case of a duplicated namespace+name combination is just that the overridden value will be shared.\n\nThat can also help you simplified the code a bit.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 68
+      },
+      "revId": "0ebc9254d2592a13a12a519f73f603d90fb60df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "486b24ad_e24787cc",
         "filename": "milo/ui/src/common/feature_flags/context.ts",
         "patchSetId": 5
