@@ -16,6 +16,24 @@
       "message": "nit: can remove",
       "revId": "c19f7f536816ddd7c3950afe8e05ff7965013a0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1262dbed_92ebac98",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/add_filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-12-02T14:47:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6602f9ea_66c03dff",
+      "revId": "c19f7f536816ddd7c3950afe8e05ff7965013a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
