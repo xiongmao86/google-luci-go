@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f55e729_d339c9c3",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/summary_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-02T02:45:38Z",
+      "side": 1,
+      "message": "@mwarton@google.com Had to patch this to unblock the build.\nPlease fix them later.",
+      "range": {
+        "startLine": 132,
+        "startChar": 10,
+        "endLine": 133,
+        "endChar": 28
+      },
+      "revId": "3ffcf7bf258df873c09e53648c8b0e788f3456af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
