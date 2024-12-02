@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "126e7a1f_1786c3fb",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-02T21:33:50Z",
+      "side": 1,
+      "message": "I\u0027m using getters because TaskTemplateDeployment and TaskTemplateDeploymentInline are [oneofs](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/swarming/proto/config/pools.proto;l\u003d88;drc\u003dd207e306daf758be19ef363310b444d32d89ec05).",
+      "parentUuid": "32a74b3d_323d7514",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "869d9f1199bcc2e9c28b29ed84fd0cbb527261ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c393cfeb_1946cc00",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16571b0a_0b1caaa0",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-02T21:33:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c393cfeb_1946cc00",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 11
+      },
+      "revId": "869d9f1199bcc2e9c28b29ed84fd0cbb527261ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "118ab514_3b092055",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-12-02T21:01:16Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 27
+      },
+      "revId": "869d9f1199bcc2e9c28b29ed84fd0cbb527261ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7947781_9efc94d1",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-02T21:33:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "118ab514_3b092055",
       "range": {
         "startLine": 201,
         "startChar": 1,
