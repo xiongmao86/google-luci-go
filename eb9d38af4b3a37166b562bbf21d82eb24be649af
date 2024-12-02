@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6364f3be_3c9a72b4",
+        "filename": "milo/ui/src/fleet/components/data_table/data_table.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-12-02T09:13:00Z",
+      "side": 1,
+      "message": "nit: can delete",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "eb9d38af4b3a37166b562bbf21d82eb24be649af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e8e07ae_419c16e6",
+        "filename": "milo/ui/src/fleet/components/data_table/data_table.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-12-02T09:13:00Z",
+      "side": 1,
+      "message": "nit: can delete",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "eb9d38af4b3a37166b562bbf21d82eb24be649af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f2e4ba6_a7dafd9d",
+        "filename": "milo/ui/src/fleet/components/data_table/data_table.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-12-02T09:13:00Z",
+      "side": 1,
+      "message": "Nit: you could use `getBy*` instead of `findBy*` + `await` more [info here](https://testing-library.com/docs/react-testing-library/cheatsheet/#queries), here and in the rest of the tests",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 0
+      },
+      "revId": "eb9d38af4b3a37166b562bbf21d82eb24be649af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddab933a_e787921e",
+        "filename": "milo/ui/src/fleet/components/data_table/data_table.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-12-02T09:13:00Z",
+      "side": 1,
+      "message": "Could you write this test already and use `test.skip` for now?",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 0
+      },
+      "revId": "eb9d38af4b3a37166b562bbf21d82eb24be649af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
