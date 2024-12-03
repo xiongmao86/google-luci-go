@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a50effd_daf9e650",
+        "filename": "milo/ui/src/common/feature_flags/context.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-03T00:46:01Z",
+      "side": 1,
+      "message": "if you centralize the instance creations you can also build that centralized page, as you are just using the same instances",
+      "parentUuid": "c91704ac_d8ec165c",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 68
+      },
+      "revId": "0ebc9254d2592a13a12a519f73f603d90fb60df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "486b24ad_e24787cc",
