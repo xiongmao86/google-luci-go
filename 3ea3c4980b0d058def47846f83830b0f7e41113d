@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae6e7262_e0fc77c9",
+        "filename": "auth_service/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-03T04:21:10Z",
+      "side": 1,
+      "message": "No \"modern\" code (code that uses `-auth-service-host` flag) is actually subscribing to PubSub. Only GAEv1 Go code does. All other code just polls GCS every ~30s or so:\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/server/server.go#2540 (it polls the small latest.json file, not the big file with all the stuff https://chromium.googlesource.com/infra/luci/luci-go/+/04fcbae6bf37/server/auth/authdb/dump/dump.go#105)\n\n(This has worked fine so far, but has its scalability concerns...)\n\nThis logic is absolutely the same for GKE and GAE code paths. Only GAEv1 is special (and deprecated). Once GAEv1 is gone, we can consider getting rid of PubSub.",
+      "range": {
+        "startLine": 199,
+        "startChar": 9,
+        "endLine": 199,
+        "endChar": 46
+      },
+      "revId": "3ea3c4980b0d058def47846f83830b0f7e41113d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
