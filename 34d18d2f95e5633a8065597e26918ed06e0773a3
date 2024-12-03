@@ -16,6 +16,98 @@
       "message": "PTAL",
       "revId": "34d18d2f95e5633a8065597e26918ed06e0773a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c08df41_90d1dddd",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-03T22:14:26Z",
+      "side": 1,
+      "message": "what is pID?",
+      "range": {
+        "startLine": 767,
+        "startChar": 38,
+        "endLine": 767,
+        "endChar": 41
+      },
+      "revId": "34d18d2f95e5633a8065597e26918ed06e0773a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "978461bc_a9d07e77",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-03T22:14:26Z",
+      "side": 1,
+      "message": "Was it already validated to be correct?",
+      "range": {
+        "startLine": 783,
+        "startChar": 2,
+        "endLine": 783,
+        "endChar": 36
+      },
+      "revId": "34d18d2f95e5633a8065597e26918ed06e0773a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f3f3987_dc0d9594",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-03T22:14:26Z",
+      "side": 1,
+      "message": "Existence of Swarming task IDs is not a secret (because they are predictable already, because they are based on a timestamp). For example, GetResult RPC already returns NotFound if there\u0027s no such task.\n\nSo this can also return more detailed NotFound error with the message \"no such parent task %q\" or something like that.",
+      "range": {
+        "startLine": 790,
+        "startChar": 9,
+        "endLine": 790,
+        "endChar": 25
+      },
+      "revId": "34d18d2f95e5633a8065597e26918ed06e0773a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a625ce_87d3cb0e",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-03T22:14:26Z",
+      "side": 1,
+      "message": "FailedPrecondition probably fits a little bit better (InvalidArgument means the error is there regardless of the runtime state of the system, but FailedPrecondition may start happening for previously working requests, if some state changed)",
+      "range": {
+        "startLine": 806,
+        "startChar": 9,
+        "endLine": 806,
+        "endChar": 24
+      },
+      "revId": "34d18d2f95e5633a8065597e26918ed06e0773a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
