@@ -22,6 +22,30 @@
       },
       "revId": "3ea3c4980b0d058def47846f83830b0f7e41113d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28d9959_a168fc93",
+        "filename": "auth_service/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-12-03T04:23:26Z",
+      "side": 1,
+      "message": "Thanks Vadim! I will update the docs about this.",
+      "parentUuid": "ae6e7262_e0fc77c9",
+      "range": {
+        "startLine": 199,
+        "startChar": 9,
+        "endLine": 199,
+        "endChar": 46
+      },
+      "revId": "3ea3c4980b0d058def47846f83830b0f7e41113d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
