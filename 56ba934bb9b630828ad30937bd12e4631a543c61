@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1305b49a_f94c65d3",
+        "filename": "milo/ui/src/common/feature_flags/context.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-03T00:55:48Z",
+      "side": 1,
+      "message": "Could you also add a test case where\n\n1. ComponentA using a feature flag mounts.\n2. ComponentB using the same feature flag mounts.\n3. ComponentA unmounts.\n4. Update the override status for the feature flag.\n\nIn the above flow, during step 4 we will call a setter on a component that no longer exists.\n\nThis does not work with regular react setState from `useState`, but I\u0027m not sure if it works with `useLocalStorage`.\nEven if it works, It\u0027s probably a good idea to have a test case to protect against breakages caused by dependency upgrades.",
+      "range": {
+        "startLine": 210,
+        "startChar": 6,
+        "endLine": 210,
+        "endChar": 34
+      },
+      "revId": "56ba934bb9b630828ad30937bd12e4631a543c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

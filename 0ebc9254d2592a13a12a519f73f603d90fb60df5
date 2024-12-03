@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b2a3c4_d0be7508",
+        "filename": "milo/ui/src/common/feature_flags/context.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-03T00:55:48Z",
+      "side": 1,
+      "message": "I think we are probably not on the same page here.\nLet\u0027s chat more offline.\nIn either case, that\u0027s not very important for this particular CL.",
+      "parentUuid": "0a50effd_daf9e650",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 68
+      },
+      "revId": "0ebc9254d2592a13a12a519f73f603d90fb60df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "486b24ad_e24787cc",
@@ -228,6 +252,30 @@
       "side": 1,
       "message": "yes, it will not have good performacne in case of lists were each component in the list checks the flag, a better approach of users of this hook is to fetch the flag status in the parent component then pass it to child components, instead of each of them evaluating it separately.\nI will document this behaviour.",
       "parentUuid": "705cc0c0_975ed4b1",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "0ebc9254d2592a13a12a519f73f603d90fb60df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b34f88f8_ef16eaf8",
+        "filename": "milo/ui/src/common/feature_flags/provider.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-03T00:55:48Z",
+      "side": 1,
+      "message": "I think we can do better than that.\nLet\u0027s address this in a follow up CL.",
+      "parentUuid": "529f6bae_83cd7a16",
       "range": {
         "startLine": 32,
         "startChar": 8,
