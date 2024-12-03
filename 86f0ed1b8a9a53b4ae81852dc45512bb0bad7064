@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t this be a NonCumulativeDistribution? At each heartbeat I think we want to report a snapshot of all pending builds. That means that at the next heartbeat, we may have less pending builds than our previous heartbeat. This, I believe, would not be possible with CumulativeDistributions: go/monarch-distributions",
       "revId": "86f0ed1b8a9a53b4ae81852dc45512bb0bad7064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6796aa50_fac4fcd8",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-12-03T00:51:49Z",
+      "side": 1,
+      "message": "Thanks for catching this, Gary. Yes. This has to be a NonCumulativeDistribution. Each sample is the build age, and the age value can decrease in the next flush. Then, Monarch wouldn\u0027t be happy.",
+      "parentUuid": "2100b4be_1807a52a",
+      "revId": "86f0ed1b8a9a53b4ae81852dc45512bb0bad7064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
