@@ -16,6 +16,24 @@
       "message": "Are we going to delete this code/directory? If so, should we link to the current rcl instead of HEAD?",
       "revId": "261bcee313710e2fdb7ca62b727930b42ab662c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1caaa69_82ffaece",
+        "filename": "auth_service/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-12-03T00:26:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d21485c_9a82dda4",
+      "revId": "261bcee313710e2fdb7ca62b727930b42ab662c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
