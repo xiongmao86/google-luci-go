@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "a1735facc83887f2250e897346dc78e02b83321e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c15f1132_b6f35432",
+        "filename": "config/validation/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-03T21:42:10Z",
+      "side": 1,
+      "message": "\"returns true\"",
+      "range": {
+        "startLine": 185,
+        "startChar": 20,
+        "endLine": 185,
+        "endChar": 27
+      },
+      "revId": "a1735facc83887f2250e897346dc78e02b83321e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea2ea46_40fa2cb1",
+        "filename": "config/validation/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-03T21:42:10Z",
+      "side": 1,
+      "message": "\"returns true\"",
+      "range": {
+        "startLine": 200,
+        "startChar": 22,
+        "endLine": 200,
+        "endChar": 29
+      },
+      "revId": "a1735facc83887f2250e897346dc78e02b83321e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
