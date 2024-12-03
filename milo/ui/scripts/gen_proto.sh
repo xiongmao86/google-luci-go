@@ -21,8 +21,11 @@ die() {
 cd -- "$(dirname "$0")" || die 'cannot chdir'
 [ -f gen_proto.sh ] || die 'failed to find own directory'
 
-rm -rf ../src/proto
-mkdir ../src/proto
+# Only delete generated bindings. Leave other files (e.g. OWNERS) in place.
+find ../src/proto -name "*.pb.ts" -type f -delete
+find ../src/proto -type d -empty -delete
+mkdir -p ../src/proto
+
 cd ../../../../..
 [ -d ./go.chromium.org ] || die 'no chromium.org directory'
 [ -d ./infra ] || die 'no infra directory'
