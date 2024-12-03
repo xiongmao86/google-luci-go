@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f47b67f_7220a81f",
+        "filename": "milo/ui/src/common/feature_flags/context.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-03T00:11:56Z",
+      "side": 1,
+      "message": "If you use a function to create that object, you can then\n1. force that object to be only created via that function\n2. use the object itself as a key, similar to `createContext`.\n\nThen namespace + name really just become the key where you store your override value. You can either\n1. Allow the same namespace + name combination to be reused.\n2. or, keep track of all the registered `namespace + name` in a global state, warn/throw error when there\u0027s a duplicated one.\n\nOption 2 will also let you build a page where you can configure all feature flags, whether there are currently in use or not.",
+      "parentUuid": "4a1a5917_87dd4bd9",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 68
+      },
+      "revId": "0ebc9254d2592a13a12a519f73f603d90fb60df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "486b24ad_e24787cc",
         "filename": "milo/ui/src/common/feature_flags/context.ts",
         "patchSetId": 5
@@ -250,6 +274,30 @@
       "side": 1,
       "message": "when I did not do this I have a loop in the flag while extracting the values from the map, this just ensures that the flag values are only update when the available flags list updates.",
       "parentUuid": "fca54908_965f7ffe",
+      "range": {
+        "startLine": 41,
+        "startChar": 21,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "0ebc9254d2592a13a12a519f73f603d90fb60df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d583370c_5cfdfcaf",
+        "filename": "milo/ui/src/common/layouts/app_bar/available_flags/available_flags.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-03T00:11:56Z",
+      "side": 1,
+      "message": "Sorry I don\u0027t quite get it.\n\nThe `useMemo` here is just caching the value of `availableFlags.values()`. That\u0027s not very important to cache and whether it has a stable reference or not does not seem to matter either.",
+      "parentUuid": "c0d66049_31543613",
       "range": {
         "startLine": 41,
         "startChar": 21,
