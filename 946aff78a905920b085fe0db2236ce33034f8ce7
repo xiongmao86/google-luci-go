@@ -16,6 +16,24 @@
       "message": "Nit: For my context, would it be possible to include more information in this CL description about why this change is needed? ie: are we able to call the fleet console backend without this change?",
       "revId": "946aff78a905920b085fe0db2236ce33034f8ce7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4740df5_783160e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-12-03T17:27:31Z",
+      "side": 1,
+      "message": "Sure, sorry I guess should have done it before. This is mainly for getting rid of the hardcoded host and to be able to use different host per environment.",
+      "parentUuid": "d982afab_76f95b9c",
+      "revId": "946aff78a905920b085fe0db2236ce33034f8ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
