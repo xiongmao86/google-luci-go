@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d678d30f_82e2e6fe",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-03T01:19:51Z",
+      "side": 1,
+      "message": "This looks unintentional.",
+      "range": {
+        "startLine": 7,
+        "startChar": 2,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "903e977d32e72943dedcb61fb580fb66c755e017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "886212e2_db66ea25",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-03T01:19:51Z",
+      "side": 1,
+      "message": "This looks wrong. \"Finalize()\" implies this is the final call in the ctx\u0027s lifecycle, i.e. calling other methods after calling Finalize may not work. It may work now, but relying on it would be incorrect.\n\nEither track the error in this code separately or add a new method to validation.Context like \"HasPendingErrors\" and \"HasPendingWarnings\"",
+      "range": {
+        "startLine": 105,
+        "startChar": 18,
+        "endLine": 105,
+        "endChar": 39
+      },
+      "revId": "903e977d32e72943dedcb61fb580fb66c755e017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1300bbc9_ef4bad27",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-03T01:19:51Z",
+      "side": 1,
+      "message": "MultiError is just []error, no need to do anything fancy with it if you just want to look at the errors inside.",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 2
+      },
+      "revId": "903e977d32e72943dedcb61fb580fb66c755e017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63308e87_2d0e43c7",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-03T01:19:51Z",
+      "side": 1,
+      "message": "It would be nice to visit this map in deterministic order to get deterministic validation errors",
+      "range": {
+        "startLine": 116,
+        "startChar": 19,
+        "endLine": 116,
+        "endChar": 33
+      },
+      "revId": "903e977d32e72943dedcb61fb580fb66c755e017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f9c8260_3404e6c4",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-03T01:19:51Z",
+      "side": 1,
+      "message": "This is unnecessary indirection: just iterator over `cfg.TaskTemplate` again and use tmp.Name",
+      "range": {
+        "startLine": 273,
+        "startChar": 1,
+        "endLine": 273,
+        "endChar": 46
+      },
+      "revId": "903e977d32e72943dedcb61fb580fb66c755e017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f55581_6b62cd8e",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-03T01:19:51Z",
+      "side": 1,
+      "message": "nit: cycle",
+      "range": {
+        "startLine": 307,
+        "startChar": 44,
+        "endLine": 307,
+        "endChar": 50
+      },
+      "revId": "903e977d32e72943dedcb61fb580fb66c755e017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ab8ebd_d2c50f9a",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-03T01:19:51Z",
+      "side": 1,
+      "message": "This looks like python\u0027s implementation, except more spread out. To be honest, I don\u0027t like it very much, it looks more complicated than necessary to me (as evidenced by this code which I gave up reviewing in detail).\n\nIn particular I don\u0027t like how \"Include\" is both the original information from the config and also some runtime state.\n\nI\u0027m inviting you to consider an alternative implementation. Let\u0027s treat this inclusion stuff as a proper directed acyclic graph. Then there are well-known, recognazible and simple algorithms to check for cycles and to build a transitive closure of a node (i.e. all task templates transitively included by some given task template, in order of \"how deep\" they are included).\n\nThis can be implemented as a completely standalone function that doesn\u0027t mutate any of pb.TaskTemplate:\n\n```\ntype inclusionGraph struct {\n  nodes map[string]*configpb.TaskTemplate\n}\n\n// newInclusionGraph builds the graph, checking there are no duplicate\n// nodes and no dangling edges.\nfunc newInclusionGraph(nodes []*configpb.TaskTemplate) (*inclusionGraph, error) {\n  ...\n}\n\n// includes returns all task templates transitively included by \n// `root` in order of their inclusion \"deepness\". The returned list\n// always starts with `root` itself. Leaf templates (templates that \n// don\u0027t have any inclusions) are last.\n//\n// Returns an error if this part of the graph has a cycle or `root`\n// is an unknown node.\nfunc (g *inclusionGraph) includes(root string) ([]string, error) {\n  // This is mostly visit(...) from https://en.wikipedia.org/wiki/Topological_sorting#Depth-first_search using tmp.Include as edges.\n}\n```\n\nOnce we have that, we just need to use flattenTaskTemplate to merge the result together (into a new TaskTemplate, no need to mutate protos given to use from elsewhere).\n\nI think resolveTemplate kind of does that, but it also does other things along the way, in particular mutating Include in-place, which makes my head hurt when I try to figure out what happens when templates are reused (its probably fine, but the code is convoluted). Python code has the same problem.\n\nWhat I propose will probably be slightly more code, but I believe it will be easier to read and maintain, since it splits the problem into two completely independent steps, one of which is a well-known algorithm. These steps can also be unit-tested independently more easily.\n\nIt will also support \"diamond graphs\" correctly:\n\n```\n      A\n     / \\\n    B   C\n    \\  /\n      D \n```",
+      "range": {
+        "startLine": 333,
+        "startChar": 5,
+        "endLine": 333,
+        "endChar": 22
+      },
+      "revId": "903e977d32e72943dedcb61fb580fb66c755e017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
