@@ -22,6 +22,30 @@
       },
       "revId": "067cddc5a25c4b14dbc3986d21e9686ff9ddfe31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aff231fd_b613e253",
+        "filename": "milo/ui/src/proto/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-03T22:59:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "734f332a_7dd84e60",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "067cddc5a25c4b14dbc3986d21e9686ff9ddfe31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
