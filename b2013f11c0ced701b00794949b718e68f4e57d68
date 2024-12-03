@@ -45,6 +45,54 @@
       },
       "revId": "b2013f11c0ced701b00794949b718e68f4e57d68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52451915_6405afaf",
+        "filename": "auth_service/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-12-03T00:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "333ee35f_e26c4a4c",
+      "range": {
+        "startLine": 184,
+        "startChar": 34,
+        "endLine": 184,
+        "endChar": 35
+      },
+      "revId": "b2013f11c0ced701b00794949b718e68f4e57d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f01852fe_4cc5fa3d",
+        "filename": "auth_service/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-12-03T00:29:03Z",
+      "side": 1,
+      "message": "Done - rewrote both sections and added headers.",
+      "parentUuid": "d374a81d_179737ea",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 35
+      },
+      "revId": "b2013f11c0ced701b00794949b718e68f4e57d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
