@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b0036dc_32fa643d",
+        "filename": "milo/ui/src/common/layouts/app_bar/available_flags/available_flags.test.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-03T04:48:35Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 9
+      },
+      "revId": "a93495b4be4eebe96292b3b0a4d474b63f19b180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fefe29d_35b00be0",
+        "filename": "milo/ui/src/common/layouts/app_bar/available_flags/available_flags.test.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-03T04:48:35Z",
+      "side": 1,
+      "message": "I don\u0027t think this statement does anything.\nYou haven\u0027t called the function yet.",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 7
+      },
+      "revId": "a93495b4be4eebe96292b3b0a4d474b63f19b180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
