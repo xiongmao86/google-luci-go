@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c91704ac_d8ec165c",
+        "filename": "milo/ui/src/common/feature_flags/context.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-03T00:44:46Z",
+      "side": 1,
+      "message": "you can do the same here, you can use the instance of the featureflagconfig as a key. The thing is people can still create the same flag twice.\n\nThis is a limitation of this feature flags implementation in any case and I am not sure the added complexity will really have a significant impact on that.",
+      "parentUuid": "9f47b67f_7220a81f",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 68
+      },
+      "revId": "0ebc9254d2592a13a12a519f73f603d90fb60df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "486b24ad_e24787cc",
         "filename": "milo/ui/src/common/feature_flags/context.ts",
         "patchSetId": 5
@@ -298,6 +322,30 @@
       "side": 1,
       "message": "Sorry I don\u0027t quite get it.\n\nThe `useMemo` here is just caching the value of `availableFlags.values()`. That\u0027s not very important to cache and whether it has a stable reference or not does not seem to matter either.",
       "parentUuid": "c0d66049_31543613",
+      "range": {
+        "startLine": 41,
+        "startChar": 21,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "0ebc9254d2592a13a12a519f73f603d90fb60df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1246af2d_49a6ec43",
+        "filename": "milo/ui/src/common/layouts/app_bar/available_flags/available_flags.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-03T00:44:46Z",
+      "side": 1,
+      "message": "I removed it",
+      "parentUuid": "d583370c_5cfdfcaf",
       "range": {
         "startLine": 41,
         "startChar": 21,
