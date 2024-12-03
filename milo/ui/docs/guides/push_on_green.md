@@ -1,5 +1,7 @@
 # Push-on-Green
 
+Self link: [go/luci-ui-push-on-green](http://go/luci-ui-push-on-green)
+
  * Design Doc: [go/luci-ui-push-on-green-mvp-dd](http://go/luci-ui-push-on-green-mvp-dd).
  * [luci-ui-promoter recipe](https://chromium.googlesource.com/infra/infra/+/main/recipes/recipes/luci_ui_promoter.py).
  * [luci-ui-promoter configuration](https://chrome-internal.googlesource.com/infra/infra_internal/+/main/infra/config/subprojects/luci_ui.star).
