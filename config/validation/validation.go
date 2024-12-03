@@ -173,6 +173,20 @@ func (v *Context) Error(err error) {
 	v.record(Blocking, err)
 }
 
+func (v *Context) hasErrors(severity Severity) bool {
+	for _, err := range v.errors {
+		if sev, ok := SeverityTag.In(err); ok && sev == severity {
+			return true
+		}
+	}
+	return false
+}
+
+// HasPendingErrors returns if there's any pending validation errors.
+func (v *Context) HasPendingErrors() bool {
+	return v.hasErrors(Blocking)
+}
+
 // Warningf records the given format string and args as a validation warning.
 func (v *Context) Warningf(format string, args ...any) {
 	v.record(Warning, errors.Reason(format, args...).Err())
@@ -181,6 +195,11 @@ func (v *Context) Warningf(format string, args ...any) {
 // Warning records the given error as a validation warning.
 func (v *Context) Warning(err error) {
 	v.record(Warning, err)
+}
+
+// HasPendingWarnings returns if there's any pending validation warnings.
+func (v *Context) HasPendingWarnings() bool {
+	return v.hasErrors(Warning)
 }
 
 func (v *Context) record(severity Severity, err error) {
