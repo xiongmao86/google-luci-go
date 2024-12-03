@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa353cae_949fc023",
+        "filename": "auth_service/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-12-03T04:48:26Z",
+      "side": 1,
+      "message": "Corrected in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6064620.",
+      "parentUuid": "e28d9959_a168fc93",
+      "range": {
+        "startLine": 199,
+        "startChar": 9,
+        "endLine": 199,
+        "endChar": 46
+      },
+      "revId": "3ea3c4980b0d058def47846f83830b0f7e41113d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20703d35_83ef51d0",
@@ -61,6 +85,30 @@
       "writtenOn": "2024-12-03T04:31:59Z",
       "side": 1,
       "message": "The big difference here is that the service then stores the copy of AuthDB into its own local datastore. And updates this local copy whenever it receives a PubSub message. Then individual processes poll this local datastore every 30s or so.\n\nIn 100% of cases the \"local datastore\" is actually a Cloud Datastore instance. So in practice such services poll a cloud service every 30s sec or so.\n\nIn the modern scheme, individual processes just directly poll Cloud Storage owned by chrome-infra-auth, skipping all this copying and pubsub phase. That way there are fewer dependencies and hops.\n\nNote that Cloud PubSub doesn\u0027t do \"fan out\", e.g. If a service runs 100 replicas (and especially if number of replicas is dynamic), there\u0027s no easy way to make them all receive the pubsub message. If they listen to a single subscription, the message will go only to one replica. And managing subscriptions dynamically is quite hard and it hits various quotas (since subscriptions are stateful and need to be created and deleted dynamically). That\u0027s the reason we end up polling in both cases. To avoid this complexity.\n\nThis can be optimized in the future by using something more local (e.g. Redis pubsub for GAE, or a dedicated DaemonSet with AuthDB for kubernetes). This will add more dependencies and complexity though.",
+      "range": {
+        "startLine": 271,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 70
+      },
+      "revId": "3ea3c4980b0d058def47846f83830b0f7e41113d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69ac23fd_ab18a281",
+        "filename": "auth_service/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-12-03T04:48:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "20703d35_83ef51d0",
       "range": {
         "startLine": 271,
         "startChar": 2,
