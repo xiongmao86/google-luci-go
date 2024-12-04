@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0d5e588_db18c3a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2024-12-04T16:51:34Z",
+      "side": 1,
+      "message": "Indeed Haiyang added the ExtendedProperties in https://crrev.com/c/5235585 or https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/internal/invocations/read.go;drc\u003dc12179fbe9b0db3a1dc4c42b88da634f6ad92ec5;l\u003d87.\n\nRemoving it would be trivial, but @hypan@google.com, I think we do not rely on the ReadBatch and it should be safe to remove it from the regular read operations.",
+      "parentUuid": "d3167cbc_69d59831",
+      "revId": "6002514b2c4c8b5effd2397d84095844da7a4cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06c9cbf1_12590a28",
         "filename": "resultdb/pbutil/invocation.go",
         "patchSetId": 1
@@ -144,6 +162,30 @@
       "side": 1,
       "message": "Unresolve",
       "parentUuid": "f73f5022_315db83d",
+      "range": {
+        "startLine": 35,
+        "startChar": 51,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "6002514b2c4c8b5effd2397d84095844da7a4cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce3ddf26_826391cf",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2024-12-04T16:51:34Z",
+      "side": 1,
+      "message": "Ah, OK.",
+      "parentUuid": "f9de9c29_6a5b627c",
       "range": {
         "startLine": 35,
         "startChar": 51,
