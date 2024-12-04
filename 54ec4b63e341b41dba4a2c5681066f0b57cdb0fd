@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16e317d_765a63a6",
+        "filename": "build/gae/auth-service.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-12-04T05:47:33Z",
+      "side": 1,
+      "message": "FYI - on LUCI Test services, we manage our task queues via terraform because GAE auto deploy restarts spaused task queues on deploy which interferes with oncall response.",
+      "revId": "54ec4b63e341b41dba4a2c5681066f0b57cdb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
