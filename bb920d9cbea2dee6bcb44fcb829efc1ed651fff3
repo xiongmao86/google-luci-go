@@ -16,6 +16,24 @@
       "message": "LGTM, appreciate that the CL looks like it has solid test coverage. 😄",
       "revId": "bb920d9cbea2dee6bcb44fcb829efc1ed651fff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af88960_a0f44d90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-12-04T19:34:14Z",
+      "side": 1,
+      "message": "Thanks 😊",
+      "parentUuid": "491d2eb5_70e41a41",
+      "revId": "bb920d9cbea2dee6bcb44fcb829efc1ed651fff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
