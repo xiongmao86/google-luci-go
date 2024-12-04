@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5dad7053_f68cf31b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-12-04T20:02:56Z",
+      "side": 1,
+      "message": "Zijie and I had an offline chat about the refactoring, and here is what we come up with:\n1. We extract all the extened properties related code out from the `readMulti` method and put them into a new public method named `ReadExtenedProperties`. So `Read` and `ReadBatch` will not return ExtenedProperties.\n2. In the bq export code, we call both `Read` and `ReadExtenedProperties` and export the combined results to bq.\n\nIn this way, the bqexport will query spanner two times. But we think it is better  and cleaner than updating `readMulti` to optionally read extened properties.\n\n@meiring@google.com, WDYT?",
+      "parentUuid": "add0704c_6191dfd7",
+      "revId": "6002514b2c4c8b5effd2397d84095844da7a4cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06c9cbf1_12590a28",
         "filename": "resultdb/pbutil/invocation.go",
         "patchSetId": 1
