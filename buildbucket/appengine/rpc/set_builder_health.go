@@ -45,6 +45,9 @@ type SetBuilderHealthChecker struct{}
 var _ protowalk.FieldProcessor = (*SetBuilderHealthChecker)(nil)
 
 func (*SetBuilderHealthChecker) Process(field protoreflect.FieldDescriptor, msg protoreflect.Message) (data protowalk.ResultData, applied bool) {
+	if field.IsRepeated() {
+		panic("repeated field")
+	}
 	return protowalk.ResultData{Message: "required", IsErr: true}, true
 }
 
@@ -57,6 +60,8 @@ func init() {
 					return protowalk.ProcessIfUnset
 				}
 			}
+		} else {
+			panic("field options is nil")
 		}
 		return protowalk.ProcessNever
 	})
@@ -64,6 +69,9 @@ func init() {
 
 // createErrorResponse creates an errored response entry based on the error and code.
 func createErrorResponse(err error, code codes.Code) *pb.SetBuilderHealthResponse_Response {
+	if err == nil {
+		panic("err is nil")
+	}
 	return &pb.SetBuilderHealthResponse_Response{
 		Response: &pb.SetBuilderHealthResponse_Response_Error{
 			Error: &status.Status{
