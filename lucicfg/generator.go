@@ -25,6 +25,9 @@ import (
 	"context"
 	"fmt"
 	"io/fs"
+	"maps"
+	"os"
+	"path/filepath"
 	"sort"
 
 	"go.starlark.net/lib/json"
@@ -34,6 +37,7 @@ import (
 	"go.chromium.org/luci/starlark/interpreter"
 	"go.chromium.org/luci/starlark/starlarkproto"
 
+	"go.chromium.org/luci/lucicfg/constellation"
 	embedded "go.chromium.org/luci/lucicfg/starlark"
 )
 
@@ -106,6 +110,23 @@ func Generate(ctx context.Context, in Inputs) (*State, error) {
 	// manipulate 'state' by getting it through the context.
 	pkgs := embeddedPackages()
 	pkgs[interpreter.MainPkg] = in.Code
+
+	// If there is any lucicfg.requirements file in parent directories, consider
+	// the entry script as part of the constellation. Load dependencies defined in
+	// the lucicfg.requirements.
+	for base := in.Entry; base != ""; base = filepath.Dir(base) {
+		r := filepath.Join(base, constellation.LucicfgRequirements)
+		if _, err := os.Stat(r); err == nil {
+			deps := constellation.Requirements{
+				Fetcher: constellation.GeneralFetcher,
+			}
+			if err := deps.Load(ctx, &constellation.Constellation{RequirementsFile: r}); err != nil {
+				return nil, state.err(err)
+			}
+			maps.Copy(pkgs, deps.Packages())
+			break
+		}
+	}
 
 	// Create a proto loader, hook up load("@proto//<path>", ...) to load proto
 	// modules through it. See ThreadModifier below where it is set as default in
