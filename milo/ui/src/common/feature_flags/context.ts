@@ -12,7 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { createContext, useContext, useEffect, useMemo } from 'react';
+import {
+  createContext,
+  Dispatch,
+  SetStateAction,
+  useContext,
+  useEffect,
+  useMemo,
+} from 'react';
 import { useLocalStorage } from 'react-use';
 
 import { useAuthState } from '@/common/components/auth_state_provider';
@@ -58,15 +65,64 @@ export interface FeatureFlagConfig {
   readonly trackingBug: string;
 }
 
-export interface FeatureFlagStatus {
+// DO NOT export this symbol as it is used to seal
+// the FeatureFlag interface creation to the `createFeatureFlag` function.
+const ConfigSymbol = Symbol('flags_config');
+
+export interface FeatureFlag {
   config: FeatureFlagConfig;
+  [ConfigSymbol]: FeatureFlagConfig;
+}
+
+/**
+ * Creates a feature flag holder to be used with `useFeatureFlag` hook.
+ *
+ * You should call this function a single time for any particular flag,
+ * then reuse the instance.
+ *
+ * Calling this function multiple times with the same namespace and name
+ * will cause unexpected results and different parts of the code will
+ * calculate different status for the flag.
+ */
+export function createFeatureFlag(config: FeatureFlagConfig): FeatureFlag {
+  return {
+    config,
+    [ConfigSymbol]: config,
+  };
+}
+
+/**
+ * An observer to the flag changes.
+ * This is the setter for the flag in localStorage returned by useLocalStorage.
+ */
+export type FlagObserver = Dispatch<SetStateAction<string | undefined>>;
+
+/**
+ * Wrapper of the feature flag details and it's current status.
+ */
+export interface FeatureFlagStatus {
+  flag: FeatureFlag;
   activeStatus: boolean;
+  setOverrideStatus: FlagObserver;
+}
+
+/**
+ * An active flag is a flag available in a page.
+ */
+export interface ActiveFlag {
+  status: FeatureFlagStatus;
+  countUsed: number;
+  observers: Set<FlagObserver>;
 }
 
 interface FeatureFlagsContext {
-  availableFlags: Map<string, FeatureFlagStatus>;
+  availableFlags: Map<FeatureFlag, ActiveFlag>;
   addFlagToAvailableFlags: (flagStatus: FeatureFlagStatus) => void;
-  removeFlagFromAvailableFlags: (config: FeatureFlagConfig) => void;
+  removeFlagFromAvailableFlags: (
+    flag: FeatureFlag,
+    observer: FlagObserver,
+  ) => void;
+  getFlagStatus: (flag: FeatureFlag) => ActiveFlag | undefined;
 }
 
 export const FlagsCtx = createContext<FeatureFlagsContext | null>(null);
@@ -101,10 +157,32 @@ export function useRemoveFlagFromAvailableFlags() {
   return ctx.removeFlagFromAvailableFlags;
 }
 
+export function useGetFlagStatus() {
+  const ctx = useContext(FlagsCtx);
+  if (!ctx) {
+    throw new Error(
+      'useGetFlagStatus can only be used in a FeatureFlagsProvider',
+    );
+  }
+  return ctx.getFlagStatus;
+}
+
 /**
  * Accepts a feature flag config and returns a boolean of whether the flag is on or off.
+ *
+ * Important: Using the same namespace and key with different data will cause the first
+ * usage of the hook to take precedence over all other declarations.
+ *
+ * To avoid any unexpected behaviour, please declare the flag config in a common file
+ * and reuse the same instance and values.
+ *
+ * Using this flag in a large list of items can cause performance problems
+ * if each item resolves the flag separately.
+ * A better use would be to fetch the flag value in a parent
+ * component then pass it down to all children in the list.
  */
-export function useFeatureFlag(featureFlagConfig: FeatureFlagConfig): boolean {
+export function useFeatureFlag(featureFlag: FeatureFlag): boolean {
+  const featureFlagConfig = featureFlag.config;
   const { identity } = useAuthState();
   const addFlagToAvailableFlags = useAddFlagToAvailableFlags();
   const removeFlagFromAvailableFlags = useRemoveFlagFromAvailableFlags();
@@ -125,8 +203,10 @@ export function useFeatureFlag(featureFlagConfig: FeatureFlagConfig): boolean {
   ]);
 
   // Check the local storage to see if the user has overriden the feature flag value.
-  const [overrideValue] = useLocalStorage(
+  const [overrideValue, flagObserver] = useLocalStorage(
     `featureFlag:${stableFeatureFlagsConfig.namespace}:${stableFeatureFlagsConfig.name}`,
+    '',
+    { raw: true },
   );
   const flagStatus = useMemo(() => {
     if (overrideValue) {
@@ -145,11 +225,11 @@ export function useFeatureFlag(featureFlagConfig: FeatureFlagConfig): boolean {
     // the flag should be removed.
     const userActivationThreshold = Math.abs(flagHash % 100) + 1;
 
-    if (stableFeatureFlagsConfig.percentage) {
+    if (stableFeatureFlagsConfig.percentage >= 80) {
       logging.warn(
         `Flag ${stableFeatureFlagsConfig.namespace}:${stableFeatureFlagsConfig.name} ` +
           `is rolled out to ${stableFeatureFlagsConfig.percentage}, any percentage over 80 ` +
-          `will be capped at 80, if you need to rollout to more than 80% of usrs, then ` +
+          `will be capped at 80, if you need to rollout to more than 80% of users, then ` +
           `consider removing the flag as most users will now have it active ` +
           `and you should have a good signal.`,
       );
@@ -168,15 +248,18 @@ export function useFeatureFlag(featureFlagConfig: FeatureFlagConfig): boolean {
 
   useEffect(() => {
     addFlagToAvailableFlags({
-      config: stableFeatureFlagsConfig,
+      flag: featureFlag,
       activeStatus: flagStatus,
+      setOverrideStatus: flagObserver,
     });
-    return () => removeFlagFromAvailableFlags(stableFeatureFlagsConfig);
+    return () => removeFlagFromAvailableFlags(featureFlag, flagObserver);
   }, [
     addFlagToAvailableFlags,
     stableFeatureFlagsConfig,
     flagStatus,
     removeFlagFromAvailableFlags,
+    flagObserver,
+    featureFlag,
   ]);
 
   // we always return false if the user is not logged in.

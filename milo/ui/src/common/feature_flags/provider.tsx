@@ -14,7 +14,13 @@
 
 import { ReactNode, useCallback, useState } from 'react';
 
-import { FeatureFlagConfig, FeatureFlagStatus, FlagsCtx } from './context';
+import {
+  ActiveFlag,
+  FeatureFlag,
+  FeatureFlagStatus,
+  FlagObserver,
+  FlagsCtx,
+} from './context';
 
 interface Props {
   children: ReactNode;
@@ -22,35 +28,71 @@ interface Props {
 
 export function FeatureFlagsProvider({ children }: Props) {
   const [availableFlags, setAvailableFlags] = useState<
-    Map<string, FeatureFlagStatus>
+    Map<FeatureFlag, ActiveFlag>
   >(new Map());
   const addFlagToAvailableFlags = useCallback((status: FeatureFlagStatus) => {
     setAvailableFlags((prevFlags) => {
       const newFlags = new Map(prevFlags);
-      newFlags.set(`${status.config.namespace}:${status.config.name}`, status);
+      if (newFlags.has(status.flag)) {
+        const activeFlag = newFlags.get(status.flag);
+        const flagObservers = new Set(activeFlag!.observers);
+        flagObservers.add(status.setOverrideStatus);
+        newFlags.set(status.flag, {
+          status: activeFlag!.status,
+          countUsed: activeFlag!.countUsed + 1,
+          observers: flagObservers,
+        });
+      } else {
+        const flagObservers = new Set<FlagObserver>();
+        flagObservers.add(status.setOverrideStatus);
+        newFlags.set(status.flag, {
+          status,
+          countUsed: 1,
+          observers: flagObservers,
+        });
+      }
       return newFlags;
     });
   }, []);
 
   const removeFlagFromAvailableFlags = useCallback(
-    (config: FeatureFlagConfig) => {
+    (flag: FeatureFlag, observer: FlagObserver) => {
       // We can use === here and it would suffice and the configs would be exactly the same objects,
       // but this just ensures that we defend against shallow comparisons.
       setAvailableFlags((prevFlags) => {
         const newFlags = new Map(prevFlags);
-        newFlags.delete(`${config.namespace}:${config.name}`);
+        if (newFlags.has(flag)) {
+          const activeFlag = newFlags.get(flag);
+          if (activeFlag!.countUsed <= 1) {
+            newFlags.delete(flag);
+          } else {
+            const flagObservers = new Set(activeFlag!.observers);
+            flagObservers.delete(observer);
+            newFlags.set(flag, {
+              status: activeFlag!.status,
+              countUsed: activeFlag!.countUsed - 1,
+              observers: flagObservers,
+            });
+          }
+        }
         return newFlags;
       });
     },
     [],
   );
-
+  const getFlagStatus = useCallback(
+    (flag: FeatureFlag) => {
+      return availableFlags.get(flag);
+    },
+    [availableFlags],
+  );
   return (
     <FlagsCtx.Provider
       value={{
         availableFlags,
         addFlagToAvailableFlags,
         removeFlagFromAvailableFlags,
+        getFlagStatus,
       }}
     >
       {children}
