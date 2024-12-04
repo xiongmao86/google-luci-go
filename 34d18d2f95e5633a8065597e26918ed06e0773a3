@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "640dd585_68bbcf41",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-04T01:51:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c08df41_90d1dddd",
+      "range": {
+        "startLine": 767,
+        "startChar": 38,
+        "endLine": 767,
+        "endChar": 41
+      },
+      "revId": "34d18d2f95e5633a8065597e26918ed06e0773a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "978461bc_a9d07e77",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-12-03T22:14:26Z",
       "side": 1,
       "message": "Was it already validated to be correct?",
+      "range": {
+        "startLine": 783,
+        "startChar": 2,
+        "endLine": 783,
+        "endChar": 36
+      },
+      "revId": "34d18d2f95e5633a8065597e26918ed06e0773a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d547e63_ab02449b",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-04T01:51:58Z",
+      "side": 1,
+      "message": "Yes it\u0027s validated in validateParentTaskID().",
+      "parentUuid": "978461bc_a9d07e77",
       "range": {
         "startLine": 783,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81b13118_fddb8997",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-04T01:51:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f3f3987_dc0d9594",
+      "range": {
+        "startLine": 790,
+        "startChar": 9,
+        "endLine": 790,
+        "endChar": 25
+      },
+      "revId": "34d18d2f95e5633a8065597e26918ed06e0773a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4a625ce_87d3cb0e",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-12-03T22:14:26Z",
       "side": 1,
       "message": "FailedPrecondition probably fits a little bit better (InvalidArgument means the error is there regardless of the runtime state of the system, but FailedPrecondition may start happening for previously working requests, if some state changed)",
+      "range": {
+        "startLine": 806,
+        "startChar": 9,
+        "endLine": 806,
+        "endChar": 24
+      },
+      "revId": "34d18d2f95e5633a8065597e26918ed06e0773a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cfada23_a6730b43",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-04T01:51:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4a625ce_87d3cb0e",
       "range": {
         "startLine": 806,
         "startChar": 9,
