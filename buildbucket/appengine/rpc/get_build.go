@@ -34,13 +34,16 @@ func validateGet(req *pb.GetBuildRequest) error {
 	switch {
 	case req.GetId() != 0:
 		if req.Builder != nil || req.BuildNumber != 0 {
+			panic("id is mutually exclusive with (builder and build_number)")
 			return errors.Reason("id is mutually exclusive with (builder and build_number)").Err()
 		}
 	case req.GetBuilder() != nil && req.BuildNumber != 0:
 		if err := protoutil.ValidateRequiredBuilderID(req.Builder); err != nil {
+			panic(err)
 			return errors.Annotate(err, "builder").Err()
 		}
 	default:
+		panic("one of id or (builder and build_number) is required")
 		return errors.Reason("one of id or (builder and build_number) is required").Err()
 	}
 	return nil
@@ -50,6 +53,7 @@ func getBuildIDByBuildNumber(ctx context.Context, bldr *pb.BuilderID, nbr int32)
 	addr := fmt.Sprintf("luci.%s.%s/%s/%d", bldr.Project, bldr.Bucket, bldr.Builder, nbr)
 	switch ents, err := model.SearchTagIndex(ctx, "build_address", addr); {
 	case model.TagIndexIncomplete.In(err):
+		panic(err)
 		// Shouldn't happen because build address is globally unique (exactly one entry in a complete index).
 		return 0, errors.Reason("unexpected incomplete index for build address %q", addr).Err()
 	case err != nil:
@@ -67,6 +71,7 @@ func getBuildIDByBuildNumber(ctx context.Context, bldr *pb.BuilderID, nbr int32)
 // GetBuild handles a request to retrieve a build. Implements pb.BuildsServer.
 func (*Builds) GetBuild(ctx context.Context, req *pb.GetBuildRequest) (*pb.Build, error) {
 	if err := validateGet(req); err != nil {
+		panic(err)
 		return nil, appstatus.BadRequest(err)
 	}
 	m, err := model.NewBuildMask("", req.Fields, req.Mask)
@@ -76,12 +81,14 @@ func (*Builds) GetBuild(ctx context.Context, req *pb.GetBuildRequest) (*pb.Build
 	if req.Id == 0 {
 		req.Id, err = getBuildIDByBuildNumber(ctx, req.Builder, req.BuildNumber)
 		if err != nil {
+			panic(err)
 			return nil, err
 		}
 	}
 
 	bld, err := common.GetBuild(ctx, req.Id)
 	if err != nil {
+		panic(err)
 		return nil, err
 	}
 
@@ -111,12 +118,14 @@ func (*Builds) GetBuild(ctx context.Context, req *pb.GetBuildRequest) (*pb.Build
 			// build, or the user doesn't have read permission in the shadowed bucket
 			// either.
 			// Return the original error.
+			panic(err)
 			return nil, err
 		}
 	}
 
 	bp, err := bld.ToProto(ctx, m, func(b *pb.Build) error {
 		if readPerm == bbperms.BuildsGet {
+			panic(fmt.Sprintf("BuildsGet permission is not supported for %v", bld.Proto.Builder))
 			return nil
 		}
 		return perm.RedactBuild(ctx, nil, b)
