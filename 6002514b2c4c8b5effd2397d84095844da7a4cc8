@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3167cbc_69d59831",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-12-04T06:03:28Z",
+      "side": 1,
+      "message": "I believe with this change we are creating some new production/reliability risks against which the implementation is not currently protected.\n\nIIRC, in our export processes we read all included invocations - which could be up to 10,000 or so. If each reads 2MB, then we would read 20GB which obliterates the available memory to the GKE pod.\n\nThese points seem particularly susceptible:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/internal/services/bqexporter/text_artifact_row.go?q\u003dinvocations.ReadBatch\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/internal/services/bqexporter/test_result_row.go?q\u003dinvocations.ReadBatch\n\nFrom memory these two code paths don\u0027t actually rely on the extended properties so if we can simply not read the data in those paths that would presumably avoid the risk.\n\nCould you have a look how difficult it would be to fix this?",
+      "revId": "6002514b2c4c8b5effd2397d84095844da7a4cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06c9cbf1_12590a28",
         "filename": "resultdb/pbutil/invocation.go",
         "patchSetId": 1
@@ -79,6 +96,30 @@
       "side": 1,
       "message": "I just thought it will be clear. Not a big deal to remove it.",
       "parentUuid": "9e1f18e3_8587e2e2",
+      "range": {
+        "startLine": 35,
+        "startChar": 51,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "6002514b2c4c8b5effd2397d84095844da7a4cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f73f5022_315db83d",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-12-04T06:03:28Z",
+      "side": 1,
+      "message": "The unit of measure is not provided by the variable name, so a comment would be useful unless we want to rename the variable `MaxInvocationExtendedPropertiesSizeInBytes` or similar. Ditto for above.\n\nOtherwise it is a unit-less quantity...",
+      "parentUuid": "25d254f4_444173ff",
       "range": {
         "startLine": 35,
         "startChar": 51,
