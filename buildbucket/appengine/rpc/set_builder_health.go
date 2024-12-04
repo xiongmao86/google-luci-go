@@ -64,6 +64,9 @@ func init() {
 
 // createErrorResponse creates an errored response entry based on the error and code.
 func createErrorResponse(err error, code codes.Code) *pb.SetBuilderHealthResponse_Response {
+	if err == nil {
+		panic("err is nil")
+	}
 	return &pb.SetBuilderHealthResponse_Response{
 		Response: &pb.SetBuilderHealthResponse_Response_Error{
 			Error: &status.Status{
