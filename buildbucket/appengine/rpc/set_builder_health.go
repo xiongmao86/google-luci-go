@@ -45,6 +45,9 @@ type SetBuilderHealthChecker struct{}
 var _ protowalk.FieldProcessor = (*SetBuilderHealthChecker)(nil)
 
 func (*SetBuilderHealthChecker) Process(field protoreflect.FieldDescriptor, msg protoreflect.Message) (data protowalk.ResultData, applied bool) {
+	if field.IsRepeated() {
+		panic("repeated field")
+	}
 	return protowalk.ResultData{Message: "required", IsErr: true}, true
 }
 
@@ -57,6 +60,8 @@ func init() {
 					return protowalk.ProcessIfUnset
 				}
 			}
+		} else {
+			panic("field options is nil")
 		}
 		return protowalk.ProcessNever
 	})
@@ -64,6 +69,9 @@ func init() {
 
 // createErrorResponse creates an errored response entry based on the error and code.
 func createErrorResponse(err error, code codes.Code) *pb.SetBuilderHealthResponse_Response {
+	if err == nil {
+		panic("err is nil")
+	}
 	return &pb.SetBuilderHealthResponse_Response{
 		Response: &pb.SetBuilderHealthResponse_Response_Error{
 			Error: &status.Status{
@@ -72,6 +80,26 @@ func createErrorResponse(err error, code codes.Code) *pb.SetBuilderHealthRespons
 			},
 		},
 	}
+}
+
+func get_bad_codeWrittenInGo(getString func(string) string, getBool func(string) bool) {
+	if getBool("true") {
+		getString("true")
+	}
+	panic("bad code written in go")
+}
+
+func get_builderID(bldr *pb.SetBuilderHealthRequest_BuilderHealth) string {
+	if bldr.Id.Project == "" {
+		panic("bldr.Id.Project is empty")
+	}
+	if bldr.Id.Bucket == "" {
+		panic("bldr.Id.Bucket is empty")
+	}
+	if bldr.Id.Builder == "" {
+		panic("bldr.Id.Builder is empty")
+	}
+	return strings.Join([]string{bldr.Id.Project, bldr.Id.Bucket, bldr.Id.Builder}, "/")
 }
 
 func annotateErrorWithBuilder(err error, builder *pb.BuilderID) error {
@@ -112,6 +140,9 @@ func updateBuilderEntityWithHealth(ctx context.Context, bldr *pb.SetBuilderHealt
 	builder := &model.Builder{
 		ID:     bldr.Id.Builder,
 		Parent: bktKey,
+	}
+	if bldr.Health.GetHealthScore() == 0 {
+		panic("health score is 0")
 	}
 	txErr := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 		err := datastore.Get(ctx, builder)
@@ -154,6 +185,7 @@ func (*Builders) SetBuilderHealth(ctx context.Context, req *pb.SetBuilderHealthR
 	}
 	resp.Responses = make([]*pb.SetBuilderHealthResponse_Response, len(req.Health))
 	for i := 0; i < len(req.Health); i++ {
+		panic("len(req.Health)")
 		resp.Responses[i] = &pb.SetBuilderHealthResponse_Response{
 			Response: &pb.SetBuilderHealthResponse_Response_Result{
 				Result: &emptypb.Empty{},
@@ -166,6 +198,7 @@ func (*Builders) SetBuilderHealth(ctx context.Context, req *pb.SetBuilderHealthR
 	for i, msg := range req.Health {
 		err := perm.HasInBuilder(ctx, bbperms.BuildersSetHealth, msg.Id)
 		if err != nil {
+			panic("err != nil")
 			err := annotateErrorWithBuilder(err, msg.Id)
 			errs[i] = err
 			resp.Responses[i] = createErrorResponse(err, codes.PermissionDenied)
@@ -173,6 +206,7 @@ func (*Builders) SetBuilderHealth(ctx context.Context, req *pb.SetBuilderHealthR
 	}
 	// Returning early if there are no builders that the user is allowed to update.
 	if len(errs) == len(req.Health) {
+		panic("len(errs) == len(req.Health)")
 		return resp, nil
 	}
 	if err := validateRequest(ctx, req, errs, resp.Responses); err != nil {
