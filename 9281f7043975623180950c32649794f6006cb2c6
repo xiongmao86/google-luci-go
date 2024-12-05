@@ -34,6 +34,52 @@
       "parentUuid": "beabcbde_7445970a",
       "revId": "9281f7043975623180950c32649794f6006cb2c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a2fa51_d3b242e1",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-05T21:47:27Z",
+      "side": 1,
+      "message": "Is this essentially unrelated bug fix or this somehow contributed to the max_concurrent_build issue?",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 2
+      },
+      "revId": "9281f7043975623180950c32649794f6006cb2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62f65bc0_169e5cb4",
+        "filename": "buildbucket/appengine/tasks/pop_pending_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-05T21:47:27Z",
+      "side": 1,
+      "message": "nit: consider using https://pkg.go.dev/slices#Delete",
+      "range": {
+        "startLine": 107,
+        "startChar": 3,
+        "endLine": 109,
+        "endChar": 76
+      },
+      "revId": "9281f7043975623180950c32649794f6006cb2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
