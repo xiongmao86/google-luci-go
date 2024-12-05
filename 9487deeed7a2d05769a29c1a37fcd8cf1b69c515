@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05ec8f34_0c5ef526",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-12-05T21:53:15Z",
+      "side": 1,
+      "message": "Ohh, nice work on these changes! I think these changes make the UI feel much more polished and like they match the spec.\n\nThanks for checking the Figma measurements even though you didn\u0027t have direct access to the Figma files[1]. In the future, I\u0027ll make sure to add you on any new mocks we produce!\n\n[1] Figma mocks for reference: https://www.figma.com/design/Erq0fGgxuVDIzPfYKDSSjX/PEEP-Fleet?node-id\u003d0-1\u0026node-type\u003dcanvas\u0026t\u003d5AL7Q9RiJhlbM25D-0",
+      "revId": "9487deeed7a2d05769a29c1a37fcd8cf1b69c515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
