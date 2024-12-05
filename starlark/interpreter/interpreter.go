@@ -292,7 +292,8 @@ func (key ModuleKey) String() string {
 	return pkg + "//" + key.Path
 }
 
-// MakeModuleKey takes '[@pkg]//<path>' or '<path>', parses and normalizes it.
+// MakeModuleKey takes '[#pkg]//<path>', '[@pkg]//<path>' or '<path>', parses
+// and normalizes it.
 //
 // Converts the path to be relative to the package root. Does some light
 // validation, in particular checking the resulting path doesn't start with
@@ -317,7 +318,13 @@ func MakeModuleKey(th *starlark.Thread, ref string) (key ModuleKey, err error) {
 		current = GetThreadModuleKey(th)
 	}
 
-	// Absolute paths start with '//' or '@'. Everything else is a relative path.
+	// Regulate remote module key for convenience - they are packages coming from
+	// requirements file.
+	if strings.HasPrefix(ref, "#") {
+		ref = "@" + ref
+	}
+
+	// Absolute paths start with '//', '@'. Everything else is a relative path.
 	hasPkg := strings.HasPrefix(ref, "@")
 	isAbs := hasPkg || strings.HasPrefix(ref, "//")
 
