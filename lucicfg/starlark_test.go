@@ -30,6 +30,7 @@ import (
 	"go.starlark.net/starlark"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/lucicfg/constellation"
 	"go.chromium.org/luci/starlark/builtins"
 	"go.chromium.org/luci/starlark/interpreter"
 	"go.chromium.org/luci/starlark/starlarktest"
@@ -105,6 +106,7 @@ func TestAllStarlark(t *testing.T) {
 				// directories, regardless of what cwd was when 'go test' was called.
 				Code:  interpreter.FileSystemLoader("."),
 				Entry: filepath.ToSlash(path),
+				Base:  filepath.ToSlash(filepath.Dir(path)),
 				Vars:  presetVars,
 
 				// Expose 'assert' module, hook up error reporting to 't'.
@@ -140,6 +142,14 @@ func TestAllStarlark(t *testing.T) {
 
 				// Do not put frequently changing version string into test outputs.
 				testVersion: "1.1.1",
+
+				// Do not fetch source from upstream. Simple return a local directory.
+				// Constellations must be put under the same directory.
+				testFetcher: func(ctx context.Context, base string, c *constellation.Constellation) error {
+					path := filepath.Join(filepath.Dir(base), c.Name[1:], constellation.LucicfgRequirements)
+					c.RequirementsFile = filepath.ToSlash(path)
+					return nil
+				},
 			})
 
 			// If test was expected to fail on Starlark side, make sure it did, in
