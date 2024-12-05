@@ -1,0 +1,12 @@
+lucicfg.set_constellation_name("#a")
+
+# lucicfg.check_version("1.23")
+
+lucicfg.require(
+  "googlesource://host/path/to/repo/+/path/to/lucicfg/constellation",
+  "refs/heads/main",
+
+  expected_name="#b",
+
+  commit="<git commit>",
+)
