@@ -63,6 +63,30 @@
       },
       "revId": "ff22e0d04c0e918df611105eec853b917b0f1a6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74249a7b_fe54795e",
+        "filename": "buildbucket/appengine/tasks/pop_pending_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-05T23:03:35Z",
+      "side": 1,
+      "message": "I don\u0027t think this will be safe (or maybe I misunderstood). The invariant we are keeping is that either a build is in PendingBuilds, or it has some in-flight Cloud Tasks task that will eventually create it.\n\nIf PopPendingBuilds clears the PendingBuilds, but creates Cloud Tasks later (in a separate transaction), there\u0027s a chance that these builds will be lost or there\u0027s a crash after the transaction, but before tasks are enqueued.",
+      "parentUuid": "f4882d77_69bf3e8d",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 57
+      },
+      "revId": "ff22e0d04c0e918df611105eec853b917b0f1a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
