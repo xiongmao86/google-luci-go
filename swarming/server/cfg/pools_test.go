@@ -115,6 +115,26 @@ func TestNewPoolsConfig(t *testing.T) {
 		assert.Loosely(t, pools["a"].DefaultTaskRealm, should.Equal("test:default"))
 		assert.Loosely(t, pools["b"].DefaultTaskRealm, should.BeEmpty)
 		assert.Loosely(t, pools["c"].DefaultTaskRealm, should.BeEmpty)
+
+		assert.Loosely(t, pools["a"].Deployment, should.BeNil)
+		assert.Loosely(t, pools["a"].deploymentName, should.Equal("d1"))
+
+		expectedInline := &configpb.TaskTemplateDeployment{
+			Prod:         goodTaskTemplate,
+			Canary:       goodTaskTemplate,
+			CanaryChance: 100,
+		}
+		assert.Loosely(t, pools["b"].Deployment, should.Match(expectedInline))
+
+		expectedShared := map[string]*configpb.TaskTemplateDeployment{
+			"d1": {
+				Name:         "d1",
+				Prod:         goodTaskTemplate,
+				Canary:       goodTaskTemplate,
+				CanaryChance: 1000,
+			},
+		}
+		assert.Loosely(t, poolsCfg.deployments, should.Match(expectedShared))
 	})
 }
 
