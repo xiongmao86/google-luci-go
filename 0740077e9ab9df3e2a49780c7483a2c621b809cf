@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c8743a1_b3e8d0f4",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-12-05T14:23:21Z",
+      "side": 1,
+      "message": "Apparently this is how prettier likes to add a space here 😐",
+      "revId": "0740077e9ab9df3e2a49780c7483a2c621b809cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
