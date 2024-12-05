@@ -39,6 +39,30 @@
       },
       "revId": "ff22e0d04c0e918df611105eec853b917b0f1a6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4882d77_69bf3e8d",
+        "filename": "buildbucket/appengine/tasks/pop_pending_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-05T22:59:16Z",
+      "side": 1,
+      "message": "I could also non-transationally enqueue a follow-up PopPendingBuilds task without build id, to spread the work from one task to a chain of tasks.",
+      "parentUuid": "5fb52881_107e0601",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 57
+      },
+      "revId": "ff22e0d04c0e918df611105eec853b917b0f1a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
