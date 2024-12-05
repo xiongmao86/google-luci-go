@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "ff22e0d04c0e918df611105eec853b917b0f1a6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb52881_107e0601",
+        "filename": "buildbucket/appengine/tasks/pop_pending_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-05T22:55:47Z",
+      "side": 1,
+      "message": "This can be problematic. Cloud Datastore (even when on Spanner I believe) does not like frequent modification of the same entity. This may be flakily failing with \"too much contention on the entity\" error.\n\nAn alternative (that LUCI Scheduler is using) is to transactionally emit a new BatchCreateBackendBuildTask task (only one), and than in that task\u0027s handler do CreateBackendBuildTask (non-transationally, but using task ID for enqueuing deduplication in case the BatchCreateBackendBuildTask is itself retried).\n\nBut as you prefer. Let me know if you prefer to keep using the approach in this CL and I\u0027ll finish reviewing it.",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 57
+      },
+      "revId": "ff22e0d04c0e918df611105eec853b917b0f1a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
