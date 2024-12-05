@@ -33,6 +33,14 @@ import (
 	"go.chromium.org/luci/buildbucket/protoutil"
 )
 
+// Currently Buildbucket is still at "Optimistic With Entity Groups" concurrency
+// mode, so there's still the 25 entity groups per transaction.
+// For each popped build, there's one tq entity, so add a cap to the number of
+// popped builds.
+// TODO(b/377315472): Remove this limit after switching Buildbucket to
+// "Optimistic" concurrency mode.
+const maxBuildToPop = 20
+
 // PopPendingBuildTask is responsible for popping and triggering
 // builds from the BuilderQueue pending_builds queue.
 // PopPendingBuildTask runs at build termination for builder with Config.MaxConcurrentBuilds > 0,
@@ -48,11 +56,28 @@ func PopPendingBuildTask(ctx context.Context, bID int64, bldrID *pb.BuilderID) e
 		return errors.Annotate(err, "failed to get builder: %s", bldrQID).Err()
 	}
 	mcb := bldr.Config.GetMaxConcurrentBuilds()
-	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+	hasMore, err := updateBuilderQueue(ctx, bldrQID, mcb, bID)
+	if err != nil {
+		return errors.Annotate(err, "error updating BuilderQueue for builder: %s and build: %d", bldrQID, bID).Err()
+	}
+
+	for hasMore {
+		// There are more builds to pop, do that in batches.
+		hasMore, err = updateBuilderQueue(ctx, bldrQID, mcb, 0)
+		if err != nil {
+			return errors.Annotate(err, "error updating BuilderQueue for builder: %s and build: %d", bldrQID, bID).Err()
+		}
+	}
+
+	return nil
+}
+
+func updateBuilderQueue(ctx context.Context, bldrQID string, mcb uint32, bID int64) (hasMore bool, err error) {
+	err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 		bldrQ := &model.BuilderQueue{ID: bldrQID}
 		switch err := datastore.Get(ctx, bldrQ); {
 		case err == datastore.ErrNoSuchEntity:
-			logging.Infof(ctx, "build: %d was not tracked for builder: %s with max_concurrent_builds: %d; BuilderQueue does not exist", bID, bldrQID, mcb)
+			logging.Infof(ctx, "builder: %s with max_concurrent_builds: %d; BuilderQueue does not exist", bldrQID, mcb)
 			return nil
 		case err != nil:
 			return err
@@ -62,10 +87,15 @@ func PopPendingBuildTask(ctx context.Context, bID int64, bldrID *pb.BuilderID) e
 		if bID != 0 {
 			removeBuildFromBuilderQueues(ctx, bldrQ, bldrQID, bID)
 		}
-		if err := popAndTriggerBuilds(ctx, bldrQ, mcb); err != nil {
-			return err
+
+		// pop builds.
+		var popErr error
+		hasMore, popErr = popAndTriggerBuilds(ctx, bldrQ, mcb)
+		if popErr != nil {
+			return popErr
 		}
-		if mcb == 0 {
+
+		if mcb == 0 && !hasMore {
 			if err := datastore.Delete(ctx, bldrQ); err != nil {
 				return errors.Annotate(err, "failed to delete the BuilderQueue: %s", bldrQID).Err()
 			}
@@ -77,10 +107,7 @@ func PopPendingBuildTask(ctx context.Context, bID int64, bldrID *pb.BuilderID) e
 
 		return nil
 	}, nil)
-	if err != nil {
-		return errors.Annotate(err, "error updating BuilderQueue for builder: %s and build: %d", bldrQID, bID).Err()
-	}
-	return nil
+	return
 }
 
 // removeBuildFromBuilderQueues removes the buildID from the queues.
@@ -115,7 +142,7 @@ func removeBuildFromBuilderQueues(ctx context.Context, bldrQ *model.BuilderQueue
 }
 
 // popAndTriggerBuilds pops pending builds from the pending_builds queue and sends them to task backend.
-func popAndTriggerBuilds(ctx context.Context, bldrQ *model.BuilderQueue, mcb uint32) error {
+func popAndTriggerBuilds(ctx context.Context, bldrQ *model.BuilderQueue, mcb uint32) (hasMore bool, err error) {
 	// Handle the case where max_concurrent_builds is disabled.
 	// Purge *all* the pending builds.
 	if mcb == 0 {
@@ -125,6 +152,10 @@ func popAndTriggerBuilds(ctx context.Context, bldrQ *model.BuilderQueue, mcb uin
 	// Pop as many pending builds as allowed by max_concurrent_builds.
 	if len(bldrQ.PendingBuilds) > 0 && len(bldrQ.TriggeredBuilds) < int(mcb) {
 		toPop := int(math.Min(float64(int(mcb)-len(bldrQ.TriggeredBuilds)), float64(len(bldrQ.PendingBuilds))))
+		if toPop > maxBuildToPop {
+			toPop = maxBuildToPop
+			hasMore = true
+		}
 		for _, pb := range bldrQ.PendingBuilds[:toPop] {
 			err := CreateBackendBuildTask(ctx, &taskdefs.CreateBackendBuildTask{
 				BuildId:     pb,
@@ -132,12 +163,12 @@ func popAndTriggerBuilds(ctx context.Context, bldrQ *model.BuilderQueue, mcb uin
 				DequeueTime: timestamppb.New(clock.Now(ctx)),
 			})
 			if err != nil {
-				return err
+				return hasMore, err
 			}
 			bldrQ.TriggeredBuilds = append(bldrQ.TriggeredBuilds, pb)
 		}
 		bldrQ.PendingBuilds = bldrQ.PendingBuilds[toPop:]
 	}
 
-	return nil
+	return hasMore, nil
 }

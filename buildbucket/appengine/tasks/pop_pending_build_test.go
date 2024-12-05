@@ -152,6 +152,40 @@ func TestPopPendingBuildTask(t *testing.T) {
 				}
 				assert.Loosely(t, datastore.Get(ctx, bq), should.ErrLike("no such entity"))
 			})
+
+			t.Run("max_concurrent_builds was reset - many pending builds", func(t *ftt.Test) {
+				bldr := &model.Builder{
+					ID:     "builder",
+					Parent: model.BucketKey(ctx, "project", "bucket"),
+					Config: &pb.BuilderConfig{
+						MaxConcurrentBuilds: 0,
+					},
+				}
+				assert.Loosely(t, datastore.Put(ctx, bldr), should.BeNil)
+				bq := &model.BuilderQueue{
+					ID: "project/bucket/builder",
+					TriggeredBuilds: []int64{
+						1, 2,
+					},
+					PendingBuilds: []int64{},
+				}
+				for i := 3; i < 100; i++ {
+					bq.PendingBuilds = append(bq.PendingBuilds, int64(i))
+				}
+				assert.Loosely(t, datastore.Put(ctx, bldr, bq), should.BeNil)
+				err := PopPendingBuildTask(ctx, 0, &pb.BuilderID{
+					Project: "project",
+					Bucket:  "bucket",
+					Builder: "builder",
+				})
+				assert.Loosely(t, err, should.BeNil)
+				// create-backend-task-go
+				assert.Loosely(t, sch.Tasks(), should.HaveLength(97))
+				bq = &model.BuilderQueue{
+					ID: "project/bucket/builder",
+				}
+				assert.Loosely(t, datastore.Get(ctx, bq), should.ErrLike("no such entity"))
+			})
 		})
 
 		t.Run("build is not nil", func(t *ftt.Test) {
