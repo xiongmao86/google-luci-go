@@ -17,6 +17,8 @@ package metrics
 import (
 	"context"
 	"fmt"
+	"math"
+	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -29,6 +31,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/common/tsmon"
+	"go.chromium.org/luci/common/tsmon/distribution"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/buildbucket/appengine/model"
@@ -207,6 +210,24 @@ func reportMaxAge(ctx context.Context, project, bucket, legacyBucket, builder st
 	return nil
 }
 
+func percentile(data []float64, percentile float64) float64 {
+	if len(data) == 0 {
+		return 0.0 // Handle empty array case
+	}
+
+	sort.Float64s(data)
+
+	index := (percentile / 100) * float64(len(data)-1)
+	if index == math.Trunc(index) {
+		return data[int64(index)]
+	} else {
+		lowerIndex := int64(index)
+		upperIndex := lowerIndex + 1
+		weight := index - float64(lowerIndex)
+		return data[lowerIndex]*(1-weight) + data[upperIndex]*weight
+	}
+}
+
 // reportBuildCount computes and reports # of builds with SCHEDULED and STARTED.
 func reportBuildCount(ctx context.Context, project, bucket, legacyBucket, builder string, bldrDefinedMetrics []string) error {
 	var nScheduled, nStarted int64
@@ -217,14 +238,53 @@ func reportBuildCount(ctx context.Context, project, bucket, legacyBucket, builde
 		Eq("experimental", false).
 		Eq("tags", "builder:"+builder)
 	eg, eCtx := errgroup.WithContext(ctx)
-	eg.Go(func() (err error) {
-		nScheduled, err = datastore.Count(eCtx, q.Eq("status_v2", pb.Status_SCHEDULED))
-		return
-	})
-	eg.Go(func() (err error) {
-		nStarted, err = datastore.Count(eCtx, q.Eq("status_v2", pb.Status_STARTED))
-		return
-	})
+
+	var scheduledTimes = []float64{}
+	var totalScheduledTime float64
+
+	errRunBatch := datastore.RunBatch(
+		eCtx, 64, q.Eq("status_v2", pb.Status_SCHEDULED),
+		func(build *model.Build) error {
+			// Process scheduled time of pending builds
+			// and add to V2.Age metric
+			buildPendingTime := clock.Now(ctx).Sub(build.Proto.CreateTime.AsTime()).Seconds()
+			scheduledTimes = append(scheduledTimes, buildPendingTime)
+
+			// +1 scheduled status count of build
+			nScheduled++
+			return nil
+		},
+	)
+
+	if errRunBatch != nil {
+		return errRunBatch
+	}
+	if nScheduled > 0 {
+		// Populate distribution
+		ageDistribution := distribution.New(V2.Age.Bucketer())
+
+		for i := 0; i < len(scheduledTimes); i++ {
+			ageDistribution.Add(scheduledTimes[i])
+			totalScheduledTime = totalScheduledTime + scheduledTimes[i]
+		}
+
+		// Add distribution, count, mean, P50
+		p50 := int64(percentile(scheduledTimes, 50))
+		mean := int64(totalScheduledTime / float64(nScheduled))
+		V2.Age.Set(ctx, ageDistribution, nScheduled, mean, p50)
+	}
+	errRunBatch = datastore.RunBatch(
+		eCtx, 64, q.Eq("status_v2", pb.Status_STARTED),
+		func(build *model.Build) error {
+			// +1 started status count of build
+			nStarted++
+			return nil
+		},
+	)
+
+	if errRunBatch != nil {
+		return errRunBatch
+	}
 
 	base := pb.CustomMetricBase_CUSTOM_METRIC_BASE_COUNT
 	cms, cmNames := getBuilderDefinedMetricsPerBase(ctx, base, bldrDefinedMetrics)
