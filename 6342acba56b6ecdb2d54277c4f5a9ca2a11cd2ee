@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3c50b0a_2b4fc4f2",
+        "filename": "milo/ui/src/common/feature_flags/context.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-05T23:01:03Z",
+      "side": 1,
+      "message": "`useFeatureFlag` only use the setters that will never be updated.\nIf you split those setters to another context provider, we will no longer have the performance issue described here (unless the user decides to toggle the feature flag back-and-forth somehow).",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 59
+      },
+      "revId": "6342acba56b6ecdb2d54277c4f5a9ca2a11cd2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84100753_6ca6fd40",
         "filename": "milo/ui/src/common/feature_flags/context.ts",
         "patchSetId": 9
