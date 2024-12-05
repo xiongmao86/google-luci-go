@@ -207,8 +207,25 @@ func (cfg *Config) Settings() *configpb.SettingsCfg {
 
 // Pool returns a config for the given pool or nil if there's no such pool.
 func (cfg *Config) Pool(name string) *Pool {
-	// TODO(b/355012812): add task_template_deployment
-	return cfg.poolsCfg.pools[name]
+	pool := cfg.poolsCfg.pools[name]
+	if pool == nil {
+		return nil
+	}
+	if pool.Deployment != nil {
+		return pool
+	}
+
+	newPool := &Pool{
+		Realm:            pool.Realm,
+		DefaultTaskRealm: pool.DefaultTaskRealm,
+	}
+	if pool.deploymentName != "" {
+		newPool.Deployment = cfg.poolsCfg.deployments[pool.deploymentName]
+		if newPool.Deployment == nil {
+			panic(fmt.Sprintf("unknown deployment %q for pool %q", pool.deploymentName, pool))
+		}
+	}
+	return newPool
 }
 
 // Pools returns a sorted list of all known pools.
