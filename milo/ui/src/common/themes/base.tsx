@@ -16,6 +16,7 @@ import { createTheme } from '@mui/material';
 
 const defaultTheme = createTheme();
 
+// Full spec for googlers at https://carbon.googleplex.com/android-tools-and-data/pages/color/usage?edit=true
 export const theme = createTheme({
   components: {
     MuiLink: {
