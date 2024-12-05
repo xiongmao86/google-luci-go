@@ -56,8 +56,19 @@ export function SelectedChip({
         }
         sx={{
           maxWidth: 300,
+          // backgroundColor: colors.blue[50],
+          // color: colors.grey[800],
+          // '&:hover': {
+          //   backgroundColor: colors.blue[100],
+          //   color: colors.grey[800],
+          // },
+          // '&:select': {
+          //   backgroundColor: colors.blue[200],
+          //   color: colors.grey[800],
+          // },
         }}
-        color="primary"
+        variant="filter"
+        color="default"
         onDelete={(_) =>
           setSelectedOptions((currentFilters: SelectedFilters) => ({
             ...currentFilters,
