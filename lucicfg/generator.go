@@ -25,6 +25,9 @@ import (
 	"context"
 	"fmt"
 	"io/fs"
+	"maps"
+	"os"
+	"path/filepath"
 	"sort"
 
 	"go.starlark.net/lib/json"
@@ -34,6 +37,7 @@ import (
 	"go.chromium.org/luci/starlark/interpreter"
 	"go.chromium.org/luci/starlark/starlarkproto"
 
+	"go.chromium.org/luci/lucicfg/constellation"
 	embedded "go.chromium.org/luci/lucicfg/starlark"
 )
 
@@ -42,6 +46,7 @@ type Inputs struct {
 	Code  interpreter.Loader // a package with the user supplied code
 	Path  string             // absolute path to the main package, if known
 	Entry string             // a name of the entry point script in this package
+	Base  string             // absolute path to the constellation base
 	Meta  *Meta              // defaults for lucicfg own parameters
 	Vars  map[string]string  // var values passed via `-var key=value` flags
 
@@ -51,6 +56,7 @@ type Inputs struct {
 	testThreadModifier          func(th *starlark.Thread)
 	testDisableFailureCollector bool
 	testVersion                 string
+	testFetcher                 constellation.Fetcher
 }
 
 // Generate interprets the high-level config.
@@ -106,6 +112,24 @@ func Generate(ctx context.Context, in Inputs) (*State, error) {
 	// manipulate 'state' by getting it through the context.
 	pkgs := embeddedPackages()
 	pkgs[interpreter.MainPkg] = in.Code
+
+	// If Base is set, load its lucicfg.requirements for dependencies. This may
+	// fetch other required dependencies from upstreams.
+	if in.Base != "" {
+		r := filepath.Join(in.Base, constellation.LucicfgRequirements)
+		if _, err := os.Stat(r); err == nil {
+			deps := constellation.Requirements{
+				Fetcher: constellation.GeneralFetcher,
+			}
+			if in.testFetcher != nil {
+				deps.Fetcher = in.testFetcher
+			}
+			if err := deps.Load(ctx, &constellation.Constellation{RequirementsFile: r}); err != nil {
+				return nil, state.err(err)
+			}
+			maps.Copy(pkgs, deps.Packages())
+		}
+	}
 
 	// Create a proto loader, hook up load("@proto//<path>", ...) to load proto
 	// modules through it. See ThreadModifier below where it is set as default in

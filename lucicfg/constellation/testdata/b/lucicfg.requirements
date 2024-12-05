@@ -1,0 +1,3 @@
+lucicfg.set_constellation_name("#b")
+
+# lucicfg.check_version("1.23")
