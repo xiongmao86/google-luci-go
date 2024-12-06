@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "422e030e_5d8e65dd",
+        "filename": "milo/ui/src/common/feature_flags/provider.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-06T00:36:38Z",
+      "side": 1,
+      "message": "return `prevFlags` so we don\u0027t trigger update necessarily.\n\nYou can even move this check before you even construct a new map at L62 for marginal performance improvement (or just leave it as is)",
+      "range": {
+        "startLine": 65,
+        "startChar": 17,
+        "endLine": 65,
+        "endChar": 25
+      },
+      "revId": "e0af2a8fb3519b1a49287e62ee863628acc8642e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7806a3cb_10b1a148",
+        "filename": "milo/ui/src/common/feature_flags/provider.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-06T00:36:38Z",
+      "side": 1,
+      "message": "You need to put them behind a `useMemo` otherwise updates are still triggered.",
+      "range": {
+        "startLine": 93,
+        "startChar": 13,
+        "endLine": 96,
+        "endChar": 7
+      },
+      "revId": "e0af2a8fb3519b1a49287e62ee863628acc8642e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
