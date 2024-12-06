@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e4deb9_4dc0f1f6",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-06T19:55:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9151b464_20fe8588",
+      "range": {
+        "startLine": 515,
+        "startChar": 4,
+        "endLine": 515,
+        "endChar": 14
+      },
+      "revId": "eb551ede96ce5084a1dace273a5cdaebff26d24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b28e60eb_e3f93aca",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-12-06T18:32:53Z",
       "side": 1,
       "message": "since all builds are independent at that point, it would better to do all that in parallel, collecting all errors and handling them in the end",
+      "range": {
+        "startLine": 512,
+        "startChar": 0,
+        "endLine": 533,
+        "endChar": 2
+      },
+      "revId": "eb551ede96ce5084a1dace273a5cdaebff26d24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7177a639_a7d68dd8",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-06T19:55:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b28e60eb_e3f93aca",
       "range": {
         "startLine": 512,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c781b6fd_d887ea8e",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-06T19:55:47Z",
+      "side": 1,
+      "message": "🤦 Done",
+      "parentUuid": "7e5e4bd3_d2b45c23",
+      "range": {
+        "startLine": 169,
+        "startChar": 28,
+        "endLine": 169,
+        "endChar": 39
+      },
+      "revId": "eb551ede96ce5084a1dace273a5cdaebff26d24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f2c5f25_7607772d",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eeeac19_37043ea9",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-06T19:55:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f2c5f25_7607772d",
+      "range": {
+        "startLine": 144,
+        "startChar": 16,
+        "endLine": 144,
+        "endChar": 30
+      },
+      "revId": "eb551ede96ce5084a1dace273a5cdaebff26d24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b99dd2a_ea478e1f",
@@ -123,6 +219,30 @@
       "writtenOn": "2024-12-06T18:32:53Z",
       "side": 1,
       "message": "`Transactional` unless there\u0027s really a plan to submit it non-transactionally",
+      "range": {
+        "startLine": 221,
+        "startChar": 16,
+        "endLine": 221,
+        "endChar": 30
+      },
+      "revId": "eb551ede96ce5084a1dace273a5cdaebff26d24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a017c0a0_d30601a6",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-06T19:55:47Z",
+      "side": 1,
+      "message": "The retry task is enqueued non-transactionally.",
+      "parentUuid": "5b99dd2a_ea478e1f",
       "range": {
         "startLine": 221,
         "startChar": 16,
