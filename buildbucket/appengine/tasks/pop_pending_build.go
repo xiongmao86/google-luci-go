@@ -122,22 +122,24 @@ func popAndTriggerBuilds(ctx context.Context, bldrQ *model.BuilderQueue, mcb uin
 		mcb = math.MaxUint32
 	}
 
-	// Pop as many pending builds as allowed by max_concurrent_builds.
-	if len(bldrQ.PendingBuilds) > 0 && len(bldrQ.TriggeredBuilds) < int(mcb) {
-		toPop := int(math.Min(float64(int(mcb)-len(bldrQ.TriggeredBuilds)), float64(len(bldrQ.PendingBuilds))))
-		for _, pb := range bldrQ.PendingBuilds[:toPop] {
-			err := CreateBackendBuildTask(ctx, &taskdefs.CreateBackendBuildTask{
-				BuildId:     pb,
-				RequestId:   uuid.New().String(),
-				DequeueTime: timestamppb.New(clock.Now(ctx)),
-			})
-			if err != nil {
-				return err
-			}
-			bldrQ.TriggeredBuilds = append(bldrQ.TriggeredBuilds, pb)
-		}
-		bldrQ.PendingBuilds = bldrQ.PendingBuilds[toPop:]
+	if len(bldrQ.PendingBuilds) <= 0 || len(bldrQ.TriggeredBuilds) >= int(mcb) {
+		return nil
 	}
 
-	return nil
+	// Pop as many pending builds as allowed by max_concurrent_builds.
+	toPop := int(math.Min(float64(int(mcb)-len(bldrQ.TriggeredBuilds)), float64(len(bldrQ.PendingBuilds))))
+	batchCreateTask := &taskdefs.BatchCreateBackendBuildTasks{
+		DequeueTime: timestamppb.New(clock.Now(ctx)),
+	}
+	for _, pb := range bldrQ.PendingBuilds[:toPop] {
+		batchCreateTask.Requests = append(batchCreateTask.Requests,
+			&taskdefs.BatchCreateBackendBuildTasks_Request{
+				BuildId:   pb,
+				RequestId: uuid.New().String(),
+			})
+		bldrQ.TriggeredBuilds = append(bldrQ.TriggeredBuilds, pb)
+	}
+	bldrQ.PendingBuilds = bldrQ.PendingBuilds[toPop:]
+
+	return CreateBatchCreateBackendBuildTasks(ctx, batchCreateTask)
 }
