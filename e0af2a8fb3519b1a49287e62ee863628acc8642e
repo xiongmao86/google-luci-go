@@ -93,6 +93,30 @@
       },
       "revId": "e0af2a8fb3519b1a49287e62ee863628acc8642e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2255a1de_602011f2",
+        "filename": "milo/ui/src/common/feature_flags/provider.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-06T02:04:42Z",
+      "side": 1,
+      "message": "But you are still constructing an object here.\nThe object will have a new instance every single re-render.\nTherefore the setter context is updated every single re-render, triggering re-render in the downstream.",
+      "parentUuid": "eeb164f4_61901eb2",
+      "range": {
+        "startLine": 93,
+        "startChar": 13,
+        "endLine": 96,
+        "endChar": 7
+      },
+      "revId": "e0af2a8fb3519b1a49287e62ee863628acc8642e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
