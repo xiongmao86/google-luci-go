@@ -141,7 +141,7 @@ func init() {
 
 	tq.RegisterTaskClass(tq.TaskClass{
 		ID:        "create-backend-task-go",
-		Kind:      tq.Transactional,
+		Kind:      tq.FollowsContext,
 		Prototype: (*taskdefs.CreateBackendBuildTask)(nil),
 		Queue:     "create-backend-task-go",
 		Handler: func(ctx context.Context, payload proto.Message) error {
@@ -213,6 +213,17 @@ func init() {
 		Handler: func(ctx context.Context, payload proto.Message) error {
 			t := payload.(*taskdefs.PopPendingBuildTask)
 			return PopPendingBuildTask(ctx, t.BuildId, t.BuilderId)
+		},
+	})
+
+	tq.RegisterTaskClass(tq.TaskClass{
+		ID:        "batch-create-backend-tasks",
+		Kind:      tq.FollowsContext,
+		Prototype: (*taskdefs.BatchCreateBackendBuildTask)(nil),
+		Queue:     "create-backend-task-go",
+		Handler: func(ctx context.Context, payload proto.Message) error {
+			t := payload.(*taskdefs.BatchCreateBackendBuildTask)
+			return BatchCreateBackendBuildTask(ctx, t)
 		},
 	})
 }
