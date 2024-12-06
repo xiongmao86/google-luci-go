@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e42d509_47aeaf91",
+        "filename": "milo/ui/src/common/feature_flags/provider.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-06T01:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "422e030e_5d8e65dd",
+      "range": {
+        "startLine": 65,
+        "startChar": 17,
+        "endLine": 65,
+        "endChar": 25
+      },
+      "revId": "e0af2a8fb3519b1a49287e62ee863628acc8642e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7806a3cb_10b1a148",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-06T00:36:38Z",
       "side": 1,
       "message": "You need to put them behind a `useMemo` otherwise updates are still triggered.",
+      "range": {
+        "startLine": 93,
+        "startChar": 13,
+        "endLine": 96,
+        "endChar": 7
+      },
+      "revId": "e0af2a8fb3519b1a49287e62ee863628acc8642e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb164f4_61901eb2",
+        "filename": "milo/ui/src/common/feature_flags/provider.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-06T01:57:32Z",
+      "side": 1,
+      "message": "what should be wrapped? They are already in a useCallback.",
+      "parentUuid": "7806a3cb_10b1a148",
       "range": {
         "startLine": 93,
         "startChar": 13,
