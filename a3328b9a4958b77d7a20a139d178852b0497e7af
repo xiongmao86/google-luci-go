@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e1a69a1_da70ae94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-12-06T17:22:40Z",
+      "side": 1,
+      "message": "Nice! These changes look great. I also appreciate that this change adds a logout button 😄\n\nThe one bit of feedback I have (that can be a separate CL) is that I think the logout menu doesn\u0027t completely look like it matches the AT\u0026D spec to me - I\u0027m not sure if this is specified in the spec, but if possible it may make sense to take a look through the spec, Figma libraries, and maybe existing examples of UIs implementing the spec (mostly tools owned by Android) to see if we can find references for what this should look like.",
+      "revId": "a3328b9a4958b77d7a20a139d178852b0497e7af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
