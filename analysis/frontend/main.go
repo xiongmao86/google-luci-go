@@ -16,7 +16,6 @@ package main
 
 import (
 	"context"
-	"net/http"
 	"os"
 
 	"go.chromium.org/luci/auth/identity"
@@ -91,9 +90,6 @@ func main() {
 		// it is annoying to deploy them with every backend service.
 		mw := pageBase(srv)
 		handlers.RegisterRoutes(srv.Routes, mw)
-		srv.Routes.Static("/static/", mw, http.Dir("./ui/dist"))
-		// Anything that is not found, serve app html and let the client side router handle it.
-		srv.Routes.NotFound(mw, handlers.IndexPage)
 
 		return nil
 	})
