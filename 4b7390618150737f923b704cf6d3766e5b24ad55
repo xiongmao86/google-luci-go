@@ -3,6 +3,277 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18ca146c_76ec28e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-12-06T19:59:27Z",
+      "side": 1,
+      "message": "`max_age_scheduled` uses seconds.\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/appengine/internal/metrics/v2.go;l\u003d202\n\nIt\u0027d be good to use the same unit across all the related metrics.",
+      "range": {
+        "startLine": 10,
+        "startChar": 29,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "revId": "4b7390618150737f923b704cf6d3766e5b24ad55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c573f1f_b3cafacb",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-12-06T19:59:27Z",
+      "side": 1,
+      "message": "`scheduled time` can be read as the time at which the build was scheduled. However, we are computing the age, which is the duration, not a stamp.\n\nWDYT of naming this as `ages`?",
+      "range": {
+        "startLine": 242,
+        "startChar": 5,
+        "endLine": 242,
+        "endChar": 19
+      },
+      "revId": "4b7390618150737f923b704cf6d3766e5b24ad55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "088ce049_9f5f3896",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-12-06T19:59:27Z",
+      "side": 1,
+      "message": "not necessary, if this CL doesn\u0027t precompute the percentiles",
+      "range": {
+        "startLine": 243,
+        "startChar": 5,
+        "endLine": 243,
+        "endChar": 23
+      },
+      "revId": "4b7390618150737f923b704cf6d3766e5b24ad55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88217331_f074555a",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-12-06T19:59:27Z",
+      "side": 1,
+      "message": "this existing logic uses `eg.Go()` to run the queries in parallel. However, this CL executes the queries for SCHEDULED (L245-257) and STARTED (L277-284) sequentially.\n\nCould you run them in parallel to reduce the total execution time?",
+      "range": {
+        "startLine": 245,
+        "startChar": 1,
+        "endLine": 245,
+        "endChar": 35
+      },
+      "revId": "4b7390618150737f923b704cf6d3766e5b24ad55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89595b82_c6563df9",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-12-06T19:59:27Z",
+      "side": 1,
+      "message": "nit; we are computing the ages of the pending builds. I think, the var names could be simplified as `age`.\n\n```\nerrRunBatch :\u003d data store.RunBatch(.., func(builds *model.Build) error {\n  age \u003d clock.Now(ctx).Sub(build.Proto....).Minutes()\n  ages \u003d append(ages, age)\n  return nil\n}, nil)\n```",
+      "range": {
+        "startLine": 250,
+        "startChar": 3,
+        "endLine": 251,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c482d5dc_a2fa09a0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/metrics/builder.go",
+              "range": {
+                "startLine": 250,
+                "startChar": 0,
+                "endLine": 252,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tage :\u003d clock.Now(ctx).Sub(build.Proto.CreateTime.AsTime()).Minutes()\n\t\t\tscheduledTimes \u003d append(scheduledTimes, age)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4b7390618150737f923b704cf6d3766e5b24ad55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "478f51c1_28e8d15c",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-12-06T19:59:27Z",
+      "side": 1,
+      "message": "this must be the same as `len(scheduledTimes)`. please remove",
+      "range": {
+        "startLine": 254,
+        "startChar": 3,
+        "endLine": 254,
+        "endChar": 13
+      },
+      "revId": "4b7390618150737f923b704cf6d3766e5b24ad55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1998d2c_f9445660",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-12-06T19:59:27Z",
+      "side": 1,
+      "message": "As I mentioned in another comment, these aren\u0027t necessary. Even if Buildbucket precomputes and reports the percentiles, they wouldn\u0027t be useful when Mash query changes the aggregation keys.\n\nFor example, if Mash adds `GroupBy([project, bucket])` to compute the per-bucket percentiles to answer the following question, it should recompute the percentiles after aggregating all the per-builder data into per-bucket data.\n- What\u0027s the P50/95/99 build-age percentiles among all the tryjob builders? i.e., `bucket:try`.",
+      "range": {
+        "startLine": 272,
+        "startChar": 2,
+        "endLine": 273,
+        "endChar": 57
+      },
+      "revId": "4b7390618150737f923b704cf6d3766e5b24ad55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3105dbf6_93c74391",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-12-06T19:59:27Z",
+      "side": 1,
+      "message": "If the precomputed percentiles are removed, this can be as follows\n\n```\nfor _, age :\u003d range scheduledTimes {\n    V2.Age.Add(age)\n}\n```",
+      "range": {
+        "startLine": 275,
+        "startChar": 2,
+        "endLine": 275,
+        "endChar": 57
+      },
+      "revId": "4b7390618150737f923b704cf6d3766e5b24ad55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b628322_e005673b",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-12-06T19:59:27Z",
+      "side": 1,
+      "message": "This can use the existing code. It will be the same or possibly more performative. \n\n```\nnStarted, err \u003d datastore.Count(eCtx, q.Eq(\"status_v2\", pb.Status_STARTED))\n```",
+      "range": {
+        "startLine": 277,
+        "startChar": 1,
+        "endLine": 285,
+        "endChar": 0
+      },
+      "revId": "4b7390618150737f923b704cf6d3766e5b24ad55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89377ddf_cb6bb7ad",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-12-06T19:59:27Z",
+      "side": 1,
+      "message": "This is to specify the unit of the metric values, which is should be `types.Seconds`. Unless there is a specific reasons, can you add back `\u0026types.MetricMetadata{Units: types.Seconds}`?",
+      "range": {
+        "startLine": 208,
+        "startChar": 3,
+        "endLine": 208,
+        "endChar": 7
+      },
+      "revId": "4b7390618150737f923b704cf6d3766e5b24ad55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b825d78a_337e29a0",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-12-06T19:59:27Z",
+      "side": 1,
+      "message": "Mash provides built-in functions to compute percentile and # of samples at a given moment, so it isn\u0027t necessary for Buildbucket to report the number of samples and recompute percentiles.\n- go/mash-reference#percentile\n- go/mash-reference#distributioncount\n\ni.e., those metrics fields are not necessary. please remove them.\n\nAlso, as we discussed in a previous CL, please add `field.String(\u0027status\u0027)`. It will only be `PENDING`, but it will make graphs looking more intuitive, because the field will be displayed as a label in the graph, so that viewers can easily recognize a graph is for the P50 ages of pending builds.",
+      "range": {
+        "startLine": 210,
+        "startChar": 3,
+        "endLine": 212,
+        "endChar": 20
+      },
+      "revId": "4b7390618150737f923b704cf6d3766e5b24ad55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "274e3a8c_091b1432",
         "filename": "go.mod",
         "patchSetId": 12
