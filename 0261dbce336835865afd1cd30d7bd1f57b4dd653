@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8bdf611_89501163",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-06T22:07:13Z",
+      "side": 1,
+      "message": "nit: `merr[i] \u003d fn(ctx, req)`",
+      "range": {
+        "startLine": 522,
+        "startChar": 4,
+        "endLine": 524,
+        "endChar": 5
+      },
+      "revId": "0261dbce336835865afd1cd30d7bd1f57b4dd653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "307a8d8e_b08cb5c2",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-06T22:07:13Z",
+      "side": 1,
+      "message": "I think also need to propagate DeduplicationKeyPrefix?",
+      "range": {
+        "startLine": 552,
+        "startChar": 18,
+        "endLine": 552,
+        "endChar": 46
+      },
+      "revId": "0261dbce336835865afd1cd30d7bd1f57b4dd653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8977eea5_e599baf7",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-06T22:07:13Z",
+      "side": 1,
+      "message": "I believe AddTask checks this already",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 3
+      },
+      "revId": "0261dbce336835865afd1cd30d7bd1f57b4dd653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
