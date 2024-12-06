@@ -47,6 +47,7 @@ import (
 	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/model"
+	taskdefs "go.chromium.org/luci/buildbucket/appengine/tasks/defs"
 	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
 )
@@ -63,6 +64,8 @@ const (
 	runTaskGiveUpTimeoutDefault = 10 * 60 * time.Second
 
 	cipdCacheTTL = 10 * time.Minute
+
+	maxBatchTaskCreationRetries = 10
 )
 
 type cipdPackageDetails struct {
@@ -501,4 +504,45 @@ func shouldCheckLiveness(ctx context.Context, bld *model.Build, backendCfg *pb.B
 		return true, bldr.Config.GetHeartbeatTimeoutSecs(), nil
 	}
 	return false, 0, nil
+}
+
+func BatchCreateBackendBuildTask(ctx context.Context, batchTask *taskdefs.BatchCreateBackendBuildTask) error {
+	if batchTask.Retries > maxBatchTaskCreationRetries {
+		for _, req := range batchTask.Requests {
+			if err := failBuild(ctx, req.BuildId, "Backend task creation failure."); err != nil {
+				return err
+			}
+		}
+		return tq.Fatal.Apply(errors.Reason("has retried %d times, giving up", batchTask.Retries).Err())
+	}
+
+	toRetry := make([]*taskdefs.BatchCreateBackendBuildTask_Request, 0, len(batchTask.Requests))
+	for _, req := range batchTask.Requests {
+		err := CreateBackendBuildTask(ctx, &taskdefs.CreateBackendBuildTask{
+			BuildId:     req.BuildId,
+			RequestId:   req.RequestId,
+			DequeueTime: batchTask.DequeueTime,
+		})
+
+		if err != nil {
+			fmt.Println(err)
+			logging.Errorf(ctx, "failed to enqueue CreateBackendBuildTask for build %d: %s", req.BuildId, err)
+			toRetry = append(toRetry, req)
+		}
+	}
+
+	if len(toRetry) == 0 {
+		return nil
+	}
+	fmt.Println("toRetry", toRetry, len(toRetry))
+
+	newBatchTask := &taskdefs.BatchCreateBackendBuildTask{
+		Requests:    toRetry,
+		Retries:     batchTask.Retries + 1,
+		DequeueTime: batchTask.DequeueTime,
+	}
+
+	return tq.AddTask(ctx, &tq.Task{
+		Payload: newBatchTask,
+	})
 }
