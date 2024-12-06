@@ -205,9 +205,11 @@ var (
 			"buildbucket/v2/builds/age",
 			opt,
 			"Age of pending builds",
-			&types.MetricMetadata{Units: types.Seconds},
-			bucketer,
-			generateBaseFields(pb.CustomMetricBase_CUSTOM_METRIC_BASE_AGE)...,
+			nil,
+			distribution.GeometricBucketer(2, 10),
+			field.Int("count"),
+			field.Int("mean"),
+			field.Int("p50"),
 		),
 	}
 )
