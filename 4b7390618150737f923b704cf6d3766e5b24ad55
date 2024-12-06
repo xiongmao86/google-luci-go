@@ -16,6 +16,24 @@
       "message": "Are these changes related?",
       "revId": "4b7390618150737f923b704cf6d3766e5b24ad55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a3a82a_1bc0d355",
+        "filename": "go.mod",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-12-06T18:24:29Z",
+      "side": 1,
+      "message": "Not really, they\u0027re just updates on the packages we\u0027re using right now. I believe it was triggered by `go mod tidy`",
+      "parentUuid": "274e3a8c_091b1432",
+      "revId": "4b7390618150737f923b704cf6d3766e5b24ad55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
