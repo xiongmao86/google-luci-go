@@ -26,6 +26,7 @@ import (
 	"time"
 
 	"github.com/golang/mock/gomock"
+	"github.com/google/uuid"
 	codepb "google.golang.org/genproto/googleapis/rpc/code"
 	statuspb "google.golang.org/genproto/googleapis/rpc/status"
 	"google.golang.org/grpc/codes"
@@ -36,6 +37,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	cipdpb "go.chromium.org/luci/cipd/api/cipd/v1"
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/memlogger"
@@ -779,6 +781,74 @@ func TestCreateBackendTask(t *testing.T) {
 				assert.Loosely(c, tasks[0].Payload.(*taskdefs.CheckBuildLiveness).GetHeartbeatTimeout(), should.BeZero)
 				assert.Loosely(c, tasks[0].ETA, should.Match(now.Add(1*time.Minute)))
 			})
+		})
+	})
+}
+
+func TestBatchCreateBackendBuildTask(t *testing.T) {
+	t.Parallel()
+
+	ftt.Run("BatchCreateBackendBuildTask", t, func(c *ftt.Test) {
+		newTask := func(ctx context.Context, bIDs []int64) *taskdefs.BatchCreateBackendBuildTask {
+			ret := &taskdefs.BatchCreateBackendBuildTask{
+				DequeueTime: timestamppb.New(clock.Now(ctx)),
+			}
+			for _, bID := range bIDs {
+				ret.Requests = append(ret.Requests, &taskdefs.BatchCreateBackendBuildTask_Request{
+					BuildId:   bID,
+					RequestId: uuid.New().String(),
+				})
+			}
+			return ret
+		}
+
+		t.Run("ok", func(t *testing.T) {
+			ctx := memory.Use(context.Background())
+			ctx, _ = tq.TestingContext(ctx, nil)
+			task := newTask(ctx, []int64{1, 2, 3})
+			assert.That(t, BatchCreateBackendBuildTask(ctx, task), should.ErrLike(nil))
+		})
+
+		t.Run("retried", func(t *testing.T) {
+			ctx := memory.Use(context.Background())
+			ctx, sch := tq.TestingContext(ctx, nil)
+			task := newTask(ctx, []int64{0, 1})
+			assert.That(t, BatchCreateBackendBuildTask(ctx, task), should.ErrLike(nil))
+
+			assert.That(t, len(sch.Tasks()), should.Equal(2))
+			assert.Loosely(t, sch.Tasks()[0].Payload.(*taskdefs.CreateBackendBuildTask), should.NotBeNil)
+
+			nt := sch.Tasks()[1].Payload.(*taskdefs.BatchCreateBackendBuildTask)
+			assert.Loosely(t, nt, should.NotBeNil)
+			assert.That(t, nt.Retries, should.Equal(int32(1)))
+			assert.That(t, len(nt.Requests), should.Equal(1))
+			assert.That(t, nt.Requests[0].BuildId, should.Equal(int64(0)))
+		})
+
+		t.Run("give_up_retrying", func(t *testing.T) {
+			ctx := txndefer.FilterRDS(memory.Use(context.Background()))
+			datastore.GetTestable(ctx).AutoIndex(true)
+			datastore.GetTestable(ctx).Consistent(true)
+			ctx, sch := tq.TestingContext(ctx, nil)
+			task := newTask(ctx, []int64{1})
+			b := &model.Build{
+				ID: 1,
+				Proto: &pb.Build{
+					Id: 1,
+					Builder: &pb.BuilderID{
+						Builder: "builder",
+						Bucket:  "bucket",
+						Project: "project",
+					},
+					Status: pb.Status_SUCCESS,
+				},
+			}
+			assert.That(t, datastore.Put(ctx, b), should.ErrLike(nil))
+			eb := &model.Build{ID: 1}
+			assert.That(t, datastore.Get(ctx, eb), should.ErrLike(nil))
+			task.Retries = maxBatchTaskCreationRetries + 1
+			assert.That(t, BatchCreateBackendBuildTask(ctx, task), should.ErrLike("giving up"))
+			assert.That(t, len(sch.Tasks()), should.Equal(0))
 		})
 	})
 }
