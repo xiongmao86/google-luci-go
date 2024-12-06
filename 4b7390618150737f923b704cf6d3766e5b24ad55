@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd8692a5_f84927fd",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-06T21:17:48Z",
+      "side": 1,
+      "message": "I think we could add each age to the metric when iterating each build? Since we don\u0027t need to do any pre-computation/consolidation after the query. And if so this list is not necessary as well",
+      "parentUuid": "9c573f1f_b3cafacb",
+      "range": {
+        "startLine": 242,
+        "startChar": 5,
+        "endLine": 242,
+        "endChar": 19
+      },
+      "revId": "4b7390618150737f923b704cf6d3766e5b24ad55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "088ce049_9f5f3896",
         "filename": "buildbucket/appengine/internal/metrics/builder.go",
         "patchSetId": 12
@@ -89,6 +113,57 @@
         "endLine": 245,
         "endChar": 35
       },
+      "revId": "4b7390618150737f923b704cf6d3766e5b24ad55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b6a30d9_8ef777b5",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-06T21:17:48Z",
+      "side": 1,
+      "message": "I think it\u0027s better to use the same now time for all results.",
+      "range": {
+        "startLine": 250,
+        "startChar": 23,
+        "endLine": 250,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f547cfd8_edaf54ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/metrics/builder.go",
+              "range": {
+                "startLine": 245,
+                "startChar": 0,
+                "endLine": 245,
+                "endChar": 0
+              },
+              "replacement": "\tnow :\u003d clock.Now(ctx)\n"
+            },
+            {
+              "path": "buildbucket/appengine/internal/metrics/builder.go",
+              "range": {
+                "startLine": 250,
+                "startChar": 0,
+                "endLine": 251,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tbuildPendingTime :\u003d now.Sub(build.Proto.CreateTime.AsTime()).Minutes()\n"
+            }
+          ]
+        }
+      ],
       "revId": "4b7390618150737f923b704cf6d3766e5b24ad55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -244,6 +319,29 @@
         "startChar": 3,
         "endLine": 208,
         "endChar": 7
+      },
+      "revId": "4b7390618150737f923b704cf6d3766e5b24ad55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d2f928c_b9bb36a1",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-06T21:17:48Z",
+      "side": 1,
+      "message": "What\u0027s the reason to change the bucketer?",
+      "range": {
+        "startLine": 209,
+        "startChar": 3,
+        "endLine": 209,
+        "endChar": 41
       },
       "revId": "4b7390618150737f923b704cf6d3766e5b24ad55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
