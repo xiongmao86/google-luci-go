@@ -87,6 +87,30 @@
       },
       "revId": "ff22e0d04c0e918df611105eec853b917b0f1a6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28dc98b5_b87eae25",
+        "filename": "buildbucket/appengine/tasks/pop_pending_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-06T00:08:20Z",
+      "side": 1,
+      "message": "To exalain the current approach: the `PopPendingBuilds` task calculates the number of pending builds it can trigger then triggers them one by one: it\u0027ll move each build from pending queue to triggered queue after the  `CreateBackendBuildTask` task is enqueued. \n\nThe problem here is that it\u0027s possible to have too many pending builds to trigger in one transaction. My current approach in the CL is to trigger the builds in batches (each batch in a separate transaction), but as you pointed out, those transactions can still be too frequent. So alternatively I\u0027m thinking to make each `PopPendingBuilds` to trigger at most one batch of builds, and then enqueue a follow-up one if there are more. \n\n----------------------\n\nWith that said, I think BatchCreateBackendBuildTask also works, and even better it will keep the same when Buildbucket changes concurrency mode (unlike the current approach where we should remove the batch limit in Optimistic mode). So I\u0027ll do that instead.",
+      "parentUuid": "74249a7b_fe54795e",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 57
+      },
+      "revId": "ff22e0d04c0e918df611105eec853b917b0f1a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
