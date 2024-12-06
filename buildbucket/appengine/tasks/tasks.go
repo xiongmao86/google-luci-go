@@ -141,7 +141,7 @@ func init() {
 
 	tq.RegisterTaskClass(tq.TaskClass{
 		ID:        "create-backend-task-go",
-		Kind:      tq.Transactional,
+		Kind:      tq.FollowsContext,
 		Prototype: (*taskdefs.CreateBackendBuildTask)(nil),
 		Queue:     "create-backend-task-go",
 		Handler: func(ctx context.Context, payload proto.Message) error {
@@ -213,6 +213,17 @@ func init() {
 		Handler: func(ctx context.Context, payload proto.Message) error {
 			t := payload.(*taskdefs.PopPendingBuildTask)
 			return PopPendingBuildTask(ctx, t.BuildId, t.BuilderId)
+		},
+	})
+
+	tq.RegisterTaskClass(tq.TaskClass{
+		ID:        "batch-create-backend-tasks",
+		Kind:      tq.FollowsContext,
+		Prototype: (*taskdefs.BatchCreateBackendBuildTasks)(nil),
+		Queue:     "batch-create-backend-tasks",
+		Handler: func(ctx context.Context, payload proto.Message) error {
+			t := payload.(*taskdefs.BatchCreateBackendBuildTasks)
+			return BatchCreateBackendBuildTasks(ctx, t)
 		},
 	})
 }
@@ -361,6 +372,18 @@ func CreatePopPendingBuildTask(ctx context.Context, task *taskdefs.PopPendingBui
 	}
 	return tq.AddTask(ctx, &tq.Task{
 		Title:   fmt.Sprintf("pop-pending-build-%d", task.BuildId),
+		Payload: task,
+	})
+}
+
+// CreateBatchCreateBackendBuildTasks enqueues a BatchCreateBackendBuildTasks task.
+func CreateBatchCreateBackendBuildTasks(ctx context.Context, task *taskdefs.BatchCreateBackendBuildTasks) error {
+	for _, req := range task.GetRequests() {
+		if req.BuildId == 0 {
+			return errors.Reason("build_id is required").Err()
+		}
+	}
+	return tq.AddTask(ctx, &tq.Task{
 		Payload: task,
 	})
 }
