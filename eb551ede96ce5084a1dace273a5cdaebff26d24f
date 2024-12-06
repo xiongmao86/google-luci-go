@@ -16,6 +16,98 @@
       "message": "PTAL",
       "revId": "eb551ede96ce5084a1dace273a5cdaebff26d24f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b28e60eb_e3f93aca",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-06T18:32:53Z",
+      "side": 1,
+      "message": "since all builds are independent at that point, it would better to do all that in parallel, collecting all errors and handling them in the end",
+      "range": {
+        "startLine": 512,
+        "startChar": 0,
+        "endLine": 533,
+        "endChar": 2
+      },
+      "revId": "eb551ede96ce5084a1dace273a5cdaebff26d24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e5e4bd3_d2b45c23",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-06T18:32:53Z",
+      "side": 1,
+      "message": "dequeue_time",
+      "range": {
+        "startLine": 169,
+        "startChar": 28,
+        "endLine": 169,
+        "endChar": 39
+      },
+      "revId": "eb551ede96ce5084a1dace273a5cdaebff26d24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f2c5f25_7607772d",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-06T18:32:53Z",
+      "side": 1,
+      "message": "This likely implies the caller from a non-transaction context should be populating DeduplicationKey for idempotency on retries (see https://pkg.go.dev/go.chromium.org/luci/server/tq#Task). Theoretically we can rely on task backend\u0027s request ID, but I feel like it might be confusing and it is better to skip unnecessary retries earlier.\n\nFor this particular CL, BatchCreateBackendBuildTasks can have a \"deduplication_key\" inside or something, generated to be random one the task is enqueued. Then in the handler, when submitting individual CreateBackendBuildTask tasks, populate their DeduplicationKey as \"batch.deduplication_key:\u003cbuild ID\u003e\" or something like that. \n\nThat way if BatchCreateBackendBuildTasks is retried, no extra CreateBackendBuildTask will be enqueued.",
+      "range": {
+        "startLine": 144,
+        "startChar": 16,
+        "endLine": 144,
+        "endChar": 30
+      },
+      "revId": "eb551ede96ce5084a1dace273a5cdaebff26d24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b99dd2a_ea478e1f",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-06T18:32:53Z",
+      "side": 1,
+      "message": "`Transactional` unless there\u0027s really a plan to submit it non-transactionally",
+      "range": {
+        "startLine": 221,
+        "startChar": 16,
+        "endLine": 221,
+        "endChar": 30
+      },
+      "revId": "eb551ede96ce5084a1dace273a5cdaebff26d24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
