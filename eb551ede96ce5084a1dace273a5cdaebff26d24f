@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9151b464_20fe8588",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-06T18:34:34Z",
+      "side": 1,
+      "message": "oh also this should be handled the same way as a failure to enqueue CreateBackendBuildTask: we should keep retrying until all builds are actually canceled/marked as failed. Otherwise we\u0027ll get stuck builds.\n\nI guess we can have a second retry limit for most pathological cases...",
+      "range": {
+        "startLine": 515,
+        "startChar": 4,
+        "endLine": 515,
+        "endChar": 14
+      },
+      "revId": "eb551ede96ce5084a1dace273a5cdaebff26d24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b28e60eb_e3f93aca",
         "filename": "buildbucket/appengine/tasks/backend.go",
         "patchSetId": 3
