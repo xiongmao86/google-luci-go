@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/gcloud/pubsub"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/buildbucket/appengine/internal/resultdb"
@@ -141,7 +142,7 @@ func init() {
 
 	tq.RegisterTaskClass(tq.TaskClass{
 		ID:        "create-backend-task-go",
-		Kind:      tq.Transactional,
+		Kind:      tq.FollowsContext,
 		Prototype: (*taskdefs.CreateBackendBuildTask)(nil),
 		Queue:     "create-backend-task-go",
 		Handler: func(ctx context.Context, payload proto.Message) error {
@@ -215,6 +216,17 @@ func init() {
 			return PopPendingBuildTask(ctx, t.BuildId, t.BuilderId)
 		},
 	})
+
+	tq.RegisterTaskClass(tq.TaskClass{
+		ID:        "batch-create-backend-tasks",
+		Kind:      tq.FollowsContext,
+		Prototype: (*taskdefs.BatchCreateBackendBuildTasks)(nil),
+		Queue:     "batch-create-backend-tasks",
+		Handler: func(ctx context.Context, payload proto.Message) error {
+			t := payload.(*taskdefs.BatchCreateBackendBuildTasks)
+			return BatchCreateBackendBuildTasks(ctx, t)
+		},
+	})
 }
 
 // CancelBackendTask enqueues a task queue task to cancel the given Backend
@@ -262,13 +274,26 @@ func CreateSwarmingBuildTask(ctx context.Context, task *taskdefs.CreateSwarmingB
 // CreateBackendBuildTask enqueues a Cloud Tasks task to create a backend task
 // from the given build.
 func CreateBackendBuildTask(ctx context.Context, task *taskdefs.CreateBackendBuildTask) error {
+	return createBackendBuildTaskWithDedupKey(ctx, task, "")
+}
+
+func createBackendBuildTaskWithDedupKey(ctx context.Context, task *taskdefs.CreateBackendBuildTask, dedupKey string) error {
 	if task.GetBuildId() == 0 {
 		return errors.Reason("build_id is required").Err()
 	}
-	return tq.AddTask(ctx, &tq.Task{
+
+	t := &tq.Task{
 		Title:   fmt.Sprintf("create-backend-task-%d", task.BuildId),
 		Payload: task,
-	})
+	}
+
+	if dedupKey != "" {
+		if datastore.Raw(ctx) != nil && datastore.CurrentTransaction(ctx) != nil {
+			return errors.Reason("can only add DeduplicationKey when enqueueing the task outside of transaction").Err()
+		}
+		t.DeduplicationKey = dedupKey
+	}
+	return tq.AddTask(ctx, t)
 }
 
 // SyncSwarmingBuildTask enqueues a Cloud Tasks task to sync the Swarming task
@@ -363,4 +388,24 @@ func CreatePopPendingBuildTask(ctx context.Context, task *taskdefs.PopPendingBui
 		Title:   fmt.Sprintf("pop-pending-build-%d", task.BuildId),
 		Payload: task,
 	})
+}
+
+// createBatchCreateBackendBuildTasks enqueues a BatchCreateBackendBuildTasks task.
+func createBatchCreateBackendBuildTasks(ctx context.Context, task *taskdefs.BatchCreateBackendBuildTasks, dedupKey string) error {
+	for _, req := range task.GetRequests() {
+		if req.BuildId == 0 {
+			return errors.Reason("build_id is required").Err()
+		}
+	}
+
+	t := &tq.Task{
+		Payload: task,
+	}
+	if dedupKey != "" {
+		if datastore.Raw(ctx) != nil && datastore.CurrentTransaction(ctx) != nil {
+			return errors.Reason("can only add DeduplicationKey when enqueueing the task outside of transaction").Err()
+		}
+		t.DeduplicationKey = dedupKey
+	}
+	return tq.AddTask(ctx, t)
 }
