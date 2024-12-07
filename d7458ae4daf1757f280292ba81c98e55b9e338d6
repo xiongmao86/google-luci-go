@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac8728d_e822a374",
+        "filename": "buildbucket/appengine/tasks/pop_pending_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-07T01:18:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae3dc819_c6e8fe45",
+      "range": {
+        "startLine": 125,
+        "startChar": 29,
+        "endLine": 125,
+        "endChar": 33
+      },
+      "revId": "d7458ae4daf1757f280292ba81c98e55b9e338d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1ad82e2_d4540e05",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-06T22:13:17Z",
       "side": 1,
       "message": "there\u0027s `min(...)` generic function now in Go, no need use float math https://go.dev/ref/spec#Min_and_max",
+      "range": {
+        "startLine": 130,
+        "startChar": 10,
+        "endLine": 130,
+        "endChar": 104
+      },
+      "revId": "d7458ae4daf1757f280292ba81c98e55b9e338d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69b9d11d_14c4f7d4",
+        "filename": "buildbucket/appengine/tasks/pop_pending_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-07T01:18:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1ad82e2_d4540e05",
       "range": {
         "startLine": 130,
         "startChar": 10,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1184b405_19914f57",
+        "filename": "buildbucket/appengine/tasks/pop_pending_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-07T01:18:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef604c3f_2f18912d",
+      "revId": "d7458ae4daf1757f280292ba81c98e55b9e338d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "738ec05b_76dea651",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-12-06T22:13:17Z",
       "side": 1,
       "message": "I think it might make sense to do a small optimization: if `len(batchCreateTask.Requests) \u003d\u003d 1` then directly trigger the build creation task (skipping the batching).\n\nThis is because I believe most of the time we\u0027ll be launching builds one by one and this will reduce latency and cost a little bit (and shouldn\u0027t be too hard to code)",
+      "range": {
+        "startLine": 144,
+        "startChar": 8,
+        "endLine": 144,
+        "endChar": 68
+      },
+      "revId": "d7458ae4daf1757f280292ba81c98e55b9e338d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8f253e_f3578052",
+        "filename": "buildbucket/appengine/tasks/pop_pending_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-07T01:18:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "738ec05b_76dea651",
       "range": {
         "startLine": 144,
         "startChar": 8,
