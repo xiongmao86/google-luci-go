@@ -22,6 +22,30 @@
       },
       "revId": "1916e16c782030ac33efadf56d800b50f10db678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad6fbd2_46cce7f1",
+        "filename": "buildbucket/appengine/tasks/pop_pending_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-09T21:43:54Z",
+      "side": 1,
+      "message": "🤦 I clearly didn\u0027t think when made this change...\n\nDone",
+      "parentUuid": "81ddff5c_d07c79a0",
+      "range": {
+        "startLine": 127,
+        "startChar": 64,
+        "endLine": 127,
+        "endChar": 66
+      },
+      "revId": "1916e16c782030ac33efadf56d800b50f10db678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
