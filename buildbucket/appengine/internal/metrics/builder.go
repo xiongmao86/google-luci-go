@@ -29,6 +29,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/common/tsmon"
+	"go.chromium.org/luci/common/tsmon/distribution"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/buildbucket/appengine/model"
@@ -217,10 +218,41 @@ func reportBuildCount(ctx context.Context, project, bucket, legacyBucket, builde
 		Eq("experimental", false).
 		Eq("tags", "builder:"+builder)
 	eg, eCtx := errgroup.WithContext(ctx)
+
 	eg.Go(func() (err error) {
-		nScheduled, err = datastore.Count(eCtx, q.Eq("status_v2", pb.Status_SCHEDULED))
+		var ages = []float64{}
+		now := clock.Now(ctx)
+
+		errRunBatch := datastore.RunBatch(
+			eCtx, 64, q.Eq("status_v2", pb.Status_SCHEDULED),
+			func(build *model.Build) error {
+				// Process scheduled time of pending builds
+				// and add to V2.Age metric
+				age := now.Sub(build.Proto.CreateTime.AsTime()).Minutes()
+				ages = append(ages, age)
+
+				return nil
+			},
+		)
+
+		if errRunBatch != nil {
+			return errRunBatch
+		}
+		if len(ages) > 0 {
+			// Populate distribution
+			ageDistribution := distribution.New(V2.Age.Bucketer())
+
+			for i := 0; i < len(ages); i++ {
+				ageDistribution.Add(ages[i])
+			}
+
+			// Add distribution
+			V2.Age.Set(ctx, ageDistribution, pb.Status_name[int32(pb.Status_SCHEDULED)])
+		}
+		nScheduled = int64(len(ages))
 		return
 	})
+
 	eg.Go(func() (err error) {
 		nStarted, err = datastore.Count(eCtx, q.Eq("status_v2", pb.Status_STARTED))
 		return
