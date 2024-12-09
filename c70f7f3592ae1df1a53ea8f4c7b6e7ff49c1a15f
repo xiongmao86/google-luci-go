@@ -26,6 +26,70 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c19b0a2_d051dbb8",
+        "filename": "analysis/frontend/handlers/routes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-12-09T05:33:42Z",
+      "side": 1,
+      "message": "Redefinition of flag from main.go, are you sure the server doesn\u0027t blow up when starting?",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "c70f7f3592ae1df1a53ea8f4c7b6e7ff49c1a15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97f1198_ac6b5883",
+        "filename": "analysis/frontend/handlers/routes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-12-09T05:33:42Z",
+      "side": 1,
+      "message": "The URL value provided doesn\u0027t have a trailing slash, so this probably does nothing?",
+      "range": {
+        "startLine": 38,
+        "startChar": 32,
+        "endLine": 38,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ddd2df36_a52d8ae1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/frontend/handlers/routes.go",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "\t\turl \u003d strings.TrimSuffix(url, \"tests\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c70f7f3592ae1df1a53ea8f4c7b6e7ff49c1a15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b67e856_fc772b68",
         "filename": "analysis/server/server.go",
         "patchSetId": 2
