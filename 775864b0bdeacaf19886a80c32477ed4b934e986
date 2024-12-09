@@ -16,6 +16,53 @@
       "message": "PTAL",
       "revId": "775864b0bdeacaf19886a80c32477ed4b934e986",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9483329_55265b9b",
+        "filename": "buildbucket/appengine/internal/buildcron/scan_builder_queues.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-09T19:56:34Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix buildbucket/appengine/internal/buildcron` to fix this.\n\nPlease fix.",
+      "parentUuid": "60811199_78b7a72d",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "775864b0bdeacaf19886a80c32477ed4b934e986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd637d1e_1eb9dc5f",
+        "filename": "buildbucket/appengine/internal/buildcron/scan_builder_queues.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-09T19:56:34Z",
+      "side": 1,
+      "message": "Consider adding a deduplication key to this task (dunno, something like \"scan_builder_queues:\u003cbuild-id\u003e\").\n\nIf this queue is backlogged for some reason, the cron job will keep adding more and more tasks to it (since it will keep seeing TriggeredBuilds/PendingBuilds not changing).\n\nAlso this will race with \"proper\" build termination, which may cause contention on the build queue entity. Since this is a fallback (is it?..) perhaps we can add additional check \"build ended more than X minutes ago\" to make it engage only if the proper build termination code path is stuck. Can also start logging warning in this case (since IIUC this fallback should not be happening).",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 5
+      },
+      "revId": "775864b0bdeacaf19886a80c32477ed4b934e986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
