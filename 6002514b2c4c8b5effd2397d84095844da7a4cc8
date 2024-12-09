@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "656c971f_2ea3ac49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-12-09T22:55:52Z",
+      "side": 1,
+      "message": "(I will leave to your judgement whether renaming or commenting is best here.)\n\nReturning a struct type which has all fields of Invocation minus extended properties would also avoid the problem, but may be a large refactor.",
+      "parentUuid": "6d7ccd5e_37220512",
+      "revId": "6002514b2c4c8b5effd2397d84095844da7a4cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06c9cbf1_12590a28",
         "filename": "resultdb/pbutil/invocation.go",
         "patchSetId": 1
