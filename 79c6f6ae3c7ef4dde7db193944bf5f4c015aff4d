@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "412b23fe_c6e8970a",
+        "filename": "recipes_py/bundle_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-12-09T20:07:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65f09a7b_f8725f16",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "79c6f6ae3c7ef4dde7db193944bf5f4c015aff4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "869af8b9_0d4d845a",
