@@ -46,6 +46,30 @@
       },
       "revId": "2f9b4b32921e3be4c609e9ac929994af230adc4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd25662e_5ce9b679",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-09T20:26:03Z",
+      "side": 1,
+      "message": "Both ages and count will be set in that case, aren\u0027t they?",
+      "parentUuid": "0f8c8dc1_12d14200",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 28
+      },
+      "revId": "2f9b4b32921e3be4c609e9ac929994af230adc4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
