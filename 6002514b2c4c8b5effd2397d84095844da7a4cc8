@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d7ccd5e_37220512",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-12-09T22:29:55Z",
+      "side": 1,
+      "message": "Sounds fine in principle.\n\nThere is some risk of bugs from folks assuming *pb.Invocation will have all fields populated, so renaming Read or commmenting it (although not everyone reads comments) to make clear it does not return extended properties would be good.",
+      "parentUuid": "5dad7053_f68cf31b",
+      "revId": "6002514b2c4c8b5effd2397d84095844da7a4cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06c9cbf1_12590a28",
         "filename": "resultdb/pbutil/invocation.go",
         "patchSetId": 1
