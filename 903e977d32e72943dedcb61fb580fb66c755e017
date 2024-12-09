@@ -328,6 +328,30 @@
       },
       "revId": "903e977d32e72943dedcb61fb580fb66c755e017",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69718907_19302690",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-09T23:17:02Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "699e32f2_19870aa5",
+      "range": {
+        "startLine": 333,
+        "startChar": 5,
+        "endLine": 333,
+        "endChar": 22
+      },
+      "revId": "903e977d32e72943dedcb61fb580fb66c755e017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
