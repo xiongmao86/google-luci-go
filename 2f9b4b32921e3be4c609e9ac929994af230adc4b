@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e48a56_b97c22d9",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-09T17:45:25Z",
+      "side": 1,
+      "message": "Why not set V2.Age here? What\u0027s the benefit of adding it to a list?\n\nFor counts, you could just keep a buildCount int and +1 here.",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 28
+      },
+      "revId": "2f9b4b32921e3be4c609e9ac929994af230adc4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
