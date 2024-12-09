@@ -733,6 +733,24 @@
       "parentUuid": "e2a3a82a_1bc0d355",
       "revId": "4b7390618150737f923b704cf6d3766e5b24ad55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43171795_93307687",
+        "filename": "go.mod",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-12-09T23:03:09Z",
+      "side": 1,
+      "message": "I just ran `go  mod tidy` in the ToT, and I don\u0027t see any changes. Also, There have been several changes submitted since yesterday, and none of them include these changes.\n\nCan you run `go mod tidy` again? It\u0027s possible that one of the previous patchsets included a new package that triggered these module updates, but in the next patchset, the package was removed.",
+      "parentUuid": "9673415e_864945f6",
+      "revId": "4b7390618150737f923b704cf6d3766e5b24ad55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
