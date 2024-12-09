@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c82c53e1_6b7ad7f3",
+        "filename": "swarming/server/cfg/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-09T23:25:26Z",
+      "side": 1,
+      "message": "\u003e If the pools have different RBE instances here, will there be any consequences?\n\u003e \nYes, only one of them will work, the rest will be idle. Pulling from multiple instances **at the same time** is not supported (nor implemented). This is a super rare edge case (considering we have been using only one RBE instance so far), there\u0027s actually no validation for it. It will just not work when attempted.\n\n\u003e Actually now think about it, why do we configure RBE instance at pool level instead of service level?\n\nBecause potentially we might want to have different pools use different RBE instances. For example to avoid hitting limits of a single instance (like number of bot classes in it). We managed to avoid it thus far though.",
+      "parentUuid": "c3adc4d4_fe59a679",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 27
+      },
+      "revId": "a296b1e4e682b396d844427c2c0ca28b8a38789c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5eb48874_54952c53",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-09T22:19:29Z",
       "side": 1,
       "message": "Swarming?",
+      "range": {
+        "startLine": 437,
+        "startChar": 15,
+        "endLine": 437,
+        "endChar": 18
+      },
+      "revId": "a296b1e4e682b396d844427c2c0ca28b8a38789c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2080c8b7_99363141",
+        "filename": "swarming/server/cfg/config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-09T23:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eb48874_54952c53",
       "range": {
         "startLine": 437,
         "startChar": 15,
