@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aea8cb9_7e39ce7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-09T20:58:22Z",
+      "side": 1,
+      "message": "PTAL. I decided I\u0027d rather add this than keep /handshake be stuck on Python for chromeos-swarming.",
+      "revId": "539347f2f48f58040dc744b73ab7882953c9b4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
