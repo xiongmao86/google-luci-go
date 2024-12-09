@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81ddff5c_d07c79a0",
+        "filename": "buildbucket/appengine/tasks/pop_pending_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-09T21:25:43Z",
+      "side": 1,
+      "message": "I believe `\u003e\u003d` is important here, since `mcb` is part of the config and it may change to be smaller than the current number of triggered builds.",
+      "range": {
+        "startLine": 127,
+        "startChar": 64,
+        "endLine": 127,
+        "endChar": 66
+      },
+      "revId": "1916e16c782030ac33efadf56d800b50f10db678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
