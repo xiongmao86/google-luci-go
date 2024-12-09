@@ -64,6 +64,24 @@
       "message": "let\u0027s copy from here to a t.TempDir instead for staging",
       "revId": "79c6f6ae3c7ef4dde7db193944bf5f4c015aff4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "917435cc_7e04ef7e",
+        "filename": "recipes_py/bundle_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-12-09T20:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "869af8b9_0d4d845a",
+      "revId": "79c6f6ae3c7ef4dde7db193944bf5f4c015aff4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
