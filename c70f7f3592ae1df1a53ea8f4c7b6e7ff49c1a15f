@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b85e67be_d5e543cf",
+        "filename": "analysis/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-12-09T05:28:11Z",
+      "side": 1,
+      "message": "Before we land this, I assume there will be a corresponding CL to define the value of this variable for all three LUCI Analysis deployments in infra/data?",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 19
+      },
+      "revId": "c70f7f3592ae1df1a53ea8f4c7b6e7ff49c1a15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b67e856_fc772b68",
+        "filename": "analysis/server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-12-09T05:28:11Z",
+      "side": 1,
+      "message": "The way the method is named suggests it is safe to call multiple times (simple getter) but it isn\u0027t. Suggest lifting the flag definition into main.go.",
+      "range": {
+        "startLine": 207,
+        "startChar": 5,
+        "endLine": 207,
+        "endChar": 14
+      },
+      "revId": "c70f7f3592ae1df1a53ea8f4c7b6e7ff49c1a15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
