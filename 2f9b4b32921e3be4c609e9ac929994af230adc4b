@@ -70,6 +70,30 @@
       },
       "revId": "2f9b4b32921e3be4c609e9ac929994af230adc4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb77c075_6d4aa4ea",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-09T22:56:44Z",
+      "side": 1,
+      "message": "To be clear, my suggested change is like below:\n\n```\nageDistribution :\u003d distribution.New(V2.Age.Bucketer())\n\neg.Go(func() (err error) {\n\t\tnow :\u003d clock.Now(ctx)\n\t\terr \u003d datastore.RunBatch(\n\t\t\teCtx, 64, q.Eq(\"status_v2\", pb.Status_SCHEDULED),\n\t\t\tfunc(build *model.Build) error {\n\t\t\t\t// Process scheduled time of pending builds\n\t\t\t\t// and add to V2.Age metric\n\t\t\t\tage :\u003d now.Sub(build.Proto.CreateTime.AsTime()).Minutes()\n\t\t\t\tageDistribution.Add(ages[i])\n\t\t\t\t\n\t\t\t\tnScheduled ++\n\t\t\t\treturn nil\n\t\t\t},\n\t\t)\n\n\t\treturn\n\t\t}\n```\n\nThen around L285  add `V2.Age.Set(ctx, ageDistribution, pb.Status_name[int32(pb.Status_SCHEDULED)])`\n\n----------------------------------\n\nMinor correction to above comment: if runBatch fails, the error will be caught be eg.Wait(), so no metrics will be updated (if we move `V2.Age.Set(ctx, ageDistribution, pb.Status_name[int32(pb.Status_SCHEDULED)])` to around L285 with other metrics).",
+      "parentUuid": "dd25662e_5ce9b679",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 28
+      },
+      "revId": "2f9b4b32921e3be4c609e9ac929994af230adc4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
