@@ -22,6 +22,30 @@
       },
       "revId": "2f9b4b32921e3be4c609e9ac929994af230adc4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f8c8dc1_12d14200",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-12-09T20:13:37Z",
+      "side": 1,
+      "message": "I believe there\u0027s a case where the runBatch fails and it would add everything up to the failure. And then after that, it would try to re run the batch so it would create duplicate adds.\n\nAs for the count, I\u0027m applying the same logic and updating it at the end success of the call.",
+      "parentUuid": "94e48a56_b97c22d9",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 28
+      },
+      "revId": "2f9b4b32921e3be4c609e9ac929994af230adc4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
