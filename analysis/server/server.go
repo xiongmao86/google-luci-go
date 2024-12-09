@@ -18,6 +18,7 @@ package server
 
 import (
 	"context"
+	f "flag"
 	"fmt"
 
 	"go.chromium.org/luci/common/errors"
@@ -135,7 +136,7 @@ func RegisterPRPCHandlers(srv *luciserver.Server) error {
 	analysispb.RegisterClustersServer(srv, rpc.NewClustersServer(ac))
 	analysispb.RegisterMetricsServer(srv, rpc.NewMetricsServer())
 	analysispb.RegisterProjectsServer(srv, rpc.NewProjectsServer())
-	analysispb.RegisterRulesServer(srv, rpc.NewRulesServer(uiBaseURL(srv), bc, selfEmail))
+	analysispb.RegisterRulesServer(srv, rpc.NewRulesServer(uiBaseURL(), bc, selfEmail))
 	analysispb.RegisterTestVariantsServer(srv, rpc.NewTestVariantsServer())
 	analysispb.RegisterTestHistoryServer(srv, rpc.NewTestHistoryServer())
 	analysispb.RegisterBuganizerTesterServer(srv, rpc.NewBuganizerTesterServer())
@@ -146,7 +147,7 @@ func RegisterPRPCHandlers(srv *luciserver.Server) error {
 
 // RegisterCrons registers cron handlers.
 func RegisterCrons(srv *luciserver.Server) {
-	updateAnalysisAndBugsHandler := bugscron.NewHandler(srv.Options.CloudProject, uiBaseURL(srv), srv.Options.Prod)
+	updateAnalysisAndBugsHandler := bugscron.NewHandler(srv.Options.CloudProject, uiBaseURL(), srv.Options.Prod)
 	cron.RegisterHandler("update-analysis-and-bugs", updateAnalysisAndBugsHandler.CronHandler)
 	attributeFilteredTestRunsHandler := failureattributes.NewFilteredRunsAttributionHandler(srv.Options.CloudProject)
 	cron.RegisterHandler("attribute-filtered-test-runs", attributeFilteredTestRunsHandler.CronHandler)
@@ -193,7 +194,7 @@ func RegisterTaskQueueHandlers(srv *luciserver.Server) error {
 	if err := verdictingester.RegisterTaskHandler(srv); err != nil {
 		return errors.Annotate(err, "register verdict ingester").Err()
 	}
-	if err := bugupdater.RegisterTaskHandler(srv, uiBaseURL(srv)); err != nil {
+	if err := bugupdater.RegisterTaskHandler(srv, uiBaseURL()); err != nil {
 		return errors.Annotate(err, "register bug updater").Err()
 	}
 	if err := changepointgrouper.RegisterTaskHandler(srv); err != nil {
@@ -203,6 +204,13 @@ func RegisterTaskQueueHandlers(srv *luciserver.Server) error {
 	return nil
 }
 
-func uiBaseURL(srv *luciserver.Server) string {
-	return fmt.Sprintf("https://%s.appspot.com", srv.Options.CloudProject)
+func uiBaseURL() string {
+	uiRedirectURL := "luci-milo-dev.appspot.com/ui/tests"
+	f.StringVar(
+		&uiRedirectURL,
+		"ui-redirect-url",
+		uiRedirectURL,
+		"The LUCI UI URL to redirect requests for the UI to.",
+	)
+	return fmt.Sprintf("https://%s", uiRedirectURL)
 }

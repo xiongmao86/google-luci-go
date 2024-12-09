@@ -15,10 +15,32 @@
 package handlers
 
 import (
+	f "flag"
+	"fmt"
+	"net/http"
+	"strings"
+
 	"go.chromium.org/luci/server/router"
 )
 
 // RegisterRoutes registers routes explicitly handled by the handler.
 func RegisterRoutes(r *router.Router, mw router.MiddlewareChain) {
-	r.GET("/", mw, IndexPage)
+	uiRedirectURL := "luci-milo-dev.appspot.com/ui/tests"
+	f.StringVar(
+		&uiRedirectURL,
+		"ui-redirect-url",
+		uiRedirectURL,
+		"The LUCI UI URL to redirect requests for the UI to.",
+	)
+
+	r.GET("/", nil, func(ctx *router.Context) {
+		url := fmt.Sprintf("https://%s%s", uiRedirectURL, ctx.Request.URL.Path)
+		url = strings.TrimSuffix(url, "tests/")
+		http.Redirect(ctx.Writer, ctx.Request, url, http.StatusFound)
+	})
+
+	r.NotFound(nil, func(ctx *router.Context) {
+		url := fmt.Sprintf("https://%s%s", uiRedirectURL, ctx.Request.URL.Path)
+		http.Redirect(ctx.Writer, ctx.Request, url, http.StatusFound)
+	})
 }
