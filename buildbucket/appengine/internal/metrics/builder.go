@@ -17,6 +17,8 @@ package metrics
 import (
 	"context"
 	"fmt"
+	"math"
+	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -29,6 +31,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/common/tsmon"
+	"go.chromium.org/luci/common/tsmon/distribution"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/buildbucket/appengine/model"
@@ -207,6 +210,24 @@ func reportMaxAge(ctx context.Context, project, bucket, legacyBucket, builder st
 	return nil
 }
 
+func percentile(data []float64, percentile float64) float64 {
+	if len(data) == 0 {
+		return 0.0 // Handle empty array case
+	}
+
+	sort.Float64s(data)
+
+	index := (percentile / 100) * float64(len(data)-1)
+	if index == math.Trunc(index) {
+		return data[int64(index)]
+	} else {
+		lowerIndex := int64(index)
+		upperIndex := lowerIndex + 1
+		weight := index - float64(lowerIndex)
+		return data[lowerIndex]*(1-weight) + data[upperIndex]*weight
+	}
+}
+
 // reportBuildCount computes and reports # of builds with SCHEDULED and STARTED.
 func reportBuildCount(ctx context.Context, project, bucket, legacyBucket, builder string, bldrDefinedMetrics []string) error {
 	var nScheduled, nStarted int64
@@ -217,10 +238,41 @@ func reportBuildCount(ctx context.Context, project, bucket, legacyBucket, builde
 		Eq("experimental", false).
 		Eq("tags", "builder:"+builder)
 	eg, eCtx := errgroup.WithContext(ctx)
+
 	eg.Go(func() (err error) {
-		nScheduled, err = datastore.Count(eCtx, q.Eq("status_v2", pb.Status_SCHEDULED))
+		var ages = []float64{}
+		now := clock.Now(ctx)
+
+		errRunBatch := datastore.RunBatch(
+			eCtx, 64, q.Eq("status_v2", pb.Status_SCHEDULED),
+			func(build *model.Build) error {
+				// Process scheduled time of pending builds
+				// and add to V2.Age metric
+				age := now.Sub(build.Proto.CreateTime.AsTime()).Minutes()
+				ages = append(ages, age)
+
+				return nil
+			},
+		)
+
+		if errRunBatch != nil {
+			return errRunBatch
+		}
+		if len(ages) > 0 {
+			// Populate distribution
+			ageDistribution := distribution.New(V2.Age.Bucketer())
+
+			for i := 0; i < len(ages); i++ {
+				ageDistribution.Add(ages[i])
+			}
+
+			// Add distribution
+			V2.Age.Set(ctx, ageDistribution, pb.Status_name[int32(pb.Status_SCHEDULED)])
+		}
+		nScheduled = int64(len(ages))
 		return
 	})
+
 	eg.Go(func() (err error) {
 		nStarted, err = datastore.Count(eCtx, q.Eq("status_v2", pb.Status_STARTED))
 		return
