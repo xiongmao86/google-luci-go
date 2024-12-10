@@ -12,12 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import BugReportIcon from '@mui/icons-material/BugReport';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import CreateNewFolderIcon from '@mui/icons-material/CreateNewFolder';
+import DriveFileMoveIcon from '@mui/icons-material/DriveFileMove';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import FolderDeleteIcon from '@mui/icons-material/FolderDelete';
 import NotificationsPausedIcon from '@mui/icons-material/NotificationsPaused';
 import {
+  Box,
+  Checkbox,
   IconButton,
+  Link,
   Table,
   TableBody,
   TableCell,
@@ -25,22 +30,26 @@ import {
   TableRow,
   TableSortLabel,
   Tooltip,
+  Typography,
 } from '@mui/material';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Fragment, useState } from 'react';
 
+import { useAuthState } from '@/common/components/auth_state_provider';
 import { useNotifyAlertsClient } from '@/monitoringv2/hooks/prpc_clients';
-import { GenericAlert } from '@/monitoringv2/pages/monitoring_page/context/context';
+import { GenericAlert, StructuredAlert } from '@/monitoringv2/util/alerts';
 import { TreeJson, Bug } from '@/monitoringv2/util/server_json';
 import {
   BatchUpdateAlertsRequest,
   UpdateAlertRequest,
 } from '@/proto/go.chromium.org/luci/luci_notify/api/service/v1/alerts.pb';
 
-import { StructuredAlert } from '../alerts/alert_tabs';
+import { AlertGroup } from '../alerts';
 
-import { BugMenu } from './bug_menu';
+import { SelectGroupMenu } from './bug_menu';
 import { BuildAlertRow } from './build_alert_row';
+import { CreateGroupDialog } from './create_group_dialog';
+import { RemoveFromGroupDialog } from './remove_from_group_dialog';
 import { TestAlertRow } from './test_alert_row';
 
 interface AlertTableProps {
@@ -48,6 +57,9 @@ interface AlertTableProps {
   alerts: StructuredAlert[];
   bug?: Bug;
   bugs: Bug[];
+  group?: AlertGroup;
+  groups: AlertGroup[];
+  setGroups: (group: AlertGroup[]) => void;
 }
 
 type SortColumn = 'failure' | 'history';
@@ -55,14 +67,70 @@ type SortColumn = 'failure' | 'history';
 /**
  * An AlertTable shows a list of alerts.  There are usually several on the page at once.
  */
-export const AlertTable = ({ tree, alerts, bugs }: AlertTableProps) => {
+export const AlertTable = ({
+  tree,
+  alerts,
+  bugs,
+  group,
+  groups,
+  setGroups,
+}: AlertTableProps) => {
   const [menuAnchorEl, setMenuAnchorEl] = useState<null | HTMLElement>(null);
   const [expanded, setExpanded] = useState({} as { [alert: string]: boolean });
   const [expandAll, setExpandAll] = useState(false);
+  const [showCreateGroupDialog, setShowCreateGroupDialog] = useState(false);
+  const [showRemoveFromGroupDialog, setShowRemoveFromGroupDialog] =
+    useState(false);
   const [sortColumn, setSortColumn] = useState<SortColumn | undefined>(
     undefined,
   );
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
+  const [selectedAlertKeys, setSelectedAlertKeys] = useState(
+    {} as { [key: string]: boolean },
+  );
+  const authState = useAuthState();
+
+  const createGroupAndUnselect = (group: AlertGroup) => {
+    group.id = new Date().toISOString();
+    group.updated = group.id;
+    group.updatedBy = authState.email?.split('@')[0];
+
+    setGroups([...groups, group]);
+    setSelectedAlertKeys({});
+  };
+
+  const removeFromGroupAndUnselect = (
+    group: AlertGroup,
+    alertKeys: string[],
+  ) => {
+    setGroups(
+      groups.map((g) => {
+        if (g.id === group.id) {
+          return {
+            ...g,
+            alertKeys: g.alertKeys.filter((k) => !alertKeys.includes(k)),
+          };
+        } else {
+          return g;
+        }
+      }),
+    );
+    setSelectedAlertKeys({});
+  };
+  const moveToGroupAndUnselect = (group: AlertGroup) => {
+    const groupsCopy = groups.map((g) => {
+      const groupCopy = {
+        ...g,
+        alertKeys: g.alertKeys.filter((k) => !selectedAlertKeys[k]),
+      };
+      if (g.id === group.id) {
+        groupCopy.alertKeys.push(...Object.keys(selectedAlertKeys));
+      }
+      return groupCopy;
+    });
+    setGroups(groupsCopy);
+    setSelectedAlertKeys({});
+  };
 
   const queryClient = useQueryClient();
   const client = useNotifyAlertsClient();
@@ -128,60 +196,145 @@ export const AlertTable = ({ tree, alerts, bugs }: AlertTableProps) => {
     }
   };
 
+  const allSelected = Object.keys(selectedAlertKeys).length === alerts.length;
+  const atLeastOneSelected = Object.keys(selectedAlertKeys).length > 0;
+  const handleSelectAllAlerts = () => {
+    if (allSelected || atLeastOneSelected) {
+      setSelectedAlertKeys({});
+    } else {
+      setSelectedAlertKeys(
+        Object.fromEntries(alerts.map((a) => [a.alert.key, true])),
+      );
+    }
+  };
+  const toggleSelectedAlertKey = (key: string) => {
+    const copy = { ...selectedAlertKeys };
+    if (copy[key]) {
+      delete copy[key];
+    } else {
+      copy[key] = true;
+    }
+    setSelectedAlertKeys(copy);
+  };
+
+  const displayingGroup = !!group;
+
   return (
     <Table size="small">
       <TableHead>
         <TableRow>
-          <TableCell>
-            <IconButton onClick={toggleExpandAll}>
-              {expandAll ? <ExpandMoreIcon /> : <ChevronRightIcon />}
-            </IconButton>
+          <TableCell width="32px" padding="none">
+            <Checkbox
+              checked={allSelected}
+              indeterminate={!allSelected && atLeastOneSelected}
+              onChange={handleSelectAllAlerts}
+            />
           </TableCell>
-          <TableCell>
-            <TableSortLabel
-              active={sortColumn === 'failure'}
-              onClick={() => clickSortColumn('failure')}
-              direction={sortDirection}
-            >
-              Failure
-            </TableSortLabel>
-          </TableCell>
-          <TableCell>
-            <TableSortLabel
-              active={sortColumn === 'history'}
-              onClick={() => clickSortColumn('history')}
-              direction={sortDirection}
-            >
-              History
-            </TableSortLabel>
-          </TableCell>
-          <TableCell>First Failure</TableCell>
-          <TableCell>Blamelist</TableCell>
-          <TableCell>
+          <TableCell width="32px" padding="none">
             <div css={{ display: 'flex' }}>
-              <Tooltip title="Link bug to all displayed alerts">
-                <IconButton onClick={(e) => setMenuAnchorEl(e.currentTarget)}>
-                  <BugReportIcon />
-                </IconButton>
-              </Tooltip>
-              <BugMenu
-                anchorEl={menuAnchorEl}
-                onClose={() => setMenuAnchorEl(null)}
-                alerts={
-                  alerts.map(
-                    (a) => a.alert.key,
-                  ) /* FIXME: need step and test alerts too */
-                }
-                tree={tree}
-                bugs={bugs}
-              />
-              <Tooltip title="Snooze all displayed alerts until the next build">
-                <IconButton onClick={() => silenceAllMutation.mutate(alerts)}>
-                  <NotificationsPausedIcon />
-                </IconButton>
-              </Tooltip>
+              <IconButton onClick={toggleExpandAll}>
+                {expandAll ? <ExpandMoreIcon /> : <ChevronRightIcon />}
+              </IconButton>
             </div>
           </TableCell>
+          {atLeastOneSelected ? (
+            <TableCell colSpan={4}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <Tooltip title="Create group">
+                  <IconButton onClick={() => setShowCreateGroupDialog(true)}>
+                    <CreateNewFolderIcon />
+                  </IconButton>
+                </Tooltip>
+                {showCreateGroupDialog ? (
+                  <CreateGroupDialog
+                    onClose={() => setShowCreateGroupDialog(false)}
+                    alerts={alerts.filter(
+                      (a) => selectedAlertKeys[a.alert.key],
+                    )}
+                    createGroup={createGroupAndUnselect}
+                  />
+                ) : null}
+
+                <Tooltip title="Move to existing group">
+                  <IconButton onClick={(e) => setMenuAnchorEl(e.currentTarget)}>
+                    <DriveFileMoveIcon />
+                  </IconButton>
+                </Tooltip>
+                <SelectGroupMenu
+                  anchorEl={menuAnchorEl}
+                  onClose={(group) => {
+                    if (group) {
+                      moveToGroupAndUnselect(group);
+                    }
+                    setMenuAnchorEl(null);
+                  }}
+                  groups={groups}
+                />
+                {displayingGroup ? (
+                  <>
+                    <Tooltip title="Remove from group">
+                      <IconButton
+                        onClick={() => setShowRemoveFromGroupDialog(true)}
+                      >
+                        <FolderDeleteIcon />
+                      </IconButton>
+                    </Tooltip>
+                    {showRemoveFromGroupDialog ? (
+                      <RemoveFromGroupDialog
+                        onClose={() => setShowRemoveFromGroupDialog(false)}
+                        alerts={alerts.filter(
+                          (a) => selectedAlertKeys[a.alert.key],
+                        )}
+                        group={group}
+                        removeFromGroup={removeFromGroupAndUnselect}
+                      />
+                    ) : null}
+                  </>
+                ) : null}
+                <Tooltip title="Snooze until next build">
+                  <IconButton onClick={() => silenceAllMutation.mutate(alerts)}>
+                    <NotificationsPausedIcon />
+                  </IconButton>
+                </Tooltip>
+                <div style={{ flexGrow: 1 }}></div>
+                <Typography
+                  style={{ paddingRight: '24px', fontWeight: 'bold' }}
+                >
+                  <Link
+                    href={`/b/FIXME/blamelist`}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    Combined blamelist: XX CLs
+                  </Link>
+                </Typography>
+              </Box>
+            </TableCell>
+          ) : (
+            <>
+              <TableCell>
+                <TableSortLabel
+                  active={sortColumn === 'failure'}
+                  onClick={() => clickSortColumn('failure')}
+                  direction={sortDirection}
+                >
+                  Failure
+                </TableSortLabel>
+              </TableCell>
+              <TableCell width="180px">
+                <TableSortLabel
+                  active={sortColumn === 'history'}
+                  onClick={() => clickSortColumn('history')}
+                  direction={sortDirection}
+                >
+                  History
+                </TableSortLabel>
+              </TableCell>
+              <TableCell width="120px">First Failure</TableCell>
+              <TableCell width="80px">Blamelist</TableCell>
+            </>
+          )}
         </TableRow>
       </TableHead>
       <TableBody>
@@ -192,6 +345,8 @@ export const AlertTable = ({ tree, alerts, bugs }: AlertTableProps) => {
           tree={tree}
           expanded={expanded}
           setExpanded={setExpanded}
+          selectedAlertKeys={selectedAlertKeys}
+          toggleSelectedAlertKey={toggleSelectedAlertKey}
         />
       </TableBody>
     </Table>
@@ -206,6 +361,8 @@ interface AlertRowsProps {
   tree: TreeJson;
   expanded: { [alertPath: string]: boolean };
   setExpanded: (value: { [alertPath: string]: boolean }) => void;
+  selectedAlertKeys: { [alertPath: string]: boolean };
+  toggleSelectedAlertKey: (alertPath: string) => void;
 }
 const AlertRows = ({
   alerts,
@@ -215,6 +372,8 @@ const AlertRows = ({
   tree,
   expanded,
   setExpanded,
+  selectedAlertKeys,
+  toggleSelectedAlertKey,
 }: AlertRowsProps) => {
   return (
     <>
@@ -233,6 +392,8 @@ const AlertRows = ({
                 }
                 parentAlert={parentAlert}
                 indent={indent}
+                selected={selectedAlertKeys[path] || false}
+                toggleSelected={() => toggleSelectedAlertKey(path)}
               />
             ) : (
               <BuildAlertRow
@@ -245,6 +406,8 @@ const AlertRows = ({
                 indent={indent}
                 tree={tree}
                 bugs={bugs}
+                selected={selectedAlertKeys[path] || false}
+                toggleSelected={() => toggleSelectedAlertKey(path)}
               />
             )}
             {expanded[path] && (
@@ -256,6 +419,8 @@ const AlertRows = ({
                 tree={tree}
                 expanded={expanded}
                 setExpanded={setExpanded}
+                selectedAlertKeys={selectedAlertKeys}
+                toggleSelectedAlertKey={toggleSelectedAlertKey}
               />
             )}
           </Fragment>
