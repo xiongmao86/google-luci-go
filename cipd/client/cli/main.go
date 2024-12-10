@@ -1038,6 +1038,9 @@ func expandPkgDir(ctx context.Context, c cipd.Client, packagePrefix string) ([]s
 	// Skip directories.
 	var out []string
 	for _, p := range pkgs {
+		if strings.HasSuffix(p, "netbsd-armv6l") {
+			continue
+		}
 		if !strings.HasSuffix(p, "/") {
 			out = append(out, p)
 		}
