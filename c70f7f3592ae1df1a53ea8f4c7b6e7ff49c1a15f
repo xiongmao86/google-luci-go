@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eef0661a_15f7be9b",
+        "filename": "analysis/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-10T23:20:39Z",
+      "side": 1,
+      "message": "yes, before this one is submitted I will update the infra/data.",
+      "parentUuid": "b85e67be_d5e543cf",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 19
+      },
+      "revId": "c70f7f3592ae1df1a53ea8f4c7b6e7ff49c1a15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c19b0a2_d051dbb8",
         "filename": "analysis/frontend/handlers/routes.go",
         "patchSetId": 2
@@ -84,6 +108,30 @@
           ]
         }
       ],
+      "revId": "c70f7f3592ae1df1a53ea8f4c7b6e7ff49c1a15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c77611fd_a55ef9cc",
+        "filename": "analysis/frontend/handlers/routes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-10T23:20:39Z",
+      "side": 1,
+      "message": "the `ctx.Request.URL.Path` defaults to `/` when empty.",
+      "parentUuid": "d97f1198_ac6b5883",
+      "range": {
+        "startLine": 38,
+        "startChar": 32,
+        "endLine": 38,
+        "endChar": 41
+      },
       "revId": "c70f7f3592ae1df1a53ea8f4c7b6e7ff49c1a15f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
