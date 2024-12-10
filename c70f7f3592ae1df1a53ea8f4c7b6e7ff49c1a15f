@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e1756c2_7b78de77",
+        "filename": "analysis/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-10T23:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eef0661a_15f7be9b",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 19
+      },
+      "revId": "c70f7f3592ae1df1a53ea8f4c7b6e7ff49c1a15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c19b0a2_d051dbb8",
@@ -61,6 +85,30 @@
       "writtenOn": "2024-12-09T05:33:42Z",
       "side": 1,
       "message": "Redefinition of flag from main.go, are you sure the server doesn\u0027t blow up when starting?",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "c70f7f3592ae1df1a53ea8f4c7b6e7ff49c1a15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a7e99c_9055c4b2",
+        "filename": "analysis/frontend/handlers/routes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-10T23:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c19b0a2_d051dbb8",
       "range": {
         "startLine": 29,
         "startChar": 1,
@@ -136,6 +184,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "103d75b6_758dde36",
+        "filename": "analysis/frontend/handlers/routes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-10T23:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c77611fd_a55ef9cc",
+      "range": {
+        "startLine": 38,
+        "startChar": 32,
+        "endLine": 38,
+        "endChar": 41
+      },
+      "revId": "c70f7f3592ae1df1a53ea8f4c7b6e7ff49c1a15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b67e856_fc772b68",
@@ -149,6 +221,30 @@
       "writtenOn": "2024-12-09T05:28:11Z",
       "side": 1,
       "message": "The way the method is named suggests it is safe to call multiple times (simple getter) but it isn\u0027t. Suggest lifting the flag definition into main.go.",
+      "range": {
+        "startLine": 207,
+        "startChar": 5,
+        "endLine": 207,
+        "endChar": 14
+      },
+      "revId": "c70f7f3592ae1df1a53ea8f4c7b6e7ff49c1a15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc2d3c34_b0cf591c",
+        "filename": "analysis/server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-10T23:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b67e856_fc772b68",
       "range": {
         "startLine": 207,
         "startChar": 5,
