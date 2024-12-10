@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4502f3df_9cbff3ca",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-12-10T18:47:26Z",
+      "side": 1,
+      "message": "nit; this is now computing both counts and ages, but I think it\u0027s not a big deal.",
+      "range": {
+        "startLine": 211,
+        "startChar": 3,
+        "endLine": 211,
+        "endChar": 19
+      },
+      "revId": "e8395db11edcb09a80226b68c28ac2697586df74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
