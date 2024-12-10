@@ -209,6 +209,21 @@ func TestServeContent(t *testing.T) {
 			})
 		})
 
+		t.Run(`plain`, func(t *ftt.Test) {
+			t.Run(`text/xml`, func(t *ftt.Test) {
+				a := NewArtifact().WithContentType("text/xml").Build(ctx, t, s)
+				res, _ := fetch(t, a.signedURL+"&plain=1")
+				assert.Loosely(t, res.StatusCode, should.Equal(http.StatusOK))
+				assert.Loosely(t, res.Header.Get("Content-Type"), should.Equal("text/plain; charset=utf-8"))
+			})
+			t.Run(`image/png`, func(t *ftt.Test) {
+				a := NewArtifact().WithContentType("image/png").Build(ctx, t, s)
+				res, _ := fetch(t, a.signedURL+"&plain=1")
+				assert.Loosely(t, res.StatusCode, should.Equal(http.StatusOK))
+				assert.Loosely(t, res.Header.Get("Content-Type"), should.Equal("image/png"))
+			})
+		})
+
 		t.Run(`E2E with RBE-CAS`, func(t *ftt.Test) {
 			newArt("", "rbe", "sha256:deadbeef", []byte("first "), []byte("second"))
 			u, _, err := s.GenerateSignedURL(ctx, "request.example.com", "invocations/inv/artifacts/rbe")
@@ -242,4 +257,77 @@ func TestServeContent(t *testing.T) {
 			})
 		})
 	})
+}
+
+type ArtifactBuilder struct {
+	artifact FakeArtifact
+}
+
+type FakeArtifact struct {
+	parentID    string
+	artID       string
+	hash        string
+	contentType string
+	datas       [][]byte
+	signedURL   string
+}
+
+func NewArtifact() *ArtifactBuilder {
+	return &ArtifactBuilder{
+		artifact: FakeArtifact{
+			parentID:    "tr/t/r",
+			artID:       "a",
+			hash:        "sha256:deadbeef",
+			contentType: "text/plain",
+			datas:       [][]byte{[]byte("contents")},
+		},
+	}
+}
+
+func (b *ArtifactBuilder) WithParentID(parentID string) *ArtifactBuilder {
+	b.artifact.parentID = parentID
+	return b
+}
+
+func (b *ArtifactBuilder) WithArtID(artID string) *ArtifactBuilder {
+	b.artifact.artID = artID
+	return b
+}
+
+func (b *ArtifactBuilder) WithHash(hash string) *ArtifactBuilder {
+	b.artifact.hash = hash
+	return b
+}
+
+func (b *ArtifactBuilder) WithContentType(contentType string) *ArtifactBuilder {
+	b.artifact.contentType = contentType
+	return b
+}
+
+func (b *ArtifactBuilder) WithDatas(datas ...[]byte) *ArtifactBuilder {
+	b.artifact.datas = datas
+	return b
+}
+
+func (b *ArtifactBuilder) Build(ctx context.Context, t *ftt.Test, s *Server) *FakeArtifact {
+	casReader := &artifactcontenttest.FakeCASReader{
+		Res: nil,
+	}
+	sum := 0
+	for _, d := range b.artifact.datas {
+		casReader.Res = append(casReader.Res, &bytestream.ReadResponse{Data: d})
+		sum += len(d)
+	}
+	testutil.MustApply(ctx, t,
+		insert.Artifact("inv", b.artifact.parentID, b.artifact.artID, map[string]any{
+			"ContentType": b.artifact.contentType,
+			"Size":        sum,
+			"RBECASHash":  b.artifact.hash,
+		}),
+	)
+	var err error
+	b.artifact.signedURL, _, err = s.GenerateSignedURL(ctx, "request.example.com", "invocations/inv/tests/t/results/r/artifacts/a")
+	assert.NoErr(t, err)
+
+	return &b.artifact
 }

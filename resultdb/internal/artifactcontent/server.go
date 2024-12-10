@@ -121,6 +121,8 @@ type contentRequest struct {
 
 	contentType spanner.NullString
 	size        spanner.NullInt64
+
+	forcePlainText bool
 }
 
 func (r *contentRequest) handle(c *router.Context) {
@@ -178,6 +180,8 @@ func (r *contentRequest) parseRequest(ctx context.Context, req *http.Request) er
 	r.parentID = artifacts.ParentID(testID, resultID)
 	r.artifactID = artifactID
 
+	r.forcePlainText = req.URL.Query().Get("plain") != ""
+
 	limitStr := req.URL.Query().Get("n")
 	if limitStr == "" {
 		return nil
@@ -187,6 +191,7 @@ func (r *contentRequest) parseRequest(ctx context.Context, req *http.Request) er
 	if err != nil || r.limit <= 0 {
 		return errors.Annotate(err, "query parmeter n must be a positive integer, but got %q", limitStr).Err()
 	}
+
 	return nil
 }
 
@@ -224,6 +229,9 @@ func (r *contentRequest) sendError(ctx context.Context, err error) {
 func (r *contentRequest) writeContentHeaders() {
 	if r.contentType.Valid {
 		r.w.Header().Set("Content-Type", r.contentType.StringVal)
+	}
+	if r.forcePlainText && strings.HasPrefix(r.contentType.StringVal, "text/") {
+		r.w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 	}
 	if r.size.Valid {
 		length := r.size.Int64
