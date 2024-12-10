@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51f060fb_04fca094",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-12-10T02:20:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7610880b_dd8c9314",
+      "range": {
+        "startLine": 231,
+        "startChar": 52,
+        "endLine": 231,
+        "endChar": 59
+      },
+      "revId": "2f9b4b32921e3be4c609e9ac929994af230adc4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94e48a56_b97c22d9",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "+1 to Chan\u0027s suggestion.\n\nnit; I would name it `agesScheduled` to patternize the names.\n```\nfunc reportBuildCount(...) {\n  var nScheduled, nStarted int64\n  var agesScheduled :\u003d distribution.New(V2.Age.Bucketer())\n```",
       "parentUuid": "fb77c075_6d4aa4ea",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 28
+      },
+      "revId": "2f9b4b32921e3be4c609e9ac929994af230adc4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fd7ce2b_7daf6487",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-12-10T02:20:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02783d08_a007a9ee",
       "range": {
         "startLine": 232,
         "startChar": 0,
