@@ -38,7 +38,7 @@ import {
 
 import { BuilderHistorySparkline } from '../builder_history_sparkline';
 
-import { BugMenu } from './bug_menu';
+import { SelectGroupMenu } from './bug_menu';
 import { PrefillFilterIcon } from './prefill_filter_icon';
 
 interface AlertSummaryRowProps {
@@ -213,7 +213,7 @@ export const AlertSummaryRow = ({
               <BugReportIcon />
             </IconButton>
           </Tooltip>
-          <BugMenu
+          <SelectGroupMenu
             anchorEl={menuAnchorEl}
             onClose={() => setMenuAnchorEl(null)}
             alerts={[]}

@@ -17,7 +17,13 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import NotificationsPausedIcon from '@mui/icons-material/NotificationsPaused';
-import { IconButton, TableCell, TableRow, Tooltip } from '@mui/material';
+import {
+  Checkbox,
+  IconButton,
+  TableCell,
+  TableRow,
+  Tooltip,
+} from '@mui/material';
 import { Link } from '@mui/material';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -33,7 +39,7 @@ import {
 import { StructuredAlert } from '../alerts/alert_tabs';
 import { TestHistorySparkline } from '../test_history_sparkline';
 
-import { BugMenu } from './bug_menu';
+import { SelectGroupMenu } from './bug_menu';
 import { PrefillFilterIcon } from './prefill_filter_icon';
 
 interface AlertTestRowProps {
@@ -44,6 +50,8 @@ interface AlertTestRowProps {
   onExpand: () => void;
   tree: TreeJson;
   bugs: Bug[];
+  selected: boolean;
+  toggleSelected: () => void;
 }
 
 /** An expandable row in the AlertTable containing a summary of a single alert. */
@@ -55,6 +63,8 @@ export const TestAlertRow = ({
   expanded,
   indent,
   bugs,
+  selected,
+  toggleSelected,
 }: AlertTestRowProps) => {
   const [menuAnchorEl, setMenuAnchorEl] = useState<null | HTMLElement>(null);
 
@@ -101,7 +111,6 @@ export const TestAlertRow = ({
   return (
     <TableRow
       hover
-      onClick={() => onExpand()}
       sx={{
         cursor: 'pointer',
         opacity:
@@ -113,7 +122,12 @@ export const TestAlertRow = ({
             : '1',
       }}
     >
-      <TableCell>
+      <TableCell width="32px" padding="none">
+        {parentAlert === undefined ? (
+          <Checkbox checked={selected} onChange={toggleSelected} />
+        ) : null}
+      </TableCell>
+      <TableCell width="32px" padding="none" onClick={() => onExpand()}>
         {alert.children.length > 0 && (
           <IconButton sx={{ marginLeft: `${indent * 20}px` }}>
             {expanded ? <ExpandMoreIcon /> : <ChevronRightIcon />}
@@ -134,7 +148,7 @@ export const TestAlertRow = ({
         {testAlert.testName}
         <PrefillFilterIcon filter={testAlert.testName} />
       </TableCell>
-      <TableCell>
+      <TableCell width="180px">
         <TestHistorySparkline
           project={testAlert.builderID.project}
           testId={testAlert.testId}
@@ -143,7 +157,7 @@ export const TestAlertRow = ({
           numHighlighted={consecutiveFailures}
         />
       </TableCell>
-      <TableCell>
+      <TableCell width="120px">
         {consecutiveFailures > 0 && (
           <Link
             href={`/b/${firstFailureId}`}
@@ -156,7 +170,7 @@ export const TestAlertRow = ({
           </Link>
         )}
       </TableCell>
-      <TableCell>
+      <TableCell width="80px">
         {firstFailureId && (
           <Link
             href={`/b/${firstFailureId}/blamelist`}
@@ -178,38 +192,6 @@ export const TestAlertRow = ({
             Blamelist
           </Link>
         )}
-      </TableCell>
-      <TableCell>
-        <div css={{ display: 'flex' }}>
-          <Tooltip title="Link bug">
-            <IconButton
-              onClick={(e) => {
-                e.stopPropagation();
-                setMenuAnchorEl(e.currentTarget);
-              }}
-            >
-              <BugReportIcon />
-            </IconButton>
-          </Tooltip>
-          <BugMenu
-            anchorEl={menuAnchorEl}
-            onClose={() => setMenuAnchorEl(null)}
-            alerts={[testAlert.key]}
-            tree={tree}
-            bugs={bugs}
-          />
-
-          <Tooltip title="Silence alert until next build completes">
-            <IconButton
-              onClick={(e) => {
-                e.stopPropagation();
-                silenceMutation.mutate(silenced ? null : testAlert);
-              }}
-            >
-              {silenced ? <NotificationsIcon /> : <NotificationsPausedIcon />}
-            </IconButton>
-          </Tooltip>
-        </div>
       </TableCell>
     </TableRow>
   );

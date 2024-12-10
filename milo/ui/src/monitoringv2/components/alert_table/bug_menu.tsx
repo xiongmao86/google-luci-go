@@ -24,103 +24,40 @@ import {
   UpdateAlertRequest,
 } from '@/proto/go.chromium.org/luci/luci_notify/api/service/v1/alerts.pb';
 
-interface BugMenuProps {
+import { AlertGroup } from '../alerts';
+
+interface SelectGroupMenuProps {
   anchorEl: HTMLElement | null;
-  onClose: () => void;
-  tree: TreeJson;
-  alerts: string[];
-  bugs: Bug[];
+  onClose: (group: AlertGroup | undefined) => void;
+  groups: AlertGroup[];
 }
-// TODO(b/319315200): Dialog to confirm multiple alert bug linking
-// TODO(b/319315200): Unlink before linking to another bug + dialog to confirm it
-export const BugMenu = ({
+export const SelectGroupMenu = ({
   anchorEl,
   onClose,
-  alerts,
-  tree,
-  bugs,
-}: BugMenuProps) => {
-  const [linkBugOpen, setLinkBugOpen] = useState(false);
-  const open = Boolean(anchorEl) && !linkBugOpen;
-  const queryClient = useQueryClient();
+  groups,
+}: SelectGroupMenuProps) => {
+  const open = Boolean(anchorEl);
 
-  // FIXME!
-  const isLinkedToBugs = false; // alerts.filter((a) => !!a.bug).length > 0;
-
-  const client = useNotifyAlertsClient();
-  const linkBugMutation = useMutation({
-    mutationFn: (bug: string) => {
-      return client.BatchUpdateAlerts(
-        BatchUpdateAlertsRequest.fromPartial({
-          requests: alerts.map((a) => {
-            return UpdateAlertRequest.fromPartial({
-              alert: {
-                name: `alerts/${encodeURIComponent(a)}`,
-                bug: bug,
-                // FIXME!
-                silenceUntil: '0', // a.silenceUntil,
-              },
-            });
-          }),
-        }),
-      );
-    },
-    onSuccess: () => queryClient.invalidateQueries(),
-    onSettled: () => onClose(),
-  });
   return (
     <>
-      <Menu id="basic-menu" anchorEl={anchorEl} open={open} onClose={onClose}>
-        {isLinkedToBugs ? (
+      <Menu
+        id="basic-menu"
+        anchorEl={anchorEl}
+        open={open}
+        onClose={() => onClose(undefined)}
+      >
+        {groups.map((group) => (
           <MenuItem
+            key={group.id}
             onClick={(e) => {
               e.stopPropagation();
-              linkBugMutation.mutateAsync('0');
+              onClose(group);
             }}
           >
-            Unlink bug {alerts.length !== 1 && 'from all alerts'}
-          </MenuItem>
-        ) : null}
-        {
-          // Do not merge this with the statement above otherwise <Menu /> will
-          // complain that it does not support taking React fragment as a child.
-          isLinkedToBugs ? <Divider /> : null
-        }
-        {bugs.map((bug) => (
-          <MenuItem
-            key={bug.link}
-            onClick={(e) => {
-              e.stopPropagation();
-              linkBugMutation.mutateAsync(`${bug.number}`);
-            }}
-          >
-            {bug.summary}
+            {group.name}
           </MenuItem>
         ))}
-        {bugs.length > 0 ? <Divider /> : null}
-        <MenuItem
-          onClick={(e) => {
-            e.stopPropagation();
-            setLinkBugOpen(true);
-          }}
-        >
-          Other/Create...
-        </MenuItem>
       </Menu>
-      <FileBugDialog
-        alerts={alerts}
-        tree={tree}
-        open={linkBugOpen}
-        onClose={() => {
-          setLinkBugOpen(false);
-          onClose();
-        }}
-      />
-      <Snackbar open={linkBugMutation.isError} autoHideDuration={15000}>
-        <Alert severity="error">
-          Error saving bug links: {(linkBugMutation.error as Error)?.message}
-        </Alert>
-      </Snackbar>
     </>
   );
 };
