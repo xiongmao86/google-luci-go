@@ -39,7 +39,7 @@ import (
 	"go.chromium.org/luci/common/system/filesystem"
 )
 
-// Bundle creates a hermetically runnable recipe bundle.
+// Creates a hermetically runnable recipe bundle.
 //
 // This is done by packaging the repo and all dependency repos into a folder
 // and then generating an entrypoint script with `-O` override flags to this

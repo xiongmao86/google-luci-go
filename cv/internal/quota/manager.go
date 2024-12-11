@@ -85,12 +85,12 @@ func (qm *Manager) DebitTryjobQuota(ctx context.Context) (*quotapb.OpResult, err
 	return nil, nil
 }
 
-// CreditTryjobQuota credits the tryjob quota into a given user's account.
+// creditTryjobQuota credits the tryjob quota into a given user's account.
 func (qm *Manager) CreditTryjobQuota(ctx context.Context) (*quotapb.OpResult, error) {
 	return nil, nil
 }
 
-// RunQuotaAccountID returns the account id of the run quota for the given run.
+// runQuotaAccountID returns the account id of the run quota for the given run.
 func (qm *Manager) RunQuotaAccountID(r *run.Run) *quotapb.AccountID {
 	// The email is hashed using md5 for the account id to avoid PII.
 	emailHash := md5.Sum([]byte(r.BilledTo.Email()))
