@@ -16,6 +16,24 @@
       "message": "nit: I guess this is not intentional.",
       "revId": "2f49750b8ad6903c1704d21150ce91e7d5be721f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4647d0b2_943cf789",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-12-11T15:57:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "830380d3_72427b72",
+      "revId": "2f49750b8ad6903c1704d21150ce91e7d5be721f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
