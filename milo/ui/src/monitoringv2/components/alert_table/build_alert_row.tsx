@@ -17,7 +17,13 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import NotificationsPausedIcon from '@mui/icons-material/NotificationsPaused';
-import { IconButton, TableCell, TableRow, Tooltip } from '@mui/material';
+import {
+  Checkbox,
+  IconButton,
+  TableCell,
+  TableRow,
+  Tooltip,
+} from '@mui/material';
 import { Link } from '@mui/material';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -33,7 +39,7 @@ import {
 import { StructuredAlert } from '../alerts/alert_tabs';
 import { BuilderHistorySparkline } from '../builder_history_sparkline';
 
-import { BugMenu } from './bug_menu';
+import { SelectGroupMenu } from './bug_menu';
 import { PrefillFilterIcon } from './prefill_filter_icon';
 
 interface BuildAlertRowProps {
@@ -44,6 +50,8 @@ interface BuildAlertRowProps {
   onExpand: () => void;
   tree: TreeJson;
   bugs: Bug[];
+  selected: boolean;
+  toggleSelected: () => void;
 }
 
 // An expandable row in the AlertTable containing a summary of a single alert.
@@ -55,6 +63,8 @@ export const BuildAlertRow = ({
   indent,
   tree,
   bugs,
+  selected,
+  toggleSelected,
 }: BuildAlertRowProps) => {
   const [menuAnchorEl, setMenuAnchorEl] = useState<null | HTMLElement>(null);
 
@@ -102,9 +112,7 @@ export const BuildAlertRow = ({
   return (
     <TableRow
       hover
-      onClick={() => onExpand()}
       sx={{
-        cursor: 'pointer',
         opacity:
           silenced ||
           consecutiveFailures === 0 ||
@@ -114,7 +122,20 @@ export const BuildAlertRow = ({
             : '1',
       }}
     >
-      <TableCell>
+      <TableCell width="32px" padding="none">
+        {parentAlert === undefined ? (
+          <Checkbox checked={selected} onChange={toggleSelected} />
+        ) : null}
+        {selected}
+      </TableCell>
+      <TableCell
+        width="32px"
+        padding="none"
+        onClick={() => onExpand()}
+        sx={{
+          cursor: 'pointer',
+        }}
+      >
         {alert.children.length > 0 && (
           <IconButton sx={{ marginLeft: `${indent * 20}px` }}>
             {expanded ? <ExpandMoreIcon /> : <ChevronRightIcon />}
@@ -151,14 +172,14 @@ export const BuildAlertRow = ({
           )}
         </span>
       </TableCell>
-      <TableCell>
+      <TableCell width="180px">
         <BuilderHistorySparkline
           builderId={id}
           history={buildAlert.history}
           numHighlighted={consecutiveFailures}
         />
       </TableCell>
-      <TableCell>
+      <TableCell width="120px">
         {consecutiveFailures > 0 && (
           <Link
             href={`/b/${firstFailureId}`}
@@ -171,7 +192,7 @@ export const BuildAlertRow = ({
           </Link>
         )}
       </TableCell>
-      <TableCell>
+      <TableCell width="80px">
         {firstFailureId && (
           <Link
             href={`/b/${firstFailureId}/blamelist`}
@@ -193,38 +214,6 @@ export const BuildAlertRow = ({
             Blamelist
           </Link>
         )}
-      </TableCell>
-      <TableCell>
-        <div css={{ display: 'flex' }}>
-          <Tooltip title="Link bug">
-            <IconButton
-              onClick={(e) => {
-                e.stopPropagation();
-                setMenuAnchorEl(e.currentTarget);
-              }}
-            >
-              <BugReportIcon />
-            </IconButton>
-          </Tooltip>
-          <BugMenu
-            anchorEl={menuAnchorEl}
-            onClose={() => setMenuAnchorEl(null)}
-            alerts={[buildAlert.key]}
-            tree={tree}
-            bugs={bugs}
-          />
-
-          <Tooltip title="Silence alert until next build completes">
-            <IconButton
-              onClick={(e) => {
-                e.stopPropagation();
-                silenceMutation.mutate(silenced ? null : buildAlert);
-              }}
-            >
-              {silenced ? <NotificationsIcon /> : <NotificationsPausedIcon />}
-            </IconButton>
-          </Tooltip>
-        </div>
       </TableCell>
     </TableRow>
   );
