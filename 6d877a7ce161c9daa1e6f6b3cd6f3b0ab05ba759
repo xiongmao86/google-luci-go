@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "906632f0_4b3c2e14",
+        "filename": "auth_service/services/backend/service-backend.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-12-11T22:57:56Z",
+      "side": 1,
+      "message": "File is a copy of `auth_service/services/backend/service-backendv2.yaml`, with the exception of this line: `service: backend` instead of `service: backendv2`",
+      "revId": "6d877a7ce161c9daa1e6f6b3cd6f3b0ab05ba759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
