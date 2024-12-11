@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feefd336_3a85e62a",
+        "filename": "swarming/server/directoryocclusion/directoryocclusion.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-11T22:21:41Z",
+      "side": 1,
+      "message": "Done. I\u0027d need to use `slices.Collect` to convert `maps.Keys()`\u0027s return value from iter.Seq to a slice though. \"golang.org/x/exp/maps\" returns a slice directly.",
+      "parentUuid": "a1d3d1db_89ab5c96",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 24
+      },
+      "revId": "7263df060222825a71ab38158e605a9d26ad346c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53a5cbfc_f5f21e22",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32cd4966_1088361f",
+        "filename": "swarming/server/directoryocclusion/directoryocclusion_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-11T22:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53a5cbfc_f5f21e22",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 53
+      },
+      "revId": "7263df060222825a71ab38158e605a9d26ad346c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "899db4a8_75e99a16",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-12-11T21:59:15Z",
       "side": 1,
       "message": "this would be just *testing.T",
+      "range": {
+        "startLine": 81,
+        "startChar": 25,
+        "endLine": 81,
+        "endChar": 34
+      },
+      "revId": "7263df060222825a71ab38158e605a9d26ad346c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e19c22b_d9fdbb5b",
+        "filename": "swarming/server/directoryocclusion/directoryocclusion_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-11T22:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "899db4a8_75e99a16",
       "range": {
         "startLine": 81,
         "startChar": 25,
