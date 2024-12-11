@@ -16,6 +16,8 @@ import { Workbox } from 'workbox-window';
 
 import { createStaticTrustedURL } from '@/generic_libs/tools/utils';
 
+import { updateKnownFreshTime } from './stale_while_revalidate';
+
 export interface InitUiSwOptions {
   readonly isDevEnv: boolean;
 }
@@ -36,6 +38,8 @@ export function initUiSW({ isDevEnv }: InitUiSwOptions) {
   );
 
   workbox.register().then((r) => {
+    r?.update().finally(() => updateKnownFreshTime());
+
     // When the service worker is being updated, load all the lazy loaded
     // modules. This prevents errors when navigating to a view that requires an
     // outdated and purged JS module.
