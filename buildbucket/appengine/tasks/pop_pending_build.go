@@ -130,7 +130,9 @@ func popAndTriggerBuilds(ctx context.Context, bldrQ *model.BuilderQueue, mcb uin
 
 	// Pop as many pending builds as allowed by max_concurrent_builds.
 	toPop := min(int(mcb)-len(bldrQ.TriggeredBuilds), len(bldrQ.PendingBuilds))
-	if toPop == 0 {
+
+	// toPop can be negative if a builder just reduced its max_current_builds.
+	if toPop <= 0 {
 		return nil
 	}
 
