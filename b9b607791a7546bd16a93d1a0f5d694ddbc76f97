@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "b9b607791a7546bd16a93d1a0f5d694ddbc76f97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "073d692e_c7ac78ea",
+        "filename": "buildbucket/appengine/tasks/pop_pending_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-11T23:30:44Z",
+      "side": 1,
+      "message": "Are you sure this is possible?\n\n`len(bldrQ.PendingBuilds)` is always \u003e\u003d 0. It means for `toPop` to be negative, `int(mcb)-len(bldrQ.TriggeredBuilds)` should be negative, i.e. `len(bldrQ.TriggeredBuilds) \u003e int(mcb)`.\n\nBut we just checked this condition on line 127 and made early exit.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 16
+      },
+      "revId": "b9b607791a7546bd16a93d1a0f5d694ddbc76f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
