@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "454cd57d_6a9028d5",
+        "filename": "auth_service/services/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-12-11T22:56:52Z",
+      "side": 1,
+      "message": "File is a copy of `auth_service/services/frontend/service-defaultv2.yaml`, with the exception of this line: `service: default` instead of `service: defaultv2`",
+      "revId": "f16c5146a9b69f9ad67177ecb27775be37531fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
