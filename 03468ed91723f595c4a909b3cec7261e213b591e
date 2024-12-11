@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "03468ed91723f595c4a909b3cec7261e213b591e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "515981cf_832379ef",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-11T22:12:24Z",
+      "side": 1,
+      "message": "nit: group this with other exported fields (i.e. put if before \"rbeInstance ...\").",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 44
+      },
+      "revId": "03468ed91723f595c4a909b3cec7261e213b591e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "434c4c47_14f58ab3",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-11T22:12:24Z",
+      "side": 1,
+      "message": "Can we shove it into `Deployment.Name` instead? Since we synthesize the fully expanded Deployment anyway.",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 15
+      },
+      "revId": "03468ed91723f595c4a909b3cec7261e213b591e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6226483_b7ffb7e3",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-11T22:12:24Z",
+      "side": 1,
+      "message": "nit: this is a not good place to use named returns, see https://google.github.io/styleguide/go/decisions.html#named-result-parameters in particular\n\n\u003e Don’t name result parameters in order to avoid declaring a variable inside the function. This practice results in unnecessary API verbosity at the cost of minor implementation brevity.\n\n\u003e Naked returns are acceptable only in a small function. Once it’s a medium-sized function, be explicit with your returned values. Similarly, do not name result parameters just because it enables you to use naked returns.\n\nBasically they should be used only if them improve readability of the function signature (by explaining what it returns) or if they are necessary for use with `defer`. Neither of this applies here.",
+      "range": {
+        "startLine": 156,
+        "startChar": 107,
+        "endLine": 156,
+        "endChar": 133
+      },
+      "revId": "03468ed91723f595c4a909b3cec7261e213b591e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
