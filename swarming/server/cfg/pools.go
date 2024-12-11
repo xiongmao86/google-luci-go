@@ -43,12 +43,17 @@ type Pool struct {
 	// the caller when they are created.
 	DefaultTaskRealm string
 
+	// Deployment contains the resolved task templates.
+	//
+	// It will be set with the inlined deployment, if the pool has one;
+	// otherwise it will be set with the shared one at the time this config
+	// is returned.
+	Deployment *configpb.TaskTemplateDeployment
+
 	rbeInstance            string // the RBE instance for tasks in this pool
 	rbeBotsSwarmingPercent int    // percent of bots using Swarming scheduler
 	rbeBotsHybridPercent   int    // percent of bots using both schedulers
 	rbeBotsRBEPercent      int    // percent of bots using RBE scheduler
-
-	// TODO(vadimsh): Implement task templates.
 }
 
 // RBEConfig are RBE-related parameters applied to a bot in a pool.
@@ -115,9 +120,25 @@ type pools struct {
 //
 // * a map of shared task template deployments containing resolved task templates.
 func newPoolsConfig(cfg *configpb.PoolsCfg) (*pools, error) {
+	graph, merr := newInclusionGraph(cfg.TaskTemplate)
+	if len(merr) > 0 {
+		return nil, merr.AsError()
+	}
+	if err := graph.flattenTaskTemplates(); err != nil {
+		return nil, err
+	}
+
+	dplMap := make(map[string]*configpb.TaskTemplateDeployment, len(cfg.TaskTemplateDeployment))
+	for _, dpl := range cfg.TaskTemplateDeployment {
+		if err := resolveDeployment(dpl, graph); err != nil {
+			return nil, err
+		}
+		dplMap[dpl.Name] = dpl
+	}
+
 	poolMap := map[string]*Pool{}
 	for _, pb := range cfg.Pool {
-		cfg, err := newPool(pb)
+		cfg, err := newPool(pb, dplMap, graph)
 		if err != nil {
 			return nil, errors.Annotate(err, "broken pools.cfg entry: %s", pb).Err()
 		}
@@ -125,11 +146,11 @@ func newPoolsConfig(cfg *configpb.PoolsCfg) (*pools, error) {
 			poolMap[name] = cfg
 		}
 	}
-	return &pools{pools: poolMap}, nil
+	return &pools{pools: poolMap, deployments: dplMap}, nil
 }
 
 // newPool processes a single configpb.Pool definition.
-func newPool(pb *configpb.Pool) (*Pool, error) {
+func newPool(pb *configpb.Pool, dplMap map[string]*configpb.TaskTemplateDeployment, graph *inclusionGraph) (*Pool, error) {
 	poolCfg := &Pool{
 		Realm:            pb.Realm,
 		DefaultTaskRealm: pb.DefaultTaskRealm,
@@ -154,6 +175,23 @@ func newPool(pb *configpb.Pool) (*Pool, error) {
 		}
 	}
 
+	if pb.GetTaskTemplateDeployment() != "" {
+		if _, ok := dplMap[pb.GetTaskTemplateDeployment()]; !ok {
+			return nil, errors.Reason("unknown `task_template_deployment`: %q", pb.GetTaskTemplateDeployment()).Err()
+		}
+		poolCfg.Deployment = &configpb.TaskTemplateDeployment{
+			Name: pb.GetTaskTemplateDeployment(),
+		}
+		return poolCfg, nil
+	}
+
+	if pb.GetTaskTemplateDeploymentInline() != nil {
+		dpl := pb.GetTaskTemplateDeploymentInline()
+		if err := resolveDeployment(dpl, graph); err != nil {
+			return nil, err
+		}
+		poolCfg.Deployment = dpl
+	}
 	return poolCfg, nil
 }
 
@@ -638,11 +676,13 @@ func validateDeployment(ctx *validation.Context, dpl *configpb.TaskTemplateDeplo
 		validateTemplate(ctx, newTmp, false)
 	}
 
-	if dpl.Prod != nil {
-		ctx.Enter("prod")
+	ctx.Enter("prod")
+	if dpl.Prod == nil {
+		ctx.Errorf("required")
+	} else {
 		flattenAndValidate(dpl.Prod)
-		ctx.Exit()
 	}
+	ctx.Exit()
 
 	if dpl.Canary != nil {
 		ctx.Enter("canary")
@@ -669,7 +709,6 @@ func flattenInlinedTaskTemplate(tmp *configpb.TaskTemplate, graph *inclusionGrap
 				return nil, errors.Reason("template already includes %q", subInc).Err()
 			}
 		}
-
 	}
 
 	// But only need to merge first level already flattened templates included
@@ -683,5 +722,24 @@ func flattenInlinedTaskTemplate(tmp *configpb.TaskTemplate, graph *inclusionGrap
 			return nil, err
 		}
 	}
+
+	// No need to keep includes in inlined template
+	newTmp.Include = nil
 	return newTmp, nil
+}
+
+func resolveDeployment(dpl *configpb.TaskTemplateDeployment, graph *inclusionGraph) error {
+	var err error
+	if dpl.Prod != nil {
+		if dpl.Prod, err = flattenInlinedTaskTemplate(dpl.Prod, graph); err != nil {
+			return err
+		}
+	}
+
+	if dpl.Canary != nil {
+		if dpl.Canary, err = flattenInlinedTaskTemplate(dpl.Canary, graph); err != nil {
+			return err
+		}
+	}
+	return nil
 }
