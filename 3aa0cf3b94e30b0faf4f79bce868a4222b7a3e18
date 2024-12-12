@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dbda369_b884a916",
+        "filename": "milo/ui/src/sw/init_sw.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-12T02:53:04Z",
+      "side": 1,
+      "message": "nit: please add a comment to explain why we need this",
+      "revId": "3aa0cf3b94e30b0faf4f79bce868a4222b7a3e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919b7245_e6ba110d",
+        "filename": "milo/ui/src/sw/stale_while_revalidate.test.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-12T02:53:04Z",
+      "side": 1,
+      "message": "by warm-up here you mean calling `updateKnownFreshTime`?",
+      "revId": "3aa0cf3b94e30b0faf4f79bce868a4222b7a3e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cccd0527_65014234",
+        "filename": "milo/ui/src/sw/stale_while_revalidate.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-12T02:53:04Z",
+      "side": 1,
+      "message": "nit: perhaps `updateLastFreshTime`? I think known is implied, but we need to make sure we state that it is the last time we checked for staleness.\n\nmaybe also updateLastStaleCheckedTime()",
+      "revId": "3aa0cf3b94e30b0faf4f79bce868a4222b7a3e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e902fd3e_dda1bdaf",
+        "filename": "milo/ui/src/sw/ui_sw.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-12T02:53:04Z",
+      "side": 1,
+      "message": "nit: remove `the`",
+      "fixSuggestions": [
+        {
+          "fixId": "a4ea4331_e06095b2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/sw/ui_sw.ts",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "        // after 2 weeks. Without this, any version can be cached\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3aa0cf3b94e30b0faf4f79bce868a4222b7a3e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f1c446_effffef3",
+        "filename": "milo/ui/src/sw/ui_sw.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-12T02:53:04Z",
+      "side": 1,
+      "message": "Seems to me that with push on green we need to be more aggressive with cache bursting rather than less aggressive. This will make RPC rollouts easier as we know that most likely UI changes have landed and users are already using it.\nIt\u0027s a difficult balance but perhaps 1 week or so is fine.\nI realise that this is only served while the version is being reloaded but this is a bit unexpected behaviour, especially after 2 weeks.",
+      "revId": "3aa0cf3b94e30b0faf4f79bce868a4222b7a3e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
