@@ -16,6 +16,8 @@
 //
 // This involves updating a Tryjob by querying the backend system, and updating
 // Tryjob entities in Datastore.
+//
+// I made a typo:
 package tjupdate
 
 import (
