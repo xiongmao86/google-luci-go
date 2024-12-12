@@ -16,6 +16,24 @@
       "message": "just wondering - should we display the tooltip for all columns or only for the ones with array values / ellipsis",
       "revId": "9ba90190ef74dd1ec8f357d493cbee9a3e31e814",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02cdb38b_f33f77e3",
+        "filename": "milo/ui/src/fleet/components/device_table/Cell.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-12-12T14:42:42Z",
+      "side": 1,
+      "message": "My logic is that you only need the tooltip if you can\u0027t just read it on the table, so I am only displaying it when the ellipsis is on",
+      "parentUuid": "597df38c_9f1f8520",
+      "revId": "9ba90190ef74dd1ec8f357d493cbee9a3e31e814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
