@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "195a5158_c85473ae",
+        "filename": "milo/ui/src/fleet/components/data_table/data_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-12-12T14:24:17Z",
+      "side": 1,
+      "message": "You don\u0027t need these `as`\n```suggestion\n        toolbar: Toolbar,\n        pagination: Pagination,\n      }}\n```",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 0
+      },
+      "revId": "7eeed9011f85dadb9928d9188fedcffa38ce33c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
