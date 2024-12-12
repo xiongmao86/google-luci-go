@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8bcf54_2d76c590",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-12T23:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ce5fba5_c68b896a",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "38bed635e59f4a65a1c475232d23ebc9b4ed301a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "232da61a_5f0dc209",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d341d219_76dac19d",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-12T23:29:44Z",
+      "side": 1,
+      "message": "The named template deployment would appear in every pool using it, so I tried to reduce the duplication. But I just checked the pools configs and it looks like the optimization is overkill...",
+      "parentUuid": "232da61a_5f0dc209",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 67
+      },
+      "revId": "38bed635e59f4a65a1c475232d23ebc9b4ed301a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78564c6a_d8f3c8a0",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-12-12T21:39:24Z",
       "side": 1,
       "message": "why not `poolCfg.Deployment \u003d dplMap[pb.GetTaskTemplateDeployment()]`?",
+      "range": {
+        "startLine": 182,
+        "startChar": 2,
+        "endLine": 184,
+        "endChar": 3
+      },
+      "revId": "38bed635e59f4a65a1c475232d23ebc9b4ed301a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f8d41e_c1855f2c",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-12T23:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78564c6a_d8f3c8a0",
       "range": {
         "startLine": 182,
         "startChar": 2,
