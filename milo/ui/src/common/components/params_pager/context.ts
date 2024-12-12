@@ -89,6 +89,18 @@ export interface PagerState {
    * URL.
    */
   readonly pageTokens: string[];
+  /**
+   * Hold the previous page sizes.
+   *
+   * As we keep previous tokens and the state when page size changes,
+   * this array is necessary to preserve accurate row counts when page sizes
+   * change and the user navigates between pages. It enables the display of
+   * the current row range (e.g., "15-25 of 40") by accounting for variations
+   * in page size across different pages.
+   *
+   * `pageRowCounts[i]` represents the number of rows on page `i`.
+   */
+  readonly pageSizes: number[];
 }
 
 // DO NOT EXPORT.
@@ -122,10 +134,13 @@ export function usePagerContext(options: PagerOptions): PagerContext {
   // This ensures we always have a stable reference to the pageTokens array
   // while having the ability to update it without triggering a rerender.
   const [pageTokens] = useState(['']);
+  //
+  const [pageSizes] = useState<number[]>([]);
 
   const pagerCtx = {
     [stateSymbol]: {
       pageTokens,
+      pageSizes,
     },
     options: {
       ...options,
@@ -147,9 +162,11 @@ export function usePagerContext(options: PagerOptions): PagerContext {
     // If the new page token is not found, assume it's a new page.
     // Record it in the page token array.
     pageTokens.push(pageToken);
+    pageSizes.push(getPageSize(pagerCtx, searchParams));
   } else {
     // If the new page token is found, discard all the page tokens after it.
     pageTokens.splice(pageTokenIndex + 1);
+    pageSizes.splice(pageTokenIndex);
   }
 
   return pagerCtx;
@@ -204,6 +221,10 @@ export function pageTokenUpdater(pagerCtx: PagerContext, newPageToken: string) {
 
 export function getCurrentPageIndex(pagerCtx: PagerContext) {
   return pagerCtx[stateSymbol].pageTokens.length - 1;
+}
+
+export function getPrevRowCount(pagerCtx: PagerContext) {
+  return pagerCtx[stateSymbol].pageSizes.reduce((a, b) => a + b, 0);
 }
 
 /**
