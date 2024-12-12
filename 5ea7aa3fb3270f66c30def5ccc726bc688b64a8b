@@ -16,6 +16,24 @@
       "message": "Should this be `${UI_BASE_URL}`?\n\nThe gae-deploy builder is failing for luci-analysis-dev and chops-weetbix-dev: https://ci.chromium.org/ui/p/infradata-gae/builders/ci/gae-deploy/b8728792909045409265/overview",
       "revId": "5ea7aa3fb3270f66c30def5ccc726bc688b64a8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b821df6d_be05225b",
+        "filename": "analysis/frontend/app.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-12T05:59:00Z",
+      "side": 1,
+      "message": "yes it should\nI will fix it.",
+      "parentUuid": "b0147087_7964c34d",
+      "revId": "5ea7aa3fb3270f66c30def5ccc726bc688b64a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
