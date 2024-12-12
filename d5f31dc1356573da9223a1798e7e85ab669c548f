@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a329080a_bb11317d",
+        "filename": "analysis/frontend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-12T00:34:57Z",
+      "side": 1,
+      "message": "won\u0027t this always be / ?",
+      "range": {
+        "startLine": 40,
+        "startChar": 65,
+        "endLine": 40,
+        "endChar": 69
+      },
+      "revId": "d5f31dc1356573da9223a1798e7e85ab669c548f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98271962_d9cc4ff1",
+        "filename": "analysis/frontend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-12T00:34:57Z",
+      "side": 1,
+      "message": "Why trim the suffix here?  Can you put a comment to explain?",
+      "revId": "d5f31dc1356573da9223a1798e7e85ab669c548f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
