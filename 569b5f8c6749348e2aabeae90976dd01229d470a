@@ -39,6 +39,30 @@
       },
       "revId": "569b5f8c6749348e2aabeae90976dd01229d470a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "225ca7cd_67d33e98",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-12T22:32:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c804511_e592f0c1",
+      "range": {
+        "startLine": 399,
+        "startChar": 69,
+        "endLine": 399,
+        "endChar": 86
+      },
+      "revId": "569b5f8c6749348e2aabeae90976dd01229d470a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
