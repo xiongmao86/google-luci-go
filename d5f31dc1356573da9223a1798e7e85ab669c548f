@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a577133_886a28d5",
+        "filename": "analysis/frontend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-12T02:15:46Z",
+      "side": 1,
+      "message": "yeah I guess copy paste problem.",
+      "parentUuid": "a329080a_bb11317d",
+      "range": {
+        "startLine": 40,
+        "startChar": 65,
+        "endLine": 40,
+        "endChar": 69
+      },
+      "revId": "d5f31dc1356573da9223a1798e7e85ab669c548f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98271962_d9cc4ff1",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-12-12T00:34:57Z",
       "side": 1,
       "message": "Why trim the suffix here?  Can you put a comment to explain?",
+      "revId": "d5f31dc1356573da9223a1798e7e85ab669c548f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d6ba0d_707b3fb8",
+        "filename": "analysis/frontend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-12-12T02:15:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98271962_d9cc4ff1",
       "revId": "d5f31dc1356573da9223a1798e7e85ab669c548f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
