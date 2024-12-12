@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8310b3c_7c770269",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-12-12T03:09:45Z",
+      "side": 1,
+      "message": "Clearing rules as per [docs](https://cloud.google.com/appengine/docs/standard/reference/dispatch-yaml?tab\u003dgo#deleting_all_dispatch_rules).",
+      "revId": "42b46993925ec4f5149e638b93b9b1c3974247a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
