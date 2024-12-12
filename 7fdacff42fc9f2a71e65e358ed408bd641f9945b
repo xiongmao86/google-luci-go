@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b20a4c_378f7f9d",
+        "filename": "milo/ui/src/common/components/params_pager/context.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-12T23:40:48Z",
+      "side": 1,
+      "message": "Update this to include both arrays",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "96144e5b_0f5641ed",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/common/components/params_pager/context.ts",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "  // Both `pageTokens` and `pageSizes` states do not actually affect rendering.\n  // They are used as an immutable ref. We use `useState` instead of `useRef`\n  // here so we don\u0027t accidentally assign value to `.current`.\n"
+            },
+            {
+              "path": "milo/ui/src/common/components/params_pager/context.ts",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "  // This ensures we always have a stable reference to the `pageTokens` and\n  // `pageSizes` arrays while having the ability to update them without\n  // triggering a rerender.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7fdacff42fc9f2a71e65e358ed408bd641f9945b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76efcb86_c3a942b9",
+        "filename": "milo/ui/src/common/components/params_pager/context.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-12T23:40:48Z",
+      "side": 1,
+      "message": "then remove this line",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 4
+      },
+      "revId": "7fdacff42fc9f2a71e65e358ed408bd641f9945b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f359467c_0e923c67",
+        "filename": "milo/ui/src/common/components/params_pager/context.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-12T23:40:48Z",
+      "side": 1,
+      "message": "This is not necessarily accurate.\n\n\u003e The API may return fewer results than the number requested (including zero results), even if not at the end of the collection.\n\nSee http://go/aip/158\n\nYou can either\n1. Track the prev page item counts explicitly. \n2. Document this limitation (and maybe rename this to `getPrevFullCount`?)",
+      "range": {
+        "startLine": 226,
+        "startChar": 16,
+        "endLine": 226,
+        "endChar": 31
+      },
+      "revId": "7fdacff42fc9f2a71e65e358ed408bd641f9945b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
