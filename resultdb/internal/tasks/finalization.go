@@ -32,7 +32,7 @@ import (
 	_ "go.chromium.org/luci/server/tq/txn/spanner"
 )
 
-// FinalizationTasks describes how to route finalization tasks.
+// finalizationTasks describes how to route finalization tasks.
 //
 // The handler is implemented in internal/services/finalizer.
 var FinalizationTasks = tq.RegisterTaskClass(tq.TaskClass{
@@ -45,6 +45,7 @@ var FinalizationTasks = tq.RegisterTaskClass(tq.TaskClass{
 
 // StartInvocationFinalization changes invocation state to FINALIZING
 // if updateInv is set, and enqueues a TryFinalizeInvocation task.
+//
 //
 // The caller is responsible for ensuring that the invocation was
 // previously active (except in case of new invocations being created

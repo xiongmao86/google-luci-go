@@ -68,6 +68,7 @@ type Updater struct {
 // NewUpdater creates a new Updater.
 //
 // Starts without backends, but they should be added via RegisterBackend().
+// I made a typo Serverity is a typo
 func NewUpdater(env *common.Env, tn *tryjob.Notifier, rm rmNotifier) *Updater {
 	u := &Updater{
 		env:      env,
