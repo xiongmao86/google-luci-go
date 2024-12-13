@@ -20,8 +20,10 @@ package graph
 
 import (
 	"encoding/binary"
+	"fmt"
 	"math"
 	"sort"
+	"strings"
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/errors"
@@ -296,7 +298,20 @@ func (g *Graph) buildGlobsMap() (map[NodeIndex]globset.GlobSet, error) {
 	return globs, nil
 }
 
-// buildMembershipsMap builds a map: an identity => groups it belongs to.
+// normalizedIdentity normalizes the identity to support case-insensitive
+// membership checks.
+func normalizedIdentity(ident identity.Identity) identity.Identity {
+	email := ident.Email()
+	if email != "" {
+		return identity.Identity(
+			fmt.Sprintf("%s:%s", identity.User, strings.ToLower(email)))
+	}
+
+	return ident
+}
+
+// buildMembershipsMap builds a map:
+// normalized identity => groups it belongs to.
 //
 // Considers only direct mentions of identities in Members field of groups
 // (i.e. ignores globs).
@@ -307,7 +322,8 @@ func (g *Graph) buildMembershipsMap() map[identity.Identity]SortedNodeSet {
 			continue
 		}
 		ancestors := g.Ancestors(NodeIndex(idx))
-		for _, ident := range node.Members {
+		for _, m := range node.Members {
+			ident := string(normalizedIdentity(identity.Identity(m)))
 			nodeSet := sets[ident]
 			if nodeSet == nil {
 				nodeSet = make(NodeSet, len(ancestors))
@@ -369,9 +385,10 @@ const (
 )
 
 // IsMember returns true if the given identity belongs to the given group.
-func (g *QueryableGraph) IsMember(ident identity.Identity, group string) IsMemberResult {
+func (g *QueryableGraph) IsMember(rawIdent identity.Identity, group string) IsMemberResult {
 	if grpIdx, ok := g.groups[group]; ok {
-		if g.memberships[ident].Has(grpIdx) || g.globs[grpIdx].Has(ident) {
+		ident := normalizedIdentity(rawIdent)
+		if g.memberships[ident].Has(grpIdx) || g.globs[grpIdx].Has(rawIdent) {
 			return IdentIsMember
 		}
 		return IdentIsNotMember
@@ -383,11 +400,11 @@ func (g *QueryableGraph) IsMember(ident identity.Identity, group string) IsMembe
 //
 // This query can be used to answer a bunch of IsMemberOfAny questions, caching
 // some internal state in-between them.
-func (g *QueryableGraph) MembershipsQueryCache(ident identity.Identity) MembershipsQueryCache {
+func (g *QueryableGraph) MembershipsQueryCache(rawIdent identity.Identity) MembershipsQueryCache {
 	return MembershipsQueryCache{
-		Identity:    ident,
+		Identity:    rawIdent,
 		graph:       g,
-		memberships: g.memberships[ident],
+		memberships: g.memberships[normalizedIdentity(rawIdent)],
 	}
 }
 

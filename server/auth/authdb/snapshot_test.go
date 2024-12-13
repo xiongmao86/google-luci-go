@@ -189,12 +189,14 @@ func TestSnapshotDB(t *testing.T) {
 		}
 
 		assert.Loosely(t, call("user:abc@example.com", "direct"), should.Resemble([]string{"direct"}))
+		assert.Loosely(t, call("user:Abc@Example.COM", "direct"), should.Resemble([]string{"direct"}))
 		assert.Loosely(t, call("user:another@example.com", "direct"), should.BeNil)
 
 		assert.Loosely(t, call("user:abc@example.com", "via glob"), should.Resemble([]string{"via glob"}))
 		assert.Loosely(t, call("user:abc@another.com", "via glob"), should.BeNil)
 
 		assert.Loosely(t, call("user:abc@example.com", "via nested"), should.Resemble([]string{"via nested"}))
+		assert.Loosely(t, call("user:Abc@Example.COM", "via nested"), should.Resemble([]string{"via nested"}))
 		assert.Loosely(t, call("user:another@example.com", "via nested"), should.BeNil)
 
 		assert.Loosely(t, call("user:abc@example.com", "cycle"), should.BeNil)
@@ -291,6 +293,11 @@ func TestSnapshotDB(t *testing.T) {
 
 			// A hit through a group.
 			ok, err = db.HasPermission(ctx, "user:abc@example.com", perm1, "proj:some/realm", nil)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, ok, should.BeTrue)
+
+			// A hit through a group despite email having different casing.
+			ok, err = db.HasPermission(ctx, "user:Abc@Example.COM", perm1, "proj:some/realm", nil)
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, ok, should.BeTrue)
 
