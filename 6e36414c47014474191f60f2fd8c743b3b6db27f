@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cfbe567_995f4e62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-12-13T18:26:05Z",
+      "side": 1,
+      "message": "Nice work! Aprpeciate the diligence in matching the mocks. \n\nReviewing the UX, I have only one nit about text alignment: https://screenshot.googleplex.com/8Uuyte6WG4m5WXd",
+      "revId": "6e36414c47014474191f60f2fd8c743b3b6db27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08f45207_ae40083f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-12-13T18:26:05Z",
+      "side": 1,
+      "message": "Nice!! This looks great!\n\nSome high level thoughts that may or may not be helpful for next steps: \n\n- If you wanted to do more work in this area, one thing you could do could be to mock getting counts for this data in the backend. polarczyk@ did something similar for ListDevices, so you could probably talk to him to coordinate on a plan for doign this\n- This is unrelated to the CL, but I think the whitespace for the table (especially around the page edges) and the space between the filter widget and the data table feels different from the mocks. I noticed this while reviewing the screenshot - Maybe a follow up CL could be to make sure these bits match the mocks as well.",
+      "revId": "6e36414c47014474191f60f2fd8c743b3b6db27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
