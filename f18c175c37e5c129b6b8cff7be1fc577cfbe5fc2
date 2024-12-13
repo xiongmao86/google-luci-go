@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb7bce4a_71fe012a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-12-13T02:25:19Z",
+      "side": 1,
+      "message": "https://screenshot.googleplex.com/4zKmngVZTtufjXk",
+      "parentUuid": "2584817b_ba9104e0",
+      "range": {
+        "startLine": 9,
+        "startChar": 26,
+        "endLine": 10,
+        "endChar": 24
+      },
+      "revId": "f18c175c37e5c129b6b8cff7be1fc577cfbe5fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a63f130b_03e791d0",
         "filename": "resultdb/internal/artifactcontent/server.go",
         "patchSetId": 1
