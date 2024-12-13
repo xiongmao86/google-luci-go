@@ -19,7 +19,7 @@ import {
 
 const ALERT_FILTER_PARAM = 'q';
 const SELECTED_TAB_PARAM = 'alerts_tab';
-export const DEFAULT_ALERT_TAB = 'untriaged';
+export const DEFAULT_ALERT_TAB = 'ungrouped';
 
 export function useFilterQuery(defaultValue?: string) {
   const [searchParams, setURLSearchParams] = useSyncedSearchParams();
