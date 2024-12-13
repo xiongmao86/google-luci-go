@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bfe7b86_be7290bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-12-13T04:01:10Z",
+      "side": 1,
+      "message": "The last reference with `defaultv2` 😄",
+      "revId": "a7b36e1ccf66aaa61387cae64652adb3ceb9852a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
