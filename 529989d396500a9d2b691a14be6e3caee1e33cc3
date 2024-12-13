@@ -16,6 +16,29 @@
       "message": "Could you please monitor `luci-analysis-dev` (and probably also `chops-weetbix-dev`) to make sure it works fine when you reland this CL the next time?",
       "revId": "529989d396500a9d2b691a14be6e3caee1e33cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45793e20_919c5575",
+        "filename": "analysis/server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-13T18:42:53Z",
+      "side": 1,
+      "message": "should have been `\u0026ui.UIBaseURLKey`, same for the others.",
+      "range": {
+        "startLine": 141,
+        "startChar": 35,
+        "endLine": 141,
+        "endChar": 50
+      },
+      "revId": "529989d396500a9d2b691a14be6e3caee1e33cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
