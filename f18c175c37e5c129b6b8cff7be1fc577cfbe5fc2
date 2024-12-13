@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d659d8e8_21752116",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-12-13T01:06:38Z",
+      "side": 1,
+      "message": "Do you kno why can\u0027t Chrome display text/xml content type (I always assumed it is able to). Do you have an example?\n\nI think displaying xml as plain text is a bit hard to see the structure of the xml, especially for big XML. So I just wonder if it is the best option.",
+      "range": {
+        "startLine": 9,
+        "startChar": 26,
+        "endLine": 10,
+        "endChar": 24
+      },
+      "revId": "f18c175c37e5c129b6b8cff7be1fc577cfbe5fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a63f130b_03e791d0",
+        "filename": "resultdb/internal/artifactcontent/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-12-13T01:06:38Z",
+      "side": 1,
+      "message": "Maybe put a comment of the reason why we are doing this?",
+      "revId": "f18c175c37e5c129b6b8cff7be1fc577cfbe5fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e2650c_1dfa777b",
+        "filename": "resultdb/internal/artifactcontent/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-12-13T01:06:38Z",
+      "side": 1,
+      "message": "So do we expect the client to set this \"plain\" field? Have they already set it, or they need to be updated? And it can be set to any values?\n\nIMO, the \"plain\" word is confusing, how about \"plaintext\"?",
+      "fixSuggestions": [
+        {
+          "fixId": "036b13e9_d6641aff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/artifactcontent/server.go",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "\tforceTextPlain bool\n"
+            },
+            {
+              "path": "resultdb/internal/artifactcontent/server.go",
+              "range": {
+                "startLine": 183,
+                "startChar": 0,
+                "endLine": 184,
+                "endChar": 0
+              },
+              "replacement": "\tr.forceTextPlain \u003d req.URL.Query().Get(\"text_plain\") !\u003d \"\"\n"
+            },
+            {
+              "path": "resultdb/internal/artifactcontent/server.go",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": "\tif r.forceTextPlain \u0026\u0026 strings.HasPrefix(r.contentType.StringVal, \"text/\") {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f18c175c37e5c129b6b8cff7be1fc577cfbe5fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f6762e3_9981fafb",
+        "filename": "resultdb/internal/artifactcontent/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-12-13T01:06:38Z",
+      "side": 1,
+      "message": "Nits: Not for this CL, but nice to fix :P",
+      "range": {
+        "startLine": 192,
+        "startChar": 37,
+        "endLine": 192,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b256269b_b9ef57d9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/artifactcontent/server.go",
+              "range": {
+                "startLine": 192,
+                "startChar": 0,
+                "endLine": 193,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"query parameter n must be a positive integer, but got %q\", limitStr).Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f18c175c37e5c129b6b8cff7be1fc577cfbe5fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
