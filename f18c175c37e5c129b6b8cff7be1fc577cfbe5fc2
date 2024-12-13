@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e87e7a7f_ad329394",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-13T01:30:24Z",
+      "side": 1,
+      "message": "sure: try opening test_results.xml from this test result: https://ci.chromium.org/ui/p/chromeos/builders/testplatform/cros_test_platform/b8728712492186810129/test-results?q\u003dID%3Atradefed.vts.VtsHalAudioCoreTargetTest%23AudioCoreModuleTest%2FAudioCoreModule%23PortConfigIdsAreUnique%2F3_android_hardware_audio_core_IModule_usb+V%3Aboard%3Dcorsola+V%3Abuild_target%3Dcorsola+V%3Amodel%3Dmagneton\u0026sortby\u003d\u0026groupby\u003d\u0026cols\u003d\n\nI\u0027m not sure how the browser is trying to display it, but all that happens at the moment is a blank screen, which is the worst user experience possible.\n\nNote that we should do this anyway, especially for HTML files, as these are currently able to execute arbitrary javascript in the users browser (when the user doesn\u0027t expect it)",
+      "parentUuid": "d659d8e8_21752116",
+      "range": {
+        "startLine": 9,
+        "startChar": 26,
+        "endLine": 10,
+        "endChar": 24
+      },
+      "revId": "f18c175c37e5c129b6b8cff7be1fc577cfbe5fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a63f130b_03e791d0",
         "filename": "resultdb/internal/artifactcontent/server.go",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2024-12-13T01:06:38Z",
       "side": 1,
       "message": "Maybe put a comment of the reason why we are doing this?",
+      "revId": "f18c175c37e5c129b6b8cff7be1fc577cfbe5fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad93e84d_fa162f48",
+        "filename": "resultdb/internal/artifactcontent/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-13T01:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a63f130b_03e791d0",
       "revId": "f18c175c37e5c129b6b8cff7be1fc577cfbe5fc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -96,6 +138,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22fbc14f_50bfa561",
+        "filename": "resultdb/internal/artifactcontent/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-13T01:30:24Z",
+      "side": 1,
+      "message": "Yes, the client should set this field if the content is going to be displayed \"raw\" in a browser window.  LUCI UI doesn\u0027t do this yet, I will add code once the backend supports it,\n\nchanged to textplain to match the mime type.\n\nYes, it can be set to any non-empty value, typically textplain\u003d1",
+      "parentUuid": "00e2650c_1dfa777b",
+      "revId": "f18c175c37e5c129b6b8cff7be1fc577cfbe5fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f6762e3_9981fafb",
@@ -133,6 +193,30 @@
           ]
         }
       ],
+      "revId": "f18c175c37e5c129b6b8cff7be1fc577cfbe5fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66f142e6_f98c6dd9",
+        "filename": "resultdb/internal/artifactcontent/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-13T01:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f6762e3_9981fafb",
+      "range": {
+        "startLine": 192,
+        "startChar": 37,
+        "endLine": 192,
+        "endChar": 45
+      },
       "revId": "f18c175c37e5c129b6b8cff7be1fc577cfbe5fc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
