@@ -19,6 +19,7 @@ import bassFavicon from '@/common/assets/favicons/bass-32.png';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { PageMeta } from '@/common/components/page_meta';
 import { DeviceTable } from '@/fleet/components/device_table';
+import { MainMetrics } from '@/fleet/components/main_metrics';
 import { MultiSelectFilter } from '@/fleet/components/multi_select_filter';
 import {
   filtersUpdater,
@@ -51,7 +52,7 @@ export const DeviceListPage = () => {
     <>
       <PageMeta title="Streamlined Fleet UI" favicon={bassFavicon} />
       <div>
-        hello from infra
+        <MainMetrics />
         {dimensionsQuery.data && (
           <MultiSelectFilter
             filterOptions={toFilterOptions(dimensionsQuery.data)}
