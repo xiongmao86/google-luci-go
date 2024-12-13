@@ -121,6 +121,13 @@ type contentRequest struct {
 
 	contentType spanner.NullString
 	size        spanner.NullInt64
+
+	// forceTextPlain forces any text content type to be served with the text/plain content type HTTP header
+	// instead of (for example) text/xml.  This allows the raw content to be displayed in a browser
+	// window rather than the browser attempting to interpret the file.
+	//
+	// This should be used for XML files that cannot display without it, or untrusted HTML files.
+	forceTextPlain bool
 }
 
 func (r *contentRequest) handle(c *router.Context) {
@@ -178,6 +185,8 @@ func (r *contentRequest) parseRequest(ctx context.Context, req *http.Request) er
 	r.parentID = artifacts.ParentID(testID, resultID)
 	r.artifactID = artifactID
 
+	r.forceTextPlain = req.URL.Query().Get("textplain") != ""
+
 	limitStr := req.URL.Query().Get("n")
 	if limitStr == "" {
 		return nil
@@ -185,8 +194,9 @@ func (r *contentRequest) parseRequest(ctx context.Context, req *http.Request) er
 
 	r.limit, err = strconv.ParseInt(limitStr, 10, 64)
 	if err != nil || r.limit <= 0 {
-		return errors.Annotate(err, "query parmeter n must be a positive integer, but got %q", limitStr).Err()
+		return errors.Annotate(err, "query parameter n must be a positive integer, but got %q", limitStr).Err()
 	}
+
 	return nil
 }
 
@@ -224,6 +234,9 @@ func (r *contentRequest) sendError(ctx context.Context, err error) {
 func (r *contentRequest) writeContentHeaders() {
 	if r.contentType.Valid {
 		r.w.Header().Set("Content-Type", r.contentType.StringVal)
+	}
+	if r.forceTextPlain && strings.HasPrefix(r.contentType.StringVal, "text/") {
+		r.w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 	}
 	if r.size.Valid {
 		length := r.size.Int64
