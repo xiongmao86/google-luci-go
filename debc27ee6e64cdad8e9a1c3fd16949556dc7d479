@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30348f39_d2df1e34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-12-13T12:23:50Z",
+      "side": 1,
+      "message": "I\u0027ve notice a bug, if you navigate to a different page then reload the browser it loads corretly to the same page but the \"x-y of more than y\" indicator at the bottom is wrong showing as if we where on the second page.",
+      "revId": "debc27ee6e64cdad8e9a1c3fd16949556dc7d479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
