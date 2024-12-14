@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0b3555e_1a186532",
+        "filename": "swarming/server/cfg/pools_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-14T01:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cea08f0d_d08c2ff6",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "a15063dc035183d036f7031bd43c78f8fcfe036c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fccc85b_f351ecc3",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-14T01:01:10Z",
       "side": 1,
       "message": "Why is this necessary? If newPoolsConfig modifies the proto passed to it (which is surprising), it should clone it itself.",
+      "range": {
+        "startLine": 117,
+        "startChar": 14,
+        "endLine": 117,
+        "endChar": 39
+      },
+      "revId": "a15063dc035183d036f7031bd43c78f8fcfe036c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32faf13f_47d5d9e3",
+        "filename": "swarming/server/cfg/pools_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-14T01:31:50Z",
+      "side": 1,
+      "message": "Done\n\nI should make a copy before resolving each deployment.",
+      "parentUuid": "7fccc85b_f351ecc3",
       "range": {
         "startLine": 117,
         "startChar": 14,
