@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cea08f0d_d08c2ff6",
+        "filename": "swarming/server/cfg/pools_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-14T01:01:10Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\n\nImport order is not sorted.\nRun `golangci-lint run --fix swarming/server/cfg` to fix this.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "a15063dc035183d036f7031bd43c78f8fcfe036c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fccc85b_f351ecc3",
+        "filename": "swarming/server/cfg/pools_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-14T01:01:10Z",
+      "side": 1,
+      "message": "Why is this necessary? If newPoolsConfig modifies the proto passed to it (which is surprising), it should clone it itself.",
+      "range": {
+        "startLine": 117,
+        "startChar": 14,
+        "endLine": 117,
+        "endChar": 39
+      },
+      "revId": "a15063dc035183d036f7031bd43c78f8fcfe036c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
