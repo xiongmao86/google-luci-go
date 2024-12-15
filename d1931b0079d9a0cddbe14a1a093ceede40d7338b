@@ -16,6 +16,23 @@
       "message": "Sending as WIP for early feedback.",
       "revId": "d1931b0079d9a0cddbe14a1a093ceede40d7338b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cab8cb7_3b4dcb67",
+        "filename": "server/auth/authdb/internal/graph/graph.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-12-15T21:52:26Z",
+      "side": 1,
+      "message": "Suggestion.\n\nCould we add `type NormalizedIdentity string` to identity.go, move this constructor to that file as well (esp since it makes some assumptions about the internals of Identity, like having an email means it must be a User type), and then use the new type everywhere we expect the identity to be normalized? That might help us catch some bugs at compile time.",
+      "revId": "d1931b0079d9a0cddbe14a1a093ceede40d7338b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
