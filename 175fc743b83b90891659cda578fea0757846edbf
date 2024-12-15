@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b8d6f43_ee14a9f3",
+        "filename": "milo/ui/src/common/components/params_pager/context.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-15T22:12:46Z",
+      "side": 1,
+      "message": "maybe rename this to `prevPageSizes` since we don\u0027t track the pageSize of the current page here.",
+      "range": {
+        "startLine": 137,
+        "startChar": 9,
+        "endLine": 137,
+        "endChar": 18
+      },
+      "revId": "175fc743b83b90891659cda578fea0757846edbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed7e48ee_4952a54c",
+        "filename": "milo/ui/src/common/components/params_pager/context.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-15T22:12:46Z",
+      "side": 1,
+      "message": "In theory, it\u0027s posible to update the pageSize and pageToken at the same time.\n\n```typescript\nsetSearchParams(pageSizeUpdater(pagerCtx, newPageSize));\nsetSearchParams(pageTokenUpdater(pagerCtx, nextPageToken));\n```\n\nthen the size being tracked here is no longer accurate.\n\nIn practice, maybe this won\u0027t ever happen.\n\nEither:\n1. Track the prev page item counts explicitly.\n2. Document this additional limitation.\n\nI\u0027m slightly more in favor of option 1 because it solves two issues. But it\u0027s totally OK if you want to take option 2. It\u0027s your call.\n\nAnother thing to consider is whether you really need to display the count here.\napi-158 filter just don\u0027t work very well with counts. It\u0027s really difficult to obtain an acurate acount.",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 56
+      },
+      "revId": "175fc743b83b90891659cda578fea0757846edbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "I\u0027ve notice a bug, if you navigate to a different page then reload the browser it loads corretly to the same page but the \"x-y of more than y\" indicator at the bottom is wrong showing as if we where on the second page.",
       "revId": "debc27ee6e64cdad8e9a1c3fd16949556dc7d479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41625c1a_45b05b31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-15T22:12:46Z",
+      "side": 1,
+      "message": "I think this is more-or-less intended.\n\nWe can not keep the prev page tokens in the URL because there are could potentially be infinite number of them. We probably want to keep the current page token in the URL because otherwise we can\u0027t share a link to the page.\n\nWhen we refresh the page we keep the current page token but forget about the previous ones. We still need to provide a navigation to the first page (i.e. with empty page token). The end result is that the count is inaccurate.\n\naip-158 page tokens just don\u0027t work very well with counts.\n\nHere are a few options:\n1. Keep track of whether all the page tokens are obtained in the current session so we know whether there were any previous page tokens that were dropped. If any of the previous page token were dropped, do not display a count (or display something else).\n2. If the count is not important, don\u0027t display a count at all. Note that with aip-158 page token it\u0027s very difficult to obtain a real count. Even if all previous page tokens are kept and all previous pages were full, there could be more items being added to the previous pages. Under the hood, aip-158 page tokens are just filters. There\u0027s no way to accurately tell how many items do not match the filter.\n3. Accept the limitation, document it and leave it as is.",
+      "parentUuid": "30348f39_d2df1e34",
+      "revId": "debc27ee6e64cdad8e9a1c3fd16949556dc7d479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
