@@ -58,4 +58,14 @@ func TestIdentity(t *testing.T) {
 		assert.Loosely(t, Identity("service:abc").Email(), should.BeEmpty)
 		assert.Loosely(t, Identity("???").Email(), should.BeEmpty)
 	})
+
+	ftt.Run("AsNormalized works", t, func(t *ftt.Test) {
+		assert.Loosely(t, Identity("user:Abc@Example.COM").AsNormalized(),
+			should.Equal(NormalizedIdentity("user:abc@example.com")))
+		assert.Loosely(t, Identity("service:Abc").AsNormalized(),
+		should.Equal(NormalizedIdentity("service:Abc")))
+		assert.Loosely(t, Identity("bot:testBotAccount@Example.COM").AsNormalized(),
+		should.Equal(NormalizedIdentity("bot:testBotAccount@Example.COM")))
+		assert.Loosely(t, Identity("???").AsNormalized(), should.BeEmpty)
+	})
 }

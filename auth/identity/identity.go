@@ -60,6 +60,11 @@ var KnownKinds = map[Kind]*regexp.Regexp{
 // depends on a kind (see comments for Kind values).
 type Identity string
 
+// NormalizedIdentity is similar to Identity, but for identities with 'kind'
+// User, the 'value' component has been normalized. This is primarily to support
+// case-insensitive checks.
+type NormalizedIdentity string
+
 // AnonymousIdentity represents anonymous user.
 const AnonymousIdentity Identity = "anonymous:anonymous"
 
@@ -119,4 +124,18 @@ func (id Identity) Email() string {
 		return chunks[1]
 	}
 	return ""
+}
+
+// AsNormalized normalizes the identity.
+func (id Identity) AsNormalized() NormalizedIdentity {
+	chunks := strings.SplitN(string(id), ":", 2)
+	if len(chunks) != 2 {
+		return ""
+	}
+	if Kind(chunks[0]) == User {
+		return NormalizedIdentity(
+			fmt.Sprintf("%s:%s", User, strings.ToLower(chunks[1])))
+	}
+
+	return NormalizedIdentity(id)
 }

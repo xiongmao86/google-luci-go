@@ -222,6 +222,7 @@ func TestQueryable(t *testing.T) {
 		assert.Loosely(t, q.IsMember("user:a@3.example.com", "no globs"), should.Equal(IdentIsNotMember))
 
 		assert.Loosely(t, q.IsMember("user:a@1.example.com", "root"), should.Equal(IdentIsMember))
+		assert.Loosely(t, q.IsMember("user:a@1.Example.COM", "root"), should.Equal(IdentIsNotMember))
 		assert.Loosely(t, q.IsMember("user:a@1.example.com", "child1"), should.Equal(IdentIsNotMember))
 		assert.Loosely(t, q.IsMember("user:a@1.example.com", "child2"), should.Equal(IdentIsNotMember))
 	})
@@ -254,7 +255,7 @@ func TestQueryable(t *testing.T) {
 		})
 		assert.Loosely(t, err, should.BeNil)
 
-		assert.Loosely(t, q.memberships, should.Resemble(map[identity.Identity]SortedNodeSet{
+		assert.Loosely(t, q.memberships, should.Match(map[identity.NormalizedIdentity]SortedNodeSet{
 			"user:1@example.com": {0, 1, 3},
 			"user:2@example.com": {0, 1, 3},
 			"user:3@example.com": {0, 1, 2, 3},
@@ -268,6 +269,7 @@ func TestQueryable(t *testing.T) {
 
 		assert.Loosely(t, q.IsMember("user:1@example.com", "root"), should.Equal(IdentIsMember))
 		assert.Loosely(t, q.IsMember("user:1@example.com", "child1"), should.Equal(IdentIsMember))
+		assert.Loosely(t, q.IsMember("user:1@Example.COM", "child1"), should.Equal(IdentIsMember))
 		assert.Loosely(t, q.IsMember("user:1@example.com", "child2"), should.Equal(IdentIsNotMember))
 		assert.Loosely(t, q.IsMember("user:1@example.com", "standalone"), should.Equal(IdentIsMember))
 		assert.Loosely(t, q.IsMember("user:1@example.com", "unknown"), should.Equal(GroupIsUnknown))
