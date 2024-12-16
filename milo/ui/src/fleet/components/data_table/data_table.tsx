@@ -157,6 +157,7 @@ export const DataTable = ({
       autosizeOnMount
       autosizeOptions={autosizeOptions}
       sx={{
+        border: 'none',
         [`& .${gridClasses.columnHeader}`]: {
           backgroundColor: '#f2f3f4',
           height: 'unset !important',
