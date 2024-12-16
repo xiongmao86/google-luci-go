@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41202890_4f4b558f",
+        "filename": "swarming/server/acls/acls_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-16T23:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f89071d5_a3541d5e",
+      "range": {
+        "startLine": 608,
+        "startChar": 22,
+        "endLine": 608,
+        "endChar": 30
+      },
+      "revId": "c2ff68d1301323e9e2726e8b237e242670312502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57fb7b4f_3ac843d8",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5518691_1bf7f8a6",
+        "filename": "swarming/server/cfg/cfgtest/cfgtest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-16T23:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57fb7b4f_3ac843d8",
+      "range": {
+        "startLine": 69,
+        "startChar": 13,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "c2ff68d1301323e9e2726e8b237e242670312502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a13c2b61_5c667820",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-12-16T21:38:51Z",
       "side": 1,
       "message": "MockedCIPDServer",
+      "range": {
+        "startLine": 197,
+        "startChar": 12,
+        "endLine": 197,
+        "endChar": 30
+      },
+      "revId": "c2ff68d1301323e9e2726e8b237e242670312502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49876ae_ee47c1be",
+        "filename": "swarming/server/cfg/cfgtest/cfgtest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-16T23:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a13c2b61_5c667820",
       "range": {
         "startLine": 197,
         "startChar": 12,
