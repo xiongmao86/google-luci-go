@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ed6a811f_d162158d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-12-16T09:14:23Z",
+      "side": 1,
+      "message": "To be honest I thought that was a mistake from the designs especially since the offset is there on the design spec https://carbon.googleplex.com/android-tools-and-data/pages/scorecards/spec#60a92436-3be3-4af1-ad91-fa09e76d703d but I fixed it now",
+      "parentUuid": "6cfbe567_995f4e62",
+      "revId": "6e36414c47014474191f60f2fd8c743b3b6db27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "08f45207_ae40083f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
