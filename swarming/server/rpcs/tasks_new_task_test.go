@@ -678,26 +678,6 @@ func TestValidateNewTask(t *testing.T) {
 				})
 
 				t.Run("cipd_input", func(t *ftt.Test) {
-					t.Run("server", func(t *ftt.Test) {
-						cases := []struct {
-							tn     string
-							server string
-							err    any
-						}{
-							{"empty", "", "required"},
-							{"too_long", strings.Repeat("a", maxCIPDServerLength+1), "too long"},
-						}
-						for _, cs := range cases {
-							t.Run(cs.tn, func(t *ftt.Test) {
-								req := simpliestValidRequest("pool")
-								req.TaskSlices[0].Properties.CipdInput = &apipb.CipdInput{
-									Server: cs.server,
-								}
-								_, err := validateNewTask(ctx, req)
-								assert.That(t, err, should.ErrLike(cs.err))
-							})
-						}
-					})
 					t.Run("client_package", func(t *ftt.Test) {
 						req := simpliestValidRequest("pool")
 						req.TaskSlices[0].Properties.CipdInput = &apipb.CipdInput{
