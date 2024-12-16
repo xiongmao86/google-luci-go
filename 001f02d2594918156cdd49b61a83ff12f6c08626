@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e04b0d_3cbd3264",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-16T06:21:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "502820bc_96d4d25c",
+      "revId": "001f02d2594918156cdd49b61a83ff12f6c08626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d936efb3_aa9dd405",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-12-16T05:04:15Z",
       "side": 1,
       "message": "Add a comment to document that when group is defined, the selected items should be moved to this group.\n\nAnd maybe rename this to `toGroup` or `destGroup`.",
+      "range": {
+        "startLine": 21,
+        "startChar": 12,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "001f02d2594918156cdd49b61a83ff12f6c08626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "405a4380_e92dff90",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/bug_menu.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-16T06:21:44Z",
+      "side": 1,
+      "message": "Split to two functions.",
+      "parentUuid": "d936efb3_aa9dd405",
       "range": {
         "startLine": 21,
         "startChar": 12,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "366ca5d3_7fd329af",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/create_group_dialog.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-16T06:21:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ce7e14_6c08fb57",
+      "range": {
+        "startLine": 46,
+        "startChar": 40,
+        "endLine": 46,
+        "endChar": 42
+      },
+      "revId": "001f02d2594918156cdd49b61a83ff12f6c08626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ea81c3b_df5438fa",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-12-16T05:04:15Z",
       "side": 1,
       "message": "Would `.trim()` work here?;",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "001f02d2594918156cdd49b61a83ff12f6c08626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a08e0ba5_99b69347",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/create_group_dialog.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-16T06:21:44Z",
+      "side": 1,
+      "message": "trim only removes whitespace, this removes . and / as well.",
+      "parentUuid": "7ea81c3b_df5438fa",
       "range": {
         "startLine": 47,
         "startChar": 4,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e728c343_dc80a336",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/create_group_dialog.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-16T06:21:44Z",
+      "side": 1,
+      "message": "It is the other way around, we only generate a default title longer than 3 chars.  otherwise it was frequently picking nonsensical titles, eg. \"ci\" (the bucket name).",
+      "parentUuid": "39a7c749_08a1ad11",
+      "range": {
+        "startLine": 49,
+        "startChar": 35,
+        "endLine": 49,
+        "endChar": 78
+      },
+      "revId": "001f02d2594918156cdd49b61a83ff12f6c08626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e534bbc0_0f58d2ef",
@@ -123,6 +237,30 @@
       "writtenOn": "2024-12-16T05:04:15Z",
       "side": 1,
       "message": "add a `fixme` here?",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 14
+      },
+      "revId": "001f02d2594918156cdd49b61a83ff12f6c08626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b634273_160e7e88",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/create_group_dialog.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-16T06:21:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e534bbc0_0f58d2ef",
       "range": {
         "startLine": 53,
         "startChar": 4,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd9a2c9_452b2308",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/create_group_dialog.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-16T06:21:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd34262b_db53ab0d",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 28
+      },
+      "revId": "001f02d2594918156cdd49b61a83ff12f6c08626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "827b775d_df527bbe",
@@ -169,6 +331,30 @@
       "writtenOn": "2024-12-16T05:04:15Z",
       "side": 1,
       "message": "nit: bit odd to pass the group and alerts back to the parent since we did not do any modification here. Maybe just rename this to `onConfirm` and pass nothing back so we have one less thing to track when tracing code.",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 68
+      },
+      "revId": "001f02d2594918156cdd49b61a83ff12f6c08626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a49ac51_94eb7fed",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/remove_from_group_dialog.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-16T06:21:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "827b775d_df527bbe",
       "range": {
         "startLine": 31,
         "startChar": 2,
@@ -202,6 +388,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9abd0147_a3375082",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/alerts.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-16T06:21:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d7a2bdc_2af9f671",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 69
+      },
+      "revId": "001f02d2594918156cdd49b61a83ff12f6c08626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3a6a110_aba88656",
@@ -215,6 +425,30 @@
       "writtenOn": "2024-12-16T05:04:15Z",
       "side": 1,
       "message": "optional:\nthis use effect loop will effectively be called repeatedly on every render since `setSelectedTab` is a new reference during every render.\n\nAlternatives:\n1. Remove the `useEffect` wrapper and call `if (selectedTab \u003d\u003d\u003d null) { setSelectedTab(...) }` directly. Caller setter in a render function is a known pattern in React. It also abort the current rendering loop, which should lead to slightly better performance.\n\n2. Instead of setting a default in the state, just make `useSelectedTab()` return a default value when there\u0027s no default tab specified in the URL param.",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 36
+      },
+      "revId": "001f02d2594918156cdd49b61a83ff12f6c08626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07d2a54f_e2c98c3d",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/alerts.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-16T06:21:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3a6a110_aba88656",
       "range": {
         "startLine": 71,
         "startChar": 2,
@@ -248,6 +482,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "094c2b07_f1abcd6a",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/alerts_side_nav.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-16T06:21:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcdf3485_b5ddfd7a",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "001f02d2594918156cdd49b61a83ff12f6c08626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d34e7084_eb197557",
@@ -271,6 +529,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e98848_c0bb9747",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/headers/edit_group_name_dialog.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-16T06:21:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d34e7084_eb197557",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 34
+      },
+      "revId": "001f02d2594918156cdd49b61a83ff12f6c08626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53bdbe2d_1ec33403",
@@ -284,6 +566,30 @@
       "writtenOn": "2024-12-16T05:04:15Z",
       "side": 1,
       "message": "likewise.\n\nAlso update this to `edit the message`",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 34
+      },
+      "revId": "001f02d2594918156cdd49b61a83ff12f6c08626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b00884f6_ae0ae36b",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/headers/edit_group_status_message_dialog.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-16T06:21:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53bdbe2d_1ec33403",
       "range": {
         "startLine": 32,
         "startChar": 0,
