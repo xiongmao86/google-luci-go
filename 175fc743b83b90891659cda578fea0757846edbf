@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0576139_541e9b77",
+        "filename": "milo/ui/src/common/components/params_pager/context.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-12-16T10:16:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b8d6f43_ee14a9f3",
+      "range": {
+        "startLine": 137,
+        "startChar": 9,
+        "endLine": 137,
+        "endChar": 18
+      },
+      "revId": "175fc743b83b90891659cda578fea0757846edbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed7e48ee_4952a54c",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-15T22:12:46Z",
       "side": 1,
       "message": "In theory, it\u0027s posible to update the pageSize and pageToken at the same time.\n\n```typescript\nsetSearchParams(pageSizeUpdater(pagerCtx, newPageSize));\nsetSearchParams(pageTokenUpdater(pagerCtx, nextPageToken));\n```\n\nthen the size being tracked here is no longer accurate.\n\nIn practice, maybe this won\u0027t ever happen.\n\nEither:\n1. Track the prev page item counts explicitly.\n2. Document this additional limitation.\n\nI\u0027m slightly more in favor of option 1 because it solves two issues. But it\u0027s totally OK if you want to take option 2. It\u0027s your call.\n\nAnother thing to consider is whether you really need to display the count here.\napi-158 filter just don\u0027t work very well with counts. It\u0027s really difficult to obtain an acurate acount.",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 56
+      },
+      "revId": "175fc743b83b90891659cda578fea0757846edbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b6ccf77_d53213ce",
+        "filename": "milo/ui/src/common/components/params_pager/context.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-12-16T10:16:50Z",
+      "side": 1,
+      "message": "I want to show this numbers as we are following this guidlines: https://carbon.googleplex.com/android-tools-and-data/pages/data-tables/usage#a193bbd5-ee8c-4a02-93cb-8d15da77080b.\n\nI actually don\u0027t want to make it more compilcated as maybe in the future we will even remove this counts, as you said it is doesn\u0027t work really well with aip-158 (Also given the above that @pietroscutta@google.com mentioned). So I guess I will go with the point 2 for now and see/discuss whether it is ok in practice or should we change it.",
+      "parentUuid": "ed7e48ee_4952a54c",
       "range": {
         "startLine": 164,
         "startChar": 4,
