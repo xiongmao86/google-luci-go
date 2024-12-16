@@ -108,15 +108,20 @@ func TestDirectoryOcclusion(t *testing.T) {
 					chk.Add(dir, on[i], on[i+1])
 				}
 			}
-			var expected errors.MultiError
+			var expected []string
 			for _, err := range tc.errs {
-				expected = append(expected, errors.Reason(err).Err())
+				expected = append(expected, errors.Reason(err).Err().Error())
 			}
 			merr := chk.Conflicts()
 			assert.That(t, len(merr), should.Equal(len(tc.errs)))
 			for i, e := range merr {
 				assert.Loosely(t, e, should.ErrLike(tc.errs[i]))
 			}
+			var actual []string
+			for _, e := range merr {
+				actual = append(actual, e.Error())
+			}
+			assert.That(t, actual, should.Match(expected))
 		})
 	}
 }
