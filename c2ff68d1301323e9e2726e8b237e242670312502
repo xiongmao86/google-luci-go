@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "c2ff68d1301323e9e2726e8b237e242670312502",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f89071d5_a3541d5e",
+        "filename": "swarming/server/acls/acls_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-16T21:38:51Z",
+      "side": 1,
+      "message": "nit: cipd.example.com\n\nexample.com is a special domain that is guaranteed not to serve anything (https://www.iana.org/help/example-domains). It is used in tests as a precation against test hitting real servers and doing something bad.",
+      "range": {
+        "startLine": 608,
+        "startChar": 22,
+        "endLine": 608,
+        "endChar": 30
+      },
+      "revId": "c2ff68d1301323e9e2726e8b237e242670312502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57fb7b4f_3ac843d8",
+        "filename": "swarming/server/cfg/cfgtest/cfgtest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-16T21:38:51Z",
+      "side": 1,
+      "message": "MockedCIPDServer",
+      "range": {
+        "startLine": 69,
+        "startChar": 13,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "c2ff68d1301323e9e2726e8b237e242670312502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a13c2b61_5c667820",
+        "filename": "swarming/server/cfg/cfgtest/cfgtest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-16T21:38:51Z",
+      "side": 1,
+      "message": "MockedCIPDServer",
+      "range": {
+        "startLine": 197,
+        "startChar": 12,
+        "endLine": 197,
+        "endChar": 30
+      },
+      "revId": "c2ff68d1301323e9e2726e8b237e242670312502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
