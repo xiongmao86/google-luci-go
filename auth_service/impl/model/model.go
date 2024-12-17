@@ -2118,3 +2118,34 @@ func FromStorableRealms(blob []byte) (*protocol.Realms, error) {
 
 	return realms, nil
 }
+
+// processSnapshot is a helper function to get the
+// ReplicationPushRequest from the given AuthDBSnapshot.
+func processSnapshot(authDBSnapshot *AuthDBSnapshot) (*protocol.ReplicationPushRequest, error) {
+	authDBBlob, err := zlib.Decompress(authDBSnapshot.AuthDBDeflated)
+	if err != nil {
+		return nil, errors.Annotate(err, "error decompressing AuthDBDeflated").Err()
+	}
+
+	req := &protocol.ReplicationPushRequest{}
+	if err := proto.Unmarshal(authDBBlob, req); err != nil {
+		return nil, errors.Annotate(err, "error unmarshalling AuthDB blob").Err()
+	}
+
+	return req, nil
+}
+
+func GetRealms(ctx context.Context) (*protocol.Realms, error) {
+	snapshotLatest, err := GetAuthDBSnapshotLatest(ctx, false)
+	if err != nil {
+		return nil, err
+	}
+	snapshot, err := GetAuthDBSnapshot(ctx, snapshotLatest.AuthDBRev, false, false)
+	// Decompress and unmarshall snapshot.
+	req, err := processSnapshot(snapshot)
+	if err != nil {
+		return nil, err
+	}
+	realms := req.AuthDb.Realms
+	return realms, err
+}

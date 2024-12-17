@@ -37,8 +37,6 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth/service/protocol"
-
-	"go.chromium.org/luci/auth_service/impl/util/zlib"
 )
 
 // Names of enviroment variables which control component functionality
@@ -229,22 +227,6 @@ func compareSnapshots(ctx context.Context, authDBRev int64) error {
 	}
 
 	return nil
-}
-
-// processSnapshot is a helper function to get the
-// ReplicationPushRequest from the given AuthDBSnapshot.
-func processSnapshot(authDBSnapshot *AuthDBSnapshot) (*protocol.ReplicationPushRequest, error) {
-	authDBBlob, err := zlib.Decompress(authDBSnapshot.AuthDBDeflated)
-	if err != nil {
-		return nil, errors.Annotate(err, "error decompressing AuthDBDeflated").Err()
-	}
-
-	req := &protocol.ReplicationPushRequest{}
-	if err := proto.Unmarshal(authDBBlob, req); err != nil {
-		return nil, errors.Annotate(err, "error unmarshalling AuthDB blob").Err()
-	}
-
-	return req, nil
 }
 
 // diffSnapshots returns the "functional" differences between the two

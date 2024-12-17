@@ -219,3 +219,36 @@ func (srv *Server) CheckLegacyMembership(ctx *router.Context) error {
 
 	return nil
 }
+
+func (srv *Server) GetGroupPermissions(ctx context.Context, request *rpcpb.GetGroupPermissionsRequest) (*rpcpb.GroupPermissions, error) {
+	if request.Group == "" {
+		return nil, status.Errorf(codes.InvalidArgument, "Empty group name")
+	}
+
+	realms, err := model.GetRealms(ctx)
+	if err != nil {
+		return nil, err
+	}
+	// IDs of permissions that this group has.
+	res := make(map[string][]string)
+	for _, realm := range realms.Realms {
+		permIndex := []uint32{}
+		bindings := realm.Bindings
+		for _, binding := range bindings {
+			principals := binding.Principals
+			for _, principal := range principals {
+				if principal == request.group {
+					permIndex = append(permIndex, binding.Permissions...)
+					break
+				}
+			}
+		}
+		permissionNames := []string{}
+		permissions := realms.Permissions
+		for _, index := range permIndex {
+			permissionNames = append(permissionNames, permissions[index].Name)
+		}
+		res[realm.Name] = permissionNames
+	}
+	return res, nil
+}
