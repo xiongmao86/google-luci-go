@@ -12,15 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import VisibilityIcon from '@mui/icons-material/Visibility';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import {
   Box,
   Button,
   CircularProgress,
   ToggleButton,
   ToggleButtonGroup,
+  Menu,
   Tooltip,
   Typography,
+  MenuItem,
+  ListItemIcon,
+  Checkbox,
+  Divider,
 } from '@mui/material';
 import { useState } from 'react';
 
@@ -64,7 +69,7 @@ export const Alerts = () => {
     alertsLoadingStatus,
   } = useAlerts();
   const [organizeBy, setOrganizeBy] = useState<AlertKind>('builder');
-  const [showResolved, setShowResolved] = useState(false);
+  const [showOptions, setShowOptions] = useState<string[]>([]);
   const [selectedTab, setSelectedTab] = useSelectedTab(DEFAULT_ALERT_TAB);
   const [alertGroups, setAlertGroups] = useState<AlertGroup[]>([]);
 
@@ -73,12 +78,18 @@ export const Alerts = () => {
   }
 
   // Filter out all alerts based on flaky/resolved status.
-  if (!showResolved) {
-    builderAlerts = builderAlerts.filter((a) => a.consecutiveFailures > 1);
-    stepAlerts = stepAlerts.filter((a) => a.consecutiveFailures > 1);
-    testAlerts = testAlerts.filter((a) => a.consecutiveFailures > 1);
-  }
-
+  const filterFunc = (a: GenericAlert) => {
+    if (!showOptions.includes('flaky') && a.consecutiveFailures === 1) {
+      return false;
+    }
+    if (!showOptions.includes('resolved') && a.consecutiveFailures === 0) {
+      return false;
+    }
+    return true;
+  };
+  builderAlerts = builderAlerts.filter(filterFunc);
+  stepAlerts = stepAlerts.filter(filterFunc);
+  testAlerts = testAlerts.filter(filterFunc);
   let topLevelAlerts: GenericAlert[] = builderAlerts;
   if (organizeBy === 'step') {
     topLevelAlerts = stepAlerts;
@@ -179,16 +190,11 @@ export const Alerts = () => {
               <ToggleButton value="test">Test</ToggleButton>
             </ToggleButtonGroup>
             <FilterAlertInput />
-            <Tooltip
-              title={`${showResolved ? 'Hide' : 'Show'} flaky and resolved alerts`}
-            >
-              <Button
-                variant="outlined"
-                color={showResolved ? 'primary' : 'inherit'}
-                onClick={() => setShowResolved(!showResolved)}
-              >
-                <VisibilityIcon />
-              </Button>
+            <Tooltip title={'Select alerts to show'}>
+              <ShowOptionsButton
+                showOptions={showOptions}
+                setShowOptions={setShowOptions}
+              />
             </Tooltip>
           </Box>
         </Box>
@@ -219,6 +225,80 @@ export const Alerts = () => {
     </Box>
   );
 };
+
+function ShowOptionsButton({
+  showOptions,
+  setShowOptions,
+}: {
+  showOptions: string[];
+  setShowOptions: (options: string[]) => void;
+}) {
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+  const toggleOption = (option: string) => {
+    if (showOptions.includes(option)) {
+      setShowOptions(showOptions.filter((o) => o !== option));
+    } else {
+      setShowOptions([...showOptions, option]);
+    }
+  };
+  return (
+    <>
+      <Button
+        variant="outlined"
+        color="inherit"
+        onClick={handleClick}
+        endIcon={<KeyboardArrowDownIcon />}
+      >
+        Show
+      </Button>
+      <Menu
+        id="show-options-menu"
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+      >
+        <MenuItem onClick={() => setShowOptions([])}>Reset</MenuItem>
+        <Divider />
+        <CheckedMenuItem
+          onCheck={() => toggleOption('flaky')}
+          checked={showOptions.includes('flaky')}
+          text="Single occurrence alerts"
+        />
+        <CheckedMenuItem
+          onCheck={() => toggleOption('resolved')}
+          checked={showOptions.includes('resolved')}
+          text="Resolved alerts"
+        />
+      </Menu>
+    </>
+  );
+}
+
+function CheckedMenuItem({
+  checked,
+  onCheck,
+  text,
+}: {
+  checked: boolean;
+  onCheck: () => void;
+  text: string;
+}) {
+  return (
+    <MenuItem onClick={onCheck}>
+      <ListItemIcon>
+        <Checkbox checked={checked} sx={{ paddingLeft: 0 }} />
+      </ListItemIcon>
+      {text}
+    </MenuItem>
+  );
+}
 
 function FilterAlertInput() {
   const [filter, updateFilter] = useFilterQuery('');
