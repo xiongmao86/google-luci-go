@@ -68,6 +68,24 @@
       "message": "nit: modOpts can be moved to before L329 to be closer to its usage",
       "revId": "88f47ee5b5b3574da9c46403e374c951e6d6c408",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc6792c_2985f1cc",
+        "filename": "server/tq/module.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-12-17T00:44:15Z",
+      "side": 1,
+      "message": "`modOpts` is first used on line 311. I am going to keep it here.",
+      "parentUuid": "1a1f32eb_4fcd250b",
+      "revId": "88f47ee5b5b3574da9c46403e374c951e6d6c408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
