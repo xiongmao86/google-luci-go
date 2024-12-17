@@ -22,6 +22,30 @@
       },
       "revId": "e77bea9c52fc4e0f07849aad7328861a46fc3cda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcd7920c_64104436",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-17T22:14:21Z",
+      "side": 1,
+      "message": "Done in https://crrev.com/c/6098997",
+      "parentUuid": "64396fa9_4a40928e",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 19
+      },
+      "revId": "e77bea9c52fc4e0f07849aad7328861a46fc3cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
