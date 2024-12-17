@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3349e6e7_eb081503",
+        "filename": "auth/identity/identity.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-17T22:34:17Z",
+      "side": 1,
+      "message": "I see auth_service is also using it. Fine then.",
+      "parentUuid": "54c8e201_c23b2bfc",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 30
+      },
+      "revId": "4fd14ab29b92cd07f0ae2468d5c1431c0b52e726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8d43edb_d70d5e82",
