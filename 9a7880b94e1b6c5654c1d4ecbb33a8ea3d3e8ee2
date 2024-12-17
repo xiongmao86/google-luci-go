@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5039ede_8ffa4600",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-17T19:36:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "749e6018_aa666881",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 78
+      },
+      "revId": "9a7880b94e1b6c5654c1d4ecbb33a8ea3d3e8ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96efd282_29b06d37",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35afe867_471fc7c3",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-17T19:36:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96efd282_29b06d37",
+      "range": {
+        "startLine": 943,
+        "startChar": 0,
+        "endLine": 952,
+        "endChar": 0
+      },
+      "revId": "9a7880b94e1b6c5654c1d4ecbb33a8ea3d3e8ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee0deba7_d86cc375",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-12-17T19:22:32Z",
       "side": 1,
       "message": "checking these edge cases is not necessary since mathrand.Intn(ctx, 100) returns a number in range [0, 99] already",
+      "range": {
+        "startLine": 966,
+        "startChar": 1,
+        "endLine": 970,
+        "endChar": 8
+      },
+      "revId": "9a7880b94e1b6c5654c1d4ecbb33a8ea3d3e8ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e19bdf9e_66ca0c9e",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-17T19:36:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee0deba7_d86cc375",
       "range": {
         "startLine": 966,
         "startChar": 1,
