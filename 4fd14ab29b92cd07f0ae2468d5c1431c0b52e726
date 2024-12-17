@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54c8e201_c23b2bfc",
+        "filename": "auth/identity/identity.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-17T22:29:33Z",
+      "side": 1,
+      "message": "I\u0027m not sure this should be public API, since it is very unlikely anything other than authdb guts is going to is it and thus it is unnecessary API complication.\n\nConsider moving it to authdb/internal/... somewhere (can be a new mini-package authdb/internal/normalized to have \"normalized.Identity\" type there).\n\nWe can return it back if we notice anyone needs it or attempts to do normalization themselves.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 30
+      },
+      "revId": "4fd14ab29b92cd07f0ae2468d5c1431c0b52e726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8d43edb_d70d5e82",
+        "filename": "auth/identity/identity.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-17T22:29:33Z",
+      "side": 1,
+      "message": "performance nit: \n\n```\nif strings.HasPrefix(identity, \"user:\") {\n  return strings.ToLower(identity)\n}\n```\n\nThis does 0 memory allocations if the string is already lowercase (becaise ToLower has a special case for this: https://cs.opensource.google/go/go/+/refs/tags/go1.23.4:src/strings/strings.go;l\u003d685\n\nIn your version there\u0027s at least 2 memory allocations: the return value of SplitN and new fmt.Sprintf string.\n\nThis matters because when building a queriable form of AuthDB this function will be called thousands of times. This can add up (to like a couple of milliseconds! unacceptable!!.. in reality it doesn\u0027t really matter, but 0 allocations are always better than 2 allocations)",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 2
+      },
+      "revId": "4fd14ab29b92cd07f0ae2468d5c1431c0b52e726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b3adace_338889db",
+        "filename": "server/auth/authdb/internal/realmset/realmset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-17T22:29:33Z",
+      "side": 1,
+      "message": "Consider precalculating this when MembershipsQueryCache is initialized in QueryableGraph. MembershipsQueryCache since otherwise this can unnecessarily happen O(N) times.",
+      "range": {
+        "startLine": 91,
+        "startChar": 34,
+        "endLine": 91,
+        "endChar": 59
+      },
+      "revId": "4fd14ab29b92cd07f0ae2468d5c1431c0b52e726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f62200_6d5a5fb3",
+        "filename": "server/auth/authdb/internal/realmset/realmset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-17T22:29:33Z",
+      "side": 1,
+      "message": "\"normalized identity names\"",
+      "range": {
+        "startLine": 371,
+        "startChar": 65,
+        "endLine": 371,
+        "endChar": 73
+      },
+      "revId": "4fd14ab29b92cd07f0ae2468d5c1431c0b52e726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf99dd34_e65f387a",
+        "filename": "server/auth/authdb/internal/realmset/realmset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-17T22:29:33Z",
+      "side": 1,
+      "message": "unrelated: we should switch this to https://go.dev/blog/unique at some point",
+      "range": {
+        "startLine": 381,
+        "startChar": 27,
+        "endLine": 381,
+        "endChar": 42
+      },
+      "revId": "4fd14ab29b92cd07f0ae2468d5c1431c0b52e726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc2b284_b0f03147",
+        "filename": "server/auth/authdb/snapshot_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-17T22:29:33Z",
+      "side": 1,
+      "message": "Tihs only really works because the glob in this test is already lowercase. Globs like \"*@EXAMPLE.com\" won\u0027t match. Should we normalize globs as well?",
+      "range": {
+        "startLine": 172,
+        "startChar": 50,
+        "endLine": 172,
+        "endChar": 58
+      },
+      "revId": "4fd14ab29b92cd07f0ae2468d5c1431c0b52e726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
