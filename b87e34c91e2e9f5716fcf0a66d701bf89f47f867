@@ -70,6 +70,30 @@
       },
       "revId": "b87e34c91e2e9f5716fcf0a66d701bf89f47f867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21fdea7c_7397fbff",
+        "filename": "swarming/server/directoryocclusion/directoryocclusion_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-12-17T00:35:02Z",
+      "side": 0,
+      "message": "It is done.",
+      "parentUuid": "bd84ff0a_9a1ba599",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 4
+      },
+      "revId": "b87e34c91e2e9f5716fcf0a66d701bf89f47f867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
