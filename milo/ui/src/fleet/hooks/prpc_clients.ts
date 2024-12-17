@@ -19,5 +19,6 @@ export function useFleetConsoleClient() {
   return usePrpcServiceClient({
     host: SETTINGS.fleetConsole.host,
     ClientImpl: FleetConsoleClientImpl,
+    insecure: true, // TODO: remove before submitting
   });
 }

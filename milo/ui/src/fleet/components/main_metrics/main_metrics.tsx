@@ -15,9 +15,12 @@
 import ErrorIcon from '@mui/icons-material/Error';
 import WarningIcon from '@mui/icons-material/Warning';
 import { Typography } from '@mui/material';
+import { useQuery } from '@tanstack/react-query';
 import { ReactElement } from 'react';
 
+import { useFleetConsoleClient } from '@/fleet/hooks/prpc_clients';
 import { colors } from '@/fleet/theme/colors';
+import { CountDevicesRequest } from '@/proto/infra/fleetconsole/api/fleetconsolerpc/service.pb';
 
 type CountDevicesResponse = {
   total: number;
@@ -50,6 +53,23 @@ const fakeData: CountDevicesResponse = {
 };
 
 export function MainMetrics() {
+  const client = useFleetConsoleClient();
+  const countQuery = useQuery(
+    client.CountDevices.query(
+      CountDevicesRequest.fromPartial({
+        filter: '',
+      }),
+    ),
+  );
+
+  if (countQuery.isLoading) return 'Loading...';
+  if (
+    countQuery.isError ||
+    !countQuery.data.taskState ||
+    !countQuery.data.deviceState
+  )
+    return 'Error';
+
   return (
     <div
       css={{
@@ -84,13 +104,13 @@ export function MainMetrics() {
           >
             <SingleMetric
               name="Busy"
-              value={fakeData.taskState.busy}
-              percentage={fakeData.taskState.busy / fakeData.total}
+              value={countQuery.data.taskState.busy}
+              percentage={countQuery.data.taskState.busy / fakeData.total}
             />
             <SingleMetric
               name="Idle"
-              value={fakeData.taskState.idle}
-              percentage={fakeData.taskState.idle / fakeData.total}
+              value={countQuery.data.taskState.idle}
+              percentage={countQuery.data.taskState.idle / fakeData.total}
             />
           </div>
         </div>
@@ -105,13 +125,15 @@ export function MainMetrics() {
           >
             <SingleMetric
               name="Ready"
-              value={fakeData.deviceState.ready}
-              percentage={fakeData.deviceState.ready / fakeData.total}
+              value={countQuery.data.deviceState.ready}
+              percentage={countQuery.data.deviceState.ready / fakeData.total}
             />
             <SingleMetric
               name="Need repair"
-              value={fakeData.deviceState.needRepair}
-              percentage={fakeData.deviceState.needRepair / fakeData.total}
+              value={countQuery.data.deviceState.needRepair}
+              percentage={
+                countQuery.data.deviceState.needRepair / fakeData.total
+              }
               Icon={
                 <WarningIcon
                   sx={{ color: colors.yellow[900], marginTop: '-2px' }}
@@ -120,15 +142,17 @@ export function MainMetrics() {
             />
             <SingleMetric
               name="Repair failed"
-              value={fakeData.deviceState.repairFailed}
-              percentage={fakeData.deviceState.repairFailed / fakeData.total}
+              value={countQuery.data.deviceState.repairFailed}
+              percentage={
+                countQuery.data.deviceState.repairFailed / fakeData.total
+              }
               Icon={<ErrorIcon sx={{ color: colors.red[600] }} />}
             />
             <SingleMetric
               name="Need manual repair"
-              value={fakeData.deviceState.needManualRepair}
+              value={countQuery.data.deviceState.needManualRepair}
               percentage={
-                fakeData.deviceState.needManualRepair / fakeData.total
+                countQuery.data.deviceState.needManualRepair / fakeData.total
               }
               Icon={<ErrorIcon sx={{ color: colors.red[600] }} />}
             />
