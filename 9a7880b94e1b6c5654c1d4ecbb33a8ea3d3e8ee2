@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "9a7880b94e1b6c5654c1d4ecbb33a8ea3d3e8ee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "749e6018_aa666881",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-17T19:22:32Z",
+      "side": 1,
+      "message": "super nit: please keep consisntency in comment style. Public fields here are commented using \n\n\n```\n// FieldName is blah-blah.\nFieldName type\n```",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 78
+      },
+      "revId": "9a7880b94e1b6c5654c1d4ecbb33a8ea3d3e8ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96efd282_29b06d37",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-17T19:22:32Z",
+      "side": 1,
+      "message": "nit: why so convoluted control flow? defers are for cleanups\n\nyou can change this to be something like:\n\n```\nrbeModePercent :\u003d poolCfg.RBEModePercent\nfor _, tag :\u003d ... {\n  ...\n  if tag \u003d\u003d \"rbe:allow\" {\n    rbeModePercent \u003d 100\n    break\n  }\n}\n\nuseRBE :\u003d mathrand.Intn(ctx, 100) \u003c rbeModePercent\nif useRBE {\n  ...\n} else {\n  ...\n}\n```",
+      "range": {
+        "startLine": 943,
+        "startChar": 0,
+        "endLine": 952,
+        "endChar": 0
+      },
+      "revId": "9a7880b94e1b6c5654c1d4ecbb33a8ea3d3e8ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee0deba7_d86cc375",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-17T19:22:32Z",
+      "side": 1,
+      "message": "checking these edge cases is not necessary since mathrand.Intn(ctx, 100) returns a number in range [0, 99] already",
+      "range": {
+        "startLine": 966,
+        "startChar": 1,
+        "endLine": 970,
+        "endChar": 8
+      },
+      "revId": "9a7880b94e1b6c5654c1d4ecbb33a8ea3d3e8ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
