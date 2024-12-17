@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "131532c5_16f269b1",
+        "filename": "auth_service/impl/model/graph/graph_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-12-17T21:19:41Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: Linter: staticcheck\n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\nLinter: staticcheck\n\nSA1019: should.Resemble is deprecated: Use should.Match instead, which does not automatically add AllowUnexported(expected). should.Match also allows specifying your own auxilliary cmp.Options globally and locally, for more advanced interaction with cmp.Diff.",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 0
+      },
+      "revId": "a6b4d12eb4262064595bbac75df0392658b440a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
