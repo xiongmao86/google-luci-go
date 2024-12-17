@@ -1243,10 +1243,16 @@ func TestToTaskRequestEntities(t *testing.T) {
 
 				expectedTags := func(template string) []string {
 					return []string{
+						"authenticated:user:test@example.com",
 						"k1:v1",
 						"k2:v2",
+						"pool:pool",
+						"priority:30",
+						"realm:project:realm",
+						"service_account:bot",
 						fmt.Sprintf("swarming.pool.task_template:%s", template),
 						fmt.Sprintf("swarming.pool.version:%s", State(ctx).Config.VersionInfo.Revision),
+						"user:user",
 					}
 				}
 
@@ -1469,10 +1475,17 @@ func TestToTaskRequestEntities(t *testing.T) {
 					"k2:v2",
 				},
 				Tags: []string{
+					"authenticated:user:test@example.com",
 					"k1:v1",
 					"k2:v2",
+					"parent_task_id:60b2ed0a43023111",
+					"pool:pool",
+					"priority:30",
+					"realm:project:realm",
+					"service_account:bot",
 					"swarming.pool.task_template:prod",
 					fmt.Sprintf("swarming.pool.version:%s", State(ctx).Config.VersionInfo.Revision),
+					"user:parent_user",
 				},
 				ServiceAccount:       "bot",
 				Realm:                "project:realm",
