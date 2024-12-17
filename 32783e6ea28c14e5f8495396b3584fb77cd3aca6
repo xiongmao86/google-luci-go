@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd46f915_2f3e9f25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-17T00:37:11Z",
+      "side": 1,
+      "message": "To unblock the auto-roll https://ci.chromium.org/ui/p/infra/builders/try/infra-try-presubmit/b8728349186333817041/overview",
+      "revId": "32783e6ea28c14e5f8495396b3584fb77cd3aca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
