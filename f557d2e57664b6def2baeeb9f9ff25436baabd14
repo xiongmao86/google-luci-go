@@ -67,6 +67,23 @@
       "message": "6063226: [appengine] Update all GAE apps to go123 runtime. | https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6063226",
       "revId": "f557d2e57664b6def2baeeb9f9ff25436baabd14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a1d2772_f627bfab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3797243
+      },
+      "writtenOn": "2024-12-18T11:56:47Z",
+      "side": 1,
+      "message": "examples/appengine/tq/app.yaml",
+      "revId": "f557d2e57664b6def2baeeb9f9ff25436baabd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
