@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e9219a_0fdfd991",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-18T20:22:53Z",
+      "side": 1,
+      "message": "PTAL\n\nThis should be relatively safe due to the fallback on the legacy ACL. I\u0027d like to deploy this before the production freeze (Dec 20) if possible.",
+      "revId": "f0b2995b7ea62c75d202cc7b7d5afd38b4f87d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
