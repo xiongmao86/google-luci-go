@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bfbaa3a_8cfe9ad0",
+        "filename": "auth/identity/identity.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-12-18T02:49:14Z",
+      "side": 1,
+      "message": "Thanks for the suggestion and explaining! Done",
+      "parentUuid": "e8d43edb_d70d5e82",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 2
+      },
+      "revId": "4fd14ab29b92cd07f0ae2468d5c1431c0b52e726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b3adace_338889db",
@@ -84,6 +108,30 @@
       "writtenOn": "2024-12-17T22:29:33Z",
       "side": 1,
       "message": "Consider precalculating this when MembershipsQueryCache is initialized in QueryableGraph. MembershipsQueryCache since otherwise this can unnecessarily happen O(N) times.",
+      "range": {
+        "startLine": 91,
+        "startChar": 34,
+        "endLine": 91,
+        "endChar": 59
+      },
+      "revId": "4fd14ab29b92cd07f0ae2468d5c1431c0b52e726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0103e614_96f0fbd4",
+        "filename": "server/auth/authdb/internal/realmset/realmset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-12-18T02:49:14Z",
+      "side": 1,
+      "message": "Done - added a `NormalizedIdentity` field to the `MemershipsQueryCache` struct.",
+      "parentUuid": "1b3adace_338889db",
       "range": {
         "startLine": 91,
         "startChar": 34,
@@ -119,6 +167,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f1c7a4ef_2c197bfa",
+        "filename": "server/auth/authdb/internal/realmset/realmset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-12-18T02:49:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5f62200_6d5a5fb3",
+      "range": {
+        "startLine": 371,
+        "startChar": 65,
+        "endLine": 371,
+        "endChar": 73
+      },
+      "revId": "4fd14ab29b92cd07f0ae2468d5c1431c0b52e726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cf99dd34_e65f387a",
         "filename": "server/auth/authdb/internal/realmset/realmset.go",
         "patchSetId": 4
@@ -130,6 +202,30 @@
       "writtenOn": "2024-12-17T22:29:33Z",
       "side": 1,
       "message": "unrelated: we should switch this to https://go.dev/blog/unique at some point",
+      "range": {
+        "startLine": 381,
+        "startChar": 27,
+        "endLine": 381,
+        "endChar": 42
+      },
+      "revId": "4fd14ab29b92cd07f0ae2468d5c1431c0b52e726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06399160_8a2dd900",
+        "filename": "server/auth/authdb/internal/realmset/realmset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-12-18T02:49:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cf99dd34_e65f387a",
       "range": {
         "startLine": 381,
         "startChar": 27,
@@ -153,6 +249,30 @@
       "writtenOn": "2024-12-17T22:29:33Z",
       "side": 1,
       "message": "Tihs only really works because the glob in this test is already lowercase. Globs like \"*@EXAMPLE.com\" won\u0027t match. Should we normalize globs as well?",
+      "range": {
+        "startLine": 172,
+        "startChar": 50,
+        "endLine": 172,
+        "endChar": 58
+      },
+      "revId": "4fd14ab29b92cd07f0ae2468d5c1431c0b52e726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61164c39_61cf99c1",
+        "filename": "server/auth/authdb/snapshot_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-12-18T02:49:14Z",
+      "side": 1,
+      "message": "I think for now we leave globs as-is. If there is actually a use-case for supporting case-insensitive globs, we can always add it later.\n\nI added two test cases, checking `Abc@example.com` and `abc@Example.com`, to confirm the glob-checking is indeed case sensitive.",
+      "parentUuid": "9dc2b284_b0f03147",
       "range": {
         "startLine": 172,
         "startChar": 50,
