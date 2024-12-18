@@ -37,6 +37,7 @@ import {
 } from '@/monitoringv2/util/alerts';
 
 import { AlertTable } from '../alert_table';
+import { BugCard } from '../bug_card';
 
 import { AlertsSideNav } from './alerts_side_nav';
 import { AllHeader } from './headers/all_header';
@@ -51,6 +52,7 @@ export interface AlertGroup {
   name: string;
   statusMessage: string;
   alertKeys: string[];
+  bugs: string[];
 }
 
 export const Alerts = () => {
@@ -215,6 +217,7 @@ export const Alerts = () => {
           groups={alertGroups}
           setGroups={setAlertGroups}
         />
+        <BugCard bugId={'1234'} />
       </Box>
     </Box>
   );
