@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ae90402_f1659df1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-12-19T11:00:17Z",
+      "side": 1,
+      "message": "Totally agree. It can be a bit confusing right now if you look at it as a standalone component. I didn\u0027t wanted to spend much time on that though, so in the future indeed should be revisited.",
+      "parentUuid": "e5cdd9e8_8ba5c350",
+      "revId": "dc7e7943a769f89f6aaffee50fac5ae308be4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ed5fe56_518566c0",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-12-19T10:45:20Z",
       "side": 1,
       "message": "Can be deleted",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 20
+      },
+      "revId": "dc7e7943a769f89f6aaffee50fac5ae308be4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c6d0ec_43dd5e5c",
+        "filename": "milo/ui/src/fleet/components/data_table/columns_button.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-12-19T11:00:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ed5fe56_518566c0",
       "range": {
         "startLine": 75,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "256cfc70_fa113dd7",
+        "filename": "milo/ui/src/fleet/components/options_dropdown/options_dropdown.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-12-19T11:00:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1a6ebac_b0e815a1",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 9
+      },
+      "revId": "dc7e7943a769f89f6aaffee50fac5ae308be4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49f50920_67507632",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c21c8a2d_5b62aaa3",
+        "filename": "milo/ui/src/fleet/components/search_input/search_input.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-12-19T11:00:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49f50920_67507632",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "dc7e7943a769f89f6aaffee50fac5ae308be4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "579c4170_03ec99a6",
@@ -100,6 +190,30 @@
       "writtenOn": "2024-12-19T10:45:20Z",
       "side": 1,
       "message": "See other comment\n\n```suggestion\n        }}\n        {...rest}\n      /\u003e\n    \u003c/div\u003e\n  );\n```",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 0
+      },
+      "revId": "dc7e7943a769f89f6aaffee50fac5ae308be4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1327ec4b_d4453bba",
+        "filename": "milo/ui/src/fleet/components/search_input/search_input.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-12-19T11:00:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "579c4170_03ec99a6",
       "range": {
         "startLine": 69,
         "startChar": 0,
