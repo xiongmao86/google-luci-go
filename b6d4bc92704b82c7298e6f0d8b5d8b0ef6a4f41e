@@ -16,6 +16,24 @@
       "message": "So, adding py files resulted in some expetations being not met. Removing pyc files passes all the tests, so I think we can ship this. Yiwei can revisit / improve tests if pyc should be in the example directory.",
       "revId": "b6d4bc92704b82c7298e6f0d8b5d8b0ef6a4f41e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f8ff78_a328f43e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-12-19T21:52:15Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5798114/comments/1d9d019b_19d866fa",
+      "parentUuid": "811a2410_3eb3f737",
+      "revId": "b6d4bc92704b82c7298e6f0d8b5d8b0ef6a4f41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
