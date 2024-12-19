@@ -15,6 +15,8 @@
 import {
   BuilderAlert,
   buildStructuredAlertsPreSorted,
+  GenericAlert,
+  GroupedAlertKeys,
   OneBuildHistory,
   OneTestHistory,
   StepAlert,
@@ -37,7 +39,7 @@ export class BuilderAlertBuilder {
     kind: 'builder',
     key: '',
     builderID: defaultBuilderID,
-    consecutiveFailures: 0,
+    consecutiveFailures: 2,
     consecutivePasses: 0,
     history: [],
   };
@@ -121,8 +123,8 @@ export class StepAlertBuilder {
     kind: 'step',
     key: '',
     builderID: defaultBuilderID,
-    stepName: 'compile',
-    consecutiveFailures: 0,
+    stepName: 'unit_tests',
+    consecutiveFailures: 2,
     consecutivePasses: 0,
     history: [],
   };
@@ -182,7 +184,7 @@ export class TestAlertBuilder {
     testName: 'hello_world_test',
     testId: 'ninja://hello_world_test',
     variantHash: '1234',
-    consecutiveFailures: 0,
+    consecutiveFailures: 2,
     consecutivePasses: 0,
     history: [],
   };
@@ -291,6 +293,14 @@ export class OneTestHistoryBuilder {
     return this.oneTestHistory;
   }
 }
+
+export const groupAlerts = (
+  alertGroups: GenericAlert[][],
+): GroupedAlertKeys => {
+  return Object.fromEntries(
+    alertGroups.map((alerts, i) => [i.toString(), alerts.map((a) => a.key)]),
+  );
+};
 
 // Legacy exports, prefer to use the builders above + buildStructuredAlerts
 export const testBuilderAlert: BuilderAlert = {
