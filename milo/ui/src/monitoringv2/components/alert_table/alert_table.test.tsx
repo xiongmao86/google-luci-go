@@ -32,7 +32,12 @@ describe('<AlertTable />', () => {
 
     render(
       <FakeContextProvider>
-        <AlertTable alerts={alerts} groups={[]} setGroups={() => {}} />
+        <AlertTable
+          alerts={alerts}
+          groups={[]}
+          setGroups={() => {}}
+          selectedTab=""
+        />
       </FakeContextProvider>,
     );
 
@@ -46,7 +51,12 @@ describe('<AlertTable />', () => {
 
     render(
       <FakeContextProvider>
-        <AlertTable alerts={alerts} groups={[]} setGroups={() => {}} />
+        <AlertTable
+          alerts={alerts}
+          groups={[]}
+          setGroups={() => {}}
+          selectedTab=""
+        />
       </FakeContextProvider>,
     );
     expect(screen.getByText('linux-rel')).toBeInTheDocument();
@@ -63,7 +73,12 @@ describe('<AlertTable />', () => {
 
     render(
       <FakeContextProvider>
-        <AlertTable alerts={alerts} groups={[]} setGroups={() => {}} />
+        <AlertTable
+          alerts={alerts}
+          groups={[]}
+          setGroups={() => {}}
+          selectedTab=""
+        />
       </FakeContextProvider>,
     );
     expect(screen.getByText('linux-rel')).toBeInTheDocument();
