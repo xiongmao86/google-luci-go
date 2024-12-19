@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bee355c_312becc2",
+        "filename": "milo/ui/src/fleet/components/data_table/columns_button.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-12-19T20:54:22Z",
+      "side": 1,
+      "message": "I think a second pathset hadn\u0027t been uploaded yet after this comment, so this change is still in this CL - it would be good to double check that we\u0027ve uploaded all revisions before submitting this CL.",
+      "parentUuid": "39c6d0ec_43dd5e5c",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 20
+      },
+      "revId": "dc7e7943a769f89f6aaffee50fac5ae308be4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1a6ebac_b0e815a1",
         "filename": "milo/ui/src/fleet/components/options_dropdown/options_dropdown.tsx",
         "patchSetId": 1
