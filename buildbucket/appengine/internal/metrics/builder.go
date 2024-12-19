@@ -209,6 +209,7 @@ func reportMaxAge(ctx context.Context, project, bucket, legacyBucket, builder st
 }
 
 // reportBuildCount computes and reports # of builds with SCHEDULED and STARTED.
+// reportBuildCount also reports the age of pending builds.
 func reportBuildCount(ctx context.Context, project, bucket, legacyBucket, builder string, bldrDefinedMetrics []string) error {
 	var nScheduled, nStarted int64
 	agesScheduled := distribution.New(V2.Age.Bucketer())
