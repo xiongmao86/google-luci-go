@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0b074e4_5d22ce5d",
+        "filename": "milo/ui/src/monitoringv2/components/bug_card/bug_card.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-19T23:25:26Z",
+      "side": 1,
+      "message": "should we move this to `@/commom/components/`?",
+      "range": {
+        "startLine": 29,
+        "startChar": 13,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "f153b8fe90143b8aea2a960b5a07e757315a4818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
