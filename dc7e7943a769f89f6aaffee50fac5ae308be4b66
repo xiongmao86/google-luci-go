@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5cdd9e8_8ba5c350",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-12-19T10:45:20Z",
+      "side": 1,
+      "message": "I think the OptionsDropdown component could be improved to be more generic now that it is outside of the MultiSelectFilter context and it should no longer expects a nested structure of options, and the same could be said for the fuzzySort function.\nI also think that this work could be a bit complex and out of scope of this CL so I am good to submit this as is and keep these improvments for a future CL.",
+      "revId": "dc7e7943a769f89f6aaffee50fac5ae308be4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ed5fe56_518566c0",
+        "filename": "milo/ui/src/fleet/components/data_table/columns_button.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-12-19T10:45:20Z",
+      "side": 1,
+      "message": "Can be deleted",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 20
+      },
+      "revId": "dc7e7943a769f89f6aaffee50fac5ae308be4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1a6ebac_b0e815a1",
+        "filename": "milo/ui/src/fleet/components/options_dropdown/options_dropdown.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-12-19T10:45:20Z",
+      "side": 1,
+      "message": "Could be renamed to highlightedCharacters.",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 9
+      },
+      "revId": "dc7e7943a769f89f6aaffee50fac5ae308be4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49f50920_67507632",
+        "filename": "milo/ui/src/fleet/components/search_input/search_input.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-12-19T10:45:20Z",
+      "side": 1,
+      "message": "This could also pass all other relevant props ot the TextField component so that it is more customizable\n\n```suggestion\nexport function SearchInput({\n  searchInput,\n  searchQuery,\n  onChange,\n  ...rest\n}: TextFieldProps \u0026 SearchInputProps) {\n  return (\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "dc7e7943a769f89f6aaffee50fac5ae308be4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "579c4170_03ec99a6",
+        "filename": "milo/ui/src/fleet/components/search_input/search_input.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-12-19T10:45:20Z",
+      "side": 1,
+      "message": "See other comment\n\n```suggestion\n        }}\n        {...rest}\n      /\u003e\n    \u003c/div\u003e\n  );\n```",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 0
+      },
+      "revId": "dc7e7943a769f89f6aaffee50fac5ae308be4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
