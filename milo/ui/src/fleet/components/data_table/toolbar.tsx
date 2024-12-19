@@ -13,26 +13,15 @@
 // limitations under the License.
 
 import Box from '@mui/material/Box';
-import {
-  GridSlots,
-  GridToolbarColumnsButton,
-  GridToolbarContainer,
-  PropsFromSlot,
-} from '@mui/x-data-grid';
+import { GridToolbarContainer } from '@mui/x-data-grid';
 
-declare module '@mui/x-data-grid' {
-  interface ToolbarPropsOverrides {
-    setColumnsButtonEl: (element: HTMLButtonElement | null) => void;
-  }
-}
+import { ColumnsButton } from './columns_button';
 
-export function Toolbar({
-  setColumnsButtonEl,
-}: PropsFromSlot<GridSlots['toolbar']>) {
+export function Toolbar() {
   return (
     <GridToolbarContainer>
       <Box sx={{ flexGrow: 1 }} />
-      <GridToolbarColumnsButton ref={setColumnsButtonEl} />
+      <ColumnsButton />
     </GridToolbarContainer>
   );
 }
