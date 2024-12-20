@@ -16,9 +16,11 @@ package model
 
 import (
 	"context"
+	"crypto/sha256"
 	"testing"
 	"time"
 
+	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/testing/ftt"
@@ -504,11 +506,102 @@ func TestTaskSlice(t *testing.T) {
 			t.Run("HasSecretBytes is true", func(t *ftt.Test) {
 				ts.Properties.HasSecretBytes = true
 				expected.Properties.SecretBytes = []byte("<REDACTED>")
-				assert.Loosely(t, ts.ToProto(), should.Resemble(expected))
+				assert.Loosely(t, ts.ToProto(), should.Match(expected))
 			})
 			t.Run("HasSecretBytes is false", func(t *ftt.Test) {
 				ts.Properties.HasSecretBytes = false
-				assert.Loosely(t, ts.ToProto(), should.Resemble(expected))
+				assert.Loosely(t, ts.ToProto(), should.Match(expected))
+			})
+		})
+	})
+
+	ftt.Run("PrecalculatePropertiesHash", t, func(t *ftt.Test) {
+		t.Run("return_exist", func(t *ftt.Test) {
+			ts := &TaskSlice{
+				PropertiesHash: []byte("hash_is_already_here"),
+			}
+			assert.That(t, ts.PrecalculatePropertiesHash(nil), should.ErrLike(nil))
+			assert.That(t, ts.PropertiesHash, should.Match([]byte("hash_is_already_here")))
+		})
+
+		t.Run("properties_has_secret_bytes_while_none_given", func(t *ftt.Test) {
+			ts := &TaskSlice{
+				Properties: TaskProperties{
+					HasSecretBytes: true,
+				},
+			}
+			assert.That(
+				t, ts.PrecalculatePropertiesHash(nil),
+				should.ErrLike("properties should have secret bytes but none is provided or vice versa"))
+		})
+
+		t.Run("properties_does_not_have_secret_bytes_while_one_given", func(t *ftt.Test) {
+			ts := &TaskSlice{}
+			assert.That(
+				t, ts.PrecalculatePropertiesHash(&SecretBytes{SecretBytes: []byte("secret")}),
+				should.ErrLike("properties should have secret bytes but none is provided or vice versa"))
+		})
+
+		t.Run("works", func(t *ftt.Test) {
+			hash := func(props *apipb.TaskProperties) []byte {
+				propsBytes, err := proto.Marshal(props)
+				assert.That(t, err, should.ErrLike(nil))
+				sum := sha256.Sum256(propsBytes)
+				return sum[:]
+			}
+			t.Run("without_secret_bytes", func(t *ftt.Test) {
+				ts := &TaskSlice{
+					Properties: TaskProperties{
+						Dimensions: TaskDimensions{
+							"d1": {"v1"},
+							"d2": {"v2"},
+						},
+					},
+				}
+				assert.That(t, ts.PrecalculatePropertiesHash(nil), should.ErrLike(nil))
+
+				expectedProps := &apipb.TaskProperties{
+					Dimensions: []*apipb.StringPair{
+						{
+							Key:   "d1",
+							Value: "v1",
+						},
+						{
+							Key:   "d2",
+							Value: "v2",
+						},
+					},
+				}
+				assert.That(t, ts.PropertiesHash, should.Match(hash(expectedProps)))
+			})
+
+			t.Run("with_secret_bytes", func(t *ftt.Test) {
+				ts := &TaskSlice{
+					Properties: TaskProperties{
+						HasSecretBytes: true,
+						Dimensions: TaskDimensions{
+							"d1": {"v1"},
+							"d2": {"v2"},
+						},
+					},
+				}
+				sb := []byte("secret")
+				assert.That(t, ts.PrecalculatePropertiesHash(&SecretBytes{SecretBytes: sb}), should.ErrLike(nil))
+
+				expectedProps := &apipb.TaskProperties{
+					Dimensions: []*apipb.StringPair{
+						{
+							Key:   "d1",
+							Value: "v1",
+						},
+						{
+							Key:   "d2",
+							Value: "v2",
+						},
+					},
+					SecretBytes: sb,
+				}
+				assert.That(t, ts.PropertiesHash, should.Match(hash(expectedProps)))
 			})
 		})
 	})
