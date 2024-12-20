@@ -17,14 +17,17 @@ package model
 import (
 	"context"
 	"crypto/md5"
+	"crypto/sha256"
 	"encoding/binary"
 	"reflect"
 	"sort"
 	"time"
 
+	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
@@ -320,6 +323,32 @@ func (p *TaskSlice) ToProto() *apipb.TaskSlice {
 		ts.Properties = properties
 	}
 	return ts
+}
+
+// PrecalculatePropertiesHash calculates the hash of properties for this slice.
+//
+// Sets p.PropertiesHash in place if haven't done so.
+func (p *TaskSlice) PrecalculatePropertiesHash(sb *SecretBytes) error {
+	if len(p.PropertiesHash) != 0 {
+		return nil
+	}
+	if p.Properties.HasSecretBytes != (sb != nil) {
+		return errors.New("properties should have secret bytes but none is provided or vice versa")
+	}
+	props := p.Properties.ToProto()
+	if props == nil {
+		return nil
+	}
+	if sb != nil {
+		props.SecretBytes = sb.SecretBytes
+	}
+	propsBytes, err := proto.Marshal(props)
+	if err != nil {
+		return err
+	}
+	sum := sha256.Sum256(propsBytes)
+	p.PropertiesHash = sum[:]
+	return nil
 }
 
 // TaskProperties defines where and how to run the task.
