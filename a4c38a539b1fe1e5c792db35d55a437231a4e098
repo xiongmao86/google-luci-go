@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "a4c38a539b1fe1e5c792db35d55a437231a4e098",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f91ce6ed_7a1cfc4e",
+        "filename": "swarming/server/tasks/schedule.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-20T20:48:38Z",
+      "side": 1,
+      "message": "nit: I think Schedule might be misleaing. My first thought was \"oh, it is like a timetable\". Because there\u0027s no noun representing the act of scheduling (a schedule is the outcome of the scheduling, not the process itself). We will also be very confused if Swarming at some point decided to introduce time-scheduled tasks or something like that.\n\nMaybe \"tasks.Submission\" (we are submitting the task to RBE)? Or \"tasks.Launch\" (we are launching the task)?",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "a4c38a539b1fe1e5c792db35d55a437231a4e098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef743c18_4fc30db7",
+        "filename": "swarming/server/tasks/schedule.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-20T20:48:38Z",
+      "side": 1,
+      "message": "super nit: any error from here (even NotFound) must be returned as Internal, because if we end up with a situation where TaskRequestID references a task, but it is missing, then something in our datastore is screwed up (and this is Internal status).",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 56
+      },
+      "revId": "a4c38a539b1fe1e5c792db35d55a437231a4e098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baafe2db_21b5c576",
+        "filename": "swarming/server/tasks/schedule.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-20T20:48:38Z",
+      "side": 1,
+      "message": "nit: prefer `switch` over nested ifs, it makes code less nested (could not find it mentioned explicitly in Go\u0027s style guide, but it is the same reason as https://testing.googleblog.com/2017/06/code-health-reduce-nesting-reduce.html).\n\ni.e. here it would be\n\n```\nswitch err :\u003d datastore.Get(ctx, tri); {\n  case err \u003d\u003d nil:\n    return ...\n  case !errors.Is(...):\n    return\n}\n```\n\n(this tip works great for Go, because unlike other popular languages with `switch`, Go doesn\u0027t require explicit errorprone `break` in every branch)",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 3
+      },
+      "revId": "a4c38a539b1fe1e5c792db35d55a437231a4e098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
