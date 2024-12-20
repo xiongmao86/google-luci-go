@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f1838b7_4ad60c41",
+        "filename": "swarming/server/tasks/schedule.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-20T22:17:48Z",
+      "side": 1,
+      "message": "Changed it to `Creation`, to be consistent with [tasks.Cancellation](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/swarming/server/tasks/cancel.go;l\u003d37;drc\u003dcb9220453b94e61ba389e281b8790cd7593d87a0). WDYT?\n\nI don\u0027t have a strong opinion on it though. `Submission` or `Launch` also make sense to me.",
+      "parentUuid": "f91ce6ed_7a1cfc4e",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "a4c38a539b1fe1e5c792db35d55a437231a4e098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef743c18_4fc30db7",
         "filename": "swarming/server/tasks/schedule.go",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2024-12-20T20:48:38Z",
       "side": 1,
       "message": "super nit: any error from here (even NotFound) must be returned as Internal, because if we end up with a situation where TaskRequestID references a task, but it is missing, then something in our datastore is screwed up (and this is Internal status).",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 56
+      },
+      "revId": "a4c38a539b1fe1e5c792db35d55a437231a4e098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f31e2e8_bada0f85",
+        "filename": "swarming/server/tasks/schedule.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-20T22:17:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef743c18_4fc30db7",
       "range": {
         "startLine": 55,
         "startChar": 3,
@@ -77,6 +125,30 @@
       "writtenOn": "2024-12-20T20:48:38Z",
       "side": 1,
       "message": "nit: prefer `switch` over nested ifs, it makes code less nested (could not find it mentioned explicitly in Go\u0027s style guide, but it is the same reason as https://testing.googleblog.com/2017/06/code-health-reduce-nesting-reduce.html).\n\ni.e. here it would be\n\n```\nswitch err :\u003d datastore.Get(ctx, tri); {\n  case err \u003d\u003d nil:\n    return ...\n  case !errors.Is(...):\n    return\n}\n```\n\n(this tip works great for Go, because unlike other popular languages with `switch`, Go doesn\u0027t require explicit errorprone `break` in every branch)",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 3
+      },
+      "revId": "a4c38a539b1fe1e5c792db35d55a437231a4e098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c955b43_0e1c82e8",
+        "filename": "swarming/server/tasks/schedule.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-12-20T22:17:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baafe2db_21b5c576",
       "range": {
         "startLine": 50,
         "startChar": 2,
