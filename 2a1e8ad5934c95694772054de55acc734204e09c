@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a829ca1_f3049f74",
+        "filename": "milo/ui/src/monitoringv2/util/alerts.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-20T04:46:00Z",
+      "side": 1,
+      "message": "I find this function very hard to understand.\n\n1. It appears that `topLevelAlerts` and `allAlerts` are always the same now. The only place (excl. unit tests) we call this function is at L95.\n2. `buildStructuredAlertsPreSorted` takes top level alerts and child alerts. But it appears that we are only passing in top-level alerts (or all alerts, they are the same now) filtered by kind. Why are they considered `children`?\n3. Likewise, the impl of `buildStructuredAlertsPreSorted` does not need `topLevelAlerts` anymore since it\u0027s effetively just calling `organizeRelatedAlerts` with diffeerent alert group order.\n4. Given the above, do we still have the concept of top level alerts?",
+      "range": {
+        "startLine": 155,
+        "startChar": 13,
+        "endLine": 155,
+        "endChar": 34
+      },
+      "revId": "2a1e8ad5934c95694772054de55acc734204e09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af126061_e2d61ab1",
+        "filename": "milo/ui/src/monitoringv2/util/alerts.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-20T04:46:00Z",
+      "side": 1,
+      "message": "Maybe add some comments to explain what this function is doing?",
+      "range": {
+        "startLine": 196,
+        "startChar": 13,
+        "endLine": 196,
+        "endChar": 34
+      },
+      "revId": "2a1e8ad5934c95694772054de55acc734204e09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ef4495e_0f39112c",
+        "filename": "milo/ui/src/monitoringv2/util/alerts.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-12-20T04:46:00Z",
+      "side": 1,
+      "message": "So we augment the `children` with related alerts from the following groups unless those alerts are related to one of the child already?\n\nWhy is this desirable? and what happens if the alert is related to the root alert, a grand child, but not any immediate child?",
+      "range": {
+        "startLine": 213,
+        "startChar": 16,
+        "endLine": 214,
+        "endChar": 68
+      },
+      "revId": "2a1e8ad5934c95694772054de55acc734204e09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
