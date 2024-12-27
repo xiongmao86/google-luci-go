@@ -25,6 +25,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/data/rand/cryptorand"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
@@ -201,6 +202,39 @@ type TaskRequest struct {
 
 	// LegacyHasBuildToken is no longer used.
 	LegacyHasBuildToken LegacyProperty `gae:"has_build_token"`
+}
+
+// TaskRequestKey constructs TaskRequest key given a timestamp.
+//
+// Task id is a 64 bits integer represented as a string to the user:
+// - 1 highest order bits set to 0 to keep value positive.
+// - 43 bits is time since `BeginningOfTheWorld` at 1ms resolution.
+//   It is good for 2**43 / 365.3 / 24 / 60 / 60 / 1000 = 278 years or 2010+278 =
+//   2288. The author will be dead at that time.
+// - 16 bits set to a random value or a server instance specific value. Assuming
+//   an instance is internally consistent with itself, it can ensure to not reuse
+//   the same 16 bits in two consecutive requests and/or throttle itself to one
+//   request per millisecond.
+//   Using random value reduces to 2**-15 the probability of collision on exact
+//   same timestamp at 1ms resolution, so a maximum theoretical rate of 65536000
+//   requests/sec but an effective rate in the range of ~64k requests/sec without
+//   much transaction conflicts. We should be fine.
+// - 4 bits set to 0x1. This is to represent the 'version' of the entity schema.
+//   Previous version had 0. Note that this value is XOR'ed in the DB so it's
+//   stored as 0xE. When the TaskRequest entity tree is modified in a breaking
+//   way that affects the packing and unpacking of task ids, this value should be
+//   bumped.
+
+// The key id is this value XORed with taskRequestIDMask. The reason is that
+// increasing key id values are in decreasing timestamp order.
+func TaskRequestKey(ctx context.Context, timestamp time.Time) (*datastore.Key, error) {
+	buf := make([]byte, 2)
+	_, err := cryptorand.Read(ctx, buf)
+	if err != nil {
+		return nil, err
+	}
+	rn := binary.LittleEndian.Uint16(buf)
+	return TimestampToRequestKey(ctx, timestamp, int64(rn))
 }
 
 // Pool is the pool the task wants to run in.

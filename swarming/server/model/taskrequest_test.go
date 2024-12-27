@@ -21,6 +21,8 @@ import (
 
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/common/clock/testclock"
+	"go.chromium.org/luci/common/data/rand/cryptorand"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -190,6 +192,18 @@ func TestTaskRequest(t *testing.T) {
 				assert.Loosely(t, partiallyPopulated.BotID(), should.BeEmpty)
 			})
 		})
+	})
+
+	ftt.Run("TaskRequestKey", t, func(t *ftt.Test) {
+		now := testclock.TestRecentTimeUTC
+		ctx := memory.Use(context.Background())
+		ctx, _ = testclock.UseTime(ctx, now)
+		ctx = cryptorand.MockForTest(ctx, 0)
+
+		key, err := TaskRequestKey(ctx, now)
+		assert.That(t, err, should.ErrLike(nil))
+		assert.That(t, RequestKeyToTaskID(key, AsRequest),
+			should.Equal("2cbe1fa55012fa10"))
 	})
 }
 
