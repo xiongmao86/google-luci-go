@@ -34,6 +34,24 @@
       "parentUuid": "811a2410_3eb3f737",
       "revId": "b6d4bc92704b82c7298e6f0d8b5d8b0ef6a4f41e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29541366_d797e301",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-12-27T20:35:44Z",
+      "side": 1,
+      "message": "Yes, the pyc file is not needed. I probably accidentally generates them. Thank you Josip for fixing it while I\u0027m away",
+      "parentUuid": "b6f8ff78_a328f43e",
+      "revId": "b6d4bc92704b82c7298e6f0d8b5d8b0ef6a4f41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
