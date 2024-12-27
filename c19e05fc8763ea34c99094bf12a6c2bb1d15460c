@@ -16,6 +16,24 @@
       "message": "Are *.pyc files necessary here? Some \"gclient sync\" hook deletes them, causing a diff each time \"gclient sync\" is used.",
       "revId": "c19e05fc8763ea34c99094bf12a6c2bb1d15460c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6426e6a_bfa1ed3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-12-27T20:37:15Z",
+      "side": 1,
+      "message": "I probably generates them by accident and they are not needed. They are removed now in https://crrev.com/c/6110290",
+      "parentUuid": "1d9d019b_19d866fa",
+      "revId": "c19e05fc8763ea34c99094bf12a6c2bb1d15460c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
