@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Experimental setup for push-on-green. See b/367097786.
+# Setup for push-on-green. See b/367097786.
 
 service: ui
 runtime: go123
