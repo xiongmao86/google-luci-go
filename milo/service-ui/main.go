@@ -20,5 +20,5 @@ import (
 )
 
 func main() {
-	uiserver.Main()
+	uiserver.Main("")
 }
