@@ -23,8 +23,10 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/auth/realms"
 
 	"go.chromium.org/luci/swarming/server/model"
+	"go.chromium.org/luci/swarming/server/resultdb"
 )
 
 // TaskRequestKeyGenerator defines a function to generate TaskRequest keys.
@@ -48,6 +50,12 @@ type Creation struct {
 	//
 	// Usually it's model.TaskRequestKey.
 	NewTaskRequestKey TaskRequestKeyGenerator
+
+	// ResultDBClientFactory can create a client to interact with ResultDB Recorder.
+	ResultDBClientFactory resultdb.RecorderFactory
+
+	// ResultDBHost is the hostname of ResultDB service.
+	ResultDBHost string
 }
 
 // Run creates and stores all the entities to create a new task.
@@ -69,6 +77,7 @@ func (c *Creation) Run(ctx context.Context) (*model.TaskResultSummary, error) {
 	if err != nil {
 		return nil, errors.Annotate(err, "error generating task request key").Err()
 	}
+
 	c.Request.TxnUUID = uuid.New().String()
 	trs = model.NewTaskResultSummary(ctx, c.Request, c.ServerVersion)
 	now := clock.Now(ctx)
@@ -78,8 +87,19 @@ func (c *Creation) Run(ctx context.Context) (*model.TaskResultSummary, error) {
 	}
 
 	// TODO(b/355013435): Dedup by properties hash.
-	// TODO(b/355013250): Create ResultDB invocation.
 	// TODO(b/355013251): Create TaskToRun.
+	taskRunID := model.RequestKeyToTaskID(c.Request.Key, model.AsRunResult)
+	rdbUpdateToken, err := c.createResultDBInvocation(ctx, taskRunID)
+	if err != nil {
+		return nil, errors.Annotate(err, "error creating ResultDB invocation").Err()
+	}
+	if rdbUpdateToken != "" {
+		c.Request.ResultDBUpdateToken = rdbUpdateToken
+		trs.ResultDBInfo = model.ResultDBInfo{
+			Hostname:   c.ResultDBHost,
+			Invocation: resultdb.InvocationName(ctx, taskRunID),
+		}
+	}
 
 	err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 		// Recheck TaskRequestID in transaction in case it has just been
@@ -162,4 +182,22 @@ func (c *Creation) dedupByRequestID(ctx context.Context) (*model.TaskResultSumma
 	default:
 		return nil, nil
 	}
+}
+
+func (c *Creation) createResultDBInvocation(ctx context.Context, taskRunID string) (string, error) {
+	if !c.Request.ResultDB.Enable {
+		return "", nil
+	}
+	realm := c.Request.Realm
+	project, _ := realms.Split(realm)
+	recorder, err := c.ResultDBClientFactory.MakeClient(ctx, c.ResultDBHost, project)
+	if err != nil {
+		return "", err
+	}
+	updateToken, err := recorder.CreateInvocation(
+		ctx, taskRunID, realm, c.Request.ExecutionDeadline())
+	if err != nil {
+		return "", err
+	}
+	return updateToken, nil
 }

@@ -16,7 +16,15 @@ package tasks
 
 import (
 	"context"
+	"fmt"
 	"testing"
+	"time"
+
+	"github.com/golang/mock/gomock"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/data/rand/cryptorand"
@@ -25,9 +33,11 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
+	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 	"go.chromium.org/luci/swarming/server/model"
+	"go.chromium.org/luci/swarming/server/resultdb"
 )
 
 func TestCreation(t *testing.T) {
@@ -116,6 +126,81 @@ func TestCreation(t *testing.T) {
 			}
 			_, err = c.Run(ctx)
 			assert.That(t, err, should.ErrLike("task already exists"))
+		})
+
+		t.Run("resultdb_enabled", func(t *ftt.Test) {
+			ctl := gomock.NewController(t)
+			defer ctl.Finish()
+			mcf := resultdb.NewMockRecorderClientFactory(ctl)
+			taskRunID := "2cbe1fa55012fa11"
+			realm := "project:realm"
+			deadline := testclock.TestRecentTimeUTC.Add(3600 * time.Second)
+			c := &Creation{
+				Request: &model.TaskRequest{
+					TaskSlices: []model.TaskSlice{
+						{
+							Properties: model.TaskProperties{
+								Dimensions: model.TaskDimensions{
+									"pool": {"pool"},
+								},
+								ExecutionTimeoutSecs: 2400,
+								GracePeriodSecs:      600,
+							},
+							ExpirationSecs: 600,
+						},
+					},
+					ResultDB: model.ResultDBConfig{
+						Enable: true,
+					},
+					Realm:   realm,
+					Created: testclock.TestRecentTimeUTC,
+				},
+				NewTaskRequestKey:     model.TaskRequestKey,
+				ResultDBClientFactory: mcf,
+				ResultDBHost:          "rdbhost.example.com",
+			}
+
+			t.Run("failed", func(t *ftt.Test) {
+				mcf.MockedClient.EXPECT().CreateInvocation(gomock.Any(),
+					resultdb.CreateInvReqMatcher{
+						Expected: &rdbpb.CreateInvocationRequest{
+							InvocationId: resultdb.InvocationID(ctx, taskRunID),
+							Invocation: &rdbpb.Invocation{
+								ProducerResource: fmt.Sprintf("//app.appspot.com/tasks/%s", taskRunID),
+								Realm:            realm,
+								Deadline:         timestamppb.New(deadline),
+							},
+						}}, gomock.Any()).Return(nil, status.Errorf(codes.PermissionDenied, "boom"))
+				_, err := c.Run(ctx)
+				assert.That(t, err, should.ErrLike("boom"))
+			})
+
+			t.Run("OK", func(t *ftt.Test) {
+				token := "token for 2cbe1fa55012fa11"
+				mcf.MockedClient.EXPECT().CreateInvocation(gomock.Any(),
+					resultdb.CreateInvReqMatcher{
+						Expected: &rdbpb.CreateInvocationRequest{
+							InvocationId: resultdb.InvocationID(ctx, taskRunID),
+							Invocation: &rdbpb.Invocation{
+								ProducerResource: fmt.Sprintf("//app.appspot.com/tasks/%s", taskRunID),
+								Realm:            realm,
+								Deadline:         timestamppb.New(deadline),
+							},
+						},
+					}, gomock.Any()).DoAndReturn(func(
+					ctx context.Context,
+					in *rdbpb.CreateInvocationRequest,
+					opt grpc.CallOption) (*rdbpb.Invocation, error) {
+					h, _ := opt.(grpc.HeaderCallOption)
+					h.HeaderAddr.Set(rdbpb.UpdateTokenMetadataKey, token)
+					return &rdbpb.Invocation{}, nil
+				})
+				trs, err := c.Run(ctx)
+				assert.NoErr(t, err)
+				assert.Loosely(t, trs, should.NotBeNil)
+				assert.That(t, trs.ResultDBInfo.Hostname, should.Equal("rdbhost.example.com"))
+				assert.That(t, trs.ResultDBInfo.Invocation, should.Equal(resultdb.InvocationName(ctx, taskRunID)))
+			})
 		})
 
 		t.Run("OK", func(t *ftt.Test) {
