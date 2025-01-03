@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "367cd7d5_ae38f958",
+        "filename": "milo/ui/src/sw/stale_while_revalidate.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-01-03T05:13:36Z",
+      "side": 1,
+      "message": "q: what does this do?",
+      "revId": "f3fe8cffc889c4c548ed238ffac7d4a0fd7e9bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
