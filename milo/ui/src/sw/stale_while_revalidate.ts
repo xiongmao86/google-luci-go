@@ -30,9 +30,9 @@ export async function _updateLastKnownFreshTime() {
   await kvSet(LAST_KNOWN_FRESH_TIME_KEY, Date.now());
 }
 
-self.registration
-  ?.update() // Add `?` to ensure this works in unit tests.
-  .finally(() => kvSet(LAST_KNOWN_FRESH_TIME_KEY, Date.now()));
+self.addEventListener('activate', (e) => {
+  e.waitUntil(kvSet(LAST_KNOWN_FRESH_TIME_KEY, Date.now()));
+});
 
 export interface CreateHandlerBoundToURLOptions {
   /**
