@@ -18,6 +18,8 @@ import (
 	"context"
 	"testing"
 
+	"go.chromium.org/luci/common/clock/testclock"
+	"go.chromium.org/luci/common/data/rand/cryptorand"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -33,6 +35,8 @@ func TestCreation(t *testing.T) {
 
 	ftt.Run("Creation", t, func(t *ftt.Test) {
 		ctx := memory.Use(context.Background())
+		ctx, _ = testclock.UseTime(ctx, testclock.TestRecentTimeUTC)
+		ctx = cryptorand.MockForTest(ctx, 0)
 
 		t.Run("duplicate_with_request_id", func(t *ftt.Test) {
 			t.Run("error_fetching_result", func(t *ftt.Test) {
@@ -46,12 +50,12 @@ func TestCreation(t *testing.T) {
 					RequestID: "bad_task_id",
 				}
 				_, err := s.Run(ctx)
-				assert.That(t, err, should.ErrLike("datastore error fetching the task"))
+				assert.That(t, err, should.ErrLike("failed to get TaskResultSummary for request id bad_task_id"))
 			})
 			t.Run("found_duplicate", func(t *ftt.Test) {
 				id := "65aba3a3e6b99310"
 				reqKey, err := model.TaskIDToRequestKey(ctx, id)
-				assert.That(t, err, should.ErrLike(nil))
+				assert.NoErr(t, err)
 				tr := &model.TaskRequest{
 					Key: reqKey,
 				}
@@ -67,15 +71,74 @@ func TestCreation(t *testing.T) {
 				}
 				assert.That(t, datastore.Put(ctx, tr, trs, tri), should.ErrLike(nil))
 
-				s := &Creation{
+				c := &Creation{
 					RequestID: "exist",
 				}
-				res, err := s.Run(ctx)
-				assert.That(t, err, should.ErrLike(nil))
+				res, err := c.Run(ctx)
+				assert.NoErr(t, err)
 				assert.Loosely(t, res, should.NotBeNil)
 				assert.That(t, res.ToProto(), should.Match(trs.ToProto()))
 			})
 		})
-	})
 
+		t.Run("id_collision", func(t *ftt.Test) {
+			key, err := model.TaskRequestKey(ctx)
+			assert.NoErr(t, err)
+			tr1 := &model.TaskRequest{
+				Key: key,
+			}
+			assert.That(t, datastore.Put(ctx, tr1), should.ErrLike(nil))
+
+			newKey := func(key *datastore.Key) TaskRequestKeyGenerator {
+				callCount := 0
+				return func(ctx context.Context) (*datastore.Key, error) {
+					if callCount == 0 {
+						callCount++
+						return key, nil
+					}
+					panic("should only be called once")
+				}
+			}
+
+			c := &Creation{
+				Request: &model.TaskRequest{
+					TaskSlices: []model.TaskSlice{
+						{
+							Properties: model.TaskProperties{
+								Dimensions: model.TaskDimensions{
+									"pool": {"pool"},
+								},
+							},
+						},
+					},
+				},
+				NewTaskRequestKey: newKey(key),
+			}
+			_, err = c.Run(ctx)
+			assert.That(t, err, should.ErrLike("task already exists"))
+		})
+
+		t.Run("OK", func(t *ftt.Test) {
+			c := &Creation{
+				Request: &model.TaskRequest{
+					TaskSlices: []model.TaskSlice{
+						{
+							Properties: model.TaskProperties{
+								Dimensions: model.TaskDimensions{
+									"pool": {"pool"},
+								},
+							},
+						},
+					},
+				},
+				NewTaskRequestKey: model.TaskRequestKey,
+			}
+			res, err := c.Run(ctx)
+			assert.NoErr(t, err)
+			assert.Loosely(t, res, should.NotBeNil)
+			assert.That(
+				t, model.RequestKeyToTaskID(res.TaskRequestKey(), model.AsRequest),
+				should.Equal("2cbe1fa55012fa10"))
+		})
+	})
 }
