@@ -18,6 +18,8 @@ import (
 	"context"
 	"testing"
 
+	"go.chromium.org/luci/common/clock/testclock"
+	"go.chromium.org/luci/common/data/rand/cryptorand"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -67,15 +69,86 @@ func TestCreation(t *testing.T) {
 				}
 				assert.That(t, datastore.Put(ctx, tr, trs, tri), should.ErrLike(nil))
 
-				s := &Creation{
+				c := &Creation{
 					RequestID: "exist",
 				}
-				res, err := s.Run(ctx)
+				res, err := c.Run(ctx)
 				assert.That(t, err, should.ErrLike(nil))
 				assert.Loosely(t, res, should.NotBeNil)
 				assert.That(t, res.ToProto(), should.Match(trs.ToProto()))
 			})
 		})
-	})
 
+		t.Run("OK", func(t *ftt.Test) {
+			ctx, _ = testclock.UseTime(ctx, testclock.TestRecentTimeUTC)
+			ctx = cryptorand.MockForTest(ctx, 0)
+			c := &Creation{
+				Request: &model.TaskRequest{
+					TaskSlices: []model.TaskSlice{
+						{
+							Properties: model.TaskProperties{
+								Dimensions: model.TaskDimensions{
+									"pool": {"pool"},
+								},
+							},
+						},
+					},
+				},
+				NewTaskRequestKey: model.TaskRequestKey,
+			}
+			res, err := c.Run(ctx)
+			assert.That(t, err, should.ErrLike(nil))
+			assert.Loosely(t, res, should.NotBeNil)
+			assert.That(
+				t, model.RequestKeyToTaskID(res.TaskRequestKey(), model.AsRequest),
+				should.Equal("2cbe1fa55012fa10"))
+		})
+
+		t.Run("id_collision", func(t *ftt.Test) {
+			ctx, _ = testclock.UseTime(ctx, testclock.TestRecentTimeUTC)
+			ctx = cryptorand.MockForTest(ctx, 0)
+
+			key1, err := model.TaskRequestKey(ctx)
+			assert.That(t, err, should.ErrLike(nil))
+			tr1 := &model.TaskRequest{
+				Key: key1,
+			}
+			assert.That(t, datastore.Put(ctx, tr1), should.ErrLike(nil))
+
+			key2, err := model.TaskRequestKey(ctx)
+			assert.That(t, err, should.ErrLike(nil))
+
+			callCount := 0
+			newKeys := func(keys []*datastore.Key) TaskRequestKeyGenerator {
+				return func(ctx context.Context) (*datastore.Key, error) {
+					if callCount < len(keys) {
+						key := keys[callCount]
+						callCount++
+						return key, nil
+					}
+					panic("ran out of keys")
+				}
+			}
+
+			c := &Creation{
+				Request: &model.TaskRequest{
+					TaskSlices: []model.TaskSlice{
+						{
+							Properties: model.TaskProperties{
+								Dimensions: model.TaskDimensions{
+									"pool": {"pool"},
+								},
+							},
+						},
+					},
+				},
+				NewTaskRequestKey: newKeys([]*datastore.Key{key1, key2}),
+			}
+			res, err := c.Run(ctx)
+			assert.That(t, err, should.ErrLike(nil))
+			assert.Loosely(t, res, should.NotBeNil)
+			assert.That(t, res.TaskRequestKey(), should.Match(key2))
+			assert.That(t, callCount, should.Equal(2))
+		})
+	})
 }
