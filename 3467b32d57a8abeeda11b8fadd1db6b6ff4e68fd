@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae3e363b_f849db8a",
+        "filename": "milo/ui/src/common/components/version_control/version_control_provider.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-01-05T23:41:40Z",
+      "side": 1,
+      "message": "Why do you need a ref here?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 43
+      },
+      "revId": "3467b32d57a8abeeda11b8fadd1db6b6ff4e68fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "443765a3_acb85706",
+        "filename": "milo/ui/src/common/layouts/version_banner.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-01-05T23:41:40Z",
+      "side": 1,
+      "message": "Is this the main UI to version switching?  You do not explain anywhere what is actually going to happen, ie. You will switch to a 2 week old version of the UI code only.",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "3467b32d57a8abeeda11b8fadd1db6b6ff4e68fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa480d2_a9ddae7e",
+        "filename": "milo/ui/src/common/layouts/version_banner.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-01-05T23:41:40Z",
+      "side": 1,
+      "message": "lets not be too pessimistic here, please use \"any\" instead of \"the\"",
+      "range": {
+        "startLine": 58,
+        "startChar": 14,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "3467b32d57a8abeeda11b8fadd1db6b6ff4e68fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18b586cf_97f1d457",
+        "filename": "milo/ui/src/common/layouts/version_banner.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-01-05T23:41:40Z",
+      "side": 1,
+      "message": "\"Any\"",
+      "range": {
+        "startLine": 61,
+        "startChar": 10,
+        "endLine": 61,
+        "endChar": 13
+      },
+      "revId": "3467b32d57a8abeeda11b8fadd1db6b6ff4e68fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
