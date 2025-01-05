@@ -13,3 +13,7 @@
 // limitations under the License.
 
 export * from './controls';
+export * from './constants';
+export * from './version_control_provider';
+export * from './version_control_icon';
+export { useSwitchVersion, useIsSwitchingVersion } from './context';
