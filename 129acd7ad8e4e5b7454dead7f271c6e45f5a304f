@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "000955f7_88c19d68",
+        "filename": "scheduler/appengine/task/buildbucket/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-06T22:49:33Z",
+      "side": 1,
+      "message": "nit: update this comment?",
+      "range": {
+        "startLine": 149,
+        "startChar": 17,
+        "endLine": 149,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "24c80795_81c544cf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "scheduler/appengine/task/buildbucket/buildbucket.go",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "// If context is not a GAE context, only keys are set.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "129acd7ad8e4e5b7454dead7f271c6e45f5a304f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
