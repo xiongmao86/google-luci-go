@@ -15,6 +15,10 @@
 import { Alert, AlertTitle, Button } from '@mui/material';
 import { ReactNode, useEffect } from 'react';
 
+import {
+  ROLLBACK_DURATION_WEEK,
+  VersionControlIcon,
+} from '@/common/components/version_control';
 import { logging } from '@/common/tools/logging';
 import { genFeedbackUrl } from '@/common/tools/utils';
 
@@ -56,6 +60,23 @@ export function ErrorDisplay({
       >
         {error.message}
       </pre>
+      {UI_VERSION_TYPE === 'new-ui' && (
+        <div>
+          If you suspect this is a recent regression in LUCI UI, you can try{' '}
+          <Button
+            endIcon={<VersionControlIcon />}
+            size="small"
+            sx={{
+              padding: 0,
+              marginRight: '4px',
+              '& > .MuiButton-endIcon': { marginLeft: '2px' },
+            }}
+          >
+            switching
+          </Button>{' '}
+          to the LUCI UI version released {ROLLBACK_DURATION_WEEK} weeks ago.
+        </div>
+      )}
       {showFileBugButton && (
         <Button
           href={genFeedbackUrl({
