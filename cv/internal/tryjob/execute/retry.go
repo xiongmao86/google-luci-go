@@ -116,17 +116,15 @@ func ensureTryjobCriticalAndFailed(def *tryjob.Definition, attempt *tryjob.Execu
 
 // canRetry determines whether an individual attempt can be retried.
 func canRetry(attempt *tryjob.ExecutionState_Execution_Attempt) retriability {
-	switch {
-	// If this run did not trigger the tryjob, do not count its failure
-	// towards retry quota. Also ignores the output_retry_denied property.
-	case attempt.Reused:
-		return retryAllowedIgnoreQuota
+	// If it is a reused tryjob, which is from a previous patchset,
+	// a new tryjob from the current patchset should be considered as a retry
+	// of the equivalent, previous tryjob.
+
 	// Check if the tryjob forbids retry.
-	case attempt.Result.GetOutput().GetRetry() == recipe.Output_OUTPUT_RETRY_DENIED:
+	if attempt.Result.GetOutput().GetRetry() == recipe.Output_OUTPUT_RETRY_DENIED {
 		return retryDenied
-	default:
-		return retryAllowed
 	}
+	return retryAllowed
 }
 
 var emptyRetryConfig = &cfgpb.Verifiers_Tryjob_RetryConfig{}

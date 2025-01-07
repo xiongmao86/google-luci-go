@@ -173,21 +173,56 @@ func TestCanRetryAll(t *testing.T) {
 						},
 					}))
 				})
-				t.Run("reused run does not cause exceeding", func(t *ftt.Test) {
-					execState = newExecStateBuilder(execState).
-						appendAttempt(builderZero, makeAttempt(345, tryjob.Status_ENDED, tryjob.Result_FAILED_PERMANENTLY)).
-						build()
-					execState.GetExecutions()[0].Attempts[0].Reused = true
-					ok := executor.canRetryAll(ctx, execState, []int{0})
-					assert.Loosely(t, ok, should.BeTrue)
-					assert.Loosely(t, execState.GetExecutions()[0].GetUsedQuota(), should.BeZero)
-					assert.Loosely(t, executor.logEntries, should.BeEmpty)
+				t.Run("reused tryjob", func(t *ftt.Test) {
+					t.Run("consumes a tryjob quota", func(t *ftt.Test) {
+						execState = newExecStateBuilder(execState).
+							appendAttempt(builderZero, makeAttempt(345, tryjob.Status_ENDED, tryjob.Result_FAILED_TRANSIENTLY)).
+							build()
+						execState.GetExecutions()[0].Attempts[0].Reused = true
+						ok := executor.canRetryAll(ctx, execState, []int{0})
+						assert.Loosely(t, ok, should.BeTrue)
+						assert.Loosely(t, execState.GetExecutions()[0].GetUsedQuota(), should.Equal(1))
+						assert.Loosely(t, executor.logEntries, should.BeEmpty)
+					})
+
+					t.Run("causes the quota exceeded", func(t *ftt.Test) {
+						execState = newExecStateBuilder(execState).
+							appendAttempt(builderZero, makeAttempt(345, tryjob.Status_ENDED, tryjob.Result_FAILED_PERMANENTLY)).
+							build()
+						execState.GetExecutions()[0].Attempts[0].Reused = true
+						ok := executor.canRetryAll(ctx, execState, []int{0})
+						assert.Loosely(t, ok, should.BeFalse)
+						assert.Loosely(t, execState.GetExecutions()[0].GetUsedQuota(), should.Equal(3))
+						assert.Loosely(t, executor.logEntries, should.Resemble([]*tryjob.ExecutionLogEntry{
+							{
+								Time: timestamppb.New(clock.Now(ctx).UTC()),
+								Kind: &tryjob.ExecutionLogEntry_RetryDenied_{
+									RetryDenied: &tryjob.ExecutionLogEntry_RetryDenied{
+										Tryjobs: []*tryjob.ExecutionLogEntry_TryjobSnapshot{
+											{
+												Definition: makeDefinition(builderZero, true),
+												Id:         345,
+												ExternalId: string(tryjob.MustBuildbucketID("buildbucket.example.com", math.MaxInt64-345)),
+												Status:     tryjob.Status_ENDED,
+												Reused:     true,
+												Result: &tryjob.Result{
+													Status: tryjob.Result_FAILED_PERMANENTLY,
+												},
+											},
+										},
+										Reason: "insufficient quota",
+									},
+								},
+							},
+						}))
+					})
 				})
 				t.Run("with retry-denied property output", func(t *ftt.Test) {
 					execState = newExecStateBuilder(execState).
 						appendAttempt(builderZero, makeAttempt(345, tryjob.Status_ENDED, tryjob.Result_FAILED_TRANSIENTLY)).
 						build()
 					execState.GetExecutions()[0].Attempts[0].Result.Output = &recipe.Output{Retry: recipe.Output_OUTPUT_RETRY_DENIED}
+					execState.GetExecutions()[0].Attempts[0].Reused = true
 					ok := executor.canRetryAll(ctx, execState, []int{0})
 					assert.Loosely(t, ok, should.BeFalse)
 					assert.Loosely(t, executor.logEntries, should.Resemble([]*tryjob.ExecutionLogEntry{
@@ -201,6 +236,7 @@ func TestCanRetryAll(t *testing.T) {
 											Id:         345,
 											ExternalId: string(tryjob.MustBuildbucketID("buildbucket.example.com", math.MaxInt64-345)),
 											Status:     tryjob.Status_ENDED,
+											Reused:     true,
 											Result: &tryjob.Result{
 												Status: tryjob.Result_FAILED_TRANSIENTLY,
 												Output: &recipe.Output{
