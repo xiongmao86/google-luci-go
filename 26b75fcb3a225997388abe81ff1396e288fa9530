@@ -16,6 +16,98 @@
       "message": "PTAL\n\nI will update py side after this go implementation is approved.",
       "revId": "26b75fcb3a225997388abe81ff1396e288fa9530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98befd5f_e16eea2a",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-07T22:35:39Z",
+      "side": 1,
+      "message": "is this semantically identical to what it did before? Because changing this implementation will break stuff in a bad way. This hash is used to derive TaskToRun shard indexes.",
+      "range": {
+        "startLine": 750,
+        "startChar": 1,
+        "endLine": 750,
+        "endChar": 33
+      },
+      "revId": "26b75fcb3a225997388abe81ff1396e288fa9530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb2ac733_0b201814",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-07T22:35:39Z",
+      "side": 1,
+      "message": "I think bytes.Buffer would be more approriate, considering we write binary data there.",
+      "range": {
+        "startLine": 818,
+        "startChar": 9,
+        "endLine": 818,
+        "endChar": 24
+      },
+      "revId": "26b75fcb3a225997388abe81ff1396e288fa9530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660f5aaa_a335ceeb",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-07T22:35:39Z",
+      "side": 1,
+      "message": "This is very easy to trick into producing the same hash for two different inputs:\n\n```\n# Input 1\ncommand \u003d [\"a\", \"b\"]\noutputs \u003d [\"c\"]\n\n# Input 2\ncommand \u003d [\"a\"]\noutputs \u003d [\"b\", \"c\"]\n```\n\nTo avoid this, think of this hashing as a reversible serialization. i.e. whatever ends up in strings.Builder should be usable to reconstruct back TaskProperties (sans sorting of lists and maps).\n\nFor example:\n1. Write \"elementary\" values (like ints and strings) as \"\u003ca byte with type\u003e\u003csize in bytes\u003e\u003cactual blob\u003e\".\n2. Write arrays as \"\u003ca byte with type indicating it is an array\u003e\u003cnumber of elements\u003e\u003celements one by one\u003e\".\n3. Write string maps as \"\u003ca byte with type indicating it is a map\u003e\u003cnumber of pairs\u003e\u003cstring key1\u003e\u003cvalue 1\u003e\u003cstring key 2\u003e\u003cvalue 2\u003e...\".\n4. Write structs as strings maps (using field name as a key).\n\nWhere \"\u003ca byte with type\u003e\" would be an enum with kindInt, kindString, kindBool, kindArray, kindMap.\n\nAnother approach would be to \"flatten\" this into a list of `(field paths, value)` string pairs and then write them as \"\u003ckey len\u003e\u003ckey blob\u003e\u003cval len\u003e\u003cval blob\u003e\" (still as binary, not text, to avoid dealing with string escaping).\n\nThe pairs would be like:\n```\nidempotent false\nrelative_cwd a/b/c\n...\ncommand.0 /bin/bash\ncommand.1 echo\n...\nenv.0.key PATH\nenv.0.val /some/path\nenv.1.key ANOTHER\nenv.1.val ...\n...\nsome.deeply.nested.value XXX\n```\n\nThe second approach lends itself to somewhat cleaner implementation using a helper writer:\n\n```\ntype StringPairsSerializer struct {\n ...\n}\n\nfunc (s *StringPairsSerializer) Enter(field string) {\n  s.current \u003d s.current + \".\" + field\n}\n\nfunc (s *StringPairsSerializer) Exit() {\n  \u003cpop last element of s.current\u003e\n}\n\nfunc (s *StringPairsSerializer) WriteInt64(key string, val int64) { ... }\nfunc (s *StringPairsSerializer) WriteBool(key string, val bool) { ... }\nfunc (s *StringPairsSerializer) WriteString(key string, val string) { ... }\n\n\nfunc writeStuff(s *StringPairsSerializer) {\n  s.WriteBool(\"idempotent\", props.Idempotent)\n  \n  s.Enter(\"command\")\n  for i, v :\u003d range props.Command {\n    s.WriteString(fmt.Sprintf(\"%d\", i), v)\n  }\n  s.Exit()\n  \n  s.Enter(\"cas_input_root\")\n  ...\n  s.Exit()\n}\n\n```\n\nOr something like that.\n\nThere are many other variants of this. As long as it can be **theoretically** revesed, we are fine.",
+      "range": {
+        "startLine": 827,
+        "startChar": 0,
+        "endLine": 829,
+        "endChar": 38
+      },
+      "revId": "26b75fcb3a225997388abe81ff1396e288fa9530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e5c610a_3f6477b9",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-07T22:35:39Z",
+      "side": 1,
+      "message": "consider moving this serialization machinery into its own *.go file to declutter taskrequest.go",
+      "range": {
+        "startLine": 859,
+        "startChar": 5,
+        "endLine": 859,
+        "endChar": 16
+      },
+      "revId": "26b75fcb3a225997388abe81ff1396e288fa9530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
