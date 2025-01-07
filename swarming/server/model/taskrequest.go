@@ -17,14 +17,17 @@ package model
 import (
 	"context"
 	"crypto/md5"
+	"crypto/sha256"
 	"encoding/binary"
 	"reflect"
 	"sort"
+	"strings"
 	"time"
 
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
@@ -320,6 +323,26 @@ func (p *TaskSlice) ToProto() *apipb.TaskSlice {
 		ts.Properties = properties
 	}
 	return ts
+}
+
+// PrecalculatePropertiesHash calculates the hash of properties for this slice.
+//
+// Sets p.PropertiesHash in place if haven't done so.
+func (p *TaskSlice) PrecalculatePropertiesHash(sb *SecretBytes) error {
+	if len(p.PropertiesHash) != 0 {
+		return nil
+	}
+	if p.Properties.HasSecretBytes != (sb != nil) {
+		return errors.New("properties should have secret bytes but none is provided or vice versa")
+	}
+	canonical, err := canonicalizeTaskProperties(p.Properties, sb)
+	if err != nil {
+		return err
+	}
+
+	hash := sha256.Sum256(canonical)
+	p.PropertiesHash = hash[:]
+	return nil
 }
 
 // TaskProperties defines where and how to run the task.
@@ -721,22 +744,10 @@ func (p TaskDimensions) ToProto() []*apipb.StringPair {
 // The return value is guaranteed to be a non-zero int so it can be used as
 // an entity ID.
 func (p TaskDimensions) Hash() uint32 {
-	keys := make([]string, 0, len(p))
-	for k := range p {
-		keys = append(keys, k)
-	}
-	sort.Strings(keys)
-
-	delimiter := []byte{0}
+	var buf strings.Builder
+	writeTaskDimensions(&buf, p)
 	hash := md5.New()
-	for _, k := range keys {
-		hash.Write([]byte(k))
-		hash.Write(delimiter)
-		for _, v := range p[k] {
-			hash.Write([]byte(v))
-			hash.Write(delimiter)
-		}
-	}
+	hash.Write([]byte(buf.String()))
 	sum := hash.Sum(nil)
 	res := binary.LittleEndian.Uint32(sum[:4])
 	if res == 0 {
@@ -799,4 +810,192 @@ func (p EnvPrefixes) ToProto() []*apipb.StringListPair {
 // NewTaskRequestID generates an ID for a new task.
 func NewTaskRequestID(ctx context.Context) int64 {
 	panic("not implemented")
+}
+
+// canonicalizeTaskProperties converts task properties into a canonical byte
+// representation.
+func canonicalizeTaskProperties(props TaskProperties, sb *SecretBytes) ([]byte, error) {
+	var buf strings.Builder
+
+	// Handle basic types and struct fields
+	writeBool(&buf, props.Idempotent)
+	writeString(&buf, props.RelativeCwd)
+	writeInt64(&buf, props.ExecutionTimeoutSecs)
+	writeInt64(&buf, props.GracePeriodSecs)
+	writeInt64(&buf, props.IOTimeoutSecs)
+
+	// Handle slices (command, outputs)
+	writeStringSlice(&buf, props.Command)
+	writeStringSlice(&buf, props.Outputs)
+
+	// Handle maps (env, env_prefixes, dimensions)
+	writeEnv(&buf, props.Env)
+	writeEnvPrefixes(&buf, props.EnvPrefixes)
+	writeTaskDimensions(&buf, props.Dimensions)
+
+	// Handle nested structs
+	if err := writeCacheEntries(&buf, props.Caches); err != nil {
+		return nil, err
+	}
+	if err := writeCASReference(&buf, props.CASInputRoot); err != nil {
+		return nil, err
+	}
+
+	if err := writeCIPDInput(&buf, props.CIPDInput); err != nil {
+		return nil, err
+	}
+
+	if err := writeContainment(&buf, props.Containment); err != nil {
+		return nil, err
+	}
+
+	if props.HasSecretBytes && sb != nil {
+		buf.Write(sb.SecretBytes)
+	}
+
+	return []byte(buf.String()), nil
+}
+
+func writeString(buf *strings.Builder, s string) {
+	buf.WriteString(s)
+	buf.WriteByte(0) // Delimiter
+}
+
+func writeBool(buf *strings.Builder, b bool) {
+	if b {
+		buf.WriteByte(1)
+	} else {
+		buf.WriteByte(0)
+	}
+}
+
+func writeInt64(buf *strings.Builder, i int64) {
+	binary.Write(buf, binary.LittleEndian, i)
+}
+
+func writeStringSlice(buf *strings.Builder, slice []string) {
+	sort.Strings(slice)
+	for _, s := range slice {
+		writeString(buf, s)
+	}
+}
+
+func writeEnv(buf *strings.Builder, env Env) {
+	keys := make([]string, 0, len(env))
+	for k := range env {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		writeString(buf, k)
+		writeString(buf, env[k])
+	}
+}
+
+func writeEnvPrefixes(buf *strings.Builder, prefixes EnvPrefixes) {
+	keys := make([]string, 0, len(prefixes))
+	for k := range prefixes {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		writeString(buf, k)
+		slice := prefixes[k]
+		sort.Strings(slice)
+		for _, v := range slice {
+			writeString(buf, v)
+		}
+	}
+}
+
+func writeTaskDimensions(buf *strings.Builder, dimensions TaskDimensions) {
+	keys := make([]string, 0, len(dimensions))
+	for k := range dimensions {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		writeString(buf, k)
+		values := dimensions[k]
+		sort.Strings(values)
+		for _, v := range values {
+			writeString(buf, v)
+		}
+	}
+}
+
+func writeCacheEntries(buf *strings.Builder, caches []CacheEntry) error {
+	// Sort caches by Name then by Path
+	sort.Slice(caches, func(i, j int) bool {
+		if caches[i].Name != caches[j].Name {
+			return caches[i].Name < caches[j].Name
+		}
+		return caches[i].Path < caches[j].Path
+	})
+
+	for _, cache := range caches {
+		writeString(buf, cache.Name)
+		writeString(buf, cache.Path)
+	}
+
+	return nil
+}
+
+func writeCASReference(buf *strings.Builder, cas CASReference) error {
+	writeString(buf, cas.CASInstance)
+	if err := writeCASDigest(buf, cas.Digest); err != nil {
+		return err
+	}
+	return nil
+}
+
+func writeCASDigest(buf *strings.Builder, digest CASDigest) error {
+	writeString(buf, digest.Hash)
+	writeInt64(buf, digest.SizeBytes)
+	return nil
+}
+
+func writeCIPDInput(buf *strings.Builder, cipd CIPDInput) error {
+	writeString(buf, cipd.Server)
+	if err := writeCIPDPackage(buf, cipd.ClientPackage); err != nil {
+		return err
+	}
+	if err := writeCIPDPackages(buf, cipd.Packages); err != nil {
+		return err
+	}
+	return nil
+}
+
+func writeCIPDPackage(buf *strings.Builder, pkg CIPDPackage) error {
+	writeString(buf, pkg.PackageName)
+	writeString(buf, pkg.Version)
+	writeString(buf, pkg.Path)
+	return nil
+}
+
+func writeCIPDPackages(buf *strings.Builder, packages []CIPDPackage) error {
+	// Sort CIPDPackage by PackageName, then Version, then Path.
+	sort.Slice(packages, func(i, j int) bool {
+		if packages[i].PackageName != packages[j].PackageName {
+			return packages[i].PackageName < packages[j].PackageName
+		}
+		if packages[i].Version != packages[j].Version {
+			return packages[i].Version < packages[j].Version
+		}
+		return packages[i].Path < packages[j].Path
+	})
+	for _, pkg := range packages {
+		if err := writeCIPDPackage(buf, pkg); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func writeContainment(buf *strings.Builder, containment Containment) error {
+	writeInt64(buf, int64(containment.ContainmentType))
+	writeBool(buf, containment.LowerPriority)
+	writeInt64(buf, containment.LimitProcesses)
+	writeInt64(buf, containment.LimitTotalCommittedMemory)
+	return nil
 }
