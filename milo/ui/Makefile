@@ -14,7 +14,7 @@ lint:
 format:
 	npm run lint -- --fix
 
-# Used to run unit tests in a builder.
+# Used to run unit tests in a builder (see https://chromium.googlesource.com/infra/infra/+/73ad16cffae6eb25bb30cba6da1a91dc777b2a43/recipes/recipes/infra_frontend_tester.py#135).
 # The acutal builder uses `npm run test` directly. Still document it here so we
 # less likely to accidentally change `test` script and break the unit test
 # builder.
@@ -24,9 +24,12 @@ test:
 # Used to build
 # * release tarballs (see https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/build/gae/luci-milo-ui.yaml).
 # * preview server assets when running integration tests.
+# * release tarballs when running presubmit checks to ensure the CL doesn't
+#   break the builds (see https://chromium.googlesource.com/infra/infra/+/73ad16cffae6eb25bb30cba6da1a91dc777b2a43/recipes/recipes/infra_frontend_tester.py#128).
 build:
 	npm run build
 
+# Used to run integration test in a builder (see https://chromium.googlesource.com/infra/infra/+/73ad16cffae6eb25bb30cba6da1a91dc777b2a43/recipes/recipes/luci_ui_promoter.py#85).
 e2e:
 	npm run e2e
 
