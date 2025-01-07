@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e72a2757_a9247256",
+        "filename": "milo/ui/src/common/components/error_handling/error_display.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-01-07T02:39:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "232360ce_71a9adc6",
+      "revId": "d464cb811a8b16fd482112b82ffa6d1e3005905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bde3066_f6e06d75",
