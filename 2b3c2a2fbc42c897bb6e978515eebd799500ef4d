@@ -16,6 +16,149 @@
       "message": "Did not generate .go bindings yet as CL will likely remain pending for a while and wanted to avoid nuisance merge conflicts at this stage...",
       "revId": "2b3c2a2fbc42c897bb6e978515eebd799500ef4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd33c074_577fc81c",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 3319799
+      },
+      "writtenOn": "2025-01-07T16:57:07Z",
+      "side": 1,
+      "message": "I\u0027m assuming that the variant will map in somewhere else?",
+      "revId": "2b3c2a2fbc42c897bb6e978515eebd799500ef4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de74ef9_051e27af",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 3319799
+      },
+      "writtenOn": "2025-01-07T16:57:07Z",
+      "side": 1,
+      "message": "Just a nit: Some languages use the term method, which has been pointed out to us a few times in AnTS. Maybe call this test_case?",
+      "fixSuggestions": [
+        {
+          "fixId": "578460f4_92faf3f6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/common.proto",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "// :{module.id}!{module.type}:{coarse_grouping}:{fine_grouping}#{test_case}\n"
+            },
+            {
+              "path": "resultdb/proto/v1/common.proto",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "// fine_grouping \u003d \"\" and test_case \u003d \u003clegacy_id\u003e. For these, the corresponding\n"
+            },
+            {
+              "path": "resultdb/proto/v1/common.proto",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "// {test_case}\n"
+            },
+            {
+              "path": "resultdb/proto/v1/common.proto",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "// (no escaping applies to this form, although test_case starting with \u0027:\u0027\n"
+            },
+            {
+              "path": "resultdb/proto/v1/common.proto",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "  string test_case \u003d 4;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2b3c2a2fbc42c897bb6e978515eebd799500ef4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e8d08a7_2738b41b",
+        "filename": "resultdb/proto/v1/scheme.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3319799
+      },
+      "writtenOn": "2025-01-07T16:57:07Z",
+      "side": 1,
+      "message": "Just to be clear, this means that schemes will be enumerated in the deployment config so from a user prespective, they are read-only?",
+      "revId": "2b3c2a2fbc42c897bb6e978515eebd799500ef4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4386df25_dbfe31b7",
+        "filename": "resultdb/proto/v1/scheme.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 3319799
+      },
+      "writtenOn": "2025-01-07T16:57:07Z",
+      "side": 1,
+      "message": "How is this enforced?",
+      "revId": "2b3c2a2fbc42c897bb6e978515eebd799500ef4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f6aa54b_c35e859d",
+        "filename": "resultdb/proto/v1/scheme.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 3319799
+      },
+      "writtenOn": "2025-01-07T16:57:07Z",
+      "side": 1,
+      "message": "Is the idea that a page just loads all the schemes? Also, what is the N-size of total schemes? If the value is going to be less than a few hundred and/or the info is small enough to reasonably be returned even for several thousand, then having a page_size and page_token may be overkill.",
+      "revId": "2b3c2a2fbc42c897bb6e978515eebd799500ef4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
