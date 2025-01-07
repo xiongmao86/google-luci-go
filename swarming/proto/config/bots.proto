@@ -194,6 +194,9 @@ message BotGroup {
     bool hybrid_mode = 4;
   }
   RBEMigration rbe_migration = 28;
+
+  // Maintenance Configurations for monitoring purposes 
+  MaintenanceConfig maintenance_config = 29;
 }
 
 
@@ -262,4 +265,50 @@ message BotAuth {
   // case all bots that share the IP whitelist are effectively in a single trust
   // domain (any bot can pretend to be some other bot).
   string ip_whitelist = 3;
+}
+
+
+// Customer Configuration for SLO metrics generation 
+message MaintenanceConfig {
+  message ServiceLevel {
+    repeated string 		owner = 1;
+    string 			description = 2;  
+    bool 			is_slo = 3; 
+    uint8 	min_availability = 5;  
+    AlertConfig   		alert_config = 6;  
+  } 
+
+  message AlertConfig { 
+    enum AlertType {  
+      ALERT_UNDEFINED = 0; 
+      ALERT_LAB_DOWN = 1; 
+      ALERT_SERVICE_LEVEL_BELOW_MIN_THRESHOLD = 2;
+      ALERT_DEVICE_UNAVAILABLE = 3;
+    }
+    bool  is_oncall_alert_only = 1;  
+    repeated AlertType 			alert_type = 2;  
+  }
+
+  message AvailabilityCriteria {
+    float64 above_task_error_rate = 1; 
+    bool high_temperature = 2;  
+  }
+  
+  // Priority to manual repair
+  message Priority {
+    PriorityLevel priority_level = 1; 
+    uint16 pending_time = 2;
+  }
+
+  // Time boundary when the service level metrics should be monitored
+  message PeakTime { 
+    uint8 start = 1; 
+    uint8 end = 2; 
+  }
+
+  repeated ServiceLevel service_levels = 1; 
+  AvailabilityCriteria unavailability_criteria = 2; 
+  Priority priority = 3; 
+  PeakTime peak_time = 4; 
+
 }
