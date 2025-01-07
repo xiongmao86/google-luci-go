@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a245b09_02cd9de5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-07T20:00:26Z",
+      "side": 1,
+      "message": "PTAL\n\nI will update py side after this go implementation is approved.",
+      "revId": "26b75fcb3a225997388abe81ff1396e288fa9530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
