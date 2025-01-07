@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf534e5_5a918a60",
+        "filename": "cv/internal/tryjob/execute/retry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-01-07T19:40:44Z",
+      "side": 1,
+      "message": "this could just be a simple boolean now",
+      "range": {
+        "startLine": 118,
+        "startChar": 64,
+        "endLine": 118,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "46bb573c_e8d3c2d5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/tryjob/execute/retry.go",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "cv/internal/tryjob/execute/retry.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "\t\tif !canRetry(attempt) {\n"
+            },
+            {
+              "path": "cv/internal/tryjob/execute/retry.go",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "\t\t} else {\n"
+            },
+            {
+              "path": "cv/internal/tryjob/execute/retry.go",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "cv/internal/tryjob/execute/retry.go",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "func canRetry(attempt *tryjob.ExecutionState_Execution_Attempt) bool {\n"
+            },
+            {
+              "path": "cv/internal/tryjob/execute/retry.go",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "\treturn attempt.Result.GetOutput().GetRetry() !\u003d recipe.Output_OUTPUT_RETRY_DENIED\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d9606858c32ab146fd2fbb865987270687b6a477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f23503b_53ca828f",
+        "filename": "cv/internal/tryjob/execute/retry_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-01-07T19:40:44Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: Linter: staticcheck\n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\nLinter: staticcheck\n\nSA1019: should.Resemble is deprecated: Use should.Match instead, which does not automatically add AllowUnexported(expected). should.Match also allows specifying your own auxilliary cmp.Options globally and locally, for more advanced interaction with cmp.Diff.",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 0
+      },
+      "revId": "d9606858c32ab146fd2fbb865987270687b6a477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
