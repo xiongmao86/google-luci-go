@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "874d17ae_0e1fd729",
+        "filename": "swarming/server/model/stringpairsserializer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-08T22:28:16Z",
+      "side": 1,
+      "message": "nit: panic if `field` contains \".\"",
+      "range": {
+        "startLine": 40,
+        "startChar": 38,
+        "endLine": 40,
+        "endChar": 43
+      },
+      "revId": "1ef0dfa5143fd4ad1fe4423b9decda07875ca658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2385faf2_47d4f986",
+        "filename": "swarming/server/model/stringpairsserializer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-08T22:28:16Z",
+      "side": 1,
+      "message": "we can\u0027t guarantee this doesn\u0027t contain \".\" thus I was suggesting to use key/value pairs for maps:\n\n```\nfor i, k :\u003d range keys {\n  s.writeString(fmt.Sprintf(\"%d.key\", i), k)\n  s.writeString(fmt.Sprintf(\"%d.val\", i), env[k])\n}\n```",
+      "range": {
+        "startLine": 103,
+        "startChar": 16,
+        "endLine": 103,
+        "endChar": 17
+      },
+      "revId": "1ef0dfa5143fd4ad1fe4423b9decda07875ca658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cecb4b1_219c5d39",
+        "filename": "swarming/server/model/stringpairsserializer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-08T22:28:16Z",
+      "side": 1,
+      "message": "this is not correct, order of prefixes matter",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 21
+      },
+      "revId": "1ef0dfa5143fd4ad1fe4423b9decda07875ca658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3671dc0e_55d3b9a0",
+        "filename": "swarming/server/model/stringpairsserializer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-08T22:28:16Z",
+      "side": 1,
+      "message": "should this be using writeStringSlice helper?",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 3
+      },
+      "revId": "1ef0dfa5143fd4ad1fe4423b9decda07875ca658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ba0f9f_1bd3fe35",
+        "filename": "swarming/server/model/stringpairsserializer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-08T22:28:16Z",
+      "side": 1,
+      "message": "nit: \"name\", \"path\" to be consistent with other keys",
+      "range": {
+        "startLine": 158,
+        "startChar": 17,
+        "endLine": 158,
+        "endChar": 21
+      },
+      "revId": "1ef0dfa5143fd4ad1fe4423b9decda07875ca658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0746b504_df2164d9",
+        "filename": "swarming/server/model/stringpairsserializer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-08T22:28:16Z",
+      "side": 1,
+      "message": "not really necessary, we prefix all with length already",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 260,
+        "endChar": 2
+      },
+      "revId": "1ef0dfa5143fd4ad1fe4423b9decda07875ca658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "048cb0cb_56af928d",
+        "filename": "swarming/server/model/stringpairsserializer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-08T22:28:16Z",
+      "side": 1,
+      "message": "why this special case? it should just use the same helpers as TaskProperties, e.g. `s.writeString(\"secret_bytes\", ...)`",
+      "range": {
+        "startLine": 262,
+        "startChar": 1,
+        "endLine": 264,
+        "endChar": 2
+      },
+      "revId": "1ef0dfa5143fd4ad1fe4423b9decda07875ca658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
