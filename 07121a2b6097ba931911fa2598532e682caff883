@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51d15f27_8fc273f1",
+        "filename": "swarming/server/model/stringpairsserializer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-08T23:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0d093c5_ce026dd2",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "07121a2b6097ba931911fa2598532e682caff883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5926d0e4_78cefc0b",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-08T23:39:40Z",
       "side": 1,
       "message": "Please fix this WARNING reported by golangci-lint: Linter: gosimple\n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\nLinter: gosimple\n\nS1003: should use strings.Contains(field, \".\") instead",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "07121a2b6097ba931911fa2598532e682caff883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7d19784_8cbea356",
+        "filename": "swarming/server/model/stringpairsserializer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-08T23:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5926d0e4_78cefc0b",
       "range": {
         "startLine": 44,
         "startChar": 0,
