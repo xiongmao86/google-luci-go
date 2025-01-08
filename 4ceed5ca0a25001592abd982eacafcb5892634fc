@@ -16,6 +16,98 @@
       "message": "PTAL",
       "revId": "4ceed5ca0a25001592abd982eacafcb5892634fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7792b82_751e791c",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-08T22:02:30Z",
+      "side": 1,
+      "message": "This all is already explained in taskid.go. No need to duplicate the explanation.",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 62
+      },
+      "revId": "4ceed5ca0a25001592abd982eacafcb5892634fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2fe0948_2d42ab12",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-08T22:02:30Z",
+      "side": 1,
+      "message": "nit: NewTaskRequestKey or GenTaskRequestKey since its not just getter, but it actually produces a new thing each time.",
+      "range": {
+        "startLine": 231,
+        "startChar": 5,
+        "endLine": 231,
+        "endChar": 19
+      },
+      "revId": "4ceed5ca0a25001592abd982eacafcb5892634fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d5eda2d_2541d74e",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-08T22:02:30Z",
+      "side": 1,
+      "message": "This function can\u0027t really fail, no need to return an error:\n1. Running out of entry is impossible on GCP. If it happens, it is OK to panic.\n2. TimestampToRequestKey should not return any errors given these arguments. Can panic there as well.",
+      "range": {
+        "startLine": 231,
+        "startChar": 58,
+        "endLine": 231,
+        "endChar": 63
+      },
+      "revId": "4ceed5ca0a25001592abd982eacafcb5892634fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b56e25c_098626e7",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-08T22:02:30Z",
+      "side": 1,
+      "message": "please delete this and any references to it (I think it is referenced in a comment)",
+      "range": {
+        "startLine": 833,
+        "startChar": 0,
+        "endLine": 837,
+        "endChar": 1
+      },
+      "revId": "4ceed5ca0a25001592abd982eacafcb5892634fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
