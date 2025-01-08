@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "084ef24f_f4ea7270",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-01-08T11:49:54Z",
+      "side": 1,
+      "message": "just curious - wouldn\u0027t any of these syntaxes work?\n\n```suggestion\n      \u003cCell {...props}\u003e\u003cLink to\u003d{`/ui/fleet/labs/devices/${props.value}`}\u003e{props.value}\u003c/Link\u003e\u003c/Cell\u003e\n```\n\n```suggestion\n      \u003cCell {...props} value\u003d{\u003cLink to\u003d{`/ui/fleet/labs/devices/${props.value}`}\u003e{props.value}\u003c/Link\u003e}/\u003e\n```",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 86
+      },
+      "revId": "85e1c61ff5b32c2b306173d0000c8a8e2aedf933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
