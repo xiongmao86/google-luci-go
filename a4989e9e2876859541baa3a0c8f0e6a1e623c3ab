@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e25ab432_090f5fc2",
+        "filename": "milo/ui/src/build/pages/console_list_page/console_list_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-01-08T20:40:53Z",
+      "side": 1,
+      "message": "nit: I find this unintuitive.  to me, \u0027useProject\u0027 sounds like it should give me the project, not set the project.  Is there any other naming convention we can lean into to make this more obvious?",
+      "revId": "a4989e9e2876859541baa3a0c8f0e6a1e623c3ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65b968c6_b7e2f6f5",
+        "filename": "milo/ui/src/common/components/page_meta/hooks.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-01-08T20:40:53Z",
+      "side": 1,
+      "message": "It feels to me this should be usePageId, maybe the other should be useSetPageId()(pageId)?",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "a4989e9e2876859541baa3a0c8f0e6a1e623c3ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
