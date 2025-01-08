@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8f64996_64ae0c22",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-08T22:04:52Z",
+      "side": 1,
+      "message": "Looks like the part about \"16 bits of randomness\" is not explained yet. It can stay :)",
+      "parentUuid": "a7792b82_751e791c",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 62
+      },
+      "revId": "4ceed5ca0a25001592abd982eacafcb5892634fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2fe0948_2d42ab12",
         "filename": "swarming/server/model/taskrequest.go",
         "patchSetId": 3
