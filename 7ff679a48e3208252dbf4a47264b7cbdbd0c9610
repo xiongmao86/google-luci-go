@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ac5777_e8582b53",
+        "filename": "server/auth/openid/id_token_method.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-08T00:32:32Z",
+      "side": 1,
+      "message": "No, this particular check implementation is infallible. \"error\" is there to conform to an interface of AudienceCheck callback (other check implementations may be fallible, e.g. if they consult some database or something).",
+      "parentUuid": "90742ac3_0eb26758",
+      "revId": "7ff679a48e3208252dbf4a47264b7cbdbd0c9610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e191bae5_743e3387",
@@ -66,6 +84,24 @@
           ]
         }
       ],
+      "revId": "7ff679a48e3208252dbf4a47264b7cbdbd0c9610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7844d6a3_bdfe7a74",
+        "filename": "server/auth/openid/id_token_method.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-08T00:32:32Z",
+      "side": 1,
+      "message": "I guess we can make it casn insensitive, since DNS names are case insensitive.\nNot sure Cloud Run agrees with this though (I\u0027m almost sure it isn\u0027t).",
+      "parentUuid": "e191bae5_743e3387",
       "revId": "7ff679a48e3208252dbf4a47264b7cbdbd0c9610",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
