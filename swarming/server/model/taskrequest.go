@@ -17,7 +17,9 @@ package model
 import (
 	"context"
 	"crypto/md5"
+	"crypto/sha256"
 	"encoding/binary"
+	"fmt"
 	"reflect"
 	"sort"
 	"time"
@@ -25,6 +27,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
@@ -322,12 +325,39 @@ func (p *TaskSlice) ToProto() *apipb.TaskSlice {
 	return ts
 }
 
+// PrecalculatePropertiesHash calculates the hash of properties for this slice.
+//
+// Sets p.PropertiesHash in place if haven't done so.
+func (p *TaskSlice) PrecalculatePropertiesHash(sb *SecretBytes) error {
+	if len(p.PropertiesHash) != 0 {
+		return nil
+	}
+	if p.Properties.HasSecretBytes != (sb != nil) {
+		return errors.New("properties should have secret bytes but none is provided or vice versa")
+	}
+
+	serializer := &stringPairsSerializer{}
+	serialized, err := serializer.toBytes(p.Properties, sb)
+	if err != nil {
+		return err
+	}
+
+	hash := sha256.Sum256(serialized)
+	p.PropertiesHash = hash[:]
+	fmt.Println(p.PropertiesHash)
+	return nil
+}
+
 // TaskProperties defines where and how to run the task.
 //
 // This entity is not saved in the DB as a standalone entity, instead it is
 // embedded in a TaskSlice, unindexed.
 //
 // This entity is immutable.
+//
+// Note: everytime add a new property here, stringPairsSerializer needs to be
+// updated accordingly to make sure the new property is included to calculate
+// the properties hash.
 type TaskProperties struct {
 	// Extra are entity properties that didn't match any declared ones below.
 	//
