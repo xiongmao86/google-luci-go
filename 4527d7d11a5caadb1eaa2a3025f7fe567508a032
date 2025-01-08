@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e1b6dd2_30c71222",
+        "filename": "milo/ui/src/build/pages/builder_group_page/builder_group_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-01-08T23:23:05Z",
+      "side": 1,
+      "message": "maybe useDeclareProjectCtx for consistency?  Why did you choose \"with\"?  What is the difference?",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "4527d7d11a5caadb1eaa2a3025f7fe567508a032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
