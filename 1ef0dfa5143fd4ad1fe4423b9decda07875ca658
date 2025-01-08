@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef18ef13_4113608c",
+        "filename": "swarming/server/model/stringpairsserializer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-08T22:30:00Z",
+      "side": 1,
+      "message": "Err.. will need to use enter()/exit() pair here for each index to avoid the hitting the panic.",
+      "parentUuid": "2385faf2_47d4f986",
+      "range": {
+        "startLine": 103,
+        "startChar": 16,
+        "endLine": 103,
+        "endChar": 17
+      },
+      "revId": "1ef0dfa5143fd4ad1fe4423b9decda07875ca658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2cecb4b1_219c5d39",
         "filename": "swarming/server/model/stringpairsserializer.go",
         "patchSetId": 7
