@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "159ad023_f6549916",
+        "filename": "milo/ui/src/build/pages/console_list_page/console_list_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-08T22:57:34Z",
+      "side": 1,
+      "message": "How about \"useWithProjectContext\"?\n\nLet\u0027s rename this in a follow up CL.",
+      "parentUuid": "e25ab432_090f5fc2",
+      "revId": "a4989e9e2876859541baa3a0c8f0e6a1e623c3ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65b968c6_b7e2f6f5",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-08T20:40:53Z",
       "side": 1,
       "message": "It feels to me this should be usePageId, maybe the other should be useSetPageId()(pageId)?",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "a4989e9e2876859541baa3a0c8f0e6a1e623c3ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc236571_e875fda8",
+        "filename": "milo/ui/src/common/components/page_meta/hooks.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-08T22:57:34Z",
+      "side": 1,
+      "message": "The idea of `usePageId(thisPageId)` is that this associate the page component with a paricular tag.\n\nIt\u0027s not about \"setting a page ID value\" but rather \"declaring that this component is this page\".\n\nHow about\nusePageId -\u003e useDeclarePageId.\nuseActivePageId -\u003e usePageId\n?\n\nI can rename this in a follow up CL.",
+      "parentUuid": "65b968c6_b7e2f6f5",
       "range": {
         "startLine": 39,
         "startChar": 16,
