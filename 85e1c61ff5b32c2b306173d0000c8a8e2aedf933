@@ -22,6 +22,30 @@
       },
       "revId": "85e1c61ff5b32c2b306173d0000c8a8e2aedf933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be20b40_6ca80d22",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-01-08T12:22:37Z",
+      "side": 1,
+      "message": "The first one doesn\u0027t work but the second one is and I like it better than my implementation - it\u0027s simpler.",
+      "parentUuid": "084ef24f_f4ea7270",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 86
+      },
+      "revId": "85e1c61ff5b32c2b306173d0000c8a8e2aedf933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
