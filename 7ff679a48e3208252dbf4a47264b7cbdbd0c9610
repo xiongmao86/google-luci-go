@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1278dc55_778005b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-08T00:24:04Z",
+      "side": 1,
+      "message": "LGTM % questions",
+      "revId": "7ff679a48e3208252dbf4a47264b7cbdbd0c9610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90742ac3_0eb26758",
+        "filename": "server/auth/openid/id_token_method.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-08T00:24:04Z",
+      "side": 1,
+      "message": "Should this be a non-nil error?",
+      "revId": "7ff679a48e3208252dbf4a47264b7cbdbd0c9610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e191bae5_743e3387",
+        "filename": "server/auth/openid/id_token_method.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-08T00:24:04Z",
+      "side": 1,
+      "message": "Should this be a case-folding equality?",
+      "fixSuggestions": [
+        {
+          "fixId": "533aa4fe_534567c5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "server/auth/openid/id_token_method.go",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "\treturn strings.EqualFold(reqHost, audHost), nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7ff679a48e3208252dbf4a47264b7cbdbd0c9610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
