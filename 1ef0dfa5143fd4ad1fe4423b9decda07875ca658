@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad214247_b8cbc634",
+        "filename": "swarming/server/model/stringpairsserializer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-08T23:27:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "874d17ae_0e1fd729",
+      "range": {
+        "startLine": 40,
+        "startChar": 38,
+        "endLine": 40,
+        "endChar": 43
+      },
+      "revId": "1ef0dfa5143fd4ad1fe4423b9decda07875ca658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2385faf2_47d4f986",
@@ -71,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e11142_d5bb5a54",
+        "filename": "swarming/server/model/stringpairsserializer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-08T23:27:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef18ef13_4113608c",
+      "range": {
+        "startLine": 103,
+        "startChar": 16,
+        "endLine": 103,
+        "endChar": 17
+      },
+      "revId": "1ef0dfa5143fd4ad1fe4423b9decda07875ca658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cecb4b1_219c5d39",
@@ -84,6 +132,30 @@
       "writtenOn": "2025-01-08T22:28:16Z",
       "side": 1,
       "message": "this is not correct, order of prefixes matter",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 21
+      },
+      "revId": "1ef0dfa5143fd4ad1fe4423b9decda07875ca658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9945a563_705b551d",
+        "filename": "swarming/server/model/stringpairsserializer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-08T23:27:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cecb4b1_219c5d39",
       "range": {
         "startLine": 118,
         "startChar": 2,
@@ -117,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7d9a67_d0caa2b6",
+        "filename": "swarming/server/model/stringpairsserializer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-08T23:27:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3671dc0e_55d3b9a0",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 3
+      },
+      "revId": "1ef0dfa5143fd4ad1fe4423b9decda07875ca658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03ba0f9f_1bd3fe35",
@@ -130,6 +226,30 @@
       "writtenOn": "2025-01-08T22:28:16Z",
       "side": 1,
       "message": "nit: \"name\", \"path\" to be consistent with other keys",
+      "range": {
+        "startLine": 158,
+        "startChar": 17,
+        "endLine": 158,
+        "endChar": 21
+      },
+      "revId": "1ef0dfa5143fd4ad1fe4423b9decda07875ca658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de9ac73_9ff54a3e",
+        "filename": "swarming/server/model/stringpairsserializer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-08T23:27:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03ba0f9f_1bd3fe35",
       "range": {
         "startLine": 158,
         "startChar": 17,
@@ -163,6 +283,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "817b2eb5_d4ebb9df",
+        "filename": "swarming/server/model/stringpairsserializer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-08T23:27:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0746b504_df2164d9",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 260,
+        "endChar": 2
+      },
+      "revId": "1ef0dfa5143fd4ad1fe4423b9decda07875ca658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "048cb0cb_56af928d",
@@ -176,6 +320,30 @@
       "writtenOn": "2025-01-08T22:28:16Z",
       "side": 1,
       "message": "why this special case? it should just use the same helpers as TaskProperties, e.g. `s.writeString(\"secret_bytes\", ...)`",
+      "range": {
+        "startLine": 262,
+        "startChar": 1,
+        "endLine": 264,
+        "endChar": 2
+      },
+      "revId": "1ef0dfa5143fd4ad1fe4423b9decda07875ca658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f00b8e2_c47f0df0",
+        "filename": "swarming/server/model/stringpairsserializer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-08T23:27:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "048cb0cb_56af928d",
       "range": {
         "startLine": 262,
         "startChar": 1,
