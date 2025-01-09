@@ -25,8 +25,6 @@ import (
 	"strings"
 	"time"
 
-	"golang.org/x/oauth2"
-
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
@@ -195,15 +193,12 @@ func (m *GoogleOAuth2Method) Authenticate(ctx context.Context, r RequestMetadata
 }
 
 // GetUserCredentials implements UserCredentialsGetter.
-func (m *GoogleOAuth2Method) GetUserCredentials(ctx context.Context, r RequestMetadata) (*oauth2.Token, error) {
+func (m *GoogleOAuth2Method) GetUserCredentials(ctx context.Context, r RequestMetadata) (string, error) {
 	accessToken, err := accessTokenFromHeader(r.Header("Authorization"))
 	if err != nil {
-		return nil, err
+		return "", err
 	}
-	return &oauth2.Token{
-		AccessToken: accessToken,
-		TokenType:   "Bearer",
-	}, nil
+	return accessToken, nil
 }
 
 // accessTokenFromHeader parses Authorization header.

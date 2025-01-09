@@ -32,7 +32,7 @@ func TestGetUserCredentials(t *testing.T) {
 	ctx := context.Background()
 	m := OAuth2Method{}
 
-	call := func(hdr string) (*oauth2.Token, error) {
+	call := func(hdr string) (string, error) {
 		req := authtest.NewFakeRequestMetadata()
 		req.FakeHeader.Add("Authorization", hdr)
 		return m.GetUserCredentials(ctx, req)

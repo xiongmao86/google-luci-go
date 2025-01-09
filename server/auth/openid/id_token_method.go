@@ -77,9 +77,10 @@ type GoogleIDTokenAuthMethod struct {
 var _ interface {
 	auth.Method
 	auth.Warmable
+	auth.UserCredentialsGetter
 } = (*GoogleIDTokenAuthMethod)(nil)
 
-// AudienceMatchesHost can be used as a AudienceCheck callback.
+// AudienceMatchesHost can be used as an AudienceCheck callback.
 //
 // It verifies token's audience matches "Host" request header. Suitable for
 // environments where "Host" header can be trusted.
@@ -152,6 +153,18 @@ func (m *GoogleIDTokenAuthMethod) Authenticate(ctx context.Context, r auth.Reque
 
 	logging.Errorf(ctx, "openid: token from %s has unrecognized audience %q", user.Email, tok.Aud)
 	return nil, nil, auth.ErrBadAudience
+}
+
+var errBadAuthHeader = errors.New("oauth: bad Authorization header") //TODO: change from oauth
+
+// GetUserCredentials implements auth.UserCredentialsGetter.
+func (m *GoogleIDTokenAuthMethod) GetUserCredentials(ctx context.Context, r auth.RequestMetadata) (string, error) {
+	//TODO: this is the same logic as in oauth
+	chunks := strings.SplitN(r.Header("Authorization"), " ", 2)
+	if len(chunks) != 2 || (chunks[0] != "OAuth" && chunks[0] != "Bearer") {
+		return "", errBadAuthHeader
+	}
+	return chunks[1], nil
 }
 
 // Warmup prepares local caches. It's optional.

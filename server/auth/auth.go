@@ -209,7 +209,7 @@ type UserCredentialsGetter interface {
 	//
 	// Guaranteed to be called only after the successful authentication, so it
 	// doesn't have to recheck the validity of the token.
-	GetUserCredentials(context.Context, RequestMetadata) (*oauth2.Token, error)
+	GetUserCredentials(context.Context, RequestMetadata) (string, error)
 }
 
 // Session holds some extra information pertaining to the request.

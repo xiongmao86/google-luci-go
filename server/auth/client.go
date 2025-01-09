@@ -649,7 +649,14 @@ func makeRPCOptions(kind RPCAuthorityKind, opts []RPCOption) (*rpcOptions, error
 			return err
 		}
 		options.getRPCHeaders = func(ctx context.Context, _ *rpcOptions, _ *http.Request) (*oauth2.Token, map[string]string, error) {
-			return forwardedCreds(ctx)
+			creds, headers, err := forwardedCreds(ctx)
+			if err != nil {
+				return nil, nil, err
+			}
+			return &oauth2.Token{
+				AccessToken: creds,
+				TokenType:   "Bearer",
+			}, headers, nil
 		}
 	case AsActor:
 		options.getRPCHeaders = asActorHeaders
@@ -815,12 +822,12 @@ func asUserHeaders(ctx context.Context, opts *rpcOptions, req *http.Request) (*o
 //
 // Returns (nil, nil, nil) if the incoming call was anonymous. Returns an error
 // if the incoming call was authenticated by non-forwardable credentials.
-func forwardedCreds(ctx context.Context) (*oauth2.Token, map[string]string, error) {
+func forwardedCreds(ctx context.Context) (string, map[string]string, error) {
 	switch s := GetState(ctx); {
 	case s == nil:
-		return nil, nil, ErrNotConfigured
+		return "", nil, ErrNotConfigured
 	case s.User().Identity == identity.AnonymousIdentity:
-		return nil, nil, nil // nothing to forward if the call is anonymous
+		return "", nil, nil // nothing to forward if the call is anonymous
 	default:
 		// Grab the end user credentials (or an error) from the auth state, as
 		// put there by Authenticate(...).

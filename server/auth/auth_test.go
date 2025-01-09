@@ -22,8 +22,6 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"golang.org/x/oauth2"
-
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry/transient"
@@ -71,7 +69,7 @@ func TestAuthenticate(t *testing.T) {
 
 		tok, extra, err := GetState(c).UserCredentials()
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, tok, should.Resemble(&oauth2.Token{AccessToken: "token-abc@example.com"}))
+		assert.Loosely(t, tok, should.Equal("token-abc@example.com"))
 		assert.Loosely(t, extra, should.HaveLength(0))
 	})
 
@@ -208,7 +206,7 @@ func TestAuthenticate(t *testing.T) {
 
 			tok, extra, err := GetState(c).UserCredentials()
 			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, tok, should.Resemble(&oauth2.Token{AccessToken: "token-allowed@example.com"}))
+			assert.Loosely(t, tok, should.Equal("token-allowed@example.com"))
 			assert.Loosely(t, extra, should.Resemble(map[string]string{XLUCIProjectHeader: "test-proj"}))
 		})
 
@@ -336,12 +334,12 @@ func (m fakeAuthMethod) LogoutURL(ctx context.Context, dest string) (string, err
 	return "http://fake.logout.url/" + dest, nil
 }
 
-func (m fakeAuthMethod) GetUserCredentials(context.Context, RequestMetadata) (*oauth2.Token, error) {
+func (m fakeAuthMethod) GetUserCredentials(context.Context, RequestMetadata) (string, error) {
 	email := m.email
 	if email == "" {
 		email = "abc@example.com"
 	}
-	return &oauth2.Token{AccessToken: "token-" + email}, nil
+	return "token-" + email, nil
 }
 
 func injectTestDB(ctx context.Context, d authdb.DB) context.Context {

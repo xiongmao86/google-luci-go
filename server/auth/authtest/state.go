@@ -17,8 +17,6 @@ package authtest
 import (
 	"net"
 
-	"golang.org/x/oauth2"
-
 	"go.chromium.org/luci/auth/identity"
 
 	"go.chromium.org/luci/server/auth"
@@ -99,7 +97,7 @@ type FakeState struct {
 	// UserCredentialsOverride may be set to override UserCredentials().
 	//
 	// By default UserCredentials() returns ErrNoForwardableCreds error.
-	UserCredentialsOverride *oauth2.Token
+	UserCredentialsOverride string
 
 	// UserExtra is returned as Extra field of User() return value.
 	UserExtra any
@@ -189,9 +187,9 @@ func (s *FakeState) PeerIP() net.IP {
 }
 
 // UserCredentials is part of State interface.
-func (s *FakeState) UserCredentials() (*oauth2.Token, map[string]string, error) {
-	if s.UserCredentialsOverride != nil {
+func (s *FakeState) UserCredentials() (string, map[string]string, error) {
+	if s.UserCredentialsOverride != "" {
 		return s.UserCredentialsOverride, nil, nil
 	}
-	return nil, nil, auth.ErrNoForwardableCreds
+	return "", nil, auth.ErrNoForwardableCreds
 }

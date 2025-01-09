@@ -20,8 +20,6 @@ import (
 	"fmt"
 	"strings"
 
-	"golang.org/x/oauth2"
-
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
@@ -112,13 +110,10 @@ func isFatalOAuthErr(err error) bool {
 }
 
 // GetUserCredentials implements auth.UserCredentialsGetter.
-func (m *OAuth2Method) GetUserCredentials(ctx context.Context, r auth.RequestMetadata) (*oauth2.Token, error) {
+func (m *OAuth2Method) GetUserCredentials(ctx context.Context, r auth.RequestMetadata) (string, error) {
 	chunks := strings.SplitN(r.Header("Authorization"), " ", 2)
 	if len(chunks) != 2 || (chunks[0] != "OAuth" && chunks[0] != "Bearer") {
-		return nil, errBadAuthHeader
+		return "", errBadAuthHeader
 	}
-	return &oauth2.Token{
-		AccessToken: chunks[1],
-		TokenType:   "Bearer",
-	}, nil
+	return chunks[1], nil
 }

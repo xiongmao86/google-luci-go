@@ -19,8 +19,6 @@ import (
 	"fmt"
 	"net"
 
-	"golang.org/x/oauth2"
-
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -81,7 +79,7 @@ type State interface {
 	// are allowed to be forwarded.
 	//
 	// Includes the primary OAuth token and any extra LUCI-specific headers.
-	UserCredentials() (*oauth2.Token, map[string]string, error)
+	UserCredentials() (string, map[string]string, error)
 }
 
 type stateContextKey int
@@ -340,7 +338,7 @@ type state struct {
 
 	// For AsCredentialsForwarder. 'endUserErr' (if not nil) would be returned by
 	// GetRPCTransport when attempting to forward the credentials.
-	endUserTok          *oauth2.Token
+	endUserTok          string
 	endUserExtraHeaders map[string]string
 	endUserErr          error
 }
@@ -352,7 +350,7 @@ func (s *state) User() *User                     { return s.user }
 func (s *state) Session() Session                { return s.session }
 func (s *state) PeerIdentity() identity.Identity { return s.peerIdent }
 func (s *state) PeerIP() net.IP                  { return s.peerIP }
-func (s *state) UserCredentials() (*oauth2.Token, map[string]string, error) {
+func (s *state) UserCredentials() (string, map[string]string, error) {
 	return s.endUserTok, s.endUserExtraHeaders, s.endUserErr
 }
 
@@ -383,6 +381,6 @@ func (s backgroundState) User() *User                     { return &User{Identit
 func (s backgroundState) Session() Session                { return nil }
 func (s backgroundState) PeerIdentity() identity.Identity { return identity.AnonymousIdentity }
 func (s backgroundState) PeerIP() net.IP                  { return nil }
-func (s backgroundState) UserCredentials() (*oauth2.Token, map[string]string, error) {
-	return nil, nil, ErrNoForwardableCreds
+func (s backgroundState) UserCredentials() (string, map[string]string, error) {
+	return "", nil, ErrNoForwardableCreds
 }
