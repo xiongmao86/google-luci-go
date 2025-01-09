@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "248235d4_a6f4fdc5",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-01-09T03:49:59Z",
+      "side": 1,
+      "message": "How do we enforce variant in a single module are the same, given variant is still upload per test result?",
+      "revId": "2b3c2a2fbc42c897bb6e978515eebd799500ef4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "dd33c074_577fc81c",
