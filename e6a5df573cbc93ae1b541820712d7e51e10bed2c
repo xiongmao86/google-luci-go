@@ -34,6 +34,24 @@
       ],
       "revId": "e6a5df573cbc93ae1b541820712d7e51e10bed2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc12d47_fa6cea38",
+        "filename": "milo/ui/src/fleet/routes.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-01-09T10:54:34Z",
+      "side": 1,
+      "message": "True, removed.",
+      "parentUuid": "6841195a_ddd4e1ec",
+      "revId": "e6a5df573cbc93ae1b541820712d7e51e10bed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
