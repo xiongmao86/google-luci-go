@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "796c6fa1_306776e6",
+        "filename": "swarming/server/model/botinfoupdate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-09T22:34:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a2cc982_30a61658",
+      "range": {
+        "startLine": 357,
+        "startChar": 25,
+        "endLine": 357,
+        "endChar": 27
+      },
+      "revId": "e50548e76a3a1d309622c9fbdf9ae838a5c3856b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1518f008_c27ddcc7",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-01-09T20:17:57Z",
       "side": 1,
       "message": "There\u0027s no test case setting taskInfo. Could you add one for task update?",
+      "range": {
+        "startLine": 55,
+        "startChar": 92,
+        "endLine": 55,
+        "endChar": 119
+      },
+      "revId": "e50548e76a3a1d309622c9fbdf9ae838a5c3856b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "770c235e_2cee8d66",
+        "filename": "swarming/server/model/botinfoupdate_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-09T22:34:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1518f008_c27ddcc7",
       "range": {
         "startLine": 55,
         "startChar": 92,
