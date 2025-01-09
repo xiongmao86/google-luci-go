@@ -267,6 +267,14 @@ type BotInfo struct {
 	// In other words its the title of the task identified by BotCommon.TaskID.
 	// Empty if the bot is not executing any tasks now.
 	TaskName string `gae:"task_name,noindex"`
+
+	// LastEvent is a full ID of the last recorded event, if known.
+	//
+	// It is a string "<event_type>:<event_id>".
+	//
+	// This is used to skip recording the same event over and over if the bot
+	// retries the call.
+	LastEvent string `gae:"last_event,noindex"`
 }
 
 // BotInfoKey builds a BotInfo key given the bot ID.
@@ -427,6 +435,9 @@ type BotEvent struct {
 
 	// EventType describes what has happened.
 	EventType BotEventType `gae:"event_type,noindex"`
+
+	// EventID is the ID of this event, if known.
+	EventID string `gae:"event_id,noindex"`
 
 	// Message is an optional free form message associated with the event.
 	Message string `gae:"message,noindex"`
