@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6841195a_ddd4e1ec",
+        "filename": "milo/ui/src/fleet/routes.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-01-09T10:43:45Z",
+      "side": 1,
+      "message": "I guess this route is redundant.",
+      "fixSuggestions": [
+        {
+          "fixId": "95f7cba8_986d3353",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/routes.ts",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e6a5df573cbc93ae1b541820712d7e51e10bed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
