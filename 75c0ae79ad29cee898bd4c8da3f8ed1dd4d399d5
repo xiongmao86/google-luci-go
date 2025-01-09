@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "75c0ae79ad29cee898bd4c8da3f8ed1dd4d399d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4242cf0e_89bcb90d",
+        "filename": "swarming/server/model/stringpairsserializer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-09T23:22:21Z",
+      "side": 1,
+      "message": "I think regular \u003d\u003d should work just fine in this case (here and below). DeepEqual is needed if you want to compare some nested fields etc. But there are no nested fields in an empty struct.",
+      "range": {
+        "startLine": 170,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 2
+      },
+      "revId": "75c0ae79ad29cee898bd4c8da3f8ed1dd4d399d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
