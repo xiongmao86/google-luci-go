@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4457b2b8_2c4b0a6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-09T02:42:18Z",
+      "side": 1,
+      "message": "PTAL.\n\nThis is similar, but not identical to https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/swarming/server/bot_management.py#720\n\nThe python implementation required all fields as the time and they tried to guess if anything changes. In this implementation, the caller can explicitly say \"do not change this part of the BotInfo\" (by sending nil instead of e.g. TaskInfo).\n\nI\u0027ve also slighly changed how \"is idle\" and \"is dead\" states are set. For example, Python implementation flips the bot into \"is busy\" state if the bot just logs some stuff via bot_log event, which seems wrong.\n\nSimilarly, if the bot reports graceful shutdown, it will immidiately be considered dead. Because we don\u0027t expect to see any requests from this bot anymore. Python implementation would wait ~15min before marking the bot as dead.",
+      "revId": "e50548e76a3a1d309622c9fbdf9ae838a5c3856b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
