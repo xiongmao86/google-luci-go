@@ -16,6 +16,24 @@
       "message": "here using oauth token doesn\u0027t make sense as it\u0027s not necessarily OAuth token, but using a string loses some type safety. A good practice would be to wrap it in a Value Object, eg. \n\n```\ntype TokenVO struct {\n    Value string\n}\n```\n\nBut it causes a change in many places, so here is a question if it\u0027s fine for me to do that? @gregorynisbet@google.com @vadimsh@chromium.org",
       "revId": "3aab10e689c76642f16cdc2c73c2d8497d05e8f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd17994_d23e8c33",
+        "filename": "server/auth/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-10T22:13:52Z",
+      "side": 1,
+      "message": "Usage of *oauth.Token to represent ID tokens is unfortunately \"standard\" and \"normal\", see e.g. https://pkg.go.dev/google.golang.org/api/idtoken\n\nIf you want to make some refactoring, it might be worth instead to generalize a little bit by allowing other headers and/or token kinds:\n\n```\ntype UserCredentials struct {\n  Headers map[string]string\n  Expiry time.Time\n}\n\ntype UserCredentialsGetter interface {\n\t// GetUserCredentials extracts headers used to authenticate the request\n\t// or returns an error if it isn\u0027t possible.\n\t//\n\t// May omit expiration time if it isn\u0027t known.\n\t//\n\t// Guaranteed to be called only after the successful authentication, so it\n\t// doesn\u0027t have to recheck the validity of the token.\n\tGetUserCredentials(context.Context, RequestMetadata) (*UserCredentials, error)\n}\n\ntype State interface {\n   ...\n   \n  UserCredentials() (*UserCredentials, map[string]string, error)\n}\n\netc\n```",
+      "parentUuid": "38c9c28a_8cca9ad8",
+      "revId": "3aab10e689c76642f16cdc2c73c2d8497d05e8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
