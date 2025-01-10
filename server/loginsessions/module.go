@@ -531,11 +531,11 @@ const (
 	// Overall limit on lifetime of a session.
 	sessionExpiry = 5 * time.Minute
 	// Lifetime of a new confirmation code.
-	confirmationCodeExpiryMax = 30 * time.Second
+	confirmationCodeExpiryMax = 2 * time.Minute
 	// Minimal confirmation code expiry returned by the API.
-	confirmationCodeExpiryMin = 5 * time.Second
+	confirmationCodeExpiryMin = time.Minute
 	// If all codes are older than this, make a new code.
-	confirmationCodeExpiryRefresh = 20 * time.Second
+	confirmationCodeExpiryRefresh = time.Minute
 )
 
 type loginSessionsServer struct {
