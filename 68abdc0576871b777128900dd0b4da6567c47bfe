@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1359d029_73578a67",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-10T00:45:41Z",
+      "side": 1,
+      "message": "Good catch, thanks! Done",
+      "parentUuid": "a20d4d83_b773616e",
+      "revId": "68abdc0576871b777128900dd0b4da6567c47bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "22a1c2e5_25aa4326",
         "filename": "auth_service/impl/model/model.go",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-10T00:31:32Z",
       "side": 1,
       "message": "remove?",
+      "revId": "68abdc0576871b777128900dd0b4da6567c47bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd75b18a_856ea745",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-10T00:45:41Z",
+      "side": 1,
+      "message": "Good catch, thanks! Done",
+      "parentUuid": "22a1c2e5_25aa4326",
       "revId": "68abdc0576871b777128900dd0b4da6567c47bfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
