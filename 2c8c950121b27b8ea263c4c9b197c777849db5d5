@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb4aa8b_07af4c14",
+        "filename": "auth_service/impl/model/cutover.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-01-10T00:23:54Z",
+      "side": 1,
+      "message": "Assuming this will be handled in another cleanup CL, but just flagging because there\u0027s no TODO.",
+      "revId": "2c8c950121b27b8ea263c4c9b197c777849db5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
