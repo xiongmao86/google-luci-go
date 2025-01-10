@@ -16,7 +16,6 @@ package model
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"sync"
 	"time"
@@ -153,8 +152,7 @@ func StaleAuthorizationCronHandler(ctx context.Context) error {
 func ServiceConfigCronHandler(ctx context.Context) error {
 	historicalComment := "Updated from update-config cron"
 
-	latestRevs, err := refreshServiceConfigs(ctx)
-	if err != nil {
+	if _, err := refreshServiceConfigs(ctx); err != nil {
 		return err
 	}
 
@@ -163,28 +161,6 @@ func ServiceConfigCronHandler(ctx context.Context) error {
 	}
 
 	if err := applyAllowlistUpdate(ctx, historicalComment); err != nil {
-		return err
-	}
-
-	// Update GroupImporterConfig entity (which is not part of the AuthDB).
-	//
-	// TODO(b/302615672): Remove this once Auth Service has been fully
-	// migrated to Auth Service v2 because the GroupImporterConfig entity is
-	// redundant.
-	importsConfig, importsMeta, err := importscfg.GetWithMetadata(ctx)
-	if err != nil {
-		return err
-	}
-	if err := updateGroupImporterConfig(ctx, importsConfig, importsMeta); err != nil {
-		return err
-	}
-
-	// Update _ImportedConfigRevisions entity (which is not part of AuthDB).
-	//
-	// TODO(b/302615672): Remove this once Auth Service has been fully
-	// migrated to Auth Service v2 because the _ImportedConfigRevisions
-	// entity is redundant.
-	if err := updateImportedConfigRevisions(ctx, latestRevs); err != nil {
 		return err
 	}
 
@@ -292,70 +268,6 @@ func getImportedConfigRevisions(ctx context.Context) (*ImportedConfigRevisions, 
 	default:
 		return nil, errors.Annotate(err, "error getting ImportedConfigRevisions").Err()
 	}
-}
-
-// updateImportedConfigRevisions updates the _ImportedConfigRevisions entity
-// with the latest config revision info for configs that affect the AuthDB.
-// If there is no _ImportedConfigRevisions entity, one will be created.
-//
-// TODO(b/302615672): Remove this once Auth Service has been fully
-// migrated to Auth Service v2. In v2, the _ImportedConfigRevisions entity
-// is redundant; revision metadata for service configs is all handled by the
-// srvcfg/* packages.
-func updateImportedConfigRevisions(ctx context.Context, latestRevs map[string]*configRevisionInfo) error {
-	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-		configRevs := map[string]*configRevisionInfo{}
-
-		shouldUpdate := false
-		stored, err := getImportedConfigRevisions(ctx)
-		if err != nil && !errors.Is(err, datastore.ErrNoSuchEntity) {
-			return err
-		}
-		if stored != nil {
-			// Unmarshal the revision info.
-			if err := json.Unmarshal(stored.Revisions, &configRevs); err != nil {
-				return err
-			}
-		} else {
-			stored = &ImportedConfigRevisions{
-				Kind:   "_ImportedConfigRevisions",
-				ID:     "self",
-				Parent: RootKey(ctx),
-			}
-			shouldUpdate = true
-		}
-
-		for path, latestRev := range latestRevs {
-			if !authDBConfigPaths.Has(path) {
-				// Skip since this config doesn't affect the AuthDB.
-				continue
-			}
-
-			storedRev, ok := configRevs[path]
-			if !ok || !(*storedRev == *latestRev) {
-				configRevs[path] = latestRev
-				shouldUpdate = true
-			}
-		}
-
-		if !shouldUpdate {
-			// Already up to date.
-			return nil
-		}
-
-		var jsonErr error
-		stored.Revisions, jsonErr = json.Marshal(configRevs)
-		if jsonErr != nil {
-			return errors.Annotate(jsonErr, "error marshaling ImportedConfigRevisions").Err()
-		}
-
-		return datastore.Put(ctx, stored)
-	}, nil)
-	if err != nil {
-		return errors.Annotate(err, "error updating ImportedConfigRevisions").Err()
-	}
-
-	return nil
 }
 
 // applyAllowlistUpdate applies the current ip_allowlist.cfg to all
