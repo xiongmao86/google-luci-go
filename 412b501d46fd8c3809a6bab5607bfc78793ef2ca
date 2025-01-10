@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b8744f_56ebd82c",
+        "filename": "server/loginsessions/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-10T01:32:24Z",
+      "side": 1,
+      "message": "As far as I can tell looking at the code, having it 1 min may potentially cause some flakiness: if the current code expires in 1min1s (and thus no new code is generated), but the check for that takes 2s, then by the time \"expiryDuration \u003c confirmationCodeExpiryMin\" check is made, the expiry would be \"59s\" already and the method will return Internal error.\n\nPlease keep it as is or at a significantly lower value than confirmationCodeExpiryRefresh.",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 536,
+        "endChar": 40
+      },
+      "revId": "412b501d46fd8c3809a6bab5607bfc78793ef2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
