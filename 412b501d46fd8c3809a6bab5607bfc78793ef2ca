@@ -46,6 +46,30 @@
       },
       "revId": "412b501d46fd8c3809a6bab5607bfc78793ef2ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82a7641c_8f6ace8d",
+        "filename": "server/loginsessions/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-10T01:44:05Z",
+      "side": 1,
+      "message": "The test likely mocks passage of time. You can adjust timing in the test.",
+      "parentUuid": "c5c4db1b_f3fb966f",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 536,
+        "endChar": 40
+      },
+      "revId": "412b501d46fd8c3809a6bab5607bfc78793ef2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
