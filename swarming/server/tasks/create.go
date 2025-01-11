@@ -16,16 +16,19 @@ package tasks
 
 import (
 	"context"
+	"time"
 
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
+	"github.com/google/uuid"
 
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/swarming/server/model"
 )
+
+// TaskRequestKeyGenerator defines a function to generate TaskRequest keys.
+type TaskRequestKeyGenerator func(ctx context.Context) *datastore.Key
 
 // Creation contains information to create a new task.
 type Creation struct {
@@ -37,27 +40,131 @@ type Creation struct {
 
 	// SecretBytes is the SecretBytes entity.
 	SecretBytes *model.SecretBytes
+
+	// BuildTask is the BuildTask entity.
+	BuildTask *model.BuildTask
+
+	// ServerVersion is the version of the executing binary.
+	ServerVersion string
+
+	// NewTaskRequestKey is the function to generate Request's Key.
+	//
+	// Usually it's model.TaskRequestKey.
+	NewTaskRequestKey TaskRequestKeyGenerator
 }
 
 // Run creates and stores all the entities to create a new task.
 //
-// Returns a grpc error if there's an issue.
-func (s *Creation) Run(ctx context.Context) (*model.TaskResultSummary, error) {
-	if s.RequestID != "" {
-		tri := &model.TaskRequestID{
-			Key: model.TaskRequestIDKey(ctx, s.RequestID),
-		}
-		switch err := datastore.Get(ctx, tri); {
-		case err == nil:
-			trs, subErr := model.TaskResultSummaryFromID(ctx, tri.TaskID)
-			if subErr != nil {
-				logging.Errorf(ctx, "Error fetching the task recorded for request ID %s: %s", s.RequestID, subErr)
-				return nil, status.Errorf(codes.Internal, "datastore error fetching the task")
-			}
-			return trs, nil
-		case !errors.Is(err, datastore.ErrNoSuchEntity):
-			return nil, status.Errorf(codes.Internal, "datastore error fetching the task")
-		}
+// The number of entities created is ~5: TaskRequest, TaskToRunShard and
+// TaskResultSummary and (optionally) SecretBytes and BuildTask. They are in
+// single entity group and saved in a single transaction.
+func (c *Creation) Run(ctx context.Context) (*model.TaskResultSummary, error) {
+	trs, err := c.dedupByRequestID(ctx)
+	if err != nil {
+		return nil, err
 	}
-	return nil, status.Errorf(codes.Unimplemented, "not implemented yet")
+	if trs != nil {
+		return trs, nil
+	}
+
+	// Populate TaskResultSummary and entity keys.
+	c.Request.Key = c.NewTaskRequestKey(ctx)
+	c.Request.TxnUUID = uuid.New().String()
+	now := clock.Now(ctx)
+	trs = model.NewTaskResultSummary(ctx, c.Request, c.ServerVersion, now)
+	if c.SecretBytes != nil {
+		c.SecretBytes.Key = model.SecretBytesKey(ctx, c.Request.Key)
+	}
+	if c.BuildTask != nil {
+		c.BuildTask.Key = model.BuildTaskKey(ctx, c.Request.Key)
+	}
+
+	// TODO(b/355013435): Dedup by properties hash.
+	// TODO(b/355013250): Create ResultDB invocation.
+	// TODO(b/355013251): Create TaskToRun.
+
+	err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+		// Recheck TaskRequestID in transaction in case it has just been
+		// created after previous check.
+		dupTrs, err := c.dedupByRequestID(ctx)
+		if err != nil {
+			return err
+		}
+		if dupTrs != nil {
+			trs = dupTrs
+			return nil
+		}
+
+		//	Check ID collision.
+		currentTaskID := model.RequestKeyToTaskID(c.Request.Key, model.AsRequest)
+		existing := &model.TaskRequest{
+			Key: c.Request.Key,
+		}
+		switch err = datastore.Get(ctx, existing); {
+		case err == nil:
+			if existing.TxnUUID == c.Request.TxnUUID {
+				// Entities have been saved, nothing left to do.
+				return nil
+			}
+			// ID collision encountered, should be rare.
+			return errors.New("task already exists")
+		case !errors.Is(err, datastore.ErrNoSuchEntity):
+			return err
+		}
+
+		toPut := []any{
+			c.Request,
+			trs,
+		}
+		if c.SecretBytes != nil {
+			toPut = append(toPut, c.SecretBytes)
+		}
+		if c.BuildTask != nil {
+			toPut = append(toPut, c.BuildTask)
+		}
+
+		// c.RequestID is being used the first time, create a new
+		// TaskRequestID entity for it.
+		if c.RequestID != "" {
+			tri := &model.TaskRequestID{
+				Key:      model.TaskRequestIDKey(ctx, c.RequestID),
+				TaskID:   currentTaskID,
+				ExpireAt: now.Add(time.Hour * 24 * 7),
+			}
+			toPut = append(toPut, tri)
+		}
+
+		// TODO(b/355013251): submit to RBE
+		// TODO(b/355013510): handle BuildTask
+		// TODO(b/355012874): Pubsub notification
+
+		return datastore.Put(ctx, toPut...)
+	}, nil)
+	if err != nil {
+		return nil, errors.Annotate(err, "error saving the task").Err()
+	}
+
+	// TODO(b/355013251): report metrics
+	return trs, nil
+}
+
+func (c *Creation) dedupByRequestID(ctx context.Context) (*model.TaskResultSummary, error) {
+	if c.RequestID == "" {
+		return nil, nil
+	}
+	tri := &model.TaskRequestID{
+		Key: model.TaskRequestIDKey(ctx, c.RequestID),
+	}
+	switch err := datastore.Get(ctx, tri); {
+	case err == nil:
+		trs, subErr := model.TaskResultSummaryFromID(ctx, tri.TaskID)
+		if subErr != nil {
+			return nil, errors.Annotate(subErr, "failed to get TaskResultSummary for request id %s", c.RequestID).Err()
+		}
+		return trs, nil
+	case !errors.Is(err, datastore.ErrNoSuchEntity):
+		return nil, errors.Annotate(err, "failed to get TaskRequestID for request id %s", c.RequestID).Err()
+	default:
+		return nil, nil
+	}
 }
