@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e690436_4f680679",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-01-12T21:57:12Z",
+      "side": 0,
+      "message": "🎉",
+      "revId": "2112c871c1d1c8e62d9880e268e16b08d5675405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
