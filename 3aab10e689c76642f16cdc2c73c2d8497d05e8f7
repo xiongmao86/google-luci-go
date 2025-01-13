@@ -70,6 +70,24 @@
       "parentUuid": "3cb2fbc2_7c6c7b9c",
       "revId": "3aab10e689c76642f16cdc2c73c2d8497d05e8f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bebff9e0_8b19ee4e",
+        "filename": "server/auth/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-01-13T12:27:50Z",
+      "side": 1,
+      "message": "but let me know if it reads better and I\u0027ll change it",
+      "parentUuid": "dda6f92b_10268610",
+      "revId": "3aab10e689c76642f16cdc2c73c2d8497d05e8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
