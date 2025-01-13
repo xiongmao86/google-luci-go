@@ -16,14 +16,18 @@ package tasks
 
 import (
 	"context"
+	"encoding/hex"
 	"time"
 
 	"github.com/google/uuid"
 
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 
+	"go.chromium.org/luci/swarming/server/cfg"
 	"go.chromium.org/luci/swarming/server/model"
 )
 
@@ -46,6 +50,9 @@ type Creation struct {
 
 	// ServerVersion is the version of the executing binary.
 	ServerVersion string
+
+	// Config is a snapshot of the server configuration.
+	Config *cfg.Config
 
 	// NewTaskRequestKey is the function to generate Request's Key.
 	//
@@ -71,6 +78,7 @@ func (c *Creation) Run(ctx context.Context) (*model.TaskResultSummary, error) {
 
 	// Populate TaskResultSummary and entity keys.
 	c.Request.Key = c.NewTaskRequestKey(ctx)
+	taskID := model.RequestKeyToTaskID(c.Request.Key, model.AsRequest)
 	c.Request.TxnUUID = uuid.New().String()
 	now := clock.Now(ctx)
 	trs = model.NewTaskResultSummary(ctx, c.Request, c.ServerVersion, now)
@@ -81,7 +89,44 @@ func (c *Creation) Run(ctx context.Context) (*model.TaskResultSummary, error) {
 		c.BuildTask.Key = model.BuildTaskKey(ctx, c.Request.Key)
 	}
 
-	// TODO(b/355013435): Dedup by properties hash.
+	// Precalculate all property hashes in advance. That way even if we end up
+	// using e.g. first task slice, all hashes will still be populated (for BQ
+	// export).
+	for i := range len(c.Request.TaskSlices) {
+		s := &c.Request.TaskSlices[i]
+		if err := s.PrecalculatePropertiesHash(c.SecretBytes); err != nil {
+			return nil, errors.Annotate(err, "error calculating properties hash for slice %d", i).Err()
+		}
+	}
+
+	// Dedup by properties hashes.
+	var dupResult *model.TaskResultSummary
+	for i, s := range c.Request.TaskSlices {
+		if !s.Properties.Idempotent {
+			continue
+		}
+		dupResult, err = c.findDuplicateTask(ctx, s.PropertiesHash)
+		if err != nil {
+			return nil, err
+		}
+		if dupResult != nil {
+			c.copyDuplicateTask(ctx, trs, dupResult, i)
+			// There's not much to do as the task will not run, previous
+			// results are returned. We still need to store the TaskRequest
+			// and TaskResultSummary.
+			// Since the task is never scheduled, TaskToRunShard is not stored.
+			// Since the has_secret_bytes/has_build_task property is already set
+			// for UI purposes, and the task itself will never run, we skip
+			// storing the SecretBytes/BuildTask, as they would never be read
+			// and will just consume space in the datastore (and the task we
+			// deduplicate with will have them stored anyway, if we really want
+			// to get them again).
+			c.SecretBytes = nil
+			c.BuildTask = nil
+			break
+		}
+	}
+
 	// TODO(b/355013250): Create ResultDB invocation.
 	// TODO(b/355013251): Create TaskToRun.
 
@@ -129,7 +174,7 @@ func (c *Creation) Run(ctx context.Context) (*model.TaskResultSummary, error) {
 		if c.RequestID != "" {
 			tri := &model.TaskRequestID{
 				Key:      model.TaskRequestIDKey(ctx, c.RequestID),
-				TaskID:   model.RequestKeyToTaskID(c.Request.Key, model.AsRequest),
+				TaskID:   taskID,
 				ExpireAt: now.Add(time.Hour * 24 * 7),
 			}
 			toPut = append(toPut, tri)
@@ -143,6 +188,10 @@ func (c *Creation) Run(ctx context.Context) (*model.TaskResultSummary, error) {
 	}, nil)
 	if err != nil {
 		return nil, errors.Annotate(err, "error saving the task").Err()
+	}
+
+	if dupResult != nil {
+		logging.Infof(ctx, "New request %s reusing %s", taskID, model.RequestKeyToTaskID(dupResult.TaskRequestKey(), model.AsRequest))
 	}
 
 	// TODO(b/355013251): report metrics
@@ -168,4 +217,86 @@ func (c *Creation) dedupByRequestID(ctx context.Context) (*model.TaskResultSumma
 	default:
 		return nil, nil
 	}
+}
+
+// findDuplicateTask finds a previously run task that can be reused.
+//
+// See TaskResultSummary.PropertiesHash on what tasks are reusable.
+func (c *Creation) findDuplicateTask(ctx context.Context, propertiesHash []byte) (*model.TaskResultSummary, error) {
+	logging.Infof(ctx, "Look for duplicate task with properties_hash %s", hex.EncodeToString(propertiesHash[:]))
+	var results []*model.TaskResultSummary
+	q := model.TaskResultSummaryQuery().
+		Eq("properties_hash", propertiesHash).
+		Order("__key__").
+		Limit(1)
+	if err := datastore.GetAll(ctx, q, &results); err != nil {
+		return nil, err
+	}
+	if len(results) == 0 {
+		return nil, nil
+	}
+
+	res := results[0]
+	taskReusableFor := time.Duration(c.Config.Settings().GetReusableTaskAgeSecs()) * time.Second
+	if res.Created.Before(clock.Now(ctx).Add(-taskReusableFor)) {
+		logging.Infof(ctx,
+			"Found duplicate task %s is older than %s, skipping",
+			model.RequestKeyToTaskID(res.TaskRequestKey(), model.AsRunResult), taskReusableFor)
+		return nil, nil
+	}
+	return res, nil
+}
+
+// copyDuplicateTask copies the selected attributes of entity dup into new.
+func (c *Creation) copyDuplicateTask(ctx context.Context, new, dup *model.TaskResultSummary, curSlice int) {
+	// Copy from dup.
+	new.State = dup.State
+	new.BotVersion = dup.BotVersion
+	new.BotDimensions = dup.BotDimensions
+	new.BotIdleSince = dup.BotIdleSince
+	new.BotLogsCloudProject = dup.BotLogsCloudProject
+	new.Started = dup.Started
+	new.ExitCode = dup.ExitCode
+	new.Completed = dup.Completed
+	new.ExitCode = dup.ExitCode
+	new.StdoutChunks = dup.StdoutChunks
+	new.CASOutputRoot = dup.CASOutputRoot
+	new.CIPDPins = dup.CIPDPins
+	new.ResultDBInfo = dup.ResultDBInfo
+	new.BotID = dup.BotID
+	new.RequestPriority = dup.RequestPriority
+	new.RequestRealm = dup.RequestRealm
+	new.RequestAuthenticated = dup.RequestAuthenticated
+	new.RequestPool = dup.RequestPool
+	new.RequestBotID = dup.RequestBotID
+	new.BotDimensions = dup.BotDimensions
+
+	// Other updates to make.
+	new.CurrentTaskSlice = int64(curSlice)
+	new.DedupedFrom = model.RequestKeyToTaskID(dup.TaskRequestKey(), model.AsRunResult)
+	new.TryNumber = datastore.NewIndexedNullable(int64(0))
+	new.CostSavedUSD = dup.CostUSD
+
+	serverVersions := stringset.NewFromSlice(dup.ServerVersions...)
+	serverVersions.Add(c.ServerVersion)
+	new.ServerVersions = serverVersions.ToSlice()
+
+	// Below fields needs to remain unchange.
+	// Key
+	// Created
+	// Modified
+	// Tags
+	// RequestName
+	// RequestUser
+
+	// Below fields don't need to change since dup is a succeeded task.
+	// Abandoned
+	// Failure
+	// InternalFailure
+	// MissingCIPD
+	// MissingCAS
+	// ExpirationDelay
+
+	// new is a duplication of dup, so its PropertiesHash should remain empty.
+	// PropertiesHash
 }
