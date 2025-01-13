@@ -260,7 +260,7 @@ func TestGetUserCredentials(t *testing.T) {
 	ctx := context.Background()
 	m := GoogleOAuth2Method{}
 
-	call := func(hdr string) (*oauth2.Token, error) {
+	call := func(hdr string) (string, error) {
 		req := makeRequest()
 		req.FakeHeader.Set("Authorization", hdr)
 		return m.GetUserCredentials(ctx, req)
@@ -269,10 +269,7 @@ func TestGetUserCredentials(t *testing.T) {
 	ftt.Run("Works", t, func(t *ftt.Test) {
 		tok, err := call("Bearer abc.def")
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, tok, should.Resemble(&oauth2.Token{
-			AccessToken: "abc.def",
-			TokenType:   "Bearer",
-		}))
+		assert.Loosely(t, tok, should.Resemble("abc.def"))
 	})
 
 	ftt.Run("Normalizes header", t, func(t *ftt.Test) {

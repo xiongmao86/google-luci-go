@@ -288,11 +288,8 @@ func TestGetRPCTransport(t *testing.T) {
 
 		t.Run("in AsCredentialsForwarder mode, non-anonymous", func(t *ftt.Test) {
 			ctx := WithState(ctx, &state{
-				user: &User{Identity: "user:a@example.com"},
-				endUserTok: &oauth2.Token{
-					TokenType:   "Bearer",
-					AccessToken: "abc.def",
-				},
+				user:                &User{Identity: "user:a@example.com"},
+				endUserTok:          "abc.def",
 				endUserExtraHeaders: map[string]string{"X-Extra": "val"},
 			})
 
