@@ -131,6 +131,7 @@ func (srv *TasksServer) NewTask(ctx context.Context, req *apipb.NewTaskRequest) 
 		SecretBytes:       ents.secretBytes,
 		ServerVersion:     srv.ServerVersion,
 		NewTaskRequestKey: model.NewTaskRequestKey,
+		Config:            state.Config,
 	}
 
 	trs, err := creation.Run(ctx)
