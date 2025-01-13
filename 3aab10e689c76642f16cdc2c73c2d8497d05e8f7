@@ -52,6 +52,24 @@
       "parentUuid": "9fd17994_d23e8c33",
       "revId": "3aab10e689c76642f16cdc2c73c2d8497d05e8f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda6f92b_10268610",
+        "filename": "server/auth/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-01-13T12:20:34Z",
+      "side": 1,
+      "message": "and about the usage of *oauth.Token here - I\u0027m not sure it would be appropriate here, since we are not concerned about anything except for the plain string token, IMO it would be confusing to use the whole oauth.Token object with only the token filled",
+      "parentUuid": "3cb2fbc2_7c6c7b9c",
+      "revId": "3aab10e689c76642f16cdc2c73c2d8497d05e8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
