@@ -34,6 +34,24 @@
       "parentUuid": "38c9c28a_8cca9ad8",
       "revId": "3aab10e689c76642f16cdc2c73c2d8497d05e8f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cb2fbc2_7c6c7b9c",
+        "filename": "server/auth/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-01-13T11:53:31Z",
+      "side": 1,
+      "message": "I think I\u0027m missing something, the GetUserCredentials currently only extracts the token itself. What would be the purpose of it to deal with headers and expiry time?",
+      "parentUuid": "9fd17994_d23e8c33",
+      "revId": "3aab10e689c76642f16cdc2c73c2d8497d05e8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
