@@ -194,6 +194,24 @@
       "parentUuid": "5f6aa54b_c35e859d",
       "revId": "2b3c2a2fbc42c897bb6e978515eebd799500ef4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1488db8_574aaec7",
+        "filename": "resultdb/proto/v1/scheme.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 3319799
+      },
+      "writtenOn": "2025-01-13T18:35:24Z",
+      "side": 1,
+      "message": "Thank you! I wasn\u0027t actually familiar with AIP since I haven\u0027t done much work on public facing APIs.",
+      "parentUuid": "b324a74c_7d6f5351",
+      "revId": "2b3c2a2fbc42c897bb6e978515eebd799500ef4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
