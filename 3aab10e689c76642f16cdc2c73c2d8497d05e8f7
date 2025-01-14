@@ -88,6 +88,24 @@
       "parentUuid": "dda6f92b_10268610",
       "revId": "3aab10e689c76642f16cdc2c73c2d8497d05e8f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "586f4d86_340344cb",
+        "filename": "server/auth/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-14T00:22:09Z",
+      "side": 1,
+      "message": "I proposed this as a response to `plain \"string\" type looks cryptic` concern. To make it look less cryptic, we can add a small abstraction called \"UserCredentials\" (more like \"User forwardable credentials\").\n\nSince we are already extending this interface from working with ONLY OAuth tokens to working with both OAuth and ID tokens, I also propose to extend this new abstraction a little bit further to make it work with any sorts of forwardable headers (thus proposal to have map[string]string inside UserCredentials). That way if some other auth method uses a header other than \"Authorization\", this will still work (we have such auth mechanisms already, e.g. using \"X-Gerrit-Auth\" header).\n\nAlso, being forwardable bearer tokens, these credentials naturally have expiry time. Thus \"Expiry\" field. Though nothing is using this field right now. Its fine to exclude it and add when necessary.\n\nOr just leave *oauth2.Token there as is. It looks less cryptic than \"string\" (and as I said, using it to represent ID tokens is common).",
+      "parentUuid": "bebff9e0_8b19ee4e",
+      "revId": "3aab10e689c76642f16cdc2c73c2d8497d05e8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
