@@ -219,3 +219,52 @@ func (srv *Server) CheckLegacyMembership(ctx *router.Context) error {
 
 	return nil
 }
+
+func (srv *Server) GetGroupPermissions(ctx context.Context, request *rpcpb.GetGroupPermissionsRequest) (*rpcpb.GroupPermissions, error) {
+	if request.Group == "" {
+		return nil, status.Errorf(codes.InvalidArgument, "Empty group name")
+	}
+
+	realms, err := model.GetRealms(ctx)
+	if err != nil {
+		return nil, err
+	}
+	// IDs of permissions that this group has.
+	//res := make(map[string][]string)
+	var realmPermissions []*rpcpb.RealmPermission
+
+	for _, realm := range realms.Realms {
+		permIndex := []uint32{}
+		bindings := realm.Bindings
+		for _, binding := range bindings {
+			principals := binding.Principals
+			for _, principal := range principals {
+				if principal == request.Group {
+					permIndex = append(permIndex, binding.Permissions...)
+					break
+				}
+			}
+		}
+		permissionNames := []string{}
+		permissions := realms.Permissions
+		for _, index := range permIndex {
+			permissionNames = append(permissionNames, permissions[index].Name)
+		}
+		//res[realm.Name] = permissionNames
+		realmPermissions = append(realmPermissions, &rpcpb.RealmPermission{
+			Name:        realm.Name,
+			Permissions: permissionNames,
+		})
+	}
+	//realmPermissions := make([]*rpcpb.RealmPermission, len(res))
+	//for realm, permissions := range res {
+	//	realmPermissions = append(realmPermissions, &rpcpb.RealmPermission{
+	//		Name:        realm,
+	//		Permissions: permissions,
+	//	})
+	//}
+
+	return &rpcpb.GroupPermissions{
+		RealmPermissions: realmPermissions,
+	}, nil
+}

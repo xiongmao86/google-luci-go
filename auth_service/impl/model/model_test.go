@@ -2319,3 +2319,77 @@ func TestValidateAdminGroup(t *testing.T) {
 		})
 	})
 }
+
+func TestGetRealms(t *testing.T) {
+	t.Parallel()
+	ftt.Run("Returns realms object", t, func(t *ftt.Test) {
+		var err error
+		ctx := memory.Use(context.Background())
+		const testAuthDBRev = 12345
+
+		realmsGlobals := testAuthRealmsGlobals(ctx)
+		perms := makeTestPermissions("luci.dev.p1", "luci.dev.p2")
+		realmsGlobals.PermissionsList = &permissions.PermissionsList{
+			Permissions: perms,
+		}
+		projectRealms1 := testAuthProjectRealms(ctx, "project-1")
+
+		projectRealms1.Realms, err = ToStorableRealms(&protocol.Realms{
+			Permissions: makeTestPermissions("luci.dev.p2"),
+			Conditions:  makeTestConditions("a", "c"),
+			Realms: []*protocol.Realm{
+				{
+					Name: "project-1:@root",
+					Bindings: []*protocol.Binding{
+						{
+							Permissions: []uint32{0},
+							Conditions:  []uint32{0, 1},
+							Principals:  []string{"group:group-1"},
+						},
+					},
+				},
+			},
+		})
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(
+			t, datastore.Put(ctx, testAuthReplicationState(ctx, testAuthDBRev),
+				testAuthGlobalConfig(ctx),
+				testAuthGroup(ctx, "group-2"),
+				testAuthGroup(ctx, "group-1"),
+				testIPAllowlist(ctx, "ip-allowlist-2", nil),
+				testIPAllowlist(ctx, "ip-allowlist-1", nil),
+				realmsGlobals, projectRealms1), should.BeNil)
+
+		snap, err := TakeSnapshot(ctx)
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, snap, should.Match(&Snapshot{
+			ReplicationState: testAuthReplicationState(ctx, 12345),
+			GlobalConfig:     testAuthGlobalConfig(ctx),
+			Groups: []*AuthGroup{
+				testAuthGroup(ctx, "group-1"),
+				testAuthGroup(ctx, "group-2"),
+			},
+			IPAllowlists: []*AuthIPAllowlist{
+				testIPAllowlist(ctx, "ip-allowlist-1", nil),
+				testIPAllowlist(ctx, "ip-allowlist-2", nil),
+			},
+			RealmsGlobals: realmsGlobals,
+			ProjectRealms: []*AuthProjectRealms{
+				projectRealms1,
+			},
+		}))
+		authDBSnapshotLatest := &AuthDBSnapshotLatest{
+			Kind:         "AuthDBSnapshotLatest",
+			ID:           "latest",
+			AuthDBRev:    testAuthDBRev,
+			AuthDBSha256: "test-sha-256",
+			ModifiedTS:   testModifiedTS,
+		}
+		err = datastore.Put(ctx, authDBSnapshotLatest)
+
+		//actual, err := GetRealms(ctx)
+		//assert.Loosely(t, err, should.BeNil)
+		//assert.Loosely(t, actual, should.Match(realmsGlobals))
+	})
+
+}
