@@ -124,6 +124,24 @@
       "parentUuid": "586f4d86_340344cb",
       "revId": "3aab10e689c76642f16cdc2c73c2d8497d05e8f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6a03975_46f90824",
+        "filename": "server/auth/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-01-14T16:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f822975f_5a2fe79d",
+      "revId": "3aab10e689c76642f16cdc2c73c2d8497d05e8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

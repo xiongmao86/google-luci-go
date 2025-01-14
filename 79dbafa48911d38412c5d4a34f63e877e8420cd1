@@ -22,6 +22,30 @@
       },
       "revId": "79dbafa48911d38412c5d4a34f63e877e8420cd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7f3b0f_66c48702",
+        "filename": "server/auth/openid/id_token_method.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-01-14T16:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33def02d_9fc65eda",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 2
+      },
+      "revId": "79dbafa48911d38412c5d4a34f63e877e8420cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
