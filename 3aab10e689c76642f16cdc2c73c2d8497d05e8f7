@@ -106,6 +106,24 @@
       "parentUuid": "bebff9e0_8b19ee4e",
       "revId": "3aab10e689c76642f16cdc2c73c2d8497d05e8f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f822975f_5a2fe79d",
+        "filename": "server/auth/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-01-14T12:37:42Z",
+      "side": 1,
+      "message": "I understand. I guess since the token and headers are close together it would make sense, BUT currently the headers extraction is done on the upper level generic for any `auth.Method`. The code for it is located in `auth.go` with methods `checkDelegationToken` and `checkProjectHeader`. If we wanted to have `UserCredentialsGetter` to return the headers we would need to move it to the lower level. After some investigation it seems we could move it to the oauth method. I\u0027m not a fan of doing such refactor in this task, but let me know what you think\n\nre expiry - exactly, I don\u0027t think we would be using the expiry time in the forwarding logic, I think it should only grab the token as is\n\nre using `*oauth2.Token` - the thing I\u0027m really concerned about here is that without properly creating this object with all its fields it is an incomplete one and may lead to bugs. A common scenario would be that later someone sees this token and uses it to check for expiry, even though expiry has not been properly assigned and that is by design. But I think I still like this one the most, so I\u0027ll proceed with it",
+      "parentUuid": "586f4d86_340344cb",
+      "revId": "3aab10e689c76642f16cdc2c73c2d8497d05e8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
