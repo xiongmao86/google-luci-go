@@ -19,11 +19,10 @@ import (
 	"fmt"
 	"net"
 
-	"golang.org/x/oauth2"
-
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"golang.org/x/oauth2"
 
 	"go.chromium.org/luci/server/auth/authdb"
 	"go.chromium.org/luci/server/auth/realms"

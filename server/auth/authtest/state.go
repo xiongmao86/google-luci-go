@@ -17,9 +17,8 @@ package authtest
 import (
 	"net"
 
-	"golang.org/x/oauth2"
-
 	"go.chromium.org/luci/auth/identity"
+	"golang.org/x/oauth2"
 
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authdb"
