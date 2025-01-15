@@ -25,6 +25,20 @@ service AuthDB {
   // GetSnapshot serves the deflated AuthDB proto
   // message with snapshot of all groups.
   rpc GetSnapshot(GetSnapshotRequest) returns (Snapshot);
+  rpc GetGroupPermissions(GetGroupPermissionsRequest) returns (GroupPermissions);
+}
+
+message GetGroupPermissionsRequest {
+  string group = 1;
+}
+
+message GroupPermissions {
+  repeated RealmPermission realmPermissions = 1;
+}
+
+message RealmPermission {
+  string name = 1;
+  repeated string permissions = 2;
 }
 
 // GetSnapshotRequest is passed to GetSnapshot rpc.
