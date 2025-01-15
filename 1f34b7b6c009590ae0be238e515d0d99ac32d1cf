@@ -86,6 +86,24 @@
       "parentUuid": "57ce010a_a87a3c24",
       "revId": "1f34b7b6c009590ae0be238e515d0d99ac32d1cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94eade16_51ced43b",
+        "filename": "swarming/server/validate/validate_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-15T23:31:58Z",
+      "side": 1,
+      "message": "I see. That is somewhat misleading to a casual observer but I guess it\u0027s fine. Consider putting part of the regex on line 490.",
+      "parentUuid": "e11ea5aa_c55d2e75",
+      "revId": "1f34b7b6c009590ae0be238e515d0d99ac32d1cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
