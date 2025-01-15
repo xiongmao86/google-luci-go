@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f84c1ab_979e9d8b",
+        "filename": "swarming/server/botstate/botstate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-15T23:59:53Z",
+      "side": 1,
+      "message": "this is basically python\u0027s `bool(state.get(\"quarantined\"))` :-/\n\nThere\u0027s no type checking for what \"quarantined\" can be and bot hooks can set it to any random crap like `True` or `\"some string\"` or `0`.",
+      "range": {
+        "startLine": 182,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 33
+      },
+      "revId": "b9ae11d1c0919d9ab284a0cd29d965af91c94b5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
