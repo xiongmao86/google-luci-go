@@ -17,6 +17,8 @@ package rbe
 import (
 	"context"
 	"fmt"
+	"strings"
+	"time"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
@@ -488,4 +490,63 @@ func EnqueueCancel(ctx context.Context, tr *model.TaskRequest, ttr *model.TaskTo
 			},
 		},
 	})
+}
+
+// EnqueueNew enqueues a `rbe-enqueue` task to create RBE reservation for
+// a task.
+func EnqueueNew(ctx context.Context, tr *model.TaskRequest, ttr *model.TaskToRun) error {
+	taskID := model.RequestKeyToTaskID(tr.Key, model.AsRequest)
+	sliceIndex := ttr.TaskSliceIndex()
+	s := tr.TaskSlices[sliceIndex]
+	dims := s.Properties.Dimensions
+	var botID string
+	botIDs := dims["id"]
+	if len(botIDs) > 0 {
+		botID = botIDs[0]
+	}
+
+	// Add extra 30 seconds to compensate for bot's own overhead.
+	timeout := s.Properties.ExecutionTimeoutSecs + s.Properties.GracePeriodSecs + 30
+
+	logging.Infof(ctx, "RBE: enqueuing task to launch %s", ttr.RBEReservation)
+	return tq.AddTask(ctx, &tq.Task{
+		Title: fmt.Sprintf("%s-%d", taskID, sliceIndex),
+		Payload: &internalspb.EnqueueRBETask{
+			Payload: &internalspb.TaskPayload{
+				ReservationId:  ttr.RBEReservation,
+				TaskId:         taskID,
+				SliceIndex:     int32(sliceIndex),
+				TaskToRunShard: ttr.ShardIndex(),
+				TaskToRunId:    ttr.Key.IntID(),
+				DebugInfo: &internalspb.TaskPayload_DebugInfo{
+					Created:  timestamppb.New(clock.Now(ctx)),
+					TaskName: tr.Name,
+				},
+			},
+			RbeInstance:         tr.RBEInstance,
+			Expiry:              timestamppb.New(ttr.Expiration.Get()),
+			RequestedBotId:      botID,
+			Constraints:         dimsToConstraints(dims),
+			Priority:            int32(tr.Priority),
+			SchedulingAlgorithm: tr.SchedulingAlgorithm,
+			ExecutionTimeout:    durationpb.New(time.Duration(timeout) * time.Second),
+		},
+	})
+}
+
+func dimsToConstraints(dims model.TaskDimensions) []*internalspb.EnqueueRBETask_Constraint {
+	var constraints []*internalspb.EnqueueRBETask_Constraint
+	for key, values := range dims {
+		if key == "id" {
+			continue
+		}
+		for _, v := range values {
+			constraints = append(constraints, &internalspb.EnqueueRBETask_Constraint{
+				Key:           key,
+				AllowedValues: strings.Split(v, "|"),
+			})
+		}
+
+	}
+	return constraints
 }

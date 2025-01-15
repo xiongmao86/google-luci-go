@@ -48,12 +48,8 @@ func TestTaskToRuns(t *testing.T) {
 
 		buildToRuns := func(taskReq *TaskRequest) []*TaskToRun {
 			res := make([]*TaskToRun, len(taskReq.TaskSlices))
-			for i, slice := range taskReq.TaskSlices {
-				key, _ := TaskRequestToToRunKey(ctx, taskReq, i)
-				res[i] = &TaskToRun{
-					Key:        key,
-					Dimensions: slice.Properties.Dimensions,
-				}
+			for i := range len(taskReq.TaskSlices) {
+				res[i], _ = NewTaskToRun(ctx, taskReq, i)
 			}
 			return res
 		}
@@ -79,6 +75,18 @@ func TestTaskToRuns(t *testing.T) {
 			assert.Loosely(t, toRuns[0].ClaimID.Get(), should.Equal(claimID))
 			assert.Loosely(t, toRuns[0].Expiration.Get().IsZero(), should.BeTrue)
 			assert.Loosely(t, toRuns[0].QueueNumber.Get(), should.BeZero)
+		})
+
+		t.Run("TaskSliceIndex", func(t *ftt.Test) {
+			for i := range len(toRuns) {
+				assert.That(t, toRuns[i].TaskSliceIndex(), should.Equal(i))
+			}
+		})
+
+		t.Run("ShardIndex", func(t *ftt.Test) {
+			for i := range len(toRuns) {
+				assert.That(t, toRuns[i].ShardIndex(), should.NotEqual(sliceToToRunShardIndex(taskSlices[i])))
+			}
 		})
 
 		t.Run("TaskRequestToToRunKey errors", func(t *ftt.Test) {
