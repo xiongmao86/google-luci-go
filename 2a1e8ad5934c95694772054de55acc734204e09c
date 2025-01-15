@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "494c72ea_c0244c85",
+        "filename": "milo/ui/src/monitoringv2/util/alerts.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-01-15T05:20:35Z",
+      "side": 1,
+      "message": "you are right.  This function evolved organically, simplified now.",
+      "parentUuid": "4a829ca1_f3049f74",
+      "range": {
+        "startLine": 155,
+        "startChar": 13,
+        "endLine": 155,
+        "endChar": 34
+      },
+      "revId": "2a1e8ad5934c95694772054de55acc734204e09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af126061_e2d61ab1",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fcf06b8_47744070",
+        "filename": "milo/ui/src/monitoringv2/util/alerts.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-01-15T05:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af126061_e2d61ab1",
+      "range": {
+        "startLine": 196,
+        "startChar": 13,
+        "endLine": 196,
+        "endChar": 34
+      },
+      "revId": "2a1e8ad5934c95694772054de55acc734204e09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ef4495e_0f39112c",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-12-20T04:46:00Z",
       "side": 1,
       "message": "So we augment the `children` with related alerts from the following groups unless those alerts are related to one of the child already?\n\nWhy is this desirable? and what happens if the alert is related to the root alert, a grand child, but not any immediate child?",
+      "range": {
+        "startLine": 213,
+        "startChar": 16,
+        "endLine": 214,
+        "endChar": 68
+      },
+      "revId": "2a1e8ad5934c95694772054de55acc734204e09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fca3e4c_00296c40",
+        "filename": "milo/ui/src/monitoringv2/util/alerts.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-01-15T05:20:35Z",
+      "side": 1,
+      "message": "currently it won\u0027t be shown in the tree from the root alert, but it will still be shown in one of the other views.\n\nThis structure is still not ideal, but it is better than what is there at the moment.  I expect to continue to refine this experimentally.",
+      "parentUuid": "2ef4495e_0f39112c",
       "range": {
         "startLine": 213,
         "startChar": 16,
