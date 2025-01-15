@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eff612a3_2343986a",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-15T05:37:44Z",
+      "side": 1,
+      "message": "Unnecessary var declaration",
+      "revId": "e872ae0735a93b6840827bfccebcef4b28de7fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "005a1e48_43daba9a",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2055,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-15T05:37:44Z",
+      "side": 1,
+      "message": "nit: `unmarshal`",
+      "revId": "e872ae0735a93b6840827bfccebcef4b28de7fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d668bcaa_6795620f",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2061,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-15T05:37:44Z",
+      "side": 1,
+      "message": "nit: it\u0027d be good to defensively check that `req.AuthDb` is not `nil` before returning realms.\n```\nif req.AuthDb \u003d\u003d nil {\n  return nil, errors.New(\"Snapshot had no AuthDB\")\n}\n\nreturn req.AuthDb.Realms, nil\n```",
+      "revId": "e872ae0735a93b6840827bfccebcef4b28de7fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
