@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ae1ed3_10921b28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-15T23:26:53Z",
+      "side": 1,
+      "message": "You didn\u0027t ask me to review this CL, but I will review it anyway.",
+      "revId": "1f34b7b6c009590ae0be238e515d0d99ac32d1cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d6626b_12c28e73",
+        "filename": "swarming/server/validate/validate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-15T23:26:53Z",
+      "side": 1,
+      "message": "I think you can just initialize this to an empty map. This function already has a happy-path heap allocation `seen :\u003d stringset.New(len(vals))` on line 482.",
+      "revId": "1f34b7b6c009590ae0be238e515d0d99ac32d1cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57ce010a_a87a3c24",
+        "filename": "swarming/server/validate/validate_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-15T23:26:53Z",
+      "side": 1,
+      "message": "This case is misleading. The thing that makes it bad, from what I can tell, is the absence of a key called `\"key\"` not the presence of `\" bad\"`. Also why does `\"bad\"` start with a trailing whitespace.",
+      "revId": "1f34b7b6c009590ae0be238e515d0d99ac32d1cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
