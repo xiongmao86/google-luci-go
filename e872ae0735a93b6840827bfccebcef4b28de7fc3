@@ -50,6 +50,51 @@
       "message": "nit: it\u0027d be good to defensively check that `req.AuthDb` is not `nil` before returning realms.\n```\nif req.AuthDb \u003d\u003d nil {\n  return nil, errors.New(\"Snapshot had no AuthDB\")\n}\n\nreturn req.AuthDb.Realms, nil\n```",
       "revId": "e872ae0735a93b6840827bfccebcef4b28de7fc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53f7b868_f0df3db9",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-15T05:39:53Z",
+      "side": 1,
+      "message": "This isn\u0027t used again. You could just put it in-line:",
+      "fixSuggestions": [
+        {
+          "fixId": "406713e7_383e55f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/impl/model/model_test.go",
+              "range": {
+                "startLine": 2359,
+                "startChar": 0,
+                "endLine": 2362,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "auth_service/impl/model/model_test.go",
+              "range": {
+                "startLine": 2367,
+                "startChar": 0,
+                "endLine": 2368,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tAuthDb: \u0026protocol.AuthDB{\n\t\t\t\tRealms: testRealms,\n\t\t\t},\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e872ae0735a93b6840827bfccebcef4b28de7fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
