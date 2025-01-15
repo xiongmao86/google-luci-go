@@ -17,6 +17,7 @@ import { useRef } from 'react';
 import {
   useAuthState,
   useGetAccessToken,
+  useGetIdToken,
 } from '@/common/components/auth_state_provider';
 import { useSingleton } from '@/generic_libs/hooks/singleton';
 import { PrpcClient } from '@/generic_libs/tools/prpc_client';
@@ -43,6 +44,10 @@ export interface PrpcServiceClientOptions<S, Params extends unknown[] = []> {
    * If true, use HTTP instead of HTTPS. Defaults to `false`.
    */
   readonly insecure?: boolean;
+  /**
+   * If true, use ID Token instead of an Access Token. Defaults to `false`.
+   */
+  readonly useIdToken?: boolean;
   /**
    * The hook used to get auth token.
    *
@@ -205,13 +210,14 @@ export function usePrpcServiceClient<
   const {
     host,
     insecure = false,
+    useIdToken = false,
     additionalHeaders,
     ClientImpl,
     initUseGetAuthToken,
   } = opts;
 
   const { current: useGetAuthToken } = useRef(
-    initUseGetAuthToken || useGetAccessToken,
+    initUseGetAuthToken || (useIdToken ? useGetIdToken : useGetAccessToken),
   );
   const { identity } = useAuthState();
   const getAuthToken = useGetAuthToken();
