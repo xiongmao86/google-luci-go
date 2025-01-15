@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28843d59_13d85ab7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2025-01-15T20:21:45Z",
+      "side": 1,
+      "message": "Thanks for the review! When do you expect this will be rolled out?",
+      "revId": "50cb1cfbbacac8c3c40a848c55d9304edd02e41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
