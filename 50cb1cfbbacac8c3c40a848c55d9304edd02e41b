@@ -16,6 +16,24 @@
       "message": "Thanks for the review! When do you expect this will be rolled out?",
       "revId": "50cb1cfbbacac8c3c40a848c55d9304edd02e41b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "618359e2_562df4bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-15T20:28:03Z",
+      "side": 1,
+      "message": "LUCI UI is deployed automatically. If everything goes well it will be released in ~15 mins.",
+      "parentUuid": "28843d59_13d85ab7",
+      "revId": "50cb1cfbbacac8c3c40a848c55d9304edd02e41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
