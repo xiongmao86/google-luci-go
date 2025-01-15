@@ -167,6 +167,43 @@ func (d *Dict) MustReadString(key string) string {
 	return val
 }
 
+// ReadQuarantineMessage reads and interprets "quarantined" state field.
+//
+// Returns a string with a quarantine message if the bot has quarantined itself
+// or an empty string if the bot is not in self-quarantine.
+func (d *Dict) ReadQuarantineMessage() string {
+	const selfQuarantineMsg = "Bot self-quarantined"
+
+	var quarantined any
+	if err := d.Read("quarantined", &quarantined); err != nil {
+		return ""
+	}
+
+	switch val := quarantined.(type) {
+	case nil:
+		return ""
+	case string:
+		return val
+	case float64:
+		if val != 0 {
+			return selfQuarantineMsg
+		}
+		return ""
+	case bool:
+		if val {
+			return selfQuarantineMsg
+		}
+		return ""
+	case []any:
+		if len(val) != 0 {
+			return selfQuarantineMsg
+		}
+		return ""
+	default:
+		return selfQuarantineMsg
+	}
+}
+
 // Edit allows to mutate the state dict inside the given callback.
 //
 // Returns the final mutated dict or an error if the dict could not be
