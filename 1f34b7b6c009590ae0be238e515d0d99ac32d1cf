@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7878826e_c618a851",
+        "filename": "swarming/server/validate/validate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-15T23:30:04Z",
+      "side": 1,
+      "message": "Fewer allocations are still better than more allocations, consider it takes only ~\u003d 2 lines.",
+      "parentUuid": "51d6626b_12c28e73",
+      "revId": "1f34b7b6c009590ae0be238e515d0d99ac32d1cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57ce010a_a87a3c24",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-15T23:26:53Z",
       "side": 1,
       "message": "This case is misleading. The thing that makes it bad, from what I can tell, is the absence of a key called `\"key\"` not the presence of `\" bad\"`. Also why does `\"bad\"` start with a trailing whitespace.",
+      "revId": "1f34b7b6c009590ae0be238e515d0d99ac32d1cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e11ea5aa_c55d2e75",
+        "filename": "swarming/server/validate/validate_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-15T23:30:04Z",
+      "side": 1,
+      "message": "\"  bad\" is a not allowed value for the key (spaces are not allowed), which makes this key bad\n\nabsence of \"key\" is irrelevant\n\n`the key should match` is part of the error message `the key should match such and such regex`",
+      "parentUuid": "57ce010a_a87a3c24",
       "revId": "1f34b7b6c009590ae0be238e515d0d99ac32d1cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
