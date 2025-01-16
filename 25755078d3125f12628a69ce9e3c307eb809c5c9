@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94690069_0e48d3e7",
+        "filename": "common/system/memory/memory_bsd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-16T21:23:22Z",
+      "side": 1,
+      "message": "nit: group imports, third party comes first",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "25755078d3125f12628a69ce9e3c307eb809c5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c437946_0836cadf",
+        "filename": "common/system/memory/memory_linux.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-16T21:23:22Z",
+      "side": 1,
+      "message": "`* si.Memunit` per https://man7.org/linux/man-pages/man2/sysinfo.2.html?\n\n\u003e In the above structure, sizes of the memory and swap fields are given as multiples of mem_unit bytes.",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "25755078d3125f12628a69ce9e3c307eb809c5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02610bbc_25afd78b",
+        "filename": "common/system/memory/memory_windows.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-16T21:23:22Z",
+      "side": 1,
+      "message": "Should we use GlobalMemoryStatusEx instead? GetPhysicallyInstalledSystemMemory reports all RAM installed in the system, but GlobalMemoryStatusEx returns all RAM available to the OS (which is smaller).",
+      "range": {
+        "startLine": 26,
+        "startChar": 22,
+        "endLine": 26,
+        "endChar": 56
+      },
+      "revId": "25755078d3125f12628a69ce9e3c307eb809c5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb3e3355_87ece56f",
+        "filename": "common/system/memory/memory_windows.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-16T21:23:22Z",
+      "side": 1,
+      "message": "`uintptr(unsafe.Pointer(\u0026memInKilobytes))`?",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 77
+      },
+      "revId": "25755078d3125f12628a69ce9e3c307eb809c5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ed7ef75_2ea54b5c",
+        "filename": "common/system/memory/memory_windows.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-16T21:23:22Z",
+      "side": 1,
+      "message": "are you sure this should be 1000 and not 1024?",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "25755078d3125f12628a69ce9e3c307eb809c5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
