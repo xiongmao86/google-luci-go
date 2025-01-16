@@ -194,6 +194,8 @@ message BotGroup {
     bool hybrid_mode = 4;
   }
   RBEMigration rbe_migration = 28;
+
+  MaintenanceConfig maintenance_config = 29; 
 }
 
 
@@ -262,4 +264,15 @@ message BotAuth {
   // case all bots that share the IP whitelist are effectively in a single trust
   // domain (any bot can pretend to be some other bot).
   string ip_whitelist = 3;
+}
+
+// Defines configurations – user defined or default – for a group of bots.
+// The configurations are used to generate a dashboard of SLOs.
+message MaintenanceConfig {
+  message ServiceLevel {
+    string desciption = 1; 
+    bool is_slo = 2; 
+    uint8 min_availability = 3; 
+  }
+  ServiceLevel service_level = 1; 
 }
