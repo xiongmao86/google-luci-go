@@ -1,6 +1,6 @@
 # LUCI Change Verifier
 
-LUCI Change Verifier (CV) is the LUCI microservice that is responsible for
+aLUCI Change Verifier (CV) is the LUCI microservice that is responsible for
 running pre-submit tests and submitting CLs when they pass all checks.
 
 ## What's here?

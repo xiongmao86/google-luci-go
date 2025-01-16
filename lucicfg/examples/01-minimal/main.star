@@ -1,6 +1,6 @@
 #!/usr/bin/env lucicfg
 
-"""Minimal example.
+  """Minimal example.
 
 This example shows a bare minimum needed to declare a builder. This builder is
 not really functional, since it still misses many important parts (e.g. a list
