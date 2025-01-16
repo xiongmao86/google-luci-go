@@ -52,6 +52,7 @@ import { createStaticTrustedURL } from '@/generic_libs/tools/utils';
 import { VersionControlProvider } from './common/components/version_control/version_control_provider';
 import { FeatureFlagsProvider } from './common/feature_flags/provider';
 import { parseReleaseNotes } from './core/components/release_notes/common';
+import { ReactLitBridge } from './generic_libs/components/react_lit_element';
 import { useIsDevEnv } from './generic_libs/hooks/is_dev_env';
 import { SingletonStoreProvider } from './generic_libs/hooks/singleton';
 
@@ -152,6 +153,9 @@ export function App() {
           <AuthStateInitializer>
             <FeatureFlagsProvider>
               <RecoverableErrorBoundary>
+                <ReactLitBridge>
+                  <milo-tooltip />
+                </ReactLitBridge>
                 <BaseLayout />
               </RecoverableErrorBoundary>
             </FeatureFlagsProvider>
@@ -197,7 +201,6 @@ export function App() {
                       initReleaseNotes={parseReleaseNotes(releaseNotes)}
                     >
                       <PageConfigStateProvider>
-                        <milo-tooltip />
                         <RouterProvider router={router} />
                       </PageConfigStateProvider>
                     </ReleaseNotesProvider>
