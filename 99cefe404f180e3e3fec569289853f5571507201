@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdf7722c_c14977f2",
+        "filename": "auth_service/api/rpcpb/authdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-16T06:17:04Z",
+      "side": 1,
+      "message": "This seems more appropriate in the `Groups` service (`auth_service/api/rpcpb/groups.proto`)",
+      "revId": "99cefe404f180e3e3fec569289853f5571507201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
