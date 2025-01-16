@@ -23,7 +23,7 @@ import {
   useGetIssueQuery,
 } from '@/common/hooks/gapi_query/corp_issuetracker';
 
-interface BugCardProps {
+export interface BugCardProps {
   bugId: string;
 }
 export const BugCard = ({ bugId }: BugCardProps) => {

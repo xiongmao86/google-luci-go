@@ -27,6 +27,7 @@ import { commonStyles } from '@/common/styles/stylesheets';
 import { MobxExtLitElement } from '@/generic_libs/components/lit_mobx_ext';
 
 import './tooltip';
+import '@/common/components/bug_card/milo_bug_card';
 
 @customElement('milo-associated-bugs-badge')
 export class AssociatedBugsBadgeElement extends MobxExtLitElement {
@@ -65,12 +66,18 @@ export class AssociatedBugsBadgeElement extends MobxExtLitElement {
   }
 
   private renderTooltip() {
-    return html`
-      <milo-associated-bugs-tooltip
-        .project=${this.project}
-        .clusters=${this.clusters}
-      ></milo-associated-bugs-tooltip>
-    `;
+    const bugId = this.clusters?.[0].bug?.id;
+    if (!bugId) {
+      return html``;
+    }
+
+    return html`<milo-bug-card .bugId=${bugId}></milo-bug-card>`;
+
+    //   <milo-associated-bugs-tooltip}}
+    //     .project=${this.project}
+    //     .clusters=${this.clusters}
+    //   ></milo-associated-bugs-tooltip>
+    // `;
   }
 
   protected render() {
