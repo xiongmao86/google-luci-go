@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44a4a0b3_779b0c0f",
+        "filename": "common/system/memory/memory_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-16T22:26:21Z",
+      "side": 1,
+      "message": "Logging the value may help in verifying this works correctl only all 3 OSes by looking at the bot logs.",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "f234791b2abc70ad56d9a54055bb0559c09df93a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1002fc6_b90aa51f",
+        "filename": "common/system/memory/memory_windows.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-16T22:26:21Z",
+      "side": 1,
+      "message": "Should this be uint32 instead? Is DWORD always 32 bit or it depends on bitness of the machine?",
+      "range": {
+        "startLine": 25,
+        "startChar": 25,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "f234791b2abc70ad56d9a54055bb0559c09df93a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbcfb8a0_f7d65911",
+        "filename": "common/system/memory/memory_windows.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-16T22:26:21Z",
+      "side": 1,
+      "message": "there are assumptions here that Go struct layout matches C struct layout (i.e. paddings, alignment, etc). I guess it\u0027s OK as long as all fields are 4 or 8 bytes...",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 53
+      },
+      "revId": "f234791b2abc70ad56d9a54055bb0559c09df93a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
