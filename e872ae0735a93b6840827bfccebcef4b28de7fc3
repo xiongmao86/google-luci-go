@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abe25ed7_f555a9b6",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-16T00:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eff612a3_2343986a",
+      "revId": "e872ae0735a93b6840827bfccebcef4b28de7fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "005a1e48_43daba9a",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc56376a_4f82c67f",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2055,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-16T00:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "005a1e48_43daba9a",
+      "revId": "e872ae0735a93b6840827bfccebcef4b28de7fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d668bcaa_6795620f",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-01-15T05:37:44Z",
       "side": 1,
       "message": "nit: it\u0027d be good to defensively check that `req.AuthDb` is not `nil` before returning realms.\n```\nif req.AuthDb \u003d\u003d nil {\n  return nil, errors.New(\"Snapshot had no AuthDB\")\n}\n\nreturn req.AuthDb.Realms, nil\n```",
+      "revId": "e872ae0735a93b6840827bfccebcef4b28de7fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8654296_cf0f9209",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2061,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-16T00:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d668bcaa_6795620f",
       "revId": "e872ae0735a93b6840827bfccebcef4b28de7fc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -93,6 +147,24 @@
           ]
         }
       ],
+      "revId": "e872ae0735a93b6840827bfccebcef4b28de7fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff5b1d0f_14c6c835",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-16T00:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53f7b868_f0df3db9",
       "revId": "e872ae0735a93b6840827bfccebcef4b28de7fc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
