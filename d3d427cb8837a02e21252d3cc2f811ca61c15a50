@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab644ddc_fe0a9191",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-16T01:25:29Z",
+      "side": 1,
+      "message": "\u003e if not, some random percent of NewTask RPCs will be failing.\n\nYes this is what I plan to do: to fail the request with an `Internal` error so client can retry it.\n\n\u003e Python code retries the transaction with a new task ID.\n\nI don\u0027t really understand why does python code handle this case specially, especially when we expect it to be rare.",
+      "parentUuid": "16d70656_6d3e6826",
+      "range": {
+        "startLine": 9,
+        "startChar": 64,
+        "endLine": 9,
+        "endChar": 84
+      },
+      "revId": "d3d427cb8837a02e21252d3cc2f811ca61c15a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "52a75b61_c5ac04e3",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a3c42be_706cb4c7",
+        "filename": "swarming/server/tasks/create.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-16T01:25:29Z",
+      "side": 1,
+      "message": "Yeah it\u0027s for mocking the key generator to return the same key to test id collision. \n\nSent https://crrev.com/c/6174309 so we could mock cryptorand. Then I\u0027ll fix here.",
+      "parentUuid": "76e0a037_39254114",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 38
+      },
+      "revId": "d3d427cb8837a02e21252d3cc2f811ca61c15a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8705e95a_b044235d",
         "filename": "swarming/server/tasks/create.go",
         "patchSetId": 9
@@ -89,6 +137,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "73e5be36_cfeb23b8",
+        "filename": "swarming/server/tasks/create.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-16T01:25:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8705e95a_b044235d",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 2
+      },
+      "revId": "d3d427cb8837a02e21252d3cc2f811ca61c15a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "056d27e5_344bda7a",
         "filename": "swarming/server/tasks/create.go",
         "patchSetId": 9
@@ -100,6 +172,30 @@
       "writtenOn": "2025-01-14T00:49:00Z",
       "side": 1,
       "message": "It would be nice to somehow fix a long standing bug while at it: https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/swarming/server/task_scheduler.py#1472",
+      "range": {
+        "startLine": 85,
+        "startChar": 23,
+        "endLine": 85,
+        "endChar": 49
+      },
+      "revId": "d3d427cb8837a02e21252d3cc2f811ca61c15a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af9d4693_47421283",
+        "filename": "swarming/server/tasks/create.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-16T01:25:29Z",
+      "side": 1,
+      "message": "This is part of the reasons why I want to make task id collision an Internal error. So we\u0027ll just waste this invocation and create a new one when the client retries.",
+      "parentUuid": "056d27e5_344bda7a",
       "range": {
         "startLine": 85,
         "startChar": 23,
