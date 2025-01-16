@@ -55,6 +55,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4f42d75_39cd9cc9",
+        "filename": "swarming/server/validate/validate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-16T00:15:38Z",
+      "side": 1,
+      "message": "Why +5?",
+      "range": {
+        "startLine": 485,
+        "startChar": 87,
+        "endLine": 485,
+        "endChar": 89
+      },
+      "revId": "1f34b7b6c009590ae0be238e515d0d99ac32d1cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57ce010a_a87a3c24",
         "filename": "swarming/server/validate/validate_test.go",
         "patchSetId": 1
