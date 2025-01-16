@@ -23,6 +23,11 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 )
 
+// GenericQuarantineMessage is returned by ReadQuarantineMessage in case the
+// bot sets "quarantine" key value to a generic truthy value (instead of
+// a string with a detailed message).
+const GenericQuarantineMessage = "Bot self-quarantined."
+
 // Dict is a lazily deserialized read-only bot state JSON dict.
 //
 // It can be in three state internally:
@@ -165,6 +170,44 @@ func (d *Dict) MustReadString(key string) string {
 		return ""
 	}
 	return val
+}
+
+// ReadQuarantineMessage reads and interprets "quarantined" state field.
+//
+// Returns a string with a quarantine message if the bot has quarantined itself
+// or an empty string if the bot is not in self-quarantine.
+//
+// May either return some custom string (if the bot provided it) or a generic
+// GenericQuarantineMessage.
+func (d *Dict) ReadQuarantineMessage() string {
+	var quarantined any
+	if err := d.Read("quarantined", &quarantined); err != nil {
+		return ""
+	}
+
+	switch val := quarantined.(type) {
+	case nil:
+		return ""
+	case string:
+		return val
+	case float64:
+		if val != 0 {
+			return GenericQuarantineMessage
+		}
+		return ""
+	case bool:
+		if val {
+			return GenericQuarantineMessage
+		}
+		return ""
+	case []any:
+		if len(val) != 0 {
+			return GenericQuarantineMessage
+		}
+		return ""
+	default:
+		return GenericQuarantineMessage
+	}
 }
 
 // Edit allows to mutate the state dict inside the given callback.
