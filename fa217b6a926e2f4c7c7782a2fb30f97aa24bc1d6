@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0a46220_37427eb7",
+        "filename": "milo/ui/src/analysis/components/lit_associated_bugs_badge/associated_bugs_badge.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-16T02:19:12Z",
+      "side": 1,
+      "message": "Note that bug is not always defined on all clusters.",
+      "range": {
+        "startLine": 69,
+        "startChar": 37,
+        "endLine": 69,
+        "endChar": 40
+      },
+      "revId": "fa217b6a926e2f4c7c7782a2fb30f97aa24bc1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a6f9a9b_fa4e9efc",
+        "filename": "milo/ui/src/analysis/components/lit_associated_bugs_badge/associated_bugs_badge.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-16T02:19:12Z",
+      "side": 1,
+      "message": "This CL makes your CL work as is.\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6172683.",
+      "range": {
+        "startLine": 74,
+        "startChar": 11,
+        "endLine": 74,
+        "endChar": 65
+      },
+      "revId": "fa217b6a926e2f4c7c7782a2fb30f97aa24bc1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
