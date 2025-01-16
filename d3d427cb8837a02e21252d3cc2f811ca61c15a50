@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a141fc9_6e67ec10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-16T22:08:38Z",
+      "side": 1,
+      "message": "\u003e Returning errors which can be avoided is not nice, especially considering the rate of such errors will increase with number of requests. Also I don\u0027t know how often collissions happen right now.\n\nFrom my [query](https://paste.googleplex.com/5386024906391552), there were 13 ID collisions in chromium-swarm, none in other instances. Just a few, but more than I\u0027d expect...\n\n\u003e \n\u003e If the client is expected to retry, maybe we should just retry on the server side instead? But, unlike python, retry invocation creation as well.\n\nYeah we could do that.\n\nBuildbucket actually returns ID collision as `AlreadyExists` error ([code](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/appengine/rpc/create_build.go;l\u003d671;drc\u003d4f0fe6781afe6e56d72ca6828780f1e2ec3bba73)). I\u0027ll return the same code and retry this.",
+      "parentUuid": "4c3c0def_0539da25",
+      "range": {
+        "startLine": 9,
+        "startChar": 64,
+        "endLine": 9,
+        "endChar": 84
+      },
+      "revId": "d3d427cb8837a02e21252d3cc2f811ca61c15a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "52a75b61_c5ac04e3",
@@ -268,6 +292,30 @@
       "side": 1,
       "message": "Do created, but abandoned, invocations have any negative consequences?",
       "parentUuid": "af9d4693_47421283",
+      "range": {
+        "startLine": 85,
+        "startChar": 23,
+        "endLine": 85,
+        "endChar": 49
+      },
+      "revId": "d3d427cb8837a02e21252d3cc2f811ca61c15a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c0517c3_6396f740",
+        "filename": "swarming/server/tasks/create.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-16T22:08:38Z",
+      "side": 1,
+      "message": "I think no. Ideally we could finalize those invocations if we decide to abandon them; but even if we don\u0027t, ResultDB would eventually expire them.",
+      "parentUuid": "86133414_0d979b03",
       "range": {
         "startLine": 85,
         "startChar": 23,
