@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed0cd9ee_026970a8",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-16T01:19:34Z",
+      "side": 1,
+      "message": "woops i removed the one in tests. removed now.",
+      "parentUuid": "737b2175_9b73c371",
+      "revId": "e872ae0735a93b6840827bfccebcef4b28de7fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "005a1e48_43daba9a",
