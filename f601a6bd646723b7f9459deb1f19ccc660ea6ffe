@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e7c1f69_fb144602",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-16T01:25:30Z",
+      "side": 1,
+      "message": "PTAL\n\nIt\u0027ll be used in https://crrev.com/c/6142437/ to mock the id collision case.",
+      "revId": "f601a6bd646723b7f9459deb1f19ccc660ea6ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
