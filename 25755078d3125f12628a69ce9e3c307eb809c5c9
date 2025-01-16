@@ -166,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28822bc7_1a6736cf",
+        "filename": "common/system/memory/memory_windows.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-16T22:31:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4066420_740e4d47",
+      "range": {
+        "startLine": 26,
+        "startChar": 22,
+        "endLine": 26,
+        "endChar": 56
+      },
+      "revId": "25755078d3125f12628a69ce9e3c307eb809c5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb3e3355_87ece56f",
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "I was trying to avoid importing unsafe... but if I use GlobalMemoryStatusEx then I\u0027ll need unsafe anyway",
       "parentUuid": "fb3e3355_87ece56f",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 77
+      },
+      "revId": "25755078d3125f12628a69ce9e3c307eb809c5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d018420e_9788dc77",
+        "filename": "common/system/memory/memory_windows.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-16T22:31:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbf78716_9ff23576",
       "range": {
         "startLine": 29,
         "startChar": 25,
