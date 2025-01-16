@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec2ecfd_935f43b6",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-16T23:44:11Z",
+      "side": 1,
+      "message": "I would suggest calling this `name`, to be consistent with the other requests in the `Groups` service.",
+      "fixSuggestions": [
+        {
+          "fixId": "9e3ef637_d8cfc21c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/api/rpcpb/groups.proto",
+              "range": {
+                "startLine": 181,
+                "startChar": 0,
+                "endLine": 182,
+                "endChar": 0
+              },
+              "replacement": "  string name \u003d 1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "817bf05733b68314ff27157a910106dd234ac347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
