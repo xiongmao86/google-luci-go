@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "737b2175_9b73c371",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-16T00:12:17Z",
+      "side": 1,
+      "message": "Not done? Still there",
+      "parentUuid": "abe25ed7_f555a9b6",
+      "revId": "e872ae0735a93b6840827bfccebcef4b28de7fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "005a1e48_43daba9a",
         "filename": "auth_service/impl/model/model.go",
         "patchSetId": 2
