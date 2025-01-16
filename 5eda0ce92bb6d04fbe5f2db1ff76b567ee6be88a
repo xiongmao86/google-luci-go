@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c2782f7_05ce4abc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-16T00:31:58Z",
+      "side": 1,
+      "message": "Actually I\u0027ll need this stuff when parsing dimensions too 😞 I\u0027ll move it to model/ instead.",
+      "revId": "5eda0ce92bb6d04fbe5f2db1ff76b567ee6be88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
