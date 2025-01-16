@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e4ca183_fcc991bc",
+        "filename": "common/system/memory/memory_linux.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-16T21:52:12Z",
+      "side": 1,
+      "message": "Oh shoot, I missed this, good call",
+      "parentUuid": "0c437946_0836cadf",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "25755078d3125f12628a69ce9e3c307eb809c5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02610bbc_25afd78b",
         "filename": "common/system/memory/memory_windows.go",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2025-01-16T21:23:22Z",
       "side": 1,
       "message": "Should we use GlobalMemoryStatusEx instead? GetPhysicallyInstalledSystemMemory reports all RAM installed in the system, but GlobalMemoryStatusEx returns all RAM available to the OS (which is smaller).",
+      "range": {
+        "startLine": 26,
+        "startChar": 22,
+        "endLine": 26,
+        "endChar": 56
+      },
+      "revId": "25755078d3125f12628a69ce9e3c307eb809c5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4066420_740e4d47",
+        "filename": "common/system/memory/memory_windows.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-16T21:52:12Z",
+      "side": 1,
+      "message": "yeah I can, was trying to avoid unsafe, but I guess technically you\u0027re right.",
+      "parentUuid": "02610bbc_25afd78b",
       "range": {
         "startLine": 26,
         "startChar": 22,
@@ -95,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbf78716_9ff23576",
+        "filename": "common/system/memory/memory_windows.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-16T21:52:12Z",
+      "side": 1,
+      "message": "I was trying to avoid importing unsafe... but if I use GlobalMemoryStatusEx then I\u0027ll need unsafe anyway",
+      "parentUuid": "fb3e3355_87ece56f",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 77
+      },
+      "revId": "25755078d3125f12628a69ce9e3c307eb809c5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ed7ef75_2ea54b5c",
         "filename": "common/system/memory/memory_windows.go",
         "patchSetId": 1
@@ -106,6 +178,30 @@
       "writtenOn": "2025-01-16T21:23:22Z",
       "side": 1,
       "message": "are you sure this should be 1000 and not 1024?",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "25755078d3125f12628a69ce9e3c307eb809c5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ae7303_225c14e8",
+        "filename": "common/system/memory/memory_windows.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-16T21:52:12Z",
+      "side": 1,
+      "message": "msdn says the value is in kilobytes, not kibibytes *shrug*",
+      "parentUuid": "2ed7ef75_2ea54b5c",
       "range": {
         "startLine": 33,
         "startChar": 25,
