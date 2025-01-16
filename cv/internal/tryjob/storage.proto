@@ -70,6 +70,7 @@ message Definition {
   //
   // Optional Tryjobs are generally not critical. However, an optional Tryjob
   // could be critical iff it is requested explicitly (i.e. via git footer).
+  // Then, it becomes not optional.
   bool optional = 8;
 
   // If set to restricted, CV should only post generic messages such as

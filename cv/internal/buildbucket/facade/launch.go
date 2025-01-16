@@ -186,7 +186,9 @@ func prepareBatches(ctx context.Context, tryjobs []*tryjob.Tryjob, r *run.Run, c
 			Tags:          nonOptTags,
 			Mask:          defaultMask,
 		}
-		if def.GetOptional() {
+
+		// all critical jobs are not optional.
+		if !def.GetCritical() && def.GetOptional() {
 			req.Properties = optProp
 			req.Tags = optTags
 		}

@@ -218,13 +218,21 @@ func TestLaunch(t *testing.T) {
 				assert.Loosely(t, build.GetInput().GetExperiments(), should.Resemble([]string{"infra.experiment.bar", "infra.experiment.foo"}))
 			})
 
-			t.Run("Optional Tryjob", func(t *ftt.Test) {
+			t.Run("Optional Tryjob has cq_experimental tag", func(t *ftt.Test) {
+				isCQExperimentalExpected := true
 				definition.Optional = true
 				tj := &tryjob.Tryjob{
 					ID:         65535,
 					Definition: definition,
 					Status:     tryjob.Status_PENDING,
 				}
+
+				t.Run("unless it's critical", func(t *ftt.Test) {
+					definition.Optional = true
+					definition.Critical = true
+					isCQExperimentalExpected = false
+				})
+
 				launchResults := f.Launch(ctx, []*tryjob.Tryjob{tj}, r, cls)
 				assert.Loosely(t, launchResults, should.HaveLength(1))
 				launchResult := launchResults[0]
@@ -239,7 +247,6 @@ func TestLaunch(t *testing.T) {
 					},
 				})
 				assert.NoErr(t, err)
-				assert.Loosely(t, build.GetInput().GetProperties().GetFields()[propertyKey].GetStructValue().GetFields()["experimental"].GetBoolValue(), should.BeTrue)
 				var experimentalTag *bbpb.StringPair
 				for _, tag := range build.GetTags() {
 					if tag.GetKey() == "cq_experimental" {
@@ -247,9 +254,17 @@ func TestLaunch(t *testing.T) {
 						break
 					}
 				}
-				assert.Loosely(t, experimentalTag, should.NotBeNil)
-				assert.Loosely(t, experimentalTag.GetValue(), should.Equal("true"))
+
+				if isCQExperimentalExpected {
+					fields := build.GetInput().GetProperties().GetFields()[propertyKey].GetStructValue().GetFields()
+					assert.Loosely(t, fields["experimental"].GetBoolValue(), should.BeTrue)
+					assert.Loosely(t, experimentalTag, should.NotBeNil)
+					assert.Loosely(t, experimentalTag.GetValue(), should.Equal("true"))
+				} else {
+					assert.Loosely(t, experimentalTag.GetValue(), should.Equal("false"))
+				}
 			})
+
 		})
 
 		t.Run("Multiple across hosts", func(t *ftt.Test) {
