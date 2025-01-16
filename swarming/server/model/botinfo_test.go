@@ -65,27 +65,3 @@ func TestBotInfoQuery(t *testing.T) {
 				"`dimensions_flat` IN ARRAY(\"k2:v1\", \"k2:v2\") ORDER BY `__key__`"))
 	})
 }
-
-func TestBotEvent(t *testing.T) {
-	t.Parallel()
-
-	ftt.Run("QuarantineMessage", t, func(t *ftt.Test) {
-		event := func(state string) *BotEvent {
-			return &BotEvent{
-				BotCommon: BotCommon{
-					State: botstate.Dict{JSON: []byte(state)},
-				},
-			}
-		}
-
-		assert.Loosely(t, event(`{"quarantined": "yes", "blah": 1}`).QuarantineMessage(), should.Equal("yes"))
-		assert.Loosely(t, event(`{"quarantined": true}`).QuarantineMessage(), should.Equal("true"))
-		assert.Loosely(t, event(`{"quarantined": 0}`).QuarantineMessage(), should.Equal("true"))
-		assert.Loosely(t, event(`{"quarantined": false}`).QuarantineMessage(), should.BeEmpty)
-		assert.Loosely(t, event(`{"quarantined": null}`).QuarantineMessage(), should.BeEmpty)
-		assert.Loosely(t, event(`{}`).QuarantineMessage(), should.BeEmpty)
-		assert.Loosely(t, event(``).QuarantineMessage(), should.BeEmpty)
-		assert.Loosely(t, event(`broken`).QuarantineMessage(), should.BeEmpty)
-		assert.Loosely(t, event(`[]`).QuarantineMessage(), should.BeEmpty)
-	})
-}

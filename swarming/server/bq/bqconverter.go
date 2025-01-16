@@ -460,7 +460,7 @@ func botEvent(ev *model.BotEvent) *bqpb.BotEvent {
 
 	if ev.Quarantined {
 		bot.Status = bqpb.BotStatusType_QUARANTINED_BY_BOT
-		bot.StatusMsg = ev.QuarantineMessage()
+		bot.StatusMsg = ev.State.ReadQuarantineMessage()
 	} else if ev.Maintenance != "" {
 		bot.Status = bqpb.BotStatusType_OVERHEAD_MAINTENANCE_EXTERNAL
 		bot.StatusMsg = ev.Maintenance
