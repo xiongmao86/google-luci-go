@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb6e6129_6a5726da",
+        "filename": "cv/internal/buildbucket/facade/launch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-01-16T23:47:20Z",
+      "side": 1,
+      "message": "I don\u0027t think this is true?  In the current logic, an optional tryjob (considered experimental) can be critical if it is explicitly requested via footer.",
+      "revId": "6509c705b40b04645c116aabf57808b70b718d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
