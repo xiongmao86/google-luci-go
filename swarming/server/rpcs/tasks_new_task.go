@@ -125,15 +125,17 @@ func (srv *TasksServer) NewTask(ctx context.Context, req *apipb.NewTaskRequest) 
 	if req.RequestUuid != "" {
 		requestID = fmt.Sprintf("%s:%s", State(ctx).ACL.Caller(), req.RequestUuid)
 	}
-	schedule := &tasks.Creation{
-		RequestID:   requestID,
-		Request:     ents.request,
-		SecretBytes: ents.secretBytes,
+	creation := &tasks.Creation{
+		RequestID:     requestID,
+		Request:       ents.request,
+		SecretBytes:   ents.secretBytes,
+		ServerVersion: srv.ServerVersion,
 	}
 
-	trs, err := schedule.Run(ctx)
+	trs, err := creation.Run(ctx)
 	if err != nil {
-		return nil, err
+		logging.Errorf(ctx, "failed to create task: %s", err)
+		return nil, status.Errorf(codes.Internal, "failed to create task")
 	}
 
 	return &apipb.TaskRequestMetadataResponse{
