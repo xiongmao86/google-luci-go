@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82836254_df1d296a",
+        "filename": "milo/ui/src/analysis/components/associated_bugs_badge/associated_bugs_badge.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-16T22:18:06Z",
+      "side": 1,
+      "message": "nit: move this to a separate file (e.g. `./lit_binding.tsx)` so we don\u0027t break React fast refresh.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 62
+      },
+      "revId": "956418df9ba4cb31618704438b868afd8f345d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a101f7_575eddbd",
+        "filename": "milo/ui/src/common/components/bug_card/bug_card.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-16T22:18:06Z",
+      "side": 1,
+      "message": "`to the`",
+      "range": {
+        "startLine": 29,
+        "startChar": 56,
+        "endLine": 29,
+        "endChar": 62
+      },
+      "revId": "956418df9ba4cb31618704438b868afd8f345d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
