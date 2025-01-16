@@ -457,29 +457,6 @@ func (e *BotEvent) IsIdle() bool {
 		!e.Quarantined && e.Maintenance == ""
 }
 
-// QuarantineMessage returns the explanation of why the bot is quarantined.
-//
-// Returns an empty string if the state doesn't contain "quarantined" field.
-func (e *BotEvent) QuarantineMessage() string {
-	var quarantined any
-	if err := e.State.Read("quarantined", &quarantined); err != nil {
-		return ""
-	}
-	switch val := quarantined.(type) {
-	case nil:
-		return ""
-	case string:
-		return val
-	case bool:
-		if val {
-			return "true"
-		}
-		return ""
-	default:
-		return "true"
-	}
-}
-
 // ToProto converts BotEvent to apipb.BotEventResponse.
 func (e *BotEvent) ToProto() *apipb.BotEventResponse {
 	return &apipb.BotEventResponse{

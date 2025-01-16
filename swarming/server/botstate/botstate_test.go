@@ -19,6 +19,7 @@ import (
 	"encoding/json"
 	"testing"
 
+	"go.chromium.org/luci/common/testing/truth"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
@@ -127,6 +128,31 @@ func TestDict(t *testing.T) {
 }`)))
 
 		assert.That(t, out.MustReadString("str"), should.Equal("another val"))
+	})
+
+	t.Run("Quarantine message", func(t *testing.T) {
+		cases := []struct {
+			state string
+			msg   string
+		}{
+			{`{"quarantined": "yes", "blah": 1}`, "yes"},
+			{`{"quarantined": "", "blah": 1}`, ""},
+			{`{"quarantined": true}`, "Bot self-quarantined"},
+			{`{"quarantined": false}`, ""},
+			{`{"quarantined": 1}`, "Bot self-quarantined"},
+			{`{"quarantined": 0}`, ""},
+			{`{"quarantined": [123]}`, "Bot self-quarantined"},
+			{`{"quarantined": []}`, ""},
+			{`{"quarantined": null}`, ""},
+			{`{}`, ""},
+			{``, ""},
+			{`broken`, ""},
+			{`[]`, ""},
+		}
+		for _, cs := range cases {
+			d := Dict{JSON: []byte(cs.state)}
+			assert.That(t, d.ReadQuarantineMessage(), should.Equal(cs.msg), truth.Explain("%s", cs.state))
+		}
 	})
 }
 
