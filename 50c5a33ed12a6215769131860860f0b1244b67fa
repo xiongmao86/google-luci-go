@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f45575e_b38d9a2f",
+        "filename": "milo/ui/src/fleet/hooks/prpc_clients.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-16T21:48:12Z",
+      "side": 1,
+      "message": "You don\u0027t need a new field. You can just specify\n`initUseGetAuthToken: useGetIdToken` here",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "50c5a33ed12a6215769131860860f0b1244b67fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
