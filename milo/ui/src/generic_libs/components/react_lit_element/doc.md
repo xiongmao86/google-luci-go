@@ -4,7 +4,41 @@ This module helps to build web component using React.
 
 ### Create a web component
 You can extend the ReactLitElement to create a web component.
+
+First, build your component in React like a normal React component.
 ```tsx
+interface MyCustomComponentProps {
+  readonly myProp: string;
+}
+
+function MyCustomComponent({myProp}: MyCustomComponentProps) {
+  // Only context available to the nearest <ReactLitBridge /> is available here.
+  const myCtx = useMyContext();
+
+  return (
+    <div>
+      <div>
+        {myProp}
+      </div>
+      <div>
+        {myCtx}
+      </div>
+    </div>
+  )
+}
+```
+
+Then, create a Lit binding for the component. Typically, this is placed in a
+separate sibling file (e.g. `./lit_binding.tsx`). Splitting the binding into a
+separate file ensures [React fast refresh](https://reactnative.dev/docs/fast-refresh#how-it-works)
+works.
+```tsx
+import createCache, { EmotionCache } from '@emotion/cache';
+import { CacheProvider } from '@emotion/react';
+import { customElement } from 'lit/decorators.js';
+
+import { ReactLitElement } from '@/generic_libs/components/react_lit_element';
+
 @customElement('my-custom-element')
 class MyCustomElement extends ReactLitElement {
   static get properties() {
@@ -32,6 +66,8 @@ class MyCustomElement extends ReactLitElement {
     this.requestUpdate('myProp', oldVal);
   }
 
+  private cache: EmotionCache | undefined = undefined;
+
   // Component created by this method is rendered as
   // * the Light DOM child of this custom element in the real DOM tree.
   // * a direct child of the nearest ancestor `<ReactLitBridge />` in the React
@@ -40,13 +76,31 @@ class MyCustomElement extends ReactLitElement {
   // The event and context propagation follows the propagation rules in their
   // respective DOM tree.
   renderReact() {
+    // When the Lit binding is used, it is very likely that this element is in a
+    // a shadow DOM. Most CSS styles do not propagate through shadow DOM
+    // boundaries. Provide emotion cache at this level so the CSS styles are
+    // applied correctly.
+    // This is not needed if you don't use this web component in a shadow DOM.
+    // e.g. when you only use this component to support custom HTML tags
+    // rendered in a light DOM.
+    if (!this.cache) {
+      this.cache = createCache({
+        key: 'milo-my-custom-element',
+        container: this,
+      });
+    }
+
     // You can also inline you component here.
     // Hook can be used. Even though eslint may warn you that hooks can only
     // be used in components.
     //
     // It's still recommended to use a standalone component so linters are not
     // confused by this.
-    return <MyCustomComponent myProp={this.myProp} />
+    return (
+      <CacheProvider value={this.cache}>
+        <MyCustomComponent myProp={this.myProp} />
+      </CacheProvider>
+    )
   }
 }
 
@@ -61,26 +115,6 @@ declare global {
       };
     }
   }
-}
-
-interface MyCustomComponentProps {
-  readonly myProp: string;
-}
-
-function MyCustomComponent({myProp}: MyCustomComponentProps) {
-  // Only context available to the nearest <ReactLitBridge /> is available here.
-  const myCtx = useMyContext();
-
-  return (
-    <div>
-      <div>
-        {myProp}
-      </div>
-      <div>
-        {myCtx}
-      </div>
-    </div>
-  )
 }
 ```
 
