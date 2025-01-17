@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c6ae68_64a4d4d5",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2025-01-17T20:42:20Z",
+      "side": 1,
+      "message": "goddamnit robbie.",
+      "parentUuid": "a3b9198f_6d28dd08",
+      "range": {
+        "startLine": 413,
+        "startChar": 30,
+        "endLine": 413,
+        "endChar": 33
+      },
+      "revId": "b18dd1fc6dec1a4358ef31a9e3c3b8d7423a4ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5f60128_3bba2734",
