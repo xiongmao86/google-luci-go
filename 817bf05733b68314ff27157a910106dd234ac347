@@ -34,6 +34,24 @@
       ],
       "revId": "817bf05733b68314ff27157a910106dd234ac347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "559d8b92_ba1157a2",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-17T00:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ec2ecfd_935f43b6",
+      "revId": "817bf05733b68314ff27157a910106dd234ac347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
