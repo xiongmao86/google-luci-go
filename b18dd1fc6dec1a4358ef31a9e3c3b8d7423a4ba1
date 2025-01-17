@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce9b767_a6149f33",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-17T19:07:06Z",
+      "side": 1,
+      "message": "goddamnit please add the final \"e\", you aren\u0027t saving much space by omitting it, just trigger me",
+      "range": {
+        "startLine": 413,
+        "startChar": 30,
+        "endLine": 413,
+        "endChar": 33
+      },
+      "revId": "b18dd1fc6dec1a4358ef31a9e3c3b8d7423a4ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f60128_3bba2734",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-17T19:07:06Z",
+      "side": 1,
+      "message": "I feel like this may be flaky for small reads. I think we can tolerate few seconds.",
+      "range": {
+        "startLine": 418,
+        "startChar": 34,
+        "endLine": 418,
+        "endChar": 64
+      },
+      "revId": "b18dd1fc6dec1a4358ef31a9e3c3b8d7423a4ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76f4fb5_2d97c40d",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-17T19:07:06Z",
+      "side": 1,
+      "message": "nit: outter () seem unnecessary",
+      "range": {
+        "startLine": 421,
+        "startChar": 8,
+        "endLine": 421,
+        "endChar": 9
+      },
+      "revId": "b18dd1fc6dec1a4358ef31a9e3c3b8d7423a4ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "277cfc21_9d1a1d75",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-17T19:07:06Z",
+      "side": 1,
+      "message": "need to catch it here actually, the first one is just initial HTTP \"handshake\", most timeouts will be happening here, when reading the body",
+      "range": {
+        "startLine": 472,
+        "startChar": 2,
+        "endLine": 472,
+        "endChar": 15
+      },
+      "revId": "b18dd1fc6dec1a4358ef31a9e3c3b8d7423a4ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
