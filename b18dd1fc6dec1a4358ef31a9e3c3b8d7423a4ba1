@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3b9198f_6d28dd08",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-17T19:40:53Z",
+      "side": 1,
+      "message": "lol",
+      "parentUuid": "3ce9b767_a6149f33",
+      "range": {
+        "startLine": 413,
+        "startChar": 30,
+        "endLine": 413,
+        "endChar": 33
+      },
+      "revId": "b18dd1fc6dec1a4358ef31a9e3c3b8d7423a4ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5f60128_3bba2734",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-17T19:07:06Z",
       "side": 1,
       "message": "I feel like this may be flaky for small reads. I think we can tolerate few seconds.",
+      "range": {
+        "startLine": 418,
+        "startChar": 34,
+        "endLine": 418,
+        "endChar": 64
+      },
+      "revId": "b18dd1fc6dec1a4358ef31a9e3c3b8d7423a4ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a68318_b18e8fbb",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-17T19:40:53Z",
+      "side": 1,
+      "message": "added 2s instead of .5s",
+      "parentUuid": "a5f60128_3bba2734",
       "range": {
         "startLine": 418,
         "startChar": 34,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5507b7d3_a46fc0ca",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-17T19:40:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e76f4fb5_2d97c40d",
+      "range": {
+        "startLine": 421,
+        "startChar": 8,
+        "endLine": 421,
+        "endChar": 9
+      },
+      "revId": "b18dd1fc6dec1a4358ef31a9e3c3b8d7423a4ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "277cfc21_9d1a1d75",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-01-17T19:07:06Z",
       "side": 1,
       "message": "need to catch it here actually, the first one is just initial HTTP \"handshake\", most timeouts will be happening here, when reading the body",
+      "range": {
+        "startLine": 472,
+        "startChar": 2,
+        "endLine": 472,
+        "endChar": 15
+      },
+      "revId": "b18dd1fc6dec1a4358ef31a9e3c3b8d7423a4ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a38f93f_28c611cb",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-17T19:40:53Z",
+      "side": 1,
+      "message": "Yes, but this clause is tagging ALL errors as transient, so I felt like I didn\u0027t need anything extra here?",
+      "parentUuid": "277cfc21_9d1a1d75",
       "range": {
         "startLine": 472,
         "startChar": 2,
