@@ -16,7 +16,6 @@ package impl
 
 import (
 	"context"
-	"sync"
 	"time"
 
 	"go.opentelemetry.io/otel"
@@ -28,7 +27,11 @@ import (
 	"go.chromium.org/luci/server/auth/authdb"
 
 	"go.chromium.org/luci/auth_service/impl/model"
+	"go.chromium.org/luci/auth_service/impl/util/cache"
 )
+
+// The lifetime of a cached AuthDB before it is considered stale.
+const authDBCacheExpiration = 30 * time.Second
 
 var tracer = otel.Tracer("go.chromium.org/luci/auth_service")
 
@@ -37,13 +40,13 @@ var tracer = otel.Tracer("go.chromium.org/luci/auth_service")
 // It caches it in memory, refetching it from Datastore when it detects the
 // cached copy is stale.
 type AuthDBProvider struct {
-	m      sync.RWMutex
-	cached *authdb.SnapshotDB
+	cached cache.Capsule
 }
 
-// GetAuthDB returns the latest authdb.DB instance to use for ACL checks.
+// GetAuthDB returns an instance of authdb.DB to use for ACL checks.
 //
-// Refetches it from the datastore if necessary.
+// Fetches it from the datastore if necessary. May return a slightly stale
+// copy if another goroutine is already fetching it.
 func (a *AuthDBProvider) GetAuthDB(ctx context.Context) (db authdb.DB, err error) {
 	ctx, span := tracer.Start(ctx, "go.chromium.org/luci/auth_service/impl/GetAuthDB")
 	defer func() {
@@ -54,43 +57,33 @@ func (a *AuthDBProvider) GetAuthDB(ctx context.Context) (db authdb.DB, err error
 		span.End()
 	}()
 
-	// Grab the latest AuthDB revision number in the datastore.
-	latestState, err := model.GetReplicationState(ctx)
+	val, err := a.cached.Get(ctx, authDBFetcher(ctx))
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to check the latest AuthDB revision").Err()
+		return nil, err
 	}
 
-	// Use the cached copy if it is up-to-date.
-	a.m.RLock()
-	cached := a.cached
-	a.m.RUnlock()
-	if cached != nil && cached.Rev == latestState.AuthDBRev {
-		return cached, nil
+	return val.(*authdb.SnapshotDB), nil
+}
+
+func authDBFetcher(ctx context.Context) func(prev any) (updated any, exp time.Duration, err error) {
+	return func(prev any) (updated any, exp time.Duration, err error) {
+		var fresh *authdb.SnapshotDB
+		if prev == nil {
+			fresh, err = fetch(ctx)
+		} else {
+			fresh, err = refresh(ctx, prev.(*authdb.SnapshotDB))
+		}
+		if err != nil {
+			return nil, 0, err
+		}
+		return fresh, authDBCacheExpiration, nil
 	}
+}
 
-	if cached == nil {
-		logging.Infof(ctx, "Initializing AuthDB")
-	} else {
-		logging.Infof(ctx, "Refreshing AuthDB (have rev %d, want rev >=%d)", cached.Rev, latestState.AuthDBRev)
-	}
-
-	// Fetch the fresh copy from the datastore. Make all other callers of
-	// GetAuthDB wait to avoid all of them hitting the datastore at once when
-	// the cached copy expires.
-	a.m.Lock()
-	defer a.m.Unlock()
-
-	// Maybe someone else already fetched a fresher copy while we were waiting
-	// on the lock.
-	if a.cached != nil && a.cached.Rev >= latestState.AuthDBRev {
-		logging.Infof(ctx, "Other goroutine fetched AuthDB rev %d already", a.cached.Rev)
-		return a.cached, nil
-	}
-
-	logging.Infof(ctx, "Fetching AuthDB from the datastore")
-
+func fetch(ctx context.Context) (*authdb.SnapshotDB, error) {
 	// Transactionally fetch all data (including AuthReplicationState with the
-	// freshest revision) and convert it into an authdb.SnapshotDB.
+	// freshest revision).
+	logging.Debugf(ctx, "Fetching AuthDB from the datastore")
 	snap, err := model.TakeSnapshot(ctx)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to make AuthDB snapshot").Err()
@@ -100,10 +93,24 @@ func (a *AuthDBProvider) GetAuthDB(ctx context.Context) (db authdb.DB, err error
 		return nil, errors.Annotate(err, "failed to process AuthDB snapshot").Err()
 	}
 
-	logging.Infof(ctx, "Fetched AuthDB rev %d", snapDB.Rev)
-
-	a.cached = snapDB
+	logging.Debugf(ctx, "Fetched AuthDB rev %d", snapDB.Rev)
 	return snapDB, nil
+}
+
+func refresh(ctx context.Context, prev *authdb.SnapshotDB) (*authdb.SnapshotDB, error) {
+	// Grab the latest AuthDB revision number in the datastore.
+	latestState, err := model.GetReplicationState(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to check the latest AuthDB revision").Err()
+	}
+
+	if prev == nil || prev.Rev < latestState.AuthDBRev {
+		return fetch(ctx)
+	}
+
+	// Cached DB is still fresh.
+	logging.Debugf(ctx, "Cached AuthDB is still fresh at rev %d", prev.Rev)
+	return prev, nil
 }
 
 // RefreshPeriodically runs a loop that periodically refreshes the cached copy

@@ -17,7 +17,10 @@ package impl
 import (
 	"context"
 	"testing"
+	"time"
 
+	"go.chromium.org/luci/common/clock/testclock"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -45,8 +48,14 @@ func makeTestPermissions(names ...string) []*protocol.Permission {
 }
 
 func TestAuthDBProvider(t *testing.T) {
+	t.Parallel()
+
+	testTime := time.Date(2024, 7, 1, 0, 0, 0, 0, time.UTC)
+
 	ftt.Run("AuthDBProvider works", t, func(t *ftt.Test) {
 		ctx := memory.Use(context.Background())
+		ctx, tc := testclock.UseTime(ctx, testTime)
+
 		authDB := &AuthDBProvider{}
 
 		putRev := func(rev int64, members []string) {
@@ -97,6 +106,10 @@ func TestAuthDBProvider(t *testing.T) {
 			assert.Loosely(t, err, should.BeNil)
 		}
 
+		// Getting the initial copy fails, since there's nothing in datastore yet.
+		_, err := authDB.GetAuthDB(ctx)
+		assert.Loosely(t, errors.Is(err, datastore.ErrNoSuchEntity), should.BeTrue)
+
 		// Initial revision.
 		putRev(1000, []string{"user:a@example.com"})
 
@@ -123,27 +136,34 @@ func TestAuthDBProvider(t *testing.T) {
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, allowed, should.BeTrue)
 
-		// Calling again returns the exact same object.
+		// At a later time, calling again returns the exact same object since
+		// nothing has changed.
+		tc.Add(time.Minute)
 		db2, err := authDB.GetAuthDB(ctx)
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, db2, should.Equal(db1))
 
-		// Updated.
+		// Datastore is updated, but the cached copy has not yet expired.
 		putRev(1001, nil)
-
-		// Got the new one.
+		tc.Add(29 * time.Second)
 		db3, err := authDB.GetAuthDB(ctx)
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, authdb.Revision(db3), should.Equal(1001))
+		assert.Loosely(t, db3, should.Equal(db1))
+
+		// Now check the cache is updated once it has expired.
+		tc.Add(1 * time.Second)
+		db4, err := authDB.GetAuthDB(ctx)
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, authdb.Revision(db4), should.Equal(1001))
 
 		// The group there is updated too.
-		yes, err = db3.IsMember(ctx, "user:a@example.com", []string{"test-group"})
+		yes, err = db4.IsMember(ctx, "user:a@example.com", []string{"test-group"})
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, yes, should.BeFalse)
 
 		// Check permission which hasn't been granted, as the member is
 		// no longer in the group.
-		allowed, err = db3.HasPermission(ctx, "user:a@example.com", testPerm2, "test-project:@root", nil)
+		allowed, err = db4.HasPermission(ctx, "user:a@example.com", testPerm2, "test-project:@root", nil)
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, allowed, should.BeFalse)
 	})
