@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b73147_c99c4d5c",
+        "filename": "milo/ui/src/common/components/bug_card/bug_card.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-17T02:32:09Z",
+      "side": 1,
+      "message": "this is not always defined.\n\nThe UI fails when there\u0027s no assignee.",
+      "range": {
+        "startLine": 91,
+        "startChar": 30,
+        "endLine": 91,
+        "endChar": 38
+      },
+      "revId": "23957095bdfabe6ce4273d4cd0f681e4b0b17a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
