@@ -187,6 +187,30 @@
       },
       "revId": "b18dd1fc6dec1a4358ef31a9e3c3b8d7423a4ba1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10447c91_676ff92f",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-17T19:41:49Z",
+      "side": 1,
+      "message": "Ah, indeed.",
+      "parentUuid": "7a38f93f_28c611cb",
+      "range": {
+        "startLine": 472,
+        "startChar": 2,
+        "endLine": 472,
+        "endChar": 15
+      },
+      "revId": "b18dd1fc6dec1a4358ef31a9e3c3b8d7423a4ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
