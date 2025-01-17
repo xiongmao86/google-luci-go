@@ -34,6 +34,24 @@
       ],
       "revId": "d39d3363a13249648886c7913033c1788e954143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fcaf6cf_cac8343a",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-17T06:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66380037_ebfb684b",
+      "revId": "d39d3363a13249648886c7913033c1788e954143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
