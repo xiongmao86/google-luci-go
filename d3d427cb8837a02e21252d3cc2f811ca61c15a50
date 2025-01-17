@@ -348,6 +348,30 @@
       },
       "revId": "d3d427cb8837a02e21252d3cc2f811ca61c15a50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d43dad_5c089ac8",
+        "filename": "swarming/server/tasks/create.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-17T19:32:59Z",
+      "side": 1,
+      "message": "I also realized that for tasks that use ResultDB, if there\u0027s an ID collection, invocation creation will fail first, before the datastore transaction below (because ResultDB creates invocations transactionally and it uses request_id for idempotency: two different NewTask handlers have different request_id, so one of the requests will fail with AlreadyExists).\n\nWe should probably add a handling for this here as well, when adding ResultDB integration.",
+      "parentUuid": "9c0517c3_6396f740",
+      "range": {
+        "startLine": 85,
+        "startChar": 23,
+        "endLine": 85,
+        "endChar": 49
+      },
+      "revId": "d3d427cb8837a02e21252d3cc2f811ca61c15a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
