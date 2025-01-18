@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "82f4118bf941a7a91a6da6ae0d57f5eb3fb78c4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1877534_38c109be",
+        "filename": "swarming/server/botapi/handshake.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-18T01:21:13Z",
+      "side": 1,
+      "message": "what if the bot self-quarantined and there\u0027s already a message in botstate?",
+      "range": {
+        "startLine": 199,
+        "startChar": 25,
+        "endLine": 199,
+        "endChar": 48
+      },
+      "revId": "82f4118bf941a7a91a6da6ae0d57f5eb3fb78c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b761d0e9_2d806d8f",
+        "filename": "swarming/server/botapi/handshake.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-18T01:21:13Z",
+      "side": 1,
+      "message": "`body.State` has just been updated, so the bot could be put in quarantine by service because of validation errors, not self-quarantined, right?",
+      "range": {
+        "startLine": 209,
+        "startChar": 19,
+        "endLine": 209,
+        "endChar": 35
+      },
+      "revId": "82f4118bf941a7a91a6da6ae0d57f5eb3fb78c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
