@@ -41,6 +41,7 @@ import (
 	"go.chromium.org/luci/swarming/server/cursor"
 	"go.chromium.org/luci/swarming/server/cursor/cursorpb"
 	"go.chromium.org/luci/swarming/server/model"
+	"go.chromium.org/luci/swarming/server/resultdb"
 	"go.chromium.org/luci/swarming/server/tasks"
 )
 
@@ -92,6 +93,9 @@ type TasksServer struct {
 
 	// ServerVersion is the version of the executing binary.
 	ServerVersion string
+
+	// ResultDBClientFactory can create a client to interact with ResultDB Recorder.
+	ResultDBClientFactory resultdb.RecorderFactory
 }
 
 // TaskBackend implements bbpb.TaskBackendServer.

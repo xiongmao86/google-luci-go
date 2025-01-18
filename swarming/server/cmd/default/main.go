@@ -45,6 +45,7 @@ import (
 	"go.chromium.org/luci/swarming/server/notifications"
 	"go.chromium.org/luci/swarming/server/pyproxy"
 	"go.chromium.org/luci/swarming/server/rbe"
+	"go.chromium.org/luci/swarming/server/resultdb"
 	"go.chromium.org/luci/swarming/server/rpcs"
 	"go.chromium.org/luci/swarming/server/tasks"
 
@@ -249,9 +250,10 @@ func main() {
 		apipb.RegisterBotsServer(srv, &rpcs.BotsServer{BotQuerySplitMode: model.SplitOptimally})
 
 		tasksServer := &rpcs.TasksServer{
-			TaskQuerySplitMode: model.SplitOptimally,
-			TaskLifecycleTasks: taskLifeCycle,
-			ServerVersion:      srv.Options.ImageVersion(),
+			TaskQuerySplitMode:    model.SplitOptimally,
+			TaskLifecycleTasks:    taskLifeCycle,
+			ServerVersion:         srv.Options.ImageVersion(),
+			ResultDBClientFactory: resultdb.NewRecorderFactory(),
 		}
 		apipb.RegisterTasksServer(srv, tasksServer)
 		apipb.RegisterSwarmingServer(srv, &rpcs.SwarmingServer{
