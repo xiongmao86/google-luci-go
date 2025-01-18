@@ -19,13 +19,17 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/auth/realms"
 
 	"go.chromium.org/luci/swarming/server/model"
+	"go.chromium.org/luci/swarming/server/resultdb"
 )
 
 // ErrAlreadyExists is a special error to return when task ID collision happens.
@@ -45,6 +49,12 @@ type Creation struct {
 
 	// ServerVersion is the version of the executing binary.
 	ServerVersion string
+
+	// ResultDBClientFactory can create a client to interact with ResultDB Recorder.
+	ResultDBClientFactory resultdb.RecorderFactory
+
+	// ResultDBHost is the hostname of ResultDB service.
+	ResultDBHost string
 }
 
 // Run creates and stores all the entities to create a new task.
@@ -96,8 +106,25 @@ func (c *Creation) Run(ctx context.Context) (*model.TaskResultSummary, error) {
 	}
 
 	// TODO(b/355013435): Dedup by properties hash.
-	// TODO(b/355013250): Create ResultDB invocation.
 	// TODO(b/355013251): Create TaskToRun.
+	taskRunID := model.RequestKeyToTaskID(tr.Key, model.AsRunResult)
+	rdbUpdateToken, err := c.createResultDBInvocation(ctx, tr, taskRunID)
+	switch {
+	case status.Code(err) == codes.AlreadyExists:
+		// Task ID collision causes ResultDB CreateInvocation failure.
+		// We should also retry in this case.
+		return nil, ErrAlreadyExists
+	case err != nil:
+		return nil, errors.Annotate(err, "error creating ResultDB invocation").Err()
+	}
+
+	if rdbUpdateToken != "" {
+		tr.ResultDBUpdateToken = rdbUpdateToken
+		trs.ResultDBInfo = model.ResultDBInfo{
+			Hostname:   c.ResultDBHost,
+			Invocation: resultdb.InvocationName(ctx, taskRunID),
+		}
+	}
 
 	err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 		// Recheck TaskRequestID in transaction in case it has just been
@@ -183,4 +210,22 @@ func (c *Creation) dedupByRequestID(ctx context.Context) (*model.TaskResultSumma
 	default:
 		return nil, nil
 	}
+}
+
+func (c *Creation) createResultDBInvocation(ctx context.Context, tr *model.TaskRequest, taskRunID string) (string, error) {
+	if !tr.ResultDB.Enable {
+		return "", nil
+	}
+	realm := tr.Realm
+	project, _ := realms.Split(realm)
+	recorder, err := c.ResultDBClientFactory.MakeClient(ctx, c.ResultDBHost, project)
+	if err != nil {
+		return "", err
+	}
+	updateToken, err := recorder.CreateInvocation(
+		ctx, taskRunID, realm, tr.ExecutionDeadline())
+	if err != nil {
+		return "", err
+	}
+	return updateToken, nil
 }
