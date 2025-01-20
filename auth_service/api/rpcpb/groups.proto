@@ -54,8 +54,8 @@ service Groups {
   // - `nested` will include direct and indirect subgroups.
   rpc GetExpandedGroup(GetGroupRequest) returns (AuthGroup);
 
-  // GetGroupPermissions returns all permissions the given group has within each realm.
-  rpc GetGroupPermissions(GetGroupPermissionsRequest) returns (GroupPermissions);
+  // GetPermissions returns all permissions the given principal has within each realm.
+  rpc GetPermissions(GetPermissionsRequest) returns (Permissions);
 }
 
 // ListGroupsResponse is all the groups listed in LUCI Auth Service.
@@ -176,17 +176,17 @@ message Node {
   repeated int32 included_by = 2;
 }
 
-// GetGroupPermissionsRequest is to specify an individual group.
-message GetGroupPermissionsRequest {
-  string name = 1;
+// GetPermissionsRequest is to specify any principal (group, user, blob).
+message GetPermissionsRequest {
+  Principal principal = 1;
 }
 
 // Group permissions specifies a list of realm permissions.
-message GroupPermissions {
+message Permissions {
   repeated RealmPermission realmPermissions = 1;
 }
 
-// Realm permissions specifies a realm name and the permissions an individual group has in it.
+// Realm permissions specifies a realm name and the permissions a principal has within it.
 message RealmPermission {
   string name = 1;
   repeated string permissions = 2;
