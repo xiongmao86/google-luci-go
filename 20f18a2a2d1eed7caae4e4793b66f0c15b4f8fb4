@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4be9e189_e644bfc0",
+        "filename": "cipd/appengine/impl/gs/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-21T22:32:14Z",
+      "side": 1,
+      "message": "changed actual metric data to retries (attempts - 1); otherwise bucket[0] would be entirely unused.",
+      "parentUuid": "1d4eba5f_571bbc31",
+      "range": {
+        "startLine": 25,
+        "startChar": 19,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "20f18a2a2d1eed7caae4e4793b66f0c15b4f8fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b9fd316e_d24400f7",
         "filename": "cipd/appengine/impl/gs/retry.go",
         "patchSetId": 3
