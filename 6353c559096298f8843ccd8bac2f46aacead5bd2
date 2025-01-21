@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa31c847_4a59c4be",
+        "filename": "swarming/server/tasks/create.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-21T22:28:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24466e07_49829b24",
+      "range": {
+        "startLine": 240,
+        "startChar": 104,
+        "endLine": 240,
+        "endChar": 107
+      },
+      "revId": "6353c559096298f8843ccd8bac2f46aacead5bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e6d2685_486807c3",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-01-21T22:04:23Z",
       "side": 1,
       "message": "already copied on line 269",
+      "range": {
+        "startLine": 286,
+        "startChar": 1,
+        "endLine": 286,
+        "endChar": 38
+      },
+      "revId": "6353c559096298f8843ccd8bac2f46aacead5bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b04c73d_03254fb9",
+        "filename": "swarming/server/tasks/create.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-21T22:28:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e6d2685_486807c3",
       "range": {
         "startLine": 286,
         "startChar": 1,
