@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc3b11e_8517eb98",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-21T22:51:04Z",
+      "side": 1,
+      "message": "so... ugh... maybe we can report small chunks as well? :D just with a different metric field so we can filter them out. Can be useful stats as well (at very least counts stored in distributions, if not actual values).",
+      "range": {
+        "startLine": 483,
+        "startChar": 2,
+        "endLine": 483,
+        "endChar": 3
+      },
+      "revId": "0efaeb74941293d36df53c9162ca19919e2ad8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
