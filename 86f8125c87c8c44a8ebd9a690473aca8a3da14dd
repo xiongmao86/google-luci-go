@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8872f04_81060e48",
+        "filename": "cipd/appengine/impl/gs/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-21T22:37:11Z",
+      "side": 1,
+      "message": "strictly speaking this should be prefix by \"cipd/\"\n\nbut the ship has sailed already?",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "86f8125c87c8c44a8ebd9a690473aca8a3da14dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
