@@ -111,7 +111,7 @@ func (cmd *latestCommandRun) Run(scApp subcommands.Application, args []string, _
 	r := renderer.Renderer{
 		Source:         &renderer.StaticSource{le},
 		Raw:            cmd.raw,
-		DatagramWriter: getDatagramWriter(a, &st.Desc),
+		DatagramWriter: getDatagramWriter(a, st.Desc),
 	}
 	if _, err := io.Copy(os.Stdout, &r); err != nil {
 		log.WithError(err).Errorf(a, "failed to write to output")

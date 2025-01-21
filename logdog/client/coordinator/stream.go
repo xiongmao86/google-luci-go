@@ -20,6 +20,8 @@ import (
 	"fmt"
 	"time"
 
+	"go.chromium.org/luci/common/proto"
+
 	logdog "go.chromium.org/luci/logdog/api/endpoints/coordinator/logs/v1"
 	"go.chromium.org/luci/logdog/api/logpb"
 	"go.chromium.org/luci/logdog/common/types"
@@ -68,11 +70,7 @@ type LogStream struct {
 	Path types.StreamPath
 
 	// Desc is the log stream's descriptor.
-	//
-	// TODO(iannucci): Do not embed proto messages! This should be a pointer, and
-	// all existing shallow clones of it should be converted to proto.Clone or
-	// similar.
-	Desc logpb.LogStreamDescriptor
+	Desc *logpb.LogStreamDescriptor
 
 	// State is the stream's current state.
 	State StreamState
@@ -84,7 +82,7 @@ func loadLogStream(proj string, path types.StreamPath, s *logdog.LogStreamState,
 		Path:    path,
 	}
 	if d != nil {
-		ls.Desc = *d
+		ls.Desc = proto.GClone(d) 
 	}
 	if s != nil {
 		ls.State = StreamState{

@@ -248,7 +248,7 @@ func (p *jsonQueryOutput) emit(s *coordinator.LogStream) error {
 	o.ArchiveStreamURL = s.State.ArchiveStreamURL
 	o.ArchiveDataURL = s.State.ArchiveDataURL
 	o.Purged = s.State.Purged
-	o.Descriptor = &s.Desc
+	o.Descriptor = s.Desc
 
 	if p.enc == nil {
 		p.enc = json.NewEncoder(p)
