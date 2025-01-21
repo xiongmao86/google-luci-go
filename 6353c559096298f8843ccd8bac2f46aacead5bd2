@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "6353c559096298f8843ccd8bac2f46aacead5bd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24466e07_49829b24",
+        "filename": "swarming/server/tasks/create.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-21T22:04:23Z",
+      "side": 1,
+      "message": "unnecessary",
+      "range": {
+        "startLine": 240,
+        "startChar": 104,
+        "endLine": 240,
+        "endChar": 107
+      },
+      "revId": "6353c559096298f8843ccd8bac2f46aacead5bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e6d2685_486807c3",
+        "filename": "swarming/server/tasks/create.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-21T22:04:23Z",
+      "side": 1,
+      "message": "already copied on line 269",
+      "range": {
+        "startLine": 286,
+        "startChar": 1,
+        "endLine": 286,
+        "endChar": 38
+      },
+      "revId": "6353c559096298f8843ccd8bac2f46aacead5bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
