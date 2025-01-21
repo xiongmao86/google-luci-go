@@ -38,3 +38,20 @@ CREATE TABLE Alerts (
   ModifyTime TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp=true),
 ) PRIMARY KEY (AlertKey),
 ROW DELETION POLICY (OLDER_THAN(ModifyTime, INTERVAL 30 DAY));
+
+CREATE TABLE AlertGroups (
+    -- The resource name of this alert group.
+    -- Format: alertGroups/{alert_group}
+    Name STRING(256) NOT NULL,
+
+    -- The user-specified title of the alert group.
+    DisplayName STRING(256),
+
+    -- The list of alert names that belong to this group.
+    -- Format: alerts/{alert_key}
+    AlertNames ARRAY<STRING(256)>,
+
+    CreateTime TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp=true),
+
+    UpdateTime TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp=true),
+) PRIMARY KEY (Name);

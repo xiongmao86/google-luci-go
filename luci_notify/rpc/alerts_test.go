@@ -28,6 +28,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/grpc/grpcutil/testing/grpccode"
+	"go.chromium.org/luci/luci_notify/internal/sorbet"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/caching"
@@ -50,7 +51,9 @@ func TestAlerts(t *testing.T) {
 		ctx = fakeAuth().withReadAccess().setInContext(ctx)
 		ctx = secrets.Use(ctx, &testsecrets.Store{})
 
-		server := NewAlertsServer()
+		sc := sorbet.NewFakeClient()
+		sc := resultdb.NewFakeClient()
+		server := NewAlertsServer(sc, rdb)
 		t.Run("BatchGetAlerts", func(t *ftt.Test) {
 			t.Run("Anonymous rejected", func(t *ftt.Test) {
 				ctx = fakeAuth().anonymous().setInContext(ctx)

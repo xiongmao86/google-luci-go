@@ -101,6 +101,14 @@ export interface PingDeviceManagerRequest {
 export interface PingDeviceManagerResponse {
 }
 
+/** PingUfsRequest intentionally contains nothing. */
+export interface PingUfsRequest {
+}
+
+/** PingUfsResponse intentionally contains nothing. */
+export interface PingUfsResponse {
+}
+
 export interface Device {
   /**
    * In the case of VMs, device id could be the GCE instance name. For physical
@@ -351,6 +359,92 @@ export const PingDeviceManagerResponse: MessageFns<PingDeviceManagerResponse> = 
   },
   fromPartial(_: DeepPartial<PingDeviceManagerResponse>): PingDeviceManagerResponse {
     const message = createBasePingDeviceManagerResponse() as any;
+    return message;
+  },
+};
+
+function createBasePingUfsRequest(): PingUfsRequest {
+  return {};
+}
+
+export const PingUfsRequest: MessageFns<PingUfsRequest> = {
+  encode(_: PingUfsRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): PingUfsRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBasePingUfsRequest() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(_: any): PingUfsRequest {
+    return {};
+  },
+
+  toJSON(_: PingUfsRequest): unknown {
+    const obj: any = {};
+    return obj;
+  },
+
+  create(base?: DeepPartial<PingUfsRequest>): PingUfsRequest {
+    return PingUfsRequest.fromPartial(base ?? {});
+  },
+  fromPartial(_: DeepPartial<PingUfsRequest>): PingUfsRequest {
+    const message = createBasePingUfsRequest() as any;
+    return message;
+  },
+};
+
+function createBasePingUfsResponse(): PingUfsResponse {
+  return {};
+}
+
+export const PingUfsResponse: MessageFns<PingUfsResponse> = {
+  encode(_: PingUfsResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): PingUfsResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBasePingUfsResponse() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(_: any): PingUfsResponse {
+    return {};
+  },
+
+  toJSON(_: PingUfsResponse): unknown {
+    const obj: any = {};
+    return obj;
+  },
+
+  create(base?: DeepPartial<PingUfsResponse>): PingUfsResponse {
+    return PingUfsResponse.fromPartial(base ?? {});
+  },
+  fromPartial(_: DeepPartial<PingUfsResponse>): PingUfsResponse {
+    const message = createBasePingUfsResponse() as any;
     return message;
   },
 };
@@ -1264,6 +1358,8 @@ export interface FleetConsole {
   Ping(request: PingRequest): Promise<PingResponse>;
   /** PingDeviceManager attempts to contact DeviceManager through Fleet Console. Useful for debugging. */
   PingDeviceManager(request: PingDeviceManagerRequest): Promise<PingDeviceManagerResponse>;
+  /** PingUfs attempts to contact UFS through Fleet Console. Useful for debugging. */
+  PingUfs(request: PingUfsRequest): Promise<PingUfsResponse>;
   /** ListDevices managed by Device Manager. */
   ListDevices(request: ListDevicesRequest): Promise<ListDevicesResponse>;
   /** GetDeviceDimensions provides overview of devices dimensions and their values */
@@ -1280,6 +1376,7 @@ export class FleetConsoleClientImpl implements FleetConsole {
     this.rpc = rpc;
     this.Ping = this.Ping.bind(this);
     this.PingDeviceManager = this.PingDeviceManager.bind(this);
+    this.PingUfs = this.PingUfs.bind(this);
     this.ListDevices = this.ListDevices.bind(this);
     this.GetDeviceDimensions = this.GetDeviceDimensions.bind(this);
   }
@@ -1293,6 +1390,12 @@ export class FleetConsoleClientImpl implements FleetConsole {
     const data = PingDeviceManagerRequest.toJSON(request);
     const promise = this.rpc.request(this.service, "PingDeviceManager", data);
     return promise.then((data) => PingDeviceManagerResponse.fromJSON(data));
+  }
+
+  PingUfs(request: PingUfsRequest): Promise<PingUfsResponse> {
+    const data = PingUfsRequest.toJSON(request);
+    const promise = this.rpc.request(this.service, "PingUfs", data);
+    return promise.then((data) => PingUfsResponse.fromJSON(data));
   }
 
   ListDevices(request: ListDevicesRequest): Promise<ListDevicesResponse> {

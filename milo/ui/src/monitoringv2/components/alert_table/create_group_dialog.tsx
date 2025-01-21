@@ -13,39 +13,59 @@
 // limitations under the License.
 
 import {
+  Alert,
   Box,
   Button,
+  CircularProgress,
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
   TextField,
 } from '@mui/material';
-import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { useEffect, useState } from 'react';
 
-import { getLongestCommonSubstring } from '@/generic_libs/tools/string_utils';
+import { useNotifyAlertsClient } from '@/monitoringv2/hooks/prpc_clients';
+import { StructuredAlert } from '@/monitoringv2/util/alerts';
+import { AnalyzeAlertsRequest } from '@/proto/go.chromium.org/luci/luci_notify/api/service/v1/alerts.pb';
 
 import { AlertGroup } from '../alerts';
 
 interface CreateGroupDialogProps {
   onClose: () => void;
-  alertKeys: string[];
+  alerts: StructuredAlert[];
   createGroup: (group: AlertGroup) => void;
 }
 
 export const CreateGroupDialog = ({
   onClose,
-  alertKeys: alertKeys,
+  alerts,
   createGroup,
 }: CreateGroupDialogProps) => {
-  const defaultTitleParts = getLongestCommonSubstring(alertKeys)
-    .split('/')
-    .filter((s) => s);
-  const defaultTitle = defaultTitleParts[defaultTitleParts.length - 1]
-    .replace(/^[/.\s]+/, '')
-    .replace(/[/.\s]+$/, '');
-  const [name, setName] = useState(defaultTitle.length > 3 ? defaultTitle : '');
-  const [statusMessage, setStatusMessage] = useState('Not yet investigated.');
+  const notifyClient = useNotifyAlertsClient();
+  const aiQuery = useQuery({
+    ...notifyClient.AnalyzeAlerts.query(
+      AnalyzeAlertsRequest.fromPartial({
+        alerts: alerts.map((a) => ({
+          name: `alerts/${encodeURIComponent(a.alert.key)}`,
+          latestBuildId: a.alert.history[0]?.buildId,
+        })),
+      }),
+    ),
+  });
+  const [name, setName] = useState('');
+  const [statusMessage, setStatusMessage] = useState('');
+
+  const alertKeys = alerts.map((a) => a.alert.key);
+
+  // Use useEffect to update state when AI query succeeds
+  useEffect(() => {
+    if (aiQuery.isSuccess && aiQuery.data) {
+      setName(aiQuery.data.title || 'Untitled Group');
+      setStatusMessage(aiQuery.data.summary || 'Not yet investigated');
+    }
+  }, [aiQuery.data, aiQuery.isSuccess]);
 
   const group: AlertGroup = {
     id: new Date().toISOString(), // TODO(mwarton): replace with server generated id.
@@ -61,12 +81,21 @@ export const CreateGroupDialog = ({
         {alertKeys.length > 1 ? 's' : ''}
       </DialogTitle>
       <DialogContent>
+        {aiQuery.isLoading && (
+          <>
+            <CircularProgress size={18} /> Generating name and description...
+          </>
+        )}
+        {aiQuery.isError && (
+          <Alert severity="warning">AI generation failed</Alert>
+        )}
         <Box>
           <TextField
             label="Group name"
             sx={{ margin: '8px', width: '400px' }}
             value={name}
             onChange={(e) => setName(e.target.value)}
+            disabled={aiQuery.isLoading}
           />
         </Box>
         <Box>
@@ -77,6 +106,7 @@ export const CreateGroupDialog = ({
             sx={{ margin: '8px', width: '400px' }}
             value={statusMessage}
             onChange={(e) => setStatusMessage(e.target.value)}
+            disabled={aiQuery.isLoading}
           />
         </Box>
       </DialogContent>

@@ -252,9 +252,12 @@ export function MonitoringProvider({ children, treeName, tree }: Props) {
   if (alertsQuery.isError) {
     throw alertsQuery.error;
   }
-  if (extendedAlertsQuery.some((q) => q.isError)) {
-    throw extendedAlertsQuery.find((q) => q.isError && q.error);
-  }
+  // FIXME: Throwing is not the best solution here.
+  // if (extendedAlertsQuery.some((q) => q.isError)) {
+  //   throw extendedAlertsQuery.find(
+  //     (q) => q.isError && ((q.error as Error)?.message || q.error),
+  //   );
+  // }
 
   const bugs = useMemo(
     () => bugData?.pages.flatMap((p) => p.issues).map((i) => bugFromJson(i)),

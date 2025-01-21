@@ -18,11 +18,13 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import { Box, Button, Chip, IconButton, Typography } from '@mui/material';
 import { DateTime } from 'luxon';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { BugCard } from '@/common/components/bug_card';
 import { HtmlTooltip } from '@/common/components/html_tooltip';
 import { RelativeTimestamp } from '@/common/components/relative_timestamp';
+import { SanitizedHtml } from '@/common/components/sanitized_html';
+import { renderMarkdown } from '@/common/tools/markdown/utils';
 import { displayApproxDuartion } from '@/common/tools/time_utils';
 
 import { AlertGroup } from '../alerts';
@@ -50,6 +52,11 @@ export const GroupHeader = ({
 
   const [showAddBugDialog, setShowAddBugDialog] = useState(false);
   const [bugs, setBugs] = useState<string[]>(group.bugs || []);
+  const statusHtml = useMemo(
+    () => (group.statusMessage ? renderMarkdown(group.statusMessage) : null),
+    [group.statusMessage],
+  );
+
   return (
     <Box sx={{ padding: '16px' }}>
       <Typography variant="h5">
@@ -140,8 +147,23 @@ export const GroupHeader = ({
           />
         ) : null}
       </Box>
-      <Typography variant="body1">
-        {group.statusMessage || (
+      <Typography>
+        {statusHtml ? (
+          <SanitizedHtml
+            css={{
+              pre: {
+                wordBreak: 'break-word',
+                whiteSpace: 'pre-wrap',
+                padding: '8px',
+                backgroundColor: 'var(--block-background-color)',
+              },
+              code: {
+                backgroundColor: 'var(--block-background-color)',
+              },
+            }}
+            html={statusHtml}
+          />
+        ) : (
           <em style={{ opacity: '50%' }}>
             No status message has been entered yet.
           </em>

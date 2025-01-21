@@ -56,3 +56,20 @@ func (s *DecoratedAlerts) BatchUpdateAlerts(ctx context.Context, req *BatchUpdat
 	}
 	return
 }
+
+func (s *DecoratedAlerts) AnalyzeAlerts(ctx context.Context, req *AnalyzeAlertsRequest) (rsp *AnalyzeAlertsResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "AnalyzeAlerts", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.AnalyzeAlerts(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "AnalyzeAlerts", rsp, err)
+	}
+	return
+}

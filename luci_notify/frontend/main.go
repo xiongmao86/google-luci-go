@@ -22,8 +22,11 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config/server/cfgmodule"
 	"go.chromium.org/luci/grpc/prpc"
+	"go.chromium.org/luci/luci_notify/internal/resultdb"
+	"go.chromium.org/luci/luci_notify/internal/sorbet"
 	luciserver "go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/cron"
@@ -72,6 +75,18 @@ func main() {
 	notify.InitDispatcher(&tq.Default)
 
 	luciserver.Main(nil, modules, func(srv *luciserver.Server) error {
+		sc, err := sorbet.NewClient(srv.Context, srv.Options.CloudProject)
+		if err != nil {
+			logging.Errorf(srv.Context, "Failed to create Sorbet client: %v", err)
+			return err
+		}
+		// FIXME: get the hostname from the arguments or something.
+		rdbc, err := resultdb.NewClient(srv.Context, "results.api.cr.dev")
+		if err != nil {
+			logging.Errorf(srv.Context, "Failed to create ResultDB client: %v", err)
+			return err
+		}
+
 		// Cron endpoints.
 		cron.RegisterHandler("update-config", config.UpdateHandler)
 		cron.RegisterHandler("update-tree-status", notify.UpdateTreeStatus)
@@ -91,7 +106,7 @@ func main() {
 			Service: &server.TreeCloserServer{},
 			Prelude: checkAPIAccess,
 		})
-		pb.RegisterAlertsServer(srv, rpc.NewAlertsServer())
+		pb.RegisterAlertsServer(srv, rpc.NewAlertsServer(sc, rdbc))
 
 		// Redirect the frontend to rpcexplorer.
 		srv.Routes.GET("/", nil, func(ctx *router.Context) {

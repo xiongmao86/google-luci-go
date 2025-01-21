@@ -10,6 +10,24 @@ import { Timestamp } from "../../../../../../google/protobuf/timestamp.pb";
 
 export const protobufPackage = "luci.notify.v1";
 
+export interface AnalyzeAlertsRequest {
+  readonly alerts: readonly AnalyzeAlertEntry[];
+  /** Optional: allows specifying the model, defaults to Gemini 2 */
+  readonly model: string;
+}
+
+export interface AnalyzeAlertEntry {
+  readonly name: string;
+  readonly latestBuildId: string;
+}
+
+export interface AnalyzeAlertsResponse {
+  readonly title: string;
+  readonly summary: string;
+  /** Confidence score from Gemini */
+  readonly confidence: number;
+}
+
 export interface BatchGetAlertsRequest {
   /**
    * The resource names of the alerts to get.
@@ -95,6 +113,252 @@ export interface BatchUpdateAlertsResponse {
    */
   readonly alerts: readonly Alert[];
 }
+
+function createBaseAnalyzeAlertsRequest(): AnalyzeAlertsRequest {
+  return { alerts: [], model: "" };
+}
+
+export const AnalyzeAlertsRequest: MessageFns<AnalyzeAlertsRequest> = {
+  encode(message: AnalyzeAlertsRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    for (const v of message.alerts) {
+      AnalyzeAlertEntry.encode(v!, writer.uint32(10).fork()).join();
+    }
+    if (message.model !== "") {
+      writer.uint32(18).string(message.model);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): AnalyzeAlertsRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseAnalyzeAlertsRequest() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.alerts.push(AnalyzeAlertEntry.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.model = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): AnalyzeAlertsRequest {
+    return {
+      alerts: globalThis.Array.isArray(object?.alerts)
+        ? object.alerts.map((e: any) => AnalyzeAlertEntry.fromJSON(e))
+        : [],
+      model: isSet(object.model) ? globalThis.String(object.model) : "",
+    };
+  },
+
+  toJSON(message: AnalyzeAlertsRequest): unknown {
+    const obj: any = {};
+    if (message.alerts?.length) {
+      obj.alerts = message.alerts.map((e) => AnalyzeAlertEntry.toJSON(e));
+    }
+    if (message.model !== "") {
+      obj.model = message.model;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<AnalyzeAlertsRequest>): AnalyzeAlertsRequest {
+    return AnalyzeAlertsRequest.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<AnalyzeAlertsRequest>): AnalyzeAlertsRequest {
+    const message = createBaseAnalyzeAlertsRequest() as any;
+    message.alerts = object.alerts?.map((e) => AnalyzeAlertEntry.fromPartial(e)) || [];
+    message.model = object.model ?? "";
+    return message;
+  },
+};
+
+function createBaseAnalyzeAlertEntry(): AnalyzeAlertEntry {
+  return { name: "", latestBuildId: "" };
+}
+
+export const AnalyzeAlertEntry: MessageFns<AnalyzeAlertEntry> = {
+  encode(message: AnalyzeAlertEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.name !== "") {
+      writer.uint32(10).string(message.name);
+    }
+    if (message.latestBuildId !== "") {
+      writer.uint32(18).string(message.latestBuildId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): AnalyzeAlertEntry {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseAnalyzeAlertEntry() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.name = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.latestBuildId = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): AnalyzeAlertEntry {
+    return {
+      name: isSet(object.name) ? globalThis.String(object.name) : "",
+      latestBuildId: isSet(object.latestBuildId) ? globalThis.String(object.latestBuildId) : "",
+    };
+  },
+
+  toJSON(message: AnalyzeAlertEntry): unknown {
+    const obj: any = {};
+    if (message.name !== "") {
+      obj.name = message.name;
+    }
+    if (message.latestBuildId !== "") {
+      obj.latestBuildId = message.latestBuildId;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<AnalyzeAlertEntry>): AnalyzeAlertEntry {
+    return AnalyzeAlertEntry.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<AnalyzeAlertEntry>): AnalyzeAlertEntry {
+    const message = createBaseAnalyzeAlertEntry() as any;
+    message.name = object.name ?? "";
+    message.latestBuildId = object.latestBuildId ?? "";
+    return message;
+  },
+};
+
+function createBaseAnalyzeAlertsResponse(): AnalyzeAlertsResponse {
+  return { title: "", summary: "", confidence: 0 };
+}
+
+export const AnalyzeAlertsResponse: MessageFns<AnalyzeAlertsResponse> = {
+  encode(message: AnalyzeAlertsResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.title !== "") {
+      writer.uint32(10).string(message.title);
+    }
+    if (message.summary !== "") {
+      writer.uint32(18).string(message.summary);
+    }
+    if (message.confidence !== 0) {
+      writer.uint32(29).float(message.confidence);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): AnalyzeAlertsResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseAnalyzeAlertsResponse() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.title = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.summary = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 29) {
+            break;
+          }
+
+          message.confidence = reader.float();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): AnalyzeAlertsResponse {
+    return {
+      title: isSet(object.title) ? globalThis.String(object.title) : "",
+      summary: isSet(object.summary) ? globalThis.String(object.summary) : "",
+      confidence: isSet(object.confidence) ? globalThis.Number(object.confidence) : 0,
+    };
+  },
+
+  toJSON(message: AnalyzeAlertsResponse): unknown {
+    const obj: any = {};
+    if (message.title !== "") {
+      obj.title = message.title;
+    }
+    if (message.summary !== "") {
+      obj.summary = message.summary;
+    }
+    if (message.confidence !== 0) {
+      obj.confidence = message.confidence;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<AnalyzeAlertsResponse>): AnalyzeAlertsResponse {
+    return AnalyzeAlertsResponse.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<AnalyzeAlertsResponse>): AnalyzeAlertsResponse {
+    const message = createBaseAnalyzeAlertsResponse() as any;
+    message.title = object.title ?? "";
+    message.summary = object.summary ?? "";
+    message.confidence = object.confidence ?? 0;
+    return message;
+  },
+};
 
 function createBaseBatchGetAlertsRequest(): BatchGetAlertsRequest {
   return { names: [] };
@@ -544,6 +808,7 @@ export interface Alerts {
   BatchGetAlerts(request: BatchGetAlertsRequest): Promise<BatchGetAlertsResponse>;
   /** BatchUpdateAlerts allows updating the mutable data on a batch of alerts. */
   BatchUpdateAlerts(request: BatchUpdateAlertsRequest): Promise<BatchUpdateAlertsResponse>;
+  AnalyzeAlerts(request: AnalyzeAlertsRequest): Promise<AnalyzeAlertsResponse>;
 }
 
 export const AlertsServiceName = "luci.notify.v1.Alerts";
@@ -556,6 +821,7 @@ export class AlertsClientImpl implements Alerts {
     this.rpc = rpc;
     this.BatchGetAlerts = this.BatchGetAlerts.bind(this);
     this.BatchUpdateAlerts = this.BatchUpdateAlerts.bind(this);
+    this.AnalyzeAlerts = this.AnalyzeAlerts.bind(this);
   }
   BatchGetAlerts(request: BatchGetAlertsRequest): Promise<BatchGetAlertsResponse> {
     const data = BatchGetAlertsRequest.toJSON(request);
@@ -567,6 +833,12 @@ export class AlertsClientImpl implements Alerts {
     const data = BatchUpdateAlertsRequest.toJSON(request);
     const promise = this.rpc.request(this.service, "BatchUpdateAlerts", data);
     return promise.then((data) => BatchUpdateAlertsResponse.fromJSON(data));
+  }
+
+  AnalyzeAlerts(request: AnalyzeAlertsRequest): Promise<AnalyzeAlertsResponse> {
+    const data = AnalyzeAlertsRequest.toJSON(request);
+    const promise = this.rpc.request(this.service, "AnalyzeAlerts", data);
+    return promise.then((data) => AnalyzeAlertsResponse.fromJSON(data));
   }
 }
 

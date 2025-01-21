@@ -32,6 +32,23 @@ service Alerts {
 
   // BatchUpdateAlerts allows updating the mutable data on a batch of alerts.
   rpc BatchUpdateAlerts(BatchUpdateAlertsRequest) returns (BatchUpdateAlertsResponse) {};
+
+  rpc AnalyzeAlerts(AnalyzeAlertsRequest) returns (AnalyzeAlertsResponse) {};
+
+}
+
+message AnalyzeAlertsRequest {
+  repeated AnalyzeAlertEntry alerts = 1;
+  string model = 2; // Optional: allows specifying the model, defaults to Gemini 2
+}
+message AnalyzeAlertEntry {
+  string name = 1;
+  string latest_build_id = 2;
+}
+message AnalyzeAlertsResponse {
+  string title = 1;
+  string summary = 2;
+  float confidence = 3; // Confidence score from Gemini
 }
 
 message BatchGetAlertsRequest {

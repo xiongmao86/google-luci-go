@@ -18,31 +18,43 @@ package rpc
 import (
 	"context"
 	"fmt"
+	"io"
+	"net/http"
+	"net/url"
 	"regexp"
+	"strings"
 
 	"cloud.google.com/go/spanner"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/protobuf/types/known/fieldmaskpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/appstatus"
+	"go.chromium.org/luci/luci_notify/internal/resultdb"
+	"go.chromium.org/luci/luci_notify/internal/sorbet"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/span"
 
 	pb "go.chromium.org/luci/luci_notify/api/service/v1"
 	"go.chromium.org/luci/luci_notify/internal/alerts"
+	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
-type alertsServer struct{}
+type alertsServer struct {
+	sc  sorbet.GenerateClient
+	rdb *resultdb.Client
+}
 
 var _ pb.AlertsServer = &alertsServer{}
 
 // NewAlertsServer creates a new server to handle Alerts requests.
-func NewAlertsServer() *pb.DecoratedAlerts {
+func NewAlertsServer(sc sorbet.GenerateClient, rdb *resultdb.Client) *pb.DecoratedAlerts {
 	return &pb.DecoratedAlerts{
 		Prelude:  checkAllowedPrelude,
-		Service:  &alertsServer{},
+		Service:  &alertsServer{sc: sc, rdb: rdb},
 		Postlude: gRPCifyAndLogPostlude,
 	}
 }
@@ -187,4 +199,216 @@ func permissionDeniedError(err error) error {
 // The error message is shared with the requester as is.
 func abortedError(err error) error {
 	return appstatus.Attachf(err, codes.Aborted, "%s", err)
+}
+
+// AnalyzeAlerts analyzes a group of alerts using Gemini.
+func (s *alertsServer) AnalyzeAlerts(ctx context.Context, req *pb.AnalyzeAlertsRequest) (*pb.AnalyzeAlertsResponse, error) {
+	// 1. Gather Alert Data
+	alertNames := req.GetAlerts()
+	alertKeys := make([]string, len(alertNames))
+	for i, alert := range alertNames {
+		key, err := parseAlertName(alert.Name)
+		if err != nil {
+			return nil, invalidArgumentError(errors.Annotate(err, "alert_names[%v]", i).Err())
+		}
+		alertKeys = append(alertKeys, key)
+	}
+
+	title, err := generateTitle(ctx, s.sc, req.GetAlerts())
+	if err != nil {
+		return nil, errors.Annotate(err, "generateTitle").Err()
+	}
+
+	summary, err := generateSummary(ctx, s.sc, s.rdb, req.Alerts)
+	if err != nil {
+		return nil, errors.Annotate(err, "generateSummary").Err()
+	}
+
+	// 5. Construct Response
+	resp := &pb.AnalyzeAlertsResponse{
+		Title:   title,
+		Summary: summary,
+	}
+
+	return resp, nil
+}
+
+func generateTitle(ctx context.Context, sc sorbet.GenerateClient, alerts []*pb.AnalyzeAlertEntry) (string, error) {
+	prompt := "Suggest a concise title for a group of alerts consisting of the following alerts. Give a single title only.  Use 50 characters or less. Reply in plain text only.\n\n"
+	for _, alert := range alerts {
+		prompt += fmt.Sprintf("Alert ID: %s\n", alert.Name)
+	}
+
+	geminiResponse, err := sc.Generate(ctx, prompt)
+	if err != nil {
+		logging.Errorf(ctx, "Failed to generate text from Sorbet: %v", err)
+		return "", err
+	}
+
+	if geminiResponse.BlockReason != "" {
+		return "", errors.New(geminiResponse.BlockReason) // Handle blocked response
+	}
+	return geminiResponse.Candidate, nil
+}
+
+func generateSummary(ctx context.Context, sc sorbet.GenerateClient, rdb *resultdb.Client, alerts []*pb.AnalyzeAlertEntry) (string, error) {
+	logs := []string{}
+	for _, alert := range alerts {
+		log, err := alertToLog(ctx, rdb, alert)
+		if err != nil {
+			logging.Warningf(ctx, "Error getting log: %v", err)
+			continue
+		}
+		if log != "" {
+			logs = append(logs, log)
+		}
+		if len(logs) >= 3 {
+			break
+		}
+	}
+
+	prompt := `You are an assistant to an experienced engineer attempting to triage, investigate, debug and resolve failures in a large codebase.
+	The data provided will all be related to what the engineer considers to be failures coming from a single root cause.  Suggest any information
+	from the data that may suggest the cause of the problem so that the engineer can act on it.  Be as concise as possible, but format the response
+	for maximum readability. Omit any information that is not likely to be immediately helpful to the engineer.`
+
+	if len(logs) > 0 {
+		prompt += `Include the single most relevant block of test log, limited to 5 lines of test log output.`
+	}
+	prompt += `End with a disclaimer that the response is AI generated and may be incorrect.	Reply in markdown.
+
+	The format of an alert id is project/bucket/builder/step/test variant hash/test id
+
+	The test variant is the configuration that a test was executed in, e.g. platform=mac,os=macos-12`
+
+	for _, alert := range alerts {
+		prompt += fmt.Sprintf("Alert ID: %s\n", alert.Name)
+	}
+
+	if len(logs) > 0 {
+		prompt += "Here are some logs for the failures:\n\n"
+		for _, log := range logs {
+			prompt += "======= BEGIN LOG ========\n" + log + "\n======= END LOG ========\n\n"
+		}
+	}
+
+	fmt.Printf("\n\nprompt: %s\n\n", prompt)
+	geminiResponse, err := sc.Generate(ctx, prompt)
+	if err != nil {
+		logging.Errorf(ctx, "Failed to generate text from Sorbet: %v", err)
+		return "", err
+	}
+
+	if geminiResponse.BlockReason != "" {
+		return "", errors.New(geminiResponse.BlockReason) // Handle blocked response
+	}
+	return geminiResponse.Candidate, nil
+}
+
+func alertToLog(ctx context.Context, rdb *resultdb.Client, alert *pb.AnalyzeAlertEntry) (string, error) {
+	key, err := parseAlertName(alert.Name)
+	if err != nil {
+		return "", errors.Annotate(err, "alertToLog").Err()
+	}
+	parts, err := alertKeyToParts(key)
+	req := &rdbpb.QueryTestResultsRequest{
+		Invocations: []string{fmt.Sprintf("invocations/build-%v", alert.LatestBuildId)},
+		Predicate: &rdbpb.TestResultPredicate{
+			TestIdRegexp: parts.testId,
+		},
+		ReadMask: &fieldmaskpb.FieldMask{
+			Paths: []string{"summary_html", "failure_reason", "variant_hash"},
+		},
+	}
+	resp, err := rdb.QueryTestResults(ctx, req)
+	if err != nil {
+		return "", errors.Annotate(err, "querying run test verdicts").Err()
+	}
+	for _, result := range resp.TestResults {
+		if result.VariantHash == parts.variantHash {
+			fmt.Printf("trying to extract log.")
+			return extractLogFromResult(ctx, rdb, result)
+		}
+	}
+	// No log found, ignore.
+	return "", nil
+}
+
+type alertParts struct {
+	project     string
+	bucket      string
+	builder     string
+	step        string
+	variantHash string
+	testId      string
+}
+
+func alertKeyToParts(key string) (*alertParts, error) {
+	decoded, err := url.PathUnescape(key)
+	if err != nil {
+		return nil, errors.Annotate(err, "alertKeyToParts").Err()
+	}
+
+	bits := strings.SplitN(decoded, "/", 6)
+	parts := alertParts{}
+	if len(bits) > 0 {
+		parts.project = bits[0]
+	}
+	if len(bits) > 1 {
+		parts.bucket = bits[1]
+	}
+	if len(bits) > 2 {
+		parts.builder = bits[2]
+	}
+	if len(bits) > 3 {
+		parts.step = bits[3]
+	}
+	if len(bits) > 4 {
+		parts.variantHash = bits[4]
+	}
+	if len(bits) > 5 {
+		parts.testId = bits[5]
+	}
+	return &parts, nil
+}
+
+var referencedArtifactExp = regexp.MustCompile(`<text-artifact\s+artifact-id="([^"]+)"\s*/>`)
+
+func extractLogFromResult(ctx context.Context, rdb *resultdb.Client, result *rdbpb.TestResult) (string, error) {
+	fmt.Printf("%v", result)
+	// if result.FailureReason != nil && result.FailureReason.PrimaryErrorMessage != "" {
+	// 	return result.FailureReason.PrimaryErrorMessage, nil
+	// }
+	if result.SummaryHtml != "" {
+		// FIXME: Maybe retrieve artifact here.
+		match := referencedArtifactExp.FindStringSubmatch(result.SummaryHtml)
+		if match == nil {
+			return result.SummaryHtml, nil
+		}
+		return getTestArtifactContent(ctx, rdb, result, match[1])
+	}
+	return "", nil
+}
+
+func getTestArtifactContent(ctx context.Context, rdb *resultdb.Client, result *rdbpb.TestResult, artifactId string) (string, error) {
+	artifactName := fmt.Sprintf("%s/artifacts/%s", result.Name, artifactId)
+	req := &rdbpb.GetArtifactRequest{
+		Name: artifactName,
+	}
+	artifact, err := rdb.GetArtifact(ctx, req)
+	if err != nil {
+		return "", errors.Annotate(err, "getting artifact").Err()
+	}
+
+	resp, err := http.Get(artifact.FetchUrl)
+	if err != nil {
+		return "", errors.Annotate(err, "fetching artifact content").Err()
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return "", errors.Annotate(err, "reading artifact content").Err()
+	}
+
+	return string(body), nil
 }

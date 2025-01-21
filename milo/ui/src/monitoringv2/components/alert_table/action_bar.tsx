@@ -142,7 +142,7 @@ export const ActionBar = ({
           {showCreateGroupDialog ? (
             <CreateGroupDialog
               onClose={() => setShowCreateGroupDialog(false)}
-              alertKeys={Object.keys(selectedAlertKeys)}
+              alerts={alerts.filter((a) => selectedAlertKeys[a.alert.key])}
               createGroup={createGroupAndUnselect}
             />
           ) : null}

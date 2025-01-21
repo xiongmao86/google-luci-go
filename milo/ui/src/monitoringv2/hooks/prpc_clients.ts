@@ -25,6 +25,8 @@ export function useSoMAlertsClient() {
 
 export function useNotifyAlertsClient() {
   return usePrpcServiceClient({
+    // FIXME!!
+    insecure: true,
     host: SETTINGS.luciNotify.host,
     ClientImpl: NotifyAlertsClientImpl,
   });
