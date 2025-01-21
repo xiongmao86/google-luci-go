@@ -34,6 +34,24 @@
       "parentUuid": "fc7cc350_2e5f5746",
       "revId": "5c760fe47bfa6322c45045c7ef9adf4f22fe8b35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f27bb61a_12de8d5f",
+        "filename": "logdog/client/coordinator/stream.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-21T22:56:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f00cb57e_0dd39cc2",
+      "revId": "5c760fe47bfa6322c45045c7ef9adf4f22fe8b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
