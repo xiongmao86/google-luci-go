@@ -39,6 +39,30 @@
       },
       "revId": "149e95f438c94a1ed7cd3602f801be68c590112d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a3f995_bec40750",
+        "filename": "cipd/appengine/impl/monitoring/metrics.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-21T23:49:22Z",
+      "side": 1,
+      "message": "Oops, I thought I reverted this - must have just gotten the git index reverted :/",
+      "parentUuid": "1947f24b_bcd1c60d",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 7
+      },
+      "revId": "149e95f438c94a1ed7cd3602f801be68c590112d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
