@@ -25,7 +25,7 @@ import (
 )
 
 var bytesRequested = metric.NewCounter(
-	"downloads/bytes",
+	"cipd/downloads/bytes",
 	"Bytes requested for download by clients.",
 	&types.MetricMetadata{Units: types.Bytes},
 	field.String("client_name"),
