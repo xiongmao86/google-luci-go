@@ -48,12 +48,8 @@ func TestTaskToRuns(t *testing.T) {
 
 		buildToRuns := func(taskReq *TaskRequest) []*TaskToRun {
 			res := make([]*TaskToRun, len(taskReq.TaskSlices))
-			for i, slice := range taskReq.TaskSlices {
-				key, _ := TaskRequestToToRunKey(ctx, taskReq, i)
-				res[i] = &TaskToRun{
-					Key:        key,
-					Dimensions: slice.Properties.Dimensions,
-				}
+			for i := range len(taskReq.TaskSlices) {
+				res[i], _ = NewTaskToRun(ctx, taskReq, i)
 			}
 			return res
 		}

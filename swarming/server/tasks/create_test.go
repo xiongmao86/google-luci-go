@@ -251,11 +251,11 @@ func TestCreation(t *testing.T) {
 					},
 				},
 			}
-			res, err := c.Run(ctx)
+			trs, err := c.Run(ctx)
 			assert.NoErr(t, err)
-			assert.Loosely(t, res, should.NotBeNil)
+			assert.Loosely(t, trs, should.NotBeNil)
 			assert.That(
-				t, model.RequestKeyToTaskID(res.TaskRequestKey(), model.AsRequest),
+				t, model.RequestKeyToTaskID(trs.TaskRequestKey(), model.AsRequest),
 				should.Equal("2cbe1fa55012fa10"))
 		})
 	})
