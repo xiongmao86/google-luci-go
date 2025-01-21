@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa161e40_5ccd5de3",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-21T22:23:15Z",
+      "side": 1,
+      "message": "Argh, done",
+      "parentUuid": "2d79f2f4_17c19569",
+      "range": {
+        "startLine": 479,
+        "startChar": 5,
+        "endLine": 479,
+        "endChar": 11
+      },
+      "revId": "d9e6c156a6e099f59ce02fb2e9f5e47dc341a629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff543064_ef44eb7e",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "287a5db8_44802136",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-21T22:23:15Z",
+      "side": 1,
+      "message": "I was intending to look at the rate of change to see when there are spikes in \u003e1 attempts... but you make a good point - I\u0027ll switch it to a distribution as well.",
+      "parentUuid": "ff543064_ef44eb7e",
+      "range": {
+        "startLine": 490,
+        "startChar": 1,
+        "endLine": 490,
+        "endChar": 57
+      },
+      "revId": "d9e6c156a6e099f59ce02fb2e9f5e47dc341a629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1610ed5e_0f5632b3",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-01-21T21:44:12Z",
       "side": 1,
       "message": "I think we should bump this now, since adding noise to metrics is more harmful than to logs. Make it few MB or something.",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "d9e6c156a6e099f59ce02fb2e9f5e47dc341a629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e17795_cd22d9d9",
+        "filename": "cipd/appengine/impl/gs/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-21T22:23:15Z",
+      "side": 1,
+      "message": "sg, changed to 8MB",
+      "parentUuid": "1610ed5e_0f5632b3",
       "range": {
         "startLine": 31,
         "startChar": 28,
