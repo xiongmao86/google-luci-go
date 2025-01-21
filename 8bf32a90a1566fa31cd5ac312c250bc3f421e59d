@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e43375f3_41fa71e9",
+        "filename": "auth_service/impl/servers/groups/cache_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-01-21T00:20:59Z",
+      "side": 1,
+      "message": "Yeah I guess that is true. I am still going to be confused if I add a new group and it doesn\u0027t appear though.. probably gonna go ahead and try to create it 5 more times.",
+      "parentUuid": "e837f400_9b243420",
+      "revId": "8bf32a90a1566fa31cd5ac312c250bc3f421e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a7b3410_c458b54c",
