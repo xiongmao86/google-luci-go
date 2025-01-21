@@ -24,6 +24,7 @@ import (
 
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
+	luciproto "go.chromium.org/luci/common/proto"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/sync/parallel"
@@ -202,7 +203,7 @@ func updateProjectNotifiers(ctx context.Context, parentKey *datastore.Key, notif
 
 				for _, cfgTreeCloser := range cfgNotifier.TreeClosers {
 					treeCloser := treeClosers[treeCloserIndex]
-					treeCloser.TreeCloser = *cfgTreeCloser
+					treeCloser.TreeCloser = luciproto.GClone(cfgTreeCloser)
 
 					// Default the status to "Open" for new TreeClosers that we haven't
 					// yet seen any builds for.
