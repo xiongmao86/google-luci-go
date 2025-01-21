@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9fd316e_d24400f7",
+        "filename": "cipd/appengine/impl/gs/retry.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-21T22:24:19Z",
+      "side": 1,
+      "message": "for no one in particular - I find this retry API to be the weirdest thing every time I have to interact with it 😞",
+      "revId": "20f18a2a2d1eed7caae4e4793b66f0c15b4f8fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
