@@ -34,6 +34,23 @@
       "parentUuid": "630667f3_22981853",
       "revId": "31d211d3530bdaac6e3ce4a8b4cc6065c7dc62f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68abbd75_37c45ec8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-21T22:33:27Z",
+      "side": 1,
+      "message": "What will be reading this proto?\n\nThese are Swarming configuration protos read by the Swarming server.",
+      "revId": "31d211d3530bdaac6e3ce4a8b4cc6065c7dc62f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
