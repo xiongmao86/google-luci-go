@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d4eba5f_571bbc31",
+        "filename": "cipd/appengine/impl/gs/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-21T22:27:47Z",
+      "side": 1,
+      "message": "attempts or retries?\n\nwhat does value of 1 mean? It succeeded on the first attempt or it succeeded after a retry?\n\nLooks like it is attempts, not retries.",
+      "range": {
+        "startLine": 25,
+        "startChar": 19,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "20f18a2a2d1eed7caae4e4793b66f0c15b4f8fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b9fd316e_d24400f7",
