@@ -139,8 +139,19 @@ func (c *Creation) Run(ctx context.Context) (*model.TaskResultSummary, error) {
 		}
 	}
 
+	var toRun *model.TaskToRun
+	if dupResult == nil {
+		// The task has to run.
+		// All tasks are RBE tasks so always start with zeroth slice.
+		// If there are slices that can't execute due to missing bots, there
+		// will be a ping pong game between Swarming and RBE skipping them.
+		trs.CurrentTaskSlice = 0
+		toRun, err = model.NewTaskToRun(ctx, tr, 0)
+		if err != nil {
+			return nil, err
+		}
+	}
 	// TODO(b/355013250): Create ResultDB invocation.
-	// TODO(b/355013251): Create TaskToRun.
 
 	err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 		// Recheck TaskRequestID in transaction in case it has just been
@@ -191,6 +202,10 @@ func (c *Creation) Run(ctx context.Context) (*model.TaskResultSummary, error) {
 				ExpireAt: now.Add(time.Hour * 24 * 7),
 			}
 			toPut = append(toPut, tri)
+		}
+
+		if toRun != nil {
+			toPut = append(toPut, toRun)
 		}
 
 		// TODO(b/355013251): submit to RBE
