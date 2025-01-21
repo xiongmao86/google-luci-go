@@ -28,6 +28,7 @@ import (
 	fieldmaskpb "google.golang.org/protobuf/types/known/fieldmaskpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -61,12 +62,14 @@ func TestGroupsServer(t *testing.T) {
 
 	ftt.Run("ListGroups RPC call", t, func(t *ftt.Test) {
 		srv := Server{
-			authGroupsProvider: &CachingGroupsProvider{},
+			authGroupsProvider: NewCachingGroupsProvider(),
 		}
 		ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
 			Identity:       "user:someone@example.com",
 			IdentityGroups: []string{"testers"},
 		})
+		testTime := time.Date(2023, 2, 1, 0, 0, 0, 0, time.UTC)
+		ctx, tc := testclock.UseTime(ctx, testTime)
 
 		// Groups built from model.AuthGroup definition.
 		assert.Loosely(t, datastore.Put(ctx,
@@ -187,11 +190,18 @@ func TestGroupsServer(t *testing.T) {
 		resp, err := srv.ListGroups(ctx, &emptypb.Empty{})
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, resp.Groups, should.Match(expectedResp.Groups))
+
+		t.Run("returns cached groups", func(t *ftt.Test) {
+			tc.Add(groupsCacheExpiration - 1)
+			resp, err := srv.ListGroups(ctx, &emptypb.Empty{})
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, resp.Groups, should.Match(expectedResp.Groups))
+		})
 	})
 
 	ftt.Run("GetGroup RPC call", t, func(t *ftt.Test) {
 		srv := Server{
-			authGroupsProvider: &CachingGroupsProvider{},
+			authGroupsProvider: NewCachingGroupsProvider(),
 		}
 		ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
 			Identity:       "user:someone@example.com",
@@ -342,7 +352,7 @@ func TestGroupsServer(t *testing.T) {
 
 	ftt.Run("GetLegacyAuthGroup REST call", t, func(t *ftt.Test) {
 		srv := Server{
-			authGroupsProvider: &CachingGroupsProvider{},
+			authGroupsProvider: NewCachingGroupsProvider(),
 		}
 		ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
 			Identity:       "user:someone@example.com",
@@ -437,7 +447,7 @@ func TestGroupsServer(t *testing.T) {
 
 	ftt.Run("CreateGroup RPC call", t, func(t *ftt.Test) {
 		srv := Server{
-			authGroupsProvider: &CachingGroupsProvider{},
+			authGroupsProvider: NewCachingGroupsProvider(),
 		}
 		ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
 			Identity: "user:someone@example.com",
@@ -549,7 +559,7 @@ func TestGroupsServer(t *testing.T) {
 
 	ftt.Run("UpdateGroup RPC call", t, func(t *ftt.Test) {
 		srv := Server{
-			authGroupsProvider: &CachingGroupsProvider{},
+			authGroupsProvider: NewCachingGroupsProvider(),
 		}
 		ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
 			Identity:       "user:someone@example.com",
@@ -729,7 +739,7 @@ func TestGroupsServer(t *testing.T) {
 
 	ftt.Run("DeleteGroup RPC call", t, func(t *ftt.Test) {
 		srv := Server{
-			authGroupsProvider: &CachingGroupsProvider{},
+			authGroupsProvider: NewCachingGroupsProvider(),
 		}
 		ctx := memory.Use(context.Background())
 		ctx = info.SetImageVersion(ctx, "test-version")
@@ -885,7 +895,7 @@ func TestGroupsServer(t *testing.T) {
 		)
 
 		srv := Server{
-			authGroupsProvider: &CachingGroupsProvider{},
+			authGroupsProvider: NewCachingGroupsProvider(),
 		}
 		ctx := memory.Use(context.Background())
 		assert.Loosely(t, datastore.Put(ctx,
@@ -1097,7 +1107,7 @@ func TestGroupsServer(t *testing.T) {
 		)
 
 		srv := Server{
-			authGroupsProvider: &CachingGroupsProvider{},
+			authGroupsProvider: NewCachingGroupsProvider(),
 		}
 		ctx := memory.Use(context.Background())
 		assert.Loosely(t, datastore.Put(ctx,
