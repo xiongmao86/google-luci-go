@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "630667f3_22981853",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-21T22:05:55Z",
+      "side": 1,
+      "message": "Why is this here? Is this part of Swarming?",
+      "revId": "31d211d3530bdaac6e3ce4a8b4cc6065c7dc62f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
