@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aabcd891_fba1003c",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-21T21:30:36Z",
+      "side": 1,
+      "message": "this SHOULD report the speed into the cumulative distribution for EACH read attempt (note that trackSpeed is the effective speed, including failures+retries). The success field at the end is simply key\u0027d on if the error is nil or not.",
+      "revId": "9c957fd60017ab49aeeabe6db807bf44e61b6e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e898614f_54f90a13",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-21T21:30:36Z",
+      "side": 1,
+      "message": "note: I moved this after the r.trackSpeed call as I believe this was masking the report for the last chunk, because err \u003d io.EOF would cause the trackSpeed call to be skipped.",
+      "revId": "9c957fd60017ab49aeeabe6db807bf44e61b6e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
