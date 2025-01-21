@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d79f2f4_17c19569",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-21T21:44:12Z",
+      "side": 1,
+      "message": "n?",
+      "range": {
+        "startLine": 479,
+        "startChar": 5,
+        "endLine": 479,
+        "endChar": 11
+      },
+      "revId": "d9e6c156a6e099f59ce02fb2e9f5e47dc341a629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff543064_ef44eb7e",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-21T21:44:12Z",
+      "side": 1,
+      "message": "this is a bit weird, with downloadAttempts being a counter\n\nthe only meaningful thing we can do with counters is to calculate their rate of changes\n\nso we\u0027d able to show how many chunks per second are being downloaded (for \"success:true\" stream) or how many tries per second are being performed (for \"success:false\" stream). Except \"tries per second\" will also include the initial attempt.\n\nIs that what you intended?\n\nI think downloadAttempts should be a cumulative distribution as well. Then we could tell more clearly if retries are happening and if they are helping.",
+      "range": {
+        "startLine": 490,
+        "startChar": 1,
+        "endLine": 490,
+        "endChar": 57
+      },
+      "revId": "d9e6c156a6e099f59ce02fb2e9f5e47dc341a629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1610ed5e_0f5632b3",
+        "filename": "cipd/appengine/impl/gs/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-21T21:44:12Z",
+      "side": 1,
+      "message": "I think we should bump this now, since adding noise to metrics is more harmful than to logs. Make it few MB or something.",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "d9e6c156a6e099f59ce02fb2e9f5e47dc341a629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
