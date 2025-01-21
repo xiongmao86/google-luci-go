@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e837f400_9b243420",
+        "filename": "auth_service/impl/servers/groups/cache_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-21T00:18:44Z",
+      "side": 1,
+      "message": "Most `AuthDB` changes are member changes, and not actually creating/deleting any groups. So it\u0027s okay for `ListGroups` to be a tiny bit (up to 30s) stale.",
+      "parentUuid": "1864a928_a1c56b60",
+      "revId": "8bf32a90a1566fa31cd5ac312c250bc3f421e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a7b3410_c458b54c",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-20T21:03:47Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Spellchecker: \"Warmup\" is a possible misspelling of \"Warm up\" or \"Warm-up\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"Warmup\" is a possible misspelling of \"Warm up\" or \"Warm-up\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 86,
+        "startChar": 3,
+        "endLine": 86,
+        "endChar": 9
+      },
+      "revId": "8bf32a90a1566fa31cd5ac312c250bc3f421e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4181ade_98434209",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-21T00:18:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a7b3410_c458b54c",
       "range": {
         "startLine": 86,
         "startChar": 3,
