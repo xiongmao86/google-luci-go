@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d76a0709_20abcb48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-21T23:47:07Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "149e95f438c94a1ed7cd3602f801be68c590112d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1947f24b_bcd1c60d",
+        "filename": "cipd/appengine/impl/monitoring/metrics.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-21T23:47:07Z",
+      "side": 1,
+      "message": "better don\u0027t touch it in this CL yet\notherwise once this auto-deployed to chrome-infra-packages-dev, we may end up registering this new metric in Monarch, just to kill it right away in the follow up CL\n\nIt will linger in auto-completion etc for a while after that.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 7
+      },
+      "revId": "149e95f438c94a1ed7cd3602f801be68c590112d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
