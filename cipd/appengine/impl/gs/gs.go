@@ -447,6 +447,7 @@ func (r *readerImpl) ReadAt(p []byte, off int64) (n int, err error) {
 	attempts := 0
 	err = withRetry(r.ctx, func() error {
 		defer func() { attempts++ }()
+		attemptStarted := time.Now()
 
 		n = 0
 
@@ -475,6 +476,9 @@ func (r *readerImpl) ReadAt(p []byte, off int64) (n int, err error) {
 		defer googleapi.CloseBody(resp)
 
 		n, err = io.ReadFull(resp.Body, p[:int(toRead)])
+		if toRead >= smallChunkThreshold {
+			downloadLargeChunkSpeed.Add(r.ctx, float64(n)/time.Since(attemptStarted).Seconds(), err == nil)
+		}
 		if err != nil {
 			return errors.Annotate(err, "failed to read the response").Tag(transient.Tag).Err()
 		}
@@ -482,12 +486,15 @@ func (r *readerImpl) ReadAt(p []byte, off int64) (n int, err error) {
 		return nil
 	})
 
-	if err == nil && off+toRead == r.size {
-		err = io.EOF
-	}
+	// record the number of attempts we took, with if we eventually had success.
+	downloadAttempts.Add(r.ctx, int64(attempts), err == nil)
 
 	if err == nil {
 		r.trackSpeed(toRead, time.Since(started), attempts)
+	}
+
+	if err == nil && off+toRead == r.size {
+		err = io.EOF
 	}
 
 	return
@@ -495,7 +502,7 @@ func (r *readerImpl) ReadAt(p []byte, off int64) (n int, err error) {
 
 func (r *readerImpl) trackSpeed(size int64, dt time.Duration, attempts int) {
 	// Ignore small reads, their speed is dominated by noise.
-	if size < 64*1024 {
+	if size < smallChunkThreshold {
 		return
 	}
 
