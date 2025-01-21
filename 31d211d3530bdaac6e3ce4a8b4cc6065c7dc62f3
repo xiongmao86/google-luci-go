@@ -87,6 +87,24 @@
       "parentUuid": "3e660f36_f9c41564",
       "revId": "31d211d3530bdaac6e3ce4a8b4cc6065c7dc62f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "083161c6_e9ea1d6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-01-21T23:23:54Z",
+      "side": 1,
+      "message": "Not \"being configurable through (any) starlark (file)\", we want it to be configurable together when they setup the bots like \"official_bots(...)\", as the bots names are set there.\n\nIs it possible that in the starlar which process official_bots(...), we can generate a separate config file, not overwrite bots.cfg or something in swarming service, so that it would be read by UFS?",
+      "parentUuid": "af2e245b_cb19c2db",
+      "revId": "31d211d3530bdaac6e3ce4a8b4cc6065c7dc62f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
