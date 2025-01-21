@@ -16,6 +16,69 @@
       "message": "If this change just introduced a state-sharing/aliasing bug, would the existing unit tests catch it?",
       "revId": "b5cd60ee8fb487e12ecc0220c874eaf2f68abdd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e3383f2_0a797615",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-21T22:38:23Z",
+      "side": 1,
+      "message": "lgtm w/ nits",
+      "revId": "b5cd60ee8fb487e12ecc0220c874eaf2f68abdd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "530cb44d_94194043",
+        "filename": "logdog/client/coordinator/fetcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-21T22:38:23Z",
+      "side": 1,
+      "message": "Just `return s.streamState.Desc` is enough",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 11
+      },
+      "revId": "b5cd60ee8fb487e12ecc0220c874eaf2f68abdd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a7191d_70dcde8b",
+        "filename": "logdog/client/coordinator/stream.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-21T22:38:23Z",
+      "side": 1,
+      "message": "This should be in its own import group",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "b5cd60ee8fb487e12ecc0220c874eaf2f68abdd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
