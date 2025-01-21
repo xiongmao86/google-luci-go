@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18f4b3ea_7d32ed24",
+        "filename": "common/data/caching/breadbox/breadbox.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-21T04:19:56Z",
+      "side": 1,
+      "message": "very very optional:\n\nI think a better design would be providing a single `Get` method that takes a `maxStaleTime`. If and only if the max stale time is greather than the current stale time, refresh the value before returning it.\n\nThis allow us to treat all goroutines the same and have a unified API/implementation for data retrival. There\u0027s no difference between the first and subsequent goroutines. Every call will get the data that satisfies the specified max stale time.\n\nBut given that this API design is inherited from lazyslot and maybe the python implementation, I\u0027m happy to land the CL as is (mabye add a TODO here).",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "12f3779da255f13dfff8b1834a4d5968d73bea4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f6ef82_65bc688d",
+        "filename": "common/data/caching/breadbox/breadbox.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-21T04:19:56Z",
+      "side": 1,
+      "message": "very optional:\n\nI cannot spot any logic error here but I also find the code quite hard to reason about when considering all the possible race conditions. I find mutex-based concurrency very difficult.\n\nI think switching to a channel based implementation and adopting to the suggetion in the thread above can help address this issue.\n\nBelow is an **incomplete** channel based implementation for demostration purpose.\n\nNote that\n1. the remaining use of lock is very simple. It\u0027s merely protecting against the concurrent write to `Breadbox.call`. Updates to `Breadbox.call` is always done very quickly (no need to wait for network calls).\n2. no `Breadbox.Get` call will get the data more stale than expected.\n\n```\n\ntype refresherCall struct {\n\tvalue       any\n\terr         error\n\treceiveTime time.Time\n\treadyC      chan bool\n}\n\nfunc newRefresherCall(ctx context.Context, refresher Refresher, prev any) *refresherCall {\n\tcall :\u003d \u0026refresherCall{\n\t\treadyC: make(chan bool),\n\t}\n\tgo func() {\n\t\tcall.value, call.err \u003d refresher(prev)\n\t\tcall.receiveTime \u003d clock.Now(ctx)\n\t\tclose(call.readyC)\n\t}()\n\treturn call\n}\n\ntype Breadbox struct {\n\tcallLock sync.Mutex\n\tcall     *refresherCall\n}\n\nfunc (b *Breadbox) getCall(ctx context.Context, refresher Refresher) *refresherCall {\n\tb.callLock.Lock()\n\tdefer b.callLock.Unlock()\n\n\tif b.call \u003d\u003d nil {\n\t\tb.call \u003d newRefresherCall(ctx, refresher, nil)\n\t}\n\n\treturn b.call\n}\n\nfunc (b *Breadbox) removeCall() {\n\tb.callLock.Lock()\n\tdefer b.callLock.Unlock()\n\tb.call \u003d nil\n}\n\nfunc (b *Breadbox) Get(ctx context.Context, refresher Refresher, maxStaleTime time.Duration) (value any, err error) {\n\tcall :\u003d b.getCall(ctx, refresher)\n\t\u003c-call.readyC\n\t\n\t// You can modify this to have a different expiration logic when there\u0027s\n\t// an error.\n\tif !call.receiveTime.Add(maxStaleTime).After(clock.Now(ctx)) {\n\t\treturn call.value, call.err\n\t}\n\n\tb.removeCall()\n\tcall \u003d b.getCall(ctx, refresher)\n\t\u003c-call.readyC\n\n\treturn call.value, call.err\n}\n```",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "12f3779da255f13dfff8b1834a4d5968d73bea4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
