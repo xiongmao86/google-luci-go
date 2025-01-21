@@ -188,7 +188,7 @@ func TestClientQuery(t *testing.T) {
 				assert.Loosely(t, results, shouldHaveLogStreams("test/+/a"))
 				assert.Loosely(t, results[0], should.Resemble(&LogStream{
 					Path: "test/+/a",
-					Desc: logpb.LogStreamDescriptor{Prefix: "test", Name: "a"},
+					Desc: &logpb.LogStreamDescriptor{Prefix: "test", Name: "a"},
 					State: StreamState{
 						Created: now.UTC(),
 					},

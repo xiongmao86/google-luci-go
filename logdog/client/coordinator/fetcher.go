@@ -98,7 +98,7 @@ func (s *coordinatorSource) LogEntries(c context.Context, req *fetcher.LogReques
 // or returns nil.
 func (s *coordinatorSource) Descriptor() *logpb.LogStreamDescriptor {
 	if s.streamState != nil {
-		return &s.streamState.Desc
+		return s.streamState.Desc
 	}
 	return nil
 }

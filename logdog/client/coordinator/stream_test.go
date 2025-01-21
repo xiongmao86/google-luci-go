@@ -221,7 +221,7 @@ func TestStreamGet(t *testing.T) {
 					assert.Loosely(t, l, should.Resemble([]*logpb.LogEntry{genLog(1337, "kthxbye")}))
 					assert.That(t, &ls, should.Match(&LogStream{
 						Path: "test/+/a",
-						Desc: logpb.LogStreamDescriptor{
+						Desc: &logpb.LogStreamDescriptor{
 							Prefix:     "test",
 							Name:       "a",
 							StreamType: logpb.StreamType_TEXT,
@@ -285,7 +285,7 @@ func TestStreamGet(t *testing.T) {
 					assert.That(t, l, should.Match(&LogStream{
 						Project: "myproj",
 						Path:    "test/+/a",
-						Desc: logpb.LogStreamDescriptor{
+						Desc: &logpb.LogStreamDescriptor{
 							Prefix:     "test",
 							Name:       "a",
 							StreamType: logpb.StreamType_TEXT,
@@ -367,7 +367,7 @@ func TestStreamGet(t *testing.T) {
 					assert.That(t, &ls, should.Match(&LogStream{
 						Project: "myproj",
 						Path:    "test/+/a",
-						Desc: logpb.LogStreamDescriptor{
+						Desc: &logpb.LogStreamDescriptor{
 							Prefix:     "test",
 							Name:       "a",
 							StreamType: logpb.StreamType_TEXT,
@@ -400,7 +400,7 @@ func TestStreamGet(t *testing.T) {
 					assert.That(t, &ls, should.Match(&LogStream{
 						Project: "myproj",
 						Path:    "test/+/a",
-						Desc: logpb.LogStreamDescriptor{
+						Desc: &logpb.LogStreamDescriptor{
 							Prefix:     "test",
 							Name:       "a",
 							StreamType: logpb.StreamType_TEXT,
@@ -549,7 +549,7 @@ func TestStreamGet(t *testing.T) {
 
 							assert.That(t, &ls, should.Match(&LogStream{
 								Path: "test/+/a",
-								Desc: logpb.LogStreamDescriptor{
+								Desc: &logpb.LogStreamDescriptor{
 									Prefix:     "test",
 									Name:       "a",
 									StreamType: logpb.StreamType_DATAGRAM,
