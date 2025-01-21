@@ -69,6 +69,24 @@
       "parentUuid": "57015646_b034129c",
       "revId": "31d211d3530bdaac6e3ce4a8b4cc6065c7dc62f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2e245b_cb19c2db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-21T22:48:34Z",
+      "side": 1,
+      "message": "Being configurable through Starlark and being defined in Swarming protos are independent things.\n\nFor example, these configs are defined in Starlark, but end up in UFS protos: https://chrome-internal.googlesource.com/infradata/config/+/refs/heads/main/configs/unified-fleet-system/ufs_security.cfg\n\nhttps://chrome-internal.googlesource.com/infradata/config/+/5f88202cc4902fe3de9461cdee35a918a3ac7825\n\nWhat proto file to use is mostly dictated by what service will be reading these configs. Because this service will be responsible for validation. And changes to these configs (addition of new fields, etc) will have to be coordinate with this service rollouts, and so on. Adding random fields to somebody else\u0027s configs is not nice.\n\nWhat service will be reading these configs?",
+      "parentUuid": "3e660f36_f9c41564",
+      "revId": "31d211d3530bdaac6e3ce4a8b4cc6065c7dc62f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
