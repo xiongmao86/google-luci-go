@@ -51,6 +51,24 @@
       "message": "What will be reading this proto?\n\nThese are Swarming configuration protos read by the Swarming server.",
       "revId": "31d211d3530bdaac6e3ce4a8b4cc6065c7dc62f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e660f36_f9c41564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-01-21T22:39:42Z",
+      "side": 1,
+      "message": "It\u0027s what we discussed with customers like Browser infra team, that they want to configure maintainece configs like SLOs and others when they configure bots\u0027 dimensions. Specifically, they want to configure these in starlark files like here https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:data/config/configs/chrome-swarming/starlark/bots/official.star;l\u003d260?q\u003dofficial_bot\u0026sq\u003drepo:%22chromium%2Finfra%2Finfra_superproject%22%20branch:%22main%22\n\nAny recommendations?",
+      "parentUuid": "57015646_b034129c",
+      "revId": "31d211d3530bdaac6e3ce4a8b4cc6065c7dc62f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
