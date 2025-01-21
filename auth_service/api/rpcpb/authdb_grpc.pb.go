@@ -33,7 +33,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	AuthDB_GetSnapshot_FullMethodName = "/auth.service.AuthDB/GetSnapshot"
+	AuthDB_GetSnapshot_FullMethodName    = "/auth.service.AuthDB/GetSnapshot"
+	AuthDB_GetPermissions_FullMethodName = "/auth.service.AuthDB/GetPermissions"
 )
 
 // AuthDBClient is the client API for AuthDB service.
@@ -45,6 +46,8 @@ type AuthDBClient interface {
 	// GetSnapshot serves the deflated AuthDB proto
 	// message with snapshot of all groups.
 	GetSnapshot(ctx context.Context, in *GetSnapshotRequest, opts ...grpc.CallOption) (*Snapshot, error)
+	// GetPermissions returns all permissions the given principal has within each realm.
+	GetPermissions(ctx context.Context, in *GetPermissionsRequest, opts ...grpc.CallOption) (*Permissions, error)
 }
 
 type authDBClient struct {
@@ -65,6 +68,16 @@ func (c *authDBClient) GetSnapshot(ctx context.Context, in *GetSnapshotRequest, 
 	return out, nil
 }
 
+func (c *authDBClient) GetPermissions(ctx context.Context, in *GetPermissionsRequest, opts ...grpc.CallOption) (*Permissions, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Permissions)
+	err := c.cc.Invoke(ctx, AuthDB_GetPermissions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AuthDBServer is the server API for AuthDB service.
 // All implementations must embed UnimplementedAuthDBServer
 // for forward compatibility.
@@ -74,6 +87,8 @@ type AuthDBServer interface {
 	// GetSnapshot serves the deflated AuthDB proto
 	// message with snapshot of all groups.
 	GetSnapshot(context.Context, *GetSnapshotRequest) (*Snapshot, error)
+	// GetPermissions returns all permissions the given principal has within each realm.
+	GetPermissions(context.Context, *GetPermissionsRequest) (*Permissions, error)
 	mustEmbedUnimplementedAuthDBServer()
 }
 
@@ -86,6 +101,9 @@ type UnimplementedAuthDBServer struct{}
 
 func (UnimplementedAuthDBServer) GetSnapshot(context.Context, *GetSnapshotRequest) (*Snapshot, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetSnapshot not implemented")
+}
+func (UnimplementedAuthDBServer) GetPermissions(context.Context, *GetPermissionsRequest) (*Permissions, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetPermissions not implemented")
 }
 func (UnimplementedAuthDBServer) mustEmbedUnimplementedAuthDBServer() {}
 func (UnimplementedAuthDBServer) testEmbeddedByValue()                {}
@@ -126,6 +144,24 @@ func _AuthDB_GetSnapshot_Handler(srv interface{}, ctx context.Context, dec func(
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AuthDB_GetPermissions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetPermissionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthDBServer).GetPermissions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AuthDB_GetPermissions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthDBServer).GetPermissions(ctx, req.(*GetPermissionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AuthDB_ServiceDesc is the grpc.ServiceDesc for AuthDB service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -136,6 +172,10 @@ var AuthDB_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetSnapshot",
 			Handler:    _AuthDB_GetSnapshot_Handler,
+		},
+		{
+			MethodName: "GetPermissions",
+			Handler:    _AuthDB_GetPermissions_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
