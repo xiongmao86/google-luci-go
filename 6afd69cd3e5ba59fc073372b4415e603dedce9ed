@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cf92231_cbec9b9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-22T05:40:20Z",
+      "side": 1,
+      "message": "The other tabs are read-only content, right? I think it makes more sense to have `groups_form.tsx` as is, and have a new component like `GroupDetails` that encompasses all the tabs.\n\nThen a `GroupDetails` component has tabs with `GroupsForm`, `GroupPermissions` and `GroupExpansion` components (the last two I am just guessing on names).",
+      "revId": "6afd69cd3e5ba59fc073372b4415e603dedce9ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "33586418_4ba1853f",
