@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcc2cbc3_d3f0add3",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-22T22:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad051994_a06fd422",
+      "range": {
+        "startLine": 490,
+        "startChar": 56,
+        "endLine": 490,
+        "endChar": 77
+      },
+      "revId": "9bfd74eeea5663bbdd1e541674643d3bee0bd126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "755a1586_fcd394f7",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-22T22:22:22Z",
       "side": 1,
       "message": "`min(attempts-1, 10)` or something to avoid blowing up cardinality",
+      "range": {
+        "startLine": 491,
+        "startChar": 45,
+        "endLine": 491,
+        "endChar": 55
+      },
+      "revId": "9bfd74eeea5663bbdd1e541674643d3bee0bd126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9547f93b_a9608c62",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-22T22:34:26Z",
+      "side": 1,
+      "message": "It is implicitly already constrained by max retries (which is 10), but I\u0027ll add a min here with retry count and comment there about cardinality",
+      "parentUuid": "755a1586_fcd394f7",
       "range": {
         "startLine": 491,
         "startChar": 45,
