@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed658ed_93d0aec9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-22T02:20:37Z",
+      "side": 1,
+      "message": "PTAL\n\nI think I\u0027ll also implement the following behavior from the python code (in a separate CL):\n\n```\nWhen an higher size hint is observed that is more than 10% of the previous one, the value is immediately updated.\n```\n\nSo we\u0027ll have sudden instantanious jumps for \"big\" changes and slow smoothing adjustments to account for minor churn and for \"exponentially decaying\" after a big increase.\n\nThe sudden increase happens if something changes in e.g. bot_update implementation or whatever and it affects a lot of bots at once. It is important to be able to respond to this situation quickly.\n\nI think I\u0027ll also change the frequency of this scanning to be once in 10m or something. It doesn\u0027t need to happen every minute. That way \"10% compared to previous value\" will mean the same thing as it does in Python code now (which runs the cron job every 10 min). And we\u0027ll be making less datastore writes (though it is probably peanuts).",
+      "revId": "14579815d301de4b8e7f9f59bf578e8ea12a90e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
