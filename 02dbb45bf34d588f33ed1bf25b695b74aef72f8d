@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f116aa44_168d038b",
+        "filename": "swarming/server/model/namedcachestats.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-22T23:22:16Z",
+      "side": 1,
+      "message": "Python code does the same.",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 4
+      },
+      "revId": "02dbb45bf34d588f33ed1bf25b695b74aef72f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
