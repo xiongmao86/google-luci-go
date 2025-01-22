@@ -39,6 +39,30 @@
       },
       "revId": "5435f6bce413177ad69759c01c4c133f85657394",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cda2ef2_776fa62b",
+        "filename": "swarming/server/scan/scan_bots.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-22T19:32:49Z",
+      "side": 1,
+      "message": "Strictly speaking NamedCachesUpdate should be using it to decouple decay rate from cron frequency (i.e. running the updater once in 10m and running it 10 times 1m apart should result a similar moving average values). But I was too lazy to actually implement it. I can remove it if you want. I\u0027ve added it because it was trivial to add.",
+      "parentUuid": "775e34a6_0c9ca595",
+      "range": {
+        "startLine": 52,
+        "startChar": 42,
+        "endLine": 52,
+        "endChar": 59
+      },
+      "revId": "5435f6bce413177ad69759c01c4c133f85657394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
