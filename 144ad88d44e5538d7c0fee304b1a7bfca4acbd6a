@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd321be_5f501f57",
+        "filename": "auth_service/api/rpcpb/authdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-22T03:42:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b0db696_7c56550b",
+      "revId": "144ad88d44e5538d7c0fee304b1a7bfca4acbd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10bd80f0_5d21886a",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa068d5_a2485e14",
+        "filename": "auth_service/api/rpcpb/authdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-22T03:42:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10bd80f0_5d21886a",
+      "revId": "144ad88d44e5538d7c0fee304b1a7bfca4acbd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dec1188_f844b28c",
@@ -66,6 +102,30 @@
       "writtenOn": "2025-01-22T03:37:04Z",
       "side": 1,
       "message": "```suggestion\n// RealmPermissions specifies a realm name and the permissions a principal has in it.\n```",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 69,
+        "endChar": 20
+      },
+      "revId": "144ad88d44e5538d7c0fee304b1a7bfca4acbd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3477298f_463abdc1",
+        "filename": "auth_service/api/rpcpb/authdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-22T03:42:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dec1188_f844b28c",
       "range": {
         "startLine": 69,
         "startChar": 3,
@@ -123,6 +183,30 @@
           ]
         }
       ],
+      "revId": "144ad88d44e5538d7c0fee304b1a7bfca4acbd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a763307f_5204453d",
+        "filename": "auth_service/api/rpcpb/authdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-22T03:42:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e9cd490_bb8d9763",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 23
+      },
       "revId": "144ad88d44e5538d7c0fee304b1a7bfca4acbd6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
