@@ -3,6 +3,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b0db696_7c56550b",
+        "filename": "auth_service/api/rpcpb/authdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2025-01-22T03:37:04Z",
+      "side": 1,
+      "message": "suggested wording change:\n\n```\n// GetPermissionsRequest specifies the principal (group, user, blob) for which permissions should be fetched.\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "a8a7f6e5_0577d595",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/api/rpcpb/authdb.proto",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "// GetPermissionsRequest specifies the principal (group, user, blob) for\n// which permissions should be fetched.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "144ad88d44e5538d7c0fee304b1a7bfca4acbd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10bd80f0_5d21886a",
         "filename": "auth_service/api/rpcpb/authdb.proto",
         "patchSetId": 2
@@ -14,6 +49,80 @@
       "writtenOn": "2025-01-22T03:19:42Z",
       "side": 1,
       "message": "Maybe rename this to `PrincipalPermissions`, to avoid confusion this may be a collection of `Permission`s from https://pkg.go.dev/go.chromium.org/luci/server/auth/service/protocol#Permission.\n\nThen similar renaming of the Get method to `GetPrincipalPermissions`.\n\nOtherwise LGTM.",
+      "revId": "144ad88d44e5538d7c0fee304b1a7bfca4acbd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dec1188_f844b28c",
+        "filename": "auth_service/api/rpcpb/authdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2025-01-22T03:37:04Z",
+      "side": 1,
+      "message": "```suggestion\n// RealmPermissions specifies a realm name and the permissions a principal has in it.\n```",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 69,
+        "endChar": 20
+      },
+      "revId": "144ad88d44e5538d7c0fee304b1a7bfca4acbd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e9cd490_bb8d9763",
+        "filename": "auth_service/api/rpcpb/authdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2025-01-22T03:37:04Z",
+      "side": 1,
+      "message": "suggest renaming this to RealmPermissions",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4e6cabd2_0080ec24",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/api/rpcpb/authdb.proto",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "  repeated RealmPermissions realmPermissions \u003d 1;\n"
+            },
+            {
+              "path": "auth_service/api/rpcpb/authdb.proto",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "message RealmPermissions {\n"
+            }
+          ]
+        }
+      ],
       "revId": "144ad88d44e5538d7c0fee304b1a7bfca4acbd6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
