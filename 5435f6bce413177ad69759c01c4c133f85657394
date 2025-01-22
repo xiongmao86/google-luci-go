@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d34d005_8ba51c32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-22T19:27:48Z",
+      "side": 1,
+      "message": "lgtm w/ a question",
+      "revId": "5435f6bce413177ad69759c01c4c133f85657394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "775e34a6_0c9ca595",
+        "filename": "swarming/server/scan/scan_bots.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-22T19:27:48Z",
+      "side": 1,
+      "message": "The existing visitors don\u0027t use lastRun.\n\nDo you anticipate a future visitor that\u0027ll need it?",
+      "range": {
+        "startLine": 52,
+        "startChar": 42,
+        "endLine": 52,
+        "endChar": 59
+      },
+      "revId": "5435f6bce413177ad69759c01c4c133f85657394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
