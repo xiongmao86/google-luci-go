@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10bd80f0_5d21886a",
+        "filename": "auth_service/api/rpcpb/authdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-22T03:19:42Z",
+      "side": 1,
+      "message": "Maybe rename this to `PrincipalPermissions`, to avoid confusion this may be a collection of `Permission`s from https://pkg.go.dev/go.chromium.org/luci/server/auth/service/protocol#Permission.\n\nThen similar renaming of the Get method to `GetPrincipalPermissions`.\n\nOtherwise LGTM.",
+      "revId": "144ad88d44e5538d7c0fee304b1a7bfca4acbd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
