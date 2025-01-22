@@ -16,6 +16,24 @@
       "message": "How do we feel, gang? This fix is still valid.",
       "revId": "f449969bc939ddbe2028fc972d4ad340c13d5785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be7b718_0fe7c197",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-22T23:02:06Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "4b17283f_22b70d79",
+      "revId": "f449969bc939ddbe2028fc972d4ad340c13d5785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
