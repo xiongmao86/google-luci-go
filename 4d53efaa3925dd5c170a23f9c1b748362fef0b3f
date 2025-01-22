@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a77244d_fa30eb80",
+        "filename": "common/data/caching/breadbox/breadbox.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-22T22:41:19Z",
+      "side": 1,
+      "message": "this is not necessarily true.\nIf there are two ForceFetch calls, the 1st ForceFetch call will set this back to `b.fetching \u003d false` even though this 2nd ForceFetch call is still fetching data,",
+      "range": {
+        "startLine": 197,
+        "startChar": 1,
+        "endLine": 197,
+        "endChar": 19
+      },
+      "revId": "4d53efaa3925dd5c170a23f9c1b748362fef0b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
