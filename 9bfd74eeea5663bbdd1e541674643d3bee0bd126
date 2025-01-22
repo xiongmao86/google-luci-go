@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad051994_a06fd422",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-22T22:22:22Z",
+      "side": 1,
+      "message": "nit: need adjustment, we report on errors too",
+      "range": {
+        "startLine": 490,
+        "startChar": 56,
+        "endLine": 490,
+        "endChar": 77
+      },
+      "revId": "9bfd74eeea5663bbdd1e541674643d3bee0bd126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "755a1586_fcd394f7",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-22T22:22:22Z",
+      "side": 1,
+      "message": "`min(attempts-1, 10)` or something to avoid blowing up cardinality",
+      "range": {
+        "startLine": 491,
+        "startChar": 45,
+        "endLine": 491,
+        "endChar": 55
+      },
+      "revId": "9bfd74eeea5663bbdd1e541674643d3bee0bd126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
