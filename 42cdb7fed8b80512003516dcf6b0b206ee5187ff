@@ -34,6 +34,24 @@
       ],
       "revId": "42cdb7fed8b80512003516dcf6b0b206ee5187ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22b8fb08_12da99bc",
+        "filename": "auth_service/api/rpcpb/authdb.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-22T05:43:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91f29465_0626bc5f",
+      "revId": "42cdb7fed8b80512003516dcf6b0b206ee5187ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
