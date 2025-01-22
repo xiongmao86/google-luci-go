@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91f29465_0626bc5f",
+        "filename": "auth_service/api/rpcpb/authdb.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-22T04:58:41Z",
+      "side": 1,
+      "message": "nit: +`for a single principal`.",
+      "fixSuggestions": [
+        {
+          "fixId": "02b2ccae_98a48f41",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/api/rpcpb/authdb.proto",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "// PrincipalPermissions specifies a list of realm permissions for a single principal.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "42cdb7fed8b80512003516dcf6b0b206ee5187ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
