@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "202bf5c3_f58a00c2",
+        "filename": "cipd/appengine/impl/gs/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-01-22T22:59:48Z",
+      "side": 1,
+      "message": "If the intended usage of this metric is to monitor the call count for GS download operations, you may consider the following metrics.\n- `cipd/gs/chunks/read_call_count`\n- `cipd/gs/chunks/download_attempts`\n- `cipd/gs/chunks/fetch_attempts`\n\nTo keep the name with `call_count`, you may also consider adding a field, `FIELDS[\"metric:op\"]` which could be either `upload` or `download`..",
+      "range": {
+        "startLine": 36,
+        "startChar": 10,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "0715ac91c522f79e4e86302da6aa7d872fff9291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
