@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc0917aa_e11bdb53",
+        "filename": "swarming/server/resultdb/resultdb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-23T18:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3c4535d_4a8bbb90",
+      "range": {
+        "startLine": 90,
+        "startChar": 17,
+        "endLine": 90,
+        "endChar": 42
+      },
+      "revId": "bfc4f06051f05a32df292ac13ded1d412ed3c49c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a10744cf_add727b4",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-23T03:05:02Z",
       "side": 1,
       "message": "nit: \"invID, updateTok string, err error\" to make it more clear what\u0027s the difference between returned strings",
+      "range": {
+        "startLine": 100,
+        "startChar": 113,
+        "endLine": 100,
+        "endChar": 134
+      },
+      "revId": "bfc4f06051f05a32df292ac13ded1d412ed3c49c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d06b51a_e43e2b53",
+        "filename": "swarming/server/resultdb/resultdb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-23T18:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a10744cf_add727b4",
       "range": {
         "startLine": 100,
         "startChar": 113,
