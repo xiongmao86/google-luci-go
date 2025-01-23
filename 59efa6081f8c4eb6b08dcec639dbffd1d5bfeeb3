@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f2a7d95_e5220a75",
+        "filename": "swarming/server/tasks/create.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-23T03:38:36Z",
+      "side": 1,
+      "message": "this is confusing without knowing the history of how it is used to work with native scheduler, better to drop or reformulate it without referncing how it used to work",
+      "range": {
+        "startLine": 148,
+        "startChar": 5,
+        "endLine": 148,
+        "endChar": 63
+      },
+      "revId": "59efa6081f8c4eb6b08dcec639dbffd1d5bfeeb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add76ad4_2b4846aa",
+        "filename": "swarming/server/tasks/create.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-23T03:38:36Z",
+      "side": 1,
+      "message": "nit: trs.CurrentTaskSlice to \"document\" that this is the slice index",
+      "range": {
+        "startLine": 152,
+        "startChar": 60,
+        "endLine": 152,
+        "endChar": 61
+      },
+      "revId": "59efa6081f8c4eb6b08dcec639dbffd1d5bfeeb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
