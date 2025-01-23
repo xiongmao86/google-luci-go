@@ -17,6 +17,8 @@ package rbe
 import (
 	"context"
 	"fmt"
+	"strings"
+	"time"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
@@ -488,4 +490,80 @@ func EnqueueCancel(ctx context.Context, tr *model.TaskRequest, ttr *model.TaskTo
 			},
 		},
 	})
+}
+
+// EnqueueNew enqueues a `rbe-enqueue` task to create RBE reservation for
+// a task.
+func EnqueueNew(ctx context.Context, tr *model.TaskRequest, ttr *model.TaskToRun) error {
+	taskID := model.RequestKeyToTaskID(tr.Key, model.AsRequest)
+	sliceIndex := ttr.TaskSliceIndex()
+	s := tr.TaskSlices[sliceIndex]
+	botID, constrains, err := dimsToBotIDAndConstraints(s.Properties.Dimensions)
+	if err != nil {
+		return err
+	}
+
+	// Add extra 30 seconds to compensate for bot's own overhead.
+	timeout := s.Properties.ExecutionTimeoutSecs + s.Properties.GracePeriodSecs + 30
+
+	logging.Infof(ctx, "RBE: enqueuing task to launch %s", ttr.RBEReservation)
+	return tq.AddTask(ctx, &tq.Task{
+		Title: fmt.Sprintf("%s-%d", taskID, sliceIndex),
+		Payload: &internalspb.EnqueueRBETask{
+			Payload: &internalspb.TaskPayload{
+				ReservationId:  ttr.RBEReservation,
+				TaskId:         taskID,
+				SliceIndex:     int32(sliceIndex),
+				TaskToRunShard: ttr.MustShardIndex(),
+				TaskToRunId:    ttr.Key.IntID(),
+				DebugInfo: &internalspb.TaskPayload_DebugInfo{
+					Created:  timestamppb.New(clock.Now(ctx)),
+					TaskName: tr.Name,
+				},
+			},
+			RbeInstance:         tr.RBEInstance,
+			Expiry:              timestamppb.New(ttr.Expiration.Get()),
+			RequestedBotId:      botID,
+			Constraints:         constrains,
+			Priority:            int32(tr.Priority),
+			SchedulingAlgorithm: tr.SchedulingAlgorithm,
+			ExecutionTimeout:    durationpb.New(time.Duration(timeout) * time.Second),
+		},
+	})
+}
+
+func dimsToBotIDAndConstraints(dims model.TaskDimensions) (botID string, constraints []*internalspb.EnqueueRBETask_Constraint, err error) {
+	var dutID string
+	for key, values := range dims {
+		switch key {
+		case "id":
+			if len(values) != 1 || strings.Contains(values[0], "|") {
+				return "", nil, errors.Reason("invalid id dimension: %q", values).Err()
+			}
+			botID = values[0]
+		case "dut_id":
+			// Temporary hack
+			if len(values) != 1 || strings.Contains(values[0], "|") {
+				return "", nil, errors.Reason("invalid dut_id dimension: %q", values).Err()
+			}
+			dutID = values[0]
+		default:
+			for _, v := range values {
+				constraints = append(constraints, &internalspb.EnqueueRBETask_Constraint{
+					Key:           key,
+					AllowedValues: strings.Split(v, "|"),
+				})
+			}
+		}
+	}
+
+	if botID != "" && dutID != "" {
+		return "", nil, errors.Reason("id and dut_id are mutually exclusive").Err()
+	}
+
+	if botID == "" {
+		botID = dutID
+	}
+
+	return botID, constraints, nil
 }
