@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b145bede_0a8062ad",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-23T04:57:52Z",
+      "side": 1,
+      "message": "You can initialise the realm permissions as an empty slice.\n`realmPermissions :\u003d []*rpcpb.RealmPermissions{}`",
+      "revId": "39559bad819241604842630cda7e7edffb9aeb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "492e8fae_d4df7b06",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-23T04:57:52Z",
+      "side": 1,
+      "message": "You can remove this",
+      "revId": "39559bad819241604842630cda7e7edffb9aeb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89bdc34f_3aad88e2",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-23T04:57:52Z",
+      "side": 1,
+      "message": "You can just iterate over `realm.Bindings` directly; there is no need for `bindings :\u003d realm.Bindings`",
+      "fixSuggestions": [
+        {
+          "fixId": "62de0081_ac33f14b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/impl/model/permissions.go",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "\t\tfor _, binding :\u003d range realm.Bindings {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "39559bad819241604842630cda7e7edffb9aeb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a54344e_291c1be0",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-23T04:57:52Z",
+      "side": 1,
+      "message": "Similar. Iterate over `binding.Principals`",
+      "fixSuggestions": [
+        {
+          "fixId": "d1a95644_da8c39ce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/impl/model/permissions.go",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "// GetPrincipalPermissions returns the permissions for the given principal.\n"
+            },
+            {
+              "path": "auth_service/impl/model/permissions.go",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tfor _, principal :\u003d range binding.Principals {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "39559bad819241604842630cda7e7edffb9aeb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc2c1ea3_5b0131b0",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-23T04:57:52Z",
+      "side": 1,
+      "message": "`for _, permIndex :\u003d range binding.Permissions`\n\n`index` using means the index within the collection. I would use `permIndex` here to try and differentiate from that.",
+      "revId": "39559bad819241604842630cda7e7edffb9aeb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9b095db_327a3142",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-23T04:57:52Z",
+      "side": 1,
+      "message": "nit: you could have it sorted. `permissionNames.ToSortedSlice()`. This usually makes the UI nicer, and also tsting is easier when comparing sorted results.",
+      "revId": "39559bad819241604842630cda7e7edffb9aeb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
