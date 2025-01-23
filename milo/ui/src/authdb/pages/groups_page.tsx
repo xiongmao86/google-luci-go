@@ -19,24 +19,25 @@ import AlertTitle from '@mui/material/AlertTitle';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
-import { useEffect, createRef } from 'react';
+import { createRef, useEffect } from 'react';
 import { Helmet } from 'react-helmet';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import { GroupsForm } from '@/authdb/components/groups_form';
 import { GroupsFormNew } from '@/authdb/components/groups_form_new';
-import { GroupsList } from '@/authdb/components/groups_list';
-import { GroupsListElement } from '@/authdb/components/groups_list';
+import { GroupsList, GroupsListElement } from '@/authdb/components/groups_list';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { useDeclarePageId } from '@/common/components/page_meta';
 import { UiPage } from '@/common/constants/view';
 import { getURLPathFromAuthGroup } from '@/common/tools/url_utils';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
+import { useIsDevEnv } from '@/generic_libs/hooks/is_dev_env';
 
 export function GroupsPage() {
   const { ['__luci_ui__-raw-*']: groupName } = useParams();
   const navigate = useNavigate();
   const listRef = createRef<GroupsListElement>();
+  const isDevEnv = useIsDevEnv();
 
   useEffect(() => {
     if (!groupName) {
@@ -55,21 +56,37 @@ export function GroupsPage() {
     listRef.current?.refetchList();
   };
 
+  const getAuthServiceLink = () => {
+    if (isDevEnv) {
+      return (
+        <a
+          href="https://chrome-infra-auth-dev.appspot.com/auth/groups/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Auth Service (dev)
+        </a>
+      );
+    }
+    return (
+      <a
+        href="https://chrome-infra-auth.appspot.com/auth/groups/"
+        target="_blank"
+        rel="noreferrer"
+      >
+        Auth Service
+      </a>
+    );
+  };
+
   return (
     <Paper className="groups-container-paper">
       <Alert severity="warning">
         <AlertTitle>
           Integration of LUCI Auth Service here is under construction.
         </AlertTitle>
-        Only group editing is supported. Please visit{' '}
-        <a
-          href="https://chrome-infra-auth.appspot.com/auth/groups/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Auth Service
-        </a>{' '}
-        for other functionality. Please provide{' '}
+        Only group editing is supported. Please visit {getAuthServiceLink()} for
+        other functionality. Please provide{' '}
         <a
           href="https://b.corp.google.com/issues/new?component=1435307&template=2026255"
           target="_blank"
