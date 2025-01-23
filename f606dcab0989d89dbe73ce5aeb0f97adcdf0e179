@@ -86,6 +86,30 @@
       },
       "revId": "f606dcab0989d89dbe73ce5aeb0f97adcdf0e179",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43631c51_0933653a",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-23T23:12:54Z",
+      "side": 1,
+      "message": "IIRC this already exists. I think the below should work?\n```\nhref\u003d{`${SETTINGS.authService.host}/auth/groups`}\n```",
+      "parentUuid": "e83a64ab_1c582910",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 16
+      },
+      "revId": "f606dcab0989d89dbe73ce5aeb0f97adcdf0e179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
