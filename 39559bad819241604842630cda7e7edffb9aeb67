@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "896256e1_ee10749b",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-23T05:05:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b145bede_0a8062ad",
+      "revId": "39559bad819241604842630cda7e7edffb9aeb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "492e8fae_d4df7b06",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-23T04:57:52Z",
       "side": 1,
       "message": "You can remove this",
+      "revId": "39559bad819241604842630cda7e7edffb9aeb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa227625_58e878f5",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-23T05:05:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "492e8fae_d4df7b06",
       "revId": "39559bad819241604842630cda7e7edffb9aeb67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -66,6 +102,24 @@
           ]
         }
       ],
+      "revId": "39559bad819241604842630cda7e7edffb9aeb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00e9c5f2_c2c5fbcb",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-23T05:05:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89bdc34f_3aad88e2",
       "revId": "39559bad819241604842630cda7e7edffb9aeb67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +169,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88604fc6_83ed4143",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-23T05:05:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a54344e_291c1be0",
+      "revId": "39559bad819241604842630cda7e7edffb9aeb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc2c1ea3_5b0131b0",
@@ -132,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6449ae98_5c5f81cc",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-23T05:05:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc2c1ea3_5b0131b0",
+      "revId": "39559bad819241604842630cda7e7edffb9aeb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9b095db_327a3142",
@@ -145,6 +235,24 @@
       "writtenOn": "2025-01-23T04:57:52Z",
       "side": 1,
       "message": "nit: you could have it sorted. `permissionNames.ToSortedSlice()`. This usually makes the UI nicer, and also tsting is easier when comparing sorted results.",
+      "revId": "39559bad819241604842630cda7e7edffb9aeb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dbb51ed_a39d3e2a",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-23T05:05:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9b095db_327a3142",
       "revId": "39559bad819241604842630cda7e7edffb9aeb67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
