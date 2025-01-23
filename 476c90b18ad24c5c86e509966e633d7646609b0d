@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc6d0a66_500700e6",
+        "filename": "auth_service/impl/model/permissions_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-23T05:14:35Z",
+      "side": 1,
+      "message": "I would add another binding that checks the permissions returned are unique.\n\ne.g. adding `group:gr1` to the last binding in realm `p:r`, and a 4th perm to the global perms so we know it\u0027s not just returning all of the permissions in the realms.",
+      "revId": "476c90b18ad24c5c86e509966e633d7646609b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09f26c3b_0ca47100",
+        "filename": "auth_service/impl/model/permissions_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-23T05:14:35Z",
+      "side": 1,
+      "message": "Rename the test",
+      "revId": "476c90b18ad24c5c86e509966e633d7646609b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
