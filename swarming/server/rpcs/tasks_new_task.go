@@ -126,12 +126,13 @@ func (srv *TasksServer) NewTask(ctx context.Context, req *apipb.NewTaskRequest) 
 		requestID = fmt.Sprintf("%s:%s", State(ctx).ACL.Caller(), req.RequestUuid)
 	}
 	creation := &tasks.Creation{
-		RequestID:       requestID,
-		Request:         ents.request,
-		SecretBytes:     ents.secretBytes,
-		ServerVersion:   srv.ServerVersion,
-		Config:          state.Config,
-		SwarmingProject: srv.SwarmingProject,
+		RequestID:             requestID,
+		Request:               ents.request,
+		SecretBytes:           ents.secretBytes,
+		ServerVersion:         srv.ServerVersion,
+		Config:                state.Config,
+		SwarmingProject:       srv.SwarmingProject,
+		ResultDBClientFactory: srv.ResultDBClientFactory,
 	}
 
 	// Create the task in a loop to retry on task ID collisions.
