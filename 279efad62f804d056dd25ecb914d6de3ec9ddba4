@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2366195b_5322546b",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-23T04:42:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d073885_4a453d26",
+      "revId": "279efad62f804d056dd25ecb914d6de3ec9ddba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "287e56e2_2fff84f6",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-23T03:58:14Z",
       "side": 1,
       "message": "Hmm I don\u0027t think this is strictly true. There could be many valid principals that have not been granted any permissions.",
+      "revId": "279efad62f804d056dd25ecb914d6de3ec9ddba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b89b18b_8e95fe82",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-23T04:42:41Z",
+      "side": 1,
+      "message": "Will just return nil in realmsPermission instead.",
+      "parentUuid": "287e56e2_2fff84f6",
       "revId": "279efad62f804d056dd25ecb914d6de3ec9ddba4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
