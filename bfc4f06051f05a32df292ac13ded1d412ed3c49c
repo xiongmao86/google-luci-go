@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3c4535d_4a8bbb90",
+        "filename": "swarming/server/resultdb/resultdb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-23T03:05:02Z",
+      "side": 1,
+      "message": "this is not really necessary\n\nthe test can do\n\n```\ntype mockedRecoderClient struct {\n  rdpb.RecorderClient // implement all remaning methods by nil-panicing\n}\n\nfunc (m *mockedRecorderClient) CreateInvocation(...) {\n ...\n}\n\n...\n```\n\nor if you prefer an interface, consider making it private at least, it doesn\u0027t need to be public",
+      "range": {
+        "startLine": 90,
+        "startChar": 17,
+        "endLine": 90,
+        "endChar": 42
+      },
+      "revId": "bfc4f06051f05a32df292ac13ded1d412ed3c49c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a10744cf_add727b4",
+        "filename": "swarming/server/resultdb/resultdb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-23T03:05:02Z",
+      "side": 1,
+      "message": "nit: \"invID, updateTok string, err error\" to make it more clear what\u0027s the difference between returned strings",
+      "range": {
+        "startLine": 100,
+        "startChar": 113,
+        "endLine": 100,
+        "endChar": 134
+      },
+      "revId": "bfc4f06051f05a32df292ac13ded1d412ed3c49c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
