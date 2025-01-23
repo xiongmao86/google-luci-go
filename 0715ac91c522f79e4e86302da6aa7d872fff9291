@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eec2b963_08ced9d0",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-23T00:15:18Z",
+      "side": 1,
+      "message": "good call - done",
+      "parentUuid": "fcfc0cd3_30a9e585",
+      "range": {
+        "startLine": 451,
+        "startChar": 36,
+        "endLine": 451,
+        "endChar": 50
+      },
+      "revId": "0715ac91c522f79e4e86302da6aa7d872fff9291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "202bf5c3_f58a00c2",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I meant, they are just random examples. My point is that\n- the metric object is named with \"download\" in code, like \"downloadCallCount\".\n- the metric description has \"for number of calls of readerImpl.ReadAt calls.\"\n- nevertheless, the metric name `cipd/gs/chunks/call_count` sounds generic for any gs calls.\n\nSo, I was proposing to add a word to hint that the metric is for the download operation.",
       "parentUuid": "3572751f_2461cd8f",
+      "range": {
+        "startLine": 36,
+        "startChar": 10,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "0715ac91c522f79e4e86302da6aa7d872fff9291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af4d46ef_607c518a",
+        "filename": "cipd/appengine/impl/gs/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-23T00:15:18Z",
+      "side": 1,
+      "message": "I looked into this - the upload pathway is quite different. I\u0027m going to pick different metric names to disambiguate this instead of trying to repurpose these metrics between both at some unspecified future time.",
+      "parentUuid": "8c8beddc_2092f82f",
       "range": {
         "startLine": 36,
         "startChar": 10,
