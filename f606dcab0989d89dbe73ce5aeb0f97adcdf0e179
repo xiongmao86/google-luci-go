@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1542292_5ef24b86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-23T22:31:04Z",
+      "side": 1,
+      "message": "Also add @aredulla since this is a Auth UI CL.",
+      "revId": "f606dcab0989d89dbe73ce5aeb0f97adcdf0e179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b126174_94b5eff1",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-23T22:31:04Z",
+      "side": 1,
+      "message": "Dev here is a build time variable. On luci-milo-dev, this will also return false since luci-milo-dev also uses a \"production\" UI build.\n\nThis hook is really about whethether it\u0027s a dev build or not from the perpective of the build tool (Vite).\nMaybe I should rename this to `useIsDevBuild`.\n\nIt\u0027s bit unfortunate that our staging environment is called `dev` instead of `staging`.",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 40,
+        "endChar": 30
+      },
+      "revId": "f606dcab0989d89dbe73ce5aeb0f97adcdf0e179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f18512f_5573219d",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-23T22:31:04Z",
+      "side": 1,
+      "message": "I think the best way is to define a `authServiceUrl` in settings.js, similar to how you would add a new service host in https://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/docs/guides/add_new_host.md",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 16
+      },
+      "revId": "f606dcab0989d89dbe73ce5aeb0f97adcdf0e179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
