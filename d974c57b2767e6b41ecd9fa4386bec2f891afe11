@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d8f162_cb039c05",
+        "filename": "swarming/server/resultdb/resultdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-23T00:58:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e97e5996_a04f9f9e",
+      "range": {
+        "startLine": 90,
+        "startChar": 50,
+        "endLine": 90,
+        "endChar": 82
+      },
+      "revId": "d974c57b2767e6b41ecd9fa4386bec2f891afe11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6fe6aa9_87d86301",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-01-21T21:58:44Z",
       "side": 1,
       "message": "nit: please make it a gRPC status error, to be compatible with errors returned by recorder.client.CreateInvocation. Can be codes.Internal.",
+      "range": {
+        "startLine": 102,
+        "startChar": 13,
+        "endLine": 102,
+        "endChar": 47
+      },
+      "revId": "d974c57b2767e6b41ecd9fa4386bec2f891afe11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44db7018_0cecef09",
+        "filename": "swarming/server/resultdb/resultdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-23T00:58:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6fe6aa9_87d86301",
       "range": {
         "startLine": 102,
         "startChar": 13,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e1e23cd_8e527bce",
+        "filename": "swarming/server/resultdb/resultdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-23T00:58:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1361f492_86249aec",
+      "range": {
+        "startLine": 124,
+        "startChar": 34,
+        "endLine": 124,
+        "endChar": 66
+      },
+      "revId": "d974c57b2767e6b41ecd9fa4386bec2f891afe11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1a8c9ac_65cb79e4",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-01-21T21:58:44Z",
       "side": 1,
       "message": "is this necessary? Swarming code base doesn\u0027t use it (and I very much dislike it, which is the reason Swarming code base doesn\u0027t use it).\n\nIt is trivial to mock interfaces in Go manually, especially if interfaces have only two methods.",
+      "range": {
+        "startLine": 20,
+        "startChar": 25,
+        "endLine": 20,
+        "endChar": 31
+      },
+      "revId": "d974c57b2767e6b41ecd9fa4386bec2f891afe11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df600b7_29a4cfa0",
+        "filename": "swarming/server/resultdb/testutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-23T00:58:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1a8c9ac_65cb79e4",
       "range": {
         "startLine": 20,
         "startChar": 25,
