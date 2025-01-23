@@ -16,6 +16,7 @@ package model
 
 import (
 	"context"
+	"fmt"
 	"testing"
 
 	"go.chromium.org/luci/common/testing/ftt"
@@ -48,12 +49,8 @@ func TestTaskToRuns(t *testing.T) {
 
 		buildToRuns := func(taskReq *TaskRequest) []*TaskToRun {
 			res := make([]*TaskToRun, len(taskReq.TaskSlices))
-			for i, slice := range taskReq.TaskSlices {
-				key, _ := TaskRequestToToRunKey(ctx, taskReq, i)
-				res[i] = &TaskToRun{
-					Key:        key,
-					Dimensions: slice.Properties.Dimensions,
-				}
+			for i := range len(taskReq.TaskSlices) {
+				res[i], _ = NewTaskToRun(ctx, "swarming", taskReq, i)
 			}
 			return res
 		}
@@ -68,8 +65,10 @@ func TestTaskToRuns(t *testing.T) {
 		}
 		toRuns := buildToRuns(taskReq)
 		toPut := []any{taskReq}
-		for _, toRun := range toRuns {
+		for i, toRun := range toRuns {
 			toPut = append(toPut, toRun)
+			assert.That(t, toRun.RBEReservation,
+				should.Equal(fmt.Sprintf("swarming-65aba3a3e6b99310-%d", i)))
 		}
 		assert.NoErr(t, datastore.Put(ctx, toPut...))
 
@@ -79,6 +78,12 @@ func TestTaskToRuns(t *testing.T) {
 			assert.Loosely(t, toRuns[0].ClaimID.Get(), should.Equal(claimID))
 			assert.Loosely(t, toRuns[0].Expiration.Get().IsZero(), should.BeTrue)
 			assert.Loosely(t, toRuns[0].QueueNumber.Get(), should.BeZero)
+		})
+
+		t.Run("TaskSliceIndex", func(t *ftt.Test) {
+			for i := range len(toRuns) {
+				assert.That(t, toRuns[i].TaskSliceIndex(), should.Equal(i))
+			}
 		})
 
 		t.Run("TaskRequestToToRunKey errors", func(t *ftt.Test) {
