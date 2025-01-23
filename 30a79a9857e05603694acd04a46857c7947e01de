@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d826fe53_699e3d4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-23T22:31:53Z",
+      "side": 1,
+      "message": "Still LGTM.",
+      "revId": "30a79a9857e05603694acd04a46857c7947e01de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e504d35_568dc85d",
+        "filename": "common/data/caching/breadbox/breadbox.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-23T22:31:53Z",
+      "side": 1,
+      "message": "maybe rename to `lastAttempted`?\nGiven that the value may still be from ages ago if all the subsequent calls fail.",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 12
+      },
+      "revId": "30a79a9857e05603694acd04a46857c7947e01de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
