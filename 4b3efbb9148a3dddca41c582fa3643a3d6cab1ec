@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35496a05_bc8c4739",
+        "filename": "milo/ui/src/authdb/components/group_details.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-23T04:46:22Z",
+      "side": 1,
+      "message": "2025",
+      "revId": "4b3efbb9148a3dddca41c582fa3643a3d6cab1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aed016e_2b690f9d",
+        "filename": "milo/ui/src/authdb/components/group_details.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-23T04:46:22Z",
+      "side": 1,
+      "message": "I\u0027m not sure how useful this component will be. Maybe have a look at how the cluster analysis section deals with tabs? Each tab will be quite different, in terms of its content, and having this wrapper seems unnecessary.\n\ne.g. https://ci.chromium.org/ui/tests/p/chromium/rules/0989dbcff1acb789d4277dbb2af7bc43?annotated\u003dfalse\u0026historyTimeRange\u003d30d\u0026selectedMetrics\u003dhuman-cls-failed-presubmit%2Ccritical-failures-exonerated%2Cfailures%2Cbuilds-failed-due-to-flaky-tests\u0026tab\u003doverview\n\nSource code: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/clusters/components/cluster/cluster_analysis_section/cluster_analysis_section.tsx",
+      "revId": "4b3efbb9148a3dddca41c582fa3643a3d6cab1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7904fd39_c4b439b4",
+        "filename": "milo/ui/src/authdb/components/group_details.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-23T04:46:22Z",
+      "side": 1,
+      "message": "I think it\u0027d be more descriptive to have the tab name, e.g. `overview`, `listing` or `permissions` for the `aria-controls` attribute.",
+      "revId": "4b3efbb9148a3dddca41c582fa3643a3d6cab1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
