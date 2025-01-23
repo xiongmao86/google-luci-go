@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d4ce8b0_3545c7b2",
+        "filename": "swarming/server/rbe/reservation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-23T23:13:50Z",
+      "side": 1,
+      "message": "Let\u0027s add it later when we have the base implementation working correctly. We\u0027ll likly need to make this configurable, since it may have security implications (\"dut_id\" isn\u0027t treated in any special way in any other part of Swarming, unlike \"id\", which ACLs system is aware of). We\u0027ll need to enable it only for ChromeOS pool.",
+      "range": {
+        "startLine": 545,
+        "startChar": 3,
+        "endLine": 545,
+        "endChar": 20
+      },
+      "revId": "403a6af4d60c6a6223508d12c22bde7a7a5b9033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
