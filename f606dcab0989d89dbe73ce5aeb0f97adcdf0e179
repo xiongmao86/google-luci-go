@@ -62,6 +62,30 @@
       },
       "revId": "f606dcab0989d89dbe73ce5aeb0f97adcdf0e179",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e83a64ab_1c582910",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-23T22:45:16Z",
+      "side": 1,
+      "message": "Given that this is just a temporary thing until all the auth UI features are moved to the new auth UI, you can also just check the host of the page.\nSimilar to https://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/index.html#16",
+      "parentUuid": "5f18512f_5573219d",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 16
+      },
+      "revId": "f606dcab0989d89dbe73ce5aeb0f97adcdf0e179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
