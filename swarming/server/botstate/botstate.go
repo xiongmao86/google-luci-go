@@ -99,7 +99,7 @@ func (d *Dict) Unseal() error {
 		return nil // already successfully unsealed
 	}
 	dict := map[string]json.RawMessage{}
-	if len(d.JSON) != 0 {
+	if len(d.JSON) != 0 && !bytes.Equal(d.JSON, []byte(`null`)) {
 		if d.broken = json.Unmarshal(d.JSON, &dict); d.broken != nil {
 			return d.broken
 		}
@@ -111,6 +111,17 @@ func (d *Dict) Unseal() error {
 // Err returns an error if the state dict is broken (not a valid JSON).
 func (d *Dict) Err() error {
 	return d.Unseal()
+}
+
+// IsEmpty returns true if the dict is empty, unsealing it first if necessary.
+//
+// A broken dict is considered non-empty. Use Err() to check for that separately
+// before or after calling IsEmpty().
+func (d *Dict) IsEmpty() bool {
+	if err := d.Unseal(); err != nil {
+		return false
+	}
+	return len(d.dict) == 0
 }
 
 // ToProperty is a part of datastore.PropertyConverter interface.
