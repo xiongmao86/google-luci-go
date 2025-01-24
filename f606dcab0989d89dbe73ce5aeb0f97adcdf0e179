@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b558a502_3c31a100",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-01-24T20:12:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f1542292_5ef24b86",
+      "revId": "f606dcab0989d89dbe73ce5aeb0f97adcdf0e179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b126174_94b5eff1",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-23T22:31:04Z",
       "side": 1,
       "message": "Dev here is a build time variable. On luci-milo-dev, this will also return false since luci-milo-dev also uses a \"production\" UI build.\n\nThis hook is really about whethether it\u0027s a dev build or not from the perpective of the build tool (Vite).\nMaybe I should rename this to `useIsDevBuild`.\n\nIt\u0027s bit unfortunate that our staging environment is called `dev` instead of `staging`.",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 40,
+        "endChar": 30
+      },
+      "revId": "f606dcab0989d89dbe73ce5aeb0f97adcdf0e179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1b8ea5_1416bd21",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-01-24T20:12:28Z",
+      "side": 1,
+      "message": "that makes sense, thank you for taking time to rename it!",
+      "parentUuid": "6b126174_94b5eff1",
       "range": {
         "startLine": 40,
         "startChar": 19,
@@ -102,6 +144,30 @@
       "side": 1,
       "message": "IIRC this already exists. I think the below should work?\n```\nhref\u003d{`${SETTINGS.authService.host}/auth/groups`}\n```",
       "parentUuid": "e83a64ab_1c582910",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 16
+      },
+      "revId": "f606dcab0989d89dbe73ce5aeb0f97adcdf0e179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb61c8c_01e4adfc",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-01-24T20:12:28Z",
+      "side": 1,
+      "message": "thank you both! I\u0027ve changed to Anne\u0027s suggestion and it seems to work",
+      "parentUuid": "43631c51_0933653a",
       "range": {
         "startLine": 60,
         "startChar": 8,
