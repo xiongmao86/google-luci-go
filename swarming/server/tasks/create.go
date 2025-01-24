@@ -218,8 +218,10 @@ func (c *Creation) Run(ctx context.Context) (*model.TaskResultSummary, error) {
 		}
 
 		// TODO(b/355013510): handle BuildTask
-		// TODO(b/355012874): Pubsub notification
-
+		if err := c.LifecycleTasks.sendOnTaskUpdate(ctx, tr, trs); err != nil {
+			return errors.Annotate(err,
+				"failed to enqueue pubsub notification cloud tasks for creating task %s", taskID).Err()
+		}
 		return datastore.Put(ctx, toPut...)
 	}, nil)
 	if err != nil {
