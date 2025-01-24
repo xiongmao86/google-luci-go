@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b06a9c_59fbbb4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-24T05:53:22Z",
+      "side": 1,
+      "message": "Demo:https://aredulla-dot-chrome-infra-auth-dev.appspot.com/auth/groups",
+      "revId": "f5c80f41fb5e7829926e4f1ba738bcf682508378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
