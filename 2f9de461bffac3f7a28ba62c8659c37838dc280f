@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e4e9e21_f83afaa8",
+        "filename": "swarming/server/model/botinfoupdate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-25T00:05:52Z",
+      "side": 1,
+      "message": "I would consider calling this inside the transaction callback, in the event that the transaction loop really stalls?",
+      "revId": "2f9de461bffac3f7a28ba62c8659c37838dc280f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8379d742_00844fd6",
+        "filename": "swarming/server/model/botinfoupdate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-25T00:05:52Z",
+      "side": 1,
+      "message": "meganit: I would be consistent with these two log messages re: attempts/retries",
+      "range": {
+        "startLine": 573,
+        "startChar": 52,
+        "endLine": 573,
+        "endChar": 60
+      },
+      "revId": "2f9de461bffac3f7a28ba62c8659c37838dc280f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
