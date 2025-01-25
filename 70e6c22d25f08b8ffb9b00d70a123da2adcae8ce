@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f6d07b8_eda83f8b",
+        "filename": "swarming/server/botapi/event.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-25T01:38:40Z",
+      "side": 1,
+      "message": "picked \u0027randomly\u0027 by the sender? Is there any recommended flavor of UUID? UUID4?",
+      "revId": "70e6c22d25f08b8ffb9b00d70a123da2adcae8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5faa565e_af553c53",
+        "filename": "swarming/server/botapi/event.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-25T01:38:40Z",
+      "side": 1,
+      "message": "in",
+      "range": {
+        "startLine": 49,
+        "startChar": 30,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b3d33ad2_bcd2adf8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/botapi/event.go",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "\t// interpreted by the server in any way.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70e6c22d25f08b8ffb9b00d70a123da2adcae8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88d1642_60d337bc",
+        "filename": "swarming/server/botapi/event.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-25T01:38:40Z",
+      "side": 1,
+      "message": "this is some git revision thing? any orderability bits?",
+      "range": {
+        "startLine": 59,
+        "startChar": 29,
+        "endLine": 59,
+        "endChar": 36
+      },
+      "revId": "70e6c22d25f08b8ffb9b00d70a123da2adcae8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0092c088_09036fe6",
+        "filename": "swarming/server/botapi/event.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-25T01:38:40Z",
+      "side": 1,
+      "message": "what\u0027s this for? maybe this is conforming to some interface?",
+      "revId": "70e6c22d25f08b8ffb9b00d70a123da2adcae8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dcbc75c_b74a6e1b",
+        "filename": "swarming/server/botapi/event.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-25T01:38:40Z",
+      "side": 1,
+      "message": "this one too (returning any seems weird... assuming some interface thing)",
+      "revId": "70e6c22d25f08b8ffb9b00d70a123da2adcae8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b3e8c30_cd982e9e",
+        "filename": "swarming/server/botapi/event.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-25T01:38:40Z",
+      "side": 1,
+      "message": "(imo I would just do this and skip the check for \"\")",
+      "revId": "70e6c22d25f08b8ffb9b00d70a123da2adcae8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad73571d_73e8a939",
+        "filename": "swarming/server/botapi/event.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-25T01:38:40Z",
+      "side": 1,
+      "message": "(should this have its own type other than `string`?)",
+      "revId": "70e6c22d25f08b8ffb9b00d70a123da2adcae8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ee697d1_aa1aa6dd",
+        "filename": "swarming/server/botapi/event.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-25T01:38:40Z",
+      "side": 1,
+      "message": "🤦\n\nSo it does look like the raw api is not different faom the go library - I bet you could just stick a python stacktrace into the Go one and it would report just fine... (assuming `msg` is a python stack trace?) (https://cloud.google.com/error-reporting/reference/rest/v1beta1/projects.events/report). \n\nOtherwise maybe bqlog would be more appropriate for these?",
+      "range": {
+        "startLine": 135,
+        "startChar": 30,
+        "endLine": 136,
+        "endChar": 53
+      },
+      "revId": "70e6c22d25f08b8ffb9b00d70a123da2adcae8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55add65a_ac09944f",
+        "filename": "swarming/server/botapi/event_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-25T01:38:40Z",
+      "side": 1,
+      "message": "fyi, we can skip all the ftt stuff now if you just want to use normal go tests/subtests and the `assert...` stuff. The assertions are fully decoupled from the \u0027bdd-style\u0027 layout now.",
+      "revId": "70e6c22d25f08b8ffb9b00d70a123da2adcae8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
