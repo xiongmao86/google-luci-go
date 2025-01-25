@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6daf9b80_4ad09e13",
+        "filename": "swarming/server/model/botinfoupdate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-25T00:44:12Z",
+      "side": 1,
+      "message": "Then summing this counter would result in weird results. Transactions shouldn\u0027t stall. In the worst case they will be aborted by context deadline.",
+      "parentUuid": "4e4e9e21_f83afaa8",
+      "revId": "2f9de461bffac3f7a28ba62c8659c37838dc280f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8379d742_00844fd6",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-25T00:05:52Z",
       "side": 1,
       "message": "meganit: I would be consistent with these two log messages re: attempts/retries",
+      "range": {
+        "startLine": 573,
+        "startChar": 52,
+        "endLine": 573,
+        "endChar": 60
+      },
+      "revId": "2f9de461bffac3f7a28ba62c8659c37838dc280f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed385064_9a6e59e2",
+        "filename": "swarming/server/model/botinfoupdate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-25T00:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8379d742_00844fd6",
       "range": {
         "startLine": 573,
         "startChar": 52,
