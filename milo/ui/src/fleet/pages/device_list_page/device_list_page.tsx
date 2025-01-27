@@ -12,14 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { Divider } from '@mui/material';
+import { Divider, Link } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet';
 
+import { ANONYMOUS_IDENTITY } from '@/common/api/auth_state';
 import bassFavicon from '@/common/assets/favicons/bass-32.png';
+import { useAuthState } from '@/common/components/auth_state_provider';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
+import { getLoginUrl } from '@/common/tools/url_utils';
 import { DeviceTable } from '@/fleet/components/device_table';
 import { MainMetrics } from '@/fleet/components/main_metrics';
 import { MultiSelectFilter } from '@/fleet/components/multi_select_filter';
@@ -98,7 +101,22 @@ const toFilterOptions = (response: GetDeviceDimensionsResponse): Option[] => {
   return baseDimensions.concat(labels).filter((o) => o.options.length > 0);
 };
 
+const LoggedOutPage = () => (
+  <div css={{ margin: '8px 16px' }}>
+    You must{' '}
+    <Link
+      href={getLoginUrl(location.pathname + location.search + location.hash)}
+      css={{ textDecoration: 'underline', cursor: 'pointer' }}
+    >
+      login
+    </Link>{' '}
+    to see anything useful.
+  </div>
+);
+
 export function Component() {
+  const auth = useAuthState();
+
   return (
     <TrackLeafRoutePageView contentGroup="fleet-console-device-list">
       <Helmet>
@@ -110,7 +128,11 @@ export function Component() {
         // this way.
         key="fleet-device-list-page"
       >
-        <DeviceListPage />
+        {auth.identity === ANONYMOUS_IDENTITY ? (
+          <LoggedOutPage />
+        ) : (
+          <DeviceListPage />
+        )}
       </RecoverableErrorBoundary>
     </TrackLeafRoutePageView>
   );
