@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28d99b06_9af1feb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-01-27T13:19:59Z",
+      "side": 1,
+      "message": "I guess you should consider the DeviceDetailsPage as well",
+      "revId": "819e7bceec9527b281e15a466603242c2ca7355f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
