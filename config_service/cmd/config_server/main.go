@@ -103,12 +103,6 @@ func main() {
 		ui.InstallHandlers(srv, configsServer, importer)
 		schema.InstallHandler(srv.Routes)
 
-		// Enable protobuf v2 for JSONPB field masks support. This will be default
-		// at some point.
-		srv.ConfigurePRPC(func(srv *prpc.Server) {
-			srv.UseProtobufV2 = true
-		})
-
 		return nil
 	})
 }
