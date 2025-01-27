@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf4ab680_2f087f71",
+        "filename": "swarming/server/botapi/event.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-27T19:39:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f6d07b8_eda83f8b",
+      "revId": "70e6c22d25f08b8ffb9b00d70a123da2adcae8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5faa565e_af553c53",
@@ -59,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f26e77a_217e33f9",
+        "filename": "swarming/server/botapi/event.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-27T19:39:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5faa565e_af553c53",
+      "range": {
+        "startLine": 49,
+        "startChar": 30,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "70e6c22d25f08b8ffb9b00d70a123da2adcae8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b88d1642_60d337bc",
@@ -72,6 +114,30 @@
       "writtenOn": "2025-01-25T01:38:40Z",
       "side": 1,
       "message": "this is some git revision thing? any orderability bits?",
+      "range": {
+        "startLine": 59,
+        "startChar": 29,
+        "endLine": 59,
+        "endChar": 36
+      },
+      "revId": "70e6c22d25f08b8ffb9b00d70a123da2adcae8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c943be1_439d6351",
+        "filename": "swarming/server/botapi/event.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-27T19:39:09Z",
+      "side": 1,
+      "message": "It is SHA256 hash of the swarming_bot.zip. \"Bot version\" is an established term in Swarming code base, I don\u0027t think it makes sense to explain here separately here.",
+      "parentUuid": "b88d1642_60d337bc",
       "range": {
         "startLine": 59,
         "startChar": 29,
@@ -99,6 +165,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca157a8_ba5ffe9a",
+        "filename": "swarming/server/botapi/event.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-27T19:39:09Z",
+      "side": 1,
+      "message": "Yes, it is https://pkg.go.dev/go.chromium.org/luci/swarming/server/botsrv#RequestBody. \n\nAgain, this is established pattern in server/botapi/* so I don\u0027t think it makes sense to comment it separately here.",
+      "parentUuid": "0092c088_09036fe6",
+      "revId": "70e6c22d25f08b8ffb9b00d70a123da2adcae8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dcbc75c_b74a6e1b",
@@ -112,6 +196,24 @@
       "writtenOn": "2025-01-25T01:38:40Z",
       "side": 1,
       "message": "this one too (returning any seems weird... assuming some interface thing)",
+      "revId": "70e6c22d25f08b8ffb9b00d70a123da2adcae8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08e70381_fa71844c",
+        "filename": "swarming/server/botapi/event.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-27T19:39:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2dcbc75c_b74a6e1b",
       "revId": "70e6c22d25f08b8ffb9b00d70a123da2adcae8ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -152,6 +254,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "36f16cef_17fe3892",
+        "filename": "swarming/server/botapi/event.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-27T19:39:09Z",
+      "side": 1,
+      "message": "Not worth the hassle. It is not propagated deeply anywhere.",
+      "parentUuid": "ad73571d_73e8a939",
+      "revId": "70e6c22d25f08b8ffb9b00d70a123da2adcae8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2ee697d1_aa1aa6dd",
         "filename": "swarming/server/botapi/event.go",
         "patchSetId": 2
@@ -163,6 +283,30 @@
       "writtenOn": "2025-01-25T01:38:40Z",
       "side": 1,
       "message": "🤦\n\nSo it does look like the raw api is not different faom the go library - I bet you could just stick a python stacktrace into the Go one and it would report just fine... (assuming `msg` is a python stack trace?) (https://cloud.google.com/error-reporting/reference/rest/v1beta1/projects.events/report). \n\nOtherwise maybe bqlog would be more appropriate for these?",
+      "range": {
+        "startLine": 135,
+        "startChar": 30,
+        "endLine": 136,
+        "endChar": 53
+      },
+      "revId": "70e6c22d25f08b8ffb9b00d70a123da2adcae8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d011b93_59d9a050",
+        "filename": "swarming/server/botapi/event.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-27T19:39:09Z",
+      "side": 1,
+      "message": "I want to group errors by bot version and treat affected bots as \"affected users\". That way we\u0027ll see in UI errors per bot version and see how many bots hit them.\n\nThis is not possible when using the veneer library. It attributes all errors to the current running server version.\n\nIt is also not very good library. It batches reports, just to send them in a sequential loop in the end. So it is like a buffered channel, just with more useless bells and whistles. Seems weird. It also doesn\u0027t do anything complicated.",
+      "parentUuid": "2ee697d1_aa1aa6dd",
       "range": {
         "startLine": 135,
         "startChar": 30,
