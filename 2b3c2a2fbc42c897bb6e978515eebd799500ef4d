@@ -269,6 +269,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "412a10bb_08156fff",
+        "filename": "resultdb/proto/v1/scheme.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 3319799
+      },
+      "writtenOn": "2025-01-28T18:24:36Z",
+      "side": 1,
+      "message": "It *might* make sense to have a linter, especially if this is going to be self managed. I don\u0027t have a lot of experience with LUCI config management, is the LUCI team very involved in the reviews, etc?",
+      "parentUuid": "6a869bff_d44ded6c",
+      "revId": "2b3c2a2fbc42c897bb6e978515eebd799500ef4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f6aa54b_c35e859d",
@@ -336,6 +354,24 @@
       "side": 1,
       "message": "Yes, it is overkill for what we need now. You really can go either way on this (we\u0027ve ignored AIPs before when we thought appropriate - we control our clients so we can compromise a bit on compatibility at times :) ).\n\nI ended up just complying with the AIP because I don\u0027t have a hard upper bound on the number of schemes. If it\u0027s too hard to implement properly my plan is to bail if anyone specifies a page size less than 100 or a page token. And to always return an empty page token. If we ever reach the 100 we can update ResultDB server side to implement the API properly at that point.",
       "parentUuid": "c1488db8_574aaec7",
+      "revId": "2b3c2a2fbc42c897bb6e978515eebd799500ef4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bb1b445_07eaa676",
+        "filename": "resultdb/proto/v1/scheme.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 3319799
+      },
+      "writtenOn": "2025-01-28T18:24:36Z",
+      "side": 1,
+      "message": "Ack, thanks for the explanation.",
+      "parentUuid": "999e5cb6_27a65376",
       "revId": "2b3c2a2fbc42c897bb6e978515eebd799500ef4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
