@@ -16,6 +16,40 @@
       "message": "Matthew, PTAL.",
       "revId": "97dcf00f05fc2c3f8f8e0b38af270dc85ae0db5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c8987b_54c8da89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-01-28T23:32:50Z",
+      "side": 1,
+      "message": "LGTM, but adding Vadim for final say",
+      "revId": "97dcf00f05fc2c3f8f8e0b38af270dc85ae0db5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "171929d1_29e7f9f6",
+        "filename": "client/cmd/swarming/swarmingimpl/trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-01-28T23:32:50Z",
+      "side": 1,
+      "message": "Is logging supposed to be the only action here, or should the data end up in result? (sorry, not familiar with this area of the codebase at all)",
+      "revId": "97dcf00f05fc2c3f8f8e0b38af270dc85ae0db5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
