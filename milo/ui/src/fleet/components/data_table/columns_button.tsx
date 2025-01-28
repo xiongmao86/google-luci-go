@@ -52,9 +52,11 @@ export function ColumnsButton() {
   };
 
   const selectedColumns: SelectedOptions = {
-    column: Object.keys(columnVisibilityModel).filter(
-      (key) => columnVisibilityModel[key],
-    ),
+    column: columnVisibilityModel
+      ? Object.keys(columnVisibilityModel).filter(
+          (key) => columnVisibilityModel[key],
+        )
+      : [],
   };
 
   return (
