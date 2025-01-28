@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8134b896_8603a312",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-28T23:53:29Z",
+      "side": 1,
+      "message": "This should be initialized every time the set of permissions changes.",
+      "revId": "2ba319ad31a4a428315af84a94eefab3b562afae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72c64ee8_9d45f252",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-28T23:53:29Z",
+      "side": 1,
+      "message": "There no need to nest the permissions per principal. Each principal in the binding will have the same set of permissions. You can do 2 for loops sequentially. First loop to get the binding\u0027s permissions, and the second to add those to the set for each principal in that realm.",
+      "revId": "2ba319ad31a4a428315af84a94eefab3b562afae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7169754b_6849c516",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-28T23:53:29Z",
+      "side": 1,
+      "message": "I think this can result in multiple `RealmPermissions` for a single realm if a principal is in multiple bindings within one realm.",
+      "revId": "2ba319ad31a4a428315af84a94eefab3b562afae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
