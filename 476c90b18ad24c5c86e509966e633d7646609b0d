@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c9e451f_19a07908",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-28T02:46:21Z",
+      "side": 1,
+      "message": "You could rename this `AnalyzePrincipalPermissions` as the bulk of this code will still be necessary when a cache is used. And instead it could return a `map[string]*rpcpb.RealmPermissions`",
+      "revId": "476c90b18ad24c5c86e509966e633d7646609b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc6d0a66_500700e6",
         "filename": "auth_service/impl/model/permissions_test.go",
         "patchSetId": 5
