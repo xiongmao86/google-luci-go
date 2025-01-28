@@ -96,9 +96,9 @@ export function MainMetrics({ filter }: { filter: SelectedOptions }) {
     <div
       css={{
         padding: '16px 21px',
-        margin: '24px 26px',
+        margin: '24px 0px',
         gap: 28,
-        border: `solid ${colors.grey[300]}`,
+        border: `1px solid ${colors.grey[300]}`,
         borderRadius: 4,
       }}
     >
