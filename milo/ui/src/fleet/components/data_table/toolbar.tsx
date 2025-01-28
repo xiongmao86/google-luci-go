@@ -15,13 +15,32 @@
 import Box from '@mui/material/Box';
 import { GridToolbarContainer } from '@mui/x-data-grid';
 
+import { MultiSelectFilter } from '../multi_select_filter';
+
 import { ColumnsButton } from './columns_button';
 
 export function Toolbar() {
   return (
-    <GridToolbarContainer>
-      <Box sx={{ flexGrow: 1 }} />
-      <ColumnsButton />
+    <GridToolbarContainer sx={{ padding: 0 }}>
+      {/* <div
+        css={{
+          width: '100%',
+          height: '60px',
+          // padding: '0px 10px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 8,
+        }}
+      >
+        <MultiSelectFilter
+          filterOptions={[]}
+          selectedOptions={undefined}
+          setSelectedOptions={undefined}
+        />
+        <Box sx={{ flexGrow: 1 }} />
+        <ColumnsButton />
+      </div> */}
     </GridToolbarContainer>
   );
 }
