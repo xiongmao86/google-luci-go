@@ -16,6 +16,7 @@ import Button from '@mui/material/Button';
 import {
   gridColumnDefinitionsSelector,
   GridColumnIcon,
+  GridColumnVisibilityModel,
   gridColumnVisibilityModelSelector,
   useGridApiContext,
   useGridSelector,
@@ -28,10 +29,13 @@ import { OptionsDropdown } from '../options_dropdown';
 
 export function ColumnsButton() {
   const apiRef = useGridApiContext();
+
+  // seems like types underneath might be messed up and don't signal that undefined is a possible value
+  // We specify it explicitely to avoid bugs, as they happened when reloading the page
   const columnVisibilityModel = useGridSelector(
     apiRef,
     gridColumnVisibilityModelSelector,
-  );
+  ) as GridColumnVisibilityModel | undefined;
   const columnDefinitions = useGridSelector(
     apiRef,
     gridColumnDefinitionsSelector,
@@ -39,6 +43,10 @@ export function ColumnsButton() {
   const [anchorEl, setAnchorEL] = useState<HTMLElement | null>(null);
 
   const toggleColumn = (field: string) => {
+    if (!columnVisibilityModel) {
+      return;
+    }
+
     apiRef.current.setColumnVisibility(field, !columnVisibilityModel[field]);
   };
 
@@ -52,9 +60,11 @@ export function ColumnsButton() {
   };
 
   const selectedColumns: SelectedOptions = {
-    column: Object.keys(columnVisibilityModel).filter(
-      (key) => columnVisibilityModel[key],
-    ),
+    column: columnVisibilityModel
+      ? Object.keys(columnVisibilityModel).filter(
+          (key) => columnVisibilityModel[key],
+        )
+      : [],
   };
 
   return (
