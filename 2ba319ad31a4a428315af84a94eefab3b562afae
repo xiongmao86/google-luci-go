@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f87616_f5a07a2d",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-29T05:07:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8134b896_8603a312",
+      "revId": "2ba319ad31a4a428315af84a94eefab3b562afae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72c64ee8_9d45f252",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f03c728e_8abbf420",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-29T05:07:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72c64ee8_9d45f252",
+      "revId": "2ba319ad31a4a428315af84a94eefab3b562afae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7169754b_6849c516",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-01-28T23:53:29Z",
       "side": 1,
       "message": "I think this can result in multiple `RealmPermissions` for a single realm if a principal is in multiple bindings within one realm.",
+      "revId": "2ba319ad31a4a428315af84a94eefab3b562afae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a4dbff0_0e490204",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-29T05:07:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7169754b_6849c516",
       "revId": "2ba319ad31a4a428315af84a94eefab3b562afae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
