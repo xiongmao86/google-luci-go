@@ -1,4 +1,4 @@
-// Copyright 2024 The LUCI Authors.
+// Copyright 2025 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -13,6 +13,7 @@
 // limitations under the License.
 import DoneIcon from '@mui/icons-material/Done';
 import EditIcon from '@mui/icons-material/Edit';
+import TabPanel from '@mui/lab/TabPanel';
 import { FormControl } from '@mui/material';
 import Alert from '@mui/material/Alert';
 import AlertTitle from '@mui/material/AlertTitle';
@@ -94,12 +95,13 @@ function isExternalGroupName(name: string) {
   return name.indexOf('/') > 0;
 }
 
-interface GroupsFormProps {
+interface GroupFormProps {
   name: string;
   refetchList: () => void;
+  value: string;
 }
 
-export function GroupsForm({ name, refetchList }: GroupsFormProps) {
+export function GroupForm({ name, refetchList, value }: GroupFormProps) {
   const navigate = useNavigate();
   const [descriptionMode, setDescriptionMode] = useState<boolean>(false);
   const [ownersMode, setOwnersMode] = useState<boolean>(false);
@@ -121,7 +123,6 @@ export function GroupsForm({ name, refetchList }: GroupsFormProps) {
   const membersRef = createRef<FormListElement>();
   const subgroupsRef = createRef<FormListElement>();
   const globsRef = createRef<FormListElement>();
-
   const client = useAuthServiceClient();
   const {
     isLoading,
@@ -212,6 +213,7 @@ export function GroupsForm({ name, refetchList }: GroupsFormProps) {
       'user',
       globsRef.current?.getItems() || [],
     );
+
     const editedGroup = AuthGroup.fromPartial({
       name: name,
       description: description || '',
@@ -221,6 +223,7 @@ export function GroupsForm({ name, refetchList }: GroupsFormProps) {
       members: editedMembers,
       globs: editedGlobs,
     });
+
     updateMutation.mutate({ group: editedGroup, updateMask: updateMask });
   };
 
@@ -297,7 +300,7 @@ export function GroupsForm({ name, refetchList }: GroupsFormProps) {
 
   if (isError) {
     return (
-      <div className="section" data-testid="groups-form-error">
+      <div className="section" data-testid="group-form-error">
         <Alert severity="error">
           <AlertTitle>Failed to load groups form </AlertTitle>
           <Box sx={{ padding: '1rem' }}>{`${error}`}</Box>
@@ -330,259 +333,271 @@ export function GroupsForm({ name, refetchList }: GroupsFormProps) {
   const numRedacted: number = response?.numRedacted || 0;
 
   return (
-    <Box sx={{ p: '20px', ml: '5px' }}>
-      <ThemeProvider theme={theme}>
-        <FormControl data-testid="groups-form" style={{ width: '100%' }}>
-          <Typography variant="h5">{name}</Typography>
-          {!isExternal && (
-            <TableContainer sx={{ p: 0, width: '100%' }}>
-              <Table
-                onMouseEnter={() => setShowDescriptionEdit(true)}
-                onMouseLeave={() => setShowDescriptionEdit(false)}
-                data-testid="description-table"
-              >
-                <TableBody>
-                  <TableRow>
-                    <TableCell
-                      style={{
-                        display: 'flex',
-                        flexDirection: 'row',
-                        alignItems: 'center',
-                        minHeight: '45px',
-                      }}
+    <>
+      <TabPanel value={value} role="tabpanel" id={`tabpanel-${value}`}>
+        <ThemeProvider theme={theme}>
+          <FormControl data-testid="group-form" style={{ width: '100%' }}>
+            {!isExternal && (
+              <TableContainer sx={{ p: 0, width: '100%' }}>
+                <Table data-testid="description-table">
+                  <TableBody>
+                    <TableRow
+                      data-testid="description-row"
+                      onMouseEnter={() => setShowDescriptionEdit(true)}
+                      onMouseLeave={() => setShowDescriptionEdit(false)}
                     >
-                      <Typography variant="h6">Description</Typography>
-                      {(showDescriptionEdit || descriptionMode) &&
-                        callerCanModify && (
+                      <TableCell
+                        style={{
+                          display: 'flex',
+                          flexDirection: 'row',
+                          alignItems: 'center',
+                          minHeight: '45px',
+                          paddingTop: '0px',
+                        }}
+                      >
+                        <Typography variant="h6">Description</Typography>
+                        {(showDescriptionEdit || descriptionMode) &&
+                          callerCanModify && (
+                            <IconButton
+                              color="primary"
+                              onClick={changeDescriptionMode}
+                              sx={{ p: 0, ml: 1.5 }}
+                              data-testid="edit-description-icon"
+                            >
+                              {descriptionMode ? <DoneIcon /> : <EditIcon />}
+                            </IconButton>
+                          )}
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell
+                        align="left"
+                        style={{ width: '95%' }}
+                        sx={{ pt: 0 }}
+                      >
+                        {descriptionMode ? (
+                          <TextField
+                            value={description}
+                            style={{
+                              width: '100%',
+                              whiteSpace: 'pre-wrap',
+                            }}
+                            onChange={(e) => setDescription(e.target.value)}
+                            onKeyDown={(e) =>
+                              checkFieldSubmit(e.key, 'description')
+                            }
+                            id="descriptionTextfield"
+                            data-testid="description-textfield"
+                            error={descriptionErrorMessage !== ''}
+                            helperText={descriptionErrorMessage}
+                            onBlur={validateDescription}
+                          ></TextField>
+                        ) : (
+                          <Typography variant="body2" style={{ width: '100%' }}>
+                            {' '}
+                            {description}{' '}
+                          </Typography>
+                        )}
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+                <Table
+                  onMouseEnter={() => setShowOwnersEdit(true)}
+                  onMouseLeave={() => setShowOwnersEdit(false)}
+                  data-testid="owners-table"
+                >
+                  <TableBody>
+                    <TableRow>
+                      <TableCell
+                        style={{
+                          display: 'flex',
+                          flexDirection: 'row',
+                          alignItems: 'center',
+                          minHeight: '45px',
+                        }}
+                      >
+                        <Typography variant="h6">Owners</Typography>
+                        {(showOwnersEdit || ownersMode) && callerCanModify && (
                           <IconButton
                             color="primary"
-                            onClick={changeDescriptionMode}
+                            onClick={changeOwnersMode}
                             sx={{ p: 0, ml: 1.5 }}
-                            data-testid="edit-description-icon"
+                            data-testid="edit-owners-icon"
                           >
-                            {descriptionMode ? <DoneIcon /> : <EditIcon />}
+                            {ownersMode ? <DoneIcon /> : <EditIcon />}
                           </IconButton>
                         )}
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell
-                      align="left"
-                      style={{ width: '95%' }}
-                      sx={{ pt: 0 }}
-                    >
-                      {descriptionMode ? (
-                        <TextField
-                          value={description}
-                          style={{ width: '100%', whiteSpace: 'pre-wrap' }}
-                          onChange={(e) => setDescription(e.target.value)}
-                          onKeyDown={(e) =>
-                            checkFieldSubmit(e.key, 'description')
-                          }
-                          id="descriptionTextfield"
-                          data-testid="description-textfield"
-                          error={descriptionErrorMessage !== ''}
-                          helperText={descriptionErrorMessage}
-                          onBlur={validateDescription}
-                        ></TextField>
-                      ) : (
-                        <Typography variant="body2" style={{ width: '100%' }}>
-                          {' '}
-                          {description}{' '}
-                        </Typography>
-                      )}
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-              <Table
-                onMouseEnter={() => setShowOwnersEdit(true)}
-                onMouseLeave={() => setShowOwnersEdit(false)}
-                data-testid="owners-table"
-              >
-                <TableBody>
-                  <TableRow>
-                    <TableCell
-                      style={{
-                        display: 'flex',
-                        flexDirection: 'row',
-                        alignItems: 'center',
-                        minHeight: '45px',
-                      }}
-                    >
-                      <Typography variant="h6">Owners</Typography>
-                      {(showOwnersEdit || ownersMode) && callerCanModify && (
-                        <IconButton
-                          color="primary"
-                          onClick={changeOwnersMode}
-                          sx={{ p: 0, ml: 1.5 }}
-                          data-testid="edit-owners-icon"
-                        >
-                          {ownersMode ? <DoneIcon /> : <EditIcon />}
-                        </IconButton>
-                      )}
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell
-                      align="left"
-                      style={{ width: '95%' }}
-                      sx={{ pt: 0 }}
-                    >
-                      {ownersMode ? (
-                        <TextField
-                          value={owners}
-                          style={{ width: '100%' }}
-                          onChange={(e) => setOwners(e.target.value)}
-                          onKeyDown={(e) => checkFieldSubmit(e.key, 'owners')}
-                          id="ownersTextfield"
-                          data-testid="owners-textfield"
-                          error={ownersErrorMessage !== ''}
-                          helperText={ownersErrorMessage}
-                          onBlur={validateOwners}
-                          placeholder="administrators"
-                        ></TextField>
-                      ) : (
-                        <Typography variant="body2" style={{ width: '100%' }}>
-                          {' '}
-                          {owners}{' '}
-                        </Typography>
-                      )}
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </TableContainer>
-          )}
-          {isExternal ? (
-            <>
-              {callerCanViewMembers ? (
-                <GroupsFormListReadonly name="Members" initialItems={members} />
-              ) : (
-                <Typography variant="h6" sx={{ p: 1.5 }}>
-                  {' '}
-                  {numRedacted} members redacted
-                </Typography>
-              )}
-            </>
-          ) : (
-            <>
-              {callerCanModify ? (
-                <>
-                  {callerCanViewMembers ? (
-                    <GroupsFormList
-                      name="Members"
-                      initialValues={members}
-                      ref={membersRef}
-                      submitValues={() => submitField('members')}
-                    />
-                  ) : (
-                    <Typography variant="h6" sx={{ p: '16px' }}>
-                      {' '}
-                      {numRedacted} members redacted
-                    </Typography>
-                  )}
-                  <GroupsFormList
-                    name="Globs"
-                    initialValues={globs}
-                    ref={globsRef}
-                    submitValues={() => submitField('globs')}
-                  />
-                  <GroupsFormList
-                    name="Subgroups"
-                    initialValues={subgroups}
-                    ref={subgroupsRef}
-                    submitValues={() => submitField('nested')}
-                  />
-                  <div>
-                    {successEditedGroup && (
-                      <Alert severity="success" sx={{ mt: 1.5 }}>
-                        Group updated
-                      </Alert>
-                    )}
-                    {errorMessage && (
-                      <Alert severity="error" sx={{ mt: 1.5 }}>
-                        {errorMessage}
-                      </Alert>
-                    )}
-                  </div>
-                  {isUpdating && <CircularProgress></CircularProgress>}
-                  {name !== 'administrators' && (
-                    <div
-                      style={{ display: 'flex', flexDirection: 'row-reverse' }}
-                    >
-                      <Button
-                        variant="contained"
-                        color="error"
-                        disableElevation
-                        style={{ width: '170px' }}
-                        sx={{ mt: 1.5, ml: 1.5 }}
-                        onClick={() => setOpenDeleteDialog(true)}
-                        data-testid="delete-button"
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell
+                        align="left"
+                        style={{ width: '95%' }}
+                        sx={{ pt: 0 }}
                       >
-                        Delete Group
-                      </Button>
-                    </div>
-                  )}
-                </>
-              ) : (
-                <>
-                  {callerCanViewMembers ? (
-                    <GroupsFormListReadonly
-                      name="Members"
-                      initialItems={members}
-                    />
-                  ) : (
-                    <Typography variant="h6" sx={{ p: '16px' }}>
-                      {' '}
-                      {numRedacted} members redacted
-                    </Typography>
-                  )}
-                  <GroupsFormListReadonly name="Globs" initialItems={globs} />
+                        {ownersMode ? (
+                          <TextField
+                            value={owners}
+                            style={{ width: '100%' }}
+                            onChange={(e) => setOwners(e.target.value)}
+                            onKeyDown={(e) => checkFieldSubmit(e.key, 'owners')}
+                            id="ownersTextfield"
+                            data-testid="owners-textfield"
+                            error={ownersErrorMessage !== ''}
+                            helperText={ownersErrorMessage}
+                            onBlur={validateOwners}
+                            placeholder="administrators"
+                          ></TextField>
+                        ) : (
+                          <Typography variant="body2" style={{ width: '100%' }}>
+                            {' '}
+                            {owners}{' '}
+                          </Typography>
+                        )}
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            )}
+            {isExternal ? (
+              <>
+                {callerCanViewMembers ? (
                   <GroupsFormListReadonly
-                    name="Subgroups"
-                    initialItems={subgroups}
+                    name="Members"
+                    initialItems={members}
                   />
-                  <Typography
-                    variant="caption"
-                    sx={{ p: '16px' }}
-                    style={{ fontStyle: 'italic' }}
-                  >
-                    You do not have sufficient permissions to modify this group.
+                ) : (
+                  <Typography variant="h6" sx={{ p: 1.5 }}>
+                    {' '}
+                    {numRedacted} members redacted
                   </Typography>
-                </>
-              )}
-            </>
-          )}
-        </FormControl>
-        <Dialog
-          open={openDeleteDialog || false}
-          onClose={handleDeleteDialogClose}
-          data-testid="delete-confirm-dialog"
-        >
-          <DialogTitle>
-            {`Are you sure you want to delete this group: ${name}?`}
-          </DialogTitle>
-          <DialogActions>
-            <Button
-              onClick={handleDeleteDialogClose}
-              disableElevation
-              variant="outlined"
-            >
-              Cancel
-            </Button>
-            <Button
-              onClick={deleteGroup}
-              disableElevation
-              variant="contained"
-              color="error"
-              data-testid="delete-confirm-button"
-            >
-              Delete
-            </Button>
-          </DialogActions>
-        </Dialog>
-      </ThemeProvider>
-    </Box>
+                )}
+              </>
+            ) : (
+              <>
+                {callerCanModify ? (
+                  <>
+                    {callerCanViewMembers ? (
+                      <GroupsFormList
+                        name="Members"
+                        initialValues={members}
+                        ref={membersRef}
+                        submitValues={() => submitField('members')}
+                      />
+                    ) : (
+                      <Typography variant="h6" sx={{ p: '16px' }}>
+                        {' '}
+                        {numRedacted} members redacted
+                      </Typography>
+                    )}
+                    <GroupsFormList
+                      name="Globs"
+                      initialValues={globs}
+                      ref={globsRef}
+                      submitValues={() => submitField('globs')}
+                    />
+                    <GroupsFormList
+                      name="Subgroups"
+                      initialValues={subgroups}
+                      ref={subgroupsRef}
+                      submitValues={() => submitField('nested')}
+                    />
+                    <div>
+                      {successEditedGroup && (
+                        <Alert severity="success" sx={{ mt: 1.5 }}>
+                          Group updated
+                        </Alert>
+                      )}
+                      {errorMessage && (
+                        <Alert severity="error" sx={{ mt: 1.5 }}>
+                          {errorMessage}
+                        </Alert>
+                      )}
+                    </div>
+                    {isUpdating && <CircularProgress></CircularProgress>}
+                    {name !== 'administrators' && (
+                      <div
+                        style={{
+                          display: 'flex',
+                          flexDirection: 'row-reverse',
+                        }}
+                      >
+                        <Button
+                          variant="contained"
+                          color="error"
+                          disableElevation
+                          style={{ width: '170px' }}
+                          sx={{ mt: 1.5, ml: 1.5 }}
+                          onClick={() => setOpenDeleteDialog(true)}
+                          data-testid="delete-button"
+                        >
+                          Delete Group
+                        </Button>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    {callerCanViewMembers ? (
+                      <GroupsFormListReadonly
+                        name="Members"
+                        initialItems={members}
+                      />
+                    ) : (
+                      <Typography variant="h6" sx={{ p: '16px' }}>
+                        {' '}
+                        {numRedacted} members redacted
+                      </Typography>
+                    )}
+                    <GroupsFormListReadonly name="Globs" initialItems={globs} />
+                    <GroupsFormListReadonly
+                      name="Subgroups"
+                      initialItems={subgroups}
+                    />
+                    <Typography
+                      variant="caption"
+                      sx={{ p: '16px' }}
+                      style={{ fontStyle: 'italic' }}
+                    >
+                      You do not have sufficient permissions to modify this
+                      group.
+                    </Typography>
+                  </>
+                )}
+              </>
+            )}
+          </FormControl>
+          <Dialog
+            open={openDeleteDialog || false}
+            onClose={handleDeleteDialogClose}
+            data-testid="delete-confirm-dialog"
+          >
+            <DialogTitle>
+              {`Are you sure you want to delete this group: ${name}?`}
+            </DialogTitle>
+            <DialogActions>
+              <Button
+                onClick={handleDeleteDialogClose}
+                disableElevation
+                variant="outlined"
+              >
+                Cancel
+              </Button>
+              <Button
+                onClick={deleteGroup}
+                disableElevation
+                variant="contained"
+                color="error"
+                data-testid="delete-confirm-button"
+              >
+                Delete
+              </Button>
+            </DialogActions>
+          </Dialog>
+        </ThemeProvider>
+      </TabPanel>
+    </>
   );
 }
