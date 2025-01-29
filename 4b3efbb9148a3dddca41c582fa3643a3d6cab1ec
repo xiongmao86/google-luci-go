@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4477f25_bf5c040b",
+        "filename": "milo/ui/src/authdb/components/group_details.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-29T03:34:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35496a05_bc8c4739",
+      "revId": "4b3efbb9148a3dddca41c582fa3643a3d6cab1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5aed016e_2b690f9d",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10361957_be584505",
+        "filename": "milo/ui/src/authdb/components/group_details.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-29T03:34:31Z",
+      "side": 1,
+      "message": "Done, should work with the params now similar to cluster analysis.",
+      "parentUuid": "5aed016e_2b690f9d",
+      "revId": "4b3efbb9148a3dddca41c582fa3643a3d6cab1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7904fd39_c4b439b4",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-01-23T04:46:22Z",
       "side": 1,
       "message": "I think it\u0027d be more descriptive to have the tab name, e.g. `overview`, `listing` or `permissions` for the `aria-controls` attribute.",
+      "revId": "4b3efbb9148a3dddca41c582fa3643a3d6cab1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bb535d6_c0883dcf",
+        "filename": "milo/ui/src/authdb/components/group_details.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-29T03:34:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7904fd39_c4b439b4",
       "revId": "4b3efbb9148a3dddca41c582fa3643a3d6cab1ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
