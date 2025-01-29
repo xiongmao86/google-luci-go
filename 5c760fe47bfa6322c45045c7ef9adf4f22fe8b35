@@ -88,6 +88,24 @@
       "parentUuid": "9a1ef2b9_edc6c614",
       "revId": "5c760fe47bfa6322c45045c7ef9adf4f22fe8b35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91fcfc06_4d58b3fb",
+        "filename": "logdog/client/coordinator/stream.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-29T05:46:31Z",
+      "side": 1,
+      "message": "There is also https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20250128155556-7128749c84d2/common/proto/reflectutil#ShallowCopy - should we use that?",
+      "parentUuid": "10133f11_1b6db2e0",
+      "revId": "5c760fe47bfa6322c45045c7ef9adf4f22fe8b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
