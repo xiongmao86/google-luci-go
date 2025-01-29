@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee2028cb_04be78c3",
+        "filename": "milo/ui/src/authdb/components/group_details.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-29T23:40:45Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "17c49ee4f59265366953fa73328cad05e9b8b518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40bfec82_05d2830a",
+        "filename": "milo/ui/src/authdb/components/group_details.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-29T23:40:45Z",
+      "side": 1,
+      "message": "I think it would make more sense to just have a `TabPanel` with `value\u003d\"overview\"`, then have a `GroupForm` in the `TabPanel`.",
+      "revId": "17c49ee4f59265366953fa73328cad05e9b8b518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
