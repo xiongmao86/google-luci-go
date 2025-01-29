@@ -64,6 +64,22 @@ func TestFixFieldMasks(t *testing.T) {
 				}}},
 			},
 			{
+				"JSONPB field names in the message itself",
+				`{"otherSome": {"i": 1}, "customJSON": {"i": 2}}`,
+				&testingpb.Simple{
+					OtherSome:     &testingpb.Some{I: 1},
+					OtherSomeJson: &testingpb.Some{I: 2},
+				},
+			},
+			{
+				"proto field names in the message itself",
+				`{"other_some": {"i": 1}, "other_some_json": {"i": 2}}`,
+				&testingpb.Simple{
+					OtherSome:     &testingpb.Some{I: 1},
+					OtherSomeJson: &testingpb.Some{I: 2},
+				},
+			},
+			{
 				"structpb",
 				`{"properties": {"foo": "bar"}}`,
 				&testingpb.Props{

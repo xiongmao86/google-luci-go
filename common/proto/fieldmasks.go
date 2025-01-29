@@ -235,12 +235,11 @@ func getFieldTypes(t reflect.Type) map[string]reflect.Type {
 	ret = map[string]reflect.Type{}
 
 	addFieldType := func(p *protov1.Properties, fieldType reflect.Type) {
-		jsonName := p.JSONName
-		if jsonName == "" {
+		ret[p.OrigName] = fieldType
+		if p.JSONName != "" {
 			// it set only for fields where the JSON name is different.
-			jsonName = p.OrigName
+			ret[p.JSONName] = fieldType
 		}
-		ret[jsonName] = fieldType
 	}
 
 	n := t.NumField()
