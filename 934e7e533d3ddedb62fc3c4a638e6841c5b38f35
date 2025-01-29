@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f09846_b7b8953a",
+        "filename": "milo/ui/src/authdb/components/group_details.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-29T03:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c10c32de_a4c8c103",
+      "revId": "934e7e533d3ddedb62fc3c4a638e6841c5b38f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1066a57c_70c7531f",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-29T03:39:14Z",
       "side": 1,
       "message": "I wonder if you could add `value` to the props returned by `a11yProps`?",
+      "revId": "934e7e533d3ddedb62fc3c4a638e6841c5b38f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1904a2d1_7f4aa767",
+        "filename": "milo/ui/src/authdb/components/group_details.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-29T03:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1066a57c_70c7531f",
       "revId": "934e7e533d3ddedb62fc3c4a638e6841c5b38f35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
