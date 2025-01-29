@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "afb54e19_c0b6e397",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-29T05:36:02Z",
+      "side": 1,
+      "message": "Sorry, I should have read what the AI was suggesting. This docstring doesn\u0027t add anything that the types for the function already tell you.\n\nIt would be good if it described the significance of what is being returned, like\n```\nAnalyzePrincipalPermissions analyzes the realms for the permissions granted to each principal in a given realm.\n\nIt returns ...\n```",
+      "parentUuid": "abeec119_8bafe87f",
+      "revId": "5dbca3f316ac7bbb10e7e2c8f5270505532a747b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c3205a6_7fd5ef07",
         "filename": "auth_service/impl/model/permissions_test.go",
         "patchSetId": 10

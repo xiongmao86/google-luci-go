@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "843d4305_7f11ebc5",
+        "filename": "auth_service/impl/model/permissions_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-29T05:36:02Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: Linter: unused\n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\nLinter: unused\n\nconst `testAuthDBRev` is unused",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 0
+      },
+      "revId": "3ac46d55512b28508fa77ebe23a19e99f13a1f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
