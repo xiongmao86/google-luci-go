@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c4a6184_26aa9b77",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-01-29T05:48:13Z",
+      "side": 1,
+      "message": "nit: `It returns a mapping of principal -\u003e collection of realm permissions, the permissions that principal has in that specific realm.`",
+      "revId": "b3d024dad19bc2176fdf46ec4460fbb65a40711e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
