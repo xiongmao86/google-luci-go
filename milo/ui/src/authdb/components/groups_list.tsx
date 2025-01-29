@@ -27,19 +27,20 @@ import { Virtuoso, VirtuosoHandle } from 'react-virtuoso';
 import { GroupsListItem } from '@/authdb/components/groups_list_item';
 import { useAuthServiceClient } from '@/authdb/hooks/prpc_clients';
 import { getURLPathFromAuthGroup } from '@/common/tools/url_utils';
-import { AuthGroup } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
+import { AuthGroup, ListGroupsRequest } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
 
 interface GroupsListProps {
   selectedGroup: string;
 }
 
 export interface GroupsListElement {
-  refetchList: () => void;
+  refetchList: (fresh: boolean) => void;
   scrollToGroup: (name: string) => void;
 }
 
 export const GroupsList = forwardRef<GroupsListElement, GroupsListProps>(
   function GroupList({ selectedGroup }, ref) {
+    const [forceFresh, setForceFresh] = useState(false);
     const [filteredGroups, setFilteredGroups] = useState<AuthGroup[]>();
     const virtuosoRef = useRef<VirtuosoHandle>(null);
     const [visibleRange, setVisibleRange] = useState({
@@ -55,15 +56,23 @@ export const GroupsList = forwardRef<GroupsListElement, GroupsListProps>(
       error,
       refetch,
     } = useQuery({
-      ...client.ListGroups.query({}),
+      ...client.ListGroups.query(ListGroupsRequest.fromPartial({
+        fresh: forceFresh})),
       refetchOnWindowFocus: false,
     });
     const allGroups: readonly AuthGroup[] = response?.groups || [];
 
     useImperativeHandle(ref, () => ({
-      refetchList: () => {
+      refetchList: (fresh: boolean) => {
+        if (fresh != forceFresh) {
+          setForceFresh(fresh);
+          // The change in the state will cause a re-render. No need to call
+          // refetch any more.
+          return;
+        }
+
         if (refetch) {
-          refetch();
+            refetch();
         }
       },
       scrollToGroup: (name: string) => {

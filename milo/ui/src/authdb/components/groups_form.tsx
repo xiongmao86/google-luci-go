@@ -96,7 +96,7 @@ function isExternalGroupName(name: string) {
 
 interface GroupsFormProps {
   name: string;
-  refetchList: () => void;
+  refetchList: (fresh: boolean) => void;
 }
 
 export function GroupsForm({ name, refetchList }: GroupsFormProps) {
@@ -161,7 +161,8 @@ export function GroupsForm({ name, refetchList }: GroupsFormProps) {
       refetch().then(() => {
         setIsUpdating(false);
         setSuccessEditedGroup(true);
-        refetchList();
+        // Group updates don't strictly need the latest list of groups.
+        refetchList(false);
       });
     },
     onError: () => {
@@ -176,7 +177,9 @@ export function GroupsForm({ name, refetchList }: GroupsFormProps) {
     },
     onSuccess: () => {
       navigate(getURLPathFromAuthGroup('administrators'), { replace: true });
-      refetchList();
+      // The list of groups must be the latest, to ensure the group that
+      // was just deleted is removed
+      refetchList(true);
     },
     onError: () => {
       setErrorMessage('Error deleting group');
