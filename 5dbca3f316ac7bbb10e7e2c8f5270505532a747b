@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7323531d_f7bcbca3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-29T05:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e1e7057_45091cc8",
+      "revId": "5dbca3f316ac7bbb10e7e2c8f5270505532a747b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fb7d154e_79864b08",
         "filename": "auth_service/impl/model/permissions.go",
         "patchSetId": 10
@@ -70,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abeec119_8bafe87f",
+        "filename": "auth_service/impl/model/permissions.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-29T05:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a2c16fb_89f099fd",
+      "revId": "5dbca3f316ac7bbb10e7e2c8f5270505532a747b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c3205a6_7fd5ef07",
@@ -87,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06bd5937_361f746c",
+        "filename": "auth_service/impl/model/permissions_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-29T05:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c3205a6_7fd5ef07",
+      "revId": "5dbca3f316ac7bbb10e7e2c8f5270505532a747b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5cf3511_2540def4",
@@ -100,6 +154,24 @@
       "writtenOn": "2025-01-29T05:18:29Z",
       "side": 1,
       "message": "Lines 179-204 are no longer necessary, as the function takes realms as input.",
+      "revId": "5dbca3f316ac7bbb10e7e2c8f5270505532a747b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4723fa14_f640c3a3",
+        "filename": "auth_service/impl/model/permissions_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-29T05:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5cf3511_2540def4",
       "revId": "5dbca3f316ac7bbb10e7e2c8f5270505532a747b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
