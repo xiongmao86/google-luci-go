@@ -47,7 +47,8 @@ func processSnapshot(authDBSnapshot *AuthDBSnapshot) (*protocol.ReplicationPushR
 	return req, nil
 }
 
-func getRealms(ctx context.Context) (*protocol.Realms, error) {
+// GetRealms returns the realms object within the latest AuthDB snapshot.
+func GetRealms(ctx context.Context) (*protocol.Realms, error) {
 	snapshotLatest, err := GetAuthDBSnapshotLatest(ctx)
 	if err != nil {
 		return nil, err
