@@ -64,6 +64,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a12c478_6c8a1470",
+        "filename": "analysis/internal/testresults/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-01-30T05:50:32Z",
+      "side": 1,
+      "message": "Query used:\n```\n\tWITH Tests as (\n\t\tSELECT DISTINCT TestId, SubRealm IN UNNEST([\u0027ci\u0027, \u0027try\u0027]) as HasAccess\n\t\tFROM TestRealms\n\t\tWHERE\n\t\t\tProject \u003d \u0027chromium\u0027\n\t\t\t\tAND TestId \u003e \u0027\u0027\n\t\t\t\t\tAND LOWER(TestId) LIKE LOWER(\u0027%Aaaaaaaaaaaa%\u0027)\n--\t\t\t\t\tAND TestId LIKE \u0027%Aaaaaaaaaaaa%\u0027\n\t)\n\tSELECT TestId FROM Tests\n\tWHERE HasAccess\n\tORDER BY TestId ASC\n  LIMIT 100\n```\non production.",
+      "parentUuid": "ff11b711_4eaf9457",
+      "range": {
+        "startLine": 938,
+        "startChar": 2,
+        "endLine": 942,
+        "endChar": 11
+      },
+      "revId": "0da05a11cb35e192469933614998186909754fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4572f08_36c8296f",
         "filename": "analysis/internal/testresults/span.go",
         "patchSetId": 1
