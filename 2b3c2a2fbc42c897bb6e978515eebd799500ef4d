@@ -183,6 +183,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "73ead07b_ee7df852",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-01-30T05:09:20Z",
+      "side": 1,
+      "message": "Made some changes:\n- Updated to case_name (dropping _test and adding _name to align with Sponge naming).\n- Similarly updated module_id to module_name, coarse_grouping to coarse_name,  fine_grouping to fine_name as I think it is clearer.\n- Flattened module proto into test identifier proto, to avoid two-level nesting when this invariably gets exported to BigQuery.\n- Updated comments to emphasise scheme is not a property of module but another key field.\n- Added examples to illustrate usage.",
+      "parentUuid": "ee83f099_42ac3174",
+      "revId": "2b3c2a2fbc42c897bb6e978515eebd799500ef4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5e8d08a7_2738b41b",
         "filename": "resultdb/proto/v1/scheme.proto",
         "patchSetId": 6
