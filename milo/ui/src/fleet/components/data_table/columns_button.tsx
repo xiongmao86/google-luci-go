@@ -17,7 +17,6 @@ import {
   gridColumnDefinitionsSelector,
   GridColumnIcon,
   gridColumnVisibilityModelSelector,
-  useGridSelector,
 } from '@mui/x-data-grid';
 import { GridApiCommunity } from '@mui/x-data-grid/internals';
 import { useState } from 'react';
@@ -30,19 +29,17 @@ interface ColumnsButtonProps {
   gridRef: React.MutableRefObject<GridApiCommunity>;
 }
 
-export function ColumnsButton({ gridRef: apiRef }: ColumnsButtonProps) {
-  const columnVisibilityModel = useGridSelector(
-    apiRef,
-    gridColumnVisibilityModelSelector,
-  );
-  const columnDefinitions = useGridSelector(
-    apiRef,
-    gridColumnDefinitionsSelector,
-  );
+export function ColumnsButton({ gridRef }: ColumnsButtonProps) {
+  const columnVisibilityModel = gridColumnVisibilityModelSelector(gridRef);
+  const columnDefinitions = gridColumnDefinitionsSelector(gridRef);
   const [anchorEl, setAnchorEL] = useState<HTMLElement | null>(null);
 
   const toggleColumn = (field: string) => {
-    apiRef.current.setColumnVisibility(field, !columnVisibilityModel[field]);
+    if (!columnVisibilityModel) {
+      return;
+    }
+
+    gridRef.current.setColumnVisibility(field, !columnVisibilityModel[field]);
   };
 
   const columns: Option = {
@@ -55,9 +52,11 @@ export function ColumnsButton({ gridRef: apiRef }: ColumnsButtonProps) {
   };
 
   const selectedColumns: SelectedOptions = {
-    column: Object.keys(columnVisibilityModel).filter(
-      (key) => columnVisibilityModel[key],
-    ),
+    column: columnVisibilityModel
+      ? Object.keys(columnVisibilityModel).filter(
+          (key) => columnVisibilityModel[key],
+        )
+      : [],
   };
 
   return (
