@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a577ba_e3ffa15f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524248
+      },
+      "writtenOn": "2025-01-30T11:26:09Z",
+      "side": 1,
+      "message": "Thank you both for the review!",
+      "revId": "97dcf00f05fc2c3f8f8e0b38af270dc85ae0db5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "171929d1_29e7f9f6",
@@ -66,6 +83,24 @@
       "side": 1,
       "message": "It\u0027s only for logging, everything that consumes the JSON output already has logic to work with only the invocation ID that\u0027s already in `result`. But it\u0027s nice to get the link when manually triggering tasks from the commandline.",
       "parentUuid": "171929d1_29e7f9f6",
+      "revId": "97dcf00f05fc2c3f8f8e0b38af270dc85ae0db5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d06e648_23206866",
+        "filename": "client/cmd/swarming/swarmingimpl/trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1524248
+      },
+      "writtenOn": "2025-01-30T11:26:09Z",
+      "side": 1,
+      "message": "Marking as resolved.",
+      "parentUuid": "51dcefc6_89bf869f",
       "revId": "97dcf00f05fc2c3f8f8e0b38af270dc85ae0db5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
