@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a56482_4ce5e642",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-01-30T05:28:30Z",
+      "side": 1,
+      "message": "Needs a reference to the configuration so that people can see the list and add to it.  Even if this is just a TODO for now.",
+      "revId": "c66d2d160f7d9d2b5f5a862504f5ef510d813a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
