@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff11b711_4eaf9457",
+        "filename": "analysis/internal/testresults/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-01-30T05:48:11Z",
+      "side": 1,
+      "message": "FYI - Benchmarks:\n\nSearch for \"%Aaaaaaaaaaaa%\" (intentionally difficult query to force full table scan):\n- Case sensitive 2.83s, 3.81s  (3.3s avg)\n- Case insensitive 5.39s, 7.12s (6.3s avg)\n\nSearch for \"%A%\" (easy query):\n- Both around 20-30ms.\n\nIf this is going to be our default, maybe it\u0027s better to store the data in the table in lowercase so we don\u0027t pay the query penalty.",
+      "range": {
+        "startLine": 938,
+        "startChar": 2,
+        "endLine": 942,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a4b72f65_fbfadd57",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/testresults/span.go",
+              "range": {
+                "startLine": 712,
+                "startChar": 0,
+                "endLine": 716,
+                "endChar": 0
+              },
+              "replacement": "\tSubRealms []string\n\tPageSize  int\n\tPageToken string\n"
+            },
+            {
+              "path": "analysis/internal/testresults/span.go",
+              "range": {
+                "startLine": 753,
+                "startChar": 0,
+                "endLine": 756,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"hasLimit\": opts.PageSize \u003e 0,\n\t\t\"params\":   params,\n"
+            },
+            {
+              "path": "analysis/internal/testresults/span.go",
+              "range": {
+                "startLine": 938,
+                "startChar": 0,
+                "endLine": 943,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tAND TestId LIKE @testIdPattern\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0da05a11cb35e192469933614998186909754fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4572f08_36c8296f",
+        "filename": "analysis/internal/testresults/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-01-30T05:48:11Z",
+      "side": 1,
+      "message": "unrelated: why is this limit optional? Running some benchmarks you can incur a lot of cost if you don\u0027t set a limit... e.g. search for \"a\".",
+      "range": {
+        "startLine": 947,
+        "startChar": 1,
+        "endLine": 947,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e440ea7e_57d0cff1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/testresults/span.go",
+              "range": {
+                "startLine": 570,
+                "startChar": 0,
+                "endLine": 571,
+                "endChar": 0
+              },
+              "replacement": "// TestRealm represents a row in the TestRealms table.\n"
+            },
+            {
+              "path": "analysis/internal/testresults/span.go",
+              "range": {
+                "startLine": 578,
+                "startChar": 0,
+                "endLine": 579,
+                "endChar": 0
+              },
+              "replacement": "// ReadTestRealms read test realms from the TestRealms table.\n"
+            },
+            {
+              "path": "analysis/internal/testresults/span.go",
+              "range": {
+                "startLine": 600,
+                "startChar": 0,
+                "endLine": 602,
+                "endChar": 0
+              },
+              "replacement": "// TestRealmSaveCols is the set of columns written to in a test realm save.\n// Allocated here once to avoid reallocating on every save.\n"
+            },
+            {
+              "path": "analysis/internal/testresults/span.go",
+              "range": {
+                "startLine": 732,
+                "startChar": 0,
+                "endLine": 734,
+                "endChar": 0
+              },
+              "replacement": "// QueryTests finds all the test IDs with the specified testIDSubstring from the\n// spanner database.\n"
+            },
+            {
+              "path": "analysis/internal/testresults/span.go",
+              "range": {
+                "startLine": 927,
+                "startChar": 0,
+                "endLine": 930,
+                "endChar": 0
+              },
+              "replacement": "// QueryTestsQueryTmpl is the query template for QueryTests().\n//\n// The query is written in a way to force spanner NOT to put `SubRealm IN\n// UNNEST(@subRealms)` check in Filter Scan seek condition, which can\n// significantly increase the time it takes to scan the table.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0da05a11cb35e192469933614998186909754fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
