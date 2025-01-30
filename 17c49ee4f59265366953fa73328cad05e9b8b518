@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3957e5ce_394329d3",
+        "filename": "milo/ui/src/authdb/components/group_details.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-30T02:01:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee2028cb_04be78c3",
+      "revId": "17c49ee4f59265366953fa73328cad05e9b8b518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40bfec82_05d2830a",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-29T23:40:45Z",
       "side": 1,
       "message": "I think it would make more sense to just have a `TabPanel` with `value\u003d\"overview\"`, then have a `GroupForm` in the `TabPanel`.",
+      "revId": "17c49ee4f59265366953fa73328cad05e9b8b518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d17796_3e3c7425",
+        "filename": "milo/ui/src/authdb/components/group_details.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-30T02:01:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40bfec82_05d2830a",
       "revId": "17c49ee4f59265366953fa73328cad05e9b8b518",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e92327e_abb3c484",
+        "filename": "milo/ui/src/authdb/components/group_form.test.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-30T02:01:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6700ac3_6827bdd9",
+      "revId": "17c49ee4f59265366953fa73328cad05e9b8b518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c1197d8_278e9ef5",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-01-29T23:42:07Z",
       "side": 1,
       "message": "Presubmits say these tests need to be fixed up.",
+      "revId": "17c49ee4f59265366953fa73328cad05e9b8b518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66452ea1_67db7160",
+        "filename": "milo/ui/src/authdb/components/group_form.test.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-01-30T02:01:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c1197d8_278e9ef5",
       "revId": "17c49ee4f59265366953fa73328cad05e9b8b518",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
