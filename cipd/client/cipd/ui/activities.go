@@ -131,7 +131,7 @@ func NewActivity(ctx context.Context, group *ActivityGroup, kind string) (contex
 	}
 
 	ctx = context.WithValue(ctx, &activityCtxKey, activity)
-	ctx = logging.SetFactory(ctx, func(ctx context.Context) logging.Logger {
+	ctx = logging.SetFactory(ctx, func(ctx context.Context, _ *logging.LogContext) logging.Logger {
 		return &activityLogger{activity: activity, callCtx: ctx}
 	})
 

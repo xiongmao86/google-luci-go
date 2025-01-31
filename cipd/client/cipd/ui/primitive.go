@@ -119,7 +119,7 @@ func (a *primitiveActivity) Log(ctx context.Context, level logging.Level, callde
 		if a.group != nil && a.kind != "" {
 			prefix = "[" + a.group.activityTitle(a.kind, a.id) + "] "
 		}
-		a.logger(ctx).LogCall(level, calldepth+1, prefix+f, args)
+		a.logger.NewLogger(ctx).LogCall(level, calldepth+1, prefix+f, args)
 	}
 }
 
