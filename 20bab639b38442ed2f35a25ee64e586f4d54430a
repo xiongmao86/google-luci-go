@@ -16,6 +16,24 @@
       "message": "Note that this workaround to fix http://b/392860858 is no longer needed with this change.",
       "revId": "20bab639b38442ed2f35a25ee64e586f4d54430a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b766f0f_e61542a5",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/device_list_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-01-31T18:55:49Z",
+      "side": 0,
+      "message": "(resolving since this was more of a FYI comment)",
+      "parentUuid": "1ed05213_5bc0706b",
+      "revId": "20bab639b38442ed2f35a25ee64e586f4d54430a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
