@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4f50d8d_db73a421",
+        "filename": "swarming/server/rpcs/bots_delete_bot.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-31T00:55:19Z",
+      "side": 1,
+      "message": "marvels of Swarming API: this field is **always** true, it can never be false.",
+      "range": {
+        "startLine": 47,
+        "startChar": 9,
+        "endLine": 47,
+        "endChar": 45
+      },
+      "revId": "21df18dea4fc8332be303d4b6dd936c0cf7e056b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
