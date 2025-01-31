@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d1ac5a3_67a7e333",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/scheduling_data_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-01-31T11:25:31Z",
+      "side": 1,
+      "message": "I created this StyledGrid component exactly to share the base grid component between all of our grids, so currently DataTable uses this one. DataTable in itself has too many features that we don\u0027t really need here, like column visibility, server side pagination etc. With autoresize - we can add it to this StyledGrid, but it felt weird when I was testing it, because we know what columns we have here and can set the default widths. When autoresize is turned on you can see it autoresizing which looks a bit weird",
+      "parentUuid": "e7fa5bb1_2b12f94b",
+      "revId": "96f1da349faf840c15d4b0cc57e82a00ac659f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf0bdacb_f150ff4d",
         "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-31T11:05:17Z",
       "side": 1,
       "message": "I would be nice to use the DataTable component here so that we share the same behaviour as the devices page, for instance the auto resizing of columns\n(same for the scheduling data table )",
+      "revId": "96f1da349faf840c15d4b0cc57e82a00ac659f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4775470_2e5cb06a",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-01-31T11:25:31Z",
+      "side": 1,
+      "message": "Ack, we can continue in the other thread",
+      "parentUuid": "cf0bdacb_f150ff4d",
       "revId": "96f1da349faf840c15d4b0cc57e82a00ac659f7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
