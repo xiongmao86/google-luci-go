@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4748d07_15f43b1c",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/scheduling_data_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-01-31T12:15:41Z",
+      "side": 1,
+      "message": "Fair point on the pagination and column selection.\nThe column with I think is not really responsive at the moment, for example I opened the page with a smaller browser windows that would have had enough space for all the content but because of the default size set for the columns it overflowed.\nMy first instinct was to use autosize but if you think there is a better solution let me know",
+      "parentUuid": "9d1ac5a3_67a7e333",
+      "revId": "96f1da349faf840c15d4b0cc57e82a00ac659f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf0bdacb_f150ff4d",
         "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
         "patchSetId": 4
