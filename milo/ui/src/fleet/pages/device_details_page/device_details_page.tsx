@@ -99,7 +99,7 @@ export const DeviceDetails = () => {
   const validValues = ['tasks', 'events', 'scheduling'];
   let selectedTab = searchParams.get('tab');
   if (!selectedTab || validValues.indexOf(selectedTab) === -1) {
-    selectedTab = 'overview';
+    selectedTab = 'tasks';
   }
 
   return (
