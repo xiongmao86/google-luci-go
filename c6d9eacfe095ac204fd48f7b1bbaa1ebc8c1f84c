@@ -16,6 +16,24 @@
       "message": "Hey Tiff, this is a known issue for us and I have fixed it in another CL. According to the documentation we are allowed to use the gridRef outside of the context of the grid - https://mui.com/x/react-data-grid/api-object/#outside-the-data-grid\nSo with the change I\u0027ve done it looks like the problem is resolved and we are able to keep the proper alignment of the buttons",
       "revId": "c6d9eacfe095ac204fd48f7b1bbaa1ebc8c1f84c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b132a28_ae155269",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-01-31T16:54:44Z",
+      "side": 1,
+      "message": "Discussed over chat - We\u0027re going with Konrad\u0027s fix for now for the immediate bug, but there are other reasons we may want to refactor the grid toolbar. \n\nI stil want to make this change but will rescope this CL to be focused on the latter rather than fixing the bug.",
+      "parentUuid": "efaa7cc9_3e85679c",
+      "revId": "c6d9eacfe095ac204fd48f7b1bbaa1ebc8c1f84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
