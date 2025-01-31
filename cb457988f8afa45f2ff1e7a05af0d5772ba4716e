@@ -1,0 +1,59 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e7298ff_f8d88d44",
+        "filename": "analysis/internal/testresults/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-01-31T04:14:15Z",
+      "side": 1,
+      "message": "Ran a few benchmarks. Obtained quite variable results at first, where all queries obtained fairly slow results around 9-12 seconds.\n\nAfter a few runs (changing search string each time to inhibit caching) I obtained:\n\n(sensitive baseline/insensitive optimised/insensitive baseline) is 4.5s/4.6s/8.98s.\n\n(average of two runs).\n\nI didn\u0027t have time to run further tests to try and reproduce the anomalous original results, on balance we\u0027ve decided to land this change as it appears to be not inferior to what was there and probably better.",
+      "fixSuggestions": [
+        {
+          "fixId": "5f7ebfca_486b06f4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/testresults/span.go",
+              "range": {
+                "startLine": 712,
+                "startChar": 0,
+                "endLine": 716,
+                "endChar": 0
+              },
+              "replacement": "\tSubRealms []string\n\tPageSize  int\n\tPageToken string\n"
+            },
+            {
+              "path": "analysis/internal/testresults/span.go",
+              "range": {
+                "startLine": 753,
+                "startChar": 0,
+                "endLine": 756,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"hasLimit\": opts.PageSize \u003e 0,\n\t\t\"params\":   params,\n"
+            },
+            {
+              "path": "analysis/internal/testresults/span.go",
+              "range": {
+                "startLine": 938,
+                "startChar": 0,
+                "endLine": 943,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tAND TestId LIKE @testIdPattern\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cb457988f8afa45f2ff1e7a05af0d5772ba4716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
