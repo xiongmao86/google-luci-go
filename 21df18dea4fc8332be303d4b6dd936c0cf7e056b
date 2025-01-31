@@ -22,6 +22,30 @@
       },
       "revId": "21df18dea4fc8332be303d4b6dd936c0cf7e056b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6583623_b028fc9d",
+        "filename": "swarming/server/rpcs/bots_delete_bot.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-31T06:00:24Z",
+      "side": 1,
+      "message": "amazing",
+      "parentUuid": "c4f50d8d_db73a421",
+      "range": {
+        "startLine": 47,
+        "startChar": 9,
+        "endLine": 47,
+        "endChar": 45
+      },
+      "revId": "21df18dea4fc8332be303d4b6dd936c0cf7e056b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
