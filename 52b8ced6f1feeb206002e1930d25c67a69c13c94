@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bafe5a22_5b219054",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-01-31T19:50:31Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"becuase\" is a possible misspelling of \"because\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"becuase\" is a possible misspelling of \"because\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 11,
+        "startChar": 137,
+        "endLine": 11,
+        "endChar": 144
+      },
+      "revId": "52b8ced6f1feeb206002e1930d25c67a69c13c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41962488_5f594f07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-01-31T19:50:31Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"Manuall\" is a possible misspelling of \"Manual\" or \"Manually\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"Manuall\" is a possible misspelling of \"Manual\" or \"Manually\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 12
+      },
+      "revId": "52b8ced6f1feeb206002e1930d25c67a69c13c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e29eb3_42066598",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-01-31T19:50:31Z",
+      "side": 1,
+      "message": "Nit: customizations",
+      "range": {
+        "startLine": 15,
+        "startChar": 147,
+        "endLine": 15,
+        "endChar": 161
+      },
+      "revId": "52b8ced6f1feeb206002e1930d25c67a69c13c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af21d7e1_c6a186c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-01-31T19:50:31Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "52b8ced6f1feeb206002e1930d25c67a69c13c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
