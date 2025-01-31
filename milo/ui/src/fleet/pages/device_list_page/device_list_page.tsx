@@ -19,7 +19,6 @@ import { Helmet } from 'react-helmet';
 
 import bassFavicon from '@/common/assets/favicons/bass-32.png';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
-import { ColumnsButton } from '@/fleet/components/data_table/columns_button';
 import { DeviceTable } from '@/fleet/components/device_table';
 import { LoggedInBoundary } from '@/fleet/components/logged_in_boundary';
 import { MainMetrics } from '@/fleet/components/main_metrics';
@@ -73,7 +72,6 @@ export const DeviceListPage = () => {
             selectedOptions={selectedOptions}
             setSelectedOptions={setSelectedOptions}
           />
-          <ColumnsButton gridRef={gridRef} />
         </div>
       )}
       <div

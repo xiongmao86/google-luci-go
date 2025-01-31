@@ -16,7 +16,6 @@ import Button from '@mui/material/Button';
 import {
   gridColumnDefinitionsSelector,
   GridColumnIcon,
-  GridColumnVisibilityModel,
   gridColumnVisibilityModelSelector,
   useGridSelector,
 } from '@mui/x-data-grid';
@@ -31,13 +30,15 @@ interface ColumnsButtonProps {
   gridRef: React.MutableRefObject<GridApiCommunity>;
 }
 
+/**
+ * Component for displaying a menu to customize the columns on a table.
+ */
 export function ColumnsButton({ gridRef: apiRef }: ColumnsButtonProps) {
-  // seems like types underneath might be messed up and don't signal that undefined is a possible value
-  // We specify it explicitely to avoid bugs, as they happened when reloading the page
   const columnVisibilityModel = useGridSelector(
     apiRef,
     gridColumnVisibilityModelSelector,
-  ) as GridColumnVisibilityModel | undefined;
+  );
+
   const columnDefinitions = useGridSelector(
     apiRef,
     gridColumnDefinitionsSelector,
@@ -70,7 +71,7 @@ export function ColumnsButton({ gridRef: apiRef }: ColumnsButtonProps) {
   };
 
   return (
-    <div>
+    <>
       <Button
         onClick={(event) => setAnchorEL(event.currentTarget)}
         size="small"
@@ -93,6 +94,6 @@ export function ColumnsButton({ gridRef: apiRef }: ColumnsButtonProps) {
         onFlipOption={toggleColumn}
         maxHeight={500}
       />
-    </div>
+    </>
   );
 }
