@@ -33,6 +33,7 @@ import {
 import { colors } from '@/fleet/theme/colors';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 
+import { FleetToolbar } from './fleet_toolbar';
 import { Pagination } from './pagination';
 import { getVisibleColumns, visibleColumnsUpdater } from './search_param_utils';
 
@@ -134,11 +135,15 @@ export const DataTable = ({
       }}
       slots={{
         pagination: Pagination,
+        toolbar: FleetToolbar,
       }}
       slotProps={{
         pagination: {
           pagerCtx: pagerCtx,
           nextPageToken: nextPageToken,
+        },
+        toolbar: {
+          gridRef: apiRef,
         },
       }}
       getRowHeight={() => 'auto'}
