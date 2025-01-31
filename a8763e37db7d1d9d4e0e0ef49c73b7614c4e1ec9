@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca8ad76c_5e4bf941",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-01-31T18:48:46Z",
+      "side": 1,
+      "message": "Adding Gregory as a reviewer for timezones.",
+      "revId": "a8763e37db7d1d9d4e0e0ef49c73b7614c4e1ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
