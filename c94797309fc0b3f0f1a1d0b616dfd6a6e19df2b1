@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac6d0a9_0e230358",
+        "filename": "swarming/server/model/botinfoupdate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-31T05:41:23Z",
+      "side": 1,
+      "message": "for a minute I was confused by `errSkippedUpdate` - but I guess that whatever calls Prepare is the one emitting the error instead?\n\nI guess this makes sense if Prepare is coming from outside the package",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 75
+      },
+      "revId": "c94797309fc0b3f0f1a1d0b616dfd6a6e19df2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e7e0e8_157fe90c",
+        "filename": "swarming/server/model/botinfoupdate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-31T05:41:23Z",
+      "side": 1,
+      "message": "nit: drop the condition and `err \u003d datastore.Put(...)` since you return err immediately after anyway",
+      "revId": "c94797309fc0b3f0f1a1d0b616dfd6a6e19df2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
