@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbedb17_dcc68c82",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/scheduling_data_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-01-31T12:40:00Z",
+      "side": 1,
+      "message": "Tried to fix it together, went with Flex option which seems good enough, as we couldn\u0027t make autosize work well",
+      "parentUuid": "c4748d07_15f43b1c",
+      "revId": "96f1da349faf840c15d4b0cc57e82a00ac659f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf0bdacb_f150ff4d",
