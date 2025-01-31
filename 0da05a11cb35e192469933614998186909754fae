@@ -86,6 +86,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9368df35_e0c87946",
+        "filename": "analysis/internal/testresults/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-01-31T01:47:40Z",
+      "side": 1,
+      "message": "I think I will just request both from the frontend and rank the case sensitive results higher than the insensitive ones. I don\u0027t think it is worth the (minor) risk and work of changing the data in the table for now.",
+      "parentUuid": "1a12c478_6c8a1470",
+      "range": {
+        "startLine": 938,
+        "startChar": 2,
+        "endLine": 942,
+        "endChar": 11
+      },
+      "revId": "0da05a11cb35e192469933614998186909754fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4572f08_36c8296f",
@@ -163,6 +187,30 @@
           ]
         }
       ],
+      "revId": "0da05a11cb35e192469933614998186909754fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c3f0aca_16c9680a",
+        "filename": "analysis/internal/testresults/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-01-31T01:47:40Z",
+      "side": 1,
+      "message": "I\u0027m not sure why this is optional.  The code to call it from RPC will always have pageSize \u003e 0 so this will always be true.  I\u0027mnot going to fix it for now, feel free if you want to.",
+      "parentUuid": "f4572f08_36c8296f",
+      "range": {
+        "startLine": 947,
+        "startChar": 1,
+        "endLine": 947,
+        "endChar": 17
+      },
       "revId": "0da05a11cb35e192469933614998186909754fae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
