@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7fa5bb1_2b12f94b",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/scheduling_data_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-01-31T11:05:17Z",
+      "side": 1,
+      "message": "I would be nice to use the DataTable component here so that we share the same behaviour as the devices page, for instance the auto resizing of columns\n(same for the tasks table)",
+      "revId": "96f1da349faf840c15d4b0cc57e82a00ac659f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf0bdacb_f150ff4d",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-01-31T11:05:17Z",
+      "side": 1,
+      "message": "I would be nice to use the DataTable component here so that we share the same behaviour as the devices page, for instance the auto resizing of columns\n(same for the scheduling data table )",
+      "revId": "96f1da349faf840c15d4b0cc57e82a00ac659f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
