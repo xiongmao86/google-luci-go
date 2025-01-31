@@ -22,6 +22,30 @@
       },
       "revId": "700e3f659363a71b1bcbb6477803211eecebd0e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a47c9f_621eecd2",
+        "filename": "common/proto/protowalk/doc.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-31T23:48:12Z",
+      "side": 1,
+      "message": "lol fixed (and updated doc text a bit)",
+      "parentUuid": "6f86ea06_60ddc4fe",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "700e3f659363a71b1bcbb6477803211eecebd0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
