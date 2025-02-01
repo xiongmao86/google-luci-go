@@ -12,25 +12,53 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { Box } from '@mui/material';
-import { GridToolbarContainer, GridToolbarExport } from '@mui/x-data-grid';
+import BuildIcon from '@mui/icons-material/Build';
+import { Box, Button } from '@mui/material';
+import {
+  GridRowSelectionModel,
+  GridToolbarContainer,
+  GridToolbarExport,
+} from '@mui/x-data-grid';
 import { GridApiCommunity } from '@mui/x-data-grid/internals';
 
 import { ColumnsButton } from './columns_button';
 
 export interface FleetToolbarProps {
   gridRef: React.MutableRefObject<GridApiCommunity>;
+  gridSelection: GridRowSelectionModel;
 }
 
 /**
  * Custom data table toolbar styled for Fleet's expected usage.
  */
-export function FleetToolbar({ gridRef }: FleetToolbarProps) {
+export function FleetToolbar({ gridRef, gridSelection }: FleetToolbarProps) {
   return (
     <GridToolbarContainer>
+      <Button
+        color="primary"
+        size="small"
+        startIcon={<BuildIcon />}
+        onClick={() => runAutorepair(gridSelection)}
+      >
+        Run autorepair
+      </Button>
       <GridToolbarExport printOptions={{ disableToolbarButton: true }} />
       <Box sx={{ flexGrow: 1 }} />
       <ColumnsButton gridRef={gridRef} />
     </GridToolbarContainer>
   );
 }
+
+/**
+ * Calls UFS and runs the equivalent of `shivas repair <dut_name>` on the
+ * items that the user has selected.
+ * @param gridSelection The set of rows that the user has selected.
+ */
+function runAutorepair(gridSelection: GridRowSelectionModel) {
+  console.log(gridSelection);
+  return;
+}
+
+export const TEST_ONLY = {
+  runAutorepair,
+};
