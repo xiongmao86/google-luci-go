@@ -16,6 +16,24 @@
       "message": "Besides waiting for Haiyang to implement a proper solution, I am considering lifting the restriction by doubling the values so that I can still work on https://crrev.com/c/6049604 and https://crrev.com/c/6056042 with an aggressive data trimming.\n\nLet me know if the numbers work temporarily.\n\nThank you.",
       "revId": "eabd1a3b604bb17fd9588e2d438b7eea3ea6fcde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96c25b82_4d4b7bfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-02-02T21:57:51Z",
+      "side": 1,
+      "message": "SGTM, assuming it is possible to achieve the proper fix within a reasonable time (say, this quarter?)",
+      "parentUuid": "f05aa97c_a348d3c5",
+      "revId": "eabd1a3b604bb17fd9588e2d438b7eea3ea6fcde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
