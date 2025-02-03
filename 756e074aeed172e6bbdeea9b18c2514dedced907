@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c23da4_1f8ff3d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-03T16:47:25Z",
+      "side": 1,
+      "message": "Good work, handling the parent-children relation inside the sort function always felt kinda weird",
+      "revId": "756e074aeed172e6bbdeea9b18c2514dedced907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0172a908_72087ced",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/add_filter_dropdown.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-03T16:47:25Z",
+      "side": 1,
+      "message": "You can use `.find` instead of `.filter` + `[0]`",
+      "range": {
+        "startLine": 125,
+        "startChar": 16,
+        "endLine": 127,
+        "endChar": 10
+      },
+      "revId": "756e074aeed172e6bbdeea9b18c2514dedced907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "906fe363_ab503e2d",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/add_filter_dropdown.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-03T16:47:25Z",
+      "side": 1,
+      "message": "```suggestion\n                  \u003cRenderOptions /\u003e\n```\n\n(This only work if you rename the function to start with a capital letter)",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 35
+      },
+      "revId": "756e074aeed172e6bbdeea9b18c2514dedced907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
