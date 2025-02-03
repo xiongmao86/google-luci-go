@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03dc296d_4b2e02db",
+        "filename": "grpc/logging/requestcheck/interceptor.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-03T19:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c27c4eab_f4f870a4",
+      "range": {
+        "startLine": 128,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 15
+      },
+      "revId": "87627054b9f03e429739f31f3b66089d57856a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3513ed41_17069f0a",
@@ -60,6 +84,30 @@
       "writtenOn": "2025-02-03T18:16:09Z",
       "side": 1,
       "message": "add `\"activity\": \"requestcheck\"` or something like that, so that we can filter logs by this value",
+      "range": {
+        "startLine": 139,
+        "startChar": 10,
+        "endLine": 139,
+        "endChar": 16
+      },
+      "revId": "87627054b9f03e429739f31f3b66089d57856a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d51d4910_0fa7946a",
+        "filename": "grpc/logging/requestcheck/interceptor.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-03T19:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3513ed41_17069f0a",
       "range": {
         "startLine": 139,
         "startChar": 10,
@@ -93,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8efd2ce4_419fa2ac",
+        "filename": "grpc/logging/requestcheck/interceptor.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-03T19:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0a9a6b1_a78919ce",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 15
+      },
+      "revId": "87627054b9f03e429739f31f3b66089d57856a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b33b26c4_c254e432",
@@ -106,6 +178,30 @@
       "writtenOn": "2025-02-03T18:16:09Z",
       "side": 1,
       "message": "nit: no one cares, this runs once per process",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 2
+      },
+      "revId": "87627054b9f03e429739f31f3b66089d57856a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf9581c_505714eb",
+        "filename": "grpc/logging/requestcheck/interceptor.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-03T19:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b33b26c4_c254e432",
       "range": {
         "startLine": 176,
         "startChar": 0,
@@ -139,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85892ef3_4664bdca",
+        "filename": "grpc/logging/requestcheck/interceptor.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-03T19:40:15Z",
+      "side": 1,
+      "message": "I rewrote this function to be a lot more durable and clearer about what it\u0027s doing.",
+      "parentUuid": "296aa148_b0b948c9",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 38
+      },
+      "revId": "87627054b9f03e429739f31f3b66089d57856a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c25788bc_c0150d32",
@@ -162,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b79d0d6_55893ace",
+        "filename": "grpc/logging/requestcheck/interceptor.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-03T19:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c25788bc_c0150d32",
+      "range": {
+        "startLine": 223,
+        "startChar": 5,
+        "endLine": 223,
+        "endChar": 38
+      },
+      "revId": "87627054b9f03e429739f31f3b66089d57856a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eef2bdf8_9274e102",
@@ -175,6 +319,30 @@
       "writtenOn": "2025-02-03T18:16:09Z",
       "side": 1,
       "message": "Note: this will not have prpc\u0027s Discover and grpc\u0027s Health and ServerReflection services (since they are registered via other mechanisms). I think its OK as long as requestcheck interceptor doesn\u0027t mind \"unknown\" RPCs.",
+      "range": {
+        "startLine": 1602,
+        "startChar": 2,
+        "endLine": 1602,
+        "endChar": 25
+      },
+      "revId": "87627054b9f03e429739f31f3b66089d57856a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f92a5fb7_6aa72e5b",
+        "filename": "server/server.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-03T19:40:15Z",
+      "side": 1,
+      "message": "Yep, the interceptors ignore any messages it doesn\u0027t have walkers for.",
+      "parentUuid": "eef2bdf8_9274e102",
       "range": {
         "startLine": 1602,
         "startChar": 2,
