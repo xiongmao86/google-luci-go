@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "815a6b47_42e906b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-03T18:16:09Z",
+      "side": 1,
+      "message": "is this correct?",
+      "range": {
+        "startLine": 14,
+        "startChar": 23,
+        "endLine": 14,
+        "endChar": 35
+      },
+      "revId": "87627054b9f03e429739f31f3b66089d57856a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c27c4eab_f4f870a4",
+        "filename": "grpc/logging/requestcheck/interceptor.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-03T18:16:09Z",
+      "side": 1,
+      "message": "nit:\n\n```\nif !shouldLog {\n  return\n}\n```\n\n(to reduce nesting)",
+      "range": {
+        "startLine": 128,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 15
+      },
+      "revId": "87627054b9f03e429739f31f3b66089d57856a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3513ed41_17069f0a",
+        "filename": "grpc/logging/requestcheck/interceptor.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-03T18:16:09Z",
+      "side": 1,
+      "message": "add `\"activity\": \"requestcheck\"` or something like that, so that we can filter logs by this value",
+      "range": {
+        "startLine": 139,
+        "startChar": 10,
+        "endLine": 139,
+        "endChar": 16
+      },
+      "revId": "87627054b9f03e429739f31f3b66089d57856a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0a9a6b1_a78919ce",
+        "filename": "grpc/logging/requestcheck/interceptor.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-03T18:16:09Z",
+      "side": 1,
+      "message": "nit: consder just \"proto\" and \"fields\" to avoid a debate over snake_case vs camelCase in logging fields",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 15
+      },
+      "revId": "87627054b9f03e429739f31f3b66089d57856a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33b26c4_c254e432",
+        "filename": "grpc/logging/requestcheck/interceptor.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-03T18:16:09Z",
+      "side": 1,
+      "message": "nit: no one cares, this runs once per process",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 2
+      },
+      "revId": "87627054b9f03e429739f31f3b66089d57856a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "296aa148_b0b948c9",
+        "filename": "grpc/logging/requestcheck/interceptor.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-03T18:16:09Z",
+      "side": 1,
+      "message": "I feel like this may accidentally pick up non-RPC methods that happen to look like RPCs?\n\nHave you considered iterating over srvDesc.Methods and srvDesc.Streams (https://pkg.go.dev/google.golang.org/grpc#ServiceDesc) to get name of RPC methods, and then fishing out concrete Go methods by name?",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 38
+      },
+      "revId": "87627054b9f03e429739f31f3b66089d57856a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c25788bc_c0150d32",
+        "filename": "grpc/logging/requestcheck/interceptor.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-03T18:16:09Z",
+      "side": 1,
+      "message": "nit: just DeprecationLoggerInterceptors(...) and add a doc string",
+      "range": {
+        "startLine": 223,
+        "startChar": 5,
+        "endLine": 223,
+        "endChar": 38
+      },
+      "revId": "87627054b9f03e429739f31f3b66089d57856a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eef2bdf8_9274e102",
+        "filename": "server/server.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-03T18:16:09Z",
+      "side": 1,
+      "message": "Note: this will not have prpc\u0027s Discover and grpc\u0027s Health and ServerReflection services (since they are registered via other mechanisms). I think its OK as long as requestcheck interceptor doesn\u0027t mind \"unknown\" RPCs.",
+      "range": {
+        "startLine": 1602,
+        "startChar": 2,
+        "endLine": 1602,
+        "endChar": 25
+      },
+      "revId": "87627054b9f03e429739f31f3b66089d57856a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
