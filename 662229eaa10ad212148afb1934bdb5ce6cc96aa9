@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36dfa35a_477ae63a",
+        "filename": "grpc/logging/requestcheck/interceptor_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-03T19:44:53Z",
+      "side": 1,
+      "message": "example usage of new log helper func. output looks like:\n\n```\n--- FAIL: TestExtractDescriptors (0.00s)\n    interceptor_test.go:182: check.Loosely should.BeEmpty FAILED\n        Actual [verbose value len\u003d233 (pass -v to see)]\n        Because: len(actual) \u003d\u003d 1\n    interceptor_test.go:183: DUMP LOG:\n    interceptor_test.go:183:   error: requestcheck.MakeDeprecationLoggerInterceptors: unary method \"Unary\": arg 0: context.Context does not implement proto.Message.\n    interceptor_test.go:193: assert.That should.Match[stringset.Set] FAILED\n        Actual [verbose value len\u003d296 (pass -v to see)]\n        Expected [verbose value len\u003d381 (pass -v to see)]\n        Diff: \\\n              stringset.Set{\n              \t\"go.chromium.org.luci.grpc.logging.requestcheck.testproto.BidirectionalStreamRequest\": {},\n              \t\"go.chromium.org.luci.grpc.logging.requestcheck.testproto.ClientStreamRequest\":        {},\n              \t\"go.chromium.org.luci.grpc.logging.requestcheck.testproto.ServerStreamRequest\":        {},\n            - \t\"go.chromium.org.luci.grpc.logging.requestcheck.testproto.UnaryRequest\":               {},\n              }\n```",
+      "revId": "662229eaa10ad212148afb1934bdb5ce6cc96aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
