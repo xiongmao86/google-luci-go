@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c58899_9e7cb6f8",
+        "filename": "common/logging/memlogger/memory.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-03T20:23:35Z",
+      "side": 1,
+      "message": "derp, too much copypasta",
+      "parentUuid": "e92cdc78_7b6eb39c",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 0
+      },
+      "revId": "662229eaa10ad212148afb1934bdb5ce6cc96aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c8dd60e_ca5c39cf",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da15335f_a23133fc",
+        "filename": "grpc/logging/requestcheck/interceptor.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-03T20:23:35Z",
+      "side": 1,
+      "message": "Ah, it was previously cheap (cached) between calls, but it\u0027s not now. Realistically this is still, actually, cheap, but checking the map is better.",
+      "parentUuid": "5c8dd60e_ca5c39cf",
+      "range": {
+        "startLine": 155,
+        "startChar": 20,
+        "endLine": 155,
+        "endChar": 46
+      },
+      "revId": "662229eaa10ad212148afb1934bdb5ce6cc96aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b855a31_fdfd5911",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-02-03T19:51:34Z",
       "side": 1,
       "message": "can this use a testproto proto instead? to avoid breaking this test once we remove the field from BB",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 34
+      },
+      "revId": "662229eaa10ad212148afb1934bdb5ce6cc96aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f75352e_7a100ab6",
+        "filename": "grpc/logging/requestcheck/interceptor_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-03T20:23:35Z",
+      "side": 1,
+      "message": "yeah I\u0027ll do that - wanted to use a real proto initially, but rehoming this to testproto is better now.",
+      "parentUuid": "1b855a31_fdfd5911",
       "range": {
         "startLine": 72,
         "startChar": 5,
