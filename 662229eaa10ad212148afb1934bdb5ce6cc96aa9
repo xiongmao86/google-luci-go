@@ -1,6 +1,75 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92cdc78_7b6eb39c",
+        "filename": "common/logging/memlogger/memory.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-03T19:51:34Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: Linter: gosimple\n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\nLinter: gosimple\n\nS1023: redundant `return` statement",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 0
+      },
+      "revId": "662229eaa10ad212148afb1934bdb5ce6cc96aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c8dd60e_ca5c39cf",
+        "filename": "grpc/logging/requestcheck/interceptor.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-03T19:51:34Z",
+      "side": 1,
+      "message": "is this cheap?\n\nStrictly speaking it is possible to have dups in msgDescriptors if there are multiple methods taking the same argument. Maybe:\n\n```\nif l.walkers[desc] \u003d\u003d nil {\n  l.walkers[desc] \u003d ...\n}\n```",
+      "range": {
+        "startLine": 155,
+        "startChar": 20,
+        "endLine": 155,
+        "endChar": 46
+      },
+      "revId": "662229eaa10ad212148afb1934bdb5ce6cc96aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b855a31_fdfd5911",
+        "filename": "grpc/logging/requestcheck/interceptor_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-03T19:51:34Z",
+      "side": 1,
+      "message": "can this use a testproto proto instead? to avoid breaking this test once we remove the field from BB",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 34
+      },
+      "revId": "662229eaa10ad212148afb1934bdb5ce6cc96aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "36dfa35a_477ae63a",
