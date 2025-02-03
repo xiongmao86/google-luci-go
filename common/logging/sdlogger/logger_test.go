@@ -23,8 +23,6 @@ import (
 	"regexp"
 	"testing"
 
-	"cloud.google.com/go/errorreporting"
-
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -84,7 +82,7 @@ func TestLogger(t *testing.T) {
 
 type fakeCloudErrorsSink struct {
 	CloudErrorsSink
-	errRptEntry *errorreporting.Entry
+	errRptEntry *Entry
 }
 
 func (f *fakeCloudErrorsSink) Write(l *LogEntry) {
