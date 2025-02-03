@@ -36,8 +36,6 @@ import (
 	"sync"
 	"time"
 
-	"cloud.google.com/go/errorreporting"
-
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -181,7 +179,7 @@ func (s *Sink) Write(l *LogEntry) {
 
 // CloudErrorsSink wraps a LogEntryWriter and an errorreporting.Client.
 type CloudErrorsSink struct {
-	Client  *errorreporting.Client
+	Client  *Reporter
 	Request *http.Request
 	Out     LogEntryWriter
 }
@@ -190,16 +188,16 @@ type CloudErrorsSink struct {
 // cloud error reporting for the Error severity.
 func (s *CloudErrorsSink) Write(l *LogEntry) {
 	if l.Severity == ErrorSeverity {
-		s.Client.Report(prepErrorReportingEntry(l, s.Request))
+		s.Client.ReportHighLevelEntry(prepErrorReportingEntry(l, s.Request))
 	}
 	s.Out.Write(l)
 }
 
 // prepErrorReportingEntry prepares an errorreporting.Entry from the LogEntry message.
-func prepErrorReportingEntry(l *LogEntry, req *http.Request) errorreporting.Entry {
+func prepErrorReportingEntry(l *LogEntry, req *http.Request) Entry {
 	// Append the trace id to make it easier to search in Cloud Logs Explorer.
 	if msgWithStack := errStackRe.FindStringSubmatch(l.Message); msgWithStack != nil {
-		return errorreporting.Entry{
+		return Entry{
 			Req:   req,
 			Error: errors.New(strings.TrimSpace(msgWithStack[1]) + " (Log Trace ID: " + l.TraceID + ")"),
 			Stack: []byte(msgWithStack[2]),
@@ -210,7 +208,7 @@ func prepErrorReportingEntry(l *LogEntry, req *http.Request) errorreporting.Entr
 	var buf [16 * 1024]byte
 	stack := buf[0:runtime.Stack(buf[:], false)]
 	stack = cleanupStack(stack)
-	return errorreporting.Entry{
+	return Entry{
 		Req:   req,
 		Error: errors.New(l.Message + " (Log Trace ID: " + l.TraceID + ")"),
 		Stack: stack,

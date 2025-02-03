@@ -188,7 +188,6 @@ import (
 	"time"
 
 	gcemetadata "cloud.google.com/go/compute/metadata"
-	"cloud.google.com/go/errorreporting"
 	credentials "cloud.google.com/go/iam/credentials/apiv1"
 	"cloud.google.com/go/iam/credentials/apiv1/credentialspb"
 	"cloud.google.com/go/profiler"
@@ -896,7 +895,7 @@ type Server struct {
 
 	stdout       sdlogger.LogEntryWriter                   // for logging to stdout, nil in dev mode
 	stderr       sdlogger.LogEntryWriter                   // for logging to stderr, nil in dev mode
-	errRptClient *errorreporting.Client                    // for reporting to the cloud Error Reporting
+	errRptClient *sdlogger.Reporter                        // for reporting to the cloud Error Reporting
 	logRequestCB func(context.Context, *sdlogger.LogEntry) // if non-nil, need to emit request log entries via it
 
 	mainPort  *Port        // pre-registered main HTTP port, see initMainPort
@@ -3116,19 +3115,16 @@ func (s *Server) initErrorReporting() error {
 	}
 
 	// Get token source to call Error Reporting API.
-	var err error
-	s.errRptClient, err = errorreporting.NewClient(s.Context, s.Options.CloudProject, errorreporting.Config{
+	client, err := sdlogger.ReporterParams{
+		CloudProject:   s.Options.CloudProject,
 		ServiceName:    s.getServiceID(),
 		ServiceVersion: s.Options.ImageVersion(),
-		OnError: func(err error) {
-			// TODO(crbug/1204640): s/Warningf/Errorf once "Error Reporting" is itself
-			// more reliable.
-			logging.Warningf(s.Context, "Error Reporting could not log error: %s", err)
-		},
-	}, option.WithTokenSource(s.cloudTS))
+	}.MakeReporter(s.Context, option.WithTokenSource(s.cloudTS))
 	if err != nil {
 		return err
 	}
+
+	s.errRptClient = client
 
 	s.RegisterCleanup(func(ctx context.Context) { s.errRptClient.Close() })
 	return nil
