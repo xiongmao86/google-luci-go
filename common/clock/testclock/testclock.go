@@ -17,6 +17,7 @@ package testclock
 import (
 	"container/heap"
 	"context"
+	"slices"
 	"sync"
 	"time"
 
@@ -141,14 +142,17 @@ func (c *testClock) clearPendingTimer(t *timer) {
 	c.Lock()
 	defer c.Unlock()
 
-	for i := 0; i < len(c.pendingTimers); {
-		if e := c.pendingTimers[0]; e.timer == t {
-			heap.Remove(&c.pendingTimers, i)
-			close(e.triggerC)
-		} else {
-			i++
+	// Remove all pendingTimers which have `t` as their timer.
+	c.pendingTimers = slices.DeleteFunc(c.pendingTimers, func(el *pendingTimer) bool {
+		if el.timer == t {
+			close(el.triggerC)
+			return true
 		}
-	}
+		return false
+	})
+
+	// Re-heapify the slice.
+	heap.Init(&c.pendingTimers)
 }
 
 func (c *testClock) SetTimerCallback(callback TimerCallback) {
