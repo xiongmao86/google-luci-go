@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e25dc865_ced52706",
+        "filename": "milo/ui/src/fleet/utils/fuzzy_sort.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-03T15:56:49Z",
+      "side": 1,
+      "message": "2 things to note here:\n- I removed filtering with minValue - as we don\u0027t want it in add_filters_dropdown and if we need it in other places it\u0027s easy to do with a filter\n- made fuzzySort unaware of any parent-child mappings and focus only on simple array mapping. It allows to simplify the API for fuzzysort and makes all the logic regarding parent-child matching in the same place (in the client)",
+      "revId": "f0c0ccd85ecd0392fece3a7822ee9cfed45d6f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
