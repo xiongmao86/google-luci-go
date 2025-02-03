@@ -33,6 +33,24 @@
       "message": "document that this can be nil (I think at least some tests are passing nil, and gologger.NewLogger is checking for nil)",
       "revId": "4ea1b41900bc531110e5331aad90676db8cf0169",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3710f2d9_4efee7ff",
+        "filename": "common/logging/factory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-03T17:17:45Z",
+      "side": 1,
+      "message": "Forbid it to be nil instead.",
+      "parentUuid": "1a40e13b_0f38480c",
+      "revId": "4ea1b41900bc531110e5331aad90676db8cf0169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
