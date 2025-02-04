@@ -13,21 +13,39 @@
 // limitations under the License.
 
 import { Box } from '@mui/material';
-import { GridToolbarContainer, GridToolbarExport } from '@mui/x-data-grid';
+import {
+  GridRowSelectionModel,
+  GridToolbarContainer,
+  GridToolbarExport,
+} from '@mui/x-data-grid';
 import { GridApiCommunity } from '@mui/x-data-grid/internals';
+import React from 'react';
+
+import { RunAutorepair } from '../actions/autorepair/run_autorepair';
 
 import { ColumnsButton } from './columns_button';
 
 export interface FleetToolbarProps {
   gridRef: React.MutableRefObject<GridApiCommunity>;
+  gridSelection: GridRowSelectionModel;
 }
 
 /**
  * Custom data table toolbar styled for Fleet's expected usage.
  */
-export function FleetToolbar({ gridRef }: FleetToolbarProps) {
+export function FleetToolbar({ gridRef, gridSelection }: FleetToolbarProps) {
   return (
     <GridToolbarContainer>
+      {gridSelection.length ? (
+        // TODO: It's a coincidence that Id for the Fleet Console is the same as
+        // dut_name. We should fix this to explicitly translate our grid IDs
+        // into dut_names.
+        <RunAutorepair
+          selectedDutNames={gridSelection.map((rowId) => `${rowId}`)}
+        />
+      ) : (
+        <></>
+      )}
       <GridToolbarExport printOptions={{ disableToolbarButton: true }} />
       <Box sx={{ flexGrow: 1 }} />
       <ColumnsButton gridRef={gridRef} />
