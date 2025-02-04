@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15994895_0c740d90",
+        "filename": "auth_service/impl/servers/authdb/cache.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-04T22:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7282e33d_a01770e8",
+      "revId": "dd5d0e2bc47882d57626523611d72705e704163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48b4a766_c841b59a",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-02-04T06:58:29Z",
       "side": 1,
       "message": "nit: `failed to fetch latest realms`",
+      "revId": "dd5d0e2bc47882d57626523611d72705e704163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aa3bee6_b28383ad",
+        "filename": "auth_service/impl/servers/authdb/cache.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-04T22:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48b4a766_c841b59a",
       "revId": "dd5d0e2bc47882d57626523611d72705e704163a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
