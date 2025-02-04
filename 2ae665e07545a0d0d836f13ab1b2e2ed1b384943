@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30be92e_e04f2617",
+        "filename": "common/logging/sdlogger/logger_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-04T01:37:25Z",
+      "side": 1,
+      "message": "Robbie, FYI this will need to be unskipped ince errors.Log populates the stack via logging.SetStack.",
+      "range": {
+        "startLine": 134,
+        "startChar": 3,
+        "endLine": 134,
+        "endChar": 55
+      },
+      "revId": "2ae665e07545a0d0d836f13ab1b2e2ed1b384943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

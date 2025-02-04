@@ -16,6 +16,24 @@
       "message": "Do we ever want to call SetStack in a context in which the stack is already set? Or would that indicate a bug?",
       "revId": "eb64bcae7fa5530268968fff5f2927ac261055ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ce1d2fc_59b48416",
+        "filename": "common/logging/stack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-04T01:37:25Z",
+      "side": 1,
+      "message": "I don\u0027t know, I guess it technically can happen if some inner function \"refines\" a stack set by an outter function before logging stucc.\n\nThis API is crap in general. Not SetStack specifically, but how common/logging stuff works.",
+      "parentUuid": "ccef17d7_23d1856d",
+      "revId": "eb64bcae7fa5530268968fff5f2927ac261055ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
