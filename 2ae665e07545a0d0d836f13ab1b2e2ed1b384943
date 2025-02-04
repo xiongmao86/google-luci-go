@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbf372c7_885d1b39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-04T05:25:15Z",
+      "side": 1,
+      "message": "lgtm but I\u0027m not 100% sure SetStack API really makes sense vs. just an instantaneous report?",
+      "revId": "2ae665e07545a0d0d836f13ab1b2e2ed1b384943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66c71b1_c4a27c00",
+        "filename": "common/logging/logging.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-04T05:25:15Z",
+      "side": 1,
+      "message": "I think that anything accepted by the errorreporter API would be OK? I am wondering if it would have been OK to log a python stack trace produced by the python swarming bot code, for example?",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "2ae665e07545a0d0d836f13ab1b2e2ed1b384943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae8f2817_c09d4288",
+        "filename": "common/logging/sdlogger/logger_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-04T05:25:15Z",
+      "side": 1,
+      "message": "smh, AI readability wrong again with no ignore option and \u0027not useful\u0027 link goes to file a bug 🤦",
+      "range": {
+        "startLine": 43,
+        "startChar": 12,
+        "endLine": 43,
+        "endChar": 19
+      },
+      "revId": "2ae665e07545a0d0d836f13ab1b2e2ed1b384943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e30be92e_e04f2617",
@@ -38,6 +101,30 @@
       "side": 1,
       "message": "I like how `ince` can be a typo for `since` or `once`, with opposite meanings.",
       "parentUuid": "e30be92e_e04f2617",
+      "range": {
+        "startLine": 134,
+        "startChar": 3,
+        "endLine": 134,
+        "endChar": 55
+      },
+      "revId": "2ae665e07545a0d0d836f13ab1b2e2ed1b384943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10431f24_dc8c8af8",
+        "filename": "common/logging/sdlogger/logger_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-04T05:25:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3ed90716_6712a01b",
       "range": {
         "startLine": 134,
         "startChar": 3,
