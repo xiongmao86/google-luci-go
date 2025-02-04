@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import ArrowRightIcon from '@mui/icons-material/ArrowRight';
-import { Backdrop, Card, Checkbox, MenuItem, MenuList } from '@mui/material';
+import { Backdrop, Card, MenuItem, MenuList } from '@mui/material';
 import _ from 'lodash';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
@@ -23,6 +23,8 @@ import { fuzzySort, hasAnyModifier, keyboardUpDownHandler } from '../../utils';
 import { HighlightCharacter } from '../highlight_character';
 import { Footer } from '../options_dropdown/footer';
 import { SearchInput } from '../search_input';
+
+import { OptionsMenu } from './options_menu';
 
 export function AddFilterDropdown({
   filterOptions,
@@ -128,7 +130,9 @@ export function AddFilterDropdown({
     setSelectedOptions(tempSelectedOptions);
   };
 
-  const handleRandomTextInput = (e: React.KeyboardEvent<HTMLUListElement>) => {
+  const handleRandomTextInput: (
+    e: React.KeyboardEvent<HTMLUListElement>,
+  ) => void = (e: React.KeyboardEvent<HTMLUListElement>) => {
     // allow user to search when any alphanumeric key has been pressed
     if (/^[a-zA-Z0-9]\b/.test(e.key) && !hasAnyModifier(e)) {
       closeInnerMenu();
@@ -244,8 +248,10 @@ export function AddFilterDropdown({
             openCategoryIndex !== undefined && (
               <Card onClick={(e) => e.stopPropagation()}>
                 <MenuList
-                  variant="selectedMenu"
-                  sx={{ overflowY: 'hidden', overflow: 'auto', maxHeight: 400 }}
+                  sx={{
+                    maxHeight: 400,
+                    width: 300,
+                  }}
                   onKeyDown={(e: React.KeyboardEvent<HTMLUListElement>) => {
                     if (e.key === 'Tab') {
                       closeMenu();
@@ -268,53 +274,19 @@ export function AddFilterDropdown({
                     handleRandomTextInput(e);
                   }}
                 >
-                  {filterResults[openCategoryIndex]
-                    .filter((sr) => sr.parent !== undefined)
-                    .map((o2, idx) => (
-                      <MenuItem
-                        key={`innerMenu-${o2.parent!.value}-${o2.el.value}`}
-                        disableRipple
-                        onClick={(e) => {
-                          if (e.type === 'keydown' || e.type === 'keyup') {
-                            const parsedE =
-                              e as unknown as React.KeyboardEvent<HTMLLIElement>;
-                            if (parsedE.key === ' ') return;
-                            if (parsedE.key === 'Enter' && parsedE.ctrlKey)
-                              return;
-                          }
-                          flipOption(o2.parent!.value, o2.el.value);
-                        }}
-                        onKeyDown={keyboardUpDownHandler}
-                        // eslint-disable-next-line jsx-a11y/no-autofocus
-                        autoFocus={idx === 0}
-                        sx={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          padding: '6px 12px',
-                          minHeight: 'auto',
-                        }}
-                      >
-                        <Checkbox
-                          sx={{
-                            padding: 0,
-                            marginRight: '13px',
-                          }}
-                          size="small"
-                          checked={
-                            !!tempSelectedOptions[o2.parent!.value]?.includes(
-                              o2.el.value,
-                            )
-                          }
-                          tabIndex={-1}
-                        />
-                        <HighlightCharacter
-                          variant="body2"
-                          highlightIndexes={o2.matches}
-                        >
-                          {o2.label}
-                        </HighlightCharacter>
-                      </MenuItem>
-                    ))}
+                  <OptionsMenu
+                    elements={filterResults[openCategoryIndex].children}
+                    selectedElements={
+                      new Set(
+                        tempSelectedOptions[
+                          filterOptions[openCategoryIndex].value
+                        ],
+                      )
+                    }
+                    flipOption={(value) =>
+                      flipOption(filterOptions[openCategoryIndex].value, value)
+                    }
+                  />
                 </MenuList>
                 <Footer onCancelClick={closeMenu} onApplyClick={applyOptions} />
               </Card>
