@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc657cb6_20c768c4",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/add_filter_dropdown.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-04T10:07:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0172a908_72087ced",
+      "range": {
+        "startLine": 125,
+        "startChar": 16,
+        "endLine": 127,
+        "endChar": 10
+      },
+      "revId": "756e074aeed172e6bbdeea9b18c2514dedced907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "906fe363_ab503e2d",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-03T16:47:25Z",
       "side": 1,
       "message": "```suggestion\n                  \u003cRenderOptions /\u003e\n```\n\n(This only work if you rename the function to start with a capital letter)",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 35
+      },
+      "revId": "756e074aeed172e6bbdeea9b18c2514dedced907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4133c539_649f5426",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/add_filter_dropdown.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-04T10:07:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "906fe363_ab503e2d",
       "range": {
         "startLine": 328,
         "startChar": 0,
