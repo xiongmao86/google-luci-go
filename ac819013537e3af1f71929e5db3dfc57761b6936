@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae5e5a9e_07d1498e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-04T21:34:58Z",
+      "side": 1,
+      "message": "I\u0027m sorry, this CL will be obsolete after my refactoring to decouple Cloud Error Reporting and sdlogger.",
+      "revId": "ac819013537e3af1f71929e5db3dfc57761b6936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
