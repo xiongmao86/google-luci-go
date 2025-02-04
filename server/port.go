@@ -122,6 +122,14 @@ func (p *Port) serve(baseCtx func() context.Context) error {
 	return nil
 }
 
+// setNotServing does nothing.
+//
+// Health checks for HTTP ports are handled via a health check route registered
+// in the router.
+//
+// Part of the servingPort interface.
+func (p *Port) setNotServing() {}
+
 // shutdown gracefully stops the server, blocking until it is closed.
 //
 // Does nothing if the server is not running.

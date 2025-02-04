@@ -121,6 +121,23 @@ func (p *grpcPort) serve(baseCtx func() context.Context) error {
 	return server.Serve(p.listener)
 }
 
+// setNotServing changes the health status to NOT_SERVING.
+//
+// This is also implicitly done by shutdown(). But setNotServing is useful if
+// we need to start failing health checks sooner.
+//
+// Can be called multiple times. Once this is called, there's no way to flip
+// the status back to SERVING.
+//
+// Part of the servingPort interface.
+func (p *grpcPort) setNotServing() {
+	p.m.Lock()
+	defer p.m.Unlock()
+	if p.healthSrv != nil {
+		p.healthSrv.Shutdown()
+	}
+}
+
 // shutdown gracefully stops the server, blocking until it is closed.
 //
 // Does nothing if the server is not running.

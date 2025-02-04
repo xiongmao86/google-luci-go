@@ -893,6 +893,7 @@ type Server struct {
 	Options Options
 
 	lastReqTime atomic.Value // time.Time when the last request started
+	notServing  atomic.Bool  // set to true when shutting down, used in health checks
 
 	stdout       sdlogger.LogEntryWriter                   // for logging to stdout, nil in dev mode
 	stderr       sdlogger.LogEntryWriter                   // for logging to stderr, nil in dev mode
@@ -945,6 +946,7 @@ type Server struct {
 type servingPort interface {
 	nameForLog() string
 	serve(baseCtx func() context.Context) error
+	setNotServing()
 	shutdown(ctx context.Context)
 }
 
@@ -1357,7 +1359,10 @@ func (s *Server) newRouter(opts PortOptions) *router.Router {
 
 	// Mandatory health check/readiness probe endpoint.
 	r.GET(healthEndpoint, nil, func(c *router.Context) {
-		c.Writer.Write([]byte(s.healthResponse(c.Request.Context())))
+		status, body := s.healthResponse(c.Request.Context())
+		c.Writer.Header().Set("content/type", "text/plain")
+		c.Writer.WriteHeader(status)
+		_, _ = c.Writer.Write([]byte(body))
 	})
 
 	// Add NotFound handler wrapped in our middlewares so that unrecognized
@@ -1717,6 +1722,9 @@ func (s *Server) shutdownPorts() bool {
 
 	logging.Infof(s.Context, "Shutting down the server...")
 
+	// Start failing health checks on all ports ASAP.
+	s.setNotServingLocked()
+
 	// Tell all RunInBackground goroutines to stop.
 	close(s.bgrDone)
 
@@ -1742,6 +1750,28 @@ func (s *Server) shutdownPorts() bool {
 	return true
 }
 
+// setNotServing switches all health checks to return NOT_SERVING.
+//
+// Called early when shutting down. This acts as a signal to the load balancer
+// to stop sending requests to this server.
+//
+// Idempotent.
+func (s *Server) setNotServing() {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.setNotServingLocked()
+}
+
+// setNotServingLocked is implementation of setNotServing called under the lock.
+func (s *Server) setNotServingLocked() {
+	if !s.stopped && s.started {
+		s.notServing.Store(true)
+		for _, port := range s.ports {
+			port.setNotServing()
+		}
+	}
+}
+
 // Fatal logs the error and immediately shuts down the process with exit code 3.
 //
 // No cleanup is performed. Deferred statements are not run. Not recoverable.
@@ -1754,15 +1784,21 @@ func (s *Server) Fatal(err error) {
 //
 // It additionally contains some easy to obtain information that may help in
 // debugging deployments.
-func (s *Server) healthResponse(c context.Context) string {
+func (s *Server) healthResponse(c context.Context) (httpCode int, body string) {
+	httpCode = http.StatusOK
+	statusText := "OK"
+	if s.notServing.Load() {
+		httpCode = http.StatusServiceUnavailable
+		statusText = "NOT_SERVING"
+	}
 	maybeEmpty := func(s string) string {
 		if s == "" {
 			return "<unknown>"
 		}
 		return s
 	}
-	return strings.Join([]string{
-		"OK",
+	return httpCode, strings.Join([]string{
+		statusText,
 		"",
 		"uptime:  " + clock.Now(c).Sub(s.Options.startTime).String(),
 		"image:   " + maybeEmpty(s.Options.ContainerImageID),
@@ -1786,6 +1822,9 @@ func (s *Server) healthResponse(c context.Context) string {
 func (s *Server) waitUntilNotServing() {
 	logging.Infof(s.Context, "Received SIGTERM, waiting for the traffic to stop...")
 
+	// Start failing health checks to be kicked out from the load balancer ASAP.
+	s.setNotServing()
+
 	// When the server is idle the loop below exits immediately and the server
 	// enters the shutdown path, rejecting new connections. Since we gave
 	// Kubernetes no time to update the Endpoints list, it is possible someone
@@ -1793,10 +1832,10 @@ func (s *Server) waitUntilNotServing() {
 	// To avoid that we always sleep a bit here to give Kubernetes a chance to
 	// propagate the Endpoints list update everywhere. The loop below then
 	// verifies clients got the update and stopped sending requests.
-	time.Sleep(s.Options.ShutdownDelay)
+	clock.Sleep(s.Context, s.Options.ShutdownDelay)
 
 	deadline := clock.Now(s.Context).Add(time.Minute)
-	for {
+	for s.Context.Err() == nil {
 		now := clock.Now(s.Context)
 		lastReq, ok := s.lastReqTime.Load().(time.Time)
 		if !ok || now.Sub(lastReq) > 15*time.Second {
@@ -1807,7 +1846,7 @@ func (s *Server) waitUntilNotServing() {
 			logging.Warningf(s.Context, "Gave up waiting for the traffic to stop, proceeding with the shutdown...")
 			break
 		}
-		time.Sleep(100 * time.Millisecond)
+		clock.Sleep(s.Context, 100*time.Millisecond)
 	}
 }
 
