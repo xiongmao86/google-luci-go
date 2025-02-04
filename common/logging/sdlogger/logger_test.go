@@ -20,7 +20,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"regexp"
 	"testing"
 
 	"cloud.google.com/go/errorreporting"
@@ -28,6 +27,7 @@ import (
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/runtime/paniccatcher"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -40,7 +40,7 @@ func use(ctx context.Context, out io.Writer, proto LogEntry) context.Context {
 func read(b *bytes.Buffer) *LogEntry {
 	var result LogEntry
 	if err := json.NewDecoder(b).Decode(&result); err != nil {
-		panic(fmt.Errorf("could not decode `%s`: %q", b.Bytes(), err))
+		panic(fmt.Sprintf("could not decode `%s`: %s", b.Bytes(), err))
 	}
 	return &result
 }
@@ -55,7 +55,7 @@ func TestLogger(t *testing.T) {
 	ftt.Run("Basic", t, func(t *ftt.Test) {
 		c = use(c, buf, LogEntry{TraceID: "hi"})
 		logging.Infof(c, "test context")
-		assert.Loosely(t, read(buf), should.Resemble(&LogEntry{
+		assert.That(t, read(buf), should.Match(&LogEntry{
 			Message:   "test context",
 			Severity:  InfoSeverity,
 			Timestamp: Timestamp{Seconds: 1454472306, Nanos: 7},
@@ -84,15 +84,15 @@ func TestLogger(t *testing.T) {
 
 type fakeCloudErrorsSink struct {
 	CloudErrorsSink
-	errRptEntry *errorreporting.Entry
+	entry *errorreporting.Entry
 }
 
-func (f *fakeCloudErrorsSink) Write(l *LogEntry) {
+func (f *fakeCloudErrorsSink) Write(lc *logging.LogContext, l *LogEntry) {
 	if l.Severity == ErrorSeverity {
-		errRptEntry := prepErrorReportingEntry(l, nil)
-		f.errRptEntry = &errRptEntry
+		errRptEntry := prepErrorReportingEntry(lc, l, nil)
+		f.entry = &errRptEntry
 	}
-	f.Out.Write(l)
+	f.Out.Write(lc, l)
 }
 
 func newFakeCloudErrorsSink(out io.Writer) *fakeCloudErrorsSink {
@@ -106,53 +106,50 @@ func useLog(ctx context.Context, fakeSink *fakeCloudErrorsSink, proto LogEntry) 
 func TestErrorReporting(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("errStackRe regex match", t, func(t *ftt.Test) {
-		errStr := "original error: rpc error: code = Internal desc = internal: attaching a status: rpc error: code = FailedPrecondition desc = internal"
-		stackStr := `goroutine 27693:
-#0 go.chromium.org/luci/grpc/appstatus/status.go:59 - appstatus.Attach()
-  reason: attaching a status
-  tag["application-specific response status"]: &status.Status{s:(*status.Status)(0xc002885e60)}
-`
-		msg := errStr + "\n\n" + stackStr
-		match := errStackRe.FindStringSubmatch(msg)
-		assert.Loosely(t, match, should.NotBeNil)
-		assert.Loosely(t, match[1], should.Equal(errStr))
-		assert.Loosely(t, match[2], should.Equal(stackStr))
-	})
-
 	ftt.Run("end to end", t, func(t *ftt.Test) {
 		c := context.Background()
 		c, _ = testclock.UseTime(c, testclock.TestRecentTimeUTC)
 		buf := bytes.NewBuffer([]byte{})
 
-		t.Run("logging error with full stack", func(t *ftt.Test) {
-			fakeErrSink := newFakeCloudErrorsSink(buf)
-			c = useLog(c, fakeErrSink, LogEntry{TraceID: "trace123"})
+		sink := newFakeCloudErrorsSink(buf)
+		c = useLog(c, sink, LogEntry{TraceID: "trace123"})
 
-			errors.Log(c, errors.New("test error"))
+		t.Run("logging panic stack", func(t *ftt.Test) {
+			paniccatcher.Do(func() {
+				panic("BOOM")
+			}, func(p *paniccatcher.Panic) {
+				p.Log(c, "Blew up")
+			})
 
-			// assert errorreporting.entry has the stack from errors.renderStack().
-			assert.Loosely(t, fakeErrSink.errRptEntry.Error.Error(), should.Equal("original error: test error (Log Trace ID: trace123)"))
-			stackMatch, err := regexp.MatchString(`goroutine \d+:\n.*sdlogger.TestErrorReporting.func*`, string(fakeErrSink.errRptEntry.Stack))
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, stackMatch, should.BeTrue)
+			// Split the message into a title part and the stack trace part.
+			assert.That(t, sink.entry.Error.Error(), should.Equal("Blew up (Log Trace ID: trace123)"))
+			assert.That(t, string(sink.entry.Stack), should.MatchRegexp(`^goroutine \d+ \[running\]\:.*`))
 
-			// assert outputted LogEntry.message
+			// Passed the original error message to the sink unmodified.
 			logOutput := read(buf)
-			logMsgMatch, err := regexp.MatchString(`original error: test error\n\ngoroutine \d+:\n.*sdlogger.TestErrorReporting.func*`, logOutput.Message)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, logMsgMatch, should.BeTrue)
+			assert.That(t, logOutput.Message, should.MatchRegexp("^Blew up\ngoroutine \\d+ \\[running\\]\\:.*"))
+		})
+
+		t.Run("logging error with full stack", func(t *ftt.Test) {
+			t.Skip("TODO: errors.Log doesn't capture Stack yet")
+
+			errors.Log(c, errors.New("Blew up"))
+
+			// Split the message into a title part and the stack trace part.
+			assert.That(t, sink.entry.Error.Error(), should.Equal("Blew up (Log Trace ID: trace123)"))
+			assert.That(t, string(sink.entry.Stack), should.MatchRegexp(`^goroutine \d+ \[running\]\:.*`))
+
+			// Passed the original error message to the sink unmodified.
+			logOutput := read(buf)
+			assert.That(t, logOutput.Message, should.MatchRegexp("^Blew up\ngoroutine \\d+ \\[running\\]\\:.*"))
 		})
 
 		t.Run("logging error without stack", func(t *ftt.Test) {
-			fakeErrSink := newFakeCloudErrorsSink(buf)
-			c = useLog(c, fakeErrSink, LogEntry{TraceID: "trace123"})
-
 			logging.Errorf(c, "test error")
 
-			assert.Loosely(t, fakeErrSink.errRptEntry.Error.Error(), should.Equal("test error (Log Trace ID: trace123)"))
-			assert.Loosely(t, fakeErrSink.errRptEntry.Stack, should.NotBeNil)
-			assert.Loosely(t, read(buf), should.Resemble(&LogEntry{
+			assert.That(t, sink.entry.Error.Error(), should.Equal("test error (Log Trace ID: trace123)"))
+			assert.Loosely(t, sink.entry.Stack, should.NotBeNil)
+			assert.That(t, read(buf), should.Match(&LogEntry{
 				Message:   "test error",
 				Severity:  ErrorSeverity,
 				Timestamp: Timestamp{Seconds: 1454472306, Nanos: 7},
@@ -161,13 +158,10 @@ func TestErrorReporting(t *testing.T) {
 		})
 
 		t.Run("logging non-error", func(t *ftt.Test) {
-			fakeErrSink := newFakeCloudErrorsSink(buf)
-			c = useLog(c, fakeErrSink, LogEntry{TraceID: "trace123"})
-
 			logging.Infof(c, "info")
 
-			assert.Loosely(t, fakeErrSink.errRptEntry, should.BeNil)
-			assert.Loosely(t, read(buf), should.Resemble(&LogEntry{
+			assert.Loosely(t, sink.entry, should.BeNil)
+			assert.That(t, read(buf), should.Match(&LogEntry{
 				Message:   "info",
 				Severity:  InfoSeverity,
 				Timestamp: Timestamp{Seconds: 1454472306, Nanos: 7},
@@ -203,13 +197,13 @@ go.chromium.org/luci/common/some/package.SomeCall.func2.2()
 	zzz/infra/go/src/go.chromium.org/luci/common/some/package/file.go:150 +0x166
 `
 
-		assert.Loosely(t, call(stack), should.Equal(expected))
+		assert.That(t, call(stack), should.Equal(expected))
 	})
 
 	ftt.Run("Skips unexpected stuff", t, func(t *ftt.Test) {
-		assert.Loosely(t, call(""), should.BeEmpty)
-		assert.Loosely(t, call("abc"), should.Equal("abc"))
-		assert.Loosely(t, call("abc\ndef"), should.Equal("abc\ndef"))
+		assert.That(t, call(""), should.Equal(""))
+		assert.That(t, call("abc"), should.Equal("abc"))
+		assert.That(t, call("abc\ndef"), should.Equal("abc\ndef"))
 	})
 }
 

@@ -30,7 +30,6 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-	"regexp"
 	"runtime"
 	"strings"
 	"sync"
@@ -42,8 +41,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 )
-
-var errStackRe = regexp.MustCompile(`(.*)[\r\n]+` + `(` + errors.RenderedStackDumpRe + `[\s\S]*)`)
 
 // Severity is a string denoting the logging level of the entry.
 //
@@ -144,7 +141,7 @@ type LogEntryMutator func(context.Context, *LogEntry)
 // LogEntryWriter knows how to write LogEntries to some output.
 type LogEntryWriter interface {
 	// Write appends a log entry to the output.
-	Write(*LogEntry)
+	Write(*logging.LogContext, *LogEntry)
 }
 
 // Sink takes care of JSON-serializing log entries and synchronizing writes
@@ -168,15 +165,15 @@ type Sink struct {
 //
 // Panics if the LogEntry can't be serialized (this should not be possible).
 // Ignores errors from io.Writer.
-func (s *Sink) Write(l *LogEntry) {
+func (s *Sink) Write(lc *logging.LogContext, l *LogEntry) {
 	buf, err := json.Marshal(l)
 	if err != nil {
 		panic(err)
 	}
 	s.l.Lock()
 	defer s.l.Unlock()
-	s.Out.Write(buf)
-	s.Out.Write([]byte("\n"))
+	_, _ = s.Out.Write(buf)
+	_, _ = s.Out.Write([]byte("\n"))
 }
 
 // CloudErrorsSink wraps a LogEntryWriter and an errorreporting.Client.
@@ -188,31 +185,42 @@ type CloudErrorsSink struct {
 
 // Write appends a log entry to the given writer and reports the message to the
 // cloud error reporting for the Error severity.
-func (s *CloudErrorsSink) Write(l *LogEntry) {
+func (s *CloudErrorsSink) Write(lc *logging.LogContext, l *LogEntry) {
 	if l.Severity == ErrorSeverity {
-		s.Client.Report(prepErrorReportingEntry(l, s.Request))
+		s.Client.Report(prepErrorReportingEntry(lc, l, s.Request))
 	}
-	s.Out.Write(l)
+	s.Out.Write(lc, l)
 }
 
-// prepErrorReportingEntry prepares an errorreporting.Entry from the LogEntry message.
-func prepErrorReportingEntry(l *LogEntry, req *http.Request) errorreporting.Entry {
-	// Append the trace id to make it easier to search in Cloud Logs Explorer.
-	if msgWithStack := errStackRe.FindStringSubmatch(l.Message); msgWithStack != nil {
-		return errorreporting.Entry{
-			Req:   req,
-			Error: errors.New(strings.TrimSpace(msgWithStack[1]) + " (Log Trace ID: " + l.TraceID + ")"),
-			Stack: []byte(msgWithStack[2]),
-		}
+// prepErrorReportingEntry prepares an errorreporting.Entry.
+func prepErrorReportingEntry(lc *logging.LogContext, l *LogEntry, req *http.Request) errorreporting.Entry {
+	var stack []byte
+	var message string
+	if lc != nil && lc.Stack != "" {
+		// Use the explicitly provided stack. Cut it off from the log message
+		// itself (if present): it won't be needed there anymore and will just
+		// clutter the report.
+		stack = []byte(lc.Stack)
+		message, _ = strings.CutSuffix(strings.TrimSpace(l.Message), strings.TrimSpace(lc.Stack))
+		message = strings.TrimSpace(message)
+	} else {
+		// Capture the stack where the error happened. Limit the stack trace to 16K
+		// and remove all stack frames that belong to the logging library itself.
+		var buf [16 * 1024]byte
+		stack = buf[0:runtime.Stack(buf[:], false)]
+		stack = cleanupStack(stack)
+		// Use the original message as is.
+		message = l.Message
 	}
-	// Capture the stack where the error happened. Limit the stack trace to 16K
-	// and remove all stack frames that belong to the logging library itself.
-	var buf [16 * 1024]byte
-	stack := buf[0:runtime.Stack(buf[:], false)]
-	stack = cleanupStack(stack)
+
+	// Append the trace id to make it easier to search in Cloud Logs Explorer.
+	if l.TraceID != "" {
+		message += " (Log Trace ID: " + l.TraceID + ")"
+	}
+
 	return errorreporting.Entry{
 		Req:   req,
-		Error: errors.New(l.Message + " (Log Trace ID: " + l.TraceID + ")"),
+		Error: errors.New(message),
 		Stack: stack,
 	}
 }
@@ -344,5 +352,5 @@ func (l *jsonLogger) LogCall(lvl logging.Level, calldepth int, format string, ar
 		l.mut(l.ctx, &e)
 	}
 
-	l.w.Write(&e)
+	l.w.Write(l.lc, &e)
 }

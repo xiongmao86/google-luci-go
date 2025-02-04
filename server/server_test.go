@@ -1235,7 +1235,7 @@ type logsRecorder struct {
 	logs    []sdlogger.LogEntry
 }
 
-func (r *logsRecorder) Write(e *sdlogger.LogEntry) {
+func (r *logsRecorder) Write(_ *logging.LogContext, e *sdlogger.LogEntry) {
 	if r.discard {
 		return
 	}

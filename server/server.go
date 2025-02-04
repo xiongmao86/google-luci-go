@@ -2320,7 +2320,9 @@ func (s *Server) initLogging() {
 		// Skip. Cloud Run writes it to "run.googleapis.com/requests" itself.
 	default:
 		// Emit to stderr where Cloud Logging collectors pick it up.
-		s.logRequestCB = func(_ context.Context, entry *sdlogger.LogEntry) { s.stderr.Write(entry) }
+		s.logRequestCB = func(_ context.Context, entry *sdlogger.LogEntry) {
+			s.stderr.Write(nil, entry)
+		}
 	}
 }
 

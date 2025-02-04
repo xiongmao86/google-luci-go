@@ -35,7 +35,7 @@ type Panic struct {
 // The stack trace will be attached via a new line. The reason is not implicitly
 // logged. You can pass it via args.
 func (p *Panic) Log(ctx context.Context, fmt string, args ...any) {
-	logging.Errorf(ctx, fmt+"\n%s", append(args, p.Stack)...)
+	logging.Errorf(logging.SetStack(ctx, p.Stack), fmt+"\n%s", append(args, p.Stack)...)
 }
 
 // Catch recovers from panic. It should be used as a deferred call.

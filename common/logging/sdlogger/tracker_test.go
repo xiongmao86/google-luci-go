@@ -17,6 +17,7 @@ package sdlogger
 import (
 	"testing"
 
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -29,23 +30,23 @@ func TestSeverityTracker(t *testing.T) {
 		st := SeverityTracker{Out: nullOut{}}
 		assert.Loosely(t, st.MaxSeverity(), should.Equal(UnknownSeverity))
 
-		st.Write(&LogEntry{Severity: DebugSeverity})
+		st.Write(nil, &LogEntry{Severity: DebugSeverity})
 		assert.Loosely(t, st.MaxSeverity(), should.Equal(DebugSeverity))
 
-		st.Write(&LogEntry{Severity: InfoSeverity})
+		st.Write(nil, &LogEntry{Severity: InfoSeverity})
 		assert.Loosely(t, st.MaxSeverity(), should.Equal(InfoSeverity))
 
-		st.Write(&LogEntry{Severity: WarningSeverity})
+		st.Write(nil, &LogEntry{Severity: WarningSeverity})
 		assert.Loosely(t, st.MaxSeverity(), should.Equal(WarningSeverity))
 
-		st.Write(&LogEntry{Severity: ErrorSeverity})
+		st.Write(nil, &LogEntry{Severity: ErrorSeverity})
 		assert.Loosely(t, st.MaxSeverity(), should.Equal(ErrorSeverity))
 
-		st.Write(&LogEntry{Severity: WarningSeverity})
+		st.Write(nil, &LogEntry{Severity: WarningSeverity})
 		assert.Loosely(t, st.MaxSeverity(), should.Equal(ErrorSeverity)) // still error
 	})
 }
 
 type nullOut struct{}
 
-func (nullOut) Write(*LogEntry) {}
+func (nullOut) Write(*logging.LogContext, *LogEntry) {}

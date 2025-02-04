@@ -67,11 +67,32 @@ type Logger interface {
 // Values of LogContext are immutable once constructed.
 type LogContext struct {
 	// Factory can instantiate loggers configured to use this context.
+	//
+	// Used to construct Loggers when logging a message.
 	Factory Factory
+
 	// Level is the current logging level.
+	//
+	// Logging messages below this level will be silently discarded.
 	Level Level
-	// Fields is the current field put into all messages.
+
+	// Fields is the current fields put into all messages.
+	//
+	// Details of how fields are logged depend on a particular logger
+	// implementation.
 	Fields Fields
+
+	// Stack is a stack trace to associate with messages (if any).
+	//
+	// This must be a stack trace in a format compatible with what is produced by
+	// https://pkg.go.dev/runtime/debug#Stack.
+	//
+	// This is usually set only when logging messages that explicitly have a stack
+	// trace attached (e.g. panic messages). Normally (e.g. when logging info
+	// level messages) this will not be set. It's logging library user's
+	// responsibility to capture this stack trace and put it into the context via
+	// SetStack.
+	Stack string
 }
 
 var ctxKey = "logging.LogContext"
