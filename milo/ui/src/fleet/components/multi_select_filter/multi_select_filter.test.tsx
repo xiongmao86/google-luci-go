@@ -13,11 +13,11 @@
 // limitations under the License.
 
 import {
-  screen,
-  render,
+  act,
   cleanup,
   fireEvent,
-  act,
+  render,
+  screen,
   within,
 } from '@testing-library/react';
 import { useEffect, useState } from 'react';
@@ -53,6 +53,22 @@ function click(texts: string[]) {
 function keyDown(key: object) {
   fireEvent.keyDown(document.activeElement!, key);
 }
+
+// following https://github.com/TanStack/virtual/issues/641
+// we are using virtualized list, measuring height of each element in a DOM
+// which doesn't exist in the scope of tests, so we can mock it instead
+const mockMenuItemDomProperties = () => {
+  Element.prototype.getBoundingClientRect = jest.fn(() => {
+    return {
+      width: 120,
+      height: 32,
+      top: 0,
+      left: 0,
+      bottom: 0,
+      right: 0,
+    } as DOMRect;
+  });
+};
 
 const DOWN_KEY = {
   key: 'ArrowDown',
@@ -106,6 +122,7 @@ describe('<MultiSelectFilter />', () => {
   });
 
   it('should be able to select options', async () => {
+    mockMenuItemDomProperties();
     render(<TestComponent />);
 
     click(['Add filter', 'Option 1', 'The first option', 'Apply']);
@@ -144,6 +161,7 @@ describe('<MultiSelectFilter />', () => {
   });
 
   it('should cancel the selection when clicking on cancel', () => {
+    mockMenuItemDomProperties();
     render(<TestComponent />);
 
     click(['Add filter', 'Option 1', 'The first option', 'Cancel']);
@@ -159,6 +177,7 @@ describe('<MultiSelectFilter />', () => {
   });
 
   it('should remove a filter when clicking on the x', () => {
+    mockMenuItemDomProperties();
     render(<TestComponent />);
 
     click(['Add filter', 'Option 1', 'The first option', 'Apply']);
@@ -179,7 +198,8 @@ describe('<MultiSelectFilter />', () => {
   });
 
   describe('should work with a keyboard', () => {
-    it.skip('should be able to select options with keyboard', async () => {
+    it('should be able to select options with keyboard', async () => {
+      mockMenuItemDomProperties();
       render(<TestComponent />);
 
       screen.getByText('Add filter').parentElement!.focus();
@@ -222,6 +242,7 @@ describe('<MultiSelectFilter />', () => {
     });
 
     it('should clear the search on backspace', () => {
+      mockMenuItemDomProperties();
       render(<TestComponent />);
       act(() => screen.getByText('Add filter').click());
 
@@ -248,6 +269,7 @@ describe('<MultiSelectFilter />', () => {
     });
 
     it('should go up and down with ctrl+j/k', () => {
+      mockMenuItemDomProperties();
       render(<TestComponent />);
       act(() => screen.getByText('Add filter').click());
 
