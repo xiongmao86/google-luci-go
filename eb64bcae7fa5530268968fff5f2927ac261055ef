@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccef17d7_23d1856d",
+        "filename": "common/logging/stack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-04T01:26:49Z",
+      "side": 1,
+      "message": "Do we ever want to call SetStack in a context in which the stack is already set? Or would that indicate a bug?",
+      "revId": "eb64bcae7fa5530268968fff5f2927ac261055ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
