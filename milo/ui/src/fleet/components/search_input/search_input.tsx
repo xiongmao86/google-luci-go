@@ -50,6 +50,7 @@ export function SearchInput({
         variant="standard"
         onChange={onChange}
         value={searchQuery}
+        fullWidth
         // eslint-disable-next-line jsx-a11y/no-autofocus
         autoFocus
         onKeyDown={(e) => {
@@ -62,6 +63,9 @@ export function SearchInput({
             e.currentTarget.parentElement?.focus();
             e.preventDefault();
           }
+        }}
+        sx={{
+          width: '100%',
         }}
         slotProps={{
           input: {
