@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ac8c062_8ce9443f",
+        "filename": "auth_service/impl/servers/authdb/cache_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-04T06:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "588c7c02_dca3ce45",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 0
+      },
+      "revId": "6bc8150cba2ed8b5a22572560875154aee8e3b6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c282c01_a1625849",
@@ -55,6 +79,24 @@
       "writtenOn": "2025-02-04T06:09:17Z",
       "side": 1,
       "message": "In the test, this is not at a later time. Add:\n`tc.Add(maxStaleness - 1)`",
+      "revId": "6bc8150cba2ed8b5a22572560875154aee8e3b6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00aa7253_56bd0c5f",
+        "filename": "auth_service/impl/servers/authdb/cache_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-04T06:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c282c01_a1625849",
       "revId": "6bc8150cba2ed8b5a22572560875154aee8e3b6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -90,6 +132,24 @@
           ]
         }
       ],
+      "revId": "6bc8150cba2ed8b5a22572560875154aee8e3b6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a140c09_12288d7d",
+        "filename": "auth_service/impl/servers/authdb/cache_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-04T06:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69791155_784dd441",
       "revId": "6bc8150cba2ed8b5a22572560875154aee8e3b6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
