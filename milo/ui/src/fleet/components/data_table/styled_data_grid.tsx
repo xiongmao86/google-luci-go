@@ -31,9 +31,6 @@ export const StyledGrid = (props: DataGridProps) => {
         [`& .${gridClasses.filler}`]: {
           background: colors.grey[100],
         },
-        [`& .${gridClasses.cell}`]: {
-          py: 2,
-        },
         [`& .${gridClasses.columnHeaderTitle}`]: {
           whiteSpace: 'normal',
         },

@@ -17,6 +17,7 @@ import {
   GridAutosizeOptions,
   GridColDef,
   GridColumnVisibilityModel,
+  GridRowSelectionModel,
   GridSortModel,
 } from '@mui/x-data-grid';
 import { GridApiCommunity } from '@mui/x-data-grid/internals';
@@ -78,6 +79,10 @@ export const DataTable = ({
 }: DataTableProps) => {
   const [searchParams, setSearchParams] = useSyncedSearchParams();
 
+  // See: https://mui.com/x/react-data-grid/row-selection/#controlled-row-selection
+  const [rowSelectionModel, setRowSelectionModel] =
+    React.useState<GridRowSelectionModel>([]);
+
   const onColumnVisibilityModelChange = (
     newColumnVisibilityModel: GridColumnVisibilityModel,
   ) => {
@@ -131,10 +136,15 @@ export const DataTable = ({
         },
         toolbar: {
           gridRef: apiRef,
+          gridSelection: rowSelectionModel,
         },
       }}
-      getRowHeight={() => 'auto'}
       disableRowSelectionOnClick
+      checkboxSelection
+      onRowSelectionModelChange={(newRowSelectionModel) => {
+        setRowSelectionModel(newRowSelectionModel);
+      }}
+      rowSelectionModel={rowSelectionModel}
       sortModel={sortModel}
       onSortModelChange={onSortModelChange}
       rowCount={UNKNOWN_ROW_COUNT}
