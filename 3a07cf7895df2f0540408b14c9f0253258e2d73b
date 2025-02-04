@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6f4c70f_5c6d8fa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-04T03:07:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure we should land this. At very least I need to test it on GKE to confirm it doesn\u0027t interfere with existing graceful shutdown sequence.",
+      "revId": "3a07cf7895df2f0540408b14c9f0253258e2d73b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
