@@ -16,6 +16,23 @@
       "message": "Thank you!",
       "revId": "96f37074ca74bc3d179debcee0333a8b594c4abe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f7e503_47aac17c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-04T17:05:05Z",
+      "side": 1,
+      "message": "Weiwei, FYI, we need your review on this one for the .gitignore changes",
+      "revId": "96f37074ca74bc3d179debcee0333a8b594c4abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
