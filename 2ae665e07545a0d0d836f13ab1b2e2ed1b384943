@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d77b59c1_e1507439",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-04T17:37:18Z",
+      "side": 1,
+      "message": "What do you mean by \"instantaneous report\"? Something like `logging.ErrorWithStack(ctx, stack, fmt, args...)`?\n\nNote that fundamentally we just want to attach a piece of metadata to a logging message, but there\u0027s no mechanism to do that other than shoving it into context.Context first. So that\u0027s what we do. `logging.ErrorWithStack(ctx, stack, fmt, args...)` can hide this a bit.",
+      "parentUuid": "cbf372c7_885d1b39",
+      "revId": "2ae665e07545a0d0d836f13ab1b2e2ed1b384943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d66c71b1_c4a27c00",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-02-04T05:25:15Z",
       "side": 1,
       "message": "I think that anything accepted by the errorreporter API would be OK? I am wondering if it would have been OK to log a python stack trace produced by the python swarming bot code, for example?",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "2ae665e07545a0d0d836f13ab1b2e2ed1b384943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea0f490_ea218ece",
+        "filename": "common/logging/logging.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-04T17:37:18Z",
+      "side": 1,
+      "message": "I think for this I\u0027d prefer to use Cloud Error Reporting client explicitly bypassing Go logging machinery.",
+      "parentUuid": "d66c71b1_c4a27c00",
       "range": {
         "startLine": 88,
         "startChar": 0,
