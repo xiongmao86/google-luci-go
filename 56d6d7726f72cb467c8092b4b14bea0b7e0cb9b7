@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1cd853a_80cf96bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-04T23:12:29Z",
+      "side": 1,
+      "message": "LGTM but have not reviewed the virtualization logic yet.",
+      "revId": "56d6d7726f72cb467c8092b4b14bea0b7e0cb9b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f705753f_33aad632",
+        "filename": "milo/ui/package.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-04T23:12:29Z",
+      "side": 1,
+      "message": "I don\u0027t have any particular preference. But we already have react-virtuoso.\nIf possible, let\u0027s share the same dependency.\n\nIf there\u0027s a reason to pick react-virtual over react-virtuoso, feel free to keep this.",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "revId": "56d6d7726f72cb467c8092b4b14bea0b7e0cb9b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3e0e36c_30a28358",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/options_menu.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-04T23:12:29Z",
+      "side": 1,
+      "message": "missing copy right header.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "56d6d7726f72cb467c8092b4b14bea0b7e0cb9b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9690c491_2549d1c9",
+        "filename": "milo/ui/src/fleet/components/search_input/search_input.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-04T23:12:29Z",
+      "side": 1,
+      "message": "FYI there\u0027s a SearchInput implementation in @/common with throtolling support.\n\nNot saying we have to converge on a single impl however.",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "56d6d7726f72cb467c8092b4b14bea0b7e0cb9b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
