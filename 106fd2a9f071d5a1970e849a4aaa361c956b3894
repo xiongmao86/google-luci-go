@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36c27edf_d1aa14bd",
+        "filename": "auth_service/impl/servers/authdb/cache.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-04T23:41:56Z",
+      "side": 1,
+      "message": "You can rmove lines 53+54 and use a short assignment `:\u003d`.",
+      "fixSuggestions": [
+        {
+          "fixId": "f617c2b9_9bf27aec",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/impl/servers/authdb/cache.go",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "\tval, err :\u003d cgp.cached.Get(ctx, maxStaleness, permissionsRefresher)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "106fd2a9f071d5a1970e849a4aaa361c956b3894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab318f8b_86ea1ee4",
+        "filename": "auth_service/impl/servers/authdb/cache.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-04T23:41:56Z",
+      "side": 1,
+      "message": "Named parameters not used. You could just set `updated, err` instead of `fresh, err` on lines 67 and 69, then do a naked return.\n\nSee my CL to fix this for the groups server: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6231811",
+      "revId": "106fd2a9f071d5a1970e849a4aaa361c956b3894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4694ff6f_0b02e112",
+        "filename": "auth_service/impl/servers/authdb/cache.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-04T23:41:56Z",
+      "side": 1,
+      "message": "`failed to fetch the latest AuthDBSnapshot revision`",
+      "revId": "106fd2a9f071d5a1970e849a4aaa361c956b3894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
