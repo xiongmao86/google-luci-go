@@ -35,9 +35,22 @@ import (
 	"go.chromium.org/luci/auth_service/impl/model"
 )
 
+// PermissionsProvider is the interface to get all permissions entities.
+type PermissionsProvider interface {
+	GetAllPermissions(ctx context.Context) (map[string][]*rpcpb.RealmPermissions, error)
+	RefreshPeriodically(ctx context.Context)
+}
+
 // Server implements AuthDB server.
 type Server struct {
 	rpcpb.UnimplementedAuthDBServer
+	permissionsProvider PermissionsProvider
+}
+
+func NewServer() *Server {
+	return &Server{
+		permissionsProvider: &CachingPermissionsProvider{},
+	}
 }
 
 type SnapshotJSON struct {
@@ -218,4 +231,23 @@ func (srv *Server) CheckLegacyMembership(ctx *router.Context) error {
 	}
 
 	return nil
+}
+
+// RefreshPeriodically wraps the groups provider's refresh method.
+func (srv *Server) RefreshPeriodically(ctx context.Context) {
+	if srv.permissionsProvider != nil {
+		srv.permissionsProvider.RefreshPeriodically(ctx)
+	}
+}
+
+// GetPrincipalPermissions implements the corresponding RPC method.
+func (srv *Server) GetPrincipalPermissions(ctx context.Context, request *rpcpb.GetPrincipalPermissionsRequest) (*rpcpb.PrincipalPermissions, error) {
+	permissionsMap, err := srv.permissionsProvider.GetAllPermissions(ctx)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to fetch all permissions: %s", err)
+	}
+
+	return &rpcpb.PrincipalPermissions{
+		RealmPermissions: permissionsMap[request.Principal.Name],
+	}, nil
 }
