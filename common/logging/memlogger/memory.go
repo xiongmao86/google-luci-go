@@ -28,18 +28,19 @@ import (
 // LogEntry is a single entry in a MemLogger, containing a message and a
 // severity.
 type LogEntry struct {
-	Level     logging.Level
-	Msg       string
-	Data      map[string]any
-	CallDepth int
+	Level      logging.Level
+	Msg        string
+	Data       map[string]any
+	StackTrace logging.StackTrace
+	CallDepth  int
 }
 
 // MemLogger is an implementation of Logger.
 // Zero value is a valid logger.
 type MemLogger struct {
-	lock   *sync.Mutex
-	data   *[]LogEntry
-	fields map[string]any
+	lock *sync.Mutex
+	data *[]LogEntry
+	lctx *logging.LogContext
 }
 
 var _ logging.Logger = (*MemLogger)(nil)
@@ -73,7 +74,17 @@ func (m *MemLogger) LogCall(lvl logging.Level, calldepth int, format string, arg
 	if m.data == nil {
 		m.data = new([]LogEntry)
 	}
-	*m.data = append(*m.data, LogEntry{lvl, fmt.Sprintf(format, args...), m.fields, calldepth + 1})
+	lctx := m.lctx
+	if lctx == nil {
+		lctx = &logging.LogContext{}
+	}
+	*m.data = append(*m.data, LogEntry{
+		Level:      lvl,
+		Msg:        fmt.Sprintf(format, args...),
+		Data:       lctx.Fields,
+		StackTrace: lctx.StackTrace,
+		CallDepth:  calldepth + 1,
+	})
 }
 
 // Messages returns all of the log messages that this memory logger has
@@ -203,9 +214,9 @@ func Use(ctx context.Context) context.Context {
 	data := []LogEntry{}
 	return logging.SetFactory(ctx, func(ctx context.Context, lc *logging.LogContext) logging.Logger {
 		return &MemLogger{
-			lock:   &lock,
-			data:   &data,
-			fields: lc.Fields,
+			lock: &lock,
+			data: &data,
+			lctx: lc,
 		}
 	})
 }
