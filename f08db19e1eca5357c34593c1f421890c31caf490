@@ -16,6 +16,23 @@
       "message": "Should be landable soon (tm)",
       "revId": "f08db19e1eca5357c34593c1f421890c31caf490",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdb6078d_b561c78a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-05T19:38:46Z",
+      "side": 1,
+      "message": "(as soon as https://chromium-review.googlesource.com/c/infra/infra/+/6231481 is in)",
+      "revId": "f08db19e1eca5357c34593c1f421890c31caf490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
