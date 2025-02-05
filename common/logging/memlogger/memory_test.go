@@ -98,7 +98,7 @@ func TestLogger(t *testing.T) {
 
 	ftt.Run("dump", t, func(t *ftt.Test) {
 		var l MemLogger
-		l.fields = map[string]any{"key": 100}
+		l.lctx = &logging.LogContext{Fields: map[string]any{"key": 100}}
 		l.Debugf("test %s", logging.Debug)
 		l.Infof("test %s", logging.Info)
 
