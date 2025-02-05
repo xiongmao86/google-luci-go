@@ -16,6 +16,23 @@
       "message": "Adding xianuowang@ as well to explicitly LGTM that it\u0027s okay for us to land (and by extension launch this change) with the assumption that we won\u0027t allow running manual repair on Ready devices.",
       "revId": "5ca73abf54b34acff95948a3cd6fc10bb99698c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be5580bf_05380c6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-05T22:18:33Z",
+      "side": 1,
+      "message": "package.json change LGTM.\n\nDo you feel the need to make at least one of the fleet UI dev the owner of the package.json file? Large dependency change should still be discussed but this can speed things up when adding tiny dependency like this.",
+      "revId": "5ca73abf54b34acff95948a3cd6fc10bb99698c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
