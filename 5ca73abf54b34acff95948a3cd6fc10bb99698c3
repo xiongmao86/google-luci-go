@@ -138,6 +138,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a194045_8e9bdf66",
+        "filename": "milo/ui/src/fleet/components/actions/autorepair/shared.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-05T23:55:51Z",
+      "side": 1,
+      "message": "Thank you! Added this. This is a great point to catch.",
+      "parentUuid": "a2f370a5_f8a245c3",
+      "revId": "5ca73abf54b34acff95948a3cd6fc10bb99698c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51e4c45c_9789643e",
@@ -151,6 +169,24 @@
       "writtenOn": "2025-02-05T22:38:01Z",
       "side": 1,
       "message": "I\u0027d also filter out `needs_repair` state as well.(To avoid unintentionally create dupilcate repair task in short time frame).",
+      "revId": "5ca73abf54b34acff95948a3cd6fc10bb99698c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "992737cd_05a0c2f5",
+        "filename": "milo/ui/src/fleet/components/data_table/fleet_toolbar.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-05T23:55:51Z",
+      "side": 1,
+      "message": "Good call, added this. This is something we\u0027d probably want the UI to do even if we weren\u0027t calling Buildbucket, right?",
+      "parentUuid": "51e4c45c_9789643e",
       "revId": "5ca73abf54b34acff95948a3cd6fc10bb99698c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
