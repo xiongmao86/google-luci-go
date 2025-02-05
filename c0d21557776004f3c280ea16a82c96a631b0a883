@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d21ca110_e2b7ab7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-05T23:35:25Z",
+      "side": 1,
+      "message": "note: I\u0027ll refactor this thing away in the next couple of CLs as well. Its not worth the pain",
+      "revId": "c0d21557776004f3c280ea16a82c96a631b0a883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
