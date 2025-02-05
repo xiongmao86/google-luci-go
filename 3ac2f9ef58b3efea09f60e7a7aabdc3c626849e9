@@ -33,6 +33,23 @@
       "message": "Talked offline but we can directly use the Swarming client for now to ship fast.",
       "revId": "3ac2f9ef58b3efea09f60e7a7aabdc3c626849e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32908af8_d8e5f3ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-05T19:08:31Z",
+      "side": 1,
+      "message": "Adding Chan as a possible reviewer for LUCI UI changes who\u0027s in our timezone.",
+      "revId": "3ac2f9ef58b3efea09f60e7a7aabdc3c626849e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
