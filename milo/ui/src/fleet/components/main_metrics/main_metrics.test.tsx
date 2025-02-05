@@ -25,7 +25,6 @@ describe('<MainMetrics />', () => {
         <MainMetrics filter={{}} />
       </FakeContextProvider>,
     );
-    screen.debug();
 
     const total = screen.getByText('Total');
     expect(total).toBeVisible();
