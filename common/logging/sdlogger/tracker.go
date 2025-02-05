@@ -16,6 +16,8 @@ package sdlogger
 
 import (
 	"sync/atomic"
+
+	"go.chromium.org/luci/common/logging"
 )
 
 // SeverityTracker wraps LogEntryWriter and observes severity of messages there.
@@ -29,8 +31,8 @@ type SeverityTracker struct {
 }
 
 // Write is part of LogEntryWriter interface.
-func (s *SeverityTracker) Write(l *LogEntry) {
-	s.Out.Write(l)
+func (s *SeverityTracker) Write(lc *logging.LogContext, l *LogEntry) {
+	s.Out.Write(lc, l)
 
 	var ptr *int32
 	switch l.Severity {
