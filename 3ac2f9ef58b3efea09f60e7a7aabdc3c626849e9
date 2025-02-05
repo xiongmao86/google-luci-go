@@ -132,6 +132,30 @@
       },
       "revId": "3ac2f9ef58b3efea09f60e7a7aabdc3c626849e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa2ca63_afc02be8",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-05T22:52:25Z",
+      "side": 1,
+      "message": "Hi Tiff, I\u0027m expecting a newer patchset, LMK when it\u0027s ready for a second round of review.",
+      "parentUuid": "84a15a6d_486e062c",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "3ac2f9ef58b3efea09f60e7a7aabdc3c626849e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
