@@ -26,7 +26,7 @@ export function useTasksClient(host: string) {
   }
 
   return usePrpcServiceClient({
-    host: SETTINGS.luciAnalysis.host,
+    host,
     ClientImpl: TasksClientImpl,
   });
 }
