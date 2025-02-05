@@ -33,6 +33,24 @@
       "message": "package.json change LGTM.\n\nDo you feel the need to make at least one of the fleet UI dev the owner of the package.json file? Large dependency change should still be discussed but this can speed things up when adding tiny dependency like this.",
       "revId": "5ca73abf54b34acff95948a3cd6fc10bb99698c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af62fa60_588c7405",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-05T22:20:50Z",
+      "side": 1,
+      "message": "Thank you! \n\nIf it\u0027s possible, would it be possible to make myself (zhangtiff@) and piotrgg@ OWNERS of package.json? \n\nThat would definitely help with velocity! If we add the two of us, then our team will have reviewer coverage in both the AMER and EMEA timezones.",
+      "parentUuid": "be5580bf_05380c6e",
+      "revId": "5ca73abf54b34acff95948a3cd6fc10bb99698c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
