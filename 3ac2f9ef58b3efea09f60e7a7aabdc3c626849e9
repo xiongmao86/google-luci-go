@@ -16,6 +16,23 @@
       "message": "An extra layer of abstraction may be better so we have more control over data flows. But if we want to prototype quickly and just ship the Task History page, this also makes sense.",
       "revId": "3ac2f9ef58b3efea09f60e7a7aabdc3c626849e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a9608e_92bec773",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2025-02-05T18:04:06Z",
+      "side": 1,
+      "message": "Talked offline but we can directly use the Swarming client for now to ship fast.",
+      "revId": "3ac2f9ef58b3efea09f60e7a7aabdc3c626849e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
