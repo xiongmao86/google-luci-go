@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "627b8745_6e004167",
+        "filename": "milo/ui/src/swarming/hooks/prpc_clients.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-05T01:47:03Z",
+      "side": 1,
+      "message": "Adding @mdraz to review this change - I think there was a mistake in the existing code because the \"host\" variable was never used.",
+      "revId": "55533fd286b5c53817db52d76ca43060b6ad87ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
