@@ -51,6 +51,108 @@
       "parentUuid": "be5580bf_05380c6e",
       "revId": "5ca73abf54b34acff95948a3cd6fc10bb99698c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2f370a5_f8a245c3",
+        "filename": "milo/ui/src/fleet/components/actions/autorepair/shared.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-02-05T22:38:01Z",
+      "side": 1,
+      "message": "I\u0027d also add current dut_state into this dimension given the state on UI isn\u0027t real time.",
+      "fixSuggestions": [
+        {
+          "fixId": "5fb30f43_54290371",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/actions/autorepair/shared.ts",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "import { DeviceState } from \u0027@/proto/go.chromium.org/luci/fleet/api/models/chromeos/dut.pb\u0027;\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/actions/autorepair/shared.ts",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "  duts: DeviceState[],\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/actions/autorepair/shared.ts",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "  return duts.map((dut) \u003d\u003e {\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/actions/autorepair/shared.ts",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "            value: `${dut.name}`,\n          },\n          {\n            key: \u0027dut_state\u0027,\n            value: `${dut.state}`,\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/actions/autorepair/shared.ts",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "        requestId: `${sessionId}-${dut.name}`,\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/actions/autorepair/shared.ts",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "            value: `${dut.name}`,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5ca73abf54b34acff95948a3cd6fc10bb99698c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51e4c45c_9789643e",
+        "filename": "milo/ui/src/fleet/components/data_table/fleet_toolbar.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-02-05T22:38:01Z",
+      "side": 1,
+      "message": "I\u0027d also filter out `needs_repair` state as well.(To avoid unintentionally create dupilcate repair task in short time frame).",
+      "revId": "5ca73abf54b34acff95948a3cd6fc10bb99698c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
