@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfaa6463_eea5c5fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-05T19:34:19Z",
+      "side": 1,
+      "message": "I noticed that the Results are numbers (e.g. 112), but I think ideally it should be a string?\n\nAlso state 112 is [COMPLETED](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/swarming/proto/api_v2/swarming.proto;l\u003d927;drc\u003d9f62cdfdd63c62717f994bfca41908f334d2ec43). I think you may want to also check the `failure` field to show a `SUCCESS` or `FAILURE` state to the tasks?",
+      "revId": "3ac2f9ef58b3efea09f60e7a7aabdc3c626849e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cc31acc8_0ff46a0a",
@@ -48,6 +65,29 @@
       "writtenOn": "2025-02-05T19:08:31Z",
       "side": 1,
       "message": "Adding Chan as a possible reviewer for LUCI UI changes who\u0027s in our timezone.",
+      "revId": "3ac2f9ef58b3efea09f60e7a7aabdc3c626849e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f8eb668_bcfd92e8",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-05T19:34:19Z",
+      "side": 1,
+      "message": "Is this needed?",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 17
+      },
       "revId": "3ac2f9ef58b3efea09f60e7a7aabdc3c626849e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
