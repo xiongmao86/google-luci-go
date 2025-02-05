@@ -180,6 +180,30 @@
       },
       "revId": "3ac2f9ef58b3efea09f60e7a7aabdc3c626849e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6051d59a_a730761e",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-05T23:13:56Z",
+      "side": 1,
+      "message": "\u003e I also added support for locally specifying allowed Swarming hosts in my most recent change because this was blocking local testing for this change.\n\nFYI I\u0027m not familiar with milo code base, so even though adding this setting LGTM I\u0027d defer to @mdraz@google.com to approve it.",
+      "parentUuid": "bf35d5a5_a60f6549",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "3ac2f9ef58b3efea09f60e7a7aabdc3c626849e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51b53079_11891dbf",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-05T23:13:56Z",
+      "side": 1,
+      "message": "I think you should use a combination of `t.state` and `t.failure`. Otherwise all PENDING / RUNNING tasks would be \"Failure\" on the UI.\n\nFWIW, [here](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/luci/appengine/swarming/ui2/modules/task-page/task-page-helpers.js;l\u003d100;drc\u003d6c1b10b83a339300fc10d5f5e08a56f1c48b3d3e) is how state is computed in Swarming UI ([example](https://screenshot.googleplex.com/9Pb6ZouSR8bZscH))",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "5b6e84eaab4eb0385bff612ffb1f7533e88d208e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
