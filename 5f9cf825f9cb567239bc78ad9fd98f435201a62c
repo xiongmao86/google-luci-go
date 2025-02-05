@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "960d63c1_7e3329ff",
+        "filename": "common/logging/errlogger/errlogger.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-05T00:09:47Z",
+      "side": 1,
+      "message": "Do we want to pass in the file location here, optionally? Without it, that part of the API is completely hidden.",
+      "revId": "5f9cf825f9cb567239bc78ad9fd98f435201a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b389a849_ece5ac2d",
+        "filename": "common/logging/errlogger/errlogger.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-05T00:09:47Z",
+      "side": 1,
+      "message": "Ideally we should surface upload errors in SOME way. Otherwise, how will we know that they are happening?",
+      "range": {
+        "startLine": 73,
+        "startChar": 23,
+        "endLine": 73,
+        "endChar": 48
+      },
+      "revId": "5f9cf825f9cb567239bc78ad9fd98f435201a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edd0bfa4_7e772351",
+        "filename": "common/logging/errlogger/sink.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-05T00:09:47Z",
+      "side": 1,
+      "message": "Consider adding an `ok` field or something to poison defaultly-created instances of type.",
+      "revId": "5f9cf825f9cb567239bc78ad9fd98f435201a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fabdb127_d1efdbda",
+        "filename": "common/logging/errlogger/sink.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-05T00:09:47Z",
+      "side": 1,
+      "message": "Why this and not just a pointer to a WaitGroup? You can block on a WaitGroup becoming the zero the same as selecting on a channel.",
+      "revId": "5f9cf825f9cb567239bc78ad9fd98f435201a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb8fb65_e987fd68",
+        "filename": "common/logging/errlogger/sink.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-05T00:09:47Z",
+      "side": 1,
+      "message": "I like it. This is better than writing with a timeout.",
+      "revId": "5f9cf825f9cb567239bc78ad9fd98f435201a62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
