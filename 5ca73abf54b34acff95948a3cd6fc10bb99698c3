@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f8a053_fd49b8e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-05T19:00:20Z",
+      "side": 1,
+      "message": "Adding xianuowang@ as well to explicitly LGTM that it\u0027s okay for us to land (and by extension launch this change) with the assumption that we won\u0027t allow running manual repair on Ready devices.",
+      "revId": "5ca73abf54b34acff95948a3cd6fc10bb99698c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
