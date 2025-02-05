@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c39bb165_6edd4234",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-05T11:33:12Z",
+      "side": 1,
+      "message": "Can we add this line to the `beforeEach` function instead?",
+      "revId": "f913eb1646ac540a2361f661ceea7118d6872b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f5ea044_69ab98da",
         "filename": "milo/ui/src/fleet/components/multi_select_filter/options_menu.tsx",
         "patchSetId": 1
@@ -66,6 +83,23 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "1f5ea044_69ab98da",
+      "revId": "f913eb1646ac540a2361f661ceea7118d6872b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d8d59d0_f6c8b03f",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/options_menu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-05T11:33:12Z",
+      "side": 1,
+      "message": "Because now the width is not exact it might be good to add `text-overflow: \u0027elipsis\u0027`",
       "revId": "f913eb1646ac540a2361f661ceea7118d6872b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
