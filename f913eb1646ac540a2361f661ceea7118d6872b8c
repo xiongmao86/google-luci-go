@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38fffe79_81fcf5ce",
+        "filename": "milo/ui/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-05T12:27:30Z",
+      "side": 1,
+      "message": "@weiweilin@google.com thank you for pointing this out, I wasn\u0027t aware of that. I took a look at it and tried to implement it with Virtuoso. It is much simpler to get it to work, as you don\u0027t need all this div trickery, but one problem is that it doesn\u0027t allow for height based on content, it needs a fixed height. And in our use case I don\u0027t think it\u0027s good for us.\n\nMaybe we would be fine with keeping both of them? With Virtuoso being the simple out of the box implementation and react-virtual being the more flexible option?",
+      "parentUuid": "feaf40ab_24a7e7e2",
+      "revId": "f913eb1646ac540a2361f661ceea7118d6872b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c39bb165_6edd4234",
         "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.test.tsx",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2025-02-05T11:33:12Z",
       "side": 1,
       "message": "Can we add this line to the `beforeEach` function instead?",
+      "revId": "f913eb1646ac540a2361f661ceea7118d6872b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0d1853_4e71abdb",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-05T12:27:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c39bb165_6edd4234",
       "revId": "f913eb1646ac540a2361f661ceea7118d6872b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -100,6 +136,24 @@
       "writtenOn": "2025-02-05T11:33:12Z",
       "side": 1,
       "message": "Because now the width is not exact it might be good to add `text-overflow: \u0027elipsis\u0027`",
+      "revId": "f913eb1646ac540a2361f661ceea7118d6872b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c7bd9bf_c043004e",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/options_menu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-05T12:27:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d8d59d0_f6c8b03f",
       "revId": "f913eb1646ac540a2361f661ceea7118d6872b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
