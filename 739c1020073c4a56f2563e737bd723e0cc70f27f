@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "943c9c41_89c28ada",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-05T22:15:51Z",
+      "side": 1,
+      "message": "I have not used react virtual myself but LGTM on the surface level.",
+      "revId": "739c1020073c4a56f2563e737bd723e0cc70f27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48370f50_8f8950c6",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/options_menu.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-05T22:15:51Z",
+      "side": 1,
+      "message": "nit: 2025",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "739c1020073c4a56f2563e737bd723e0cc70f27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "804ce51f_1b94cf91",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/options_menu.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-05T22:15:51Z",
+      "side": 1,
+      "message": "remove?\n\nSame below",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 36
+      },
+      "revId": "739c1020073c4a56f2563e737bd723e0cc70f27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b094f3cd_48fb8223",
+        "filename": "milo/ui/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-05T22:15:51Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "38fffe79_81fcf5ce",
+      "revId": "f913eb1646ac540a2361f661ceea7118d6872b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c39bb165_6edd4234",
