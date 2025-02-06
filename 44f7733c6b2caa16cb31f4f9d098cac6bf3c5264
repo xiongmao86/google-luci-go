@@ -39,6 +39,30 @@
       },
       "revId": "44f7733c6b2caa16cb31f4f9d098cac6bf3c5264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7bcee71_202ef76d",
+        "filename": "swarming/server/tasks/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-06T19:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "489cf46c_b3035da4",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "44f7733c6b2caa16cb31f4f9d098cac6bf3c5264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
