@@ -39,6 +39,30 @@
       },
       "revId": "4a19401bb121fff4e77408a11ff363b5a8af3627",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3a6b411_131e7514",
+        "filename": "buildbucket/proto/backend.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-06T01:03:17Z",
+      "side": 1,
+      "message": "Current running taskbackends are Swarming, Skia task-scheduler and bb-taskbackendlite.\n\nFrom what I read in [task-scheduler code](http://shortn/_TeGM0tn8Jn), I don\u0027t think it uses caches (but @borenet@google.com JFYI). Same for bb-taskbackendlite.",
+      "parentUuid": "418c8b0f_95ebdd80",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "4a19401bb121fff4e77408a11ff363b5a8af3627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
