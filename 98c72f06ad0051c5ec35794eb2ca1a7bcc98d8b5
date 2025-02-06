@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dd66e54_54f71e48",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-06T03:41:20Z",
+      "side": 1,
+      "message": "You will need to switch any uses of the `authdb.Server` to use this `NewServer` function instead. Namely the `frontend/main.go` file I believe.",
+      "revId": "98c72f06ad0051c5ec35794eb2ca1a7bcc98d8b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb5209f_ea62655e",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-06T03:41:20Z",
+      "side": 1,
+      "message": "You should also add a `WarmUp` function to be called on server startup. Similar to the groups server.",
+      "revId": "98c72f06ad0051c5ec35794eb2ca1a7bcc98d8b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfde40cc_9f443185",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-06T03:41:20Z",
+      "side": 1,
+      "message": "You can be more defensive here and check that the `Principal` in the request isn\u0027t `nil` first.",
+      "fixSuggestions": [
+        {
+          "fixId": "a3a4b369_436cb886",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/impl/servers/authdb/server.go",
+              "range": {
+                "startLine": 249,
+                "startChar": 0,
+                "endLine": 249,
+                "endChar": 0
+              },
+              "replacement": "\tif request.Principal \u003d\u003d nil {\n\t\treturn nil, status.Error(codes.InvalidArgument, \"principal is required\")\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "98c72f06ad0051c5ec35794eb2ca1a7bcc98d8b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88e0079e_9d679271",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-06T03:41:20Z",
+      "side": 1,
+      "message": "This should return an `InvalidArgument` - the principal kind is not recognized.",
+      "revId": "98c72f06ad0051c5ec35794eb2ca1a7bcc98d8b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
