@@ -22,6 +22,30 @@
       },
       "revId": "5b6e84eaab4eb0385bff612ffb1f7533e88d208e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48626f99_66c6fad3",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-06T00:09:40Z",
+      "side": 1,
+      "message": "Thank you for the info! I updated this to be more like what Swarming does: https://screenshot.googleplex.com/4XucoyV8end2AaX",
+      "parentUuid": "51b53079_11891dbf",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "5b6e84eaab4eb0385bff612ffb1f7533e88d208e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
