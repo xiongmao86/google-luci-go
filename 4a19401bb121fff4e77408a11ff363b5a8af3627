@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "4a19401bb121fff4e77408a11ff363b5a8af3627",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "418c8b0f_95ebdd80",
+        "filename": "buildbucket/proto/backend.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-06T00:48:44Z",
+      "side": 1,
+      "message": "Is anything other than Swarming implementing this interface? They may need a change too.",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "4a19401bb121fff4e77408a11ff363b5a8af3627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
