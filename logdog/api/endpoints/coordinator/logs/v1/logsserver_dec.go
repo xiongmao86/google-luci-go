@@ -73,3 +73,4 @@ func (s *DecoratedLogs) Query(ctx context.Context, req *QueryRequest) (rsp *Quer
 	}
 	return
 }
+?
