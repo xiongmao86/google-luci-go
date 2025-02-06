@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5025951a_cc924502",
+        "filename": "milo/ui/src/fleet/layouts/sidebar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-06T17:33:09Z",
+      "side": 1,
+      "message": "I think the `display: flex` is set on one of the `ListItem...` container since it\u0027s actually applied looking at the browser console. However, I agree we don\u0027t need it.",
+      "parentUuid": "d0db32f9_e59b66df",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 45
+      },
+      "revId": "f4890aa54c6f4f8476a685033a1a9342fb30dec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "477f039b_0ab217ce",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-06T14:40:01Z",
       "side": 1,
       "message": "In general try to use colors from `import { colors } from \u0027@/fleet/theme/colors\u0027;`, they are the ones specified by the Androind T\u0026D design system",
+      "range": {
+        "startLine": 122,
+        "startChar": 50,
+        "endLine": 122,
+        "endChar": 73
+      },
+      "revId": "f4890aa54c6f4f8476a685033a1a9342fb30dec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df04e6fc_4a422144",
+        "filename": "milo/ui/src/fleet/layouts/sidebar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-06T17:33:09Z",
+      "side": 1,
+      "message": "Sounds good, updated.",
+      "parentUuid": "477f039b_0ab217ce",
       "range": {
         "startLine": 122,
         "startChar": 50,
