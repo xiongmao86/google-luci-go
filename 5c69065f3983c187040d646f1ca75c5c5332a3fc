@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "896b30c9_8f203b67",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-06T00:27:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d66fa7f_35b9e112",
+      "revId": "5c69065f3983c187040d646f1ca75c5c5332a3fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2358b1b2_f740a600",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-05T05:48:11Z",
       "side": 1,
       "message": "Please handle the case where the principal is not in the map.\n\n```\nperms, ok :\u003d permissionsMap[\u003cprincipal\u003e]\nif !ok {\n  // The principal was not in the map.\n  ...\n}\n\n```",
+      "revId": "5c69065f3983c187040d646f1ca75c5c5332a3fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c9b2496_f50245b0",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-06T00:27:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2358b1b2_f740a600",
       "revId": "5c69065f3983c187040d646f1ca75c5c5332a3fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
