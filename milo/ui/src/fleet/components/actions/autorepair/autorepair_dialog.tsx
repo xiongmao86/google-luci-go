@@ -21,6 +21,8 @@ import {
 } from '@mui/material';
 import { ReactElement } from 'react';
 
+import CodeSnippet from '../../code_snippet/code_snippet';
+
 import { generateBuildUrl, BuildIdentifier, SWARMING_SERVER } from './shared';
 
 export interface SessionInfo {
@@ -100,10 +102,10 @@ export default function AutorepairDialog({
               {dutNames?.map((dutName) => getDeviceDetailListItem(dutName))}
             </ul>
             <p>Equivalent shivas command:</p>
-            {/* TODO: Prettify terminal commands display. */}
-            <p style={{ fontFamily: 'monospace' }}>
-              $ shivas repair {dutNames.join(' ')}
-            </p>
+            <CodeSnippet
+              displayText={'$ shivas repair ' + dutNames.join(' ')}
+              copyText={'shivas repair ' + dutNames.join(' ')}
+            />
           </>
         )}
       </DialogContent>
