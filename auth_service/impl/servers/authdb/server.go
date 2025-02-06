@@ -277,6 +277,7 @@ func (srv *Server) GetPrincipalPermissions(ctx context.Context, request *rpcpb.G
 	}
 
 	return &rpcpb.PrincipalPermissions{
+		Name:             principal,
 		RealmPermissions: perms,
 	}, nil
 }
