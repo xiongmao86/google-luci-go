@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e182698_f15b42ba",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-06T02:12:40Z",
+      "side": 1,
+      "message": "As discussed offline, the permissions map won\u0027t be accurate for users and globs. We need to take into account group memberships. Maybe have these other types as unsupported for now. The work to handle users \u0026 globs can be done in a new tracking bug.",
+      "revId": "489a10c8a7b6a306efc8fbedca6ab48e70ceb529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
