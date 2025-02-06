@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a833317_be33f612",
+        "filename": "milo/ui/src/fleet/components/actions/autorepair/autorepair_dialog.test.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-06T14:20:00Z",
+      "side": 1,
+      "message": "Nit: You can use not.toBeInTheDocument\n\n\n```suggestion\n    expect(screen.queryByRole(\u0027button\u0027, { name: \u0027Confirm\u0027 })).not.toBeInTheDocument();\n```",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 74
+      },
+      "revId": "1f170300bccb2a39fe88ca084c2b7351873beca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a8d8711_8d4b58fc",
+        "filename": "milo/ui/src/fleet/components/actions/autorepair/autorepair_dialog.test.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-06T14:20:00Z",
+      "side": 1,
+      "message": "Nit:\n```suggestion\n    expect(screen.queryByRole(\u0027button\u0027, { name: \u0027Confirm\u0027 })).toBeInTheDocument();\n```",
+      "range": {
+        "startLine": 147,
+        "startChar": 62,
+        "endLine": 147,
+        "endChar": 72
+      },
+      "revId": "1f170300bccb2a39fe88ca084c2b7351873beca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d22b70_9846a517",
+        "filename": "milo/ui/src/fleet/components/actions/autorepair/autorepair_dialog.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-06T14:20:00Z",
+      "side": 1,
+      "message": "Nit: no need to specify the return type in this case\n```suggestion\nfunction getDeviceDetailListItem(dutName: string) {\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 51,
+        "endLine": 44,
+        "endChar": 63
+      },
+      "revId": "1f170300bccb2a39fe88ca084c2b7351873beca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83540c1c_cc6fcc25",
+        "filename": "milo/ui/src/fleet/components/data_table/fleet_toolbar.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-06T14:20:00Z",
+      "side": 1,
+      "message": "I would move this inside the `RunAutorepair` component since it\u0027s logic specific to the autorepair",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "1f170300bccb2a39fe88ca084c2b7351873beca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
