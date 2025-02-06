@@ -29,9 +29,13 @@ import {
 
 interface RunAutorepairProps {
   selectedDuts: DutNameAndState[];
+  invalidDuts: DutNameAndState[];
 }
 
-export function RunAutorepair({ selectedDuts }: RunAutorepairProps) {
+export function RunAutorepair({
+  selectedDuts,
+  invalidDuts,
+}: RunAutorepairProps) {
   const bbClient = useBuildsClient();
   const [open, setOpen] = useState<boolean>(false);
   const [sessionInfo, setSessionInfo] = useState<SessionInfo>({});
@@ -43,6 +47,7 @@ export function RunAutorepair({ selectedDuts }: RunAutorepairProps) {
     setSessionInfo({
       sessionId,
       dutNames: selectedDuts.map((d) => d.name),
+      invalidDutNames: invalidDuts.map((d) => d.name),
     });
     setOpen(true);
 
