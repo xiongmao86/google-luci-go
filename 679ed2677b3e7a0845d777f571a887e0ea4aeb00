@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80dbb8b_c49afb70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-06T15:17:35Z",
+      "side": 1,
+      "message": "LGTM with a suggestion to add tests - this looks great!! Thank you for making this improvement 😄",
+      "revId": "679ed2677b3e7a0845d777f571a887e0ea4aeb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd117c22_0a29d8e1",
+        "filename": "milo/ui/src/fleet/components/code_snippet/code_snippet.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-06T15:17:35Z",
+      "side": 1,
+      "message": "Could we add tests for this new component?\n\nThis seems like it will be a very useful component that we end up using a lot, so it will be helpful to make sure it doesn\u0027t break accidentally 😄",
+      "revId": "679ed2677b3e7a0845d777f571a887e0ea4aeb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
