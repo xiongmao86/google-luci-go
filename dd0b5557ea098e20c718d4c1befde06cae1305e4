@@ -16,6 +16,24 @@
       "message": "Seems a bit silly to have an empty test file. Could you add a test that confirms the group name appears in the tab?",
       "revId": "dd0b5557ea098e20c718d4c1befde06cae1305e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c586930_5b030e4f",
+        "filename": "milo/ui/src/authdb/components/group_permissions.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-06T04:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "643e5e47_f32683dd",
+      "revId": "dd0b5557ea098e20c718d4c1befde06cae1305e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
