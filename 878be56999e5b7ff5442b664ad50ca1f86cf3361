@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e88b3794_0e61430f",
+        "filename": "common/testing/env/localonly.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-06T21:51:21Z",
+      "side": 1,
+      "message": "works for me.",
+      "parentUuid": "dd96f3a1_e3540ff7",
+      "revId": "878be56999e5b7ff5442b664ad50ca1f86cf3361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e571331_ec9d97a2",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-06T21:23:56Z",
       "side": 1,
       "message": "else {\n  t.Logf(\"test is marked local-only due to %s\", bug)\n}",
+      "revId": "878be56999e5b7ff5442b664ad50ca1f86cf3361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d19cfc_892bfcc5",
+        "filename": "common/testing/env/localonly.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-06T21:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e571331_ec9d97a2",
       "revId": "878be56999e5b7ff5442b664ad50ca1f86cf3361",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
