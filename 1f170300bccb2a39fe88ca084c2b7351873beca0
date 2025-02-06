@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd807c2d_dfdf51bf",
+        "filename": "milo/ui/src/fleet/components/actions/autorepair/autorepair_dialog.test.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-02-06T19:12:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a833317_be33f612",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 74
+      },
+      "revId": "1f170300bccb2a39fe88ca084c2b7351873beca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a8d8711_8d4b58fc",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-06T14:20:00Z",
       "side": 1,
       "message": "Nit:\n```suggestion\n    expect(screen.queryByRole(\u0027button\u0027, { name: \u0027Confirm\u0027 })).toBeInTheDocument();\n```",
+      "range": {
+        "startLine": 147,
+        "startChar": 62,
+        "endLine": 147,
+        "endChar": 72
+      },
+      "revId": "1f170300bccb2a39fe88ca084c2b7351873beca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1f31e84_0b52a3e8",
+        "filename": "milo/ui/src/fleet/components/actions/autorepair/autorepair_dialog.test.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-02-06T19:12:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a8d8711_8d4b58fc",
       "range": {
         "startLine": 147,
         "startChar": 62,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a167174_280eb78e",
+        "filename": "milo/ui/src/fleet/components/actions/autorepair/autorepair_dialog.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-02-06T19:12:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38d22b70_9846a517",
+      "range": {
+        "startLine": 44,
+        "startChar": 51,
+        "endLine": 44,
+        "endChar": 63
+      },
+      "revId": "1f170300bccb2a39fe88ca084c2b7351873beca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "accd68e5_a1c28721",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-02-06T15:15:25Z",
       "side": 1,
       "message": "Nit: We might want to move our set of states we\u0027re filtering out into a shard constants with the code above to make sure that we change all uses of this list if we need ot tweak it in the future.",
+      "range": {
+        "startLine": 53,
+        "startChar": 22,
+        "endLine": 53,
+        "endChar": 45
+      },
+      "revId": "1f170300bccb2a39fe88ca084c2b7351873beca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "238df79f_69f64ee4",
+        "filename": "milo/ui/src/fleet/components/data_table/fleet_toolbar.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-02-06T19:12:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "accd68e5_a1c28721",
       "range": {
         "startLine": 53,
         "startChar": 22,
@@ -147,6 +243,30 @@
       "side": 1,
       "message": "I had initially kept this logic outside of \u003cRunAutorepair\u003e was because the intent was to give autorepair the minimal amount of information needed to do it\u0027s job, and we initially didn\u0027t plan on passing dutState into \u003cRunAutorepair\u003e (but then there were new requirements to add this) \n\nNow that \u003cRunAutorepair /\u003e needs to get the state for each Dut for other reasons, it seems reasonable to move filtering logic into that component, especially as the needs get more complex.",
       "parentUuid": "83540c1c_cc6fcc25",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "1f170300bccb2a39fe88ca084c2b7351873beca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f663e83_c0b7342c",
+        "filename": "milo/ui/src/fleet/components/data_table/fleet_toolbar.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-02-06T19:12:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93e409b6_a5521bfb",
       "range": {
         "startLine": 40,
         "startChar": 0,
