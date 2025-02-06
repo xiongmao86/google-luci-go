@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51c0adf7_320148a9",
+        "filename": "auth_service/api/rpcpb/authdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-06T05:28:41Z",
+      "side": 1,
+      "message": "The field number should not be changed. See https://engdoc.corp.google.com/eng/doc/devguide/proto/programming-guides/proto3.md?cl\u003dhead#assigning\n\nYou can just add `name` as the second field.",
+      "fixSuggestions": [
+        {
+          "fixId": "85e4d8af_6ebc3f42",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/api/rpcpb/authdb.proto",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "  repeated RealmPermissions realmPermissions \u003d 1;\n  string name \u003d 2;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "889e759649e4b9bc966657e208cb12e7be395305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
