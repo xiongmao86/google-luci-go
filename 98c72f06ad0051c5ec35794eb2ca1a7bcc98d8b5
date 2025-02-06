@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a85d5f92_cb294c02",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-06T03:57:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dd66e54_54f71e48",
+      "revId": "98c72f06ad0051c5ec35794eb2ca1a7bcc98d8b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccb5209f_ea62655e",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-06T03:41:20Z",
       "side": 1,
       "message": "You should also add a `WarmUp` function to be called on server startup. Similar to the groups server.",
+      "revId": "98c72f06ad0051c5ec35794eb2ca1a7bcc98d8b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc3cc811_73858a22",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-06T03:57:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccb5209f_ea62655e",
       "revId": "98c72f06ad0051c5ec35794eb2ca1a7bcc98d8b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -70,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c023d4ff_05a2e041",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-06T03:57:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfde40cc_9f443185",
+      "revId": "98c72f06ad0051c5ec35794eb2ca1a7bcc98d8b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88e0079e_9d679271",
@@ -83,6 +137,24 @@
       "writtenOn": "2025-02-06T03:41:20Z",
       "side": 1,
       "message": "This should return an `InvalidArgument` - the principal kind is not recognized.",
+      "revId": "98c72f06ad0051c5ec35794eb2ca1a7bcc98d8b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0689a258_bd1e81ee",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-06T03:57:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88e0079e_9d679271",
       "revId": "98c72f06ad0051c5ec35794eb2ca1a7bcc98d8b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
