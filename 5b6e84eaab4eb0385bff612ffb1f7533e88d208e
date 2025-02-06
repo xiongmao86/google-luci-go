@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dd73288_956a2ccb",
+        "filename": "milo/ui/.env.development",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-06T05:32:50Z",
+      "side": 1,
+      "message": "I\u0027m not really sure I understand what\u0027s being meant by this comment - I\u0027m only making this change to work within the Swarming host check that\u0027s being done by existing Milo UI code - that code is also JS, so it could also easily be changed on the client. \n\nI kind of assumed this allowed host concept wasn\u0027t really meant to be a meaningful blocker but more of a guardrail to prevent people from mistyping Swarming host names or something.",
+      "parentUuid": "505d8882_dbcda7a8",
+      "revId": "5b6e84eaab4eb0385bff612ffb1f7533e88d208e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e9c5e0f_9a33cb7e",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-06T05:24:32Z",
       "side": 1,
       "message": "if a value is always provided from the env, you probably don\u0027t need this default value. It will make it easier to debug where the host is defined.",
+      "revId": "5b6e84eaab4eb0385bff612ffb1f7533e88d208e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67aaed16_bda9d7ac",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-06T05:32:50Z",
+      "side": 1,
+      "message": "Providing the value from the environment doesn\u0027t make sense for our case unless we refactor how Milo handles Swarming hosts becuase we are intending to use a different swarming host than the one that Milo configures by default.",
+      "parentUuid": "9e9c5e0f_9a33cb7e",
       "revId": "5b6e84eaab4eb0385bff612ffb1f7533e88d208e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

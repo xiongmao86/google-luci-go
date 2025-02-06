@@ -33,6 +33,24 @@
       "message": "why did we remove this one in particular?",
       "revId": "b1822009adf6176e50ca02b26e3cb10da90f4164",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a53d8724_5d6f871c",
+        "filename": "milo/ui/src/swarming/hooks/prpc_clients.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-06T05:32:50Z",
+      "side": 1,
+      "message": "The code as it was written before didn\u0027t seem to be working as expected. ie: the `host` argument being passed into the function wasn\u0027t used anywhere except for a check that disallowed it. \n\nI assumed that was not the intent behind how this code was written. Prior to this code change, the only other usage of this function is here: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/swarming/pages/swarming_build_page.tsx;l\u003d38?q\u003duseTasksClient",
+      "parentUuid": "b7ddd04b_5f36c0be",
+      "revId": "b1822009adf6176e50ca02b26e3cb10da90f4164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
