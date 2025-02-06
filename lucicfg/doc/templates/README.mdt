@@ -59,6 +59,10 @@
 {{ $proto := Symbol "@stdlib//proto_doc.star" "proto" }}
 {{ $buildbucket := Symbol "@stdlib//builtins.star" "buildbucket" }}
 
+{{ $pkg := Symbol "@pkg//pkg.star" "" }}
+{{ $pkg_source := Symbol "@pkg//pkg.star" "source" }}
+{{ $pkg_options := Symbol "@pkg//pkg.star" "options" }}
+
 {{/*
   Some symbols referenced from the non-generated portion of the doc below.
 */}}
@@ -215,6 +219,18 @@ order and must not have side effects.
 On the other hand, modules executed via {{$exec_ref}} are guaranteed to be
 processed sequentially, and only once. Thus 'exec'-ed scripts essentially form
 a tree, traversed exactly once in the depth first order.
+
+### (Experimental) LUCICFG_PACKAGE {#lucicfg-package}
+{{/*
+  TODO(fancl): updates pkg documents.
+*/}}
+
+{{template "gen-funcs-doc" $pkg}}
+{{template "gen-funcs-doc" $pkg_source}}
+{{template "gen-funcs-doc" $pkg_options}}
+
+
+
 
 ### Rules, state representation
 
