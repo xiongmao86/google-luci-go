@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51db9c95_941e09ef",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-06T04:14:53Z",
+      "side": 1,
+      "message": "I would move this to after the request input has been validated.",
+      "revId": "0c7765de5e8c00f31bfaac267499b41d255a5a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
