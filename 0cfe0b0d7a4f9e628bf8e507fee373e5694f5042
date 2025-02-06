@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd892897_86bd4741",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-06T04:48:05Z",
+      "side": 1,
+      "message": "LGTM. Maybe we should add the principal in the response? Can do in another CL.",
+      "revId": "0cfe0b0d7a4f9e628bf8e507fee373e5694f5042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
