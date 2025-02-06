@@ -16,6 +16,23 @@
       "message": "Going ahead and landing this CL just to unblock followup work, but please feel free to give any post submit feedback or make any changes as needed, mdraz@.",
       "revId": "b1822009adf6176e50ca02b26e3cb10da90f4164",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ddd04b_5f36c0be",
+        "filename": "milo/ui/src/swarming/hooks/prpc_clients.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-06T05:24:32Z",
+      "side": 1,
+      "message": "why did we remove this one in particular?",
+      "revId": "b1822009adf6176e50ca02b26e3cb10da90f4164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

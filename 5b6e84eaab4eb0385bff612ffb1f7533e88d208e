@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "505d8882_dbcda7a8",
+        "filename": "milo/ui/.env.development",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-06T05:24:32Z",
+      "side": 1,
+      "message": "is this meant to do any control? as this will eventually be compiled into the JS file, it can easily be changed.",
+      "revId": "5b6e84eaab4eb0385bff612ffb1f7533e88d208e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e9c5e0f_9a33cb7e",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-06T05:24:32Z",
+      "side": 1,
+      "message": "if a value is always provided from the env, you probably don\u0027t need this default value. It will make it easier to debug where the host is defined.",
+      "revId": "5b6e84eaab4eb0385bff612ffb1f7533e88d208e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51b53079_11891dbf",
         "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
         "patchSetId": 4
