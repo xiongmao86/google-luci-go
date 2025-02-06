@@ -64,7 +64,8 @@ message GetPrincipalPermissionsRequest {
 
 // PrincipalPermissions specifies a list of realm permissions for a single principal.
 message PrincipalPermissions {
-  repeated RealmPermissions realmPermissions = 1;
+  string name = 1;
+  repeated RealmPermissions realmPermissions = 2;
 }
 
 // RealmPermissions specifies a realm name and the permissions a principal has in it.
