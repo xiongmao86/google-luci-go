@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75f4008e_55a18960",
+        "filename": "milo/ui/src/authdb/components/group_permissions.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-06T04:20:02Z",
+      "side": 1,
+      "message": "You can add the `authdb.proto` to `ui/scripts/gen_proto.sh` and generate the `authdb.pb.ts` to get this type.",
+      "revId": "01cb9b39bf39a7f35cb25e4f9b55cb86b348cce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
