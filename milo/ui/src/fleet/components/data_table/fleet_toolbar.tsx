@@ -43,13 +43,23 @@ export function FleetToolbar({
   // scheduling too many autorepair jobs in a short-time.
   const validAutorepairDuts = selectedRows
     .filter(
-      (row) => row.dut_state !== 'ready' && row.dut_state !== 'needs_repair',
+      (row) => ['ready', 'needs_repair'].includes(row.dut_state) === false,
     )
     .map((row) => ({ name: `${row.dut_name}`, state: row.dut_state }));
+
+  // User may select invalid DUTs for autorepair
+  // and should be warned that autorepair won't be executed for them.
+  const invalidAutorepairDuts = selectedRows
+    .filter((row) => ['ready', 'needs_repair'].includes(row.dut_state) === true)
+    .map((row) => ({ name: `${row.dut_name}`, state: row.dut_state }));
+
   return (
     <GridToolbarContainer>
       {selectedRows.length ? (
-        <RunAutorepair selectedDuts={validAutorepairDuts} />
+        <RunAutorepair
+          selectedDuts={validAutorepairDuts}
+          invalidDuts={invalidAutorepairDuts}
+        />
       ) : (
         <></>
       )}
