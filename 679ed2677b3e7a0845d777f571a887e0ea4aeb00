@@ -33,6 +33,24 @@
       "message": "Could we add tests for this new component?\n\nThis seems like it will be a very useful component that we end up using a lot, so it will be helpful to make sure it doesn\u0027t break accidentally 😄",
       "revId": "679ed2677b3e7a0845d777f571a887e0ea4aeb00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "509489c5_852f703f",
+        "filename": "milo/ui/src/fleet/components/code_snippet/code_snippet.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-02-07T14:22:37Z",
+      "side": 1,
+      "message": "Added tests for CodeSnippet component.",
+      "parentUuid": "cd117c22_0a29d8e1",
+      "revId": "679ed2677b3e7a0845d777f571a887e0ea4aeb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
