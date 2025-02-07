@@ -25,7 +25,7 @@ import (
 
 // findReuseInBackend finds reusable Tryjobs by querying the backend (e.g.
 // Buildbucket).
-func (w *worker) findReuseInBackend(ctx context.Context, definitions []*tryjob.Definition) (map[*tryjob.Definition]*tryjob.Tryjob, error) {
+func (w *worker) findReuseInBackend(ctx context.Context, reuseKey string, definitions []*tryjob.Definition) (map[*tryjob.Definition]*tryjob.Tryjob, error) {
 	candidates := make(map[*tryjob.Definition]*tryjob.Tryjob, len(definitions))
 	cutOffTime := clock.Now(ctx).Add(-staleTryjobAge)
 	err := w.backend.Search(ctx, w.cls, definitions, w.run.ID.LUCIProject(), func(tj *tryjob.Tryjob) bool {
@@ -60,7 +60,7 @@ func (w *worker) findReuseInBackend(ctx context.Context, definitions []*tryjob.D
 	ret := make(map[*tryjob.Definition]*tryjob.Tryjob)
 	for def, candidate := range candidates {
 		tj, err := w.mutator.Upsert(ctx, candidate.ExternalID, func(tj *tryjob.Tryjob) error {
-			tj.ReuseKey = w.reuseKey
+			tj.ReuseKey = reuseKey
 			tj.CLPatchsets = w.clPatchsets
 			tj.Definition = def
 			tj.ExternalID = candidate.ExternalID
