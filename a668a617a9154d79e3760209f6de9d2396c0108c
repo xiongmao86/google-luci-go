@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "815e8413_96b5ff58",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-07T00:39:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61eaf731_234ee622",
+      "range": {
+        "startLine": 263,
+        "startChar": 37,
+        "endLine": 263,
+        "endChar": 51
+      },
+      "revId": "a668a617a9154d79e3760209f6de9d2396c0108c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae1c8664_c6d06c13",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-06T21:17:14Z",
       "side": 1,
       "message": "how does this show up in the RPC response? This should be FailedPrecondition probably or something like that, not Internal.",
+      "range": {
+        "startLine": 171,
+        "startChar": 16,
+        "endLine": 171,
+        "endChar": 68
+      },
+      "revId": "a668a617a9154d79e3760209f6de9d2396c0108c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94bdfb92_26cb5b35",
+        "filename": "swarming/server/tasks/create.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-07T00:39:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae1c8664_c6d06c13",
       "range": {
         "startLine": 171,
         "startChar": 16,
