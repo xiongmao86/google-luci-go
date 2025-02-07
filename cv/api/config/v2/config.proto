@@ -750,6 +750,13 @@ message Verifiers {
       }
       // skip this builder if any footer in the commit message matches.
       repeated SkipFooter skip_footers = 17;
+
+      // disable reuse of previous tryjobs if any footer in the commit message
+      // matching one of these keys is added, removed, or has its value changed.
+      //
+      // The provided footers MUST be normalized (dash-case with first letter of
+      // each segment being uppercase. e.g. Bypass-Spell-Checker).
+      repeated string disable_reuse_footers = 18;
     }
 
     message EquivalentBuilder {
