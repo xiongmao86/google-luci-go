@@ -16,6 +16,24 @@
       "message": "It would be good to add a comment explaining what the field is, and an example.",
       "revId": "573f649ffc033950023688be20badb003fca9cad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd06f554_739f9814",
+        "filename": "auth_service/api/rpcpb/authdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-07T04:49:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d724fd44_e1a1fb4f",
+      "revId": "573f649ffc033950023688be20badb003fca9cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
