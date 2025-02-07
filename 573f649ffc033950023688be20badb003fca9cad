@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d724fd44_e1a1fb4f",
+        "filename": "auth_service/api/rpcpb/authdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-07T03:34:25Z",
+      "side": 1,
+      "message": "It would be good to add a comment explaining what the field is, and an example.",
+      "revId": "573f649ffc033950023688be20badb003fca9cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
