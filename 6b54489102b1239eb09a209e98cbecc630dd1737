@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84bde103_3393c77c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 44
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-02-07T01:23:36Z",
+      "side": 1,
+      "message": "vadimsh, could you start reviewing this?  The code should be done, especially the parts interfacing with the rest of the auth lib.  The reauth details aren\u0027t fully done or tested as there is some client setup that is still needed before that is possible.  There\u0027s quite a bit here, so wanted to get this to you early (and I can address any comments).",
+      "revId": "6b54489102b1239eb09a209e98cbecc630dd1737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
