@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4cc27d8_cf983aa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2025-02-07T21:55:45Z",
+      "side": 1,
+      "message": "Took a stab at this, let me know if the general approach seems right.\n\nI\u0027m also not attached to the `disable_reuse_footers` name, I\u0027m worried it sounds like \"never reuse tryjobs if these footers are set\", rather than \"invalidate previous attempts if these footers change\". But I couldn\u0027t think of a concise name that conveyed that – open to suggestions.",
+      "revId": "53e2580a42baaaf7d15b1783047247958be1570a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
