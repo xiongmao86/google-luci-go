@@ -140,7 +140,8 @@ func (t TQIfy) Error(ctx context.Context, err error) error {
 		logging.Warningf(ctx, "Will retry due to anticipated error: %s", err)
 		if transient.Tag.In(err) {
 			// Get rid of transient tag for TQ to treat error as 429.
-			return transient.Tag.Off().Apply(err)
+			// here, since this will just be handled opaquely by tq anyway.
+			return errors.New(err.Error())
 		}
 		return err
 
@@ -199,28 +200,18 @@ func matchesErrors(err error, knownErrors ...error) bool {
 		switch kErr.(type) {
 		case errors.MultiError:
 			panic("knownErrors MUST not contain errors.MultiError")
-		case errors.Wrapped:
-			panic("knownErrors MUST not contain annotated error")
 		}
 	}
-	matched := false
-	errors.WalkLeaves(err, func(iErr error) bool {
-		for _, kErr := range knownErrors {
-			if iErr == kErr {
-				matched = true
-				return false // stop iteration
-			}
+	for _, target := range knownErrors {
+		if errors.Is(err, target) {
+			return true
 		}
-		return true // continue iterating
-	})
-	return matched
+	}
+	return false
 }
 
 func matchesErrorTags(err error, knownTags ...errors.BoolTag) bool {
 	for _, kTag := range knownTags {
-		if kTag == transient.Tag {
-			panic("knownTags MUST not contain transient.Tag")
-		}
 		if kTag.In(err) {
 			return true
 		}

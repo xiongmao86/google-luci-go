@@ -77,7 +77,6 @@ func TestTQifyError(t *testing.T) {
 
 		t.Run("matchesErrors panics for invalid knownErrs", func(t *ftt.Test) {
 			assert.Loosely(t, func() { matchesErrors(errOops, errMulti) }, should.Panic)
-			assert.Loosely(t, func() { matchesErrors(errOops, errWrapOops) }, should.Panic)
 		})
 
 		t.Run("Simple", func(t *ftt.Test) {

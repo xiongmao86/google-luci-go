@@ -14,7 +14,10 @@
 
 package errors
 
-import "sort"
+import (
+	"errors"
+	"sort"
+)
 
 type (
 	tagDescription struct {
@@ -40,8 +43,21 @@ type (
 
 	// TagValueGenerator generates (TagKey, value) pairs, for use with Annoatator.Tag
 	// and New().
+	//
+	// If the TagValueGenerator implements NormalGoWrapper, then
+	// NormalGoWrapper.WrapError will be used instead.
 	TagValueGenerator interface {
 		GenerateErrorTagValue() TagValue
+	}
+
+	// If the tag implements NormalGoWrapper, it will be used to just simply wrap
+	// `err`, returning `wrapped`, rather than actually adding a tag to the
+	// annotator stack.
+	//
+	// This will be used to migrate away from these annotator tags to just
+	// standard go errors.
+	NormalGoWrapper interface {
+		WrapError(err error) (wrapped error)
 	}
 )
 
@@ -74,15 +90,112 @@ func (t TagValue) Apply(err error) error {
 	if err == nil {
 		return nil
 	}
-	a := &Annotator{err, stackContext{frameInfo: stackFrameInfoForError(1, err)}}
+	a := &Annotator{err, nil, stackContext{frameInfo: stackFrameInfoForError(1, err)}}
 	return a.Tag(t).Err()
 }
 
-// BoolTag is an error tag implementation which holds a boolean value.
+type BoolTagError struct {
+	key *string
+
+	Inner   error
+	Enabled bool
+}
+
+func (b *BoolTagError) Error() string { return b.Inner.Error() }
+func (b *BoolTagError) Unwrap() error { return b.Inner }
+func (b *BoolTagError) Is(target error) bool {
+	if bte, ok := target.(*BoolTagError); ok {
+		return bte.key == b.key
+	}
+	return false
+}
+
+type BoolTagType struct {
+	key *string
+}
+
+var _ interface {
+	TagValueGenerator
+	NormalGoWrapper
+} = BoolTagType{}
+
+// GenerateErrorTagValue allows this tag to be compatible with
+// errors.Annotate.Tag.
 //
-// It should be constructed like:
+// This is a no-op and just allows this to key into the function type signature.
+func (n BoolTagType) GenerateErrorTagValue() TagValue { return TagValue{} }
+
+// WrapError allows you to ensure that `err` has this boolean tag set.
 //
-//	var myTag = errors.BoolTag{Key: errors.NewTagKey("some description")}
+// If `err` is nil, this returns nil.
+// If `err` already was wrapped with this boolean tag type, this will ensure
+// that the tag is Enabled.
+// Otherwise returns a wrapped error with Enabled = true.
+func (n BoolTagType) WrapError(err error) error {
+	if err == nil {
+		return err
+	}
+	found := false
+	Walk(err, func(err error) bool {
+		if bte, ok := err.(*BoolTagError); ok {
+			bte.Enabled = true
+			found = true
+		}
+		return true
+	})
+	if found {
+		return err
+	}
+	return &BoolTagError{key: n.key, Inner: err, Enabled: true}
+}
+
+// Apply is an alias for WrapError for backwards compatibility.
+//
+// Deprecated: Use WrapError instead.
+func (n BoolTagType) Apply(err error) error {
+	return n.WrapError(err)
+}
+
+// In returns true if err was wrapped with WrapError and the tag is Enabled.
+func (n BoolTagType) In(err error) bool {
+	bse := &BoolTagError{key: n.key}
+	if errors.As(err, &bse) {
+		return bse.Enabled
+	}
+	return false
+}
+
+// Clear will ensure that this boolean tag is disabled (i.e. either err doesn't
+// contain this tag at all, or Enabled = false).
+func (n BoolTagType) Clear(err error) error {
+	Walk(err, func(err error) bool {
+		if bte, ok := err.(*BoolTagError); ok {
+			bte.Enabled = false
+		}
+		return true
+	})
+	return err
+}
+
+// MakeBoolTag makes a boolean error tag which you can apply to, and clear
+// from, errors.
+//
+// Example:
+//
+//		var MyTag = MakeBoolTag("description of tag")
+//
+//		func something() error {
+//		  var err error
+//		  ...
+//		  return MyTag.WrapError(err)  // MyTag.In(err) will return true now.
+//	 }
+func MakeBoolTag(key string) BoolTagType {
+	return BoolTagType{&key}
+}
+
+// BoolTag is deprecated.
+//
+// Deprecated: Use errors.MakeBoolTag() instead.
 type BoolTag struct{ Key TagKey }
 
 // GenerateErrorTagValue implements TagValueGenerator, and returns a default
@@ -99,7 +212,7 @@ func (b BoolTag) Apply(err error) error {
 	if err == nil {
 		return nil
 	}
-	a := &Annotator{err, stackContext{frameInfo: stackFrameInfoForError(1, err)}}
+	a := &Annotator{err, nil, stackContext{frameInfo: stackFrameInfoForError(1, err)}}
 	return a.Tag(b).Err()
 }
 
