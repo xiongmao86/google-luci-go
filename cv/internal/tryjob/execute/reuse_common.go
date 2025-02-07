@@ -20,7 +20,9 @@ import (
 	"crypto/sha256"
 	"encoding/base64"
 	"fmt"
+	"slices"
 	"sort"
+	"strings"
 	"time"
 
 	"go.chromium.org/luci/common/clock"
@@ -112,10 +114,19 @@ func isModeAllowed(mode run.Mode, allowlist []string) bool {
 
 // computeReuseKey computes the reuse key for a Tryjob based on the CLs it
 // involves.
-func computeReuseKey(cls []*run.RunCL) string {
+func computeReuseKey(cls []*run.RunCL, disableReuseFooters []string) string {
 	clPatchsets := make([][]byte, len(cls))
 	for i, cl := range cls {
-		clPatchsets[i] = []byte(fmt.Sprintf("%d/%d", cl.ID, cl.Detail.GetMinEquivalentPatchset()))
+		hashInputs := []string{
+			fmt.Sprintf("%d", cl.ID),
+			fmt.Sprintf("%d", cl.Detail.GetMinEquivalentPatchset()),
+		}
+		for _, md := range cl.Detail.Metadata {
+			if slices.Contains(disableReuseFooters, md.Key) {
+				hashInputs = append(hashInputs, fmt.Sprintf("%s:%s", md.Key, md.Value))
+			}
+		}
+		clPatchsets[i] = []byte(strings.Join(hashInputs, "/"))
 	}
 	sort.Slice(clPatchsets, func(i, j int) bool {
 		return bytes.Compare(clPatchsets[i], clPatchsets[j]) < 0

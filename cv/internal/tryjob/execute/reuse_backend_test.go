@@ -87,7 +87,6 @@ func TestFindReuseInBackend(t *testing.T) {
 				},
 			},
 			knownTryjobIDs: make(common.TryjobIDSet),
-			reuseKey:       reuseKey,
 			clPatchsets:    tryjob.CLPatchsets{tryjob.MakeCLPatchset(clid, gPatchset)},
 			backend: &bbfacade.Facade{
 				ClientFactory: ct.BuildbucketFake.NewClientFactory(),
@@ -129,7 +128,7 @@ func TestFindReuseInBackend(t *testing.T) {
 		ct.Clock.Add(1 * time.Hour)
 
 		t.Run("Found reuse", func(t *ftt.Test) {
-			result, err := w.findReuseInBackend(ctx, []*tryjob.Definition{defFoo})
+			result, err := w.findReuseInBackend(ctx, reuseKey, []*tryjob.Definition{defFoo})
 			assert.NoErr(t, err)
 			assert.Loosely(t, result, should.HaveLength(1))
 			assert.Loosely(t, result, should.ContainKey(defFoo))
@@ -173,7 +172,7 @@ func TestFindReuseInBackend(t *testing.T) {
 				build.StartTime = timestamppb.New(epoch)
 				build.EndTime = timestamppb.New(epoch.Add(10 * time.Minute))
 			})
-			result, err := w.findReuseInBackend(ctx, []*tryjob.Definition{defFoo})
+			result, err := w.findReuseInBackend(ctx, reuseKey, []*tryjob.Definition{defFoo})
 			assert.NoErr(t, err)
 			assert.Loosely(t, result, should.HaveLength(1))
 			assert.Loosely(t, result, should.ContainKey(defFoo))
@@ -182,7 +181,7 @@ func TestFindReuseInBackend(t *testing.T) {
 
 		t.Run("Build already known", func(t *ftt.Test) {
 			w.knownExternalIDs = stringset.NewFromSlice(string(tryjob.MustBuildbucketID(bbHost, build.GetId())))
-			result, err := w.findReuseInBackend(ctx, []*tryjob.Definition{defFoo})
+			result, err := w.findReuseInBackend(ctx, reuseKey, []*tryjob.Definition{defFoo})
 			assert.NoErr(t, err)
 			assert.Loosely(t, result, should.BeEmpty)
 		})
@@ -200,7 +199,7 @@ func TestFindReuseInBackend(t *testing.T) {
 				build.EndTime = timestamppb.New(epoch.Add(10 * time.Minute))
 			})
 
-			result, err := w.findReuseInBackend(ctx, []*tryjob.Definition{defFoo})
+			result, err := w.findReuseInBackend(ctx, reuseKey, []*tryjob.Definition{defFoo})
 			assert.NoErr(t, err)
 			assert.Loosely(t, result, should.HaveLength(1))
 			assert.Loosely(t, result, should.ContainKey(defFoo))
@@ -211,7 +210,7 @@ func TestFindReuseInBackend(t *testing.T) {
 			eid := tryjob.MustBuildbucketID(bbHost, build.GetId())
 			tj := eid.MustCreateIfNotExists(ctx)
 			ct.Clock.Add(10 * time.Second)
-			result, err := w.findReuseInBackend(ctx, []*tryjob.Definition{defFoo})
+			result, err := w.findReuseInBackend(ctx, reuseKey, []*tryjob.Definition{defFoo})
 			assert.NoErr(t, err)
 			assert.Loosely(t, result, should.HaveLength(1))
 			assert.Loosely(t, result, should.ContainKey(defFoo))
@@ -226,7 +225,7 @@ func TestFindReuseInBackend(t *testing.T) {
 				EntityCreateTime: tj.EntityCreateTime,
 				EntityUpdateTime: datastore.RoundTime(ct.Clock.Now().UTC()),
 				Definition:       defFoo,
-				ReuseKey:         w.reuseKey,
+				ReuseKey:         reuseKey,
 				CLPatchsets:      w.clPatchsets,
 				Status:           tryjob.Status_ENDED,
 				ReusedBy:         common.RunIDs{runID},
