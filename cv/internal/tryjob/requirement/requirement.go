@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/realms"
+	"google.golang.org/protobuf/types/known/emptypb"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/acls"
@@ -566,6 +567,10 @@ func (dm *definitionMaker) make() *tryjob.Definition {
 		panic(fmt.Errorf("unknown equivalentUsage(%d)", dm.equivalence))
 	}
 	definition.DisableReuse = dm.builder.GetDisableReuse()
+	definition.DisableReuseFooters = make(map[string]*emptypb.Empty, len(dm.builder.GetDisableReuseFooters()))
+	for _, footer := range dm.builder.GetDisableReuseFooters() {
+		definition.DisableReuseFooters[footer] = nil
+	}
 	definition.Critical = bool(dm.criticality)
 	definition.Optional = dm.builder.GetExperimentPercentage() > 0
 	definition.ResultVisibility = dm.builder.GetResultVisibility()

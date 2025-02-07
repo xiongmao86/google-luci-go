@@ -18,6 +18,7 @@ import (
 	"context"
 	"testing"
 
+	"google.golang.org/protobuf/types/known/emptypb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/auth/identity"
@@ -93,13 +94,18 @@ func TestDefinitionMaker(t *testing.T) {
 				b.ResultVisibility = cfgpb.CommentLevel_COMMENT_LEVEL_RESTRICTED
 				b.ExperimentPercentage = 49.9
 				b.DisableReuse = true
+				b.DisableReuseFooters = []string{"Footer1", "Footer2"}
 				def := (&definitionMaker{
 					builder:     b,
 					equivalence: mainOnly,
 					criticality: critical,
 				}).make()
 				assert.That(t, def, should.Match(&tryjob.Definition{
-					DisableReuse:     true,
+					DisableReuse: true,
+					DisableReuseFooters: map[string]*emptypb.Empty{
+						"Footer1": {},
+						"Footer2": {},
+					},
 					Critical:         true,
 					Optional:         true,
 					ResultVisibility: cfgpb.CommentLevel_COMMENT_LEVEL_RESTRICTED,
