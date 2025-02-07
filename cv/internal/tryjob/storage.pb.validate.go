@@ -104,6 +104,52 @@ func (m *Definition) validate(all bool) error {
 
 	// no validation rules for ResultVisibility
 
+	{
+		sorted_keys := make([]string, len(m.GetDisableReuseFooters()))
+		i := 0
+		for key := range m.GetDisableReuseFooters() {
+			sorted_keys[i] = key
+			i++
+		}
+		sort.Slice(sorted_keys, func(i, j int) bool { return sorted_keys[i] < sorted_keys[j] })
+		for _, key := range sorted_keys {
+			val := m.GetDisableReuseFooters()[key]
+			_ = val
+
+			// no validation rules for DisableReuseFooters[key]
+
+			if all {
+				switch v := interface{}(val).(type) {
+				case interface{ ValidateAll() error }:
+					if err := v.ValidateAll(); err != nil {
+						errors = append(errors, DefinitionValidationError{
+							field:  fmt.Sprintf("DisableReuseFooters[%v]", key),
+							reason: "embedded message failed validation",
+							cause:  err,
+						})
+					}
+				case interface{ Validate() error }:
+					if err := v.Validate(); err != nil {
+						errors = append(errors, DefinitionValidationError{
+							field:  fmt.Sprintf("DisableReuseFooters[%v]", key),
+							reason: "embedded message failed validation",
+							cause:  err,
+						})
+					}
+				}
+			} else if v, ok := interface{}(val).(interface{ Validate() error }); ok {
+				if err := v.Validate(); err != nil {
+					return DefinitionValidationError{
+						field:  fmt.Sprintf("DisableReuseFooters[%v]", key),
+						reason: "embedded message failed validation",
+						cause:  err,
+					}
+				}
+			}
+
+		}
+	}
+
 	switch v := m.Backend.(type) {
 	case *Definition_Buildbucket_:
 		if v == nil {
