@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27ee55c1_00c56076",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-07T23:28:25Z",
+      "side": 1,
+      "message": "it isn\u0027t, https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/common/api/generate.go#16 is failing. I\u0027m working on fixing it.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "d246158cc380c6b0c56a33221ad4844d616eb0c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
