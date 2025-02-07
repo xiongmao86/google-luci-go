@@ -16,6 +16,24 @@
       "message": "We need to land https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6244612 first.\n\ninfra.git should have been generated with \"google.golang.org/protobuf v1.36.5\" as well. You had stale protoc-gen-go in your checkout.",
       "revId": "3c9410ddc34ebc44975020ba24134493221db16f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "678f94f3_b9b67436",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-07T23:06:25Z",
+      "side": 1,
+      "message": "Done. I reran go generate ./... on top of your CL.",
+      "parentUuid": "e3c49bc8_e6c31b6a",
+      "revId": "3c9410ddc34ebc44975020ba24134493221db16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
