@@ -238,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54a205eb_60d6722b",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 44
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-02-07T22:10:51Z",
+      "side": 1,
+      "message": "It\u0027s bound to the refresh token.",
+      "parentUuid": "89f23920_4eee2ced",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 92
+      },
+      "revId": "6b54489102b1239eb09a209e98cbecc630dd1737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8a76b3d_e1890472",
         "filename": "client/cmd/git-credential-luci/main.go",
         "patchSetId": 44
