@@ -149,6 +149,12 @@ func (t Tag[T]) GetValue(err error) (value T, found bool) {
 	return
 }
 
+// Value is the same as [Tag.GetValue], except it ignores `found`.
+func (t Tag[T]) Value(err error) (value T) {
+	ret, _ := t.GetValue(err)
+	return ret
+}
+
 func (t Tag[T]) findExisting(err error) *wrappedErr[T] {
 	if err == nil {
 		return nil
@@ -200,4 +206,10 @@ func (t Tag[T]) GenerateErrorTagValue() (key, value any) { return nil, nil }
 func (t Tag[T]) In(err error) bool {
 	val, found := t.GetValue(err)
 	return found && val == t.defaultValue
+}
+
+// With returns a variant of this Tag with a different default (for [Apply],
+// etc.).
+func (t Tag[T]) With(newDefault T) Tag[T] {
+	return Tag[T]{t.key, newDefault}
 }
