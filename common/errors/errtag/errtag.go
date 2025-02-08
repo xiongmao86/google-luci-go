@@ -201,3 +201,9 @@ func (t Tag[T]) In(err error) bool {
 	val, found := t.GetValue(err)
 	return found && val == t.defaultValue
 }
+
+// With returns a variant of this Tag with a different default (for [Apply],
+// etc.).
+func (t Tag[T]) With(newDefault T) Tag[T] {
+	return Tag[T]{t.key, newDefault}
+}

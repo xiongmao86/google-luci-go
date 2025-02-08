@@ -22,6 +22,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/errors/errtag"
 	"go.chromium.org/luci/common/retry/transient"
 )
 
@@ -72,28 +73,15 @@ func WrapIfTransientOr(err error, extra ...codes.Code) error {
 	return err
 }
 
-type grpcCodeTag struct{ Key errors.TagKey }
-
-func (g grpcCodeTag) With(code codes.Code) errors.TagValue {
-	return errors.TagValue{Key: g.Key, Value: code}
-}
-func (g grpcCodeTag) In(err error) (v codes.Code, ok bool) {
-	d, ok := errors.TagValueIn(g.Key, err)
-	if ok {
-		v = d.(codes.Code)
-	}
-	return
-}
-
 // Tag may be used to associate a gRPC status code with this error.
 //
 // The tag value MUST be a "google.golang.org/grpc/codes".Code.
-var Tag = grpcCodeTag{errors.NewTagKey("gRPC Code")}
+var Tag = errtag.Make("gRPC Code", codes.Unknown)
 
 // Shortcuts for assigning tags with codes known at compile time.
 //
-// Instead errors.Annotate(...).Tag(grpcutil.Tag.With(codes.InvalidArgument)) do
-// errors.Annotate(...).Tag(grpcutil.InvalidArgumentTag)).
+// Instead of Tag.SetValue(err, codes.InvalidArgument), you can do
+// codes.InvalidArgumentTag.Apply(err).
 var (
 	CanceledTag           = Tag.With(codes.Canceled)
 	UnknownTag            = Tag.With(codes.Unknown)
@@ -153,7 +141,7 @@ func CodeStatus(code codes.Code) int {
 // If the error is a MultiError containing more than one type of error code,
 // this will return codes.Unknown.
 func Code(err error) codes.Code {
-	if code, ok := Tag.In(err); ok {
+	if code, ok := Tag.GetValue(err); ok {
 		return code
 	}
 	// If it's a multi-error, see if all errors have the same code.
