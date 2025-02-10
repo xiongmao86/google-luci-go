@@ -16,6 +16,24 @@
       "message": "why does it require parent?\nAnd also I don\u0027t really understand the `${anchorRect.left}px`, how does it work? Before it was supposed to display the dropdown in the 25% of width of the anchor, I see it works on your screenshots, but how? XD",
       "revId": "594fdc44a22fc6589eb7ab8fa0f64facacea3b6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a000f08_3a67f8d2",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/add_filter_dropdown.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-10T12:41:40Z",
+      "side": 1,
+      "message": "ok I think I got the anchorRect.left part, it\u0027s because the position of the dropdown is relative to the parent of the anchor, not to the anchor itself. I don\u0027t understand the top \u003d parent.height though. Nevertheless, lgtm as it seems to work",
+      "parentUuid": "889371da_f2786fe8",
+      "revId": "594fdc44a22fc6589eb7ab8fa0f64facacea3b6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
