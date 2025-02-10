@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a077c1f0_21574a29",
+        "filename": "auth_service/api/rpcpb/authdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-10T03:35:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac959639_38b4baf5",
+      "revId": "a5d7dd8b19e5207e6f09e18e106fe594631b451d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f709507b_984444e1",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-10T03:10:32Z",
       "side": 1,
       "message": "You can use `%q` to have quotes around the arg, i.e. `\"principal %q not found\"`",
+      "revId": "a5d7dd8b19e5207e6f09e18e106fe594631b451d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13afb2f_413042cc",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-10T03:35:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f709507b_984444e1",
       "revId": "a5d7dd8b19e5207e6f09e18e106fe594631b451d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
