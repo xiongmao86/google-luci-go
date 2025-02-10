@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62da6616_adc477e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-10T22:01:08Z",
+      "side": 1,
+      "message": "PTAL\n\nFrom a current request (e.g. https://screenshot.googleplex.com/9ytXhFKYzbGY8G9) I think those tags should be allowed.",
+      "revId": "4ac93511fb7ff3cd9d809261a98b1927b5d0f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
