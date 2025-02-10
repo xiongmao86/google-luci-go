@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59048f95_3a790f80",
+        "filename": "common/errors/errtag/errtag.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-10T21:48:39Z",
+      "side": 1,
+      "message": "inner",
+      "range": {
+        "startLine": 56,
+        "startChar": 7,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "699bf29088fe4cc32ce252f799758a0693baa3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53239632_7f14ccbb",
+        "filename": "common/errors/errtag/errtag.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-10T21:48:39Z",
+      "side": 1,
+      "message": "inner",
+      "range": {
+        "startLine": 59,
+        "startChar": 65,
+        "endLine": 59,
+        "endChar": 75
+      },
+      "revId": "699bf29088fe4cc32ce252f799758a0693baa3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015f3535_c5022b0e",
+        "filename": "common/errors/errtag/errtag.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-10T21:48:39Z",
+      "side": 1,
+      "message": "wrapper\n\n(wrapperErr is not exported and will look weird in the doc)",
+      "range": {
+        "startLine": 127,
+        "startChar": 31,
+        "endLine": 127,
+        "endChar": 41
+      },
+      "revId": "699bf29088fe4cc32ce252f799758a0693baa3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb501fa_2048962e",
+        "filename": "common/errors/errtag/errtag.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-10T21:48:39Z",
+      "side": 1,
+      "message": "should this be a pointer receiver to avoid copying potentially large T?",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 130,
+        "endChar": 14
+      },
+      "revId": "699bf29088fe4cc32ce252f799758a0693baa3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39a7134d_bba78ba1",
+        "filename": "common/errors/errtag/errtag.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-10T21:48:39Z",
+      "side": 1,
+      "message": "I think this can incorrectly skip some errors when using MultiError. Because it explores only one branch of the tree. Or we do not support that?",
+      "range": {
+        "startLine": 157,
+        "startChar": 1,
+        "endLine": 162,
+        "endChar": 3
+      },
+      "revId": "699bf29088fe4cc32ce252f799758a0693baa3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
