@@ -34,6 +34,24 @@
       "parentUuid": "889371da_f2786fe8",
       "revId": "594fdc44a22fc6589eb7ab8fa0f64facacea3b6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "881ebbfa_5f443b33",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/add_filter_dropdown.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-02-10T12:41:53Z",
+      "side": 1,
+      "message": "How I see it is that both `left` and `top` for `cardRef` are relative to the chips container (first positioned element in ascendants chain), so setting `left` to 25% of `anchorRect` with place the dropdown in the same place every time, does not take into cosideration chips being added and `add filter` button being pushed.\n\nFor `top` part, parent is needed when we have chips that span across multiple lines. In that case we need to know what is the container height to move dropdown below.",
+      "parentUuid": "889371da_f2786fe8",
+      "revId": "594fdc44a22fc6589eb7ab8fa0f64facacea3b6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
