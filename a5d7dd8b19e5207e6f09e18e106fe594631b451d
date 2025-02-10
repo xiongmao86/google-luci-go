@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac959639_38b4baf5",
+        "filename": "auth_service/api/rpcpb/authdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-10T03:11:29Z",
+      "side": 1,
+      "message": "nit: `e.g. \"group:administrators\"`",
+      "revId": "a5d7dd8b19e5207e6f09e18e106fe594631b451d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f709507b_984444e1",
         "filename": "auth_service/impl/servers/authdb/server.go",
         "patchSetId": 3
