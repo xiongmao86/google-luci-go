@@ -110,6 +110,30 @@
       },
       "revId": "4cf5eccbdc3bb030f8abd9839d823bd00df1d614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54e5539f_11e18848",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-10T18:07:35Z",
+      "side": 1,
+      "message": "Thanks for explaining! I\u0027m good with keeping it this way for now then - we can always refactor later if needed / desired.",
+      "parentUuid": "cadad9b5_91a3bbed",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 71
+      },
+      "revId": "4cf5eccbdc3bb030f8abd9839d823bd00df1d614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
