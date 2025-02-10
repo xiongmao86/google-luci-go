@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb00f046_5554abae",
+        "filename": "auth_service/api/rpcpb/authdb.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-10T03:36:47Z",
+      "side": 1,
+      "message": "Looks indented too much?",
+      "fixSuggestions": [
+        {
+          "fixId": "0e929325_991d9473",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/api/rpcpb/authdb.proto",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "  // Principal that was used for querying permissions, e.g. \"group:administrators\".\n  string name \u003d 2;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6bd20709711f3473f5f89794975a0f937c477600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
