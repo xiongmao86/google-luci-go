@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd621ea7_46f8d61d",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-02-10T17:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f508a99_e005fcca",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 29
+      },
+      "revId": "4cf5eccbdc3bb030f8abd9839d823bd00df1d614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e8c8fac_35db4b53",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-10T16:55:37Z",
       "side": 1,
       "message": "It feels a bit unexpected for me to see what feels like duplicate logic to call renderCell here - can we avoid this duplication if we combine BASE_DIMENSIONS and DIMENSIONS into one list? ie: I\u0027m not seeing what this separation is getting us.",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 71
+      },
+      "revId": "4cf5eccbdc3bb030f8abd9839d823bd00df1d614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cadad9b5_91a3bbed",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-02-10T17:46:49Z",
+      "side": 1,
+      "message": "That\u0027s a great point! I started with adding new columns in `BASE_DIMENSIONS` yet they appeared before other labels, as in line 142 we take `BASE_DIMENSIONS` setting them in order and then adding labels. So, my idea was to extract non-base columns into a separate definition.",
+      "parentUuid": "0e8c8fac_35db4b53",
       "range": {
         "startLine": 159,
         "startChar": 0,
