@@ -257,7 +257,8 @@ export function AddFilterDropdown({
         <div ref={innerCardRef} css={{ position: 'absolute' }}>
           {anchorElInner &&
             innerCardRef.current &&
-            openCategoryIndex !== undefined && (
+            openCategoryIndex !== undefined &&
+            filterResults[openCategoryIndex] !== undefined && (
               <Card onClick={(e) => e.stopPropagation()}>
                 <MenuList
                   variant="selectedMenu"
