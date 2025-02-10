@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a19b62_9227d6f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-10T16:55:37Z",
+      "side": 1,
+      "message": "LGTM with some minor comments - nice work! Thanks for making these improvements 😄",
+      "revId": "4cf5eccbdc3bb030f8abd9839d823bd00df1d614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f508a99_e005fcca",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-10T16:55:37Z",
+      "side": 1,
+      "message": "Nit: is it possible to omit displayName as a configuration option if it\u0027s identical to `id`?",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 29
+      },
+      "revId": "4cf5eccbdc3bb030f8abd9839d823bd00df1d614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e8c8fac_35db4b53",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-10T16:55:37Z",
+      "side": 1,
+      "message": "It feels a bit unexpected for me to see what feels like duplicate logic to call renderCell here - can we avoid this duplication if we combine BASE_DIMENSIONS and DIMENSIONS into one list? ie: I\u0027m not seeing what this separation is getting us.",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 71
+      },
+      "revId": "4cf5eccbdc3bb030f8abd9839d823bd00df1d614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
