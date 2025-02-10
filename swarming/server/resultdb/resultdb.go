@@ -19,6 +19,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"net/url"
 	"time"
 
 	"github.com/google/uuid"
@@ -63,10 +64,22 @@ func (pcf *prodClientFactory) MakeClient(ctx context.Context, host, project stri
 		client: rdbpb.NewRecorderPRPCClient(
 			&prpc.Client{
 				C:    &http.Client{Transport: t},
-				Host: host,
+				Host: trimUrlScheme(host),
 			}),
 		swarmingProject: pcf.swarmingProject,
 	}, nil
+}
+
+func trimUrlScheme(baseURL string) string {
+	u, err := url.Parse(baseURL)
+	if err != nil {
+		panic(fmt.Sprintf("invalid base URL %q: %s", baseURL, err))
+	}
+
+	if u.Scheme != "" {
+		u.Scheme = ""
+	}
+	return u.String()
 }
 
 // NewRecorderFactory returns a RecorderFactory to create
