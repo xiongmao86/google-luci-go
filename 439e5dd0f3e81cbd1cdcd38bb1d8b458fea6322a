@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeb812ce_adf5ea50",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-11T03:19:45Z",
+      "side": 1,
+      "message": "Can we move this new field right under disable_reuse?",
+      "range": {
+        "startLine": 753,
+        "startChar": 0,
+        "endLine": 759,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "df58d9ba_b07f3ed6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/api/config/v2/config.proto",
+              "range": {
+                "startLine": 625,
+                "startChar": 0,
+                "endLine": 625,
+                "endChar": 0
+              },
+              "replacement": "      // disable reuse of previous tryjobs if any footer in the commit message\n      // matching one of these keys is added, removed, or has its value changed.\n      //\n      // The provided footers MUST be normalized (dash-case with first letter of\n      // each segment being uppercase. e.g. Bypass-Spell-Checker).\n      repeated string disable_reuse_footers \u003d 18;\n\n"
+            },
+            {
+              "path": "cv/api/config/v2/config.proto",
+              "range": {
+                "startLine": 753,
+                "startChar": 0,
+                "endLine": 760,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "439e5dd0f3e81cbd1cdcd38bb1d8b458fea6322a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16dd2057_52f52007",
+        "filename": "cv/internal/tryjob/execute/reuse_backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-11T03:19:45Z",
+      "side": 1,
+      "message": "This isn\u0027t working as intended. backend.Search would give back Tryjobs that have equivalent patchsets. We need to teach the filter function to reject the Tryjob that is associated with a patchset that doesn\u0027t have the same footer.",
+      "revId": "439e5dd0f3e81cbd1cdcd38bb1d8b458fea6322a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc38ba05_d198c854",
+        "filename": "cv/internal/tryjob/execute/work.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-11T03:19:45Z",
+      "side": 1,
+      "message": "This doesn\u0027t look correct to me. Let\u0027s say we have `definition_A` and `definition_B`. reuseKey is computed as `X` for `definition_A` and `Y` for `definition_B`. However, we are calling `reuseFn(ctx, X, [definition_A, definition_B]` and `reuseFn(ctx, Y, [definition_A, definition_B]`. I think the right thing is calling `reuseFn(ctx, X, [definition_A]` and `reuseFn(ctx, Y, [ definition_B]`",
+      "revId": "439e5dd0f3e81cbd1cdcd38bb1d8b458fea6322a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
