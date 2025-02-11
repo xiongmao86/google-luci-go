@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e494b211_53221729",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-11T02:17:31Z",
+      "side": 1,
+      "message": "You will need to ad an `OWNER` of the `gen_proto.sh` file.",
+      "revId": "908f6030b60fea3232ee92961f997b43b8a83d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
