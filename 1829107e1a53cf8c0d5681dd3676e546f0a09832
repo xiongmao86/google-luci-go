@@ -22,6 +22,30 @@
       },
       "revId": "1829107e1a53cf8c0d5681dd3676e546f0a09832",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80c83b7f_488e9523",
+        "filename": "swarming/server/rbe/reservation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-11T01:32:14Z",
+      "side": 1,
+      "message": "It uses `ctx`, not `tctx`. So this is a standalone datastore Get not associated with the transaction. Making it part of the transaction is not necessary, since TaskRequest never changes. Presumably it is slightly faster that way...",
+      "parentUuid": "85497302_92afbeaa",
+      "range": {
+        "startLine": 466,
+        "startChar": 23,
+        "endLine": 466,
+        "endChar": 42
+      },
+      "revId": "1829107e1a53cf8c0d5681dd3676e546f0a09832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
