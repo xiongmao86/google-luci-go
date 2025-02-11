@@ -33,6 +33,24 @@
       "message": "(I\u0027m landing because I want to push Swarming to prod, including this CL in case its the only one that blocks NewTask).",
       "revId": "149560f86fdc06cae74fca1a82e319e5a82d3d65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ed74b2_0887f271",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-11T22:11:33Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "6bf0aa39_13d811b0",
+      "revId": "149560f86fdc06cae74fca1a82e319e5a82d3d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
