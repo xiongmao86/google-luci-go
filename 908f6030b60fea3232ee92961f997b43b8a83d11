@@ -16,6 +16,29 @@
       "message": "You will need to ad an `OWNER` of the `gen_proto.sh` file.",
       "revId": "908f6030b60fea3232ee92961f997b43b8a83d11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50628a55_ec0f493c",
+        "filename": "milo/ui/scripts/gen_proto.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-11T03:00:02Z",
+      "side": 1,
+      "message": "nit: sort it alphabetically",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 62
+      },
+      "revId": "908f6030b60fea3232ee92961f997b43b8a83d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
