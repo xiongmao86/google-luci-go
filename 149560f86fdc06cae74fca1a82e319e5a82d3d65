@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "149560f86fdc06cae74fca1a82e319e5a82d3d65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bf0aa39_13d811b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-11T21:56:20Z",
+      "side": 1,
+      "message": "(I\u0027m landing because I want to push Swarming to prod, including this CL in case its the only one that blocks NewTask).",
+      "revId": "149560f86fdc06cae74fca1a82e319e5a82d3d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
