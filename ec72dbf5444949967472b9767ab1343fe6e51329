@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13a59cc_b2245e52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-11T00:26:17Z",
+      "side": 1,
+      "message": "PTAL\n\nI\u0027ve tested it with https://paste.googleplex.com/6202301927391232 (which is the same request as http://shortn/_MH56e3ouWw), and the triggered task https://chromium-swarm-dev.appspot.com/task?d\u003dtrue\u0026id\u003d6f0b2892072b3e10\u0026w\u003dtrue ran successfully.",
+      "revId": "ec72dbf5444949967472b9767ab1343fe6e51329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
