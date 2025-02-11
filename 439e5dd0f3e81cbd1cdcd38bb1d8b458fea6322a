@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f644807f_e50f6aaf",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2025-02-11T21:04:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeb812ce_adf5ea50",
+      "range": {
+        "startLine": 753,
+        "startChar": 0,
+        "endLine": 759,
+        "endChar": 49
+      },
+      "revId": "439e5dd0f3e81cbd1cdcd38bb1d8b458fea6322a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16dd2057_52f52007",
@@ -71,6 +95,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd9a858b_ddbcd7a5",
+        "filename": "cv/internal/tryjob/execute/reuse_backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2025-02-11T21:04:09Z",
+      "side": 1,
+      "message": "Ahh you\u0027re right, I missed that. Still investigating how to fix it...",
+      "parentUuid": "16dd2057_52f52007",
+      "revId": "439e5dd0f3e81cbd1cdcd38bb1d8b458fea6322a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc38ba05_d198c854",
         "filename": "cv/internal/tryjob/execute/work.go",
         "patchSetId": 9
@@ -82,6 +124,24 @@
       "writtenOn": "2025-02-11T03:19:45Z",
       "side": 1,
       "message": "This doesn\u0027t look correct to me. Let\u0027s say we have `definition_A` and `definition_B`. reuseKey is computed as `X` for `definition_A` and `Y` for `definition_B`. However, we are calling `reuseFn(ctx, X, [definition_A, definition_B]` and `reuseFn(ctx, Y, [definition_A, definition_B]`. I think the right thing is calling `reuseFn(ctx, X, [definition_A]` and `reuseFn(ctx, Y, [ definition_B]`",
+      "revId": "439e5dd0f3e81cbd1cdcd38bb1d8b458fea6322a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c2aca4_a301fc26",
+        "filename": "cv/internal/tryjob/execute/work.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2025-02-11T21:04:09Z",
+      "side": 1,
+      "message": "Good catch! I updated it to store a mapping from reuseKey to definitions, and only call each `reuseFn` with matching reuse key and definitions.",
+      "parentUuid": "cc38ba05_d198c854",
       "revId": "439e5dd0f3e81cbd1cdcd38bb1d8b458fea6322a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
