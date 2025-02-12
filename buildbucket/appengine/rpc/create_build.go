@@ -107,25 +107,24 @@ func validateBucketConstraints(ctx context.Context, b *pb.Build) error {
 		return errors.Reason("constraints for %s not found", bckStr).Err()
 	}
 
-	// want to return early if swarming is not set and backend is set.
+	allowedPools := stringset.NewFromSlice(constraints.GetPools()...)
+	allowedSAs := stringset.NewFromSlice(constraints.GetServiceAccounts()...)
+	if b.GetInfra().GetBackend() != nil {
+		return validateBucketConstraintsOnBackend(allowedPools, allowedSAs, b.Infra.Backend)
+	}
+
 	if b.GetInfra().GetSwarming() == nil {
 		return nil
 	}
-	allowedPools := stringset.NewFromSlice(constraints.GetPools()...)
-	allowedSAs := stringset.NewFromSlice(constraints.GetServiceAccounts()...)
-	poolAllowed := false
+
 	var pool string
 	for _, dim := range b.GetInfra().GetSwarming().GetTaskDimensions() {
-		if dim.Key != "pool" {
-			continue
-		}
-		pool = dim.Value
-		if allowedPools.Has(dim.Value) {
-			poolAllowed = true
+		if dim.Key == "pool" {
+			pool = dim.Value
 			break
 		}
 	}
-	if !poolAllowed {
+	if pool == "" || !allowedPools.Has(pool) {
 		return errors.Reason("build.infra.swarming.dimension['pool']: %s not allowed", pool).Err()
 	}
 
@@ -133,6 +132,39 @@ func validateBucketConstraints(ctx context.Context, b *pb.Build) error {
 	if sa == "" || !allowedSAs.Has(sa) {
 		return errors.Reason("build.infra.swarming.task_service_account: %s not allowed", sa).Err()
 	}
+	return nil
+}
+
+func validateBucketConstraintsOnBackend(allowedPools, allowedSAs stringset.Set, backend *pb.BuildInfra_Backend) error {
+	if backend == nil {
+		return nil
+	}
+	var pool string
+	for _, dim := range backend.GetTaskDimensions() {
+		if dim.Key == "pool" {
+			pool = dim.Value
+			break
+		}
+
+	}
+	if pool == "" || !allowedPools.Has(pool) {
+		return errors.Reason("build.infra.backend.task_dimensions['pool']: %s not allowed", pool).Err()
+	}
+
+	var sa string
+	for config, value := range backend.GetConfig().GetFields() {
+		if config != "service_account" {
+			continue
+		}
+		if v, ok := value.GetKind().(*structpb.Value_StringValue); ok {
+			sa = v.StringValue
+			break
+		}
+	}
+	if sa == "" || !allowedSAs.Has(sa) {
+		return errors.Reason("build.infra.backend.config['service_account']: %s not allowed", sa).Err()
+	}
+
 	return nil
 }
 
