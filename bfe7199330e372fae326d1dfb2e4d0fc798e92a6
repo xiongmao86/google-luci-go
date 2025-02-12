@@ -33,6 +33,23 @@
       "message": "can you please add a demo for this?",
       "revId": "bfe7199330e372fae326d1dfb2e4d0fc798e92a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bef5691b_806d37c3",
+        "filename": "milo/ui/src/generic_libs/components/text_autocomplete/text_autocomplete.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-12T05:58:42Z",
+      "side": 1,
+      "message": "nit: should this if condition be before the setShowOptions?",
+      "revId": "bfe7199330e372fae326d1dfb2e4d0fc798e92a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
