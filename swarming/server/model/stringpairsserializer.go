@@ -16,12 +16,15 @@ package model
 
 import (
 	"bytes"
+	"context"
 	"encoding/binary"
 	"fmt"
 	"reflect"
 	"sort"
 	"strconv"
 	"strings"
+
+	"go.chromium.org/luci/common/logging"
 )
 
 // StringPair is a key-value pair of strings.
@@ -265,12 +268,15 @@ func (s *stringPairsSerializer) writeTaskProperties(props TaskProperties) {
 	s.writeContainment(props.Containment)
 }
 
-func (s *stringPairsSerializer) toBytes(props TaskProperties, sb *SecretBytes) ([]byte, error) {
+func (s *stringPairsSerializer) toBytes(ctx context.Context, props TaskProperties, sb *SecretBytes) ([]byte, error) {
 	s.writeTaskProperties(props)
 	if sb != nil {
 		s.writeString("secret_bytes", string(sb.SecretBytes))
 	}
 
+	// Add the log to compare the serialization result between go and py.
+	// TODO(b/355013251): delete the log after debugging done.
+	logging.Infof(ctx, "generated_pairs: %v", s.pairs)
 	buf := &bytes.Buffer{}
 	for _, pair := range s.pairs {
 		if err := binary.Write(buf, binary.LittleEndian, int32(len(pair.Key))); err != nil {

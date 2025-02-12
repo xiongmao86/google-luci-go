@@ -121,7 +121,7 @@ func (c *Creation) Run(ctx context.Context) (*model.TaskResultSummary, error) {
 	// export).
 	for i := range len(tr.TaskSlices) {
 		s := &tr.TaskSlices[i]
-		if err := s.PrecalculatePropertiesHash(sb); err != nil {
+		if err := s.PrecalculatePropertiesHash(ctx, sb); err != nil {
 			return nil, errors.Annotate(err, "error calculating properties hash for slice %d", i).Err()
 		}
 	}
