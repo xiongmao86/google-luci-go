@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd8711ed_d5f928ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-12T01:51:50Z",
+      "side": 1,
+      "message": "https://17617-0eb486f-heidichan-permissions-tab-dot-luci-milo-dev.appspot.com",
+      "revId": "d55162706078af064f616419f22d859023c3e57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
