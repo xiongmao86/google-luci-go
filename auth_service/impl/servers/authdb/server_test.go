@@ -473,7 +473,6 @@ func TestAuthDBServing(t *testing.T) {
 				Kind: rpcpb.PrincipalKind_GLOB,
 			},
 		}
-
 		t.Run("user lookup not currently supported", func(t *ftt.Test) {
 			respUser, err := srv.GetPrincipalPermissions(ctx, reqUser)
 			assert.Loosely(t, err, grpccode.ShouldBe(codes.Unimplemented))
@@ -493,10 +492,15 @@ func TestAuthDBServing(t *testing.T) {
 				Kind: rpcpb.PrincipalKind_GROUP,
 			},
 		}
-		t.Run("returns invalid argument for non-existent group", func(t *ftt.Test) {
+		invalidExpected := &rpcpb.PrincipalPermissions{
+			Name:             "group:random-group",
+			RealmPermissions: []*rpcpb.RealmPermissions{},
+		}
+
+		t.Run("returns empty realms permissions when group not found in mapping", func(t *ftt.Test) {
 			respInvalid, err := srv.GetPrincipalPermissions(ctx, reqInvalid)
-			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
-			assert.Loosely(t, respInvalid, should.BeNil)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, respInvalid, should.Match(invalidExpected))
 		})
 
 		t.Run("returns invalid argument for empty request", func(t *ftt.Test) {
