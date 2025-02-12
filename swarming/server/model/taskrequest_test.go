@@ -533,11 +533,13 @@ func TestTaskSlice(t *testing.T) {
 	})
 
 	ftt.Run("PrecalculatePropertiesHash", t, func(t *ftt.Test) {
+		ctx := context.Background()
+
 		t.Run("return_exist", func(t *ftt.Test) {
 			ts := &TaskSlice{
 				PropertiesHash: []byte("hash_is_already_here"),
 			}
-			assert.NoErr(t, ts.PrecalculatePropertiesHash(nil))
+			assert.NoErr(t, ts.PrecalculatePropertiesHash(ctx, nil))
 			assert.That(t, ts.PropertiesHash, should.Match([]byte("hash_is_already_here")))
 		})
 
@@ -548,14 +550,14 @@ func TestTaskSlice(t *testing.T) {
 				},
 			}
 			assert.That(
-				t, ts.PrecalculatePropertiesHash(nil),
+				t, ts.PrecalculatePropertiesHash(ctx, nil),
 				should.ErrLike("properties should have secret bytes but none is provided or vice versa"))
 		})
 
 		t.Run("properties_does_not_have_secret_bytes_while_one_given", func(t *ftt.Test) {
 			ts := &TaskSlice{}
 			assert.That(
-				t, ts.PrecalculatePropertiesHash(&SecretBytes{SecretBytes: []byte("secret")}),
+				t, ts.PrecalculatePropertiesHash(ctx, &SecretBytes{SecretBytes: []byte("secret")}),
 				should.ErrLike("properties should have secret bytes but none is provided or vice versa"))
 		})
 
@@ -573,7 +575,7 @@ func TestTaskSlice(t *testing.T) {
 						},
 					},
 				}
-				assert.NoErr(t, ts.PrecalculatePropertiesHash(nil))
+				assert.NoErr(t, ts.PrecalculatePropertiesHash(ctx, nil))
 				expected := "079e5c6f0bb17d036cc3196c89d2d3ef15fea09d85e7a69a8ba7fe69cf5a7afd"
 				assert.That(t, hex.EncodeToString(ts.PropertiesHash[:]), should.Equal(expected))
 			})
@@ -593,7 +595,7 @@ func TestTaskSlice(t *testing.T) {
 					},
 				}
 				sb := []byte("secret")
-				assert.NoErr(t, ts.PrecalculatePropertiesHash(&SecretBytes{SecretBytes: sb}))
+				assert.NoErr(t, ts.PrecalculatePropertiesHash(ctx, &SecretBytes{SecretBytes: sb}))
 
 				expected := "b114a396a92ef47203df9f2927e73a90b1bf6e4573daa4e714c10d1394c8da05"
 				assert.That(t, hex.EncodeToString(ts.PropertiesHash[:]), should.Equal(expected))

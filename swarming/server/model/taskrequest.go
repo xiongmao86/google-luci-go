@@ -368,7 +368,7 @@ func (p *TaskSlice) ToProto() *apipb.TaskSlice {
 // PrecalculatePropertiesHash calculates the hash of properties for this slice.
 //
 // Sets p.PropertiesHash in place if haven't done so.
-func (p *TaskSlice) PrecalculatePropertiesHash(sb *SecretBytes) error {
+func (p *TaskSlice) PrecalculatePropertiesHash(ctx context.Context, sb *SecretBytes) error {
 	if len(p.PropertiesHash) != 0 {
 		return nil
 	}
@@ -377,7 +377,7 @@ func (p *TaskSlice) PrecalculatePropertiesHash(sb *SecretBytes) error {
 	}
 
 	serializer := &stringPairsSerializer{}
-	serialized, err := serializer.toBytes(p.Properties, sb)
+	serialized, err := serializer.toBytes(ctx, p.Properties, sb)
 	if err != nil {
 		return err
 	}
