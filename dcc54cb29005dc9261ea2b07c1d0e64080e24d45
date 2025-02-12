@@ -51,6 +51,24 @@
       "parentUuid": "aa597bd4_a6e2fad8",
       "revId": "dcc54cb29005dc9261ea2b07c1d0e64080e24d45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd26d205_f47cf090",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-12T19:37:56Z",
+      "side": 1,
+      "message": "I don\u0027t know if it is correct or no as is. But no validation at all sounds like a bug.",
+      "parentUuid": "57df2285_431002c7",
+      "revId": "dcc54cb29005dc9261ea2b07c1d0e64080e24d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
