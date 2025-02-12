@@ -33,6 +33,24 @@
       "message": "This might be a bug in Py version. Consider using BigQuery to get a set of relative_cwds used in the last week or something and if they all pass the validation, we should probably keep it in the Go code.",
       "revId": "dcc54cb29005dc9261ea2b07c1d0e64080e24d45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57df2285_431002c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-12T19:35:16Z",
+      "side": 1,
+      "message": "I saw failures like https://screenshot.googleplex.com/DSRGf3m27L4WRCi on Go side and thought it\u0027s because some or all of the validation on relative_cwds should not be here.\n\nIf the validation is actually correct, I\u0027ll go ahead and fix the requests.",
+      "parentUuid": "aa597bd4_a6e2fad8",
+      "revId": "dcc54cb29005dc9261ea2b07c1d0e64080e24d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
