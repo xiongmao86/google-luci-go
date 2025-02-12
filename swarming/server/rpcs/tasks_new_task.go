@@ -320,9 +320,6 @@ func validateProperties(props *apipb.TaskProperties) (pool string, err error) {
 		return "", errors.Annotate(err, "io_timeout_secs").Err()
 	case teeErr(validateCommand(props.Command), &err) != nil:
 		return "", errors.Annotate(err, "command").Err()
-	case props.RelativeCwd != "" &&
-		teeErr(validate.Path(props.RelativeCwd, validate.MaxPackagePathLength), &err) != nil:
-		return "", errors.Annotate(err, "relative_cwd").Err()
 	case teeErr(validateEnv(props.Env), &err) != nil:
 		return "", errors.Annotate(err, "env").Err()
 	case teeErr(validateEnvPrefixes(props.EnvPrefixes), &err) != nil:
