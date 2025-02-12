@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62eb2f19_f26e995e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-12T19:25:40Z",
+      "side": 1,
+      "message": "PTAL\n\nThere\u0027s no validation on py side, so remove it from go as well.",
+      "revId": "dcc54cb29005dc9261ea2b07c1d0e64080e24d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
