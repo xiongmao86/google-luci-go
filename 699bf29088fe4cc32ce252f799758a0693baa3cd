@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6417163d_39bdd188",
+        "filename": "common/errors/errtag/errtag.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-12T18:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59048f95_3a790f80",
+      "range": {
+        "startLine": 56,
+        "startChar": 7,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "699bf29088fe4cc32ce252f799758a0693baa3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53239632_7f14ccbb",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-10T21:48:39Z",
       "side": 1,
       "message": "inner",
+      "range": {
+        "startLine": 59,
+        "startChar": 65,
+        "endLine": 59,
+        "endChar": 75
+      },
+      "revId": "699bf29088fe4cc32ce252f799758a0693baa3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ba21642_42b547aa",
+        "filename": "common/errors/errtag/errtag.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-12T18:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53239632_7f14ccbb",
       "range": {
         "startLine": 59,
         "startChar": 65,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65801fa5_3f9a2dd3",
+        "filename": "common/errors/errtag/errtag.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-12T18:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "015f3535_c5022b0e",
+      "range": {
+        "startLine": 127,
+        "startChar": 31,
+        "endLine": 127,
+        "endChar": 41
+      },
+      "revId": "699bf29088fe4cc32ce252f799758a0693baa3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bb501fa_2048962e",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-02-10T21:48:39Z",
       "side": 1,
       "message": "should this be a pointer receiver to avoid copying potentially large T?",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 130,
+        "endChar": 14
+      },
+      "revId": "699bf29088fe4cc32ce252f799758a0693baa3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3588cbc0_ff62473d",
+        "filename": "common/errors/errtag/errtag.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-12T18:55:59Z",
+      "side": 1,
+      "message": "Yeah, definitely",
+      "parentUuid": "6bb501fa_2048962e",
       "range": {
         "startLine": 130,
         "startChar": 8,
