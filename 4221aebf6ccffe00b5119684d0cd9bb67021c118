@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20381247_9e2b0416",
+        "filename": "milo/ui/src/authdb/common/helpers.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-13T22:17:56Z",
+      "side": 1,
+      "message": "I suggest renaming the input, e.g. `value` - `str` is a bit too close to resembling a type, anjd makes the code harder to read.",
+      "revId": "4221aebf6ccffe00b5119684d0cd9bb67021c118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18174141_01d3c01d",
+        "filename": "milo/ui/src/authdb/common/helpers.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-13T22:17:56Z",
+      "side": 1,
+      "message": "Have you tried using `replace` with a regex?",
+      "revId": "4221aebf6ccffe00b5119684d0cd9bb67021c118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "618feced_62f9f824",
+        "filename": "milo/ui/src/authdb/components/group_listing.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-13T22:17:56Z",
+      "side": 1,
+      "message": "Do these actually need to be states? The group listing is read-only, no editing.\n\nI would have thought you could just set (after the `isLoading` and `isError` checks):\n```\nconst members: string[] \u003d response?.members?.map((member) \u003d\u003e stripPrefix(\u0027user\u0027, member)) || [];\nconst globs: string[] \u003d response?.globs || [];\nconst nested: string[] \u003d response?.nested || [];\n```",
+      "revId": "4221aebf6ccffe00b5119684d0cd9bb67021c118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c55147_185012c6",
+        "filename": "milo/ui/src/authdb/components/group_listing.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-13T22:17:56Z",
+      "side": 1,
+      "message": "`group` - it\u0027s only one.",
+      "revId": "4221aebf6ccffe00b5119684d0cd9bb67021c118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "977fa668_cb6c82cb",
+        "filename": "milo/ui/src/authdb/components/group_listing.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-13T22:17:56Z",
+      "side": 1,
+      "message": "Huh, I would have that the `isLoading` check above would be sufficient.",
+      "revId": "4221aebf6ccffe00b5119684d0cd9bb67021c118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
