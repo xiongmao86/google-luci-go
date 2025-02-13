@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ae0682_141bf183",
+        "filename": "milo/ui/src/authdb/components/group_permissions.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-13T22:36:46Z",
+      "side": 1,
+      "message": "Probably need to rebase to get the styling from your previous CL and remove this block.",
+      "revId": "4cb31bd9e5669bad169e48320a0db8b404ea63b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dcf4f5b_440208a1",
+        "filename": "milo/ui/src/authdb/components/group_permissions.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-13T22:36:46Z",
+      "side": 1,
+      "message": "Similar comment to your other CL for group listing - I don\u0027t think this needs to be a state.",
+      "revId": "4cb31bd9e5669bad169e48320a0db8b404ea63b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c600160a_cb907a96",
+        "filename": "milo/ui/src/authdb/hooks/prpc_clients.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-13T22:36:46Z",
+      "side": 1,
+      "message": "I would rename to `useAuthServiceGroupsClient`",
+      "fixSuggestions": [
+        {
+          "fixId": "f26cbdbb_5a1b97fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/authdb/hooks/prpc_clients.ts",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "export function useAuthServiceGroupsClient() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4cb31bd9e5669bad169e48320a0db8b404ea63b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "953fba92_01d02b93",
+        "filename": "milo/ui/src/authdb/hooks/prpc_clients.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-13T22:36:46Z",
+      "side": 1,
+      "message": "-\u003e `useAuthServiceAuthDBClient`",
+      "fixSuggestions": [
+        {
+          "fixId": "a3d93aac_f1001fc0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/authdb/hooks/prpc_clients.ts",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "export function useAuthServiceGroupsClient() {\n"
+            },
+            {
+              "path": "milo/ui/src/authdb/hooks/prpc_clients.ts",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "export function useAuthServiceAuthDBClient() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4cb31bd9e5669bad169e48320a0db8b404ea63b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
