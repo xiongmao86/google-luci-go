@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "729fcdc9_e11cf6d9",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-02-13T22:21:06Z",
+      "side": 1,
+      "message": "nit: since we should know the number of realms, you could preallocate this for efficiency.",
+      "fixSuggestions": [
+        {
+          "fixId": "6d3b68ff_17310909",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/impl/servers/authdb/server.go",
+              "range": {
+                "startLine": 308,
+                "startChar": 0,
+                "endLine": 309,
+                "endChar": 0
+              },
+              "replacement": "\trealmPermissions :\u003d make([]*rpcpb.RealmPermissions, 0, allRealms.Len())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f0e9b0ba1b59ee43628378638e9532dea2d22caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
