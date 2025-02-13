@@ -34,6 +34,24 @@
       ],
       "revId": "f0e9b0ba1b59ee43628378638e9532dea2d22caf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22b672b6_594d2763",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-13T22:38:35Z",
+      "side": 1,
+      "message": "Great point, thanks! Done.",
+      "parentUuid": "729fcdc9_e11cf6d9",
+      "revId": "f0e9b0ba1b59ee43628378638e9532dea2d22caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
