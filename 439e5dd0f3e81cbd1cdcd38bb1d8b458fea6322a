@@ -113,6 +113,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd4c7d34_36e2fe49",
+        "filename": "cv/internal/tryjob/execute/reuse_backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2025-02-13T21:17:03Z",
+      "side": 1,
+      "message": "Ok I added some handling for this, let me know if it looks like what you were thinking.\n\nIf it looks ok, I\u0027ll write some unit tests for it too.",
+      "parentUuid": "bd9a858b_ddbcd7a5",
+      "revId": "439e5dd0f3e81cbd1cdcd38bb1d8b458fea6322a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc38ba05_d198c854",
         "filename": "cv/internal/tryjob/execute/work.go",
         "patchSetId": 9

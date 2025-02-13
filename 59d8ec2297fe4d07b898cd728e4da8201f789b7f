@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b95c886_83672fe5",
+        "filename": "cv/internal/tryjob/execute/reuse_backend.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2025-02-13T21:17:03Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure how to handle some of these (probably very unlikely) failure modes - I figured I\u0027d just emit a log and then take the conservative option of not reusing the tryjob. Open to other suggestions.",
+      "revId": "59d8ec2297fe4d07b898cd728e4da8201f789b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7c0325_88646a02",
+        "filename": "cv/internal/tryjob/execute/reuse_backend.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2025-02-13T21:17:03Z",
+      "side": 1,
+      "message": "I added `QueryOption_ALL_COMMITS` in fetcher.go so I think it\u0027s now safe to assume that `Message` will be available for every patchset, but correct me if I\u0027m wrong.",
+      "range": {
+        "startLine": 137,
+        "startChar": 64,
+        "endLine": 137,
+        "endChar": 101
+      },
+      "revId": "59d8ec2297fe4d07b898cd728e4da8201f789b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
