@@ -1,0 +1,441 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00131f8_121abb78",
+        "filename": "common/errors/errtag/collect.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-13T06:13:38Z",
+      "side": 1,
+      "message": "How about:\n1. Keep using automagically unique `*string` keys.\n2. Wrap them in \n```\ntype TagKey struct {\n    inner *string\n}\n```\n3. Expose them from Tag[T] (with a property that Tag[T].Key() \u003d\u003d\u003d Tag[T].WithDefault(...).Key()).\n4. Use them as map keys here.\n5. In Collect, recursively scan the error tree to discover all tag keys involved there.\n6. Get rid of the global registry of keys.",
+      "range": {
+        "startLine": 34,
+        "startChar": 25,
+        "endLine": 34,
+        "endChar": 39
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ca428d_21708412",
+        "filename": "common/errors/errtag/make.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-13T06:13:38Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"originaly\" is a possible misspelling of \"originally\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"originaly\" is a possible misspelling of \"originally\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 23,
+        "startChar": 69,
+        "endLine": 23,
+        "endChar": 78
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8292109c_708504df",
+        "filename": "common/errors/errtag/make.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-13T06:13:38Z",
+      "side": 1,
+      "message": "Do we need to clarify that these are supposed to be global long-living objects, not something you create short lived in a function (especially now that they end up in a global map).\n\nIf we remove the global map and return back to `*string`, then its fine if they are shortlived too.",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 7
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "990575cb_8a450d60",
+        "filename": "common/errors/errtag/make.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-13T06:13:38Z",
+      "side": 1,
+      "message": "why all the fuzz with `*string` then?..\n\nAlso I have a feeling this is a bit of a footgun. E.g. imagine you have your little happy tag in your \"leaf\" codebase, and suddenly a DEPS roll happens and shit starts to panic for no fault of your own.",
+      "range": {
+        "startLine": 30,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 42
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "876653bb_7d1da702",
+        "filename": "common/errors/errtag/make.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-13T06:13:38Z",
+      "side": 1,
+      "message": "so... deepest and err... leftmost?",
+      "range": {
+        "startLine": 34,
+        "startChar": 52,
+        "endLine": 34,
+        "endChar": 63
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2827fd1_022074fd",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-13T06:13:38Z",
+      "side": 1,
+      "message": "this is relative to what order the traversal happens (and this order is not clear from this doc)",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 14
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f98c488_93721ee9",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-13T06:13:38Z",
+      "side": 1,
+      "message": "should this use check() instead?",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 13
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e24af96_7c957de6",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-13T06:13:38Z",
+      "side": 1,
+      "message": "IIUC in most cases MergeFn implementation is \"physically close\" to where the default value for a tag is defined, so it\u0027s fine if MergeFn returns `T` and decided for itself what default to use.\n\nAlternatively, the signature can be `func(values, default)`?..\n\n(Just trying to avoid pointers in the API, as promised)",
+      "range": {
+        "startLine": 96,
+        "startChar": 45,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d937286_4773d1e4",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-13T06:13:38Z",
+      "side": 1,
+      "message": "the public API promised to never use `*T` pointers\nI think it will be fine to copy this stuff.\nOr maybe use new iterators feature if it doesn\u0027t suck very much",
+      "range": {
+        "startLine": 98,
+        "startChar": 41,
+        "endLine": 98,
+        "endChar": 42
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "245fa574_10e0e87f",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-13T06:13:38Z",
+      "side": 1,
+      "message": "super nit: consider `type tagKey *string` to reduce temptation to dereference this stuff",
+      "range": {
+        "startLine": 108,
+        "startChar": 25,
+        "endLine": 108,
+        "endChar": 32
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75488ee5_61816240",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-13T06:13:38Z",
+      "side": 1,
+      "message": "lol, love go",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 2
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c88b97_31418c7d",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-13T06:13:38Z",
+      "side": 1,
+      "message": "oh, so the merging is \"recursive\" as well. I assumed, by reading the doc, it would collect a full tree of errors first and then merge them all at once.\n\nNot sure how I feel about it. It means the merging callback should be associative (or whatever is the word functional programming nerds use) to guarantee the outcome doesn\u0027t depend on how the error tree is structured (if we care about that at all). \n\nAnother sharp corner might be handling of default values: when we go back from the recursion, we skip `nil` values (which might be produced by `merge`), but when we finish the traversal, `nil` retuned by `merge` is treated in a special way. I can imagine a situation where this would result in different outcomes depending on how the error is structured and how tags are merged.\n\nThis probably doesn\u0027t matter. I suspect there\u0027ll be very few merge callbacks and they will all be trivial `max(...)` or something.",
+      "range": {
+        "startLine": 140,
+        "startChar": 10,
+        "endLine": 140,
+        "endChar": 27
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4cc86a4_e57efb01",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-13T06:13:38Z",
+      "side": 1,
+      "message": "funny, when glancing at the code that uses it (before the implementation) I assumed the exact opposite (i.e. \"ValueOK\" is like \"Value\", but non-faliable \u003d\u003d always OK).\n\nMaybe `ValueOK` \u003d\u003e `Value`, `Value` \u003d\u003e `ValueOrDefault`?  I know you don\u0027t like long names... Or just remove ValueOrDefault and always use `(value, found)` and just let callers ignore `found` if they don\u0027t care.",
+      "range": {
+        "startLine": 176,
+        "startChar": 3,
+        "endLine": 176,
+        "endChar": 65
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b0ec774_e7169d90",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-13T06:13:38Z",
+      "side": 1,
+      "message": "nit: this is meaningless to public API users\n\njust \"puts the error in a wrapper\" or something",
+      "range": {
+        "startLine": 182,
+        "startChar": 31,
+        "endLine": 182,
+        "endChar": 43
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8420d835_727794f5",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-13T06:13:38Z",
+      "side": 1,
+      "message": "eh... this logically should be ApplyDefault, but it will likely look very weird and this is likely the hottest method in this package... so I guess Apply it is...",
+      "range": {
+        "startLine": 194,
+        "startChar": 16,
+        "endLine": 194,
+        "endChar": 21
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d8365a_3fefba16",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-13T06:13:38Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"abritrary\" is a possible misspelling of \"arbitrary\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"abritrary\" is a possible misspelling of \"arbitrary\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 206,
+        "startChar": 32,
+        "endLine": 206,
+        "endChar": 41
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02c7bd14_95f9be5d",
+        "filename": "common/errors/errtag/wrapped.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-13T06:13:38Z",
+      "side": 1,
+      "message": "nit: `inner` and `value` since no one is able to see them anyhow",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 6
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5333050_21499f23",
+        "filename": "common/errors/errtag/wrapped.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-13T06:13:38Z",
+      "side": 1,
+      "message": "inner",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c5b8ce6_c90b6e8f",
+        "filename": "common/errors/errtag/wrapped.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-13T06:13:38Z",
+      "side": 1,
+      "message": "inner",
+      "range": {
+        "startLine": 27,
+        "startChar": 65,
+        "endLine": 27,
+        "endChar": 75
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
