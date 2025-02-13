@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "000a4f50_7fdf3ec8",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-13T22:46:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e9da2d2_17721b48",
+      "range": {
+        "startLine": 233,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 43
+      },
+      "revId": "e14b43bcb25fb0d46bd5445a5758ef8f5c33cdf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d442eb58_5358322e",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-13T22:31:16Z",
       "side": 1,
       "message": "Please fix this INFO reported by Tip Prediction: AI Readability\n\nAnalyzer Description: Runs go/tip-prediction tool on the commit.\nOwner: peeps-genai-team@google.com\n\nAI Readability\n\nReview [go/go-style/decisions#error-strings](http://go/go-style/decisions#error-strings) - it may improve this code:\n\nError strings should not be capitalized (unless beginning with an exported name, a proper noun or an acronym) and should not end with punctuation.\nExample: `fmt.Errorf(\"something bad happened\")`\n\nOn the other hand, the style for the full displayed message (logging, test failure, or API response, or other UI) depends, but should typically be capitalized.\nExample: `log.Infof(\"Operation aborted: %v\", err)`\n\nWas this tip helpful? [Yes 👍](http://go/gerrit-tip-prediction-thumbs-up?title\u003d[Yes%20👍]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Fluci%2Fluci-go%2F%2B%2F6262588%2F1) / [No 👎](http://go/gerrit-tip-prediction-thumbs-down?title\u003d[No%20👎]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Fluci%2Fluci-go%2F%2B%2F6262588%2F1)\nWould you like to provide additional [feedback](http://go/gerrit-tip-prediction-feedback?title\u003d[Feedback]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Fluci%2Fluci-go%2F%2B%2F6262588%2F1)?\nWant to opt out of Tip Predictions completely? [Opt out](http://go/gerrit-tip-prediction-optout)\nOther questions? Check out the [FAQs](http://go/gerrit-tip-prediction-faqs).",
+      "range": {
+        "startLine": 265,
+        "startChar": 4,
+        "endLine": 265,
+        "endChar": 43
+      },
+      "revId": "e14b43bcb25fb0d46bd5445a5758ef8f5c33cdf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "003c9a12_5e1a5c41",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-13T22:46:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d442eb58_5358322e",
       "range": {
         "startLine": 265,
         "startChar": 4,
