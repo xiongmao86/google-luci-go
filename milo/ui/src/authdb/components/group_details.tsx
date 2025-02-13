@@ -21,6 +21,7 @@ import Typography from '@mui/material/Typography';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 
 import { GroupForm } from '@/authdb/components/group_form';
+import { GroupListing } from '@/authdb/components/group_listing';
 import { GroupPermissions } from '@/authdb/components/group_permissions';
 import {
   FullListingTabFlag,
@@ -33,6 +34,31 @@ interface GroupDetailsProps {
   name: string;
   refetchList: (fresh: boolean) => void;
 }
+const theme = createTheme({
+  typography: {
+    h6: {
+      color: 'black',
+      margin: '0',
+      padding: '0',
+      fontSize: '1.17em',
+      fontWeight: 'bold',
+    },
+  },
+  components: {
+    MuiTableCell: {
+      styleOverrides: {
+        root: {
+          borderBottom: 'none',
+          paddingLeft: '0',
+          paddingBottom: '5px',
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+        },
+      },
+    },
+  },
+});
 
 const theme = createTheme({
   typography: {
@@ -130,7 +156,7 @@ export function GroupDetails({ name, refetchList }: GroupDetailsProps) {
             )}
             {listingFlag && (
               <TabPanel value="listing" role="tabpanel" id="tabpanel-listing">
-                <span> WIP Full Listing Tab</span>
+                <GroupListing name={name}></GroupListing>
               </TabPanel>
             )}
           </Box>
