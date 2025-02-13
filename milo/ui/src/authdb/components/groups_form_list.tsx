@@ -42,7 +42,7 @@ import { useNavigate } from 'react-router-dom';
 import { isGlob, isMember, isSubgroup } from '@/authdb/common/helpers';
 import { getURLPathFromAuthGroup } from '@/common/tools/url_utils';
 
-import './groups_list.css';
+import './groups.css';
 
 const expansionThreshold = 10;
 
@@ -271,8 +271,6 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
                 colSpan={2}
                 sx={{ pb: 0 }}
                 style={{
-                  display: 'flex',
-                  flexDirection: 'row',
                   alignItems: 'center',
                   minHeight: '45px',
                 }}
