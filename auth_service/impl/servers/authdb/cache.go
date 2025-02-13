@@ -113,10 +113,13 @@ func fetch(ctx context.Context) (snap *PermissionsSnapshot, err error) {
 		}
 		snap.authDBRev = latestState.AuthDBRev
 		// Get realms of latest snapshot.
-		realms, dsErr = model.GetRealms(ctx, snap.authDBRev)
+		var authDB *protocol.AuthDB
+		authDB, dsErr = model.GetAuthorizationSnapshot(ctx, snap.authDBRev)
 		if dsErr != nil {
 			return dsErr
 		}
+		realms = authDB.Realms
+
 		return nil
 	}, &datastore.TransactionOptions{ReadOnly: true})
 	if err != nil {
