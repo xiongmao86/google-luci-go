@@ -70,6 +70,200 @@
       "parentUuid": "939fed79_1c5ea926",
       "revId": "4c28943217891c1a73bd049767aa028b2f03ac7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd8562ec_cf8fd1fd",
+        "filename": "auth_service/impl/servers/authdb/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2025-02-14T07:07:04Z",
+      "side": 1,
+      "message": "I think you should try to create an errors file and create more specific error statements. The authdb is indeed invalid but its actual problem is the realm is nil.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b75a955e_b1d75587",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/impl/servers/authdb/cache.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/auth_service/impl/errors\"\n"
+            },
+            {
+              "path": "auth_service/impl/servers/authdb/cache.go",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "auth_service/impl/servers/authdb/cache.go",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, errors.ErrAuthDBEmptyRealms\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4c28943217891c1a73bd049767aa028b2f03ac7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "182f2dc6_4f7b83f5",
+        "filename": "auth_service/impl/util/indexset/indexset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2025-02-14T07:07:04Z",
+      "side": 1,
+      "message": "I guess you\u0027d just be overallocating here.",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1c643a26_7aedac77",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/impl/util/indexset/indexset.go",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "\tresult :\u003d make(Set)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4c28943217891c1a73bd049767aa028b2f03ac7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1fc41f8_045197a6",
+        "filename": "auth_service/impl/util/indexset/indexset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2025-02-14T07:07:04Z",
+      "side": 1,
+      "message": "this is inefficient, if the other set is smaller. What about trying this:\n\n```\nbig :\u003d s\nsmall :\u003d other\nif len(s) \u003e len(b) {\n  small,big :\u003d s, other\n} \nresult :\u003d make(Set)\nfor k :\u003d range small {\n  if big.Has(k)\n    result\n}\n```",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "706123cf_f5809821",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/impl/util/indexset/indexset.go",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "\tbig :\u003d s\n\tsmall :\u003d other\n\tif len(s) \u003e len(other) {\n\t\tsmall, big \u003d s, other\n"
+            },
+            {
+              "path": "auth_service/impl/util/indexset/indexset.go",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "\tresult :\u003d make(Set)\n\tfor k :\u003d range small {\n\t\tif big.Has(k) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4c28943217891c1a73bd049767aa028b2f03ac7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1903849f_298fc78a",
+        "filename": "auth_service/impl/util/indexset/indexset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2025-02-14T07:07:04Z",
+      "side": 1,
+      "message": "if",
+      "range": {
+        "startLine": 155,
+        "startChar": 25,
+        "endLine": 155,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "efb25a47_2d38f4ef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/impl/util/indexset/indexset.go",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "// Contains returns true if the given set contains all elements from the other\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4c28943217891c1a73bd049767aa028b2f03ac7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
