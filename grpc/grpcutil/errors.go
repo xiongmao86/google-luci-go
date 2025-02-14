@@ -15,6 +15,7 @@
 package grpcutil
 
 import (
+	"fmt"
 	"context"
 	"net/http"
 
@@ -201,13 +202,16 @@ func IsTransientCode(code codes.Code) bool {
 //	  ...
 //	}
 func GRPCifyAndLogErr(ctx context.Context, err error) error {
+	fmt.Printf("GRPCifyAndLogErr: err is %v", err)
 	if err == nil {
 		return nil
 	}
 	if _, yep := status.FromError(err); yep {
+		fmt.Printf("GRPCifyAndLogErr: yep is %v", yep)
 		return err
 	}
 	code := Code(err)
+	fmt.Printf("GRPCifyAndLogErr: code is %v", code)
 	if code == codes.Internal || code == codes.Unknown {
 		errors.Log(ctx, err)
 	}
