@@ -16,10 +16,15 @@ package rpcs
 
 import (
 	"context"
+	"fmt"
+	"sort"
+	"time"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 
@@ -69,4 +74,153 @@ func (srv *TaskBackend) validateTarget(target string) error {
 	default:
 		return nil
 	}
+}
+
+func computeNewTaskRequest(ctx context.Context, req *bbpb.RunTaskRequest, cfg *apipb.SwarmingTaskBackendConfig) (*apipb.NewTaskRequest, error) {
+	name := cfg.TaskName
+	if name == "" {
+		name = fmt.Sprintf("bb-%s", req.BuildId)
+	}
+
+	slices, err := computeTaskSlices(ctx, req, cfg)
+	if err != nil {
+		return nil, err
+	}
+
+	return &apipb.NewTaskRequest{
+		Name:                 name,
+		ParentTaskId:         cfg.ParentRunId,
+		Priority:             cfg.Priority,
+		ServiceAccount:       cfg.ServiceAccount,
+		BotPingToleranceSecs: int32(cfg.BotPingTolerance),
+		Tags:                 cfg.Tags,
+		Realm:                req.Realm,
+		TaskSlices:           slices,
+		RequestUuid:          req.RequestId,
+	}, nil
+}
+
+func computeTaskSlices(ctx context.Context, req *bbpb.RunTaskRequest, cfg *apipb.SwarmingTaskBackendConfig) ([]*apipb.TaskSlice, error) {
+	cmd := []string{cfg.AgentBinaryCipdFilename}
+	cmd = append(cmd, req.AgentArgs...)
+
+	caches := make([]*apipb.CacheEntry, 0, len(req.Caches))
+	for _, c := range req.Caches {
+		caches = append(caches, &apipb.CacheEntry{
+			Name: c.Name,
+			Path: c.Path,
+		})
+	}
+
+	dimsByExp, exps, err := computeDimsByExp(req)
+
+	secretBytes, err := proto.Marshal(req.Secrets)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to marshal secrets").Err()
+	}
+
+	genSlice := func(dims []*apipb.StringPair, exp time.Duration) *apipb.TaskSlice {
+		return &apipb.TaskSlice{
+			ExpirationSecs: int32(exp.Seconds()),
+			Properties: &apipb.TaskProperties{
+				GracePeriodSecs:      int32(req.GracePeriod.Seconds),
+				ExecutionTimeoutSecs: int32(req.ExecutionTimeout.Seconds),
+				Command:              cmd,
+				Caches:               caches,
+				Dimensions:           dims,
+				CipdInput: &apipb.CipdInput{
+					Packages: []*apipb.CipdPackage{
+						{
+							PackageName: cfg.AgentBinaryCipdPkg,
+							Version:     cfg.AgentBinaryCipdVers,
+							Path:        ".",
+						},
+					},
+					Server: cfg.AgentBinaryCipdServer,
+				},
+				SecretBytes: secretBytes,
+			},
+		}
+	}
+
+	baseExp := req.StartDeadline.AsTime().Sub(clock.Now(ctx))
+	if len(exps) == 0 {
+		return []*apipb.TaskSlice{genSlice(nil, baseExp)}, nil
+	}
+
+	var lastExp time.Duration
+	slices := make([]*apipb.TaskSlice, 0, len(exps))
+	for i := 1; i < len(exps); i++ {
+		curExp := exps[i] - lastExp
+		slices = append(slices, genSlice(dimsByExp[exps[i]], curExp))
+		lastExp = exps[i]
+	}
+
+	baseExp = max(baseExp-lastExp, 60*time.Second)
+	slices = append(slices, genSlice(dimsByExp[exps[0]], baseExp))
+	return slices, nil
+}
+
+// computeDimsByExp returns dimensions grouped by expirations and a sorted list
+// of expirations.
+// Dimensions in each group have been sorted by key and value.
+func computeDimsByExp(req *bbpb.RunTaskRequest) (map[time.Duration][]*apipb.StringPair, []time.Duration, error) {
+	dimsByExp := make(map[time.Duration][]*apipb.StringPair)
+	expSet := make(map[time.Duration]struct{})
+
+	for i, cache := range req.Caches {
+		exp := cache.WaitForWarmCache.AsDuration()
+		if exp == 0 {
+			continue
+		}
+		if exp%time.Minute != 0 {
+			return nil, nil, errors.Reason("cache %d: wait_for_warm_cache must be a multiple of a minute", i).Err()
+		}
+		dims := dimsByExp[exp]
+		dims = append(dims, &apipb.StringPair{
+			Key:   "caches",
+			Value: cache.Name,
+		})
+		dimsByExp[exp] = dims
+		expSet[exp] = struct{}{}
+	}
+
+	for _, dim := range req.Dimensions {
+		exp := dim.Expiration.AsDuration()
+		dimsByExp[exp] = append(dimsByExp[exp], &apipb.StringPair{
+			Key:   dim.Key,
+			Value: dim.Value,
+		})
+		expSet[exp] = struct{}{}
+	}
+
+	exps := make([]time.Duration, 0, len(expSet))
+	for exp := range expSet {
+		exps = append(exps, exp)
+	}
+	sort.Slice(exps, func(i, j int) bool {
+		return exps[i] < exps[j]
+	})
+	for i, exp := range exps {
+		if exp == 0 {
+			continue
+		}
+		// Add base dimensions if any.
+		dimsByExp[exp] = append(dimsByExp[exp], dimsByExp[0]...)
+		// Add dimensions with longer expirations.
+		for j := i + 1; j < len(exps); j++ {
+			dimsByExp[exp] = append(dimsByExp[exp], dimsByExp[exps[j]]...)
+		}
+		sort.Slice(dimsByExp[exp], func(i, j int) bool {
+			if dimsByExp[exp][i].Key < dimsByExp[exp][j].Key {
+				return true
+			}
+			if dimsByExp[exp][i].Key > dimsByExp[exp][j].Key {
+				return false
+			}
+			return dimsByExp[exp][i].Value < dimsByExp[exp][j].Value
+		})
+	}
+
+	return dimsByExp, exps, nil
 }
