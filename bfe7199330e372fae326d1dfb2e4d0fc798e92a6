@@ -88,6 +88,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbbccd7f_8829aabc",
+        "filename": "milo/ui/src/generic_libs/components/text_autocomplete/commit_or_clear.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1583098
+      },
+      "writtenOn": "2025-02-14T05:37:14Z",
+      "side": 1,
+      "message": "commit_or_clear.tsx\n\u003e\n// Copyright 2025 The LUCI Authors.\n//\n// Licensed under the Apache License, Version 2.0 (the \"License\");\n// you may not use this file except in compliance with the License.\n// You may obtain a copy of the License at\n//\n//      http://www.apache.org/licenses/LICENSE-2.0\n//\n// Unless required by applicable law or agreed to in writing, software\n// distributed under the License is distributed on an \"AS IS\" BASIS,\n// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n// See the License for the specific language governing permissions and\n// limitations under the License.\nimport { Close, KeyboardReturn } from \u0027@mui/icons-material\u0027;\nimport { IconButton",
+      "revId": "bfe7199330e372fae326d1dfb2e4d0fc798e92a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bef5691b_806d37c3",
