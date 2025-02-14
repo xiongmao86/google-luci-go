@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d07288d_0d984d1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2025-02-14T04:34:51Z",
+      "side": 1,
+      "message": "Hi Anne, can you elaborate more on the memory issues you\u0027re trying to solve. Specifically where are you hitting limits and the time to return permissions. I\u0027m trying to gather context on the benefits of this change",
+      "revId": "4c28943217891c1a73bd049767aa028b2f03ac7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
