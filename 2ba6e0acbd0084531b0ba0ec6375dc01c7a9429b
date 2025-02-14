@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3948c2e9_2ebd4257",
+        "filename": "milo/ui/src/authdb/components/group_permissions.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-14T05:27:03Z",
+      "side": 1,
+      "message": "It\u0027s generally not a good idea to use the index as the key, in case the order of elements changes. You can use the realm name.",
+      "revId": "2ba6e0acbd0084531b0ba0ec6375dc01c7a9429b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb77e542_78ae1a49",
+        "filename": "milo/ui/src/authdb/components/group_permissions.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-14T05:27:03Z",
+      "side": 1,
+      "message": "Similarly, just use the permission.",
+      "revId": "2ba6e0acbd0084531b0ba0ec6375dc01c7a9429b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
