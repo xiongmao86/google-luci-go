@@ -34,6 +34,24 @@
       "parentUuid": "3d07288d_0d984d1a",
       "revId": "4c28943217891c1a73bd049767aa028b2f03ac7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "939fed79_1c5ea926",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-14T05:17:39Z",
+      "side": 1,
+      "message": "There isn\u0027t a memory limit actively being hit - I just realized we could wait until later to look up the name of the permission so we can store and sort `uint32`s instead of `string`s.\n\nAdded bonus: the bindings in the AuthDB\u0027s realms are index-based. This change makes `AnalyzePrincipalPermissions` easier to test as the result should be the combination of the indices in the input realms per principal.",
+      "parentUuid": "95480be3_d63b0477",
+      "revId": "4c28943217891c1a73bd049767aa028b2f03ac7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
