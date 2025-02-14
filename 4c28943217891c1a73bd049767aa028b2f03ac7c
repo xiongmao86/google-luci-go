@@ -52,6 +52,24 @@
       "parentUuid": "95480be3_d63b0477",
       "revId": "4c28943217891c1a73bd049767aa028b2f03ac7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36a88aea_8685bfe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-14T05:23:37Z",
+      "side": 1,
+      "message": "Also, permission names are of the rough format `\u003cservice\u003e.\u003cresource\u003e.\u003caction\u003e`, minimum 5 bytes but most likely more as each component is usually more than a single character.",
+      "parentUuid": "939fed79_1c5ea926",
+      "revId": "4c28943217891c1a73bd049767aa028b2f03ac7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
