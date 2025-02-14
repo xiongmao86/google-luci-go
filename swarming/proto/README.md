@@ -4,7 +4,7 @@ Source:
 
 *   Repo: https://chromium.googlesource.com/infra/luci/luci-py
 *   Path: appengine/swarming/proto
-*   Revision: ef758a7710349548403b9744ad08ea76e34b5a9e
+*   Revision: 34dacf1856a9ce06f7c98bfe1975740113f68cd7
 
 ## Updating
 
