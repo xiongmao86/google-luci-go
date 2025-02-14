@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1f53b1_dc7cca3c",
+        "filename": "milo/ui/src/authdb/components/group_permissions.test.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-14T04:02:12Z",
+      "side": 1,
+      "message": "You could loop over the permissions in the mock response and expect each. Similar for the tests below.",
+      "revId": "fbd72638e695977c80189bca12381661380c57f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f65e2452_7a3e4360",
+        "filename": "milo/ui/src/authdb/components/group_permissions.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-14T04:02:12Z",
+      "side": 1,
+      "message": "`realmPermissions` will always be defined now. You can do only the check of `realmPermissions.length \u003d\u003d\u003d 0 ?`.",
+      "revId": "fbd72638e695977c80189bca12381661380c57f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70ce0fe5_1ba2fc9d",
+        "filename": "milo/ui/src/authdb/testing_tools/mocks/group_permissions_mock.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-14T04:02:12Z",
+      "side": 1,
+      "message": "`2025`",
+      "revId": "fbd72638e695977c80189bca12381661380c57f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
