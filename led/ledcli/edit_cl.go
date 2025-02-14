@@ -178,10 +178,9 @@ func parseCrChangeListURL(clURL string, resolveChange changeResolver) (*bbpb.Ger
 	return ret, nil
 }
 
-func gerritResolver(ctx context.Context) changeResolver {
+func gerritResolver(ctx context.Context, authClient *http.Client) changeResolver {
 	return func(host string, change int64) (string, int64, error) {
-		// TODO(crbug/1211623): allow authentication for internal hosts.
-		gc, err := gerritapi.NewRESTClient(http.DefaultClient, host, false)
+		gc, err := gerritapi.NewRESTClient(authClient, host, true)
 		if err != nil {
 			return "", 0, errors.Annotate(err, "creating new gerrit client").Err()
 		}
@@ -215,7 +214,14 @@ func (c *cmdEditCl) validateFlags(ctx context.Context, positionals []string, _ s
 		return errors.New("cannot specify both -remove and -no-implicit-clear")
 	}
 
-	c.gerritChange, err = parseCrChangeListURL(positionals[0], gerritResolver(ctx))
+	authClient, err := c.authenticator.Client()
+	if err == auth.ErrLoginRequired {
+		return errors.New("Login required: run `led auth-login`.")
+	} else if err != nil {
+		return errors.Annotate(err, "authenticating").Err()
+	}
+
+	c.gerritChange, err = parseCrChangeListURL(positionals[0], gerritResolver(ctx, authClient))
 	return errors.Annotate(err, "invalid URL_TO_CHANGESET").Err()
 }
 
