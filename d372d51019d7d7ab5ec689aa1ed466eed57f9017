@@ -16,6 +16,29 @@
       "message": "PTAL\n\nWill be used to cache service account tokens in Swarming. Without it I\u0027m afraid we may start hitting some quotas (there\u0027s ~\u003d100 QPS to the token minting method, with like 99% of them served from cache).\n\nThis doesn\u0027t introduce any coupling to memcache. If memcache gets deprecated, we will be able to setup Redis and VPC Connector and switch to `redisconn` module that will implement the same BlobCache interface.",
       "revId": "d372d51019d7d7ab5ec689aa1ed466eed57f9017",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ba8f12c_2cef9b31",
+        "filename": "server/internal/gae/gae.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-15T00:50:58Z",
+      "side": 1,
+      "message": "this is what GAE sdk uses 🤷",
+      "range": {
+        "startLine": 74,
+        "startChar": 23,
+        "endLine": 74,
+        "endChar": 27
+      },
+      "revId": "d372d51019d7d7ab5ec689aa1ed466eed57f9017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
