@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "198a519a_224884be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-15T00:49:06Z",
+      "side": 1,
+      "message": "PTAL\n\nWill be used to cache service account tokens in Swarming. Without it I\u0027m afraid we may start hitting some quotas (there\u0027s ~\u003d100 QPS to the token minting method, with like 99% of them served from cache).\n\nThis doesn\u0027t introduce any coupling to memcache. If memcache gets deprecated, we will be able to setup Redis and VPC Connector and switch to `redisconn` module that will implement the same BlobCache interface.",
+      "revId": "d372d51019d7d7ab5ec689aa1ed466eed57f9017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
