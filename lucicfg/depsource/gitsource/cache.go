@@ -1,0 +1,457 @@
+// Copyright 2025 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package gitsource
+
+import (
+	"bufio"
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"encoding/base64"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+	"sync"
+
+	"go.chromium.org/luci/common/exec"
+	"go.chromium.org/luci/common/logging"
+)
+
+// Cache maintains all state related to an on-disk cache for one or more
+// Fetchers.
+//
+// This is safe to use from multiple goroutines or processes.
+//
+// Because of the way that git promisors work, we need to keep a separate bare
+// repo for each remote - specifically, if you configure multiple promisors in
+// the same repo, git will assume that ALL of them potentially have a view of
+// the whole repo content, and will ask each of them, in the order they appear
+// in gitconfig, for missing objects.
+//
+// We expect to have multiple, unrelated, remotes, so we need to keep it
+// separated.
+type Cache struct {
+	cacheRoot string
+
+	repos   map[string]*RepoCache
+	reposMu sync.RWMutex
+}
+
+func New(cacheRoot string) (*Cache, error) {
+	if cleaned := filepath.Clean(cacheRoot); cacheRoot != cleaned {
+		return nil, fmt.Errorf("cacheRoot is not clean: %q (cleaned=%q)", cacheRoot, cleaned)
+	}
+	if !filepath.IsAbs(cacheRoot) {
+		return nil, fmt.Errorf("cacheRoot is not absolute: %q", cacheRoot)
+	}
+	return &Cache{cacheRoot: cacheRoot}, os.MkdirAll(cacheRoot, 0777)
+}
+
+func (c *Cache) ForRepo(ctx context.Context, url string) (*RepoCache, error) {
+	if c.cacheRoot == "" {
+		return nil, errors.New("gitsource.Cache must be constructed with gitsource.New")
+	}
+
+	c.reposMu.RLock()
+	cur := c.repos[url]
+	c.reposMu.RUnlock()
+	if cur != nil {
+		return cur, nil
+	}
+
+	c.reposMu.Lock()
+	defer c.reposMu.Unlock()
+	if cur := c.repos[url]; cur != nil {
+		return cur, nil
+	}
+
+	h := sha256.New()
+	io.WriteString(h, url)
+	id := base64.RawURLEncoding.EncodeToString(h.Sum(nil))
+
+	ret := &RepoCache{repoRoot: filepath.Join(c.cacheRoot, id)}
+
+	if err := os.MkdirAll(ret.repoRoot, 0777); err != nil {
+		return nil, fmt.Errorf("making root dir: %w", err)
+	}
+
+	if err := ret.git(ctx, "init", "--bare"); err != nil {
+		return nil, fmt.Errorf("failed to init repoRoot %q: %w", ret.repoRoot, err)
+	}
+
+	err := ret.setConfigBlock(ctx, configBlock{
+		section: "remote.origin",
+		config: map[string]string{
+			"url":                url,
+			"fetch":              "+refs/*:refs/*",
+			"promisor":           "true",
+			"partialclonefilter": "blob:none",
+		},
+		version: 1,
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	// We can't ensure that the commits we fetch are reachable from the refs
+	// - it's easiest to just disable GC for now.
+	if err := ret.git(ctx, "config", "gc.auto", "0"); err != nil {
+		return nil, err
+	}
+
+	if c.repos == nil {
+		c.repos = make(map[string]*RepoCache)
+	}
+	c.repos[url] = ret
+	return ret, nil
+}
+
+type RepoCache struct {
+	// path/to/<Cache.repoRoot>/<sha256(remoteUrl)
+	repoRoot string
+
+	// map ref -> resolved
+	lsRemoteCache map[string]string
+	lsRemoteMu    sync.RWMutex
+
+	// batchProc is a `git cat-file --batch` process. Interacting with this via
+	// batchProcStdin/batchProcStdout needs to hold batchProcMu until the entire
+	// response has been consumed from batchProcStdout.
+	batchProcMu     sync.Mutex
+	batchProc       *exec.Cmd
+	batchProcStdin  io.WriteCloser
+	batchProcStdout *bufio.Reader
+}
+
+func (c *RepoCache) mkGitCmd(ctx context.Context, args []string) *exec.Cmd {
+	fullArgs := append([]string{"--git-dir"}, c.repoRoot)
+	fullArgs = append(fullArgs, args...)
+	ret := exec.CommandContext(ctx, "git", fullArgs...)
+	ret.Dir = c.repoRoot
+	logging.Infof(ctx, "running: %s", ret)
+	return ret
+}
+
+func (c *RepoCache) fixCmdErr(cmd *exec.Cmd, err error) error {
+	if err == nil {
+		return nil
+	}
+	return fmt.Errorf("running %s: %w", cmd, err)
+}
+
+// git runs the command, returning an error unless the command succeeded.
+func (c *RepoCache) git(ctx context.Context, args ...string) error {
+	cmd := c.mkGitCmd(ctx, args)
+	return c.fixCmdErr(cmd, cmd.Run())
+}
+
+// gitOutput returns the stdout from this git command
+func (c *RepoCache) gitOutput(ctx context.Context, args ...string) ([]byte, error) {
+	cmd := c.mkGitCmd(ctx, args)
+	out, err := cmd.Output()
+	return out, c.fixCmdErr(cmd, err)
+}
+
+// gitTest returns:
+//
+//   - (true, nil) if the command succeeded
+//   - (false, nil) if the command ran but returned a non-zero exit code.
+//   - (false, err) if the command failed to run or ran abnormally.
+func (c *RepoCache) gitTest(ctx context.Context, args ...string) (bool, error) {
+	cmd := c.mkGitCmd(ctx, args)
+	err := cmd.Run()
+	if err == nil {
+		return true, nil
+	}
+
+	var exitErr *exec.ExitError
+	if errors.As(err, &exitErr) {
+		err = nil
+	}
+	return false, c.fixCmdErr(cmd, err)
+}
+
+func (c *RepoCache) setConfigBlock(ctx context.Context, cb configBlock) error {
+	versionKey := fmt.Sprintf("%s.gitsourceVersion", cb.section)
+	versionStr := strconv.Itoa(cb.version)
+
+	val, err := c.gitOutput(ctx, "config", "get", versionKey)
+	if err == nil {
+		// need to add this
+	} else if err := filterCode(err, 1); err != nil {
+		return err
+	} else {
+		if string(val) == versionStr {
+			return nil // present and correct version
+		}
+		if len(val) > 0 {
+			if err := c.git(ctx, "config", "remove-section", cb.section); err != nil {
+				return err
+			}
+		}
+	}
+
+	for key, value := range cb.config {
+		if err := c.git(ctx, "config", "set", fmt.Sprintf("%s.%s", cb.section, key), value); err != nil {
+			return err
+		}
+	}
+	return c.git(ctx, "config", "set", versionKey, versionStr)
+}
+
+func (c *RepoCache) lsRemote(ctx context.Context, ref string) (fetch_head string, err error) {
+	c.lsRemoteMu.RLock()
+	fetch_head, ok := c.lsRemoteCache[ref]
+	c.lsRemoteMu.RUnlock()
+	if ok {
+		return
+	}
+
+	c.lsRemoteMu.Lock()
+	defer c.lsRemoteMu.Unlock()
+	if fetch_head, ok = c.lsRemoteCache[ref]; ok {
+		return
+	}
+
+	err = c.git(ctx, "fetch", "--depth", "1", "origin", fmt.Sprintf("+%s:%s", ref, ref))
+	if err != nil {
+		return
+	}
+
+	fetch_headBytes, err := c.gitOutput(ctx, "rev-parse", ref)
+	if err != nil {
+		return
+	}
+
+	if c.lsRemoteCache == nil {
+		c.lsRemoteCache = make(map[string]string)
+	}
+	fetch_head = string(fetch_headBytes)
+	c.lsRemoteCache[ref] = fetch_head
+	return
+}
+
+type configBlock struct {
+	section string
+	config  map[string]string
+	version int
+}
+
+func filterCode(err error, codes ...int) error {
+	var exitErr *exec.ExitError
+	if errors.As(err, &exitErr) {
+		ec := exitErr.ExitCode()
+		for _, code := range codes {
+			if ec == code {
+				return nil
+			}
+		}
+	}
+	return err
+}
+
+var (
+	errNoParent = errors.New("extractParent failed to find parent line")
+)
+
+// NOTE: rev-parse does not work; it will attempt to fetch the parent.
+func (c *RepoCache) extractParent(ctx context.Context, commit string) (string, error) {
+	commitData, err := c.gitOutput(ctx, "cat-file", "commit", commit)
+	if err != nil {
+		return "", err
+	}
+	lineScanner := bufio.NewScanner(bytes.NewReader(commitData))
+	for lineScanner.Scan() {
+		line := lineScanner.Text()
+		if strings.HasPrefix(line, "parent ") {
+			return line[len("parent "):], nil
+		}
+	}
+	return "", errNoParent
+}
+
+//go:generate stringer -type=objectKind
+type objectKind int
+
+const (
+	unknownKind objectKind = iota
+	commitKind
+	blobKind
+	treeKind
+
+	externalSymlink
+	danglingSymlink
+	loopingSymlink
+	notdirSymlink
+)
+
+var kindMap = map[string]objectKind{
+	"commit":   commitKind,
+	"blob":     blobKind,
+	"tree":     treeKind,
+	"symlink":  externalSymlink,
+	"dangling": danglingSymlink,
+	"loop":     loopingSymlink,
+	"notdir":   notdirSymlink,
+}
+
+func parseKind(data string) objectKind {
+	// 0 val is unknownKind, so missing strings will be unknownKind
+	return kindMap[data]
+}
+
+func (c *RepoCache) clearBatchProcLocked() {
+	if c.batchProc != nil {
+		c.batchProc.Process.Kill()
+	}
+	if c.batchProcStdin != nil {
+		c.batchProcStdin.Close()
+	}
+	c.batchProc = nil
+	c.batchProcStdin = nil
+	c.batchProcStdout = nil
+}
+
+func (c *RepoCache) parseCatFileResponseLocked() (kind objectKind, data []byte, err error) {
+	// first, pull through to the next NULL - this is our status line
+	statusBytes, err := c.batchProcStdout.ReadBytes(0)
+	if err != nil {
+		return
+	}
+
+	status := string(statusBytes[:len(statusBytes)-1]) // trim off the NULL at the end
+
+	// next, check the end of the status line. This will tell us if we are in an
+	// error condition of some kind.
+	if strings.HasSuffix(status, " missing") || strings.HasSuffix(status, " ambiguous") {
+		// these have no additional data on the line, just return these directly as
+		// an error.
+		err = errors.New(status)
+		return
+	}
+
+	// All other types end with ... <size> NULL, so read that out now.
+	tokens := strings.Split(status, " ")
+
+	size, err := strconv.ParseInt(tokens[len(tokens)-1], 10, 64)
+	if err != nil {
+		err = fmt.Errorf("could not parse size %q: %w", tokens[len(tokens)-1], err)
+		return
+	}
+
+	data = make([]byte, size)
+	_, err = io.ReadFull(c.batchProcStdout, data)
+	if err != nil {
+		err = fmt.Errorf("could not read full data: %w", err)
+		return
+	}
+
+	b, err := c.batchProcStdout.ReadByte()
+	if err != nil {
+		err = fmt.Errorf("could not read terminal NULL: %w", err)
+		return
+	}
+	if b != 0 {
+		err = fmt.Errorf("non-NULL followed object data?")
+		return
+	}
+	kind = parseKind(tokens[len(tokens)-2])
+	return
+}
+
+func (c *RepoCache) ensureCatFileBatchProcLocked(ctx context.Context) error {
+	if c.batchProc == nil {
+		c.batchProc = exec.Command(ctx, "git", "--git-dir", c.repoRoot, "cat-file", "--batch", "-Z", "--follow-symlinks")
+
+		var err error
+		c.batchProcStdin, err = c.batchProc.StdinPipe()
+		if err != nil {
+			return err
+		}
+
+		var stdoutPipe io.Reader
+		stdoutPipe, err = c.batchProc.StdoutPipe()
+		if err != nil {
+			return err
+		}
+		c.batchProcStdout = bufio.NewReader(stdoutPipe)
+
+		logging.Infof(ctx, "launching batch: %s", c.batchProc)
+		if err = c.batchProc.Start(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (c *RepoCache) catFile(ctx context.Context, commit, path string) (kind objectKind, data []byte, err error) {
+	request := fmt.Sprintf("%s:%s", commit, path)
+
+	kind, data, err = func() (kind objectKind, data []byte, err error) {
+		defer func() {
+			if err != nil {
+				c.clearBatchProcLocked()
+			}
+		}()
+
+		c.batchProcMu.Lock()
+		defer c.batchProcMu.Unlock()
+
+		if err = c.ensureCatFileBatchProcLocked(ctx); err != nil {
+			return
+		}
+
+		logging.Infof(ctx, "catFile %s", request)
+		_, err = fmt.Fprintf(c.batchProcStdin, "%s\x00", request)
+		if err != nil {
+			return
+		}
+		logging.Infof(ctx, ">> REQ")
+		kind, data, err = c.parseCatFileResponseLocked()
+		logging.Infof(ctx, "<< RESP(%d)", len(data))
+		return
+	}()
+	if err != nil {
+		return unknownKind, nil, err
+	}
+
+	// Handle error cases:
+	switch kind {
+	case externalSymlink:
+		err = fmt.Errorf("symlink points out of repo: %q", string(data))
+	case danglingSymlink:
+		err = fmt.Errorf("symlink (transitively?) points to a missing file: %q", string(data))
+	case loopingSymlink:
+		err = fmt.Errorf("symlink (transitively?) points to itself (or has >40 hops): %q", string(data))
+	case notdirSymlink:
+		err = fmt.Errorf("symlink (transitively?) uses file as directory: %q", string(data))
+	}
+	return
+}
+
+func (c *RepoCache) catFileBlob(ctx context.Context, commit, path string) ([]byte, error) {
+	kind, data, err := c.catFile(ctx, commit, path)
+	if err != nil {
+		return nil, err
+	}
+	if kind != blobKind {
+		return nil, fmt.Errorf("not a blob: %s", kind)
+	}
+	return data, nil
+}
