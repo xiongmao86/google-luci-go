@@ -16,6 +16,24 @@
       "message": "This is where the issue would come from. The filter value is updated first then the searchParams. To keep things in sync, the workaround is to just fetch the filter from the searchParams. This actually removes the redundant request we wanted to avoid. I guess we may want to talk about how a lot of state is lifted from searchParams.",
       "revId": "23a26b16ddc3938562826d01ecdc69b270e767db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1161cebd_18812c9b",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-17T11:09:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4b3eb9a_ce3817a5",
+      "revId": "23a26b16ddc3938562826d01ecdc69b270e767db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
