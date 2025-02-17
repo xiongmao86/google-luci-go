@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f5ed8bc_144a8c68",
+        "filename": "milo/ui/src/authdb/common/helpers.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-17T02:38:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20381247_9e2b0416",
+      "revId": "4221aebf6ccffe00b5119684d0cd9bb67021c118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18174141_01d3c01d",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "406106bc_a7df1810",
+        "filename": "milo/ui/src/authdb/common/helpers.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-17T02:38:32Z",
+      "side": 1,
+      "message": "Hmm I got this helper function from v2, do you think I should change it?",
+      "parentUuid": "18174141_01d3c01d",
+      "revId": "4221aebf6ccffe00b5119684d0cd9bb67021c118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "618feced_62f9f824",
         "filename": "milo/ui/src/authdb/components/group_listing.tsx",
         "patchSetId": 10
@@ -48,6 +84,24 @@
       "writtenOn": "2025-02-13T22:17:56Z",
       "side": 1,
       "message": "Do these actually need to be states? The group listing is read-only, no editing.\n\nI would have thought you could just set (after the `isLoading` and `isError` checks):\n```\nconst members: string[] \u003d response?.members?.map((member) \u003d\u003e stripPrefix(\u0027user\u0027, member)) || [];\nconst globs: string[] \u003d response?.globs || [];\nconst nested: string[] \u003d response?.nested || [];\n```",
+      "revId": "4221aebf6ccffe00b5119684d0cd9bb67021c118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b18c676_0585402e",
+        "filename": "milo/ui/src/authdb/components/group_listing.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-17T02:38:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "618feced_62f9f824",
       "revId": "4221aebf6ccffe00b5119684d0cd9bb67021c118",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "49c4e6a5_a5ecbc21",
+        "filename": "milo/ui/src/authdb/components/group_listing.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-17T02:38:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7c55147_185012c6",
+      "revId": "4221aebf6ccffe00b5119684d0cd9bb67021c118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "977fa668_cb6c82cb",
         "filename": "milo/ui/src/authdb/components/group_listing.tsx",
         "patchSetId": 10
@@ -82,6 +154,24 @@
       "writtenOn": "2025-02-13T22:17:56Z",
       "side": 1,
       "message": "Huh, I would have that the `isLoading` check above would be sufficient.",
+      "revId": "4221aebf6ccffe00b5119684d0cd9bb67021c118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d9b2430_c1a5b418",
+        "filename": "milo/ui/src/authdb/components/group_listing.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-17T02:38:32Z",
+      "side": 1,
+      "message": "Removed now that its not a state, looks OK now",
+      "parentUuid": "977fa668_cb6c82cb",
       "revId": "4221aebf6ccffe00b5119684d0cd9bb67021c118",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
