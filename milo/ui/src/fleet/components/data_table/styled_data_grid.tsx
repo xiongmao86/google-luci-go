@@ -12,39 +12,38 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { colors } from '@mui/material';
+import { colors, SxProps, Theme } from '@mui/material';
 import { DataGrid, DataGridProps, gridClasses } from '@mui/x-data-grid';
 
 export const StyledGrid = (props: DataGridProps) => {
+  let style: SxProps<Theme> = {
+    border: 'none',
+    [`& .${gridClasses.columnHeader}`]: {
+      backgroundColor: colors.grey[100],
+      height: 'unset !important',
+      minHeight: 56,
+    },
+    [`& .${gridClasses.columnSeparator}`]: {
+      color: colors.grey[400],
+    },
+    [`& .${gridClasses.filler}`]: {
+      background: colors.grey[100],
+    },
+    [`& .${gridClasses.columnHeaderTitle}`]: {
+      whiteSpace: 'normal',
+    },
+  };
+
   // We want to add padding to table cells but not add too much padding if
   // there are checkboxes since they increase the height of the table.
-  const cellStyles = props.checkboxSelection
-    ? {}
-    : {
+  if (props.checkboxSelection) {
+    style = {
+      ...style,
+      [`& .${gridClasses.cell}`]: {
         py: 2,
-      };
+      },
+    };
+  }
 
-  return (
-    <DataGrid
-      sx={{
-        border: 'none',
-        [`& .${gridClasses.columnHeader}`]: {
-          backgroundColor: colors.grey[100],
-          height: 'unset !important',
-          minHeight: 56,
-        },
-        [`& .${gridClasses.columnSeparator}`]: {
-          color: colors.grey[400],
-        },
-        [`& .${gridClasses.filler}`]: {
-          background: colors.grey[100],
-        },
-        [`& .${gridClasses.cell}`]: cellStyles,
-        [`& .${gridClasses.columnHeaderTitle}`]: {
-          whiteSpace: 'normal',
-        },
-      }}
-      {...props}
-    />
-  );
+  return <DataGrid sx={style} {...props} />;
 };
