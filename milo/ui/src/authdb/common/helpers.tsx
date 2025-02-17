@@ -69,3 +69,15 @@ export const isMember = (item: string) => {
 export const isSubgroup = (item: string) => {
   return nameRe.test(item!);
 };
+
+// Strips '<prefix>:' from a string if it starts with it.
+export function stripPrefix(prefix: string, value: string) {
+  if (!value) {
+    return '';
+  }
+  if (value.slice(0, prefix.length + 1) === prefix + ':') {
+    return value.slice(prefix.length + 1, value.length);
+  } else {
+    return value;
+  }
+}
