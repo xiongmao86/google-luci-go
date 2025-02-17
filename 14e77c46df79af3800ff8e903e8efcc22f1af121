@@ -116,6 +116,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9bb0153_d35d1b2d",
+        "filename": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-17T06:17:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa491f21_ba1e3594",
+      "revId": "14e77c46df79af3800ff8e903e8efcc22f1af121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21f7211f_b1dc43de",
@@ -153,6 +171,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "199d68f3_21c6632d",
+        "filename": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-17T06:17:27Z",
+      "side": 1,
+      "message": "That\u0027s not correct.\nI want to find the last token with starting position before the specified cursor position. The `.find` version will give me the first one.",
+      "parentUuid": "21f7211f_b1dc43de",
+      "revId": "14e77c46df79af3800ff8e903e8efcc22f1af121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d8fb98d_20e4d2e1",
         "filename": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
         "patchSetId": 3
@@ -170,6 +206,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b689417_6c28dd77",
+        "filename": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-17T06:17:27Z",
+      "side": 1,
+      "message": "This is going from end to start. there\u0027s no findLast.",
+      "parentUuid": "3d8fb98d_20e4d2e1",
+      "revId": "14e77c46df79af3800ff8e903e8efcc22f1af121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e016d30e_22f552d2",
         "filename": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
         "patchSetId": 3
@@ -181,6 +235,24 @@
       "writtenOn": "2025-02-17T05:04:16Z",
       "side": 1,
       "message": "nit: perhaps use while(true)",
+      "revId": "14e77c46df79af3800ff8e903e8efcc22f1af121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f05936d_7b9bbaf9",
+        "filename": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-17T06:17:27Z",
+      "side": 1,
+      "message": "`while(true)` triggers an eslint warning.",
+      "parentUuid": "e016d30e_22f552d2",
       "revId": "14e77c46df79af3800ff8e903e8efcc22f1af121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
