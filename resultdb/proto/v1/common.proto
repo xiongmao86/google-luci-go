@@ -166,6 +166,23 @@ message TestVariantIdentifier {
   string case_name = 7;
 }
 
+// SimpleTestVariantIdentifier represents the identity of a test variant in flat form (simple form).
+message SimpleTestVariantIdentifier {
+  // A unique identifier of the test in a LUCI project.
+  // Regex: ^[[::print::]]{1,512}$
+  //
+  // Refer to TestResult.test_id for details.
+  string test_id = 1;
+
+  // Description of one specific way of running the test,
+  // e.g. a specific bucket, builder and a test suite.
+  Variant variant = 2;
+
+  // Hash of the variant.
+  // hex(sha256(sorted(''.join('%s:%s\n' for k, v in variant.items()))))[:8].
+  string variant_hash = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
 // GitilesCommit specifies the position of the gitiles commit an invocation
 // ran against, in a repository's commit log. More specifically, a ref's commit
 // log.
@@ -266,4 +283,19 @@ message GitilesRef {
   // Commit ref, e.g. "refs/heads/main" from which the commit was fetched.
   // Not the branch name, use "refs/heads/branch"
   string ref = 3;
+}
+
+// AggregationLevel defines the levels that test verdicts can be
+// aggregated to.
+enum AggregationLevel {
+  // Aggregation level not specified. Do not use.
+  AGGREGATION_LEVEL_UNSPECIFIED = 0;
+  // Aggregate to the invocation level.
+  INVOCATION = 1;
+  // Aggregate to the module level.
+  MODULE = 2;
+  // Aggregate to the coarse name level.
+  COARSE = 3;
+  // Aggregate to the fine name level.
+  FINE = 4;
 }
