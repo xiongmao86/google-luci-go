@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa491f21_ba1e3594",
+        "filename": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-17T05:04:16Z",
+      "side": 1,
+      "message": "nit: unprocessedInput?",
+      "fixSuggestions": [
+        {
+          "fixId": "dc35e984_ef2ce67b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "  private unprocessedInput: string;\n"
+            },
+            {
+              "path": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "    this.unprocessedInput \u003d this.input;\n"
+            },
+            {
+              "path": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "    while (this.unprocessedInput !\u003d\u003d \u0027\u0027) {\n"
+            },
+            {
+              "path": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "    while (this.unprocessedInput !\u003d\u003d \u0027\u0027 \u0026\u0026 this.processedLen \u003c\u003d cursorPos) {\n"
+            },
+            {
+              "path": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 144,
+                "endChar": 0
+              },
+              "replacement": "    while (\n      this.unprocessedInput !\u003d\u003d \u0027\u0027 \u0026\u0026\n      this.cachedTokens.length \u003c beforeIndex\n    ) {\n"
+            },
+            {
+              "path": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
+              "range": {
+                "startLine": 169,
+                "startChar": 0,
+                "endLine": 170,
+                "endChar": 0
+              },
+              "replacement": "      while (i \u003e\u003d this.cachedTokens.length \u0026\u0026 this.unprocessedInput !\u003d\u003d \u0027\u0027) {\n"
+            },
+            {
+              "path": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
+              "range": {
+                "startLine": 189,
+                "startChar": 0,
+                "endLine": 190,
+                "endChar": 0
+              },
+              "replacement": "    if (this.unprocessedInput \u003d\u003d\u003d \u0027\u0027) {\n"
+            },
+            {
+              "path": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
+              "range": {
+                "startLine": 194,
+                "startChar": 0,
+                "endLine": 195,
+                "endChar": 0
+              },
+              "replacement": "    const matches \u003d LEXER_RE.exec(this.unprocessedInput);\n"
+            },
+            {
+              "path": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
+              "range": {
+                "startLine": 202,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": "    this.unprocessedInput \u003d this.unprocessedInput.slice(matches[0].length);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "14e77c46df79af3800ff8e903e8efcc22f1af121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21f7211f_b1dc43de",
+        "filename": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-17T05:04:16Z",
+      "side": 1,
+      "message": "nit: you can simplify this with `cachedTokens.find`",
+      "fixSuggestions": [
+        {
+          "fixId": "c7ca80e3_221bcd5e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "    return this.cachedTokens.find(\n      (token) \u003d\u003e\n        (!allowWS || token.kind !\u003d\u003d TokenKind.Whitespace) \u0026\u0026\n        token.startPos \u003c cursorPos,\n    );\n"
+            }
+          ]
+        }
+      ],
+      "revId": "14e77c46df79af3800ff8e903e8efcc22f1af121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d8fb98d_20e4d2e1",
+        "filename": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-17T05:04:16Z",
+      "side": 1,
+      "message": "maybe this too can be replaced with a `find`",
+      "revId": "14e77c46df79af3800ff8e903e8efcc22f1af121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e016d30e_22f552d2",
+        "filename": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-17T05:04:16Z",
+      "side": 1,
+      "message": "nit: perhaps use while(true)",
+      "revId": "14e77c46df79af3800ff8e903e8efcc22f1af121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
