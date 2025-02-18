@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02583d6d_28de15aa",
+        "filename": "server/gaememcache/blobcache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-18T19:02:46Z",
+      "side": 1,
+      "message": "Why `\u0026rc.namespace`, not `rc.namespace`?",
+      "range": {
+        "startLine": 41,
+        "startChar": 13,
+        "endLine": 41,
+        "endChar": 14
+      },
+      "revId": "5834d25d80749ebfd7b077afe2040f72311afed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
