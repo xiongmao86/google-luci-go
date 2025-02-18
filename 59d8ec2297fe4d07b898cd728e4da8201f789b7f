@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf362a72_41c511c1",
+        "filename": "cv/internal/tryjob/execute/reuse_backend.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2025-02-18T17:40:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17c98766_57521a77",
+      "range": {
+        "startLine": 137,
+        "startChar": 64,
+        "endLine": 137,
+        "endChar": 101
+      },
+      "revId": "59d8ec2297fe4d07b898cd728e4da8201f789b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05dbf6c3_f0538037",
@@ -159,6 +183,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "893db2f9_2520a2b1",
+        "filename": "cv/internal/tryjob/execute/reuse_backend.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2025-02-18T17:40:47Z",
+      "side": 1,
+      "message": "This is in a `for` loop over `tj.CLPatchsets`, so if we returned unconditionally then we we\u0027d only check the first `CLPatchset`. I think the current behavior is right, but correct me if I\u0027m wrong.",
+      "parentUuid": "05dbf6c3_f0538037",
+      "range": {
+        "startLine": 139,
+        "startChar": 2,
+        "endLine": 139,
+        "endChar": 5
+      },
+      "revId": "59d8ec2297fe4d07b898cd728e4da8201f789b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7390aa_a0c9e066",
+        "filename": "cv/internal/tryjob/execute/reuse_backend.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2025-02-18T17:40:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3a4d8e3_83fc8c44",
+      "range": {
+        "startLine": 139,
+        "startChar": 23,
+        "endLine": 139,
+        "endChar": 54
+      },
+      "revId": "59d8ec2297fe4d07b898cd728e4da8201f789b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cbe5f2dc_63875dfa",
         "filename": "cv/internal/tryjob/execute/reuse_backend.go",
         "patchSetId": 11
@@ -192,6 +264,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8df4ad2_bd3b7676",
+        "filename": "cv/internal/tryjob/execute/reuse_backend.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2025-02-18T17:40:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbe5f2dc_63875dfa",
+      "revId": "59d8ec2297fe4d07b898cd728e4da8201f789b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1347675_0a9dc646",
@@ -205,6 +295,24 @@
       "writtenOn": "2025-02-14T22:47:47Z",
       "side": 1,
       "message": "efficiency-nit: This is O(number_of_disable_reuse_footers*number_of_footers). I thinkn it\u0027s better to precomute a stringset of `tj.Definition.GetDisableReuseFooters()` and use Has check to reduce the time complexity to O(number_of_footers)",
+      "revId": "59d8ec2297fe4d07b898cd728e4da8201f789b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da8a279a_74afa76a",
+        "filename": "cv/internal/tryjob/execute/reuse_backend.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2025-02-18T17:40:47Z",
+      "side": 1,
+      "message": "Done, I updated the `DisableReuseFooters` field in `storage.proto` to be a map so it\u0027s always O(1) lookup everywhere it\u0027s used.",
+      "parentUuid": "b1347675_0a9dc646",
       "revId": "59d8ec2297fe4d07b898cd728e4da8201f789b7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -256,6 +364,30 @@
           ]
         }
       ],
+      "revId": "59d8ec2297fe4d07b898cd728e4da8201f789b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8afa6a1_a40d6a6f",
+        "filename": "cv/internal/tryjob/execute/work.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2025-02-18T17:40:47Z",
+      "side": 1,
+      "message": "Ooh great idea, done.",
+      "parentUuid": "cd5f9813_53eedd99",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 29
+      },
       "revId": "59d8ec2297fe4d07b898cd728e4da8201f789b7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
