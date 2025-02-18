@@ -24,9 +24,9 @@ describe('Test ClustersTableFilter component', () => {
   it('should display the failures filter', async () => {
     renderWithRouter(<ClustersTableFilter />, '/?q=');
 
-    await screen.findByTestId('failure_filter');
+    await screen.findByTestId('failure_filter_input');
 
-    expect(screen.getByTestId('failure_filter')).toBeInTheDocument();
+    expect(screen.getByTestId('failure_filter_input')).toBeInTheDocument();
   });
 
   it('given an existing filter, the filter should be pre-populated', async () => {
