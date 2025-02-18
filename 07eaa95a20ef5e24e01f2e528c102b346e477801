@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e14b547f_c9cec913",
+        "filename": "milo/ui/src/common/components/aip_160_filter/lexer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-18T04:11:36Z",
+      "side": 1,
+      "message": "Curious as to how the lexer works in general, do I need to destroy and create a new lexer everytime the user changes the input?\nIt is perhaps fine but I just wanted to make sure that this is how this works.",
+      "revId": "07eaa95a20ef5e24e01f2e528c102b346e477801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
