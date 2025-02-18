@@ -25,6 +25,7 @@ import { GroupPermissions } from '@/authdb/components/group_permissions';
 import {
   FullListingTabFlag,
   RealmsTabFlag,
+  LookupTabFlag,
 } from '@/authdb/hooks/feature_flags';
 import { useFeatureFlag } from '@/common/feature_flags';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
@@ -65,6 +66,7 @@ export function GroupDetails({ name, refetchList }: GroupDetailsProps) {
 
   const realmsFlag = useFeatureFlag(RealmsTabFlag);
   const listingFlag = useFeatureFlag(FullListingTabFlag);
+  const lookupFlag = useFeatureFlag(LookupTabFlag);
 
   const handleTabChange = (newValue: string) => {
     setSearchParams(
@@ -130,6 +132,11 @@ export function GroupDetails({ name, refetchList }: GroupDetailsProps) {
             )}
             {listingFlag && (
               <TabPanel value="listing" role="tabpanel" id="tabpanel-listing">
+                <span> WIP Full Listing Tab</span>
+              </TabPanel>
+            )}
+            {lookupFlag && (
+              <TabPanel value="lookup" role="tabpanel" id="tabpanel-lookup">
                 <span> WIP Full Listing Tab</span>
               </TabPanel>
             )}
