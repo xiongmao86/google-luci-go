@@ -22,6 +22,30 @@
       },
       "revId": "5834d25d80749ebfd7b077afe2040f72311afed4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fa84be7_94fcc76b",
+        "filename": "server/gaememcache/blobcache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-18T19:14:09Z",
+      "side": 1,
+      "message": "Because it is proto2, it uses `*string` for `optional string` fields.",
+      "parentUuid": "02583d6d_28de15aa",
+      "range": {
+        "startLine": 41,
+        "startChar": 13,
+        "endLine": 41,
+        "endChar": 14
+      },
+      "revId": "5834d25d80749ebfd7b077afe2040f72311afed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
