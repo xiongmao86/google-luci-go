@@ -224,6 +224,20 @@ CREATE TABLE InvocationExportRoots (
   -- sources not being resolved yet, see HasInheritedSourcesResolved.
   InheritedSources BYTES(MAX),
 
+   -- Copy state (to ShardedTestResults/ShardedTestExonerations tables).
+   --
+   -- Can be one of:
+   -- - INCOMPLETE(1) - The invocation has not yet been copied to the
+   --   root invocation or the copy is still in progress.
+   --   N.B. copies cannot commence until the invocation is at least
+   --   in FINALIZING state to avoid missing any results.
+   -- - COPIED_SELF(2) - The invocation has been copied to the root 
+   --   invocation, but copies of one or more of its included
+   --   invocations may still be incomplete.
+   -- - COPIED_RECURSIVE(3) - The invocation and all of its children
+   --   have been copied to the root invocation.
+   CopyState INT64,
+
   -- The timestamp a `invocation-ready-for-export` pub/sub notification was
   -- sent for this row. Used for debugging and to avoid triggering
   -- pub/sub notifications that were already sent.
@@ -550,3 +564,277 @@ CREATE TABLE Checkpoints (
   ExpiryTime TIMESTAMP NOT NULL,
 ) PRIMARY KEY(Project, ResourceId, ProcessId, Uniquifier),
   ROW DELETION POLICY (OLDER_THAN(ExpiryTime, INTERVAL 0 DAY));
+
+-- Stores a (root) invocation's shards.
+--
+-- This table exists primarily to simplify applying a 510 day TTL
+-- to the test results and exonerations data stored in nested tables.
+CREATE Table InvocationShards (
+  -- Identifies an invocation-shard.
+  -- Format: "${hex(shard_key)}:${user_provided_invocation_id}"
+  --
+  -- Where shard_id is a 32-bit unsigned integer, computed as:
+  -- shard_key = shard_base + shard_id * shard_step
+  -- Where:
+  -- - N is the number of shards in the invocation. Currently, N is
+  --   fixed to be 16.
+  -- - shard_id is the shard number we are trying to access [0, N-1].
+  -- - shard_step is (2^32 / N)
+  -- - shard_base is Mod(ToIntBigEndian(sha256(invocation_id)[:4]), shard_step).
+  --
+  -- This provides the following desired properties:
+  -- - Shards of the invocation are distributed uniformly throughout the keyspace
+  -- - It is possible to alter the number of shards an invocation has in future
+  --   without creating hot spots, either at the end of the table or
+  --   at points in the middle. (Which would occur if simply used ShardId here).
+  --
+  -- The following SQL can be used to compute the ID of a particular invocation
+  -- shard (provided here for debug use):
+  -- SELECT
+  --  CONCAT(
+  --   -- Hash component
+  --   -- Format 4-byte integer as hexadecimal.
+  --   (SELECT STRING_AGG(FORMAT('%02x', (
+  --     -- Hash of Invocation Id as 32-bit integer, modulo 2^32/N.
+  --     MOD(
+  --       CAST(CONCAT('0x', SUBSTR(TO_HEX(SHA256('<UserProvidedInvocationId>')), 0, 8)) AS INT64),
+  --       DIV(1<<32, <N>)
+  --     )
+  --     -- Add offset of given shard.
+  --     + <ShardId> * DIV(1<<32, <N>)
+  --   ) >> (byteIndex * 8) & 0xff), '') FROM UNNEST(GENERATE_ARRAY(3, 0, -1)) byteIndex),
+  --   -- Id Component
+  --   ':',
+  --   '<UserProvidedInvocationId>'
+  -- )
+  InvocationShardId STRING(MAX) NOT NULL,
+
+  -- The shard number.
+  -- Provided here for debugging purposes.
+  ShardId INT64 NOT NULL,
+
+  -- The invocation ID.
+  -- Provided here for debugging purposes only. Hash-prefixed
+  -- so it can be included in a secondary index without hotspotting.
+  -- Format: "${hex(sha256(user_provided_id)[:8])}:${user_provided_id}".
+  -- SQL query construction: "CONCAT(SUBSTR(TO_HEX(SHA256(${user_provided_id})), 0, 8), ':', ${user_provided_id})"
+  InvocationId STRING(MAX) NOT NULL,
+
+  -- When the invocation was created.
+  CreateTime TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp=true),
+) PRIMARY KEY (InvocationShardId),
+  -- Apply 1.5 year TTL to invocations. The deletion policy applied here will
+  -- apply to interleaved child tables. Leave 30 days for Spanner to actually
+  -- delete data from storage after the row is deleted.
+  ROW DELETION POLICY (OLDER_THAN(CreateTime, INTERVAL 510 DAY));
+
+CREATE INDEX InvocationShardsByInvocation
+  ON InvocationShards (InvocationId);
+
+-- Stores test results for (a shard of) a root invocation.
+--
+-- This table is optimised for aggregating test results into test verdicts
+-- (and beyond into higher-level test aggregates). This optimisation comes
+-- from the fact:
+-- - test results for the same test variant are stored adjacently
+-- - all test results for the same variant are in the same shard
+--   (not over multiple leaf invocations as in the TestResults table)
+-- As such, cross-span server shuffle of results is not needed to aggregate
+-- to verdicts.
+-- Note the latter property (same shard) is a guarantee of the server
+-- implementation and not enforced by Spanner.
+--
+-- We could have achieved the above by storing test results by
+-- root invocation, sorted by test variant, without any sharding.
+-- However, for large invocations (>2 million results), using only one
+-- shard is too slow as one Span server cannot read all results in a reasonable
+-- time. So we shard them to improve read performance.
+--
+-- Note: this table is not the source of truth for an invocation's test results,
+-- that remains the TestResults table in conjunction with IncludedInvocations
+-- table. However, once the invocation is finalized, then this table and TestResults
+-- / IncludedInvocations is guaranteed to provide the same result. (At least
+-- until data deletion interval is reached; deletion will not be perfectly
+-- synchronised.)
+CREATE TABLE ShardedTestResults (
+  -- Identifies an invocation shard.
+  -- Format: "${hex(shard_id)}:${user_provided_invocation_id}"
+  -- See ShardedInvocations for more details.
+  InvocationShardId STRING(MAX) NOT NULL,
+
+  -- Module name.
+  -- 
+  -- A module is a set of tests which run with the same test harness, and
+  -- typically corresponds with a unit of build, such as a bazel test target.
+  --
+  -- Note: Modules are identified by the combination of module name, scheme and
+  -- variant.
+  ModuleName STRING(MAX) NOT NULL,
+
+  -- The module scheme.
+  --
+  -- Must match one of the schemes in the ResultDB service configuration (see
+  -- go/resultdb-schemes). Additional values can be configured as needed.
+  ModuleScheme STRING(MAX) NOT NULL,
+
+  -- Module variant hash.
+  --
+  -- A hash of the key:variant pairs in the module variant.
+  -- Computed as hex(sha256(<concatenated_key_value_pairs>)[:8]),
+  -- where concatenated_key_value_pairs is the result of concatenating
+  -- variant pairs formatted as "<key>:<value>\n" in ascending key order.
+  -- Used in conjunction with ShardedTestResults.ModuleVariantHash column.
+  ModuleVariantHash STRING(16) NOT NULL,
+
+  -- Intermediate hierarchy - coarse name.
+  --
+  -- A scheme dependent value used to organise the test into a coarse group of related tests,
+  -- such as a package or directory.
+  CoarseName STRING(MAX) NOT NULL,
+
+  -- Intermediate hierarchy - fine name.
+  -- 
+  -- A finer grouping within the above coarse grouping (if any), e.g. class or file.
+  -- If the scheme does not define a fine grouping, this may be blank.
+  FineName STRING(MAX) NOT NULL,
+
+  -- The identifier of test case within the above fine grouping.
+  --
+  -- For example "testBadArgument" or "CloseParentWindow".
+  --
+  -- This is the finest granularity component of the test identifier, and typically
+  -- refers to sub-file granularity unless no such granularity exists.
+  CaseName STRING(MAX) NOT NULL,
+
+  -- The identifier of the work unit (leaf invocation)
+  -- in which this result was uploaded.
+  WorkUnitId STRING(MAX) NOT NULL,
+
+  -- A suffix for the primary key to allow multiple test results for the same
+  -- test ID in a given work unit.
+  ResultId STRING(MAX) NOT NULL,
+
+  -- key:value pairs in the module variant.
+  -- See also TestVariantIdentifier.module_variant in common.proto.
+  ModuleVariant ARRAY<STRING(MAX)> NOT NULL,
+
+  -- The test status. See status_v2 in test_result.proto.
+  StatusV2 INT64 NOT NULL,
+
+  -- The detailed test status. See status_v2_detail in test_result.proto.
+  StatusV2Detail INT64 NOT NULL,
+
+  -- Compressed summary of the test result for humans, in HTML.
+  -- See span.Compressed type for details of compression.
+  SummaryHTML BYTES(MAX),
+
+  -- When the test execution started.
+  StartTime TIMESTAMP,
+
+  -- How long the test execution took, in microseconds.
+  RunDurationUsec INT64,
+
+  -- Tags associated with the test result, for example GTest-specific test
+  -- status.
+  Tags ARRAY<STRING(MAX)>,
+
+  -- Compressed metadata for the test case.
+  -- For example original test name, test location, etc.
+  -- See TestResult.test_metadata for details.
+  TestMetadata BYTES(MAX),
+
+  -- In the case of a failure, information on how the test failed.
+  -- For example error messages, stack traces, etc.
+  -- See TestResult.failure_reason for details.
+  FailureReason BYTES(MAX),
+
+  -- A serialized then compressed google.protobuf.Struct that stores structured,
+  -- domain-specific properties of the test result.
+  -- See spanutil.Compressed type for details of compression.
+  Properties BYTES(MAX),
+
+  -- Reasoning behind a test skip, in machine-readable form.
+  -- Used to assist downstream analyses, such as automatic bug-filing.
+  -- Skip reason 0 (SKIP_REASON_UNSPECIFIED) is mapped to NULL.
+  -- MUST be NULL unless status is SKIP.
+  SkipReason INT64,
+) PRIMARY KEY (InvocationShardId, ModuleName, ModuleScheme, ModuleVariantHash, CoarseName, FineName, CaseName, WorkUnitId, ResultId),
+  INTERLEAVE IN PARENT InvocationShards ON DELETE CASCADE;
+
+-- Stores test exonerations for (a shard of) a root invocation.
+--
+-- For use with ShardedTestResults.
+--
+-- Note: this table is not the source of truth for an invocation's test exonerations,
+-- that remains TestExonerations for each included invocation (in conjunction
+-- IncludedInvocations). However, once the invocation is finalized, then
+-- it is guaranteed the tables will remain consistent (except if TTL has
+-- been exceeded).
+CREATE TABLE ShardedTestExonerations (
+  -- Identifies an invocation shard.
+  InvocationShardId STRING(MAX) NOT NULL,
+
+  -- Module name.
+  -- 
+  -- A module is a set of tests which run with the same test harness, and
+  -- typically corresponds with a unit of build, such as a bazel test target.
+  --
+  -- Note: Modules are identified by the combination of module name, scheme and
+  -- variant.
+  ModuleName STRING(MAX) NOT NULL,
+
+  -- The module scheme.
+  --
+  -- Must match one of the schemes in the ResultDB service configuration (see
+  -- go/resultdb-schemes). Additional values can be configured as needed.
+  ModuleScheme STRING(MAX) NOT NULL,
+
+  -- Module variant hash.
+  -- A hash of the key:variant pairs in the module variant.
+  -- Computed as hex(sha256(<concatenated_key_value_pairs>)[:8]),
+  -- where concatenated_key_value_pairs is the result of concatenating
+  -- variant pairs formatted as "<key>:<value>\n" in ascending key order.
+  -- Used in conjunction with ShardedTestResults.ModuleVariantHash column.
+  ModuleVariantHash STRING(16) NOT NULL,
+
+  -- Intermediate hierarchy - coarse name.
+  --
+  -- A scheme dependent value used to organise the test into a coarse group of related tests,
+  -- such as a package or directory.
+  CoarseName STRING(MAX) NOT NULL,
+
+  -- Intermediate hierarchy - fine name.
+  -- 
+  -- A finer grouping within the above coarse grouping (if any), e.g. class or file.
+  -- If the scheme does not define a fine grouping, this may be blank.
+  FineName STRING(MAX) NOT NULL,
+
+  -- The identifier of test case within the above fine grouping.
+  --
+  -- For example "testBadArgument" or "CloseParentWindow".
+  --
+  -- This is the finest granularity component of the test identifier, and typically
+  -- refers to sub-file granularity unless no such granularity exists.
+  CaseName STRING(MAX) NOT NULL,
+
+  -- The identifier of the work unit (leaf invocation)
+  -- in which this result was uploaded.
+  WorkUnitId STRING(MAX) NOT NULL,
+
+  -- A suffix for the primary key to allow multiple test exonerations for the
+  -- same test ID in a given work unit.
+  ExonerationId STRING(MAX) NOT NULL,
+
+  -- key:value pairs in the module variant.
+  -- See also TestVariantIdentifier.module_variant in common.proto.
+  ModuleVariant ARRAY<STRING(MAX)> NOT NULL,
+
+  -- Compressed explanation of the exoneration for humans, in HTML.
+  -- See span.Compress type for details of compression.
+  ExplanationHTML BYTES(MAX),
+
+  -- The reason the test variant was exonerated.
+  -- See resultdb.v1.ExonerationReason.
+  Reason INT64 NOT NULL,
+) PRIMARY KEY (InvocationShardId, ModuleName, ModuleScheme, ModuleVariantHash, CoarseName, FineName, CaseName, WorkUnitId, ExonerationId),
+  INTERLEAVE IN PARENT InvocationShards ON DELETE CASCADE;
