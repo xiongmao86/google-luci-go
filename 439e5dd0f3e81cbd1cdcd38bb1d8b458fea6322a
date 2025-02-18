@@ -129,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d550374b_cfc4da3a",
+        "filename": "cv/internal/tryjob/execute/reuse_backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2025-02-18T20:02:33Z",
+      "side": 1,
+      "message": "Done, added a test for the footer logic in reuse_backend",
+      "parentUuid": "cd4c7d34_36e2fe49",
+      "revId": "439e5dd0f3e81cbd1cdcd38bb1d8b458fea6322a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc38ba05_d198c854",
