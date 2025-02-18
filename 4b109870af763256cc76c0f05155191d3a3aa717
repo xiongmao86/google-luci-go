@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb35a980_fc787183",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-18T03:47:27Z",
+      "side": 1,
+      "message": "What will this RPC return if the aggregations are not ready yet? and will the UI be able to query whether the aggregations are ready or not?",
+      "revId": "4b109870af763256cc76c0f05155191d3a3aa717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
