@@ -21,10 +21,12 @@ import Typography from '@mui/material/Typography';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 
 import { GroupForm } from '@/authdb/components/group_form';
+import { GroupLookup } from '@/authdb/components/group_lookup';
 import { GroupPermissions } from '@/authdb/components/group_permissions';
 import {
   FullListingTabFlag,
   RealmsTabFlag,
+  LookupTabFlag,
 } from '@/authdb/hooks/feature_flags';
 import { useFeatureFlag } from '@/common/feature_flags';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
@@ -65,6 +67,7 @@ export function GroupDetails({ name, refetchList }: GroupDetailsProps) {
 
   const realmsFlag = useFeatureFlag(RealmsTabFlag);
   const listingFlag = useFeatureFlag(FullListingTabFlag);
+  const lookupFlag = useFeatureFlag(LookupTabFlag);
 
   const handleTabChange = (newValue: string) => {
     setSearchParams(
@@ -82,6 +85,9 @@ export function GroupDetails({ name, refetchList }: GroupDetailsProps) {
   }
   if (listingFlag) {
     validValues.push('listing');
+  }
+  if (lookupFlag) {
+    validValues.push('lookup');
   }
 
   let value = searchParams.get('tab');
@@ -114,6 +120,7 @@ export function GroupDetails({ name, refetchList }: GroupDetailsProps) {
                 {listingFlag && (
                   <Tab label="Full Listing" {...a11yProps('listing')} />
                 )}
+                {lookupFlag && <Tab label="Lookup" {...a11yProps('lookup')} />}
               </TabList>
             </Box>
             <TabPanel value="overview" role="tabpanel" id="tabpanel-overview">
@@ -131,6 +138,11 @@ export function GroupDetails({ name, refetchList }: GroupDetailsProps) {
             {listingFlag && (
               <TabPanel value="listing" role="tabpanel" id="tabpanel-listing">
                 <span> WIP Full Listing Tab</span>
+              </TabPanel>
+            )}
+            {lookupFlag && (
+              <TabPanel value="lookup" role="tabpanel" id="tabpanel-lookup">
+                <GroupLookup name={name}></GroupLookup>
               </TabPanel>
             )}
           </Box>

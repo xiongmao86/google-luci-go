@@ -1,0 +1,106 @@
+// Copyright 2025 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+import './groups.css';
+
+import Alert from '@mui/material/Alert';
+import AlertTitle from '@mui/material/AlertTitle';
+import Box from '@mui/material/Box';
+import CircularProgress from '@mui/material/CircularProgress';
+import Table from '@mui/material/Table';
+import TableBody from '@mui/material/TableBody';
+import TableCell from '@mui/material/TableCell';
+import TableContainer from '@mui/material/TableContainer';
+import TableRow from '@mui/material/TableRow';
+import Typography from '@mui/material/Typography';
+import { useQuery } from '@tanstack/react-query';
+
+import { useAuthServiceGroupsClient } from '@/authdb/hooks/prpc_clients';
+import { PrincipalKind } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
+
+interface GroupLookupProps {
+  name: string;
+}
+
+export function GroupLookup({ name }: GroupLookupProps) {
+  const client = useAuthServiceGroupsClient();
+  const principalReq = {
+    name: name,
+    kind: PrincipalKind.GROUP,
+  };
+  const {
+    isLoading,
+    isError,
+    error,
+    data: response,
+  } = useQuery({
+    ...client.GetSubgraph.query({ principal: principalReq }),
+    refetchOnWindowFocus: false,
+  });
+
+  if (isLoading) {
+    return (
+      <Box display="flex" justifyContent="center" alignItems="center">
+        <CircularProgress />
+      </Box>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="section" data-testid="group-listing-error">
+        <Alert severity="error">
+          <AlertTitle>Failed to load group lookup </AlertTitle>
+          <Box sx={{ padding: '1rem' }}>{`${error}`}</Box>
+        </Alert>
+      </div>
+    );
+  }
+
+  console.log(response?.nodes);
+  const nodes = response?.nodes;
+  const principalNode = nodes[0];
+  const principal = principalNode.principal;
+  console.log(principal);
+
+  return (
+    <>
+      <TableContainer sx={{ p: 0 }}>
+        <Table data-testid="listing-table">
+          <TableBody>
+            <TableRow>
+              <TableCell sx={{ pt: 0 }}>
+                <Typography variant="h6">Directly included by</Typography>
+              </TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell sx={{ pt: 0 }}>
+                <span>Groups</span>
+              </TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell>
+                <Typography variant="h6">Indirectly included by</Typography>
+              </TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell sx={{ pt: 0 }}>
+                <span>Groups</span>
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </TableContainer>
+    </>
+  );
+}
