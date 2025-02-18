@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93c09c61_40fe4957",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-02-18T06:58:37Z",
+      "side": 1,
+      "message": "(I assume if the parsing logic works ok in your local testing then they are fine)",
+      "revId": "fbf84a49653bbd24527d211c08d787a1b1e4a931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc4f588b_df433ada",
+        "filename": "lucicfg/depsource/gitsource/cache.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-02-18T06:58:37Z",
+      "side": 1,
+      "message": "Do we need to set both cwd and `--git-dir` to repoRoot? Or maybe use `git -C`?",
+      "revId": "fbf84a49653bbd24527d211c08d787a1b1e4a931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a913c490_35669cdd",
+        "filename": "lucicfg/depsource/gitsource/cache.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-02-18T06:58:37Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: Linter: stylecheck\n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\nLinter: stylecheck\n\nST1003: should not use underscores in Go names; method result fetch_head should be fetchHead",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 0
+      },
+      "revId": "fbf84a49653bbd24527d211c08d787a1b1e4a931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "671d9def_1e89758b",
+        "filename": "lucicfg/depsource/gitsource/fetcher.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-02-18T06:58:37Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: Linter: errcheck\n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\nLinter: errcheck\n\nError return value of `c.prefetchMultiple` is not checked",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "fbf84a49653bbd24527d211c08d787a1b1e4a931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
