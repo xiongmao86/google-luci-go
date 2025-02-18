@@ -1,0 +1,223 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`getSuggestionContext inputWithCursor: |project 1`] = `
+{
+  "fieldToken": {
+    "index": 0,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 0,
+    "value": "project",
+  },
+  "type": "field",
+}
+`;
+
+exports[`getSuggestionContext inputWithCursor: |project=chromium 1`] = `
+{
+  "fieldToken": {
+    "index": 0,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 0,
+    "value": "project",
+  },
+  "type": "field",
+}
+`;
+
+exports[`getSuggestionContext inputWithCursor: pro|ject 1`] = `
+{
+  "fieldToken": {
+    "index": 0,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 0,
+    "value": "project",
+  },
+  "type": "field",
+}
+`;
+
+exports[`getSuggestionContext inputWithCursor: pro|ject=chromium 1`] = `
+{
+  "fieldToken": {
+    "index": 0,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 0,
+    "value": "project",
+  },
+  "type": "field",
+}
+`;
+
+exports[`getSuggestionContext inputWithCursor: project =   |  1`] = `
+{
+  "fieldToken": {
+    "index": 0,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 0,
+    "value": "project",
+  },
+  "type": "value",
+  "valueToken": {
+    "index": 3,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 10,
+    "value": "",
+  },
+}
+`;
+
+exports[`getSuggestionContext inputWithCursor: project = |  1`] = `
+{
+  "fieldToken": {
+    "index": 0,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 0,
+    "value": "project",
+  },
+  "type": "value",
+  "valueToken": {
+    "index": 3,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 10,
+    "value": "",
+  },
+}
+`;
+
+exports[`getSuggestionContext inputWithCursor: project = |chromium 1`] = `
+{
+  "fieldToken": {
+    "index": 0,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 0,
+    "value": "project",
+  },
+  "type": "value",
+  "valueToken": {
+    "index": 4,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 10,
+    "value": "chromium",
+  },
+}
+`;
+
+exports[`getSuggestionContext inputWithCursor: project = chro|mium 1`] = `
+{
+  "fieldToken": {
+    "index": 0,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 0,
+    "value": "project",
+  },
+  "type": "value",
+  "valueToken": {
+    "index": 4,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 10,
+    "value": "chromium",
+  },
+}
+`;
+
+exports[`getSuggestionContext inputWithCursor: project = chromium| 1`] = `
+{
+  "fieldToken": {
+    "index": 0,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 0,
+    "value": "project",
+  },
+  "type": "value",
+  "valueToken": {
+    "index": 4,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 10,
+    "value": "chromium",
+  },
+}
+`;
+
+exports[`getSuggestionContext inputWithCursor: project | 1`] = `null`;
+
+exports[`getSuggestionContext inputWithCursor: project | another_project 1`] = `null`;
+
+exports[`getSuggestionContext inputWithCursor: project=|chromium 1`] = `
+{
+  "fieldToken": {
+    "index": 0,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 0,
+    "value": "project",
+  },
+  "type": "value",
+  "valueToken": {
+    "index": 2,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 8,
+    "value": "chromium",
+  },
+}
+`;
+
+exports[`getSuggestionContext inputWithCursor: project=chro|mium 1`] = `
+{
+  "fieldToken": {
+    "index": 0,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 0,
+    "value": "project",
+  },
+  "type": "value",
+  "valueToken": {
+    "index": 2,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 8,
+    "value": "chromium",
+  },
+}
+`;
+
+exports[`getSuggestionContext inputWithCursor: project=chromium | 1`] = `null`;
+
+exports[`getSuggestionContext inputWithCursor: project=chromium| 1`] = `
+{
+  "fieldToken": {
+    "index": 0,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 0,
+    "value": "project",
+  },
+  "type": "value",
+  "valueToken": {
+    "index": 2,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 8,
+    "value": "chromium",
+  },
+}
+`;
+
+exports[`getSuggestionContext inputWithCursor: project| 1`] = `
+{
+  "fieldToken": {
+    "index": 0,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 0,
+    "value": "project",
+  },
+  "type": "field",
+}
+`;
+
+exports[`getSuggestionContext inputWithCursor: project|=chromium 1`] = `
+{
+  "fieldToken": {
+    "index": 0,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 0,
+    "value": "project",
+  },
+  "type": "field",
+}
+`;
