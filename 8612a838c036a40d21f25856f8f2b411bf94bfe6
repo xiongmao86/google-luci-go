@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86021766_50b264ee",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-02-18T04:47:59Z",
+      "side": 1,
+      "message": "nits: you mean {case_name} here (to be consistency with the naming in line77) ?",
+      "revId": "8612a838c036a40d21f25856f8f2b411bf94bfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7213a561_bccac5db",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-02-18T04:47:59Z",
+      "side": 1,
+      "message": "nits: module_variant and module scheme.",
+      "revId": "8612a838c036a40d21f25856f8f2b411bf94bfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fac3f2b_6e34a671",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-02-18T04:47:59Z",
+      "side": 1,
+      "message": "Update the comment to emphasis this include invocation variant.",
+      "revId": "8612a838c036a40d21f25856f8f2b411bf94bfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d036a6e_625826ac",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-02-18T04:47:59Z",
+      "side": 1,
+      "message": "nits: If the scheme does not define a coarse grouping, this **MUST** be blank?",
+      "revId": "8612a838c036a40d21f25856f8f2b411bf94bfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
