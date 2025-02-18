@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "470672e9_282155ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-18T06:23:25Z",
+      "side": 1,
+      "message": "LGTM. Extra feature request: collapsible sections e.g. when you want to see the globs but there are so many members to scroll past.",
+      "revId": "5d0485c13010b19dd398e46753c8f3d4586747ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
