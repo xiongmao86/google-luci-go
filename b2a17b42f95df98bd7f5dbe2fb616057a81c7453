@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5fcf4f2_edb1f9bd",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-02-18T17:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06d904a6_406fd340",
+      "range": {
+        "startLine": 160,
+        "startChar": 31,
+        "endLine": 160,
+        "endChar": 109
+      },
+      "revId": "b2a17b42f95df98bd7f5dbe2fb616057a81c7453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0faa6cc_c018aaf8",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-18T17:36:00Z",
       "side": 1,
       "message": "Consider logging bot.LastSeenTs.AsTime() as well",
+      "range": {
+        "startLine": 165,
+        "startChar": 10,
+        "endLine": 165,
+        "endChar": 16
+      },
+      "revId": "b2a17b42f95df98bd7f5dbe2fb616057a81c7453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "395b8ac9_251ced57",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-02-18T17:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0faa6cc_c018aaf8",
       "range": {
         "startLine": 165,
         "startChar": 10,
