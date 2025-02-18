@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be0a5bd0_ab07947a",
+        "filename": "milo/ui/src/authdb/common/helpers.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-18T02:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "916d3f71_a1f5b61f",
+      "revId": "4221aebf6ccffe00b5119684d0cd9bb67021c118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd4b6996_60e3aba0",
@@ -102,6 +120,24 @@
       "writtenOn": "2025-02-17T04:50:21Z",
       "side": 1,
       "message": "The `else` is unnecessary nesting. You can have the function jus treturn the input value by default.",
+      "revId": "4221aebf6ccffe00b5119684d0cd9bb67021c118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17025358_4fcb503b",
+        "filename": "milo/ui/src/authdb/common/helpers.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-18T02:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd4b6996_60e3aba0",
       "revId": "4221aebf6ccffe00b5119684d0cd9bb67021c118",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
