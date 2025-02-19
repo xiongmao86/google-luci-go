@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f565da64_4ec024e9",
+        "filename": "milo/ui/src/common/components/aip_160_filter/suggestion.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-19T02:31:53Z",
+      "side": 1,
+      "message": "can you add a test for a field schema with nested fields, and also test if the fields doesn\u0027t exist?",
+      "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee88322_9340027b",
+        "filename": "milo/ui/src/common/components/aip_160_filter/suggestion.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-19T02:31:53Z",
+      "side": 1,
+      "message": "One general thing I wanted to know is how does this work with errors? or malformed fields and suggestions.",
+      "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6c834f_8787313f",
+        "filename": "milo/ui/src/common/components/aip_160_filter/suggestion.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-19T02:31:53Z",
+      "side": 1,
+      "message": "nit: rename to suggestionCtx",
+      "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd06ee6_20f0aba1",
+        "filename": "milo/ui/src/common/components/aip_160_filter/suggestion.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-19T02:31:53Z",
+      "side": 1,
+      "message": "why is field or value combined? I think it would be beneficial to distinguish between the two.",
+      "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba64edd2_4c50bfe8",
+        "filename": "milo/ui/src/common/components/aip_160_filter/suggestion.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-19T02:31:53Z",
+      "side": 1,
+      "message": "Can you add an example of the flow of fetching and what will be displayed?\nperhaps in the format of a sequence of steps and results.",
+      "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7562ae4f_6fc93c04",
+        "filename": "milo/ui/src/common/components/aip_160_filter/suggestion.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-19T02:31:53Z",
+      "side": 1,
+      "message": "just in case we want to use other always-disabled queries. might be good to qualify this one as a disabled suggestion value query.",
+      "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0bdbfac_8cf20f9e",
+        "filename": "milo/ui/src/common/components/aip_160_filter/suggestion.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-19T02:31:53Z",
+      "side": 1,
+      "message": "nit: add an example of a return value.",
+      "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cbe7370_17d3adc5",
+        "filename": "milo/ui/src/common/components/aip_160_filter/types.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-19T02:31:53Z",
+      "side": 1,
+      "message": "q: why not unknown?",
+      "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61b42147_09893c8b",
+        "filename": "milo/ui/src/common/components/aip_160_filter/types.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-19T02:31:53Z",
+      "side": 1,
+      "message": "nit: can you add documentation to those types?",
+      "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
