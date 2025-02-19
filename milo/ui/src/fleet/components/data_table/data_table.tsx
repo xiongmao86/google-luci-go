@@ -150,6 +150,7 @@ export const DataTable = ({
       }}
       rowSelectionModel={rowSelectionModel}
       sortModel={sortModel}
+      sortingMode="server"
       onSortModelChange={onSortModelChange}
       rowCount={UNKNOWN_ROW_COUNT}
       paginationMode="server"
