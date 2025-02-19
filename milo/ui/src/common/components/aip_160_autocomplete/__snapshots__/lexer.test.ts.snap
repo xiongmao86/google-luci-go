@@ -279,6 +279,138 @@ exports[`Lexer getAllTokens input: "double ' quoted" 1`] = `
 ]
 `;
 
+exports[`Lexer getAllTokens input: "escape followed by newline \\
+" 1`] = `
+[
+  {
+    "index": 0,
+    "kind": "INVALID_CHAR",
+    "startPos": 0,
+    "text": """,
+  },
+  {
+    "index": 1,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 1,
+    "text": "escape",
+  },
+  {
+    "index": 2,
+    "kind": "WHITESPACE",
+    "startPos": 7,
+    "text": " ",
+  },
+  {
+    "index": 3,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 8,
+    "text": "followed",
+  },
+  {
+    "index": 4,
+    "kind": "WHITESPACE",
+    "startPos": 16,
+    "text": " ",
+  },
+  {
+    "index": 5,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 17,
+    "text": "by",
+  },
+  {
+    "index": 6,
+    "kind": "WHITESPACE",
+    "startPos": 19,
+    "text": " ",
+  },
+  {
+    "index": 7,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 20,
+    "text": "newline",
+  },
+  {
+    "index": 8,
+    "kind": "WHITESPACE",
+    "startPos": 27,
+    "text": " ",
+  },
+  {
+    "index": 9,
+    "kind": "INVALID_CHAR",
+    "startPos": 28,
+    "text": "\\",
+  },
+  {
+    "index": 10,
+    "kind": "WHITESPACE",
+    "startPos": 29,
+    "text": "
+",
+  },
+  {
+    "index": 11,
+    "kind": "UNCLOSED_STRING",
+    "startPos": 30,
+    "text": """,
+  },
+]
+`;
+
+exports[`Lexer getAllTokens input: "invalid unicode \\u1" 1`] = `
+[
+  {
+    "index": 0,
+    "kind": "INVALID_CHAR",
+    "startPos": 0,
+    "text": """,
+  },
+  {
+    "index": 1,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 1,
+    "text": "invalid",
+  },
+  {
+    "index": 2,
+    "kind": "WHITESPACE",
+    "startPos": 8,
+    "text": " ",
+  },
+  {
+    "index": 3,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 9,
+    "text": "unicode",
+  },
+  {
+    "index": 4,
+    "kind": "WHITESPACE",
+    "startPos": 16,
+    "text": " ",
+  },
+  {
+    "index": 5,
+    "kind": "INVALID_CHAR",
+    "startPos": 17,
+    "text": "\\",
+  },
+  {
+    "index": 6,
+    "kind": "QUALIFIED_FIELD_OR_VALUE",
+    "startPos": 18,
+    "text": "u1",
+  },
+  {
+    "index": 7,
+    "kind": "UNCLOSED_STRING",
+    "startPos": 20,
+    "text": """,
+  },
+]
+`;
+
 exports[`Lexer getAllTokens input: "quoted\\"string" 1`] = `
 [
   {
@@ -297,6 +429,17 @@ exports[`Lexer getAllTokens input: "string" 1`] = `
     "kind": "STRING",
     "startPos": 0,
     "text": ""string"",
+  },
+]
+`;
+
+exports[`Lexer getAllTokens input: "valid unicode \\u12ab" 1`] = `
+[
+  {
+    "index": 0,
+    "kind": "STRING",
+    "startPos": 0,
+    "text": ""valid unicode \\u12ab"",
   },
 ]
 `;
