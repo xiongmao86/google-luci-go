@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b18fa1c5_b6c56326",
+        "filename": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-02-19T05:09:57Z",
+      "side": 1,
+      "message": "optional: I don\u0027t understand these regexes, maybe a comment would be useful?",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e439ae3d_5f4c25a3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "// Regex for matching single or double quoted strings.\n"
+            },
+            {
+              "path": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "// Regex for matching single quoted strings.\n"
+            },
+            {
+              "path": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "// Regex for matching unclosed single or double quoted strings.\n// The `(?\u003d\\n|$)` part matches the newline or end of the input.\n"
+            },
+            {
+              "path": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "// Regex for matching single unclosed quoted strings.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "96f866ff8836e43a40bbeb962b3175f63a7ef79c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
