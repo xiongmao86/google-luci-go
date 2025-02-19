@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea229c9_fc3a7d60",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-02-19T05:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86021766_50b264ee",
+      "revId": "8612a838c036a40d21f25856f8f2b411bf94bfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7213a561_bccac5db",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-18T04:47:59Z",
       "side": 1,
       "message": "nits: module_variant and module scheme.",
+      "revId": "8612a838c036a40d21f25856f8f2b411bf94bfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3254cab1_512a640c",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-02-19T05:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7213a561_bccac5db",
       "revId": "8612a838c036a40d21f25856f8f2b411bf94bfe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c965927e_a59917b3",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-02-19T05:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fac3f2b_6e34a671",
+      "revId": "8612a838c036a40d21f25856f8f2b411bf94bfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d036a6e_625826ac",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-02-18T04:47:59Z",
       "side": 1,
       "message": "nits: If the scheme does not define a coarse grouping, this **MUST** be blank?",
+      "revId": "8612a838c036a40d21f25856f8f2b411bf94bfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8148d74b_61bb46d7",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-02-19T05:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d036a6e_625826ac",
       "revId": "8612a838c036a40d21f25856f8f2b411bf94bfe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
