@@ -1,0 +1,122 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa738b1a_80631c0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-02-19T05:54:18Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "94dbed095c7657299b6e2ad914c2eddb3ec11b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43d72497_bd0e2f25",
+        "filename": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-02-19T05:54:18Z",
+      "side": 1,
+      "message": "clar: I\u0027m not quite sure why we have the new line handling here? And the (?\u003d\\n) lookahead...\n\nDo people have multi-line AIP-160 filters? Is that valid?",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2b5c08aa_5287df2e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": " *  * The first case, /\u0027(?:[^\u0027\\\\\\\\]|\\\\[^u]|\\\\u[0-9a-fA-F]{4})*\u0027/, matches a\n"
+            },
+            {
+              "path": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": " * /(?:[^\u0027\\\\\\\\]|\\\\[^u]|\\\\u[0-9a-fA-F]{4})/ matches a character.\n"
+            },
+            {
+              "path": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "  /\u0027(?:[^\u0027\\\\\\\\]|\\\\[^u]|\\\\u[0-9a-fA-F]{4})*\u0027|\"(?:[^\"\\\\\\\\]|\\\\[^u]|\\\\u[0-9a-fA-F]{4})*\"/;\n"
+            },
+            {
+              "path": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": " * Matches until a backward slash or end of string.\n"
+            },
+            {
+              "path": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "  /\u0027(?:[^\u0027\\\\\\\\]|\\\\[^u]|\\\\u[0-9a-fA-F]{4})*(?\u003d\\/|$)|\"(?:[^\"\\\\\\\\]|\\\\[^u]|\\\\u[0-9a-fA-F]{4})*(?\u003d\\/|$)/;\n"
+            },
+            {
+              "path": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "      /.|\\n|\\r/,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "94dbed095c7657299b6e2ad914c2eddb3ec11b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
