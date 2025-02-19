@@ -29,3 +29,11 @@ export const FullListingTabFlag = createFeatureFlag({
   percentage: 0,
   trackingBug: '350848877',
 });
+
+export const LookupTabFlag = createFeatureFlag({
+  description: 'Flag for the lookup tab in group details',
+  namespace: 'authService',
+  name: 'lookupTab',
+  percentage: 0,
+  trackingBug: '350848877',
+});
