@@ -141,6 +141,30 @@
       },
       "revId": "94dbed095c7657299b6e2ad914c2eddb3ec11b83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab9d595c_21361583",
+        "filename": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-19T23:59:56Z",
+      "side": 1,
+      "message": "In `[^\u0027\\\\\\n]`, the first `^` means we match anything but the ones specified in the bucket. So we are explictly excluding `\\n` here.",
+      "parentUuid": "32703019_1d46dc6c",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 14
+      },
+      "revId": "94dbed095c7657299b6e2ad914c2eddb3ec11b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
