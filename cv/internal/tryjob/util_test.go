@@ -19,7 +19,9 @@ import (
 	"testing"
 	"time"
 
+	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/comparison"
 	"go.chromium.org/luci/common/testing/truth/should"
 
 	"go.chromium.org/luci/cv/internal/common"
@@ -61,4 +63,33 @@ func TestQueryTryjobIDsUpdatedBefore(t *testing.T) {
 	actual, err := QueryTryjobIDsUpdatedBefore(ctx, before)
 	assert.NoErr(t, err)
 	assert.Loosely(t, actual, should.Match(expected))
+}
+
+func TestIsTryjobEnded(t *testing.T) {
+	t.Parallel()
+
+	expected := []struct {
+		status Status
+		ret    comparison.Func[bool]
+	}{
+		{status: Status_STATUS_UNSPECIFIED, ret: should.BeFalse},
+		{status: Status_PENDING, ret: should.BeFalse},
+		{status: Status_TRIGGERED, ret: should.BeFalse},
+		{status: Status_ENDED, ret: should.BeTrue},
+		{status: Status_CANCELLED, ret: should.BeTrue},
+		{status: Status_UNTRIGGERED, ret: should.BeTrue},
+	}
+
+	ftt.Run("IsTryjobEnded works", t, func(t *ftt.Test) {
+		for _, exp := range expected {
+			assert.That(t, IsTryjobEnded(exp.status), exp.ret)
+		}
+	})
+
+	ftt.Run("This test is aware of all the statuses", t, func(t *ftt.Test) {
+		for _, exp := range expected {
+			delete(Status_name, int32(exp.status))
+		}
+		assert.That(t, len(Status_name), should.Equal(0))
+	})
 }
