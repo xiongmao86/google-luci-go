@@ -78,6 +78,12 @@ describe('Lexer', () => {
       'OR OR', // factor with two ORs
       '\\', // Invalid escape sequence
       '"\\', // Invalid escape sequence in unclosed string
+
+      // TODO: when there's invalid unicode in a quoted string, ideally we still
+      // want to match the whole string as a single token, instead of treating
+      // it as unclosed quoted string followed by several other tokens.
+      '"invalid unicode \\u1"',
+      '"valid unicode \\u12ab"',
     ])('input: %s', (input) => {
       const lexer = new Lexer(input);
       const tokens = lexer.getAllTokens();
