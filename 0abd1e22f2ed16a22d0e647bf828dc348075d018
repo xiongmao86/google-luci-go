@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f0a4fbd_9e21db8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-19T04:02:28Z",
+      "side": 1,
+      "message": "https://17656-65c0a2b-tainted-heidichan-remove-flags-dot-luci-milo-dev.appspot.com",
+      "revId": "0abd1e22f2ed16a22d0e647bf828dc348075d018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
