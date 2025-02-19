@@ -117,6 +117,30 @@
       ],
       "revId": "94dbed095c7657299b6e2ad914c2eddb3ec11b83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32703019_1d46dc6c",
+        "filename": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-19T06:06:08Z",
+      "side": 1,
+      "message": "That\u0027s not valid. The new line is rejected.\nBut we still need to parse it into a token.\nEven though the input is not valid AIP-160 filter, we still need to suggest somehow.\nAnd the input will be not be a valid AIP-160 filter most of the time as the user is still editing.\n\nAdded explanation for the newline lookahead.",
+      "parentUuid": "43d72497_bd0e2f25",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 14
+      },
+      "revId": "94dbed095c7657299b6e2ad914c2eddb3ec11b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
