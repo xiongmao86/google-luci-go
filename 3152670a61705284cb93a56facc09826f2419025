@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d364d519_a6fee998",
+        "filename": "milo/ui/src/common/components/aip_160_filter/aip_160_autocomplete.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-19T02:46:03Z",
+      "side": 1,
+      "message": "can we add a test for this? This integrates the hooks and the view, so we probably need to ensure that it works as expected.",
+      "revId": "3152670a61705284cb93a56facc09826f2419025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
