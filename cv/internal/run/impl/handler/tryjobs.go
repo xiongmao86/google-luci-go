@@ -45,6 +45,65 @@ const (
 	maxTryjobExecutorDuration = 8 * time.Minute
 )
 
+// shouldCreditRunQuotaOnTryjobsUpdated returns true if the run quota should
+// be credited from the onTryjobsUpdated event.
+func shouldCreditRunQuotaOnTryjobsUpdated(ctx context.Context, rs *state.RunState, updatedTryjobs common.TryjobIDs) (bool, error) {
+	if !run.IsEnded(rs.Status) {
+		return false, nil
+	}
+	// NewPatchsetRun doesn't consume run quota.
+	if rs.Mode == run.NewPatchsetRun {
+		return false, nil
+	}
+	// run.State is finalized and frozen when the run is ended.
+	// If all critical tryjobs are finalized in run.State, PostAction
+	// credits the run quota.
+	if shouldCreditRunQuotaOnPostAction(rs) {
+		return false, nil
+	}
+
+	tids := tryjob.FindOngoingCriticalTryjobs(rs.Tryjobs.GetState())
+	if len(tids) == 0 {
+		// This must be a bug. if there is no ongoing critical tryjobs in
+		// the executionState, shouldCreditRunQuotaOnPostAction() should have
+		// return true above.
+		logging.Errorf(ctx, "BUG: shouldCreditRunQuotaOnTryjobsUpdated: the Run executionState no ongoing critical tryjobs")
+		// It's still ok to credit the run quota. It will be de-duped.
+		return true, nil
+	}
+
+	// If the updated tryjobs are not one of the critical ones, skip checks.
+	// This eliminates unnecessary lookups from non-critical tryjob updates.
+	ongoingCriticals := make(common.TryjobIDSet, len(tids))
+	for _, tid := range tids {
+		ongoingCriticals.Add(tid)
+	}
+	var isAnyImportantUpdated bool
+	for _, tid := range updatedTryjobs {
+		if ongoingCriticals.Has(tid) {
+			isAnyImportantUpdated = true
+			break
+		}
+	}
+	if len(updatedTryjobs) > 0 && !isAnyImportantUpdated {
+		return false, nil
+	}
+
+	// postpone crediting the run quota if any critical tryjob is ongoing.
+	tjs, err := tryjob.LoadTryjobsByIDs(ctx, tids)
+	if err != nil {
+		return false, err
+	}
+	for _, tj := range tjs {
+		if !tryjob.IsTryjobEnded(tj.Status) {
+			logging.Debugf(ctx, "Tryjob(%d) has not been finalized yet (%s); postpone run-quota credit",
+				tj.ID, tj.Status)
+			return false, nil
+		}
+	}
+	return true, nil
+}
+
 // OnTryjobsUpdated implements Handler interface.
 func (impl *Impl) OnTryjobsUpdated(ctx context.Context, rs *state.RunState, tryjobs common.TryjobIDs) (*Result, error) {
 	switch status := rs.Status; {

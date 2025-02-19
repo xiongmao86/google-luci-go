@@ -160,3 +160,20 @@ func LoadExecutionLogs(ctx context.Context, runID common.RunID) ([]*ExecutionLog
 	}
 	return ret, nil
 }
+
+// FindOngoingCriticalTryjobs returns the Critical tryjobs that are marked
+// as not-yet-finalized in the execution state.
+func FindOngoingCriticalTryjobs(state *ExecutionState) []common.TryjobID {
+	if state.GetStatus() == ExecutionState_SUCCEEDED {
+		// No critical tryjobs should be running at this point.
+		return nil
+	}
+	var ongoings []common.TryjobID
+	for i, def := range state.GetRequirement().GetDefinitions() {
+		attempt := LatestAttempt(state.GetExecutions()[i])
+		if def.GetCritical() && !IsTryjobEnded(attempt.GetStatus()) {
+			ongoings = append(ongoings, common.TryjobID(attempt.GetTryjobId()))
+		}
+	}
+	return ongoings
+}

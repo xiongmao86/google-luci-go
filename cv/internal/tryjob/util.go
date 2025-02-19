@@ -115,3 +115,13 @@ func QueryTryjobIDsUpdatedBefore(ctx context.Context, before time.Time) (common.
 	slices.Sort(ret)
 	return ret, nil
 }
+
+// IsTryjobEnded returns true if the given status is final.
+func IsTryjobEnded(status Status) bool {
+	switch status {
+	case Status_STATUS_UNSPECIFIED, Status_PENDING, Status_TRIGGERED:
+		return false
+	default:
+		return true
+	}
+}
