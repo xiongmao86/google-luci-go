@@ -22,6 +22,30 @@
       },
       "revId": "7e53627f7751ad607e1ba4c9260c663d3f310ace",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "067782a0_1d52447c",
+        "filename": "milo/ui/src/clusters/components/clusters_table/clusters_table_form/clusters_table_filter/clusters_table_filter.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-19T05:12:26Z",
+      "side": 1,
+      "message": "Yes. This is intended.\nIf the user didn\u0027t quote the string, we will still suggest them to quote it.\n\nI think this is a good default behavior in case the user input contains a special character that can break the filter.\n\nThere\u0027s no right or wrong in what filter we use here.\nFeel free to change its behavior.",
+      "parentUuid": "da109d65_50484389",
+      "range": {
+        "startLine": 119,
+        "startChar": 21,
+        "endLine": 119,
+        "endChar": 51
+      },
+      "revId": "7e53627f7751ad607e1ba4c9260c663d3f310ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
