@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab3fb815_fc633709",
+        "filename": "milo/ui/src/common/components/aip_160_filter/suggestion.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-19T03:05:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f565da64_4ec024e9",
+      "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ee88322_9340027b",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-19T02:31:53Z",
       "side": 1,
       "message": "One general thing I wanted to know is how does this work with errors? or malformed fields and suggestions.",
+      "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fa340f7_1e6f6445",
+        "filename": "milo/ui/src/common/components/aip_160_filter/suggestion.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-19T03:05:19Z",
+      "side": 1,
+      "message": "Malformed tokens are handled on the Lexer side.\nLexer is designed to parse any input.\nInvalid AIP-160 filter tokens are also captured (as InvalidChar and UnclosedString).\n\nWhen user selected an invalid token, since there\u0027s no rule match in the suggestion engine, therefore no suggestion will be displayed.",
+      "parentUuid": "9ee88322_9340027b",
       "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cdb9d0f_6d55137a",
+        "filename": "milo/ui/src/common/components/aip_160_filter/suggestion.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-19T03:05:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d6c834f_8787313f",
+      "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bd06ee6_20f0aba1",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-02-19T02:31:53Z",
       "side": 1,
       "message": "why is field or value combined? I think it would be beneficial to distinguish between the two.",
+      "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2829b52_86a9d57f",
+        "filename": "milo/ui/src/common/components/aip_160_filter/suggestion.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-19T03:05:19Z",
+      "side": 1,
+      "message": "Whether the token is a value or a field depends on the context around the token.\n\nLexer are generally speaking context-free and only look at one token at a time. Lexer is not able to tell whether a token is a value or a field.\nThat\u0027s the role of a parser.",
+      "parentUuid": "3bd06ee6_20f0aba1",
       "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d5749fa_2e38762e",
+        "filename": "milo/ui/src/common/components/aip_160_filter/suggestion.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-19T03:05:19Z",
+      "side": 1,
+      "message": "Let\u0027s defer this to a follow up CL.\nI will document the design and add some usage examples.",
+      "parentUuid": "ba64edd2_4c50bfe8",
+      "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7562ae4f_6fc93c04",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-02-19T02:31:53Z",
       "side": 1,
       "message": "just in case we want to use other always-disabled queries. might be good to qualify this one as a disabled suggestion value query.",
+      "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e178a6_b29372e0",
+        "filename": "milo/ui/src/common/components/aip_160_filter/suggestion.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-19T03:05:19Z",
+      "side": 1,
+      "message": "The other \"always-disabled\" query should also be always disabled. Sharing the same cache cell is fine as the cache cell will never be filled.\nUnless I\u0027m missing something.",
+      "parentUuid": "7562ae4f_6fc93c04",
       "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e664491_adbf4b48",
+        "filename": "milo/ui/src/common/components/aip_160_filter/suggestion.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-19T03:05:19Z",
+      "side": 1,
+      "message": "Let\u0027s defer this to a follow up CL.\nI will document the design and add some usage examples.",
+      "parentUuid": "e0bdbfac_8cf20f9e",
+      "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cbe7370_17d3adc5",
@@ -137,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29c0e6e4_6779847f",
+        "filename": "milo/ui/src/common/components/aip_160_filter/types.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-19T03:05:19Z",
+      "side": 1,
+      "message": "The type parameter is cotravariant (or maybe event invariant).\nUnknown doesn\u0027t work here.",
+      "parentUuid": "0cbe7370_17d3adc5",
+      "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61b42147_09893c8b",
@@ -150,6 +294,24 @@
       "writtenOn": "2025-02-19T02:31:53Z",
       "side": 1,
       "message": "nit: can you add documentation to those types?",
+      "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12d4bcd3_4ac769dc",
+        "filename": "milo/ui/src/common/components/aip_160_filter/types.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-19T03:05:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61b42147_09893c8b",
       "revId": "4ca2e2ecfec23e6543668dccd5984673ba98b964",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
