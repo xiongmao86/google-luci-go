@@ -28,6 +28,7 @@ import (
 	"go.chromium.org/luci/cv/internal/run/eventpb"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/run/postaction"
+	"go.chromium.org/luci/cv/internal/tryjob"
 )
 
 const maxPostActionExecutionDuration = 8 * time.Minute
@@ -65,6 +66,35 @@ func (impl *Impl) onCompletedPostAction(ctx context.Context, rs *state.RunState,
 	return &Result{State: rs}, nil
 }
 
+// enqueueCreditRunQuotaTask enqueues a long op to credit the Run quota, if
+// conditions are met.
+func enqueueCreditRunQuotaTask(ctx context.Context, rs *state.RunState) {
+	rs.EnqueueLongOp(&run.OngoingLongOps_Op{
+		Deadline: timestamppb.New(clock.Now(ctx).UTC().Add(maxPostActionExecutionDuration)),
+		Work: &run.OngoingLongOps_Op_ExecutePostAction{
+			ExecutePostAction: &run.OngoingLongOps_Op_ExecutePostActionPayload{
+				Name: postaction.CreditRunQuotaPostActionName,
+				Kind: &run.OngoingLongOps_Op_ExecutePostActionPayload_CreditRunQuota_{
+					CreditRunQuota: &run.OngoingLongOps_Op_ExecutePostActionPayload_CreditRunQuota{},
+				},
+			},
+		},
+	})
+}
+
+// shouldCreditRunQuuotaOnPostAction returns true if the run quota should be
+// credited on PostAction.
+func shouldCreditRunQuotaOnPostAction(rs *state.RunState) bool {
+	if !run.IsEnded(rs.Status) {
+		return false
+	}
+	// NewPatchsetRun doesn't consume run quota.
+	if rs.Mode == run.NewPatchsetRun {
+		return false
+	}
+	return len(tryjob.FindOngoingCriticalTryjobs(rs.Tryjobs.GetState())) == 0
+}
+
 // enqueueExecutePostActionTask enqueues internal long ops for post action and
 // the post action defined in the config, of which triggering conditions are
 // met.
@@ -80,17 +110,7 @@ func enqueueExecutePostActionTask(ctx context.Context, rs *state.RunState, cg *p
 	// enqueue internal post actions.
 	// Do not credit the run quota for on upload runs (NewPatchsetRun).
 	if rs.Mode != run.NewPatchsetRun {
-		rs.EnqueueLongOp(&run.OngoingLongOps_Op{
-			Deadline: timestamppb.New(clock.Now(ctx).UTC().Add(maxPostActionExecutionDuration)),
-			Work: &run.OngoingLongOps_Op_ExecutePostAction{
-				ExecutePostAction: &run.OngoingLongOps_Op_ExecutePostActionPayload{
-					Name: postaction.CreditRunQuotaPostActionName,
-					Kind: &run.OngoingLongOps_Op_ExecutePostActionPayload_CreditRunQuota_{
-						CreditRunQuota: &run.OngoingLongOps_Op_ExecutePostActionPayload_CreditRunQuota{},
-					},
-				},
-			},
-		})
+		enqueueCreditRunQuotaTask(ctx, rs)
 	}
 	// enqueue actions defined in the configuration.
 	for _, pacfg := range cg.Content.GetPostActions() {
