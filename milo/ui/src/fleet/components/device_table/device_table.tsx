@@ -14,11 +14,11 @@
 
 import { GrpcError } from '@chopsui/prpc-client';
 import { Alert } from '@mui/material';
-import { GridColumnVisibilityModel, GridSortModel } from '@mui/x-data-grid';
+import { GridColumnVisibilityModel } from '@mui/x-data-grid';
 import { GridApiCommunity } from '@mui/x-data-grid/internals';
 import { useQuery } from '@tanstack/react-query';
 import _ from 'lodash';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 
 import {
   getPageSize,
@@ -37,6 +37,7 @@ import { DataTable } from '../data_table';
 import { getFilterValue } from '../multi_select_filter/search_param_utils/search_param_utils';
 
 import { BASE_DIMENSIONS, getColumns } from './columns';
+import { useOrderByParam, useSortModel } from './sorting';
 import { useDevices } from './use_devices';
 
 function getErrorMessage(error: unknown): string {
@@ -76,29 +77,16 @@ interface DeviceTableProps {
 
 export function DeviceTable({ gridRef, pagerCtx }: DeviceTableProps) {
   const [searchParams] = useSyncedSearchParams();
-  const [sortModel, setSortModel] = useState<GridSortModel>([]);
-
-  const getOrderByFromSortModel = () => {
-    if (sortModel.length !== 1) {
-      return '';
-    }
-    const sortItem = sortModel[0];
-    const baseDimension = BASE_DIMENSIONS.filter(
-      (dim) => dim.id === sortItem.field,
-    )[0];
-
-    const sortKey = baseDimension
-      ? baseDimension.id
-      : `labels.${sortItem.field}`;
-
-    return sortItem.sort === 'desc' ? `${sortKey} desc` : sortKey;
-  };
+  const [orderByParam, setOrderByParam] = useOrderByParam(
+    pagerCtx.options.pageTokenKey,
+  );
+  const [sortModel, setSortModel] = useSortModel(setOrderByParam);
 
   const client = useFleetConsoleClient();
   const request = ListDevicesRequest.fromPartial({
     pageSize: getPageSize(pagerCtx, searchParams),
     pageToken: getPageToken(pagerCtx, searchParams),
-    orderBy: getOrderByFromSortModel(),
+    orderBy: orderByParam,
     filter: getFilterValue(searchParams),
   });
 
