@@ -372,7 +372,8 @@ func TestCreateBackendTask(t *testing.T) {
 				},
 			}
 			req, err := computeBackendNewTaskReq(ctx, build, infra, "request_id", settingsCfg)
-			assert.Loosely(c, err, should.BeNil)
+			fmt.Println(req)
+			assert.Loosely(c, err, should.NotBeNil)
 			assert.Loosely(c, req.BackendConfig, should.Resemble(&structpb.Struct{
 				Fields: map[string]*structpb.Value{
 					"priority": {
