@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da109d65_50484389",
+        "filename": "milo/ui/src/clusters/components/clusters_table/clusters_table_form/clusters_table_filter/clusters_table_filter.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-02-19T05:05:28Z",
+      "side": 1,
+      "message": "clar: is this still correct now we are quoting the string?\n\nalso: It seems we are trying to exclude the value the user currently has input from the suggestions?",
+      "range": {
+        "startLine": 119,
+        "startChar": 21,
+        "endLine": 119,
+        "endChar": 51
+      },
+      "revId": "7e53627f7751ad607e1ba4c9260c663d3f310ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
