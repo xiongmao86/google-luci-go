@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc9019e7_6f9ad750",
+        "filename": "milo/ui/src/authdb/components/group_details.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-19T23:33:50Z",
+      "side": 1,
+      "message": "I think this tab should be called `Ancestors`, as that\u0027s the meaning of the results being shown.",
+      "revId": "2f662ad72789bb8654cf7670637258541bfebe7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b90cc26_011cd05b",
+        "filename": "milo/ui/src/authdb/components/group_lookup.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-19T23:33:50Z",
+      "side": 1,
+      "message": "This could just be defined at the top-level, not nested within the component. Same for a lot of the functions below.\n\nYou can move these functions outside of this component, and then add unit tests for them.",
+      "revId": "2f662ad72789bb8654cf7670637258541bfebe7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
