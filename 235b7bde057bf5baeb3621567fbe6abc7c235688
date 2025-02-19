@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25816c01_19a58cab",
+        "filename": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-19T04:47:08Z",
+      "side": 1,
+      "message": "normalize here seems like an unfit name, it handles quotations mostly, perhaps it can be handleQuotes or something like that?",
+      "revId": "235b7bde057bf5baeb3621567fbe6abc7c235688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c908d019_a414fd36",
+        "filename": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-19T04:47:08Z",
+      "side": 1,
+      "message": "what does the .normalize() call do here? my understandng is that normalize is used to normalize UTF-8 string representations.",
+      "revId": "235b7bde057bf5baeb3621567fbe6abc7c235688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
