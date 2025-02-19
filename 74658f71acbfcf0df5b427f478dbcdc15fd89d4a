@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f74ef49_66570788",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2025-02-19T20:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aea616b9_b8c83749",
+      "revId": "74658f71acbfcf0df5b427f478dbcdc15fd89d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a7857cf_b925fb24",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a1f0cc6_63a61a8a",
+        "filename": "scheduler/appengine/task/gitiles/gitiles.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2025-02-19T20:20:57Z",
+      "side": 1,
+      "message": "Oh good catch, this comment is from an earlier iteration. Fixed.",
+      "parentUuid": "4a7857cf_b925fb24",
+      "range": {
+        "startLine": 326,
+        "startChar": 23,
+        "endLine": 327,
+        "endChar": 8
+      },
+      "revId": "74658f71acbfcf0df5b427f478dbcdc15fd89d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f20e7ce2_f16f2040",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-02-19T19:01:40Z",
       "side": 1,
       "message": "del, there\u0027s only one arg",
+      "range": {
+        "startLine": 331,
+        "startChar": 57,
+        "endLine": 331,
+        "endChar": 61
+      },
+      "revId": "74658f71acbfcf0df5b427f478dbcdc15fd89d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5841be73_11486e42",
+        "filename": "scheduler/appengine/task/gitiles/gitiles.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2025-02-19T20:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f20e7ce2_f16f2040",
       "range": {
         "startLine": 331,
         "startChar": 57,
