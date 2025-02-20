@@ -12,12 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { Outlet } from 'react-router-dom';
-
 import { LabsWarningAlert } from '@/common/components/labs_warning_alert';
+import { Outlet } from 'react-router-dom';
 
 import { colors } from '../theme/colors';
 
+/**
+ * Layout used in `/ui/fleet/labs` to signify that a page is experimental.
+ */
 export function Component() {
   return (
     <>
