@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1eecaa6_450c926c",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-20T12:01:03Z",
+      "side": 1,
+      "message": "what format is this in?",
+      "range": {
+        "startLine": 86,
+        "startChar": 30,
+        "endLine": 86,
+        "endChar": 39
+      },
+      "revId": "8110250b8dac30686dd303339b7ed3bc4bee8e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
