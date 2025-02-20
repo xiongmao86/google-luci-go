@@ -137,16 +137,36 @@ var (
 		CountSQL: "f.ingested_invocation_id",
 	}.Build()
 
-	FailuresWithAttributedFilteredTestRuns = metricBuilder{
-		ID:                "failures-with-attributed-filtered-test-runs",
-		HumanReadableName: "Failures with Attributed Filtered Test Runs",
-		Description: "The number of failures in this cluster that has filtered test runs being attributed to them," +
-			" which means those failures caused some tests to be filtered out in the test scheduler.",
+	// The number of flakes that occurred in presubmit in this cluster.
+	FlakesInFuchsiaPresubmit = metricBuilder{
+		ID:                "flakes-in-fuchsia-presubmit",
+		HumanReadableName: "Flakes in Fuchsia Presubmit",
+		Description: "The number of flakes that occured in presubmit in the Fuchsia project",
 		DefaultConfig: Configuration{
-			SortPriority: 350,
+			SortPriority: 600,
 		},
-		RequireAttrs: true,
-		FilterSQL:    "attrs.attributed_filtered_run_count > 0",
+		// Criteria:
+		// - A test fails and then passes upon retry in the same invocation
+		// Fuchsia does not utilize exonerations so we do not have to check for them
+		FilterSQL: `not f.is_ingested_invocation_blocked AND f.realm like '%global.try'`,
+		// Count distinct builds.
+		CountSQL: `f.ingested_invocation_id`,
+	}.Build()
+
+	// The number of flakes that occurred in postsubmit in this cluster.
+	FlakesInFuchsiaPostsubmit = metricBuilder{
+		ID:                "flakes-in-fuchsia-postsubmit",
+		HumanReadableName: "Flakes in Fuchsia Postsubmit",
+		Description: "The number of flakes that occur in Postsubmit in the Fuchsia project",
+		DefaultConfig: Configuration{
+			SortPriority: 700,
+		},
+		// Criteria:
+		// - A test fails in a CI (not an FYI builder)
+		// Fuchsia does not utilize exonerations so we do not have to check for them
+		FilterSQL: `f.realm like '%global.ci'`,
+		// Count distinct builds.
+		CountSQL: `f.ingested_invocation_id`,
 	}.Build()
 
 	// ComputedMetrics is the set of metrics computed for each cluster and
@@ -158,6 +178,8 @@ var (
 		Failures,
 		BuildsWithTestRunsFailedDueToFlakyTests,
 		FailuresWithAttributedFilteredTestRuns,
+		FlakesInFuchsiaPresubmit,
+		FlakesInFuchsiaPostsubmit,
 	}
 )
 
