@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a776421d_30ac63c5",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/styles.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-20T10:33:24Z",
+      "side": 1,
+      "message": "these are red 100 and yellow 100",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "98d3f355a5f26c555f50d702c616c1aa7ac12d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "313336c3_5d016cae",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-20T10:33:24Z",
+      "side": 1,
+      "message": "You can put the style here instead of in the `.css` file\n```suggestion\n      }\n      sx\u003d{{\n        \u0027\u0026 .device-table-row--failure\u0027: {\n          backgroundColor: colors.red[100],\n        },\n        \u0027\u0026 .device-table-row--running\u0027: {\n          backgroundColor: colors.yellow[100],\n        },\n      }}\n\n```",
+      "revId": "98d3f355a5f26c555f50d702c616c1aa7ac12d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
