@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02802d34_6624d756",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/styles.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-20T11:49:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a776421d_30ac63c5",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "98d3f355a5f26c555f50d702c616c1aa7ac12d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa8c055b_b487df00",
