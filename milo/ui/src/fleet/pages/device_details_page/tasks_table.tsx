@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import './styles.css';
+
 import { GridColDef } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
 
@@ -38,9 +40,9 @@ import { useDeviceData } from './use_device_data';
 const prettifySwarmingState = (task: TaskResultResponse): string => {
   if (task.state === TaskState.COMPLETED) {
     if (task.failure) {
-      return 'COMPLETED (FAILURE)';
+      return 'FAILURE';
     }
-    return 'COMPLETED (SUCCESS)';
+    return 'SUCCESS';
   }
   return taskStateToJSON(task.state);
 };
@@ -127,6 +129,9 @@ export const Tasks = ({
     <StyledGrid
       rows={taskGridData}
       columns={columns}
+      getRowClassName={(params) =>
+        `device-table-row--${params.row.result.toLowerCase()}`
+      }
       disableColumnMenu
       disableColumnFilter
       hideFooterPagination
