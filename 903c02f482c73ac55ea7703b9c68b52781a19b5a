@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d393dcb6_9005b5df",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/device_list_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-20T22:04:25Z",
+      "side": 0,
+      "message": "Note: This refactor was done to make it easier to test this function.",
+      "revId": "903c02f482c73ac55ea7703b9c68b52781a19b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
