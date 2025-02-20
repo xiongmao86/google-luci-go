@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ce0ea3_e6ac7e4c",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/task_states.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-02-20T11:54:04Z",
+      "side": 1,
+      "message": "Wondering if a better place for this file, as contains constants, would be `fleet/constants/tasks.tsx`?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 35
+      },
+      "revId": "c0926d912d45ccc73129546a1b3d45690255f73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
