@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f92910b_e41f1deb",
+        "filename": "milo/ui/src/fleet/components/device_table/sorting.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-20T11:09:22Z",
+      "side": 1,
+      "message": "We have `FILTERS_PARAM_KEY \u003d \u0027filters\u0027` so I\u0027m not sure if we are using single letter params.",
+      "parentUuid": "75a8e702_783c24d0",
+      "revId": "6563fc4f11904cb929f6eced0c765f6512852928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71f844a7_dbd10b80",
         "filename": "milo/ui/src/fleet/components/device_table/sorting.tsx",
         "patchSetId": 2
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd55b79b_5c7942ec",
+        "filename": "milo/ui/src/fleet/components/device_table/sorting.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-20T11:09:22Z",
+      "side": 1,
+      "message": "This is similar to what we\u0027re doing for filters. We clear the token right after updating the filter search params so maybe it\u0027s a naming problem? Also, the idea is that we want to clear the token whenever the params change. The caller doesn\u0027t need to know how the order by param is synchronised with the search params in my opinion.",
+      "parentUuid": "71f844a7_dbd10b80",
+      "revId": "6563fc4f11904cb929f6eced0c765f6512852928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95e82bc3_862b8528",
         "filename": "milo/ui/src/fleet/components/device_table/sorting.tsx",
         "patchSetId": 2
@@ -48,6 +84,24 @@
       "writtenOn": "2025-02-20T10:38:25Z",
       "side": 1,
       "message": "It seems a bit off that this hook takes in a setter for the params. I see it in two ways:\n1. this hook takes care of param underneath for us\n2. this hook doesn\u0027t take care of the param at all and the caller does it\nRight now it seems like it takes care of it, but still requires a caller to initialize it",
+      "revId": "6563fc4f11904cb929f6eced0c765f6512852928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "715b8f2e_a4c8fe38",
+        "filename": "milo/ui/src/fleet/components/device_table/sorting.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-20T11:09:22Z",
+      "side": 1,
+      "message": "Well, the initial implementation I had was similar to approach 1 in the sense that I\u0027d use the `useOrderParam` inside this hook. However, we still want the `orderBy` value in the main component so I did something like:\n`return [sortModel, updateSortModel, orderByParam]`\nbut that seemed a bit off to me.",
+      "parentUuid": "95e82bc3_862b8528",
       "revId": "6563fc4f11904cb929f6eced0c765f6512852928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
