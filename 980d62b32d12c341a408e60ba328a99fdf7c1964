@@ -16,6 +16,24 @@
       "message": "nit: Consider storing the result of this call instead of calling `node.group.GetMembers()` a few times.",
       "revId": "980d62b32d12c341a408e60ba328a99fdf7c1964",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a80bbf_8c7259ae",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-20T03:18:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6602c870_3b02784e",
+      "revId": "980d62b32d12c341a408e60ba328a99fdf7c1964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
