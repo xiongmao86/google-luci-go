@@ -16,6 +16,24 @@
       "message": "Apologies, I think need a re-review after fixing presubmit errors. Could I get another review?",
       "revId": "d61987eb1a4eb73aada19dc120383e3dcd9c1aeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bda543d2_0112d834",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-02-20T18:11:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cb9f55f_173a761d",
+      "revId": "d61987eb1a4eb73aada19dc120383e3dcd9c1aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
