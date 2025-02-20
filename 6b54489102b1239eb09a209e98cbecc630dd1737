@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b696ce68_e72f5d2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 44
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-02-20T02:34:44Z",
+      "side": 1,
+      "message": "I answered below re refresh token binding, but maybe you can see why I chatted you up earlier.  This is partly tied to Authenticator and partly not.  (IMO if we made Authenticator less \"black box\" and more \"separate components we could trust users to use properly\" it\u0027d be easier to integrate and cleaner (but I\u0027m not proposing to do that))",
+      "parentUuid": "cfe0d34c_dbf9b516",
+      "revId": "6b54489102b1239eb09a209e98cbecc630dd1737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c379429_c0e0e900",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-02-07T20:55:49Z",
       "side": 1,
       "message": "\"... if it is known and hasn\u0027t expired yet\".",
+      "range": {
+        "startLine": 746,
+        "startChar": 19,
+        "endLine": 746,
+        "endChar": 40
+      },
+      "revId": "6b54489102b1239eb09a209e98cbecc630dd1737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f577a3f_fd852309",
+        "filename": "auth/auth.go",
+        "patchSetId": 44
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-02-20T02:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c379429_c0e0e900",
       "range": {
         "startLine": 746,
         "startChar": 19,
@@ -83,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d93a91f_872ee5a2",
+        "filename": "auth/auth.go",
+        "patchSetId": 44
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-02-20T02:34:44Z",
+      "side": 1,
+      "message": "I\u0027m not sure there is a case where a caller would need to distinguish missing RAPT from expired RAPT.",
+      "parentUuid": "3b57e911_777c2e81",
+      "range": {
+        "startLine": 748,
+        "startChar": 35,
+        "endLine": 748,
+        "endChar": 63
+      },
+      "revId": "6b54489102b1239eb09a209e98cbecc630dd1737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b25532c_d14fbb42",
         "filename": "auth/auth.go",
         "patchSetId": 44
@@ -94,6 +160,30 @@
       "writtenOn": "2025-02-07T20:55:49Z",
       "side": 1,
       "message": "This should use a.currentToken() instead. It will initialize Authenticator and fetch the token from the cache if necessary. Without it, code like `auth.NewAuthenticator(...).GetRAPT` would panic.",
+      "range": {
+        "startLine": 750,
+        "startChar": 11,
+        "endLine": 750,
+        "endChar": 22
+      },
+      "revId": "6b54489102b1239eb09a209e98cbecc630dd1737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c7ed7b_1c75880f",
+        "filename": "auth/auth.go",
+        "patchSetId": 44
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-02-20T02:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b25532c_d14fbb42",
       "range": {
         "startLine": 750,
         "startChar": 11,
@@ -117,6 +207,30 @@
       "writtenOn": "2025-02-07T20:55:49Z",
       "side": 1,
       "message": "I think this should happen under a.lock mutex.",
+      "range": {
+        "startLine": 769,
+        "startChar": 0,
+        "endLine": 772,
+        "endChar": 2
+      },
+      "revId": "6b54489102b1239eb09a209e98cbecc630dd1737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3908f76f_249c0651",
+        "filename": "auth/auth.go",
+        "patchSetId": 44
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-02-20T02:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55cb73ac_a1d63104",
       "range": {
         "startLine": 769,
         "startChar": 0,
@@ -152,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74acc39d_4bfe7536",
+        "filename": "auth/internal/disk_cache.go",
+        "patchSetId": 44
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-02-20T02:34:44Z",
+      "side": 1,
+      "message": "added fields\n\nack tests, I\u0027m waiting until I can get everything registered to run this manually and confirm it works at a baseline (i.e., it works the way I understand it should work)",
+      "parentUuid": "63b9326c_d2b61afb",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 2
+      },
+      "revId": "6b54489102b1239eb09a209e98cbecc630dd1737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "801ba56e_a3123281",
         "filename": "auth/internal/disk_cache.go",
         "patchSetId": 44
@@ -163,6 +301,30 @@
       "writtenOn": "2025-02-07T20:55:49Z",
       "side": 1,
       "message": "need to update rapt and raptExpity here",
+      "range": {
+        "startLine": 429,
+        "startChar": 4,
+        "endLine": 429,
+        "endChar": 9
+      },
+      "revId": "6b54489102b1239eb09a209e98cbecc630dd1737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "382c3bb4_a862b9ab",
+        "filename": "auth/internal/disk_cache.go",
+        "patchSetId": 44
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-02-20T02:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "801ba56e_a3123281",
       "range": {
         "startLine": 429,
         "startChar": 4,
@@ -190,6 +352,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80942e26_3de47486",
+        "filename": "auth/reauth/gerrit.go",
+        "patchSetId": 44
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-02-20T02:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b1cf63d_c8542243",
+      "revId": "6b54489102b1239eb09a209e98cbecc630dd1737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebb0fc6e_6c12ea7a",
@@ -203,6 +383,30 @@
       "writtenOn": "2025-02-07T20:55:49Z",
       "side": 1,
       "message": "is it really `start` and not `now`? IIUC, this flow can take some time because it depends on the user touching things.",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 17
+      },
+      "revId": "6b54489102b1239eb09a209e98cbecc630dd1737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "118f18ef_a7536575",
+        "filename": "auth/reauth/reauth.go",
+        "patchSetId": 44
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-02-20T02:34:44Z",
+      "side": 1,
+      "message": "Behavior is not documented.  The flow can be expected to take a few minutes, yes.  This was erring on the side of caution.  I changed it to `now` for simplicity, since it doesn\u0027t matter a whole lot.",
+      "parentUuid": "ebb0fc6e_6c12ea7a",
       "range": {
         "startLine": 62,
         "startChar": 12,
@@ -273,6 +477,30 @@
       "writtenOn": "2025-02-07T20:55:49Z",
       "side": 1,
       "message": "I feel like responses should be cached on disk somewhere? Especially positive ones (it is unlikely we\u0027ll disable reauth after enabling it). For \"gclient sync\" and similar there\u0027ll be a lot of requests.",
+      "range": {
+        "startLine": 125,
+        "startChar": 3,
+        "endLine": 125,
+        "endChar": 56
+      },
+      "revId": "6b54489102b1239eb09a209e98cbecc630dd1737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c54147b2_7d3d2883",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 44
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-02-20T02:34:44Z",
+      "side": 1,
+      "message": "yes they should be, ty\n\n(I was going to test this without cache just to confirm everything works, but I\u0027m blocked on the client setup so I\u0027m trying to make progress here)",
+      "parentUuid": "a8a76b3d_e1890472",
       "range": {
         "startLine": 125,
         "startChar": 3,
