@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5175deaf_3e06a4f5",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 13
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-20T17:37:33Z",
+      "side": 1,
+      "message": "I think it\u0027d be good to call out that there is no point to set this field if disable_reuse is enabled.",
+      "range": {
+        "startLine": 214,
+        "startChar": 6,
+        "endLine": 214,
+        "endChar": 27
+      },
+      "revId": "91226b0bd94bcdb59fab635cf2a7d0a6c814b4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
