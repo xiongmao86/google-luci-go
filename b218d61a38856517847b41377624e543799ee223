@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5263b8bd_cbc976de",
+        "filename": "auth_service/impl/bqexport/groups.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-02-20T02:09:41Z",
+      "side": 1,
+      "message": "nit: Not that the authDB is ever empty, but for safety maybe we should do a check and quick return here if there are no groups?",
+      "revId": "b218d61a38856517847b41377624e543799ee223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff3fb74f_dbf25481",
+        "filename": "auth_service/impl/bqexport/groups.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-02-20T02:09:41Z",
+      "side": 1,
+      "message": "nit: I assume that `GetExpandedGroup` will log the name of the group if it was bad, but should we make this error more verbose to help debugging by including the name of the group we failed to expand?",
+      "revId": "b218d61a38856517847b41377624e543799ee223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
