@@ -229,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08c0b122_85c97ea7",
+        "filename": "cv/internal/tryjob/execute/reuse_backend.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-20T17:35:34Z",
+      "side": 1,
+      "message": "oops. You are right.",
+      "parentUuid": "893db2f9_2520a2b1",
+      "range": {
+        "startLine": 139,
+        "startChar": 2,
+        "endLine": 139,
+        "endChar": 5
+      },
+      "revId": "59d8ec2297fe4d07b898cd728e4da8201f789b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbe5f2dc_63875dfa",
@@ -313,6 +337,24 @@
       "side": 1,
       "message": "Done, I updated the `DisableReuseFooters` field in `storage.proto` to be a map so it\u0027s always O(1) lookup everywhere it\u0027s used.",
       "parentUuid": "b1347675_0a9dc646",
+      "revId": "59d8ec2297fe4d07b898cd728e4da8201f789b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f3a4a15_b49b6d3a",
+        "filename": "cv/internal/tryjob/execute/reuse_backend.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-20T17:35:34Z",
+      "side": 1,
+      "message": "I think it\u0027s still valueable to keep the type in defnition and config consistent (i.e. both are repeated string). Whenever you need to do look up, I think you can just create a [stringset](https://pkg.go.dev/go.chromium.org/luci/common/data/stringset#NewFromSlice) in oneline (i.e. `disableReuseFooterSet :\u003d stringset.NewFromSlice(definition.GetDisableReuseFooters()...)`). The look up is far more readable than map (i.e. disableReuseFooterSet.Has(footer))",
+      "parentUuid": "da8a279a_74afa76a",
       "revId": "59d8ec2297fe4d07b898cd728e4da8201f789b7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
