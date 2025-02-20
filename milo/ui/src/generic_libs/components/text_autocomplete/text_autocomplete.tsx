@@ -26,7 +26,7 @@ import { useState, useRef, useEffect, useMemo, ReactNode } from 'react';
 import { useClickAway } from 'react-use';
 
 import { CommitOrClear } from './commit_or_clear';
-import { HasUncommittedCtx, SettersCtx } from './context';
+import { InputStateCtx, SettersCtx } from './context';
 import { OptionRow } from './option_row';
 import { OptionDef } from './types';
 
@@ -247,6 +247,16 @@ export function TextAutocomplete<T>({
     [],
   );
 
+  const hasUncommitted = uncommittedValue !== value;
+  const isEmpty = uncommittedValue === '';
+  const state = useMemo(
+    () => ({
+      hasUncommitted,
+      isEmpty,
+    }),
+    [hasUncommitted, isEmpty],
+  );
+
   // Handle various keyboard shortcuts.
   function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     switch (e.code) {
@@ -302,7 +312,7 @@ export function TextAutocomplete<T>({
 
   return (
     <SettersCtx.Provider value={setters}>
-      <HasUncommittedCtx.Provider value={uncommittedValue !== value}>
+      <InputStateCtx.Provider value={state}>
         <RootContainer ref={containerRef}>
           <InputContainer {...slotProps.formControl}>
             <TextField
@@ -383,7 +393,7 @@ export function TextAutocomplete<T>({
             </OptionsContainer>
           </OptionsAnchor>
         </RootContainer>
-      </HasUncommittedCtx.Provider>
+      </InputStateCtx.Provider>
     </SettersCtx.Provider>
   );
 }
