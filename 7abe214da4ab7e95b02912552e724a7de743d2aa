@@ -1,0 +1,358 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf99165_cf0e2a6c",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-20T06:31:43Z",
+      "side": 1,
+      "message": "I don\u0027t think this function is getting called?",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d16ef1cf_d95c0e0d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/run/impl/handler/tryjobs.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "\tif shouldCreditRunQuotaOnPostAction(rs.Status) {\n"
+            },
+            {
+              "path": "cv/internal/run/impl/handler/tryjobs.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "\t\tlogging.Errorf(ctx, \"BUG: shouldCreditRunQuotaOnTryjobsUpdated: the Run executionState has no ongoing critical tryjobs\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfa081eb_49cbb784",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-20T06:31:43Z",
+      "side": 1,
+      "message": "will credit",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 11
+      },
+      "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f24bc038_d4dab6fd",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-20T06:31:43Z",
+      "side": 1,
+      "message": "I\u0027d recommend create a new function `MakeTryjobIDSet(tryjobIDs ...common.TryjobID)` so that you can directly consturct it at L65 and you no longer need L77-L80",
+      "range": {
+        "startLine": 77,
+        "startChar": 26,
+        "endLine": 77,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a47769c5_dcf44351",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/run/impl/handler/tryjobs.go",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "\tongoingCriticals :\u003d common.MakeTryjobIDSet(tids...)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b2194c_40ba181f",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-20T06:31:43Z",
+      "side": 1,
+      "message": "nit-nit: isAnyCriticalTryjobUpdated for consistent naming.",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5ba70269_4a6d6db6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/run/impl/handler/tryjobs.go",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "\tvar isAnyCriticalTryjobUpdated bool\n"
+            },
+            {
+              "path": "cv/internal/run/impl/handler/tryjobs.go",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tisAnyCriticalTryjobUpdated \u003d true\n"
+            },
+            {
+              "path": "cv/internal/run/impl/handler/tryjobs.go",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "\tif len(updatedTryjobs) \u003e 0 \u0026\u0026 !isAnyCriticalTryjobUpdated {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bda45a81_3ca7e7f8",
+        "filename": "cv/internal/tryjob/execution.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-20T06:31:43Z",
+      "side": 1,
+      "message": "critical",
+      "range": {
+        "startLine": 164,
+        "startChar": 42,
+        "endLine": 164,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "66086ad3_17cb689c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/tryjob/execution.go",
+              "range": {
+                "startLine": 164,
+                "startChar": 0,
+                "endLine": 165,
+                "endChar": 0
+              },
+              "replacement": "// FindOngoingCriticalTryjobs returns the critical tryjobs that are marked\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d81ff026_4ad65b4d",
+        "filename": "cv/internal/tryjob/execution.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-20T06:31:43Z",
+      "side": 1,
+      "message": "nit: not-yet-ended so that it is consistent with the function name (i.e. `IsTryjobEnded`)",
+      "range": {
+        "startLine": 165,
+        "startChar": 6,
+        "endLine": 165,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a3865c51_c0c4632d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/tryjob/execution.go",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": "// as not-yet-ended in the execution state.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "506ba73c_5ad31d44",
+        "filename": "cv/internal/tryjob/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-20T06:31:43Z",
+      "side": 1,
+      "message": "nit-nit: I\u0027d expect the input of this function to be a tryjob instead of a status. Therefore, what about rename the function to `IsStatusEnded` or `IsEndedStatus`? The package name already contains tryjob so we don\u0027t need to repeat it again in the function name.",
+      "range": {
+        "startLine": 120,
+        "startChar": 5,
+        "endLine": 120,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7f09cd69_54b94142",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/tryjob/util.go",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 0
+              },
+              "replacement": "// IsEndedStatus returns true if the given status is final.\nfunc IsEndedStatus(status Status) bool {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21af154_de72876b",
+        "filename": "cv/internal/tryjob/util_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-20T06:31:43Z",
+      "side": 1,
+      "message": "Modifying the generated proto sounds dangerous. Instead I think we can create a set of all possible statuses and check whether they are all in expected.",
+      "fixSuggestions": [
+        {
+          "fixId": "6bf452ba_087c0314",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/tryjob/util_test.go",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "\t\tallStatuses :\u003d make(map[Status]struct{})\n\t\tfor _, v :\u003d range Status_value {\n\t\t\tallStatuses[Status(v)] \u003d struct{}{}\n\t\t}\n"
+            },
+            {
+              "path": "cv/internal/tryjob/util_test.go",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tdelete(allStatuses, exp.status)\n"
+            },
+            {
+              "path": "cv/internal/tryjob/util_test.go",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "\t\tassert.That(t, len(allStatuses), should.Equal(0))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
