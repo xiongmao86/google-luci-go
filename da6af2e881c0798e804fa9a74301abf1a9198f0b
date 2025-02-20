@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "da6af2e881c0798e804fa9a74301abf1a9198f0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6575afce_2ce11d71",
+        "filename": "swarming/server/botapi/tokens.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-20T00:50:59Z",
+      "side": 1,
+      "message": "This feels weird to me since the invalid service account is not from the bot request. Not sure if \"FailedPrecondition\" could apply here... But OTOH this should never happen, so 🤷",
+      "range": {
+        "startLine": 247,
+        "startChar": 39,
+        "endLine": 247,
+        "endChar": 54
+      },
+      "revId": "da6af2e881c0798e804fa9a74301abf1a9198f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
