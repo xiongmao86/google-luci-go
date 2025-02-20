@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e38097_2c42c3bc",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/task_states.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-20T13:06:30Z",
+      "side": 1,
+      "message": "That makes sense, updated.",
+      "parentUuid": "d1ce0ea3_e6ac7e4c",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 35
+      },
+      "revId": "c0926d912d45ccc73129546a1b3d45690255f73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69839d74_70a0c1c8",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-20T11:55:58Z",
       "side": 1,
       "message": "Wondering about the style guide here, would it be better to have names like `TASKS_ONGOING_STAKES` and `TASKS_EXCEPTIONAL_STATES`, so later in the code we know they are realted to tasks?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 43
+      },
+      "revId": "c0926d912d45ccc73129546a1b3d45690255f73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05790950_ff42575f",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/task_states.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-20T13:06:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69839d74_70a0c1c8",
       "range": {
         "startLine": 15,
         "startChar": 0,
