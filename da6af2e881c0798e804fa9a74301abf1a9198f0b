@@ -39,6 +39,30 @@
       },
       "revId": "da6af2e881c0798e804fa9a74301abf1a9198f0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89a9b37f_b9201062",
+        "filename": "swarming/server/botapi/tokens.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-20T01:01:46Z",
+      "side": 1,
+      "message": "Changed to FailedPrecondition.",
+      "parentUuid": "6575afce_2ce11d71",
+      "range": {
+        "startLine": 247,
+        "startChar": 39,
+        "endLine": 247,
+        "endChar": 54
+      },
+      "revId": "da6af2e881c0798e804fa9a74301abf1a9198f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
