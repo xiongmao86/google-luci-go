@@ -29,12 +29,17 @@ export function useSetters() {
   return ctx;
 }
 
-export const HasUncommittedCtx = createContext<boolean | undefined>(undefined);
+export interface StateContext {
+  readonly hasUncommitted: boolean;
+  readonly isEmpty: boolean;
+}
 
-export function useHasUncommitted() {
-  const ctx = useContext(HasUncommittedCtx);
+export const StateCtx = createContext<StateContext | undefined>(undefined);
+
+export function useState() {
+  const ctx = useContext(StateCtx);
   if (ctx === undefined) {
-    throw new Error('useHasUncommitted can only be used in a TextAutocomplete');
+    throw new Error('useState can only be used in a TextAutocomplete');
   }
   return ctx;
 }
