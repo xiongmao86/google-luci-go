@@ -16,6 +16,24 @@
       "message": "I\u0027ve created a separate bug for this b/398005480, so you can you use this one.",
       "revId": "54d5414ceae21b0cfd6be785b25ad41a07d6ad69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98dbb136_668dff73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-20T21:00:02Z",
+      "side": 1,
+      "message": "Nice, thank you!",
+      "parentUuid": "93ca8325_55e2056d",
+      "revId": "54d5414ceae21b0cfd6be785b25ad41a07d6ad69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
