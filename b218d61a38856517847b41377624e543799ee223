@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "230aa190_7ce4394d",
+        "filename": "auth_service/impl/bqexport/groups.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-20T02:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5263b8bd_cbc976de",
+      "revId": "b218d61a38856517847b41377624e543799ee223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff3fb74f_dbf25481",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-20T02:09:41Z",
       "side": 1,
       "message": "nit: I assume that `GetExpandedGroup` will log the name of the group if it was bad, but should we make this error more verbose to help debugging by including the name of the group we failed to expand?",
+      "revId": "b218d61a38856517847b41377624e543799ee223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0baa60c6_cbd4d01f",
+        "filename": "auth_service/impl/bqexport/groups.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-20T02:46:12Z",
+      "side": 1,
+      "message": "Done, added an annotation to the error.",
+      "parentUuid": "ff3fb74f_dbf25481",
       "revId": "b218d61a38856517847b41377624e543799ee223",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
