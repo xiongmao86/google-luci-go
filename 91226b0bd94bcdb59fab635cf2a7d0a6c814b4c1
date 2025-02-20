@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef8f9bae_046f63df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-20T17:38:38Z",
+      "side": 1,
+      "message": "I think you might also need to run `go generate ./...` (see [instruction](https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg#making-changes-to-the-starlark-portion-of-the-code) to regenerate README file.",
+      "revId": "91226b0bd94bcdb59fab635cf2a7d0a6c814b4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5175deaf_3e06a4f5",
