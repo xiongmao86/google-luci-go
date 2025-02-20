@@ -85,7 +85,7 @@ func MintAccessTokenForServiceAccount(ctx context.Context, params MintAccessToke
 	report := durationReporter(ctx, mintAccessTokenDuration)
 
 	cfg := getConfig(ctx)
-	if cfg == nil || cfg.AccessTokenProvider == nil {
+	if cfg == nil || cfg.ActorTokensProvider == nil {
 		report(ErrNotConfigured, "ERROR_NOT_CONFIGURED")
 		return nil, ErrNotConfigured
 	}
