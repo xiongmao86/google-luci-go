@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a8e702_783c24d0",
+        "filename": "milo/ui/src/fleet/components/device_table/sorting.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-20T10:38:25Z",
+      "side": 1,
+      "message": "aren\u0027t we using single letter params? If so maybe we could use `s` for Sort, I think Swarming does it like that",
+      "revId": "6563fc4f11904cb929f6eced0c765f6512852928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f844a7_dbd10b80",
+        "filename": "milo/ui/src/fleet/components/device_table/sorting.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-20T10:38:25Z",
+      "side": 1,
+      "message": "I don\u0027t think the logic for clearing pageToken should be inside of `useOrderByParam` hook. The hook suggests it\u0027s only dealing with the sorting state. I think it would be better to do this operation somewhere in the caller function",
+      "revId": "6563fc4f11904cb929f6eced0c765f6512852928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95e82bc3_862b8528",
+        "filename": "milo/ui/src/fleet/components/device_table/sorting.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-20T10:38:25Z",
+      "side": 1,
+      "message": "It seems a bit off that this hook takes in a setter for the params. I see it in two ways:\n1. this hook takes care of param underneath for us\n2. this hook doesn\u0027t take care of the param at all and the caller does it\nRight now it seems like it takes care of it, but still requires a caller to initialize it",
+      "revId": "6563fc4f11904cb929f6eced0c765f6512852928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
