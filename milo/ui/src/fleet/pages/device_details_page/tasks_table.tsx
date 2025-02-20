@@ -14,6 +14,7 @@
 
 import { GridColDef } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
+import prettyMilliseconds from 'pretty-ms';
 
 import { StyledGrid } from '@/fleet/components/data_table/styled_data_grid';
 import {
@@ -45,6 +46,14 @@ const prettifySwarmingState = (task: TaskResultResponse): string => {
   return taskStateToJSON(task.state);
 };
 
+const prettyDateTime = (dt: string | undefined): string => {
+  if (dt !== undefined) {
+    const asDate = new Date(dt);
+    return asDate.toLocaleString();
+  }
+  return '';
+};
+
 export const Tasks = ({
   id,
   swarmingHost = DEVICE_TASKS_SWARMING_HOST,
@@ -74,8 +83,8 @@ export const Tasks = ({
   const taskGridData = tasks.map((t) => ({
     id: t.taskId,
     task: t.name,
-    started: t.startedTs,
-    duration: `${t.duration}s`,
+    started: prettyDateTime(t.startedTs),
+    duration: prettyMilliseconds(t.duration * 1000), // Duration is in seconds.
     result: prettifySwarmingState(t),
     tags: t.tags,
   }));
