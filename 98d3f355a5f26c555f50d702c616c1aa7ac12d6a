@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f1a5f7_4d2de09b",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-20T11:48:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa8c055b_b487df00",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 62
+      },
+      "revId": "98d3f355a5f26c555f50d702c616c1aa7ac12d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "313336c3_5d016cae",
@@ -60,6 +84,24 @@
       "writtenOn": "2025-02-20T10:33:24Z",
       "side": 1,
       "message": "You can put the style here instead of in the `.css` file\n```suggestion\n      }\n      sx\u003d{{\n        \u0027\u0026 .device-table-row--failure\u0027: {\n          backgroundColor: colors.red[100],\n        },\n        \u0027\u0026 .device-table-row--running\u0027: {\n          backgroundColor: colors.yellow[100],\n        },\n      }}\n\n```",
+      "revId": "98d3f355a5f26c555f50d702c616c1aa7ac12d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f51eb4c_cd3d6642",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-20T11:48:44Z",
+      "side": 1,
+      "message": "Great, thanks!",
+      "parentUuid": "313336c3_5d016cae",
       "revId": "98d3f355a5f26c555f50d702c616c1aa7ac12d6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
