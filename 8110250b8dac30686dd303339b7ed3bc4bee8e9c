@@ -22,6 +22,30 @@
       },
       "revId": "8110250b8dac30686dd303339b7ed3bc4bee8e9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd094a14_7bb9cd50",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-20T12:02:55Z",
+      "side": 1,
+      "message": "I think ISO 8601. `2025-02-09T09:42:02.523230Z` for example.",
+      "parentUuid": "b1eecaa6_450c926c",
+      "range": {
+        "startLine": 86,
+        "startChar": 30,
+        "endLine": 86,
+        "endChar": 39
+      },
+      "revId": "8110250b8dac30686dd303339b7ed3bc4bee8e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
