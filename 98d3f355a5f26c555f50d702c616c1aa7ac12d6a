@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa8c055b_b487df00",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-02-20T10:52:08Z",
+      "side": 1,
+      "message": "I think we should prepare more options here as `failure` and `running` only. Here is a snippet from Swarming, with [taskClass](https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/swarming/ui2/modules/task-list/task-list-helpers.js#480) function that produces 5 clasess, we should include those.",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 62
+      },
+      "revId": "98d3f355a5f26c555f50d702c616c1aa7ac12d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "313336c3_5d016cae",
         "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
         "patchSetId": 1
