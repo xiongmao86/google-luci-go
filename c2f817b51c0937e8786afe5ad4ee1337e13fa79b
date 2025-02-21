@@ -33,6 +33,24 @@
       "message": "Yes, this will break some functionality added in https://chromium.googlesource.com/infra/luci/luci-go/+/3df7fbbe1b8192f12e840e29804380b0c9d3ff51\n\nThe important part is not that stdout is a terminal (this is already checked). The important part is that it doesn\u0027t support moving cursors (making is a \"dumb\" terminal).",
       "revId": "c2f817b51c0937e8786afe5ad4ee1337e13fa79b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b7bb04b_8b88f3a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-21T17:13:55Z",
+      "side": 1,
+      "message": "I was thinking about this this morning and wanted to double check before submission. Let\u0027s chat.",
+      "parentUuid": "c85fa001_e19c5400",
+      "revId": "c2f817b51c0937e8786afe5ad4ee1337e13fa79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
