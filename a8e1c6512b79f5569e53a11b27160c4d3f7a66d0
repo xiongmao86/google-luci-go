@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f459f35e_30f94312",
+        "filename": "milo/ui/src/generic_libs/components/text_autocomplete/commit_or_clear.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-21T04:50:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bc8ec9f_ab896a3f",
+      "revId": "a8e1c6512b79f5569e53a11b27160c4d3f7a66d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9848ff0f_5af0e8f7",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-21T03:33:29Z",
       "side": 1,
       "message": "same here for the rename.",
+      "revId": "a8e1c6512b79f5569e53a11b27160c4d3f7a66d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfecb18d_51b26859",
+        "filename": "milo/ui/src/generic_libs/components/text_autocomplete/text_autocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-21T04:50:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9848ff0f_5af0e8f7",
       "revId": "a8e1c6512b79f5569e53a11b27160c4d3f7a66d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
