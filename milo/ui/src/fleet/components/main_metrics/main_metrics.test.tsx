@@ -12,17 +12,33 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { useQuery } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 
+import { useFleetConsoleClient } from '@/fleet/hooks/prpc_clients';
+import { CountDevicesRequest } from '@/proto/infra/fleetconsole/api/fleetconsolerpc/service.pb';
 import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider';
 
 import { MainMetrics } from './main_metrics';
+
+function TestComponent() {
+  const client = useFleetConsoleClient();
+  const countQuery = useQuery(
+    client.CountDevices.query(
+      CountDevicesRequest.fromPartial({
+        filter: '',
+      }),
+    ),
+  );
+
+  return <MainMetrics countQuery={countQuery} />;
+}
 
 describe('<MainMetrics />', () => {
   it('should render', async () => {
     render(
       <FakeContextProvider>
-        <MainMetrics filter={{}} />
+        <TestComponent />
       </FakeContextProvider>,
     );
 
