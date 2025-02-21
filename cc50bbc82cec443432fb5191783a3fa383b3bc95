@@ -16,6 +16,24 @@
       "message": "Please include a dedicated environment variable like `LUCI_TERM_SIMPLE` or something to force this behavior even if you aren\u0027t running under `M-x shell` in emacs or whatever.",
       "revId": "cc50bbc82cec443432fb5191783a3fa383b3bc95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d86269fd_847b18a4",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-21T17:37:01Z",
+      "side": 1,
+      "message": "I would rather not add more ways to control this - `TERM\u003ddumb luci-auth login` is easy enough I think?",
+      "parentUuid": "1d20b381_a6655ee4",
+      "revId": "cc50bbc82cec443432fb5191783a3fa383b3bc95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
