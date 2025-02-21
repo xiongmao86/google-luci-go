@@ -137,16 +137,19 @@ var (
 		CountSQL: "f.ingested_invocation_id",
 	}.Build()
 
-	FailuresWithAttributedFilteredTestRuns = metricBuilder{
-		ID:                "failures-with-attributed-filtered-test-runs",
-		HumanReadableName: "Failures with Attributed Filtered Test Runs",
-		Description: "The number of failures in this cluster that has filtered test runs being attributed to them," +
-			" which means those failures caused some tests to be filtered out in the test scheduler.",
+	// The number of flakes that occurred in presubmit in this cluster.
+	FlakesInPresubmit = metricBuilder{
+		ID:                "flakes-in-presubmit",
+		HumanReadableName: "Flakes in Presubmit",
+		Description: "The number of flakes that occurred in presubmit.",
 		DefaultConfig: Configuration{
-			SortPriority: 350,
+			SortPriority: 600,
 		},
-		RequireAttrs: true,
-		FilterSQL:    "attrs.attributed_filtered_run_count > 0",
+		// Criteria:
+		// - A test fails and then passes upon retry in the same invocation
+		FilterSQL: `not f.is_ingested_invocation_blocked AND f.realm like '%try'`,
+		// Count distinct builds.
+		CountSQL: `f.ingested_invocation_id`,
 	}.Build()
 
 	// ComputedMetrics is the set of metrics computed for each cluster and
@@ -158,6 +161,7 @@ var (
 		Failures,
 		BuildsWithTestRunsFailedDueToFlakyTests,
 		FailuresWithAttributedFilteredTestRuns,
+		FlakesInPresubmit,
 	}
 )
 
