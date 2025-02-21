@@ -29,6 +29,7 @@ import (
 
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
+	"golang.org/x/term"
 
 	"go.chromium.org/luci/auth/loginsessionspb"
 	"go.chromium.org/luci/common/clock"
@@ -345,6 +346,13 @@ func smartAnimator() *smartTerminal {
 	}
 }
 
+func makeAnimator() animator {
+	if term.IsTerminal(int(os.Stdout.Fd())) && !strings.Contains(os.Getenv("TERM"), "dumb") {
+		return smartAnimator()
+	}
+	return dumbAnimator()
+}
+
 // startAnimation starts background rendering of the most recent confirmation
 // code (plus some cute spinner animation).
 //
@@ -359,11 +367,7 @@ func startAnimation(ctx context.Context) (ctrl func(string, time.Duration)) {
 	spinWG.Add(1)
 
 	fmt.Printf("When asked, use this confirmation code (it refreshes with time):\n\n")
-	var a animator
-	a = dumbAnimator()
-	if !IsDumbTerminal() {
-		a = smartAnimator()
-	}
+	a := makeAnimator()
 
 	prevCode := ""
 
