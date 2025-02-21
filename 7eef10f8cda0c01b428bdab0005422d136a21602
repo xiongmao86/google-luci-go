@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b36edf_ee914990",
+        "filename": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-21T04:30:43Z",
+      "side": 1,
+      "message": "All strings are quoted.",
+      "parentUuid": "7864cb74_c84167aa",
+      "revId": "7eef10f8cda0c01b428bdab0005422d136a21602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85849ebb_7bd56cca",
@@ -59,6 +77,24 @@
           ]
         }
       ],
+      "revId": "7eef10f8cda0c01b428bdab0005422d136a21602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6661f646_5ffc78d0",
+        "filename": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-21T04:30:43Z",
+      "side": 1,
+      "message": "All strings are quoted.",
+      "parentUuid": "85849ebb_7bd56cca",
       "revId": "7eef10f8cda0c01b428bdab0005422d136a21602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
