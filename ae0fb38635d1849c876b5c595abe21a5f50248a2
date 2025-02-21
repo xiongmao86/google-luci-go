@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea8c252_b1115a08",
+        "filename": "swarming/server/rpcs/taskbackend_run_task.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-21T23:14:11Z",
+      "side": 1,
+      "message": "Done.\n\nAdded it to validation instead.",
+      "parentUuid": "e5f13091_43204f2a",
+      "range": {
+        "startLine": 147,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 8
+      },
+      "revId": "ae0fb38635d1849c876b5c595abe21a5f50248a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "add1e98e_c22c8d1d",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-21T16:44:56Z",
       "side": 1,
       "message": "What does this imply? A task without dimensions will be rejected.",
+      "range": {
+        "startLine": 149,
+        "startChar": 37,
+        "endLine": 149,
+        "endChar": 40
+      },
+      "revId": "ae0fb38635d1849c876b5c595abe21a5f50248a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27ffa273_6e741507",
+        "filename": "swarming/server/rpcs/taskbackend_run_task.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-21T23:14:11Z",
+      "side": 1,
+      "message": "I was thinking to offload the validtion to NewTaskRequest as much as possible. But I guess we could return early here since it\u0027s an obvious invalidity.",
+      "parentUuid": "add1e98e_c22c8d1d",
       "range": {
         "startLine": 149,
         "startChar": 37,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbc8d697_59efcf35",
+        "filename": "swarming/server/rpcs/taskbackend_run_task.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-21T23:14:11Z",
+      "side": 1,
+      "message": "From the [doc](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/proto/common.proto;l\u003d319;drc\u003da826ec2fad0cfc0864fe9e83a74746facc87eb5a), it means no preference for a bot with or without the cache.\n\nI think for all caches from a build, only the builder cache has wait_for_warm_cache set, [example](https://screenshot.googleplex.com/VPk6ogcnba4tWhh)",
+      "parentUuid": "95583d3e_ae41ccd9",
+      "range": {
+        "startLine": 176,
+        "startChar": 2,
+        "endLine": 178,
+        "endChar": 3
+      },
+      "revId": "ae0fb38635d1849c876b5c595abe21a5f50248a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6193cc67_4082ecb5",
         "filename": "swarming/server/rpcs/taskbackend_run_task.go",
         "patchSetId": 5
@@ -100,6 +172,30 @@
       "writtenOn": "2025-02-21T16:44:56Z",
       "side": 1,
       "message": "super nit: \n\n```\ndimsByExp[exp] \u003d append(dimsByExp[exp], ...)\n```",
+      "range": {
+        "startLine": 184,
+        "startChar": 2,
+        "endLine": 189,
+        "endChar": 23
+      },
+      "revId": "ae0fb38635d1849c876b5c595abe21a5f50248a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e24b14_3cb31639",
+        "filename": "swarming/server/rpcs/taskbackend_run_task.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-21T23:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6193cc67_4082ecb5",
       "range": {
         "startLine": 184,
         "startChar": 2,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a9c295_fe2f3e81",
+        "filename": "swarming/server/rpcs/taskbackend_run_task.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-21T23:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a722f73_16fe2cd6",
+      "range": {
+        "startLine": 202,
+        "startChar": 1,
+        "endLine": 208,
+        "endChar": 3
+      },
+      "revId": "ae0fb38635d1849c876b5c595abe21a5f50248a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d774c364_19ef8822",
@@ -146,6 +266,30 @@
       "writtenOn": "2025-02-21T16:44:56Z",
       "side": 1,
       "message": "super-nit: maybe this will be slightly shorter https://pkg.go.dev/slices#example-SortFunc-MultiField",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 227,
+        "endChar": 4
+      },
+      "revId": "ae0fb38635d1849c876b5c595abe21a5f50248a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce5e02ab_16711c6f",
+        "filename": "swarming/server/rpcs/taskbackend_run_task.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-21T23:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d774c364_19ef8822",
       "range": {
         "startLine": 219,
         "startChar": 2,
