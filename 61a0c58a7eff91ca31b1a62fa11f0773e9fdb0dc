@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa108417_ae8fbdee",
+        "filename": "milo/ui/src/common/components/aip_160_autocomplete/doc.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-21T03:30:48Z",
+      "side": 1,
+      "message": "This might be easier to just use an image and a diagram.",
+      "revId": "61a0c58a7eff91ca31b1a62fa11f0773e9fdb0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2ab3feb_4f7aee82",
+        "filename": "milo/ui/src/common/components/aip_160_autocomplete/doc.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-21T03:30:48Z",
+      "side": 1,
+      "message": "nit: remove `frontend`, and add a link to the type definition.",
+      "fixSuggestions": [
+        {
+          "fixId": "bc4b0cf8_762a0d05",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/common/components/aip_160_autocomplete/doc.md",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "The schema is a JS object that contains closures. See the type\n"
+            }
+          ]
+        }
+      ],
+      "revId": "61a0c58a7eff91ca31b1a62fa11f0773e9fdb0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e9eb22a_90b64abb",
+        "filename": "milo/ui/src/common/components/aip_160_autocomplete/doc.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-21T03:30:48Z",
+      "side": 1,
+      "message": "This part is not really necessary for the docs, please move this to a simple google doc.",
+      "revId": "61a0c58a7eff91ca31b1a62fa11f0773e9fdb0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eba8005_27307bf8",
+        "filename": "milo/ui/src/common/components/aip_160_autocomplete/doc.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-21T03:30:48Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "61a0c58a7eff91ca31b1a62fa11f0773e9fdb0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
