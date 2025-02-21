@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bcd3800_eb9a7d5d",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-02-21T06:34:45Z",
+      "side": 1,
+      "message": "forgot to upload a patchset; done",
+      "parentUuid": "3cf99165_cf0e2a6c",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfa081eb_49cbb784",
@@ -65,6 +89,30 @@
       "writtenOn": "2025-02-20T06:31:43Z",
       "side": 1,
       "message": "will credit",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 11
+      },
+      "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5f0651_ab58676d",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-02-21T06:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfa081eb_49cbb784",
       "range": {
         "startLine": 60,
         "startChar": 4,
@@ -112,6 +160,30 @@
           ]
         }
       ],
+      "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11341db6_785ffe95",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-02-21T06:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f24bc038_d4dab6fd",
+      "range": {
+        "startLine": 77,
+        "startChar": 26,
+        "endLine": 77,
+        "endChar": 44
+      },
       "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -177,6 +249,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17024ff0_9f3d3283",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-02-21T06:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6b2194c_40ba181f",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 26
+      },
+      "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bda45a81_3ca7e7f8",
@@ -214,6 +310,30 @@
           ]
         }
       ],
+      "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c14941_996c7570",
+        "filename": "cv/internal/tryjob/execution.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-02-21T06:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bda45a81_3ca7e7f8",
+      "range": {
+        "startLine": 164,
+        "startChar": 42,
+        "endLine": 164,
+        "endChar": 50
+      },
       "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -259,6 +379,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d97b0645_53582012",
+        "filename": "cv/internal/tryjob/execution.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-02-21T06:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d81ff026_4ad65b4d",
+      "range": {
+        "startLine": 165,
+        "startChar": 6,
+        "endLine": 165,
+        "endChar": 23
+      },
+      "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "506ba73c_5ad31d44",
@@ -296,6 +440,30 @@
           ]
         }
       ],
+      "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38cb58fc_91c2a620",
+        "filename": "cv/internal/tryjob/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-02-21T06:34:45Z",
+      "side": 1,
+      "message": "I named it \"IsTryjobEnded\" because\n\n#1. naming consistency with run.IsEnded().\nIt also takes a Status, but not named as IsEndedStatus().\n\n#2. there are two statuses in tryjob package.\n- tryjob.ExeceutionState_Status\n- tryjob.Status\n\nI\u0027m fine with naming it as \"IsEndedStatus()\", but also I think it\u0027s also ok to name it as IsEnded(), so that it\u0027d become like `tryjob.IsEnded()` just like `run.IsEnded()`. If we ever add such a function for tryjob.ExecutionState_Status, we would just name it specially like `tryjob.IsExecutionStateEnded()`\n\nWDYT?",
+      "parentUuid": "506ba73c_5ad31d44",
+      "range": {
+        "startLine": 120,
+        "startChar": 5,
+        "endLine": 120,
+        "endChar": 18
+      },
       "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -351,6 +519,24 @@
           ]
         }
       ],
+      "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5da383c4_bb0b4fb0",
+        "filename": "cv/internal/tryjob/util_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-02-21T06:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e21af154_de72876b",
       "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
