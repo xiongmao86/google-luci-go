@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6052eef1_ef4def2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-21T16:55:39Z",
+      "side": 1,
+      "message": "This will likely break someone\u0027s workflow since go-homedir handles much more edge cases than os.UserHomeDir().",
+      "revId": "6afea4932f62ae4e52052c7e99a67b2cc6212993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
