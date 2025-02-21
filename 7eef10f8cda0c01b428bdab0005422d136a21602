@@ -1,0 +1,66 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7864cb74_c84167aa",
+        "filename": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-21T03:35:30Z",
+      "side": 1,
+      "message": "nit: should this be InvalidQuotedString",
+      "revId": "7eef10f8cda0c01b428bdab0005422d136a21602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85849ebb_7bd56cca",
+        "filename": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-02-21T03:35:30Z",
+      "side": 1,
+      "message": "nit: should this be UnclosedInvaliedQuotedString",
+      "fixSuggestions": [
+        {
+          "fixId": "831db9f6_0289693a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "  UnclosedInvalidQuotedString \u003d \u0027UNCLOSED_INVALID_QUOTED_STRING\u0027,\n"
+            },
+            {
+              "path": "milo/ui/src/common/components/aip_160_autocomplete/lexer.ts",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 134,
+                "endChar": 0
+              },
+              "replacement": "      // UnclosedInvalidQuotedString\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7eef10f8cda0c01b428bdab0005422d136a21602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
