@@ -29,6 +29,7 @@ import (
 
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
+	"golang.org/x/term"
 
 	"go.chromium.org/luci/auth/loginsessionspb"
 	"go.chromium.org/luci/common/clock"
@@ -361,7 +362,7 @@ func startAnimation(ctx context.Context) (ctrl func(string, time.Duration)) {
 	fmt.Printf("When asked, use this confirmation code (it refreshes with time):\n\n")
 	var a animator
 	a = dumbAnimator()
-	if !IsDumbTerminal() {
+	if term.IsTerminal(int(os.Stdout.Fd())) {
 		a = smartAnimator()
 	}
 
