@@ -16,6 +16,144 @@
       "message": "PTAL",
       "revId": "ae0fb38635d1849c876b5c595abe21a5f50248a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f13091_43204f2a",
+        "filename": "swarming/server/rpcs/taskbackend_run_task.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-21T16:44:56Z",
+      "side": 1,
+      "message": "need to check if this is negative already, since it can be if the task was stuck in queues for a while",
+      "range": {
+        "startLine": 147,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 8
+      },
+      "revId": "ae0fb38635d1849c876b5c595abe21a5f50248a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add1e98e_c22c8d1d",
+        "filename": "swarming/server/rpcs/taskbackend_run_task.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-21T16:44:56Z",
+      "side": 1,
+      "message": "What does this imply? A task without dimensions will be rejected.",
+      "range": {
+        "startLine": 149,
+        "startChar": 37,
+        "endLine": 149,
+        "endChar": 40
+      },
+      "revId": "ae0fb38635d1849c876b5c595abe21a5f50248a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95583d3e_ae41ccd9",
+        "filename": "swarming/server/rpcs/taskbackend_run_task.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-21T16:44:56Z",
+      "side": 1,
+      "message": "I don\u0027t understand this. What does wait_for_warm_cache 0 value mean?",
+      "range": {
+        "startLine": 176,
+        "startChar": 2,
+        "endLine": 178,
+        "endChar": 3
+      },
+      "revId": "ae0fb38635d1849c876b5c595abe21a5f50248a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6193cc67_4082ecb5",
+        "filename": "swarming/server/rpcs/taskbackend_run_task.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-21T16:44:56Z",
+      "side": 1,
+      "message": "super nit: \n\n```\ndimsByExp[exp] \u003d append(dimsByExp[exp], ...)\n```",
+      "range": {
+        "startLine": 184,
+        "startChar": 2,
+        "endLine": 189,
+        "endChar": 23
+      },
+      "revId": "ae0fb38635d1849c876b5c595abe21a5f50248a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a722f73_16fe2cd6",
+        "filename": "swarming/server/rpcs/taskbackend_run_task.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-21T16:44:56Z",
+      "side": 1,
+      "message": "is this different from `exps :\u003d slices.Sorted(maps.Keys(dimsByExp))`? expSet is always writenn at the same time as dimsByExp.",
+      "range": {
+        "startLine": 202,
+        "startChar": 1,
+        "endLine": 208,
+        "endChar": 3
+      },
+      "revId": "ae0fb38635d1849c876b5c595abe21a5f50248a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d774c364_19ef8822",
+        "filename": "swarming/server/rpcs/taskbackend_run_task.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-21T16:44:56Z",
+      "side": 1,
+      "message": "super-nit: maybe this will be slightly shorter https://pkg.go.dev/slices#example-SortFunc-MultiField",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 227,
+        "endChar": 4
+      },
+      "revId": "ae0fb38635d1849c876b5c595abe21a5f50248a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
