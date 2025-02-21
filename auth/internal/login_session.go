@@ -29,6 +29,7 @@ import (
 
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
+	"golang.org/x/term"
 
 	"go.chromium.org/luci/auth/loginsessionspb"
 	"go.chromium.org/luci/common/clock"
@@ -345,6 +346,22 @@ func smartAnimator() *smartTerminal {
 	}
 }
 
+func makeAnimator() animator {
+	// IsTerminal is not enough - some clients (notably, emacs) implement
+	// extremely rudimentary terminal emulators. Fortunately they report this via
+	// $TERM in a predictable way.
+	//
+	// The fully-powered version of this check would be to use $TERM to index into
+	// the system-installed terminfo database, parse it, and then check for
+	// support of specific features (specifically cursorup and cursordown), but
+	// that ends up dragging in a relatively heavy/oddball dependency for such
+	// a core command.
+	if term.IsTerminal(int(os.Stdout.Fd())) && !strings.Contains(os.Getenv("TERM"), "dumb") {
+		return smartAnimator()
+	}
+	return dumbAnimator()
+}
+
 // startAnimation starts background rendering of the most recent confirmation
 // code (plus some cute spinner animation).
 //
@@ -359,11 +376,7 @@ func startAnimation(ctx context.Context) (ctrl func(string, time.Duration)) {
 	spinWG.Add(1)
 
 	fmt.Printf("When asked, use this confirmation code (it refreshes with time):\n\n")
-	var a animator
-	a = dumbAnimator()
-	if !IsDumbTerminal() {
-		a = smartAnimator()
-	}
+	a := makeAnimator()
 
 	prevCode := ""
 
