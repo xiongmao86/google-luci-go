@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f776d44c_48909d11",
+        "filename": "milo/ui/src/fleet/components/data_table/data_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-21T14:41:05Z",
+      "side": 1,
+      "message": "thanks, done!",
+      "parentUuid": "d6c6bceb_034e3090",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 37
+      },
+      "revId": "94649ba1f02a2f79ba0096b3389cfa918fc7d7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d272f88_f7187964",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-21T14:13:11Z",
       "side": 1,
       "message": "It\u0027s better to use `?: ` in this case, if you have `| undefined` you need to specify `totalRowCount\u003d{undefined}` when using the component, with `?:` you can just skip it\n```suggestion\n    totalRowCount?: number;\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 38
+      },
+      "revId": "94649ba1f02a2f79ba0096b3389cfa918fc7d7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "436f8886_8f8c12ad",
+        "filename": "milo/ui/src/fleet/components/data_table/pagination.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-21T14:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d272f88_f7187964",
       "range": {
         "startLine": 44,
         "startChar": 0,
