@@ -80,10 +80,10 @@ import (
 	"go.chromium.org/luci/cipd/client/cipd/ensure"
 	"go.chromium.org/luci/cipd/client/cipd/fs"
 	"go.chromium.org/luci/cipd/client/cipd/internal"
-	"go.chromium.org/luci/cipd/client/cipd/internal/proxy"
 	"go.chromium.org/luci/cipd/client/cipd/pkg"
 	"go.chromium.org/luci/cipd/client/cipd/platform"
 	"go.chromium.org/luci/cipd/client/cipd/plugin"
+	"go.chromium.org/luci/cipd/client/cipd/proxyclient"
 	"go.chromium.org/luci/cipd/client/cipd/reader"
 	"go.chromium.org/luci/cipd/client/cipd/template"
 	"go.chromium.org/luci/cipd/client/cipd/ui"
@@ -436,13 +436,16 @@ type ClientOptions struct {
 	// All calls to the proxy will be done without any credentials (since
 	// refreshing access tokens requires network connectivity to the OAuth
 	// backend). It is assumed the proxy has its own credentials it uses to
-	// communicate with the remote CIPD backend.
+	// communicate with the remote CIPD backend and that access to the proxy
+	// endpoint is secured via some other means (e.g. unix filesystem permissions,
+	// firewall rules, etc.) so that unauthorized processes can't take advantage
+	// of the proxy's credentials.
 	//
 	// When using a proxy, AnonymousClient and AuthenticatedClient are ignored
 	// (a custom private HTTP client is used instead).
 	//
-	// Currently only `unix://<path>` URLs are supported (to communicate with a
-	// proxy over a Unix domain socket at the given path).
+	// Currently only `unix://<abs path>` URLs are supported (to communicate with
+	// a proxy over a Unix domain socket at the given path).
 	ProxyURL string
 
 	// Mocks used by tests.
@@ -618,10 +621,13 @@ var initPluginHost func(ctx context.Context) plugin.Host
 //
 // The client must be shutdown with Close when no longer needed.
 func NewClientFromEnv(ctx context.Context, opts ClientOptions) (Client, error) {
+	if err := opts.LoadFromEnv(ctx); err != nil {
+		return nil, err
+	}
 	if opts.AuthenticatedClient == nil {
 		// When using a proxy, the proxy does authenticated requests to the backend
 		// and the client just hits it anonymously (see ClientOptions.ProxyURL).
-		if environ.FromCtx(ctx).Get(EnvCIPDProxyURL) != "" {
+		if opts.ProxyURL != "" {
 			logging.Debugf(ctx, "Detected %q, skipping authentication", EnvCIPDProxyURL)
 		} else {
 			client, err := auth.NewAuthenticator(ctx, auth.OptionalLogin, chromeinfra.DefaultAuthOptions()).Client()
@@ -631,9 +637,6 @@ func NewClientFromEnv(ctx context.Context, opts ClientOptions) (Client, error) {
 			opts.AuthenticatedClient = client
 			opts.LoginInstructions = "run `cipd auth-login` to login or relogin"
 		}
-	}
-	if err := opts.LoadFromEnv(ctx); err != nil {
-		return nil, err
 	}
 	if opts.ServiceURL == "" {
 		opts.ServiceURL = chromeinfra.CIPDServiceURL
@@ -689,10 +692,10 @@ func NewClient(opts ClientOptions) (Client, error) {
 	anonClient := opts.AnonymousClient
 	authClient := opts.AuthenticatedClient
 	prpcInsecure := parsed.Scheme == "http" // for testing with local dev server
-	proxyAddr := proxy.ProxyAddr{}
+	proxyAddr := proxyclient.ProxyAddr{}
 	if opts.ProxyURL != "" {
 		var proxyTransport http.RoundTripper
-		proxyTransport, proxyAddr, err = proxy.NewProxyTransport(opts.ProxyURL)
+		proxyTransport, proxyAddr, err = proxyclient.NewProxyTransport(opts.ProxyURL)
 		if err != nil {
 			return nil, errors.Annotate(err, "bad %s %q", EnvCIPDProxyURL, opts.ProxyURL).Tag(cipderr.BadArgument).Err()
 		}
@@ -835,7 +838,7 @@ type clientImpl struct {
 	// deployer knows how to install packages to local file system. Thread safe.
 	deployer deployer.Deployer
 	// proxyAddr is the resolved address of the CIPD proxy, if any.
-	proxyAddr proxy.ProxyAddr
+	proxyAddr proxyclient.ProxyAddr
 
 	// tagCache is a file-system based cache of resolved tags.
 	tagCache     *internal.TagCache

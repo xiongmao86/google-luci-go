@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package proxy contains some helpers for implementing CIPD proxy.
-package proxy
+// Package proxyclient contains some helpers for implementing CIPD proxy client.
+package proxyclient
 
 import (
 	"context"
@@ -44,35 +44,17 @@ func NewProxyTransport(proxyURL string) (http.RoundTripper, ProxyAddr, error) {
 	if parsed.Scheme != "unix" {
 		return nil, ProxyAddr{}, errors.Reason("only unix:// scheme is supported").Err()
 	}
-	if parsed.Path == "" {
-		return nil, ProxyAddr{}, errors.Reason("no path in the URL").Err()
-	}
-	if parsed.Path[0] != '/' {
+	if parsed.Path == "" || parsed.Host != "" {
 		return nil, ProxyAddr{}, errors.Reason("unexpected path format in the URL").Err()
-	}
-
-	socketPath := ""
-	switch {
-	case parsed.Host == "":
-		// This is an URL that looks like "unix:///some/abs/path". Verify this is
-		// indeed an absolute path.
-		socketPath = filepath.Clean(parsed.Path)
-	case parsed.Host == ".":
-		// This is an URL that looks like "unix://./rel/path". Interpret it as a
-		// relative path (chop initial `/` from parsed.Path otherwise it will be
-		// interpreted as an absolute path).
-		var err error
-		socketPath, err = filepath.Abs(filepath.FromSlash(parsed.Path[1:]))
-		if err != nil {
-			return nil, ProxyAddr{}, errors.Reason("unrecognized path syntax").Err()
-		}
-	default:
-		return nil, ProxyAddr{}, errors.Reason("unexpected host in the URL").Err()
 	}
 
 	proxyAddr := ProxyAddr{
 		Network: "unix",
-		Address: socketPath,
+		Address: filepath.Clean(parsed.Path),
+	}
+	if !filepath.IsAbs(proxyAddr.Address) {
+		// This should not really be possible.
+		return nil, ProxyAddr{}, errors.Reason("not an absolute path").Err()
 	}
 
 	dialer := &net.Dialer{Timeout: 15 * time.Second}
@@ -98,11 +80,10 @@ func NewProxyTransport(proxyURL string) (http.RoundTripper, ProxyAddr, error) {
 		DisableCompression: true,
 		// Same.
 		DisableKeepAlives: true,
+		// The proxy server is HTTP/2.
+		ForceAttemptHTTP2: true,
 		// These are defaults from http.DefaultTransport.
-		ForceAttemptHTTP2:     true,
-		MaxIdleConns:          100,
-		IdleConnTimeout:       90 * time.Second,
-		TLSHandshakeTimeout:   10 * time.Second,
-		ExpectContinueTimeout: 1 * time.Second,
+		MaxIdleConns:    100,
+		IdleConnTimeout: 90 * time.Second,
 	}, proxyAddr, nil
 }
