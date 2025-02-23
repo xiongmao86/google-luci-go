@@ -22,16 +22,19 @@ import (
 	"fmt"
 	"io"
 	"io/ioutil"
+	"maps"
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 	"sync"
 	"time"
 
+	"github.com/dustin/go-humanize"
 	"github.com/maruel/subcommands"
-	"golang.org/x/exp/slices"
+	"google.golang.org/protobuf/encoding/prototext"
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
@@ -55,6 +58,8 @@ import (
 	"go.chromium.org/luci/cipd/client/cipd/ensure"
 	"go.chromium.org/luci/cipd/client/cipd/fs"
 	"go.chromium.org/luci/cipd/client/cipd/pkg"
+	"go.chromium.org/luci/cipd/client/cipd/proxyserver"
+	"go.chromium.org/luci/cipd/client/cipd/proxyserver/proxypb"
 	"go.chromium.org/luci/cipd/client/cipd/reader"
 	"go.chromium.org/luci/cipd/client/cipd/template"
 	"go.chromium.org/luci/cipd/client/cipd/ui"
@@ -3541,6 +3546,163 @@ func repairDeployment(ctx context.Context, clientOpts clientOptions) (cipd.Actio
 }
 
 ////////////////////////////////////////////////////////////////////////////////
+// 'proxy' subcommand.
+
+func cmdProxy(params Parameters) *subcommands.Command {
+	return &subcommands.Command{
+		Advanced:  true,
+		UsageLine: "proxy <flags>",
+		ShortDesc: "Runs a local CIPD proxy",
+		LongDesc:  "Runs a local CIPD proxy.",
+		CommandRun: func() subcommands.CommandRun {
+			c := &proxyRun{}
+			c.registerBaseFlags()
+			c.authFlags.Register(&c.Flags, params.DefaultAuthOptions)
+			c.Flags.StringVar(&c.unixSocket, "unix-socket", "", "Unix domain socket path to serve the proxy on (default to a temp file).")
+			c.Flags.StringVar(&c.proxyPolicy, "proxy-policy", "-", "Path to a text protobuf file with cipd.proxy.Policy message (or - for reading from stdin).")
+			return c
+		},
+	}
+}
+
+type proxyRun struct {
+	cipdSubcommand
+	authFlags authcli.Flags
+
+	unixSocket  string // -unix-socket flag
+	proxyPolicy string // -proxy-policy flag
+}
+
+// proxyStats are used in -json-output of `proxy` subcommand.
+type proxyStats struct {
+	m sync.Mutex
+
+	RPCs map[string]int64 `json:"rpcs"`
+	CAS  map[string]int64 `json:"cas"`
+
+	Downloaded uint64 `json:"downloaded"`
+	Uploaded   uint64 `json:"uploaded"`
+}
+
+func (p *proxyStats) rpcCall(entry *api.AccessLogEntry) {
+	p.m.Lock()
+	defer p.m.Unlock()
+	if p.RPCs == nil {
+		p.RPCs = map[string]int64{}
+	}
+	p.RPCs[entry.Method]++
+}
+
+func (p *proxyStats) casOp(op *proxyserver.CASOp) {
+	p.m.Lock()
+	defer p.m.Unlock()
+	if p.CAS == nil {
+		p.CAS = map[string]int64{}
+	}
+	switch {
+	case op.Downloaded != 0:
+		p.CAS["GET"]++
+		p.Downloaded += op.Downloaded
+	case op.Uploaded != 0:
+		p.CAS["PUT"]++
+		p.Uploaded += op.Uploaded
+	}
+}
+
+func (p *proxyStats) report(ctx context.Context) {
+	p.m.Lock()
+	defer p.m.Unlock()
+
+	line := func(key, val string) {
+		logging.Infof(ctx, "%s%s%s", key, strings.Repeat(" ", max(1, 40-len(key))), val)
+	}
+
+	if len(p.RPCs) != 0 {
+		logging.Infof(ctx, "RPC stats")
+		logging.Infof(ctx, "-----------------------")
+		for _, key := range slices.Sorted(maps.Keys(p.RPCs)) {
+			line(key, fmt.Sprintf("%d calls", p.RPCs[key]))
+		}
+		logging.Infof(ctx, "-----------------------")
+	}
+	if len(p.CAS) != 0 {
+		logging.Infof(ctx, "CAS stats")
+		logging.Infof(ctx, "-----------------------")
+		for _, key := range slices.Sorted(maps.Keys(p.CAS)) {
+			line(key, fmt.Sprintf("%d requests", p.CAS[key]))
+		}
+		line("Totally downloaded", humanize.Bytes(p.Downloaded))
+		line("Totally uploaded", humanize.Bytes(p.Uploaded))
+		logging.Infof(ctx, "-----------------------")
+	}
+}
+
+func (c *proxyRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+	if !c.checkArgs(args, 0, 0) {
+		return 1
+	}
+	ctx := cli.GetContext(a, c, env)
+	return c.done(runProxy(ctx, c.authFlags, c.unixSocket, c.proxyPolicy))
+}
+
+func runProxy(ctx context.Context, authFlags authcli.Flags, unixSocket, proxyPolicy string) (*proxyStats, error) {
+	if unixSocket == "" {
+		dir, err := os.MkdirTemp("", "cipd")
+		if err != nil {
+			return nil, errors.Annotate(err, "failed to create a temp dir").Tag(cipderr.IO).Err()
+		}
+		defer func() {
+			if err := os.RemoveAll(dir); err != nil {
+				logging.Warningf(ctx, "Failed to cleanup CIPD proxy temp dir: %s", err)
+			}
+		}()
+		unixSocket = filepath.Join(dir, "proxy.unix")
+	}
+	policy, err := readProxyPolicy(ctx, proxyPolicy)
+	if err != nil {
+		return nil, errors.Annotate(err, "bad proxy policy file").Tag(cipderr.BadArgument).Err()
+	}
+	authOpts, err := authFlags.Options()
+	if err != nil {
+		return nil, errors.Annotate(err, "bad auth options").Tag(cipderr.BadArgument).Err()
+	}
+	authClient, err := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts).Client()
+	if err != nil {
+		return nil, errors.Annotate(err, "initializing auth client").Tag(cipderr.Auth).Err()
+	}
+	return runProxyImpl(ctx, unixSocket, policy, authClient)
+}
+
+func readProxyPolicy(ctx context.Context, path string) (*proxypb.Policy, error) {
+	var file *os.File
+	if path == "-" {
+		logging.Infof(ctx, "Reading CIPD proxy policy from stdin...")
+		file = os.Stdin
+	} else {
+		var err error
+		file, err = os.Open(path)
+		if err != nil {
+			if os.IsNotExist(err) {
+				return nil, errors.Annotate(err, "missing proxy policy file").Tag(cipderr.BadArgument).Err()
+			}
+			return nil, errors.Annotate(err, "reading proxy policy file").Tag(cipderr.IO).Err()
+		}
+		defer func() { _ = file.Close() }()
+	}
+
+	blob, err := io.ReadAll(file)
+	if err != nil {
+		return nil, errors.Annotate(err, "reading proxy policy file").Tag(cipderr.IO).Err()
+	}
+
+	var policy proxypb.Policy
+	if err := (prototext.UnmarshalOptions{DiscardUnknown: true}).Unmarshal(blob, &policy); err != nil {
+		return nil, errors.Annotate(err, "malformed proxy policy file").Tag(cipderr.BadArgument).Err()
+	}
+	return &policy, nil
+}
+
+////////////////////////////////////////////////////////////////////////////////
 // Main.
 
 // GetApplication returns cli.Application.
@@ -3674,6 +3836,10 @@ func GetApplication(params Parameters) *cli.Application {
 			{Advanced: true},
 			cmdExpandPackageName(params),
 			cmdPuppetCheckUpdates(params),
+
+			// Utility commands.
+			{Advanced: true},
+			cmdProxy(params),
 		},
 	}
 }
