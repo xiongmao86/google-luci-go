@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52312fc4_99b66820",
+        "filename": "milo/ui/src/generic_libs/components/text_autocomplete/text_autocomplete.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-02-23T23:08:02Z",
+      "side": 1,
+      "message": "clar: Are we sure that this test will ensure the menu is not dismissed? (I thought it can take some time for UI to update, so this may still be true immediately after the click?)",
+      "range": {
+        "startLine": 180,
+        "startChar": 5,
+        "endLine": 180,
+        "endChar": 55
+      },
+      "revId": "549e21186dd2e63687f15daafe366464774989e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
