@@ -16,6 +16,57 @@
       "message": "What will this RPC return if the aggregations are not ready yet? and will the UI be able to query whether the aggregations are ready or not?",
       "revId": "4b109870af763256cc76c0f05155191d3a3aa717",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7edb6384_41325b0e",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-02-24T05:38:22Z",
+      "side": 1,
+      "message": "nits: add a comment here: filter by module_variant is not supported yet.",
+      "revId": "4b109870af763256cc76c0f05155191d3a3aa717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c936eeb9_c0ebac52",
+        "filename": "resultdb/proto/v1/test_aggregation.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-02-24T05:38:22Z",
+      "side": 1,
+      "message": "nits: do we want return the module_variant here? I guess yes except invocation level aggregation?",
+      "revId": "4b109870af763256cc76c0f05155191d3a3aa717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6694df11_a421df5c",
+        "filename": "resultdb/proto/v1/test_aggregation.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-02-24T05:38:22Z",
+      "side": 1,
+      "message": "If we have different module scheme under the same root invocation, we might have different next_finer_level at aggregation_level \u003d Invocation. I think we can avoid empty level with clients querying the sheme themsevles.",
+      "revId": "4b109870af763256cc76c0f05155191d3a3aa717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
