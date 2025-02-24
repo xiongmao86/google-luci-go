@@ -67,6 +67,24 @@
       "message": "If we have different module scheme under the same root invocation, we might have different next_finer_level at aggregation_level \u003d Invocation. I think we can avoid empty level with clients querying the sheme themsevles.",
       "revId": "4b109870af763256cc76c0f05155191d3a3aa717",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ea368a_8e9e6c06",
+        "filename": "resultdb/proto/v1/test_aggregation.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-02-24T06:10:52Z",
+      "side": 1,
+      "message": "As discussed offline, this is not an issue. Please ignore this comment.",
+      "parentUuid": "6694df11_a421df5c",
+      "revId": "4b109870af763256cc76c0f05155191d3a3aa717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
