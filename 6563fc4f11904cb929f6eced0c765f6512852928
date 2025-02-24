@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73751fd6_08110e31",
+        "filename": "milo/ui/src/fleet/components/device_table/sorting.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-24T10:26:25Z",
+      "side": 1,
+      "message": "ok that\u0027s fine :)",
+      "parentUuid": "3f92910b_e41f1deb",
+      "revId": "6563fc4f11904cb929f6eced0c765f6512852928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71f844a7_dbd10b80",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "This is similar to what we\u0027re doing for filters. We clear the token right after updating the filter search params so maybe it\u0027s a naming problem? Also, the idea is that we want to clear the token whenever the params change. The caller doesn\u0027t need to know how the order by param is synchronised with the search params in my opinion.",
       "parentUuid": "71f844a7_dbd10b80",
+      "revId": "6563fc4f11904cb929f6eced0c765f6512852928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ada572a_605f01f2",
+        "filename": "milo/ui/src/fleet/components/device_table/sorting.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-24T10:26:25Z",
+      "side": 1,
+      "message": "IMO the caller does need to know that, while this function doesn\u0027t. E.g. if I wanted to use this hook for resource requests I wouldn\u0027t be able to do so without pagination token, even though in theory it\u0027s a hook for order by param.\nI agree that in our case (the device detail page) it should be done together, but that\u0027s a job for device detail page component.\nMaybe I\u0027m missing something, is doing it in a caller somehow a challenge?",
+      "parentUuid": "bd55b79b_5c7942ec",
       "revId": "6563fc4f11904cb929f6eced0c765f6512852928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +156,24 @@
       "side": 1,
       "message": "Another alternative is to have the `useSortModel` hook handle the param for us and just look up the `orderBy` value from the search filters as we do for the page token and filters value.",
       "parentUuid": "715b8f2e_a4c8fe38",
+      "revId": "6563fc4f11904cb929f6eced0c765f6512852928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "486dc0e7_62be829d",
+        "filename": "milo/ui/src/fleet/components/device_table/sorting.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-24T10:26:25Z",
+      "side": 1,
+      "message": "why do we need orderByParam in the main component? Can\u0027t we just use the sortModel?",
+      "parentUuid": "4094baa7_49afe11d",
       "revId": "6563fc4f11904cb929f6eced0c765f6512852928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
