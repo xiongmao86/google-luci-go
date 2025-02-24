@@ -2045,6 +2045,10 @@ func (c *clientImpl) EnsurePackages(ctx context.Context, allPins common.PinSlice
 		})
 	}
 
+	if c.ProxyURL != "" {
+		logging.Infof(ctx, "Using CIPD proxy at %s", c.ProxyURL)
+	}
+
 	// Need a cache to fetch packages into.
 	cache, err := c.instanceCache(ctx)
 	if err != nil {
