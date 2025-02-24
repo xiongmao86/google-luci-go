@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef835790_2efc87c2",
+        "filename": "milo/ui/src/fleet/components/device_table/sorting.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-24T15:45:13Z",
+      "side": 1,
+      "message": "I think if I named it `AIPOrderByParam`, it would be clearer. I assume that we will always use AIP-158 for pagination. So resource requests can probably use it if pagination is implemented as in AIP-158. Actually, it will even make things simpler since you won\u0027t have to clear the token in the component that will use it.\n\nDoing it in the caller isn\u0027t a challenge at all, but I feel clearing the token should happend in the same place where the search params are modified to make things clearer.\n\nAnyway, I have now moved most of the logic in the device details component.",
+      "parentUuid": "1ada572a_605f01f2",
+      "revId": "6563fc4f11904cb929f6eced0c765f6512852928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95e82bc3_862b8528",
         "filename": "milo/ui/src/fleet/components/device_table/sorting.tsx",
         "patchSetId": 2
@@ -174,6 +192,24 @@
       "side": 1,
       "message": "why do we need orderByParam in the main component? Can\u0027t we just use the sortModel?",
       "parentUuid": "4094baa7_49afe11d",
+      "revId": "6563fc4f11904cb929f6eced0c765f6512852928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af0a6578_3321525c",
+        "filename": "milo/ui/src/fleet/components/device_table/sorting.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-24T15:45:13Z",
+      "side": 1,
+      "message": "Well the sortModel may not be synchronized with search params. If we do that, we will have a first request that will fail and then, when `sortModel` and `orderBy param` synchronize, we will have a second request that will succeed. We had the same issue with filters. So this follows the principle that searchParams are the source of truth.",
+      "parentUuid": "486dc0e7_62be829d",
       "revId": "6563fc4f11904cb929f6eced0c765f6512852928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
