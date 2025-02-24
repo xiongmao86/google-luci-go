@@ -33,6 +33,24 @@
       "message": "FYI I also filed http://b/398849522 to track work to improve the speed of GetDeviceDimensions as well. I think this is something we should consider doing separately from this CL since 2-3s is kind of on the slow side.",
       "revId": "6902a1aaeaeba8bd40496ed2893ad4489b9c3d40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "780f75a2_3277c851",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-24T18:40:15Z",
+      "side": 1,
+      "message": "Actually I guess the way to make it faster is to aggregate and cache the filters in the db as well in the \"repopulate cache\" phase. This will bring some others potential problems (like keeping data in sync, integration tests, having big db transaction, etc.). But yep, of course we should do it if this kind of optimizations won\u0027t be enough.",
+      "parentUuid": "9eedc3e4_6dc06784",
+      "revId": "6902a1aaeaeba8bd40496ed2893ad4489b9c3d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
