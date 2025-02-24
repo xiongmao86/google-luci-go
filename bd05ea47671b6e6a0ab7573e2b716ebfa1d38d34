@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ee1430_ecc3d1f6",
+        "filename": "resultdb/pbutil/test_id.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-02-24T04:05:18Z",
+      "side": 1,
+      "message": "Nits: can we use validateUTF8Printable function here?",
+      "revId": "bd05ea47671b6e6a0ab7573e2b716ebfa1d38d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b46568b_5583a47d",
+        "filename": "resultdb/pbutil/test_id.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-02-24T04:05:18Z",
+      "side": 1,
+      "message": "nits: instead of 0, maybe write U+0000 (null character to denotes end of string) to distinguish from the digit zero.",
+      "revId": "bd05ea47671b6e6a0ab7573e2b716ebfa1d38d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae009c60_97290167",
+        "filename": "resultdb/pbutil/test_id.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-02-24T04:05:18Z",
+      "side": 1,
+      "message": "Nits: I found less nested if-condition to be more readable. It\u0027s up to you whichever you think is more readable. \n\nfor example: \n```\nif inEscapeSequence {\n\tif r !\u003d \u0027:\u0027 \u0026\u0026 r !\u003d \u0027\\\\\u0027 \u0026\u0026 r !\u003d \u0027#\u0027 \u0026\u0026 r !\u003d \u0027!\u0027 {\n\t\t// Invalid escape sequence.\n\t\treturn \"\", -1, errors.Reason(`got unexpected character %+q at byte %v, while processing escape sequence (\\); only the characters :!#\\ may be escaped`, r, i).Err()\n\t}\n\t// Exit the escape sequence.\n\tinEscapeSequence \u003d false\n\tcontinue\n}\nswitch r {\ncase \u0027\\\\\u0027:\n\tbuilder.WriteString(testID[copyFromIndex:i])\n\tinEscapeSequence \u003d true\n\t// The character following the \u0027\\\u0027 is included verbatim unless it\n\t// is invalid.\n\t// Resume copying from the character after this \u0027\\\u0027.\n\tcopyFromIndex \u003d i + width\n\tcontinue\ncase terminator:\n\t// The special character is our terminator character.\n\t// Read up to the terminator, but do not consume it.\n\tbuilder.WriteString(testID[copyFromIndex:i])\n\treturn builder.String(), i, nil\ncase \u0027:\u0027, \u0027#\u0027, \u0027!\u0027:\n     ...\n}\n\n```",
+      "revId": "bd05ea47671b6e6a0ab7573e2b716ebfa1d38d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d101d4d_331a9c46",
+        "filename": "resultdb/pbutil/test_id.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-02-24T04:05:18Z",
+      "side": 1,
+      "message": "Update the function comment: this function doesn\u0027t validate for  valid UTF-8, normal form C, printables only anymore.",
+      "revId": "bd05ea47671b6e6a0ab7573e2b716ebfa1d38d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9bb38d_94b47496",
+        "filename": "resultdb/pbutil/test_id.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-02-24T04:05:18Z",
+      "side": 1,
+      "message": "naming suggestion: validateCaseNameLeadingCharacter?",
+      "revId": "bd05ea47671b6e6a0ab7573e2b716ebfa1d38d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
