@@ -71,7 +71,12 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 	opID := opCompleted.GetOperationId()
 	rs = rs.ShallowCopy()
 	rs.RemoveCompletedLongOp(opID)
-	if rs.Status != run.Status_RUNNING {
+	switch {
+	case rs.Status == run.Status_RUNNING:
+	case run.IsEnded(rs.Status):
+		// This is the operation to update tryjob information after run is ended.
+		return &Result{State: rs}, nil
+	default:
 		logging.Warningf(ctx, "long operation to execute Tryjobs has completed but Run is %s.", rs.Status)
 		return &Result{State: rs}, nil
 	}
