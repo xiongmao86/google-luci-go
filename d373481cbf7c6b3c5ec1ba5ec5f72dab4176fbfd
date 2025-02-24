@@ -1,0 +1,151 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "803ad60c_5231efb9",
+        "filename": "tree_status/internal/bqexporter/export_status.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-02-24T22:28:04Z",
+      "side": 1,
+      "message": "- This may result in data points being reported very infrequently for projects unless the status is changing often (necessitating very long alignment intervals for your monarch queries - not sure if dashboards and SLO Repo will be happy with it). It might be better to report status for each tree each time the job runs. You could do this by enumerating all trees using code similar to [1] (but without project restriction), reading their status using [2].\n- This cron job is run with 5 minute frequency, is that acceptable resolution for your metric? If not, you can register a separate cron job from main.go and tell me the frequency you would like to run it at (e.g. every minute). I can configure it in terraform.\n- It would be good to write a test that your metric is being set. You can assert metric values in tests like so:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/analysis/internal/ingestion/join/build_test.go;l\u003d123\n\n[1] https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/tree_status/rpc/trees.go;l\u003d77\n[2] https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/tree_status/internal/status/status.go;l\u003d119",
+      "fixSuggestions": [
+        {
+          "fixId": "57853827_bef9545c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/internal/bqexporter/export_status.go",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/common/flag\"\n"
+            },
+            {
+              "path": "tree_status/internal/bqexporter/export_status.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "// ExportClient is the interface for exporting status data to BigQuery.\n"
+            },
+            {
+              "path": "tree_status/internal/bqexporter/export_status.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "\nvar (\n\t// ExportStatusInterval is the interval between exporting status data to BigQuery.\n\tExportStatusInterval \u003d flag.Duration(\"export_status_interval\", 1*time.Minute, \"The interval between exporting status data to BigQuery.\")\n)\n"
+            },
+            {
+              "path": "tree_status/internal/bqexporter/export_status.go",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "d373481cbf7c6b3c5ec1ba5ec5f72dab4176fbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f2307a1_259e6487",
+        "filename": "tree_status/internal/bqexporter/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-02-24T22:28:04Z",
+      "side": 1,
+      "message": "nit: Tree status by Tree\n\n(also: non-chromium/chrome repos are supported by LUCI)",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c849fbfe_4fe7bc7d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/internal/bqexporter/metrics.go",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Tree status by Tree\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d373481cbf7c6b3c5ec1ba5ec5f72dab4176fbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a127dc33_22257439",
+        "filename": "tree_status/internal/bqexporter/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-02-24T22:28:04Z",
+      "side": 1,
+      "message": "change to \"treename\" (as that is what we are reporting here?)",
+      "range": {
+        "startLine": 30,
+        "startChar": 16,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a454f20d_a8dc27bf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/internal/bqexporter/metrics.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "\t\t// The tree name.\n\t\tfield.String(\"treename\"),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d373481cbf7c6b3c5ec1ba5ec5f72dab4176fbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
