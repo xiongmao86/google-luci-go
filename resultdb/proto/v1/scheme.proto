@@ -29,7 +29,7 @@ option java_multiple_files = true;
 //
 // Schemes are ResultDB deployment-level configuration.
 //
-// Next id: 1.
+// Next id: 6.
 message Scheme {
   // The resource name of the scheme.
   //
@@ -49,7 +49,7 @@ message Scheme {
   string human_readable_name = 3;
 
   // Configuration for a level of test hierarchy.
-  message Hierarchy {
+  message Level {
     // The human readable name for the hierarchy level, as it should appear on the UI.
     // For example, "JUnit" or "Web Tests".
     //
@@ -57,7 +57,7 @@ message Scheme {
     // and avoid any punctuation.
     //
     // Required.
-    string human_readable_name = 2;
+    string human_readable_name = 1;
 
     // The regexp that defines valid values for this field. The value here will be
     // wrapped in ^...$. Validation will apply to all newly uploaded test results.
@@ -66,28 +66,38 @@ message Scheme {
     // If blank, all values are taken to be valid.
     //
     // Please take care changing this value, as uploads may start to fail.
-    string validation_regexp = 3;
+    string validation_regexp = 2;
   }
 
-  // Configuration for the coarse hierarchy. Set this field to enable the hierarchy level.
+  // The coarse level in the test hierarchy. Optional.
   //
-  // If it is set, a value for this hierarchy level must be set for test results using this scheme.
-  // If it is not set, a value for this hierarchy level must NOT be set for test results using this scheme.
+  // If it is set, this level is enabled and a value for this hierarchy level must be set
+  // for all test results using this scheme.
+  // If it is not set, a value for this hierarchy level must NOT be set for test results
+  // using this scheme.
   //
   // Enabling or disabling a hierarchy level after it has been created is not permitted unless
   // no data has been uploaded for the scheme.
   //
-  // If only one of coarse and fine hierarchy should be enabled, enable the fine hierarchy.
-  Hierarchy coarse = 4;
+  // If only one of coarse and fine hierarchy should be enabled, enable the fine hierarchy
+  // only.
+  Level coarse = 4;
 
-  // Configuration for the fine hierarchy.
+  // The fine level in the test hierarchy. Optional.
   //
-  // If it is set, a value for this hierarchy level must be set for all test results using this scheme.
-  // If it is not set, a value for this hierarchy level must NOT be set for all test results using this scheme.
+  // If it is set, this level is enabled and a value for this hierarchy level must be set
+  // for all test results using this scheme.
+  // If it is not set, a value for this hierarchy level must NOT be set for test results
+  // using this scheme.
   //
-  // Enabling or disabling a hierarchy level after it has been created is not permitted unless
-  // no data has been uploaded for the scheme.
-  Hierarchy fine = 5;
+  // Enabling or disabling a hierarchy level on a scheme after it is already being used
+  // will result in existing uploads breaking and break presentation of already uploaded
+  // data. Please use extreme caution if doing this; generally, it is better to define
+  // a new scheme instead.
+  Level fine = 5;
+
+  // The case level in the test hierarchy. This is the finest level. Required.
+  Level case = 6;
 }
 
 // Service to read test schemes.
