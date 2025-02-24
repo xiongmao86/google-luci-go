@@ -16,6 +16,58 @@
       "message": "Added tests, hopefully correctly.",
       "revId": "d5428b716eaed73dfd811ad390813c554d3e3d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f96fcb_3b3c909d",
+        "filename": "milo/ui/src/authdb/components/group_lookup.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-24T05:12:06Z",
+      "side": 1,
+      "message": "Fine for now, but I imagine you will want to move this to a common place when you go to support general principal lookup.",
+      "revId": "d5428b716eaed73dfd811ad390813c554d3e3d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192a94da_38a99bd0",
+        "filename": "milo/ui/src/authdb/hooks/feature_flags.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-24T05:12:06Z",
+      "side": 1,
+      "message": "This should be the bug for the lookup tab (`350849077`).",
+      "fixSuggestions": [
+        {
+          "fixId": "709e0fa6_659edd75",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/authdb/hooks/feature_flags.ts",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "  trackingBug: \u0027350849077\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d5428b716eaed73dfd811ad390813c554d3e3d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
