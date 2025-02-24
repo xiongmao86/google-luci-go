@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "636ecaee_db7c1bd2",
+        "filename": "milo/ui/src/fleet/components/data_table/data_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-24T21:52:50Z",
+      "side": 1,
+      "message": "Jsut to check - this component is shared by the task table and the scheduling data data on the device detail page - did we check that this change affects those tables as well in the way that\u0027s expected? \n\nI think we currently enabled client side sorting on the device tasks table becuase there\u0027s no server sorting on it yet. \n\nMaybe we should use the server sortingMode on only the DeviceTable for now?",
+      "revId": "0d02fa13ac5e7b8fbc965574f6bb1013c4ac36e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
