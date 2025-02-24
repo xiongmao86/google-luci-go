@@ -136,13 +136,9 @@ func (srv *BotAPIServer) Handshake(ctx context.Context, body *HandshakeRequest, 
 
 	// Extract bot ID from dimensions to authorize the bot before doing anything
 	// else. Dimensions will be fully validated later.
-	idDim := body.Dimensions["id"]
-	if len(idDim) == 0 {
-		return nil, status.Errorf(codes.InvalidArgument, "no `id` dimension reported")
-	}
-	botID := idDim[0]
-	if err := validate.DimensionValue(botID); err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "bad bot `id` %q: %s", botID, err)
+	botID, err := peekBotID(body.Dimensions)
+	if err != nil {
+		return nil, err
 	}
 
 	// Authorize the bot by checking it uses the expected credentials.

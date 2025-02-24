@@ -19,12 +19,32 @@ import (
 	"fmt"
 	"strings"
 
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/auth"
 
 	"go.chromium.org/luci/swarming/server/botstate"
 	"go.chromium.org/luci/swarming/server/model"
+	"go.chromium.org/luci/swarming/server/validate"
 )
+
+// peekBotID extracts bot ID from the dimensions.
+//
+// It is called early when authorizing bots (in particular ancient ones).
+// Doesn't do full validation. Validates only bot ID. Returns gRPC errors.
+func peekBotID(dims map[string][]string) (string, error) {
+	idDim := dims["id"]
+	if len(idDim) == 0 {
+		return "", status.Errorf(codes.InvalidArgument, "no `id` dimension reported")
+	}
+	botID := idDim[0]
+	if err := validate.DimensionValue(botID); err != nil {
+		return "", status.Errorf(codes.InvalidArgument, "bad bot `id` %q: %s", botID, err)
+	}
+	return botID, nil
+}
 
 // botCallInfo populates fields of BotEventCallInfo based on the state in the
 // context.
