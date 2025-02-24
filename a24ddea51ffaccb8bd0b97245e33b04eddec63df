@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a21f1f9_6c686bf0",
+        "filename": "resultdb/proto/config/scheme.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-02-24T04:46:40Z",
+      "side": 1,
+      "message": "nits: for example, \"package\" ?",
+      "revId": "a24ddea51ffaccb8bd0b97245e33b04eddec63df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25784704_86c78726",
+        "filename": "resultdb/proto/v1/scheme.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-02-24T04:46:40Z",
+      "side": 1,
+      "message": "nits: for example, \"package\" ?",
+      "revId": "a24ddea51ffaccb8bd0b97245e33b04eddec63df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
