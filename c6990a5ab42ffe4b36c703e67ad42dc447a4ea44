@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe8132b_29213833",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-24T19:07:46Z",
+      "side": 1,
+      "message": "PTAL. I think I\u0027ll stop at that point, since I\u0027m not sure the structured access log functionality is actually needed for now or will be used.",
+      "revId": "c6990a5ab42ffe4b36c703e67ad42dc447a4ea44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
