@@ -16,6 +16,24 @@
       "message": "Jsut to check - this component is shared by the task table and the scheduling data data on the device detail page - did we check that this change affects those tables as well in the way that\u0027s expected? \n\nI think we currently enabled client side sorting on the device tasks table becuase there\u0027s no server sorting on it yet. \n\nMaybe we should use the server sortingMode on only the DeviceTable for now?",
       "revId": "0d02fa13ac5e7b8fbc965574f6bb1013c4ac36e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b5905fc_68c70c82",
+        "filename": "milo/ui/src/fleet/components/data_table/data_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-24T22:03:18Z",
+      "side": 1,
+      "message": "Thanks for mentioned that. I just checked and they both use the `StyledGrid`. So we are safe here. I saw you mentioned a bug to merge `DataTable` and `DeviceTable`. I think it is a good idea and given that it doesn\u0027t matter where to put it.",
+      "parentUuid": "636ecaee_db7c1bd2",
+      "revId": "0d02fa13ac5e7b8fbc965574f6bb1013c4ac36e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
