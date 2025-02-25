@@ -33,6 +33,24 @@
       "message": "I\u0027m not sure if makes any difference? CASInputRoot is a struct-valued field (not a pointer). Not populating it and populating it with zeros is the same thing.",
       "revId": "0a48f4413699d890d343cb82215f6c4cc569532e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d760a689_5d9ceb8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-25T17:49:11Z",
+      "side": 1,
+      "message": "Hmm... I\u0027ll give it a try and if it doesn\u0027t work I\u0027ll change the null check code on the python side.",
+      "parentUuid": "6f66154d_0c8b0909",
+      "revId": "0a48f4413699d890d343cb82215f6c4cc569532e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
