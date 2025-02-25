@@ -52,6 +52,24 @@
       "parentUuid": "416e1752_fa5c8ee7",
       "revId": "18afe7bd3ce09631cb8084d95c916cfafeb79a4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51071591_81d20fb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-02-25T16:56:34Z",
+      "side": 1,
+      "message": "I think it\u0027s due to the fact of how `parseFilters` and `stringifyFilters` work now, that they split / join by `AND`/`OR`, which is hardcoded and that is causing URL part to be malformed. It was working locally, so happy to rollout - we can rollback anytime as it\u0027s a small change.",
+      "parentUuid": "683eecb3_45d67065",
+      "revId": "18afe7bd3ce09631cb8084d95c916cfafeb79a4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
