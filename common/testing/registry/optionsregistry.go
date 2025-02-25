@@ -29,6 +29,7 @@
 package registry
 
 import (
+	"math/big"
 	"reflect"
 	"slices"
 	"sync"
@@ -57,6 +58,16 @@ var comparableInterfaces = map[reflect.Type]bool{
 // globalOptionsRegistry is the registry of global options that will get passed to
 // typed.Diff and other similar things that eventually call cmp.Diff.
 var globalOptionsRegistry = []cmp.Option{
+	// Compare big integers.
+	cmp.Comparer(func(a *big.Int, b *big.Int) bool {
+		if a == nil {
+			panic("left big integer in comparison cannot be nil")
+		}
+		if b == nil {
+			panic("right big integer in comparison cannot be nil")
+		}
+		return a.Cmp(b) == 0
+	}),
 	protocmp.Transform(),
 	// This incantation ensures that all protoreflect descriptor instances will be
 	// compared with `==`, rather than being recursed into.
