@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b36fd2_2f646333",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-02-25T01:39:13Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be removed? Otherwise, the executor wouldn\u0027t have a chance to update the execution state.",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 13
+      },
+      "revId": "5d3ab97e8cfdba3ba5b1596ef25145c175d5d9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d408c16b_d8a11cdf",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-02-25T01:39:13Z",
+      "side": 1,
+      "message": "this is my speculative comment w/o looking further call stacks.\n\nIs there any chance that this could be met if OnTryjobsExecuteUpdated() starts enqueining this long-op even after the run ended? I\u0027m trying to imagine if it makes sense to move L174-175 below 184.",
+      "range": {
+        "startLine": 174,
+        "startChar": 27,
+        "endLine": 174,
+        "endChar": 39
+      },
+      "revId": "5d3ab97e8cfdba3ba5b1596ef25145c175d5d9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
