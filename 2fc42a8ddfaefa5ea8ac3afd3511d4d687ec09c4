@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b221f2_dd53c69b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-25T05:33:15Z",
+      "side": 1,
+      "message": "Doing a similar thing to other BQ exports in LUCI apps. I couldn\u0027t figure out how to get the right type for `GenerateSchema` in `go.chromium.org/luci/common/bq` without using the deprecated `descriptor` package.\n\nThe unused vars are used in the next CL in the chain.",
+      "revId": "2fc42a8ddfaefa5ea8ac3afd3511d4d687ec09c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
