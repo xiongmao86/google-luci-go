@@ -66,6 +66,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "615db607_9d76b74e",
+        "filename": "tree_status/internal/bqexporter/export_status.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-02-25T17:19:53Z",
+      "side": 1,
+      "message": "Thinking about it a bit more, I think I\u0027m okay with leaving this CL as it is, without creating another cron job. Reason being, the purpose of our SLO is to keep track of the overall percentage of tree closures happening.\n\nI like the built in that is currently tied with checking the lastCreateTime on BigQuery to make sure that we don\u0027t have duplicate entries.\n\nAs for the 5 minute frequency on this CRON job, that is okay on our end because this alert is supposed to track closure frequency over a longer time period anyways.",
+      "parentUuid": "803ad60c_5231efb9",
+      "revId": "d373481cbf7c6b3c5ec1ba5ec5f72dab4176fbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f2307a1_259e6487",
@@ -107,6 +125,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f78942_1904336d",
+        "filename": "tree_status/internal/bqexporter/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-02-25T17:19:53Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "5f2307a1_259e6487",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 40
+      },
+      "revId": "d373481cbf7c6b3c5ec1ba5ec5f72dab4176fbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a127dc33_22257439",
@@ -144,6 +186,30 @@
           ]
         }
       ],
+      "revId": "d373481cbf7c6b3c5ec1ba5ec5f72dab4176fbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da8563a_7ff2697a",
+        "filename": "tree_status/internal/bqexporter/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-02-25T17:19:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a127dc33_22257439",
+      "range": {
+        "startLine": 30,
+        "startChar": 16,
+        "endLine": 30,
+        "endChar": 23
+      },
       "revId": "d373481cbf7c6b3c5ec1ba5ec5f72dab4176fbfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
