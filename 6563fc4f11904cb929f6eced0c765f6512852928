@@ -125,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c144300_95995778",
+        "filename": "milo/ui/src/fleet/components/device_table/sorting.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-25T09:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef835790_2efc87c2",
+      "revId": "6563fc4f11904cb929f6eced0c765f6512852928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95e82bc3_862b8528",
@@ -210,6 +228,24 @@
       "side": 1,
       "message": "Well the sortModel may not be synchronized with search params. If we do that, we will have a first request that will fail and then, when `sortModel` and `orderBy param` synchronize, we will have a second request that will succeed. We had the same issue with filters. So this follows the principle that searchParams are the source of truth.",
       "parentUuid": "486dc0e7_62be829d",
+      "revId": "6563fc4f11904cb929f6eced0c765f6512852928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48a2dfd5_3c3deded",
+        "filename": "milo/ui/src/fleet/components/device_table/sorting.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-25T09:32:17Z",
+      "side": 1,
+      "message": "right, I think as an improvement it would be best to have this hook take care of the synchronization, but that\u0027s something for the future maybe",
+      "parentUuid": "af0a6578_3321525c",
       "revId": "6563fc4f11904cb929f6eced0c765f6512852928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
