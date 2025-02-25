@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7523b7_6d471065",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-25T17:40:38Z",
+      "side": 1,
+      "message": "yes. Also discovered a bug in onCompletedExecuteTryjobs.",
+      "parentUuid": "a0b36fd2_2f646333",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 13
+      },
+      "revId": "5d3ab97e8cfdba3ba5b1596ef25145c175d5d9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d408c16b_d8a11cdf",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-25T01:39:13Z",
       "side": 1,
       "message": "this is my speculative comment w/o looking further call stacks.\n\nIs there any chance that this could be met if OnTryjobsExecuteUpdated() starts enqueining this long-op even after the run ended? I\u0027m trying to imagine if it makes sense to move L174-175 below 184.",
+      "range": {
+        "startLine": 174,
+        "startChar": 27,
+        "endLine": 174,
+        "endChar": 39
+      },
+      "revId": "5d3ab97e8cfdba3ba5b1596ef25145c175d5d9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a56423c8_05848dd0",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-25T17:40:38Z",
+      "side": 1,
+      "message": "unlikely, requirement only happen on start and config changed. It\u0027s not possible that a TryjobUpdated event is delivered together with start. And LUCI CV don\u0027t [do anything](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/cv/internal/run/impl/handler/update_config.go;l\u003d50-52;drc\u003d6b3d0935af8ef15ef36bf2f007b55499d6e795f4) on config change when run is ended.",
+      "parentUuid": "d408c16b_d8a11cdf",
       "range": {
         "startLine": 174,
         "startChar": 27,
