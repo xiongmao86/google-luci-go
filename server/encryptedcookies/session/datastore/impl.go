@@ -110,7 +110,7 @@ func (s *Store) UpdateSession(ctx context.Context, id session.ID, cb func(*sessi
 		}
 		exp := lastRefresh.Add(InactiveSessionExpiration)
 		return datastore.Put(ctx, makeEntity(id, mutable, exp))
-	}, nil)
+	}, &datastore.TransactionOptions{Attempts: 5})
 	if err == cbErr {
 		return cbErr // can also be nil on success
 	}
