@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fb90d1c_fd901d0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-25T09:57:22Z",
+      "side": 1,
+      "message": "I\u0027m always a big fan of going from a useEffect to an onEvent handler. LGTM",
+      "revId": "26a4ac340f7f98f475456995cd206d91e0bb59a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
