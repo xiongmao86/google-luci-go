@@ -16,6 +16,7 @@ import './groups.css';
 import Alert from '@mui/material/Alert';
 import AlertTitle from '@mui/material/AlertTitle';
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -24,15 +25,19 @@ import TableContainer from '@mui/material/TableContainer';
 import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
 import { useQuery } from '@tanstack/react-query';
+import { useNavigate } from 'react-router-dom';
 
 import { stripPrefix, sortGroupsByName } from '@/authdb/common/helpers';
 import { useAuthServiceGroupsClient } from '@/authdb/hooks/prpc_clients';
+import { getURLPathFromAuthGroup } from '@/common/tools/url_utils';
 import {
   PrincipalKind,
   Subgraph,
   Node,
   AuthGroup,
 } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
+
+import './groups.css';
 
 // For each long path in the list, kick out the middle and replace it with ''.
 const shortenInclusionPaths = (paths: string[]) => {
@@ -165,6 +170,7 @@ interface GroupLookupProps {
 }
 
 export function GroupLookup({ name }: GroupLookupProps) {
+  const navigate = useNavigate();
   const client = useAuthServiceGroupsClient();
   const principalReq = {
     name: name,
@@ -179,6 +185,10 @@ export function GroupLookup({ name }: GroupLookupProps) {
     ...client.GetSubgraph.query({ principal: principalReq }),
     refetchOnWindowFocus: false,
   });
+
+  const navigateToGroup = (name: string) => {
+    navigate(getURLPathFromAuthGroup(name));
+  };
 
   if (isLoading) {
     return (
@@ -214,13 +224,21 @@ export function GroupLookup({ name }: GroupLookupProps) {
               </TableCell>
             </TableRow>
             <TableRow>
-              <TableCell sx={{ pt: 0 }}>
+              <TableCell sx={{ pt: 0, pb: '16px' }}>
                 {directIncluders.length > 0 ? (
                   <ul>
                     {directIncluders.map((group) => {
                       return (
                         <li key={group.name}>
-                          <Typography variant="body2">{group.name}</Typography>
+                          <Button
+                            onClick={() => navigateToGroup(group.name)}
+                            className="subgroup-button"
+                            sx={{ p: 0 }}
+                          >
+                            <Typography variant="body2">
+                              {group.name}
+                            </Typography>
+                          </Button>
                         </li>
                       );
                     })}
@@ -247,7 +265,15 @@ export function GroupLookup({ name }: GroupLookupProps) {
                     {indirectIncluders.map((group) => {
                       return (
                         <li key={group.name}>
-                          <Typography variant="body2">{group.name}</Typography>
+                          <Button
+                            onClick={() => navigateToGroup(group.name)}
+                            className="subgroup-button"
+                            sx={{ p: 0 }}
+                          >
+                            <Typography variant="body2">
+                              {group.name}
+                            </Typography>
+                          </Button>
                         </li>
                       );
                     })}
