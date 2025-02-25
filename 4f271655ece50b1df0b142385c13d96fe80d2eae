@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4a1aa5fd_dcbb40f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-02-25T01:28:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "266211ad_9eb46fcc",
+      "range": {
+        "startLine": 9,
+        "startChar": 65,
+        "endLine": 9,
+        "endChar": 67
+      },
+      "revId": "4f271655ece50b1df0b142385c13d96fe80d2eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "74017071_08f1be34",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -92,6 +116,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff8dba9_3aac461a",
+        "filename": "analysis/internal/analysis/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-02-25T01:28:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf21c185_1c2621bc",
+      "range": {
+        "startLine": 154,
+        "startChar": 22,
+        "endLine": 154,
+        "endChar": 28
+      },
+      "revId": "4f271655ece50b1df0b142385c13d96fe80d2eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0bb793e_b30c1d70",
@@ -129,6 +177,30 @@
           ]
         }
       ],
+      "revId": "4f271655ece50b1df0b142385c13d96fe80d2eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a8919d8_a17a2a10",
+        "filename": "analysis/internal/analysis/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-02-25T01:28:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0bb793e_b30c1d70",
+      "range": {
+        "startLine": 156,
+        "startChar": 27,
+        "endLine": 156,
+        "endChar": 31
+      },
       "revId": "4f271655ece50b1df0b142385c13d96fe80d2eae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -174,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5686773f_78b1e663",
+        "filename": "analysis/internal/analysis/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-02-25T01:28:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2562816_e710b420",
+      "range": {
+        "startLine": 158,
+        "startChar": 17,
+        "endLine": 158,
+        "endChar": 20
+      },
+      "revId": "4f271655ece50b1df0b142385c13d96fe80d2eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8270aaf_674e808a",
@@ -211,6 +307,30 @@
           ]
         }
       ],
+      "revId": "4f271655ece50b1df0b142385c13d96fe80d2eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c52f7660_5b8bd404",
+        "filename": "analysis/internal/analysis/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-02-25T01:28:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8270aaf_674e808a",
+      "range": {
+        "startLine": 162,
+        "startChar": 55,
+        "endLine": 162,
+        "endChar": 74
+      },
       "revId": "4f271655ece50b1df0b142385c13d96fe80d2eae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
