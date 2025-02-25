@@ -34,6 +34,24 @@
       "parentUuid": "09c64894_667ce1a8",
       "revId": "18afe7bd3ce09631cb8084d95c916cfafeb79a4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "683eecb3_45d67065",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-25T16:42:19Z",
+      "side": 1,
+      "message": "Ahh, great catch, Konrad - I didn\u0027t realize the frontend was doing a redirect for ORs prior to this change, causing the manually entered URL queries to be malformed.",
+      "parentUuid": "416e1752_fa5c8ee7",
+      "revId": "18afe7bd3ce09631cb8084d95c916cfafeb79a4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
