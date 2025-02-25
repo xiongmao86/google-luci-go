@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd37fee6_7567f5b9",
+        "filename": "server/tq/txn/spanner/lessor_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-25T19:40:54Z",
+      "side": 1,
+      "message": "I am no longer changing these lines.",
+      "parentUuid": "71eca5cf_b3615034",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 5
+      },
+      "revId": "05518f529f50ee4f8704c5244789b10727dedea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4438d504_48b11011",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "yes, please don\u0027t introduce `typed` to this package - it is inconsistent with the other tests.",
       "parentUuid": "4438d504_48b11011",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 5
+      },
+      "revId": "05518f529f50ee4f8704c5244789b10727dedea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff4b1db_6b0af81c",
+        "filename": "server/tq/txn/spanner/lessor_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-25T19:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e12feb1_1e7cd8d3",
       "range": {
         "startLine": 90,
         "startChar": 4,
