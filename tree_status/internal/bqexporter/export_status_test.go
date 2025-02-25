@@ -23,6 +23,7 @@ import (
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
+	"go.chromium.org/luci/common/tsmon"
 
 	"go.chromium.org/luci/tree_status/internal/status"
 	"go.chromium.org/luci/tree_status/internal/testutil"
@@ -34,6 +35,7 @@ func TestExportStatus(t *testing.T) {
 	ftt.Run(`Export status`, t, func(t *ftt.Test) {
 		ctx := testutil.SpannerTestContext(t)
 		client := NewFakeClient()
+		globalStore := tsmon.Store(ctx)
 		// This should not be exported, because it's earlier than the one in BQ.
 		status.NewStatusBuilder().WithCreateTime(time.Unix(90, 0).UTC()).CreateInDB(ctx)
 		// This should not be exported, because it's equal to the one in BQ.
@@ -78,5 +80,7 @@ func TestExportStatus(t *testing.T) {
 				},
 			},
 		}))
+		val := globalStore.Get(ctx, luciTreeStatus, []any{})
+		assert.Loosely(t, val, should.Equal(4))
 	})
 }
