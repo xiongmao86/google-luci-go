@@ -82,6 +82,20 @@ func doExport(ctx context.Context, authDBRev int64, ts *timestamppb.Timestamp,
 			authDBRev, ts.String()).Err()
 	}
 
+	// TODO: b/396007633: get all realms and insert them.
+	// Call InsertRealms now just to ensure the realms table exists and has an
+	// up-to-date schema.
+	if err := client.InsertRealms(ctx, []*bqpb.RealmRow{}); err != nil {
+		return errors.Annotate(err,
+			"failed to insert all realms for AuthDB rev %d at %s",
+			authDBRev, ts.String()).Err()
+	}
+
+	// Ensure the views for the latest data, to propagate schema changes.
+	if err := client.EnsureLatestViews(ctx); err != nil {
+		return err
+	}
+
 	return nil
 }
 
