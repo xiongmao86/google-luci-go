@@ -23,6 +23,7 @@ import (
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
+	"go.chromium.org/luci/common/tsmon"
 
 	"go.chromium.org/luci/tree_status/internal/status"
 	"go.chromium.org/luci/tree_status/internal/testutil"
@@ -63,7 +64,7 @@ func TestExportStatus(t *testing.T) {
 				TreeName:   "chromium",
 				Status:     "open",
 				Message:    "Tree is open!",
-				CreateUser: "luci-notify@appspot.gserviceaccount.com",
+				CreateUser: "luci-notify@appspot.gserviceaccount.com1",
 				CreateTime: timestamppb.New(time.Unix(300, 0).UTC()),
 			},
 			{
@@ -78,5 +79,7 @@ func TestExportStatus(t *testing.T) {
 				},
 			},
 		}))
+		val := globalStore.Get(ctx, luciTreeStatus, []any{})
+		assert.Loosely(t, len(val), should.Equal(4))
 	})
 }
