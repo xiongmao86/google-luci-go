@@ -15,7 +15,6 @@
 import { GrpcError } from '@chopsui/prpc-client';
 import { Alert } from '@mui/material';
 import { GridColumnVisibilityModel, GridSortModel } from '@mui/x-data-grid';
-import { GridApiCommunity } from '@mui/x-data-grid/internals';
 import { useQuery } from '@tanstack/react-query';
 import _ from 'lodash';
 import { useMemo, useState } from 'react';
@@ -76,16 +75,11 @@ function getVisibleColumnIds(params: URLSearchParams) {
 }
 
 interface DeviceTableProps {
-  gridRef: React.MutableRefObject<GridApiCommunity>;
   pagerCtx: PagerContext;
   totalRowCount: number | undefined;
 }
 
-export function DeviceTable({
-  gridRef,
-  pagerCtx,
-  totalRowCount,
-}: DeviceTableProps) {
+export function DeviceTable({ pagerCtx, totalRowCount }: DeviceTableProps) {
   const [searchParams] = useSyncedSearchParams();
   const [sortModel, setSortModel] = useState<GridSortModel>([]);
 
@@ -145,7 +139,6 @@ export function DeviceTable({
         </Alert>
       ) : (
         <DataTable
-          gridRef={gridRef}
           nextPageToken={nextPageToken}
           isLoading={devicesQuery.isLoading}
           pagerCtx={pagerCtx}
