@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c64894_667ce1a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-25T16:22:17Z",
+      "side": 1,
+      "message": "From a client perspective, this looks great, but I think we need to be careful about how we roll this CL out. Please hold off on submitting this CL until we\u0027ve verified the backend is working independently in both dev and prod. \n\nI think the backend still needs adjustments to support OR:\n\n1. Dev fails on OR for fetching counts: https://luci-milo-dev.appspot.com/ui/fleet/labs/devices?filters\u003dstate+%3D+%28DEVICE_STATE_AVAILABLE+OR+DEVICE_STATE_LEASED%29\n2. Prod fails on OR for both fetching counts and devices: https://ci.chromium.org/ui/fleet/labs/devices?filters\u003dstate+%3D+DEVICE_STATE_AVAILABLE+OR+DEVICE_STATE_LEASED\n\nI think we need to make sure 1.) is fixed as well and that both fixes are deployed to prod before we can land https://crrev.com/c/6298239 - otherwise, the frontend will be ahead of the backend. When submitting CLs to the frontend, we\u0027ll have be careful to account for the fact that our client CLs are pushed on green. More docs on that here: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/docs/guides/push_on_green.md",
+      "revId": "18afe7bd3ce09631cb8084d95c916cfafeb79a4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
