@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
+	"go.chromium.org/luci/common/testing/typed"
 
 	"go.chromium.org/luci/server/span"
 	"go.chromium.org/luci/server/tq/internal/partition"
@@ -83,8 +84,12 @@ func TestLeasing(t *testing.T) {
 				i := inLease{}
 				err = lessor.WithLease(ctx, sectionB, partition.FromInts(13, 33), time.Minute, i.clbk)
 				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, i.deadline(), should.Match(clock.Now(ctx).Add(time.Minute)))
-				assert.Loosely(t, i.parts(), should.Resemble(partition.SortedPartitions{partition.FromInts(13, 33)}))
+				if diff := typed.Got(i.deadline()).Want(clock.Now(ctx).Add(time.Minute)).Diff(); diff != "" {
+					t.Errorf("unexpected diff (-want +got): %s", diff)
+				}
+				if diff := typed.Got(i.parts()).Want(partition.SortedPartitions{partition.FromInts(13, 33)}).Diff(); diff != "" {
+					t.Errorf("unexpected diff (-want +got): %s", diff)
+				}
 			})
 
 			t.Run("WithLease obeys context deadline", func(t *ftt.Test) {
@@ -93,7 +98,9 @@ func TestLeasing(t *testing.T) {
 				i := inLease{}
 				err = lessor.WithLease(ctx, sectionB, partition.FromInts(13, 33), time.Minute, i.clbk)
 				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, i.deadline(), should.Match(clock.Now(ctx).Add(time.Second)))
+				if diff := typed.Got(i.deadline()).Want(clock.Now(ctx).Add(time.Second)).Diff(); diff != "" {
+					t.Errorf("unexpected diff (-want +got): %s", diff)
+				}
 			})
 		})
 
@@ -101,16 +108,20 @@ func TestLeasing(t *testing.T) {
 			all, err := loadAll(span.Single(ctx), sectionA)
 			assert.Loosely(t, err, should.BeNil)
 			active, expired := activeAndExpired(ctx, all)
-			assert.Loosely(t, sortLeases(active...), should.Resemble(sortLeases(l1, l2, l3)))
+			if diff := typed.Got(sortLeases(active...)).Want(sortLeases(l1, l2, l3)).Diff(); diff != "" {
+				t.Errorf("unexpected diff (-want +got): %s", diff)
+			}
 			assert.Loosely(t, len(expired), should.BeZero)
 
 			i := inLease{}
 			err = lessor.WithLease(ctx, sectionA, partition.FromInts(13, 33), time.Minute, i.clbk)
 			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, i.parts(), should.Resemble(partition.SortedPartitions{
+			if diff := typed.Got(i.parts()).Want(partition.SortedPartitions{
 				partition.FromInts(15, 20),
 				partition.FromInts(25, 30),
-			}))
+			}).Diff(); diff != "" {
+				t.Errorf("unexpected diff (-want +got): %s", diff)
+			}
 
 			t.Run("WithLease may lease no partitions", func(t *ftt.Test) {
 				i := inLease{}
@@ -126,16 +137,23 @@ func TestLeasing(t *testing.T) {
 			all, err := loadAll(span.Single(ctx), sectionA)
 			assert.Loosely(t, err, should.BeNil)
 			active, expired := activeAndExpired(ctx, all)
-			assert.Loosely(t, sortLeases(active...), should.Resemble(sortLeases(l2, l3)))
-			assert.Loosely(t, sortLeases(expired...), should.Resemble(sortLeases(l1)))
+			if diff := typed.Got(sortLeases(active...)).Want(sortLeases(l2, l3)).Diff(); diff != "" {
+				t.Errorf("unexpected diff (-want +got): %s", diff)
+			}
+			if diff := typed.Got(sortLeases(expired...)).Want(sortLeases(l1)).Diff(); diff != "" {
+				t.Errorf("unexpected diff (-want +got): %s", diff)
+			}
 
 			i := inLease{}
 			err = lessor.WithLease(ctx, sectionA, partition.FromInts(13, 33), time.Minute, i.clbk)
 			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, i.parts(), should.Resemble(partition.SortedPartitions{
+
+			if diff := typed.Got(i.parts()).Want(partition.SortedPartitions{
 				partition.FromInts(13, 20),
 				partition.FromInts(25, 30),
-			}))
+			}).Diff(); diff != "" {
+				t.Errorf("unexpected diff (-want +got): %s", diff)
+			}
 		})
 
 		tclock.Add(90 * time.Second)
@@ -144,12 +162,18 @@ func TestLeasing(t *testing.T) {
 			assert.Loosely(t, err, should.BeNil)
 			active, expired := activeAndExpired(ctx, all)
 			assert.Loosely(t, len(active), should.BeZero)
-			assert.Loosely(t, sortLeases(expired...), should.Resemble(sortLeases(l1, l2, l3)))
+			if diff := typed.Got(sortLeases(expired...)).Want(sortLeases(l1, l2, l3)).Diff(); diff != "" {
+				t.Errorf("unexpected diff (-want +got): %s", diff)
+			}
 
 			i := inLease{}
 			err = lessor.WithLease(ctx, sectionA, partition.FromInts(13, 33), time.Minute, i.clbk)
 			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, i.parts(), should.Resemble(partition.SortedPartitions{partition.FromInts(13, 33)}))
+			if diff := typed.Got(i.parts()).Want(partition.SortedPartitions{
+				partition.FromInts(13, 33),
+			}).Diff(); diff != "" {
+				t.Errorf("unexpected diff (-want +got): %s", diff)
+			}
 		})
 	})
 }
