@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66377eee_eefd391e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-25T00:43:01Z",
+      "side": 1,
+      "message": "Hey Konrad! Gentle ping on this CL~ Could you review this CL when you get a chance?",
+      "revId": "e0c39cbfce885e3bea76dd2a85ce1f2dce5298e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
