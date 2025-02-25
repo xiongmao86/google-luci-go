@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08fa685a_97ce1d44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-25T15:04:28Z",
+      "side": 1,
+      "message": "Please also remove the `useOrderByParam` in the `device_table` component and use this one instead to prevent code duplication.",
+      "revId": "6c2934dfc78eb9274a3c0b0bec8cb90ed1989cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
