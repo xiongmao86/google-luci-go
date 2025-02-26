@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d315979_90b4ebae",
+        "filename": "milo/ui/src/authdb/components/lookup_results.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-26T06:41:15Z",
+      "side": 1,
+      "message": "Now that this is a component, could you use it in the Groups lookup tab? Could be in a follow-up CL.",
+      "revId": "1b6abcf95c597ab5edafc3976d115f786c87b32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d92df244_3509226f",
+        "filename": "milo/ui/src/authdb/pages/lookup_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-26T06:41:15Z",
+      "side": 1,
+      "message": "Maybe in a follow-up CL, the search param should be maintained in the URL so people can link to the principal they looked up.",
+      "revId": "1b6abcf95c597ab5edafc3976d115f786c87b32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d399832e_72e69872",
+        "filename": "milo/ui/src/common/constants/view.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-26T06:41:15Z",
+      "side": 1,
+      "message": "Maybe this should be `AuthServiceGroup`, then you can add `AuthServiceLookup`.",
+      "fixSuggestions": [
+        {
+          "fixId": "3722658c_df1ddcfe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/common/constants/view.ts",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "  AuthServiceGroup \u003d \u0027authdb-group\u0027,\n  AuthServiceLookup \u003d \u0027authdb-lookup\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1b6abcf95c597ab5edafc3976d115f786c87b32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "914db61f_8577eaf7",
+        "filename": "milo/ui/src/common/layouts/constants.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-26T06:41:15Z",
+      "side": 1,
+      "message": "In the demo, it\u0027s confusing to me what `Lookup` means; there isn\u0027t much context. For example, in the `Builds` section of the menu, it\u0027s `Builder search`. Maybe `Principal lookup`?\n\nI would also add explanation text on the page for what this is.",
+      "fixSuggestions": [
+        {
+          "fixId": "82a77af4_cdb319ad",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/common/layouts/constants.ts",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "  [UiPage.AuthLookup]: \u0027Principal lookup\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1b6abcf95c597ab5edafc3976d115f786c87b32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
