@@ -21,6 +21,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"github.com/golang/protobuf/proto"
 	"golang.org/x/text/unicode/norm"
 
 	"go.chromium.org/luci/common/errors"
@@ -204,6 +205,42 @@ func readEscapedComponent(testID string, startIndex int, terminator rune) (compo
 	return builder.String(), len(testID), nil
 }
 
+func TestIDFromTestVariantIdentifier(id *pb.TestVariantIdentifier) string {
+	return EncodeTestID(ExtractTestIdentifier(id))
+}
+
+func VariantFromTestVariantIdentifier(id *pb.TestVariantIdentifier) *pb.Variant {
+	return proto.Clone(id.ModuleVariant).(*pb.Variant)
+}
+
+// ParseTestVariantIdentifier constructs a test variant identifier from the
+// given flat test ID and variant.
+func ParseTestVariantIdentifier(testID string, variant *pb.Variant) (*pb.TestVariantIdentifier, error) {
+	testIdentifier, err := ParseAndValidateTestID(testID)
+	if err != nil {
+		return nil, err
+	}
+
+	return &pb.TestVariantIdentifier{
+		ModuleName:    testIdentifier.ModuleName,
+		ModuleScheme:  testIdentifier.ModuleScheme,
+		ModuleVariant: variant,
+		CoarseName:    testIdentifier.CoarseName,
+		FineName:      testIdentifier.FineName,
+		CaseName:      testIdentifier.CaseName,
+	}, nil
+}
+
+// MustParseTestVariantIdentifier constructs a test variant identifier from the
+// given flat test ID and variant, panicking if they are not valid.
+func MustParseTestVariantIdentifier(testID string, variant *pb.Variant) *pb.TestVariantIdentifier {
+	result, err := ParseTestVariantIdentifier(testID, variant)
+	if err != nil {
+		panic(err)
+	}
+	return result
+}
+
 // ValidateTestVariantIdentifier validates a structured test variant identifier.
 //
 // N.B. This does not validate the test ID against the configured schemes, but
@@ -214,14 +251,7 @@ func ValidateTestVariantIdentifier(id *pb.TestVariantIdentifier) error {
 	if id == nil {
 		return validate.Unspecified()
 	}
-	testID := TestIdentifier{
-		ModuleName:   id.ModuleName,
-		ModuleScheme: id.ModuleScheme,
-		CoarseName:   id.CoarseName,
-		FineName:     id.FineName,
-		CaseName:     id.CaseName,
-	}
-	if err := validateTestIdentifier(testID); err != nil {
+	if err := validateTestIdentifier(ExtractTestIdentifier(id)); err != nil {
 		return err
 	}
 
@@ -373,6 +403,17 @@ func validateCaseNameLeadingCharacter(name string) error {
 		return errors.Reason("character %+q may not be used as a leading character of a case name", r).Err()
 	}
 	return nil
+}
+
+// ExtractTestIdentifier extracts the structured Test ID from a test variant idnetifier.
+func ExtractTestIdentifier(id *pb.TestVariantIdentifier) TestIdentifier {
+	return TestIdentifier{
+		ModuleName:   id.ModuleName,
+		ModuleScheme: id.ModuleScheme,
+		CoarseName:   id.CoarseName,
+		FineName:     id.FineName,
+		CaseName:     id.CaseName,
+	}
 }
 
 // EncodeTestID encodes a structured test ID into a flat-form test ID.
