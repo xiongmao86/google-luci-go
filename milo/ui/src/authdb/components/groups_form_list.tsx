@@ -15,6 +15,7 @@ import AddCircleIcon from '@mui/icons-material/AddCircle';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
+import { Link } from '@mui/material';
 import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
 import Dialog from '@mui/material/Dialog';
@@ -37,7 +38,7 @@ import {
   useEffect,
   useCallback,
 } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router-dom';
 
 import { isGlob, isMember, isSubgroup } from '@/authdb/common/helpers';
 import { getURLPathFromAuthGroup } from '@/common/tools/url_utils';
@@ -96,7 +97,6 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
     const [items, setItems] = useState<Item[]>(asItems(initialValues));
     const [removeDialogVisible, setRemoveDialogVisible] = useState<boolean>();
     const [expanded, setExpanded] = useState<boolean>(true);
-    const navigate = useNavigate();
 
     let placeHolderText: string;
     switch (name) {
@@ -255,10 +255,6 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       validateItems();
     }, [newItems, validateItems]);
 
-    const navigateToGroup = (name: string) => {
-      navigate(getURLPathFromAuthGroup(name));
-    };
-
     return (
       <TableContainer data-testid="groups-form-list">
         <Table sx={{ width: '100%' }} data-testid="mouse-enter-table">
@@ -325,14 +321,15 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
                           }}
                         />
                         {name === 'Subgroups' ? (
-                          <Button
-                            onClick={() => navigateToGroup(item.value)}
-                            className="subgroup-button"
+                          <Link
+                            component={RouterLink}
+                            to={getURLPathFromAuthGroup(item.value)}
+                            data-testid={`${item.value}-link`}
                           >
                             <Typography variant="body2">
                               {item.value}
                             </Typography>
-                          </Button>
+                          </Link>
                         ) : (
                           <Typography variant="body2">{item.value}</Typography>
                         )}
