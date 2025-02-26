@@ -34,6 +34,24 @@
       ],
       "revId": "9139a6c57b7d93230810e1567ecdaaab08e7b2f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f55a384d_5c85deb3",
+        "filename": "server/encryptedcookies/method.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-26T18:04:03Z",
+      "side": 1,
+      "message": "This is not about Equal, this is about overriding `refreshSession` and `stillGood` and `tokens` (that are in the callback\u0027s closure), completely \"forgetting\" originals. Clarified a bit.",
+      "parentUuid": "8bc2c440_59d4bc0d",
+      "revId": "9139a6c57b7d93230810e1567ecdaaab08e7b2f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
