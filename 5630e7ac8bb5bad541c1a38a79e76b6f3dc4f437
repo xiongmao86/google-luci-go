@@ -16,6 +16,24 @@
       "message": "If it\u0027s very unlikely should this be an error? Is it an indication that we failed to process something else?",
       "revId": "5630e7ac8bb5bad541c1a38a79e76b6f3dc4f437",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14cf475_e38cec5c",
+        "filename": "auth_service/impl/bqexport/realms.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-26T04:17:46Z",
+      "side": 1,
+      "message": "It\u0027s theoretically possible. Especially for dev - if not many projects have a `realms-dev.cfg` set up, and `chrome-infra-auth-dev`\u0027s own `realms-dev.cfg` becomes empty, the realms could actually be empty.",
+      "parentUuid": "854d7724_a143b3f2",
+      "revId": "5630e7ac8bb5bad541c1a38a79e76b6f3dc4f437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
