@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81bf73ef_7746fe2a",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-26T23:03:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a5cbf5d5_4677502c",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 29
+      },
+      "revId": "f9bd4d1b13105eb8a6bdc02be37b4f2ee60a559f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "126f74c0_2ab0d5e0",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I think we initial attempt is very similar to what you describe. However, I figured that the code becomes very messy because I also need to handle the same condition in the cases for all other attempt.Status in addition to tryjob.Status_ENDED. The reason I switch to the current implementaion is exactly what you described, it is simpler (less error-prone) to have a dedicated function which does very simple thing even though it is a bit repetitive.",
       "parentUuid": "126f74c0_2ab0d5e0",
+      "range": {
+        "startLine": 284,
+        "startChar": 3,
+        "endLine": 293,
+        "endChar": 123
+      },
+      "revId": "f9bd4d1b13105eb8a6bdc02be37b4f2ee60a559f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d919e81_f167dfd5",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-26T23:03:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "93c2ec9e_5e0915fd",
       "range": {
         "startLine": 284,
         "startChar": 3,
