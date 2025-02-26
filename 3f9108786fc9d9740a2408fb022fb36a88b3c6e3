@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea37555_a08ec92c",
+        "filename": "auth_service/impl/bqexport/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-26T04:14:45Z",
+      "side": 1,
+      "message": "Yes, only the first error will be returned but I think that\u0027s fine, as long as an error is still returned.",
+      "parentUuid": "56204c87_d5cac040",
+      "revId": "3f9108786fc9d9740a2408fb022fb36a88b3c6e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a57c0bb_32117743",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f46838fe_2d9a9a2b",
+        "filename": "auth_service/impl/bqexport/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-26T04:14:45Z",
+      "side": 1,
+      "message": "I\u0027ve put `retry` parameters for the entire cron task, and get the handler to only return the error if it has a transient tag.",
+      "parentUuid": "5a57c0bb_32117743",
+      "revId": "3f9108786fc9d9740a2408fb022fb36a88b3c6e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "587a2d59_81860b96",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-02-26T01:04:14Z",
       "side": 1,
       "message": "Since this is YAML and we can have comments, can we add one that says whose 1300 this is? UTC?",
+      "revId": "3f9108786fc9d9740a2408fb022fb36a88b3c6e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32f12bf2_8e6ccbfc",
+        "filename": "auth_service/services/cron.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-26T04:14:45Z",
+      "side": 1,
+      "message": "Yep, fair point. Added a comment for `UTC` which is the default when the timezone is not specified.",
+      "parentUuid": "587a2d59_81860b96",
       "revId": "3f9108786fc9d9740a2408fb022fb36a88b3c6e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
