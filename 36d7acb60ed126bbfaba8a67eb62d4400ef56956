@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0929052_ca92416b",
+        "filename": "milo/ui/src/authdb/components/group_lookup.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-26T00:55:30Z",
+      "side": 1,
+      "message": "done + in groups form list",
+      "parentUuid": "877b26cd_b212341f",
+      "revId": "36d7acb60ed126bbfaba8a67eb62d4400ef56956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9167b718_d57a857a",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-25T23:31:46Z",
       "side": 1,
       "message": "Instead of a `Button` component which navigates `onClick`, I think you could make a `AuthGroupLink` component.\n\nSee the `InvIdLink` component: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/test_verdict/components/inv_id_link/inv_id_link.tsx",
+      "revId": "36d7acb60ed126bbfaba8a67eb62d4400ef56956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3ee983_3d8a9fde",
+        "filename": "milo/ui/src/authdb/components/group_lookup.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-26T00:55:30Z",
+      "side": 1,
+      "message": "cool, going to change groups form list as well.",
+      "parentUuid": "9167b718_d57a857a",
       "revId": "36d7acb60ed126bbfaba8a67eb62d4400ef56956",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
