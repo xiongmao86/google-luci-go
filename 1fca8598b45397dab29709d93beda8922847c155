@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e91eea_b215ed86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-26T17:05:35Z",
+      "side": 1,
+      "message": "PTAL. This will slightly change NewTask validation, but I believe it should be backward compatible (it relaxes the validation).",
+      "revId": "1fca8598b45397dab29709d93beda8922847c155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
