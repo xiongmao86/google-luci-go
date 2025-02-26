@@ -16,6 +16,24 @@
       "message": "Oh good catch. I would guess we don\u0027t care much about seeing a runner UI when running this on bots.",
       "revId": "8dc5e6d595f78607f4ca54eaf7c95b04df20f182",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0018d30e_b246db6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-26T02:01:36Z",
+      "side": 1,
+      "message": "This should, at the very least, declutter the logs and make it easier to find the real source of flakiness.\n\nI suspect I can make most of my changes here and not touch the recipe very much since the recipe basically just transfers control to this script.",
+      "parentUuid": "9acf1be7_10ce34d7",
+      "revId": "8dc5e6d595f78607f4ca54eaf7c95b04df20f182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
