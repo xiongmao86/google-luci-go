@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e720e12_571ab67d",
+        "filename": "swarming/server/botapi/claim.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-26T23:52:54Z",
+      "side": 1,
+      "message": "nit: to",
+      "range": {
+        "startLine": 49,
+        "startChar": 34,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "7b820d21a3e2900ff92b05ed7119d48dedb40f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
