@@ -16,6 +16,57 @@
       "message": "Doing a similar thing to other BQ exports in LUCI apps. I couldn\u0027t figure out how to get the right type for `GenerateSchema` in `go.chromium.org/luci/common/bq` without using the deprecated `descriptor` package.\n\nThe unused vars are used in the next CL in the chain.",
       "revId": "2fc42a8ddfaefa5ea8ac3afd3511d4d687ec09c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3be3edf_80de2f25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-02-26T00:54:34Z",
+      "side": 1,
+      "message": "LGTM % a few comments. I assume the unused stuff I will see in a later CL, if not pls remove.",
+      "revId": "2fc42a8ddfaefa5ea8ac3afd3511d4d687ec09c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665d008a_fe638358",
+        "filename": "auth_service/impl/bqexport/schema.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-02-26T00:54:34Z",
+      "side": 1,
+      "message": "I can\u0027t see anything in infra using the `google.golang.org/protobuf/proto` package, but should we be using it here since this one is deprecated?",
+      "revId": "2fc42a8ddfaefa5ea8ac3afd3511d4d687ec09c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "891ac8ae_29ef9454",
+        "filename": "auth_service/impl/bqexport/schema.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-02-26T00:54:34Z",
+      "side": 1,
+      "message": "Can we return a proper error in these cases instead of panicking?",
+      "revId": "2fc42a8ddfaefa5ea8ac3afd3511d4d687ec09c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
