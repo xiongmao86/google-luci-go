@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9acf1be7_10ce34d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-26T01:47:13Z",
+      "side": 1,
+      "message": "Oh good catch. I would guess we don\u0027t care much about seeing a runner UI when running this on bots.",
+      "revId": "8dc5e6d595f78607f4ca54eaf7c95b04df20f182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
