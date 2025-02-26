@@ -16,6 +16,23 @@
       "message": "https://17721-cf977e3-tainted-heidichan-hyperlink-dot-luci-milo-dev.appspot.com",
       "revId": "8507e42568390b5a5cac121a183057efbde20039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a375099_4b9b4f72",
+        "filename": "milo/ui/src/authdb/components/group_lookup.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-26T03:29:17Z",
+      "side": 1,
+      "message": "You could make a common component `GroupLink` which takes a group name as an attribute (and maybe a Typography variant) , then use it in this tab and the groups form list.",
+      "revId": "8507e42568390b5a5cac121a183057efbde20039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
