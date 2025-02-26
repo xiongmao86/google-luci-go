@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc2c440_59d4bc0d",
+        "filename": "server/encryptedcookies/method.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-26T17:47:27Z",
+      "side": 1,
+      "message": "I would explicitly say something like \"\u0027Equal\u0027 is a safe comparison even if the transaction callback is retried...\". It took me a minute to parse this.",
+      "fixSuggestions": [
+        {
+          "fixId": "3e52e469_46887db5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "server/encryptedcookies/method.go",
+              "range": {
+                "startLine": 796,
+                "startChar": 0,
+                "endLine": 801,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// Note: \u0027Equal\u0027 is a safe comparison even if the transaction callback is\n\t\t\t// retried, since the callback will never see the session go back in time\n\t\t\t// (i.e. s.LastRefresh somehow reverting back to be equal\n\t\t\t// session.LastRefresh). It means if we overrode `stillGood` and `tokens`\n\t\t\t// on one txn attempt, we\u0027ll keep overriding it on all subsequent\n\t\t\t// attempts.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9139a6c57b7d93230810e1567ecdaaab08e7b2f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
