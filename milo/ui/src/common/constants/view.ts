@@ -39,6 +39,7 @@ export enum UiPage {
   LogSearch = 'log-search',
   Blamelist = 'blamelist',
   AuthService = 'authdb-group',
+  AuthLookup = 'authdb-lookup',
   Clusters = 'clusters',
   Rules = 'rules',
 }
