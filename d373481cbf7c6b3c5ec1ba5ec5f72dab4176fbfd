@@ -84,6 +84,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4420650_b587bf32",
+        "filename": "tree_status/internal/bqexporter/export_status.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-02-26T07:01:25Z",
+      "side": 1,
+      "message": "Sure, no problem. I guess you\u0027ll figure out soon enough if you SLO Repo metric has problems because you need a multi-day alignment interval to get a current metric value.",
+      "parentUuid": "615db607_9d76b74e",
+      "revId": "d373481cbf7c6b3c5ec1ba5ec5f72dab4176fbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f2307a1_259e6487",
