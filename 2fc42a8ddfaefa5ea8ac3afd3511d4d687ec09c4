@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "589ceadd_c1055bd7",
+        "filename": "auth_service/impl/bqexport/schema.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-26T04:09:48Z",
+      "side": 1,
+      "message": "Switched to use this instead.",
+      "parentUuid": "665d008a_fe638358",
+      "revId": "2fc42a8ddfaefa5ea8ac3afd3511d4d687ec09c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "891ac8ae_29ef9454",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-02-26T00:54:34Z",
       "side": 1,
       "message": "Can we return a proper error in these cases instead of panicking?",
+      "revId": "2fc42a8ddfaefa5ea8ac3afd3511d4d687ec09c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eb5db5f_81f887a6",
+        "filename": "auth_service/impl/bqexport/schema.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-26T04:09:48Z",
+      "side": 1,
+      "message": "This is in the `init` function, which will be called on first import. If I return the error then it will fail silently as the return value of init\u0027s aren\u0027t checked.",
+      "parentUuid": "891ac8ae_29ef9454",
       "revId": "2fc42a8ddfaefa5ea8ac3afd3511d4d687ec09c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
