@@ -16,6 +16,52 @@
       "message": "PTAL. This will slightly change NewTask validation, but I believe it should be backward compatible (it relaxes the validation).",
       "revId": "1fca8598b45397dab29709d93beda8922847c155",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c1ded70_a20e82e0",
+        "filename": "swarming/server/model/filters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-26T18:36:14Z",
+      "side": 1,
+      "message": "nit: known.",
+      "range": {
+        "startLine": 70,
+        "startChar": 19,
+        "endLine": 70,
+        "endChar": 23
+      },
+      "revId": "1fca8598b45397dab29709d93beda8922847c155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d92980_fecb6be1",
+        "filename": "swarming/server/model/filters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-26T18:36:14Z",
+      "side": 1,
+      "message": "I guess it\u0027s intentional to not use filter to validate Tags in NewTaskRequest?\n\nI ask because there we\u0027d allow empty tag values.",
+      "range": {
+        "startLine": 193,
+        "startChar": 2,
+        "endLine": 193,
+        "endChar": 13
+      },
+      "revId": "1fca8598b45397dab29709d93beda8922847c155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
