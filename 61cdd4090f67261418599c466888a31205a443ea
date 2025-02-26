@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ae3cb5_06c106a1",
+        "filename": "milo/ui/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-26T18:45:24Z",
+      "side": 1,
+      "message": "are we SURE we want to dump these inside the repo and not to some explicit temporary directory?",
+      "revId": "61cdd4090f67261418599c466888a31205a443ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
