@@ -13,6 +13,7 @@
 // limitations under the License.
 import './groups.css';
 
+import { Link } from '@mui/material';
 import Alert from '@mui/material/Alert';
 import AlertTitle from '@mui/material/AlertTitle';
 import Box from '@mui/material/Box';
@@ -24,15 +25,19 @@ import TableContainer from '@mui/material/TableContainer';
 import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
 import { useQuery } from '@tanstack/react-query';
+import { Link as RouterLink } from 'react-router-dom';
 
 import { stripPrefix, sortGroupsByName } from '@/authdb/common/helpers';
 import { useAuthServiceGroupsClient } from '@/authdb/hooks/prpc_clients';
+import { getURLPathFromAuthGroup } from '@/common/tools/url_utils';
 import {
   PrincipalKind,
   Subgraph,
   Node,
   AuthGroup,
 } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
+
+import './groups.css';
 
 // For each long path in the list, kick out the middle and replace it with ''.
 const shortenInclusionPaths = (paths: string[]) => {
@@ -214,13 +219,21 @@ export function GroupLookup({ name }: GroupLookupProps) {
               </TableCell>
             </TableRow>
             <TableRow>
-              <TableCell sx={{ pt: 0 }}>
+              <TableCell sx={{ pt: 0, pb: '16px' }}>
                 {directIncluders.length > 0 ? (
                   <ul>
                     {directIncluders.map((group) => {
                       return (
                         <li key={group.name}>
-                          <Typography variant="body2">{group.name}</Typography>
+                          <Link
+                            component={RouterLink}
+                            to={getURLPathFromAuthGroup(group.name)}
+                            data-testid={`${group.name}-link`}
+                          >
+                            <Typography variant="body2">
+                              {group.name}
+                            </Typography>
+                          </Link>
                         </li>
                       );
                     })}
@@ -247,7 +260,15 @@ export function GroupLookup({ name }: GroupLookupProps) {
                     {indirectIncluders.map((group) => {
                       return (
                         <li key={group.name}>
-                          <Typography variant="body2">{group.name}</Typography>
+                          <Link
+                            component={RouterLink}
+                            to={getURLPathFromAuthGroup(group.name)}
+                            data-testid={`${group.name}-link`}
+                          >
+                            <Typography variant="body2">
+                              {group.name}
+                            </Typography>
+                          </Link>
                         </li>
                       );
                     })}
