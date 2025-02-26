@@ -33,6 +33,23 @@
       "message": "P  I  N  G",
       "revId": "c47cdc9be07f97458da79fd133d1eb2c971cc1ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfdeda7f_53d0069e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-26T00:46:26Z",
+      "side": 1,
+      "message": "I will not be stamping this CL since I can\u0027t tell if this replacement is noop. Not stamping it is my form of saying \"deal with consequences yourself\". Because if this actually \"breaks someone\u0027s workflow\", we may not know about it for many months (until this change is eventually deployed as part of some random CrOS binary).",
+      "revId": "c47cdc9be07f97458da79fd133d1eb2c971cc1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
