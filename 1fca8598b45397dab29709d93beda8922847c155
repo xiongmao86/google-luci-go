@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e5d4743_5c42f168",
+        "filename": "swarming/server/model/filters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-26T18:57:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c1ded70_a20e82e0",
+      "range": {
+        "startLine": 70,
+        "startChar": 19,
+        "endLine": 70,
+        "endChar": 23
+      },
+      "revId": "1fca8598b45397dab29709d93beda8922847c155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60d92980_fecb6be1",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-26T18:36:14Z",
       "side": 1,
       "message": "I guess it\u0027s intentional to not use filter to validate Tags in NewTaskRequest?\n\nI ask because there we\u0027d allow empty tag values.",
+      "range": {
+        "startLine": 193,
+        "startChar": 2,
+        "endLine": 193,
+        "endChar": 13
+      },
+      "revId": "1fca8598b45397dab29709d93beda8922847c155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2b5f796_f28de48d",
+        "filename": "swarming/server/model/filters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-26T18:57:42Z",
+      "side": 1,
+      "message": "I don\u0027t know, we need to figure out what behavior we want. In particular there\u0027s inconsistency now in meaning of tags like \"k:v1|v2\". I think we\u0027ll record this is as tag `{key: \"k\", val: \"v1|v2\"}` which is impossible to query for (because ListTasks RPCs etc. will always parse \"|\" and there\u0027s no way to escape it). This inconsistency is present in the python version as well IIRC.\n\nWe can make \"k:v1|v2\" mean (\"k1:v1\", \"k2:v2\"). Then we can switch NewTask to NewFilterFromTags (and use its\u0027 Pairs() to collect resulting tags). But maybe this is weird and instead we need syntax to allow escaping \"|\"? This will make task tags and dimensions use slightly different syntax though.\n\nSame for allowing empty tag values. Right now it is possible to put them into tasks, but impossible to query for them.\n\nWill need to do some BQ exploration to see if anyone depends on these edge cases.\n\nEither way, this can be done in a different CL. I just want to make progress on /bot/claim since it blocks some other stuff 😞",
+      "parentUuid": "60d92980_fecb6be1",
       "range": {
         "startLine": 193,
         "startChar": 2,
