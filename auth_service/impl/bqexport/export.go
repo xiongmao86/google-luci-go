@@ -24,7 +24,10 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+<<<<<<< HEAD
 	"go.chromium.org/luci/common/retry/transient"
+=======
+>>>>>>> 028dfb526 ([auth-service] Export realms to BQ as well)
 	"go.chromium.org/luci/server/auth/service/protocol"
 
 	"go.chromium.org/luci/auth_service/api/bqpb"
