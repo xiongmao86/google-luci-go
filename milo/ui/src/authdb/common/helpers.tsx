@@ -13,6 +13,7 @@
 // limitations under the License.
 /* eslint-disable no-useless-escape */
 
+import { createTheme } from '@mui/material/styles';
 import validator from 'validator';
 
 import { AuthGroup } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
@@ -108,3 +109,30 @@ export const sortGroupsByName = (groups: AuthGroup[]) => {
     return 0;
   });
 };
+
+export const theme = createTheme({
+  typography: {
+    h6: {
+      color: 'black',
+      margin: '0',
+      padding: '0',
+      fontSize: '1.17em',
+      fontWeight: 'bold',
+    },
+  },
+  components: {
+    MuiTableCell: {
+      styleOverrides: {
+        root: {
+          borderBottom: 'none',
+          paddingLeft: '0',
+          paddingBottom: '5px',
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+          paddingTop: '0',
+        },
+      },
+    },
+  },
+});
