@@ -33,6 +33,24 @@
       "message": "CCing @gregorynisbet@ as an FYI",
       "revId": "5efd14e72f4e80ccf7947148f7969867cab21c0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9262ad03_f9e448e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-26T01:06:31Z",
+      "side": 1,
+      "message": "From what I can tell, most errors are triggered due to the following.\n1. When visiting a page, cypress needs to wait until the the browser load event fires.\n2. For some reason, when the service worker is registered, the browser load event is never fired. Even though the page appears to load just fine.\n3. Forcing the service worker to not intercept any cypress related requests may help. But I\u0027m not 100% sure.\n\nThe fix is inspired by this Github issue.\nhttps://github.com/cypress-io/cypress/issues/16192#issuecomment-992325385",
+      "parentUuid": "364ae42c_9f7e015e",
+      "revId": "5efd14e72f4e80ccf7947148f7969867cab21c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
