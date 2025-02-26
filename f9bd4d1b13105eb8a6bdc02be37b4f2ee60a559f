@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5cbf5d5_4677502c",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-26T18:14:55Z",
+      "side": 1,
+      "message": "I believe this is more of defensive programing to avoid we hit any nil pointer error when we try to assgin rs.Tryjobs.State. I think in production, we may never endup hitting this clause. I can remove it or keep it as is or add a warning message stating that this is not likely to happen. WDYT?",
+      "parentUuid": "df15b97e_72b59163",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 29
+      },
+      "revId": "f9bd4d1b13105eb8a6bdc02be37b4f2ee60a559f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "126f74c0_2ab0d5e0",
         "filename": "cv/internal/tryjob/execute/execute.go",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-26T02:15:18Z",
       "side": 1,
       "message": "I think you probably considered this option, but let me repeat just in case.\n\nIf this switch statement handles hasExecutionStateEnded(), we could remove updateTryjobs().\n\ne.g.,\n```\ncase tryjob.Status_ENDED:\n    hasESEnded :\u003d hasExecutionStateEnded(es)\n    switch {\n    case !definition.GetCritical():\n        // don\u0027t waste ...\n    case hasExecutionStateEnded(...):\n        // add end log.\n    case attempt.GetReused() ...:\n        // handle reusable tryjobs.\n```\n\nOne adventage is the consistency. handleUpdatedTryjobs() don\u0027t emit tryjob end logs for non-critical tryjobs, whereas updateTryjobs() do. That said, I see why you added updateTryjobs(), because adding another condition into handleUpdatedTryjobs() feels it\u0027s not robust, as it\u0027s already handling many conditions.\n\nI\u0027m just iterating this topic just to find your thought. lmk.",
+      "range": {
+        "startLine": 284,
+        "startChar": 3,
+        "endLine": 293,
+        "endChar": 123
+      },
+      "revId": "f9bd4d1b13105eb8a6bdc02be37b4f2ee60a559f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c2ec9e_5e0915fd",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-26T18:14:55Z",
+      "side": 1,
+      "message": "I think we initial attempt is very similar to what you describe. However, I figured that the code becomes very messy because I also need to handle the same condition in the cases for all other attempt.Status in addition to tryjob.Status_ENDED. The reason I switch to the current implementaion is exactly what you described, it is simpler (less error-prone) to have a dedicated function which does very simple thing even though it is a bit repetitive.",
+      "parentUuid": "126f74c0_2ab0d5e0",
       "range": {
         "startLine": 284,
         "startChar": 3,
