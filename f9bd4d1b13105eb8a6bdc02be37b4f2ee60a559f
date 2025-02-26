@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df15b97e_72b59163",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-02-26T02:01:49Z",
+      "side": 1,
+      "message": "I\u0027m just curious about this. this feels like contradict with L203. IIUC, es is bound to run, and is tracked at run.Tryjobs.State.\n\nif run.Tryjobs \u003d\u003d nil, could tryjob.LoadExecutionState(ctx, rs.ID) ever return anything? This is not to suggest removal of L205-206, but I\u0027m just curious how this statement was ever introduced or if I missed anything.",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 29
+      },
+      "revId": "f9bd4d1b13105eb8a6bdc02be37b4f2ee60a559f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
