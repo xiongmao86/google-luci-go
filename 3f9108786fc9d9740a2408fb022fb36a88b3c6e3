@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56204c87_d5cac040",
+        "filename": "auth_service/impl/bqexport/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-02-26T01:04:14Z",
+      "side": 1,
+      "message": "Does this error potentially get lost if `client.mwClient.Close()` also returns an error?",
+      "revId": "3f9108786fc9d9740a2408fb022fb36a88b3c6e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a57c0bb_32117743",
+        "filename": "auth_service/impl/bqexport/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-02-26T01:04:14Z",
+      "side": 1,
+      "message": "Do we care about having a retry for this and the schema apply in case of transient network issues?",
+      "revId": "3f9108786fc9d9740a2408fb022fb36a88b3c6e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "587a2d59_81860b96",
+        "filename": "auth_service/services/cron.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-02-26T01:04:14Z",
+      "side": 1,
+      "message": "Since this is YAML and we can have comments, can we add one that says whose 1300 this is? UTC?",
+      "revId": "3f9108786fc9d9740a2408fb022fb36a88b3c6e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
