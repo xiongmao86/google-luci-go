@@ -13,6 +13,7 @@
 // limitations under the License.
 /* eslint-disable no-useless-escape */
 
+import { createTheme } from '@mui/material/styles';
 import validator from 'validator';
 
 import { AuthGroup } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
