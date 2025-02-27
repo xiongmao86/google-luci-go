@@ -16,6 +16,24 @@
       "message": "fyi this linter check is bogus - we specifically want to do what we\u0027re doing here.\n\nerrors.As CAN work, but it breaks down when we need the ability to define how merges happen (without copying the merge function to every tagged error and bending over backwards a bit, which I suppose we could do, but I don\u0027t really want to...)",
       "revId": "ae17d2167e538bf48ca82617b6c9f79d3b80db87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "475769fc_a6ebf3f9",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-27T23:57:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c360030b_91da33fd",
+      "revId": "ae17d2167e538bf48ca82617b6c9f79d3b80db87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

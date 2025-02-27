@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fbac53c_c53b312d",
+        "filename": "common/errors/errtag/collect.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-27T23:57:24Z",
+      "side": 1,
+      "message": "is this still relevant? I thought you removed the global registry",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "91234c9d0295653ea8b8ff3cd001ffe56e80b97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49df37b9_1fe36e31",
+        "filename": "common/errors/errtag/doc.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-27T23:57:24Z",
+      "side": 1,
+      "message": "Is this example up-to-date?",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 4
+      },
+      "revId": "91234c9d0295653ea8b8ff3cd001ffe56e80b97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcee1dea_6649cea6",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-27T23:57:24Z",
+      "side": 1,
+      "message": "looks stale",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 69,
+        "endChar": 17
+      },
+      "revId": "91234c9d0295653ea8b8ff3cd001ffe56e80b97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
