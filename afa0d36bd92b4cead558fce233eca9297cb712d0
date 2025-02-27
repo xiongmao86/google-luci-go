@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ced396e_fcbfd570",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-27T23:59:31Z",
+      "side": 1,
+      "message": "From the code here I think this could be \n\n```\nif p.IsTerminate() {\n\tflags |\u003d TaskFlagTermination\n}\n```\n\nUnless you keep the code like this to add more TaskFlags in the future?",
+      "range": {
+        "startLine": 269,
+        "startChar": 1,
+        "endLine": 273,
+        "endChar": 2
+      },
+      "revId": "afa0d36bd92b4cead558fce233eca9297cb712d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
