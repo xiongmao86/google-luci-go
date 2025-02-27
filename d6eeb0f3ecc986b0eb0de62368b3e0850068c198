@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ab6bd8e_7e6b3fe3",
+        "filename": "swarming/server/cmd/dispatch.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-27T19:18:55Z",
+      "side": 1,
+      "message": "I don\u0027t think this is going to work, there are no such handlers on the Go side.\n\nJust exposing prpc/config.Consumer should be enough. Once it is deployed, we\u0027ll replace `metadata_url` in services.cfg [1] with `hostname` to make it use new pRPC based validation protocol.\n\n[1]: https://chrome-internal.googlesource.com/infradata/config/+/refs/heads/main/configs/luci-config/services.cfg",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 23
+      },
+      "revId": "d6eeb0f3ecc986b0eb0de62368b3e0850068c198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
