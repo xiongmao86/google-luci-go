@@ -377,6 +377,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed68d64_39ae0f34",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-27T23:03:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42b3d00f_3fa81827",
+      "range": {
+        "startLine": 96,
+        "startChar": 45,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d937286_4773d1e4",
@@ -555,6 +579,30 @@
       "side": 1,
       "message": "I changed merge to be called w/ the default value, rather than returning nil as a stand-in, which should help here.\n\nI don\u0027t think associativity is important (e.g. the default merge function is not) because \u0027picking arbitrarially\u0027 is fine.\n\nI agree that all anticipated uses at this point will probably be effectively `max` of status values. The most convoluted \u0027plausible\u0027 example in my mind would be like an `ErrorCount{A int; B int; ...}` struct where the merge value will be the sum of the structs.",
       "parentUuid": "a3c88b97_31418c7d",
+      "range": {
+        "startLine": 140,
+        "startChar": 10,
+        "endLine": 140,
+        "endChar": 27
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afbab87a_5efd71cf",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-27T23:03:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f5c0bd9_14b90f86",
       "range": {
         "startLine": 140,
         "startChar": 10,
