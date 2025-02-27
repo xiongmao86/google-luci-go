@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc15d992_c49e94c4",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-02-27T02:50:41Z",
+      "side": 1,
+      "message": "I see. I agree with the defensive programming. I was just curious. The current patch LGTM. thanks for the explanation.",
+      "parentUuid": "81bf73ef_7746fe2a",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 29
+      },
+      "revId": "f9bd4d1b13105eb8a6bdc02be37b4f2ee60a559f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "126f74c0_2ab0d5e0",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "93c2ec9e_5e0915fd",
+      "range": {
+        "startLine": 284,
+        "startChar": 3,
+        "endLine": 293,
+        "endChar": 123
+      },
+      "revId": "f9bd4d1b13105eb8a6bdc02be37b4f2ee60a559f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6666bca_af8a3d28",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-02-27T02:50:41Z",
+      "side": 1,
+      "message": "sgtm; thanks for exp.",
+      "parentUuid": "1d919e81_f167dfd5",
       "range": {
         "startLine": 284,
         "startChar": 3,
