@@ -17,6 +17,7 @@ package cfg
 import (
 	"crypto/sha256"
 	"fmt"
+	"regexp"
 	"strings"
 
 	"google.golang.org/protobuf/proto"
@@ -55,6 +56,10 @@ type Pool struct {
 	rbeBotsSwarmingPercent int // percent of bots using Swarming scheduler
 	rbeBotsHybridPercent   int // percent of bots using both schedulers
 	rbeBotsRBEPercent      int // percent of bots using RBE scheduler
+
+	// InformationalDimensionRe is a list of regular expressions to match
+	// information dimension keys.
+	InformationalDimensionRe []string
 }
 
 // RBEConfig are RBE-related parameters applied to a bot in a pool.
@@ -140,8 +145,9 @@ func newPoolsConfig(cfg *configpb.PoolsCfg) (map[string]*Pool, error) {
 // newPool processes a single configpb.Pool definition.
 func newPool(pb *configpb.Pool, dplMap map[string]*configpb.TaskTemplateDeployment, graph *inclusionGraph) (*Pool, error) {
 	poolCfg := &Pool{
-		Realm:            pb.Realm,
-		DefaultTaskRealm: pb.DefaultTaskRealm,
+		Realm:                    pb.Realm,
+		DefaultTaskRealm:         pb.DefaultTaskRealm,
+		InformationalDimensionRe: pb.InformationalDimensionRe,
 	}
 
 	if rbeCfg := pb.RbeMigration; rbeCfg != nil {
@@ -183,6 +189,7 @@ func newPool(pb *configpb.Pool, dplMap map[string]*configpb.TaskTemplateDeployme
 		}
 		poolCfg.Deployment = resolved
 	}
+
 	return poolCfg, nil
 }
 
@@ -311,6 +318,18 @@ func validatePoolsCfg(ctx *validation.Context, cfg *configpb.PoolsCfg) {
 		if pb.RbeMigration != nil {
 			ctx.Enter("rbe_migration")
 			validateRBEMigration(ctx, pb.RbeMigration)
+			ctx.Exit()
+		}
+
+		if len(pb.InformationalDimensionRe) > 0 {
+			ctx.Enter("informational_dimension_re")
+			for i, re := range pb.InformationalDimensionRe {
+				ctx.Enter("#%d (%s)", i+1, re)
+				if _, err := regexp.Compile(re); err != nil {
+					ctx.Errorf("invalid regex")
+				}
+				ctx.Exit()
+			}
 			ctx.Exit()
 		}
 
