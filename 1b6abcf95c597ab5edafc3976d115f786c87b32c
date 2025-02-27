@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a921b8bc_9965808c",
+        "filename": "milo/ui/src/authdb/components/lookup_results.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-27T00:29:41Z",
+      "side": 1,
+      "message": "The styles are slightly different but yep i will see what i can do",
+      "parentUuid": "0d315979_90b4ebae",
+      "revId": "1b6abcf95c597ab5edafc3976d115f786c87b32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d92df244_3509226f",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-26T06:41:15Z",
       "side": 1,
       "message": "Maybe in a follow-up CL, the search param should be maintained in the URL so people can link to the principal they looked up.",
+      "revId": "1b6abcf95c597ab5edafc3976d115f786c87b32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0e75d04_68f3c684",
+        "filename": "milo/ui/src/authdb/pages/lookup_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-27T00:29:41Z",
+      "side": 1,
+      "message": "Yup that was on my TODO",
+      "parentUuid": "d92df244_3509226f",
       "revId": "1b6abcf95c597ab5edafc3976d115f786c87b32c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -70,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "489375fc_ca904c1e",
+        "filename": "milo/ui/src/common/constants/view.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-27T00:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d399832e_72e69872",
+      "revId": "1b6abcf95c597ab5edafc3976d115f786c87b32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "914db61f_8577eaf7",
@@ -101,6 +155,24 @@
           ]
         }
       ],
+      "revId": "1b6abcf95c597ab5edafc3976d115f786c87b32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "560921e0_f6ea1259",
+        "filename": "milo/ui/src/common/layouts/constants.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-27T00:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "914db61f_8577eaf7",
       "revId": "1b6abcf95c597ab5edafc3976d115f786c87b32c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
