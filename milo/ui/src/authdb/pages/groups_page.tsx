@@ -19,7 +19,7 @@ import AlertTitle from '@mui/material/AlertTitle';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
-import { createRef, useEffect } from 'react';
+import { createRef, useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -36,6 +36,7 @@ export function GroupsPage() {
   const { ['__luci_ui__-raw-*']: groupName } = useParams();
   const navigate = useNavigate();
   const listRef = createRef<GroupsListElement>();
+  const [currentTab, setCurrentTab] = useState<string>('');
 
   useEffect(() => {
     if (!groupName) {
@@ -52,6 +53,10 @@ export function GroupsPage() {
 
   const refetchGroups = (fresh: boolean) => {
     listRef.current?.refetchList(fresh);
+  };
+
+  const changedTab = (tab: string) => {
+    setCurrentTab(tab);
   };
 
   return (
@@ -106,6 +111,8 @@ export function GroupsPage() {
                 <GroupDetails
                   key={groupName}
                   name={groupName}
+                  currentTab={currentTab}
+                  changedTab={changedTab}
                   refetchList={refetchGroups}
                 />
               </>

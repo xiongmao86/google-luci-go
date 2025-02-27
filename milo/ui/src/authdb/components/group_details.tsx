@@ -30,7 +30,9 @@ import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params
 
 interface GroupDetailsProps {
   name: string;
+  currentTab: string;
   refetchList: (fresh: boolean) => void;
+  changedTab: (tab: string) => void;
 }
 
 const theme = createTheme({
@@ -60,7 +62,12 @@ const theme = createTheme({
   },
 });
 
-export function GroupDetails({ name, refetchList }: GroupDetailsProps) {
+export function GroupDetails({
+  name,
+  refetchList,
+  currentTab,
+  changedTab,
+}: GroupDetailsProps) {
   const [searchParams, setSearchParams] = useSyncedSearchParams();
 
   const ancestorsFlag = useFeatureFlag(AncestorsTabFlag);
@@ -73,6 +80,7 @@ export function GroupDetails({ name, refetchList }: GroupDetailsProps) {
       },
       { replace: true },
     );
+    changedTab(newValue);
   };
 
   const validValues = ['overview', 'permissions', 'listing'];
@@ -80,7 +88,8 @@ export function GroupDetails({ name, refetchList }: GroupDetailsProps) {
     validValues.push('ancestors');
   }
 
-  let value = searchParams.get('tab');
+  // let value = searchParams.get('tab');
+  let value = currentTab;
   if (!value || validValues.indexOf(value) === -1) {
     value = 'overview';
   }
