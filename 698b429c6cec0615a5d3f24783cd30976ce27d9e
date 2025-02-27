@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6076c77e_a34cefb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-27T19:10:41Z",
+      "side": 1,
+      "message": "PTAL\n\nI want to migrate config validation etc to Go, so we can add new config validation at Go side only.\n\nAfter this I\u0027ll also handler migrating to new LUCI Config RPCs.",
+      "revId": "698b429c6cec0615a5d3f24783cd30976ce27d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
