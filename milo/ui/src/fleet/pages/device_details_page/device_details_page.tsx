@@ -16,12 +16,20 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
-import { Box, IconButton, Typography } from '@mui/material';
+import {
+  Alert,
+  AlertTitle,
+  Box,
+  IconButton,
+  Link,
+  Typography,
+} from '@mui/material';
 import Tab from '@mui/material/Tab';
 import { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
+import { genFeedbackUrl } from '@/common/tools/utils';
 import { RunAutorepair } from '@/fleet/components/actions/autorepair/run_autorepair';
 import { LoggedInBoundary } from '@/fleet/components/logged_in_boundary';
 import { FleetHelmet } from '@/fleet/layouts/fleet_helmet';
@@ -104,9 +112,32 @@ export const DeviceDetailsPage = () => {
 
   const navigate = useNavigate();
 
-  // TODO: b/397968435 - Tell the user when a device is not found.
-  if (!id || !selectedTab || !dutId) {
-    return <></>;
+  if (!selectedTab || !dutId) {
+    return (
+      <div className="section" data-testid="list-analyses-table">
+        <Alert severity="error">
+          <AlertTitle>Device not found!</AlertTitle>
+          <p>
+            Oh no! The device <code>{id}</code> you are looking for was not
+            found.
+          </p>
+          <p>
+            If you believe that the device should be there, let us know by
+            submitting your{' '}
+            <Link
+              href={genFeedbackUrl({
+                bugComponent: '1664178',
+                errMsg: `Device not found: ${id}`,
+              })}
+              target="_blank"
+            >
+              feedback
+            </Link>
+            !
+          </p>
+        </Alert>
+      </div>
+    );
   }
 
   return (
