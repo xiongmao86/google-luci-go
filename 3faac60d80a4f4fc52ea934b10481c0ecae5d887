@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ced347_b23da893",
+        "filename": "common/errors/errtag/collect.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-27T22:40:22Z",
+      "side": 1,
+      "message": "Done, but my one hesitation is that now you can end up having multiple Tags with the same description... it\u0027s probably fine?.",
+      "parentUuid": "d00131f8_121abb78",
+      "range": {
+        "startLine": 34,
+        "startChar": 25,
+        "endLine": 34,
+        "endChar": 39
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10ca428d_21708412",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-13T06:13:38Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Spellchecker: \"originaly\" is a possible misspelling of \"originally\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"originaly\" is a possible misspelling of \"originally\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 23,
+        "startChar": 69,
+        "endLine": 23,
+        "endChar": 78
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f8f366_e5e4135e",
+        "filename": "common/errors/errtag/make.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-27T22:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10ca428d_21708412",
       "range": {
         "startLine": 23,
         "startChar": 69,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c3625af_317f4bae",
+        "filename": "common/errors/errtag/make.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-27T22:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8292109c_708504df",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 7
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "990575cb_8a450d60",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-02-13T06:13:38Z",
       "side": 1,
       "message": "why all the fuzz with `*string` then?..\n\nAlso I have a feeling this is a bit of a footgun. E.g. imagine you have your little happy tag in your \"leaf\" codebase, and suddenly a DEPS roll happens and shit starts to panic for no fault of your own.",
+      "range": {
+        "startLine": 30,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 42
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecdee7fd_4b826283",
+        "filename": "common/errors/errtag/make.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-27T22:40:22Z",
+      "side": 1,
+      "message": "Yep, fixed. Will clarify intended usage patterns.",
+      "parentUuid": "990575cb_8a450d60",
       "range": {
         "startLine": 30,
         "startChar": 19,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9f2cf25_edcf9691",
+        "filename": "common/errors/errtag/make.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-27T22:40:22Z",
+      "side": 1,
+      "message": "BFS (left to right) stop on the first find. Clarified.",
+      "parentUuid": "876653bb_7d1da702",
+      "range": {
+        "startLine": 34,
+        "startChar": 52,
+        "endLine": 34,
+        "endChar": 63
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2827fd1_022074fd",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb37ad9a_5bff5c8e",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-27T22:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2827fd1_022074fd",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 14
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f98c488_93721ee9",
@@ -152,6 +296,30 @@
       "writtenOn": "2025-02-13T06:13:38Z",
       "side": 1,
       "message": "should this use check() instead?",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 13
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de80d9cf_360a898b",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-27T22:40:22Z",
+      "side": 1,
+      "message": "Yes - fixed (to Key() now)",
+      "parentUuid": "0f98c488_93721ee9",
       "range": {
         "startLine": 76,
         "startChar": 10,
@@ -187,6 +355,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42b3d00f_3fa81827",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-27T22:40:22Z",
+      "side": 1,
+      "message": "So we need Tag to contain T (not *T) because we don\u0027t want it to be mutable - however T COULD be big. I picked *T for MergeFn to avoid the copy (and there is no immutability in Go 😞).\n\nI feel like, unfortunately, the best we can do for this is to document this better (which I\u0027ve done)",
+      "parentUuid": "2e24af96_7c957de6",
+      "range": {
+        "startLine": 96,
+        "startChar": 45,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d937286_4773d1e4",
         "filename": "common/errors/errtag/tag.go",
         "patchSetId": 10
@@ -198,6 +390,30 @@
       "writtenOn": "2025-02-13T06:13:38Z",
       "side": 1,
       "message": "the public API promised to never use `*T` pointers\nI think it will be fine to copy this stuff.\nOr maybe use new iterators feature if it doesn\u0027t suck very much",
+      "range": {
+        "startLine": 98,
+        "startChar": 41,
+        "endLine": 98,
+        "endChar": 42
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3be87825_61cd2b26",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-27T22:40:22Z",
+      "side": 1,
+      "message": "(iterators unfortunately don\u0027t help :/)",
+      "parentUuid": "4d937286_4773d1e4",
       "range": {
         "startLine": 98,
         "startChar": 41,
@@ -233,6 +449,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c8f52fdc_37410064",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-27T22:40:22Z",
+      "side": 1,
+      "message": "this is gone now.",
+      "parentUuid": "245fa574_10e0e87f",
+      "range": {
+        "startLine": 108,
+        "startChar": 25,
+        "endLine": 108,
+        "endChar": 32
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "75488ee5_61816240",
         "filename": "common/errors/errtag/tag.go",
         "patchSetId": 10
@@ -244,6 +484,30 @@
       "writtenOn": "2025-02-13T06:13:38Z",
       "side": 1,
       "message": "lol, love go",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 2
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9403cf5b_bbec2973",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-27T22:40:22Z",
+      "side": 1,
+      "message": "yeah I know...",
+      "parentUuid": "75488ee5_61816240",
       "range": {
         "startLine": 115,
         "startChar": 1,
@@ -279,6 +543,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f5c0bd9_14b90f86",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-27T22:40:22Z",
+      "side": 1,
+      "message": "I changed merge to be called w/ the default value, rather than returning nil as a stand-in, which should help here.\n\nI don\u0027t think associativity is important (e.g. the default merge function is not) because \u0027picking arbitrarially\u0027 is fine.\n\nI agree that all anticipated uses at this point will probably be effectively `max` of status values. The most convoluted \u0027plausible\u0027 example in my mind would be like an `ErrorCount{A int; B int; ...}` struct where the merge value will be the sum of the structs.",
+      "parentUuid": "a3c88b97_31418c7d",
+      "range": {
+        "startLine": 140,
+        "startChar": 10,
+        "endLine": 140,
+        "endChar": 27
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4cc86a4_e57efb01",
         "filename": "common/errors/errtag/tag.go",
         "patchSetId": 10
@@ -290,6 +578,30 @@
       "writtenOn": "2025-02-13T06:13:38Z",
       "side": 1,
       "message": "funny, when glancing at the code that uses it (before the implementation) I assumed the exact opposite (i.e. \"ValueOK\" is like \"Value\", but non-faliable \u003d\u003d always OK).\n\nMaybe `ValueOK` \u003d\u003e `Value`, `Value` \u003d\u003e `ValueOrDefault`?  I know you don\u0027t like long names... Or just remove ValueOrDefault and always use `(value, found)` and just let callers ignore `found` if they don\u0027t care.",
+      "range": {
+        "startLine": 176,
+        "startChar": 3,
+        "endLine": 176,
+        "endChar": 65
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcc526d4_b224d7d3",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-27T22:40:22Z",
+      "side": 1,
+      "message": "Going to see how bad just `Value(err) (T, bool)` is\n\nedit: something like Value is needed for test assertions, but ValueOrDefault is fine for this purpose and clearer. It will make the later CLs in this stack a bit bigger, but not really by any appreciable amount.",
+      "parentUuid": "a4cc86a4_e57efb01",
       "range": {
         "startLine": 176,
         "startChar": 3,
@@ -313,6 +625,30 @@
       "writtenOn": "2025-02-13T06:13:38Z",
       "side": 1,
       "message": "nit: this is meaningless to public API users\n\njust \"puts the error in a wrapper\" or something",
+      "range": {
+        "startLine": 182,
+        "startChar": 31,
+        "endLine": 182,
+        "endChar": 43
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a8e2a2a_0ffc64db",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-27T22:40:22Z",
+      "side": 1,
+      "message": "This was a leftover doc from when WrappedErr was exported - fixed.",
+      "parentUuid": "5b0ec774_e7169d90",
       "range": {
         "startLine": 182,
         "startChar": 31,
@@ -369,6 +705,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f06cec00_616adb61",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-27T22:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2d8365a_3fefba16",
+      "range": {
+        "startLine": 206,
+        "startChar": 32,
+        "endLine": 206,
+        "endChar": 41
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02c7bd14_95f9be5d",
@@ -382,6 +742,30 @@
       "writtenOn": "2025-02-13T06:13:38Z",
       "side": 1,
       "message": "nit: `inner` and `value` since no one is able to see them anyhow",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 6
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61e9252_f6d3cbc6",
+        "filename": "common/errors/errtag/wrapped.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-27T22:40:22Z",
+      "side": 1,
+      "message": "More leftovers. (fixed)",
+      "parentUuid": "02c7bd14_95f9be5d",
       "range": {
         "startLine": 19,
         "startChar": 1,
@@ -415,6 +799,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba89394_279ded27",
+        "filename": "common/errors/errtag/wrapped.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-27T22:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5333050_21499f23",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c5b8ce6_c90b6e8f",
@@ -428,6 +836,30 @@
       "writtenOn": "2025-02-13T06:13:38Z",
       "side": 1,
       "message": "inner",
+      "range": {
+        "startLine": 27,
+        "startChar": 65,
+        "endLine": 27,
+        "endChar": 75
+      },
+      "revId": "3faac60d80a4f4fc52ea934b10481c0ecae5d887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3b37313_e4232f3a",
+        "filename": "common/errors/errtag/wrapped.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-27T22:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c5b8ce6_c90b6e8f",
       "range": {
         "startLine": 27,
         "startChar": 65,
