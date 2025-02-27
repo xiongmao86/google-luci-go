@@ -16,6 +16,24 @@
       "message": "Oh nice! I hadn\u0027t realized that we basically duplicated this file in https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/hooks/order_by.ts;l\u003d21;bpv\u003d0\n\nAppreciate the code consolidation.",
       "revId": "0c246ce0209d94dcba2a120b49df584baa97487a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d48a36b_a4b85baa",
+        "filename": "milo/ui/src/fleet/components/device_table/order_by.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-27T08:41:45Z",
+      "side": 0,
+      "message": "Thanks, noticed it accidentally ))",
+      "parentUuid": "d6b37c42_0be5554a",
+      "revId": "0c246ce0209d94dcba2a120b49df584baa97487a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
