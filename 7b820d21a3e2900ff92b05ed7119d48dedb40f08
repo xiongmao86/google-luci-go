@@ -22,6 +22,30 @@
       },
       "revId": "7b820d21a3e2900ff92b05ed7119d48dedb40f08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eeeb8f8_db1f7576",
+        "filename": "swarming/server/botapi/claim.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-27T00:07:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e720e12_571ab67d",
+      "range": {
+        "startLine": 49,
+        "startChar": 34,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "7b820d21a3e2900ff92b05ed7119d48dedb40f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
