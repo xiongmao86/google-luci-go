@@ -52,6 +52,9 @@ message SettingsCfg {
   // When changing or removing auth_db_gs_path, files at the old location are
   // not automatically cleaned up.
   string auth_db_gs_path = 2;
+
+  // Whether exporting to BQ is enabled.
+  bool enable_bq_export = 3;
 }
 
 // Configuration of groups imported from external sources.
