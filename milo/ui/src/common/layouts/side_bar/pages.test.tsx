@@ -58,7 +58,7 @@ describe('generateSidebarSections', () => {
     ]);
   });
 
-  it('should generate groups link when googler is logged in', () => {
+  it('should generate groups and lookup link when googler is logged in', () => {
     const sidebarItems = generateSidebarSections(
       undefined,
       undefined,
@@ -79,9 +79,14 @@ describe('generateSidebarSections', () => {
         title: `Admin`,
         pages: [
           {
-            page: UiPage.AuthService,
+            page: UiPage.AuthServiceGroups,
             url: '/ui/auth/groups',
             icon: <GroupsIcon />,
+          },
+          {
+            page: UiPage.AuthServiceLookup,
+            url: '/ui/auth/lookup',
+            icon: <SearchIcon />,
           },
         ],
       },

@@ -34,10 +34,6 @@ import {
   AuthGroup,
 } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
 
-import { GroupLink } from './group_link';
-
-import './groups.css';
-
 // For each long path in the list, kick out the middle and replace it with ''.
 const shortenInclusionPaths = (paths: string[]) => {
   const out: string[] = [];
@@ -218,13 +214,13 @@ export function GroupLookup({ name }: GroupLookupProps) {
               </TableCell>
             </TableRow>
             <TableRow>
-              <TableCell sx={{ pt: 0, pb: '16px' }}>
+              <TableCell sx={{ pt: 0 }}>
                 {directIncluders.length > 0 ? (
                   <ul>
                     {directIncluders.map((group) => {
                       return (
                         <li key={group.name}>
-                          <GroupLink name={group.name} />
+                          <Typography variant="body2">{group.name}</Typography>
                         </li>
                       );
                     })}
@@ -251,7 +247,7 @@ export function GroupLookup({ name }: GroupLookupProps) {
                     {indirectIncluders.map((group) => {
                       return (
                         <li key={group.name}>
-                          <GroupLink name={group.name} />
+                          <Typography variant="body2">{group.name}</Typography>
                         </li>
                       );
                     })}
