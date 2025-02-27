@@ -31,7 +31,12 @@ describe('<GroupDetails />', () => {
     render(
       <FakeContextProvider>
         <List>
-          <GroupDetails name="123" refetchList={() => {}} />
+          <GroupDetails
+            name="123"
+            refetchList={() => {}}
+            changeTab={() => {}}
+            currentTab="overview"
+          />
         </List>
       </FakeContextProvider>,
     );

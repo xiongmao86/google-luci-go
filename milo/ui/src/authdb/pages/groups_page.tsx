@@ -19,7 +19,7 @@ import AlertTitle from '@mui/material/AlertTitle';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
-import { createRef, useEffect } from 'react';
+import { createRef, useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -31,11 +31,16 @@ import { useDeclarePageId } from '@/common/components/page_meta';
 import { UiPage } from '@/common/constants/view';
 import { getURLPathFromAuthGroup } from '@/common/tools/url_utils';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
+import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 
 export function GroupsPage() {
   const { ['__luci_ui__-raw-*']: groupName } = useParams();
   const navigate = useNavigate();
   const listRef = createRef<GroupsListElement>();
+  const [searchParams, setSearchParams] = useSyncedSearchParams();
+  const [currentTab, setCurrentTab] = useState<string>(
+    searchParams.get('tab') || 'overview',
+  );
 
   useEffect(() => {
     if (!groupName) {
@@ -52,6 +57,17 @@ export function GroupsPage() {
 
   const refetchGroups = (fresh: boolean) => {
     listRef.current?.refetchList(fresh);
+  };
+
+  const changeTab = (tab: string) => {
+    setSearchParams(
+      (params) => {
+        params.set('tab', tab);
+        return params;
+      },
+      { replace: true },
+    );
+    setCurrentTab(tab);
   };
 
   return (
@@ -106,6 +122,8 @@ export function GroupsPage() {
                 <GroupDetails
                   key={groupName}
                   name={groupName}
+                  currentTab={currentTab}
+                  changeTab={changeTab}
                   refetchList={refetchGroups}
                 />
               </>

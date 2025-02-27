@@ -26,11 +26,11 @@ import { GroupLookup } from '@/authdb/components/group_lookup';
 import { GroupPermissions } from '@/authdb/components/group_permissions';
 import { AncestorsTabFlag } from '@/authdb/hooks/feature_flags';
 import { useFeatureFlag } from '@/common/feature_flags';
-import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
-
 interface GroupDetailsProps {
   name: string;
+  currentTab: string;
   refetchList: (fresh: boolean) => void;
+  changeTab: (tab: string) => void;
 }
 
 const theme = createTheme({
@@ -60,19 +60,16 @@ const theme = createTheme({
   },
 });
 
-export function GroupDetails({ name, refetchList }: GroupDetailsProps) {
-  const [searchParams, setSearchParams] = useSyncedSearchParams();
-
+export function GroupDetails({
+  name,
+  refetchList,
+  currentTab,
+  changeTab,
+}: GroupDetailsProps) {
   const ancestorsFlag = useFeatureFlag(AncestorsTabFlag);
 
   const handleTabChange = (newValue: string) => {
-    setSearchParams(
-      (params) => {
-        params.set('tab', newValue);
-        return params;
-      },
-      { replace: true },
-    );
+    changeTab(newValue);
   };
 
   const validValues = ['overview', 'permissions', 'listing'];
@@ -80,9 +77,8 @@ export function GroupDetails({ name, refetchList }: GroupDetailsProps) {
     validValues.push('ancestors');
   }
 
-  let value = searchParams.get('tab');
-  if (!value || validValues.indexOf(value) === -1) {
-    value = 'overview';
+  if (!currentTab || validValues.indexOf(currentTab) === -1) {
+    // handleTabChange('overview');
   }
 
   function a11yProps(value: string) {
@@ -96,7 +92,7 @@ export function GroupDetails({ name, refetchList }: GroupDetailsProps) {
   return (
     <>
       <ThemeProvider theme={theme}>
-        <TabContext value={value}>
+        <TabContext value={currentTab || 'overview'}>
           <Box sx={{ width: '100%' }}>
             <Typography variant="h4" sx={{ pl: 2, pb: 0.5, pt: 2 }}>
               {name}
