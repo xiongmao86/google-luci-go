@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9fed121_4db0610a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-27T02:10:12Z",
+      "side": 1,
+      "message": "You will also need to add an OWNER of the common Milo files.",
+      "revId": "51583be3e13145e6ffc98e6f2e1acc966d07239f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "783b7899_2853c29e",
+        "filename": "milo/ui/src/authdb/pages/lookup_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-27T02:10:12Z",
+      "side": 1,
+      "message": "Should be `Principal lookup` to be consistent with the menu.",
+      "revId": "51583be3e13145e6ffc98e6f2e1acc966d07239f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

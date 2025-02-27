@@ -175,6 +175,24 @@
       "parentUuid": "914db61f_8577eaf7",
       "revId": "1b6abcf95c597ab5edafc3976d115f786c87b32c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8146f37f_f972e5bc",
+        "filename": "milo/ui/src/common/layouts/constants.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-27T02:10:12Z",
+      "side": 1,
+      "message": "Explanation on the page still missing.",
+      "parentUuid": "560921e0_f6ea1259",
+      "revId": "1b6abcf95c597ab5edafc3976d115f786c87b32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
