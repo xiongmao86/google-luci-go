@@ -16,6 +16,24 @@
       "message": "nits: testID is not used inside this function anymore.",
       "revId": "6d4a2ff3c144d39202b756430356255a4328513f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59fe3bfc_998a857c",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-02-27T02:52:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "447ab376_244bb697",
+      "revId": "6d4a2ff3c144d39202b756430356255a4328513f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
