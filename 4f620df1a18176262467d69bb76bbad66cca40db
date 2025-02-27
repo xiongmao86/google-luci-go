@@ -50,6 +50,24 @@
       "message": "Can we put this behind a flag until it\u0027s had some polish?",
       "revId": "4f620df1a18176262467d69bb76bbad66cca40db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a01f861_c921d97b",
+        "filename": "milo/ui/src/common/layouts/side_bar/pages.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-02-27T05:26:10Z",
+      "side": 1,
+      "message": "I\u0027m going to route to labs/auth/lookup instead \u0026 then add to sidebar later (like how groups page was done)",
+      "parentUuid": "2a0a37ff_956a7b54",
+      "revId": "4f620df1a18176262467d69bb76bbad66cca40db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
