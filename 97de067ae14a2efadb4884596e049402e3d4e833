@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b753eb_77de80e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-27T16:10:19Z",
+      "side": 1,
+      "message": "Nice, thank you! I appreciate the playful tone and the encouragement for users to file feedback 😄",
+      "revId": "97de067ae14a2efadb4884596e049402e3d4e833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd67165c_9410f639",
