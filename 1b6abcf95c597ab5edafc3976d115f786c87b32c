@@ -211,6 +211,24 @@
       "parentUuid": "8146f37f_f972e5bc",
       "revId": "1b6abcf95c597ab5edafc3976d115f786c87b32c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96401da6_14a35492",
+        "filename": "milo/ui/src/common/layouts/constants.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2025-02-27T03:54:02Z",
+      "side": 1,
+      "message": "Sorry for the drive-by. I think \u0027Principal\u0027 isn\u0027t going to be a word that most of our users understand.\n\nCan I suggest something like \"Lookup user\" or even just \"Users\"?\n\nI know this page supports more than just users but I do think that is the main use case.",
+      "parentUuid": "0c5fc30f_e27cac62",
+      "revId": "1b6abcf95c597ab5edafc3976d115f786c87b32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
