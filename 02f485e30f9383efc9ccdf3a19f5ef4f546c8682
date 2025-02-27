@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "02f485e30f9383efc9ccdf3a19f5ef4f546c8682",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dbb2a82_db52ac7a",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-27T23:50:03Z",
+      "side": 1,
+      "message": "nit: move it before private fields",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 25
+      },
+      "revId": "02f485e30f9383efc9ccdf3a19f5ef4f546c8682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "658c6ee3_ea0546cb",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-27T23:50:03Z",
+      "side": 1,
+      "message": "`*regexp.Regexp`\n\nno need to reparse this regexpes all the time",
+      "range": {
+        "startLine": 62,
+        "startChar": 28,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "02f485e30f9383efc9ccdf3a19f5ef4f546c8682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
