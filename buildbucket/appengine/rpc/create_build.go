@@ -42,6 +42,7 @@ import (
 	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/auth"
+	swarmValidate "go.chromium.org/luci/swarming/server/validate"
 
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildid"
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
@@ -284,14 +285,18 @@ func validateCaches(caches []*pb.CacheEntry) error {
 	return nil
 }
 
-// validateDimensions validates the task dimension.
-func validateDimension(dim *pb.RequestedDimension) error {
+// validateDimension validates the task dimension.
+func validateDimension(dim *pb.RequestedDimension, allowEmptyValue bool) error {
 	var err error
 	switch {
 	case teeErr(validateExpirationDuration(dim.GetExpiration()), &err) != nil:
 		return errors.Annotate(err, "expiration").Err()
-	case dim.GetKey() == "":
-		return errors.Reason("key must be specified").Err()
+	case teeErr(swarmValidate.DimensionKey(dim.GetKey()), &err) != nil:
+		return err
+	case allowEmptyValue && dim.GetValue() == "":
+		return nil
+	case teeErr(swarmValidate.DimensionValue(dim.GetValue()), &err) != nil:
+		return err
 	default:
 		return nil
 	}
@@ -300,7 +305,7 @@ func validateDimension(dim *pb.RequestedDimension) error {
 // validateDimensions validates the task dimensions.
 func validateDimensions(dims []*pb.RequestedDimension) error {
 	for i, dim := range dims {
-		switch err := validateDimension(dim); {
+		switch err := validateDimension(dim, false); {
 		case err != nil:
 			return errors.Annotate(err, "[%d]", i).Err()
 		case dim.Value == "":

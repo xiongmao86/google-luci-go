@@ -33,6 +33,7 @@ import (
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/bqlog"
+	swarmValidate "go.chromium.org/luci/swarming/server/validate"
 
 	"go.chromium.org/luci/buildbucket"
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
@@ -165,10 +166,10 @@ func validateTags(tags []*pb.StringPair, m tagValidationMode) error {
 		k = tag.Key
 		v = tag.Value
 		if strings.Contains(k, ":") {
-			return errors.Reason(`tag key "%s" cannot have a colon`, k).Err()
+			return errors.Reason(`tag key %q cannot have a colon`, k).Err()
 		}
 		if m == TagAppend && buildbucket.DisallowedAppendTagKeys.Has(k) {
-			return errors.Reason(`tag key "%s" cannot be added to an existing build`, k).Err()
+			return errors.Reason(`tag key %q cannot be added to an existing build`, k).Err()
 		}
 		if k == "buildset" {
 			if err := validateBuildSet(v); err != nil {
@@ -184,6 +185,12 @@ func validateTags(tags []*pb.StringPair, m tagValidationMode) error {
 		}
 		if reservedKeys.Has(k) {
 			return errors.Reason(`tag "%s" is reserved`, k).Err()
+		}
+		if err := swarmValidate.TagKey(k); err != nil {
+			return err
+		}
+		if err := swarmValidate.TagValue(v); err != nil {
+			return err
 		}
 	}
 	return nil
