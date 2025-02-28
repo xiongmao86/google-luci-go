@@ -26,9 +26,9 @@ import {
  * and serves cached data from previous ListDevices queries while loading
  *
  * @param deviceId - the id of the device to query
- * @returns the `Device` or `undefined` if the query is loading and no device is present in the cache
+ * @returns the `Device` or `undefined` if the query is loading and no device is present in the cache or `null` if device not found
  */
-export const useDeviceData = (deviceId: string): Device | undefined => {
+export const useDeviceData = (deviceId: string): Device | undefined | null => {
   const queryClient = useQueryClient();
   const listDevicesQueryKey = useListDevicesQueryKey();
 
@@ -42,7 +42,9 @@ export const useDeviceData = (deviceId: string): Device | undefined => {
   });
   const devicesQuery = useDevices(request);
 
-  if (devicesQuery.data) return devicesQuery.data.devices[0];
+  if (devicesQuery.data) {
+    return devicesQuery.data.devices[0] ?? null;
+  }
 
   for (const query of queriesData) {
     if (!query[1]) continue;
