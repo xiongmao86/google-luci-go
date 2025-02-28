@@ -16,6 +16,23 @@
       "message": "https://17773-da4e5e0-tainted-heidichan-collapsible-dot-luci-milo-dev.appspot.com \n\nthis was a satisfying refactor",
       "revId": "f3355d95561d19c368f34cf696c5015756c6a8d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f436fde_2c211097",
+        "filename": "milo/ui/src/authdb/components/collapsible_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-28T06:20:11Z",
+      "side": 1,
+      "message": "You could do this check much earlier on - if it\u0027s empty, there\u0027s no need to have expansion.\n\nAn early return when the list is empty will simplify the conditional rendering.",
+      "revId": "f3355d95561d19c368f34cf696c5015756c6a8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
