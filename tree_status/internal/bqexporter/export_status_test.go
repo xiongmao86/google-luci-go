@@ -17,6 +17,7 @@ package bqexporter
 import (
 	"testing"
 	"time"
+	"fmt"
 
 	"google.golang.org/protobuf/types/known/timestamppb"
 
@@ -33,6 +34,7 @@ import (
 func TestExportStatus(t *testing.T) {
 	ftt.Run(`Export status`, t, func(t *ftt.Test) {
 		ctx := testutil.SpannerTestContext(t)
+		ctx, _ = tsmon.WithDummyInMemory(ctx)
 		client := NewFakeClient()
 		// This should not be exported, because it's earlier than the one in BQ.
 		status.NewStatusBuilder().WithCreateTime(time.Unix(90, 0).UTC()).CreateInDB(ctx)
@@ -44,7 +46,7 @@ func TestExportStatus(t *testing.T) {
 		status.NewStatusBuilder().WithCreateTime(time.Unix(400, 0).UTC()).WithClosingBuilderName("projects/chromium-m100/buckets/ci/builders/Linux 123").WithGeneralStatus(v1.GeneralState_CLOSED).WithCreateUser("").CreateInDB(ctx)
 		err := export(ctx, client)
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, client.Insertions, should.Match([]*bqpb.StatusRow{
+		assert.Loosely(t, client.Insertions, should.Resemble([]*bqpb.StatusRow{
 			{
 				TreeName:   "chromium",
 				Status:     "open",
@@ -78,5 +80,7 @@ func TestExportStatus(t *testing.T) {
 				},
 			},
 		}))
+		fmt.Println(luciTreeStatus)
+		assert.Loosely(t, luciTreeStatus.Get(ctx, "open", "chromium"), should.Equal(1))
 	})
 }
