@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3c714040_3f1f6de7",
+        "filename": "cipd/client/cipd/proxyserver/cas_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-28T22:50:56Z",
+      "side": 1,
+      "message": "I don\u0027t care 🤓 A binary signal \"something broke\" is good enough, considering this code unlikely to be changing often.",
+      "parentUuid": "f93500ca_53089286",
+      "revId": "9a3b1cbc661a9b4edb0827bdf17a1b5642809dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "35d33e9a_70426475",
         "filename": "cipd/client/cipd/proxyserver/interceptors.go",
         "patchSetId": 10
@@ -31,6 +49,30 @@
       "writtenOn": "2025-02-28T21:27:43Z",
       "side": 1,
       "message": "👍",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "9a3b1cbc661a9b4edb0827bdf17a1b5642809dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb931815_c79b947c",
+        "filename": "cipd/client/cipd/proxyserver/interceptors.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-28T22:50:56Z",
+      "side": 1,
+      "message": "Plot twist is that pRPC server doesn\u0027t actually send this error message to the client 😄 (as I\u0027ve rediscovered)",
+      "parentUuid": "35d33e9a_70426475",
       "range": {
         "startLine": 28,
         "startChar": 18,
@@ -71,6 +113,24 @@
       "writtenOn": "2025-02-28T21:27:43Z",
       "side": 1,
       "message": "this will generate slightly silly errors:\n\n```\nCIPD proxy: RPCName: denied: denied by the policy\n```\n\nbut I can\u0027t think of something really better that\u0027s not just a synonym... (e.g. \"not allowed by policy\")",
+      "revId": "9a3b1cbc661a9b4edb0827bdf17a1b5642809dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cfc5ce1_3291614a",
+        "filename": "cipd/client/cipd/proxyserver/repo.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-28T22:50:56Z",
+      "side": 1,
+      "message": "Replaced.",
+      "parentUuid": "1f0a1000_c9964652",
       "revId": "9a3b1cbc661a9b4edb0827bdf17a1b5642809dca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
