@@ -448,6 +448,63 @@ func TestQueryTestResults(t *testing.T) {
 			})
 		})
 
+		t.Run(`TestVariantIdentifier in the mask`, func(t *ftt.Test) {
+			testutil.MustApply(ctx, t, insert.Invocation("inv0", pb.Invocation_ACTIVE, nil))
+
+			v1 := pbutil.Variant("k", "1")
+			testutil.MustApply(ctx, t, testutil.CombineMutations(
+				insert.TestResults(t, "inv0", "://infra/junit_tests!junit:org.chromium.go.luci:ValidationTests#FooBar", v1, pb.TestStatus_PASS, pb.TestStatus_FAIL),
+				insert.TestResults(t, "inv1", "://infra/junit_tests!junit:org.chromium.go.luci:ValidationTests#FooBar", v1, pb.TestStatus_PASS),
+			)...)
+
+			q.InvocationIDs = invocations.NewIDSet("inv0", "inv1")
+
+			expectedTVID := &pb.TestVariantIdentifier{
+				ModuleName:        "//infra/junit_tests",
+				ModuleScheme:      "junit",
+				ModuleVariant:     v1,
+				ModuleVariantHash: pbutil.VariantHash(v1),
+				CoarseName:        "org.chromium.go.luci",
+				FineName:          "ValidationTests",
+				CaseName:          "FooBar",
+			}
+
+			t.Run(`Present`, func(t *ftt.Test) {
+				q.Mask = mask.MustFromReadMask(&pb.TestResult{}, "name", "test_variant_identifier")
+				results, _ := mustFetch(q)
+				for _, r := range results {
+					assert.Loosely(t, r.TestVariantIdentifier, should.Match(expectedTVID))
+					assert.Loosely(t, r.TestId, should.BeEmpty)
+					assert.Loosely(t, r.Variant, should.BeNil)
+					assert.Loosely(t, r.VariantHash, should.BeEmpty)
+				}
+			})
+			t.Run(`Partially Present`, func(t *ftt.Test) {
+				q.Mask = mask.MustFromReadMask(&pb.TestResult{}, "name", "test_variant_identifier.fine_name", "test_variant_identifier.case_name")
+				results, _ := mustFetch(q)
+				for _, r := range results {
+					assert.Loosely(t, r.TestVariantIdentifier, should.Match(&pb.TestVariantIdentifier{
+						FineName: "ValidationTests",
+						CaseName: "FooBar",
+					}))
+					assert.Loosely(t, r.TestId, should.BeEmpty)
+					assert.Loosely(t, r.Variant, should.BeNil)
+					assert.Loosely(t, r.VariantHash, should.BeEmpty)
+				}
+			})
+
+			t.Run(`Not present`, func(t *ftt.Test) {
+				q.Mask = mask.MustFromReadMask(&pb.TestResult{}, "name")
+				results, _ := mustFetch(q)
+				for _, r := range results {
+					assert.Loosely(t, r.TestVariantIdentifier, should.BeNil)
+					assert.Loosely(t, r.TestId, should.BeEmpty)
+					assert.Loosely(t, r.Variant, should.BeNil)
+					assert.Loosely(t, r.VariantHash, should.BeEmpty)
+				}
+			})
+		})
+
 		t.Run(`Empty list of invocations`, func(t *ftt.Test) {
 			q.InvocationIDs = invocations.NewIDSet()
 			actual, _ := mustFetch(q)
