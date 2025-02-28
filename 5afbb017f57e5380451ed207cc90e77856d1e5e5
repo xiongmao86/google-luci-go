@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a07e85_150cd385",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-28T21:00:35Z",
+      "side": 1,
+      "message": "I\u0027m actually on the fence about this import...\n\nI should probably move those validations to somewhere else, e.g. `swarming/common` or something",
+      "revId": "5afbb017f57e5380451ed207cc90e77856d1e5e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
