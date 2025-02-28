@@ -28,6 +28,7 @@ import (
 	bbutil "go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/common"
@@ -46,7 +47,6 @@ const (
 // OnTryjobsUpdated implements Handler interface.
 func (impl *Impl) OnTryjobsUpdated(ctx context.Context, rs *state.RunState, tryjobs common.TryjobIDs) (*Result, error) {
 	if hasExecuteTryjobLongOp(rs) {
-		// Process this event after the current tryjob executor finishes running.
 		return &Result{State: rs, PreserveEvents: true}, nil
 	}
 	tryjobs.Dedupe()
@@ -63,6 +63,10 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 		// just simply update the execution state to the latest.
 		if err := loadAndUpdateExecutionState(ctx, rs); err != nil {
 			return nil, err
+		}
+		if shouldCreditRunQuota(rs) {
+			logging.Infof(ctx, "onCompletedExecuteTryjobs: all critical tryjobs are finalized; enqueuing a long-op to credit the run quota.")
+			enqueueCreditRunQuotaTask(ctx, rs)
 		}
 		return &Result{State: rs}, nil
 	}

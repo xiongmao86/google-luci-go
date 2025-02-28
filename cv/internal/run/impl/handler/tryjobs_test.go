@@ -755,3 +755,102 @@ func TestComposeLaunchFailureReason(t *testing.T) {
 		})
 	})
 }
+
+func TestShouldCreditRunQuotaOnTryjobsUpdated(t *testing.T) {
+	t.Parallel()
+
+	ftt.Run("shouldCreditRunQuota on TryjobsUpdated", t, func(t *ftt.Test) {
+		ct := cvtesting.Test{}
+		ctx := ct.SetUp(t)
+		execState := &tryjob.ExecutionState{
+			Requirement: &tryjob.Requirement{},
+		}
+		rs := &state.RunState{
+			Run: run.Run{
+				ID:     "chromium/1111111111111-1-deadbeef",
+				Status: run.Status_FAILED,
+				Mode:   run.DryRun,
+				Tryjobs: &run.Tryjobs{
+					State: execState,
+				},
+			},
+		}
+
+		addExecution := func(isCritical bool, tid common.TryjobID, status tryjob.Status) {
+			execState.GetRequirement().Definitions = append(
+				execState.GetRequirement().Definitions,
+				&tryjob.Definition{Critical: isCritical},
+			)
+			execState.Executions = append(
+				execState.Executions,
+				&tryjob.ExecutionState_Execution{
+					Attempts: []*tryjob.ExecutionState_Execution_Attempt{
+						{
+							TryjobId: int64(tid),
+							Status:   status,
+						},
+					},
+				},
+			)
+
+			err := datastore.Put(ctx, &tryjob.Tryjob{ID: tid, Status: status})
+			assert.That(t, err, should.ErrLike(nil))
+		}
+		addNonCritical := func(tid common.TryjobID, status tryjob.Status) {
+			addExecution(false, tid, status)
+		}
+		addCritical := func(tid common.TryjobID, status tryjob.Status) {
+			addExecution(true, tid, status)
+		}
+
+		t.Run("Run is ended", func(t *ftt.Test) {
+			rs.Status = run.Status_FAILED
+
+			t.Run("all critical tryjobs are done", func(t *ftt.Test) {
+				addNonCritical(1, tryjob.Status_PENDING)
+				addNonCritical(2, tryjob.Status_ENDED)
+				addCritical(3, tryjob.Status_ENDED)
+				addCritical(4, tryjob.Status_ENDED)
+
+				yes := shouldCreditRunQuota(rs)
+				assert.That(t, yes, should.BeTrue) // yes
+			})
+
+			t.Run("some critical tryjobs are not done", func(t *ftt.Test) {
+				addNonCritical(1, tryjob.Status_PENDING)
+				addNonCritical(2, tryjob.Status_ENDED)
+				addCritical(3, tryjob.Status_TRIGGERED)
+				addCritical(4, tryjob.Status_ENDED)
+
+				yes := shouldCreditRunQuota(rs)
+				assert.That(t, yes, should.BeFalse) // no
+			})
+		})
+
+		t.Run("Run is not ended", func(t *ftt.Test) {
+			rs.Status = run.Status_RUNNING
+
+			t.Run("all critical tryjobs are done in the execution state", func(t *ftt.Test) {
+				addNonCritical(1, tryjob.Status_PENDING)
+				addNonCritical(2, tryjob.Status_ENDED)
+				addCritical(3, tryjob.Status_ENDED)
+				addCritical(4, tryjob.Status_ENDED)
+
+				// Then, PostAction should credit the quota, and
+				// OnTryjobsUpdated should not.
+				yes := shouldCreditRunQuota(rs)
+				assert.That(t, yes, should.BeFalse) // no
+			})
+
+			t.Run("some critical tryjobs are not done in the execution state", func(t *ftt.Test) {
+				addNonCritical(1, tryjob.Status_PENDING)
+				addNonCritical(2, tryjob.Status_ENDED)
+				addCritical(3, tryjob.Status_TRIGGERED)
+				addCritical(4, tryjob.Status_ENDED)
+
+				yes := shouldCreditRunQuota(rs)
+				assert.That(t, yes, should.BeFalse) // no
+			})
+		})
+	})
+}
