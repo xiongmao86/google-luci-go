@@ -103,7 +103,7 @@ func TestBqTableCache(t *testing.T) {
 			tm.mdErr = &googleapi.Error{Code: http.StatusNotFound}
 			err := sa.EnsureTable(ctx, tm, table)
 			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, tm.createMD.Schema, should.Resemble(rowSchema))
+			assert.Loosely(t, tm.createMD.Schema, should.Match(rowSchema))
 		})
 
 		t.Run(`Table is missing fields`, func(t *ftt.Test) {
@@ -116,23 +116,56 @@ func TestBqTableCache(t *testing.T) {
 					Schema: bigquery.Schema{{Name: "legacy"}},
 				},
 			}
-			err := sa.EnsureTable(ctx, tm, table)
-			assert.Loosely(t, err, should.BeNil)
+			t.Run(`Ordering not enforced`, func(t *ftt.Test) {
+				err := sa.EnsureTable(ctx, tm, table)
+				assert.Loosely(t, err, should.BeNil)
 
-			assert.Loosely(t, tm.updateMD, should.NotBeNil) // The table was updated.
-			assert.Loosely(t, len(tm.updateMD.Schema), should.BeGreaterThan(3))
-			assert.Loosely(t, tm.updateMD.Schema[0].Name, should.Equal("legacy"))
-			assert.Loosely(t, tm.updateMD.Schema[1].Name, should.Equal("exported"))
-			assert.Loosely(t, tm.updateMD.Schema[1].Schema[0].Name, should.Equal("legacy"))
-			assert.Loosely(t, tm.updateMD.Schema[1].Schema[1].Name, should.Equal("id")) // new field
-			assert.Loosely(t, tm.updateMD.Schema[1].Schema[1].Required, should.BeFalse) // relaxed
+				assert.Loosely(t, tm.updateMD, should.NotBeNil) // The table was updated.
+				assert.Loosely(t, len(tm.updateMD.Schema), should.BeGreaterThan(3))
+				assert.Loosely(t, tm.updateMD.Schema[0].Name, should.Equal("legacy"))
+				assert.Loosely(t, tm.updateMD.Schema[1].Name, should.Equal("exported"))
+				assert.Loosely(t, tm.updateMD.Schema[1].Schema[0].Name, should.Equal("legacy"))
+				assert.Loosely(t, tm.updateMD.Schema[1].Schema[1].Name, should.Equal("id")) // new field
+				assert.Loosely(t, tm.updateMD.Schema[1].Schema[1].Required, should.BeFalse) // relaxed
+			})
+			t.Run(`Ordering enforced`, func(t *ftt.Test) {
+				err := sa.EnsureTable(ctx, tm, table, ApplyColumnOrder())
+				assert.Loosely(t, err, should.BeNil)
+
+				assert.Loosely(t, tm.updateMD, should.NotBeNil) // The table was updated.
+				assert.Loosely(t, len(tm.updateMD.Schema), should.BeGreaterThan(3))
+				assert.Loosely(t, tm.updateMD.Schema[0].Name, should.Equal("exported"))
+				assert.Loosely(t, tm.updateMD.Schema[0].Schema[0].Name, should.Equal("id")) // new field
+				assert.Loosely(t, tm.updateMD.Schema[0].Schema[0].Required, should.BeFalse) // relaxed
+				assert.Loosely(t, tm.updateMD.Schema[0].Schema[1].Name, should.Equal("legacy"))
+				assert.Loosely(t, tm.updateMD.Schema[1].Name, should.Equal("tags"))         // new field
+				assert.Loosely(t, tm.updateMD.Schema[2].Name, should.Equal("created_time")) // new field
+				assert.Loosely(t, tm.updateMD.Schema[3].Name, should.Equal("legacy"))
+			})
 		})
 
 		t.Run(`Table is up to date`, func(t *ftt.Test) {
-			tm.md.Schema = rowSchema
-			err := sa.EnsureTable(ctx, tm, table)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, tm.updateMD, should.BeNil) // we did not try to update it
+			// Include a column in the table which does not exist in the desired schema,
+			// for good measure.
+			tableSchema := bigquery.Schema{
+				{
+					Name: "legacy",
+				},
+			}
+			tm.md.Schema = append(tableSchema, rowSchema...)
+
+			t.Run(`Ordering not enforced`, func(t *ftt.Test) {
+				err := sa.EnsureTable(ctx, tm, table)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, tm.updateMD, should.BeNil) // we did not try to update it
+			})
+			t.Run(`Ordering enforced`, func(t *ftt.Test) {
+				// Note attempts are made to update the column order only when a new
+				// column is added.
+				err := sa.EnsureTable(ctx, tm, table, ApplyColumnOrder())
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, tm.updateMD, should.BeNil) // we did not try to update it
+			})
 		})
 
 		t.Run(`Invalid attempt to convert regular table into view`, func(t *ftt.Test) {
