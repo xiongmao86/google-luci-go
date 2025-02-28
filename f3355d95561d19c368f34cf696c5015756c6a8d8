@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82cd472a_3c78fba5",
+        "filename": "milo/ui/src/authdb/components/collapsible_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-28T06:23:20Z",
+      "side": 1,
+      "message": "nit: rename to `renderAsGroupLinks`?",
+      "revId": "f3355d95561d19c368f34cf696c5015756c6a8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f436fde_2c211097",
         "filename": "milo/ui/src/authdb/components/collapsible_list.tsx",
         "patchSetId": 2
