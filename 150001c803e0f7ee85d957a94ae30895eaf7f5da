@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ad0119b_644ca417",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-28T09:54:37Z",
+      "side": 1,
+      "message": "Totally agree, basically all of them. Done!",
+      "parentUuid": "210404dc_129f5266",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "150001c803e0f7ee85d957a94ae30895eaf7f5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7fa9e65_366f55e4",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-28T09:16:32Z",
       "side": 1,
       "message": "I dont think type should be a base dimension now that we are using ufs data.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "150001c803e0f7ee85d957a94ae30895eaf7f5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa67f7eb_1fe58f9c",
+        "filename": "milo/ui/src/fleet/components/device_table/dimensions.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-28T09:54:37Z",
+      "side": 1,
+      "message": "It is not in the COMMON_COLUMNS, and we can leave it here as we discussed.",
+      "parentUuid": "d7fa9e65_366f55e4",
       "range": {
         "startLine": 94,
         "startChar": 0,
