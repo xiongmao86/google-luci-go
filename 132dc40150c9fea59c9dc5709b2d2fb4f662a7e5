@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10dd1dbc_f7220505",
+        "filename": "resultdb/internal/exonerations/exoneration.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-02-28T03:35:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39054a59_295015c6",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 14
+      },
+      "revId": "132dc40150c9fea59c9dc5709b2d2fb4f662a7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7bd0da8_7bd75477",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-02-28T03:13:05Z",
       "side": 1,
       "message": "We the varianthash is populated here, not at where we create `expected`?",
+      "revId": "132dc40150c9fea59c9dc5709b2d2fb4f662a7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e9d5da_a553fd7b",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_exonerations_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-02-28T03:35:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7bd0da8_7bd75477",
       "revId": "132dc40150c9fea59c9dc5709b2d2fb4f662a7e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
