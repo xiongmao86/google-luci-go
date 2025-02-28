@@ -62,6 +62,54 @@
       },
       "revId": "02f485e30f9383efc9ccdf3a19f5ef4f546c8682",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df3605f7_f97f06bd",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-28T00:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dbb2a82_db52ac7a",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 25
+      },
+      "revId": "02f485e30f9383efc9ccdf3a19f5ef4f546c8682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3868e9c_a06c8ec8",
+        "filename": "swarming/server/cfg/pools.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-28T00:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "658c6ee3_ea0546cb",
+      "range": {
+        "startLine": 62,
+        "startChar": 28,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "02f485e30f9383efc9ccdf3a19f5ef4f546c8682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
