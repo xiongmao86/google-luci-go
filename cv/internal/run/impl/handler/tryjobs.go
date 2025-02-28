@@ -28,6 +28,7 @@ import (
 	bbutil "go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/common"
@@ -43,10 +44,39 @@ const (
 	maxTryjobExecutorDuration = 8 * time.Minute
 )
 
+// shouldCreditRunQuotaOnTryjobsUpdated returns true if the run quota should
+// be credited from the onTryjobsUpdated event.
+func shouldCreditRunQuotaOnTryjobsUpdated(ctx context.Context, rs *state.RunState) bool {
+	// If the run status != ended, don't credit quota in any conditions.
+	//
+	// Case #1 - all critical tryjobs are done
+	// After this call, onCompletedExecuteTryjobs() will mark the run as ended.
+	// If then, the PostAction will credit the quota after the successful
+	// DS update with the new status.
+	//
+	// Case #2 - not all critical tryjobs are done, but run will be ended.
+	// The Run status will be FAILED. This function will be called again
+	// as the remaining critical tryjobs are done.
+	//
+	// Case #3 - not all critical tryjobs are done, and run won't end.
+	// Don't bother.
+	if !run.IsEnded(rs.Status) {
+		return false
+	}
+	// NewPatchsetRun doesn't consume run quota.
+	if rs.Mode == run.NewPatchsetRun {
+		return false
+	}
+	tids := tryjob.FindOngoingCriticalTryjobs(rs.Tryjobs.GetState())
+	if len(tids) != 0 {
+		return false
+	}
+	return true
+}
+
 // OnTryjobsUpdated implements Handler interface.
 func (impl *Impl) OnTryjobsUpdated(ctx context.Context, rs *state.RunState, tryjobs common.TryjobIDs) (*Result, error) {
 	if hasExecuteTryjobLongOp(rs) {
-		// Process this event after the current tryjob executor finishes running.
 		return &Result{State: rs, PreserveEvents: true}, nil
 	}
 	tryjobs.Dedupe()
@@ -63,6 +93,10 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 		// just simply update the execution state to the latest.
 		if err := loadAndUpdateExecutionState(ctx, rs); err != nil {
 			return nil, err
+		}
+		if shouldCreditRunQuotaOnTryjobsUpdated(ctx, rs) {
+			logging.Infof(ctx, "onCompletedExecuteTryjobs: all critical tryjobs are finalized; enqueuing a long-op for run-quota credit.")
+			enqueueCreditRunQuotaTask(ctx, rs)
 		}
 		return &Result{State: rs}, nil
 	}
