@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f93500ca_53089286",
+        "filename": "cipd/client/cipd/proxyserver/cas_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-28T21:27:43Z",
+      "side": 1,
+      "message": "note that if these fail, they will show up on TestProxyCAS, not on the actual subtest. I would consider making a func around this (taking testing.TB) and call it for each sub test so they each have their own server.",
+      "revId": "9a3b1cbc661a9b4edb0827bdf17a1b5642809dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d33e9a_70426475",
+        "filename": "cipd/client/cipd/proxyserver/interceptors.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-28T21:27:43Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "9a3b1cbc661a9b4edb0827bdf17a1b5642809dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b30b485_c8731d93",
+        "filename": "cipd/client/cipd/proxyserver/interceptors.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-28T21:27:43Z",
+      "side": 1,
+      "message": "😊",
+      "revId": "9a3b1cbc661a9b4edb0827bdf17a1b5642809dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f0a1000_c9964652",
+        "filename": "cipd/client/cipd/proxyserver/repo.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-28T21:27:43Z",
+      "side": 1,
+      "message": "this will generate slightly silly errors:\n\n```\nCIPD proxy: RPCName: denied: denied by the policy\n```\n\nbut I can\u0027t think of something really better that\u0027s not just a synonym... (e.g. \"not allowed by policy\")",
+      "revId": "9a3b1cbc661a9b4edb0827bdf17a1b5642809dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
