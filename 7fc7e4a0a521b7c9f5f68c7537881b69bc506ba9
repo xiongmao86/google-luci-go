@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50933917_98d7f820",
+        "filename": "milo/ui/src/authdb/components/group_lookup.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-28T03:13:12Z",
+      "side": 1,
+      "message": "Not sure why the `GroupLink` change was undone in this file?",
+      "revId": "7fc7e4a0a521b7c9f5f68c7537881b69bc506ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ec8cda_675f8f0a",
+        "filename": "milo/ui/src/common/layouts/side_bar/pages.test.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-28T03:13:12Z",
+      "side": 1,
+      "message": "This test needs to be updated now that the page is excluded from the sidebar for now.",
+      "revId": "7fc7e4a0a521b7c9f5f68c7537881b69bc506ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
