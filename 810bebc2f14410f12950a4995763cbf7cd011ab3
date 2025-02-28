@@ -16,6 +16,24 @@
       "message": "Bizarrely, this does not completely fix the problem!\n\nWith this change we pass cypress locally on my machine, but the original error is reproducible.\n\nAfter a Ctrl-Shift-R, the `switch version` menu item will appear.\n\nHowever, after subsequent Ctrl-R\u0027s, it disappears again.\n\nSo this change doesn\u0027t fix the problem, but it does cause the cypress tests to misleadingly start passing again.",
       "revId": "810bebc2f14410f12950a4995763cbf7cd011ab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "898d41c2_30725a08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-28T18:19:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13be12f2_2246f14d",
+      "revId": "810bebc2f14410f12950a4995763cbf7cd011ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
