@@ -102,22 +102,12 @@ func keyLength(key string) error {
 	return nil
 }
 
-func tagOrDimValue(val string) error {
-	if len(val) > maxDimensionValLen {
-		return errors.Reason("the value should be no longer than %d (got %d)", maxDimensionValLen, len(val)).Err()
-	}
-	if strings.TrimSpace(val) != val {
-		return errors.Reason("the value should have no leading or trailing spaces").Err()
-	}
-	return nil
-}
-
 // DimensionValue checks if `val` can be a dimension value.
 func DimensionValue(val string) error {
 	if val == "" {
 		return errors.Reason("the value cannot be empty").Err()
 	}
-	return tagOrDimValue(val)
+	return TagValue(val)
 }
 
 // SessionID checks if `val` is a valid bot session ID.
@@ -280,15 +270,31 @@ func Tag(tag string) error {
 	}
 
 	key, value := parts[0], parts[1]
-	if err := keyLength(key); err != nil {
+	if err := TagKey(key); err != nil {
 		return err
 	}
 
-	if err := tagOrDimValue(value); err != nil {
+	return TagValue(value)
+}
+
+// TagKey checks a tag key is correct.
+func TagKey(k string) error {
+	if err := keyLength(k); err != nil {
 		return err
 	}
-	if reservedTags.Has(key) {
-		return errors.Reason("tag %q is reserved for internal use and can't be assigned manually", key).Err()
+	if reservedTags.Has(k) {
+		return errors.Reason("tag %q is reserved for internal use and can't be assigned manually", k).Err()
+	}
+	return nil
+}
+
+// TagValue checks a tag value is correct.
+func TagValue(val string) error {
+	if len(val) > maxDimensionValLen {
+		return errors.Reason("the value should be no longer than %d (got %d)", maxDimensionValLen, len(val)).Err()
+	}
+	if strings.TrimSpace(val) != val {
+		return errors.Reason("the value should have no leading or trailing spaces").Err()
 	}
 	return nil
 }
