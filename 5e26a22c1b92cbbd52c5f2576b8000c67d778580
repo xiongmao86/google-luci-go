@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b6b5275_75a12a24",
+        "filename": "cipd/client/cipd/proxyserver/obfuscator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-28T21:09:35Z",
+      "side": 1,
+      "message": "sidenote: how could this actually fail?",
+      "range": {
+        "startLine": 69,
+        "startChar": 13,
+        "endLine": 69,
+        "endChar": 16
+      },
+      "revId": "5e26a22c1b92cbbd52c5f2576b8000c67d778580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02beb9db_9a8ca39c",
+        "filename": "cipd/client/cipd/proxyserver/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-28T21:09:35Z",
+      "side": 1,
+      "message": "shouldn\u0027t Server do this? Otherwise the dependency graph here is a bit up+down",
+      "range": {
+        "startLine": 57,
+        "startChar": 66,
+        "endLine": 58,
+        "endChar": 50
+      },
+      "revId": "5e26a22c1b92cbbd52c5f2576b8000c67d778580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da0ff608_8ee554ec",
+        "filename": "cipd/client/cipd/proxyserver/server_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-28T21:09:35Z",
+      "side": 1,
+      "message": "this is the bit I was thinking is weird - I would prefer if Repository and Storage could both be normal clients, but then Server itself wraps them in order to interpose on the bits which need obfuscation.",
+      "revId": "5e26a22c1b92cbbd52c5f2576b8000c67d778580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
