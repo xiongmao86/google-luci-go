@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eb22d50_5eebce35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-02-28T09:19:28Z",
+      "side": 1,
+      "message": "other than the func name, I think it\u0027s all good to have it reviewed. PTAL",
+      "revId": "b03c4321e6e42a1be0b1d69f1b7c4d9a2f682334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42e27c74_2f93e8fe",
+        "filename": "cv/internal/common/tryjob.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-02-28T09:19:28Z",
+      "side": 1,
+      "message": "this is no longer necessary for this CL, but I will leave it as TryjobIDSet still exists.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 1
+      },
+      "revId": "b03c4321e6e42a1be0b1d69f1b7c4d9a2f682334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

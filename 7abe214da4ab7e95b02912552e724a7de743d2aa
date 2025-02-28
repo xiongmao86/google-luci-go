@@ -470,6 +470,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d90e85b_2e98fe64",
+        "filename": "cv/internal/tryjob/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-02-28T09:19:28Z",
+      "side": 1,
+      "message": "i.e., WDYT of `tryjob.IsEnded()`?",
+      "parentUuid": "38cb58fc_91c2a620",
+      "range": {
+        "startLine": 120,
+        "startChar": 5,
+        "endLine": 120,
+        "endChar": 18
+      },
+      "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e21af154_de72876b",
         "filename": "cv/internal/tryjob/util_test.go",
         "patchSetId": 4
