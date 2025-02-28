@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ee268f2_1d73a479",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-28T20:29:01Z",
+      "side": 1,
+      "message": "lgtm if it works",
+      "revId": "08445b8d9da56fbea41173b21dedd39124a29c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a096e34_194065d6",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-28T20:29:01Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"propogating\" is a possible misspelling of \"propagating\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"propogating\" is a possible misspelling of \"propagating\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 507,
+        "startChar": 41,
+        "endLine": 507,
+        "endChar": 52
+      },
+      "revId": "08445b8d9da56fbea41173b21dedd39124a29c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
