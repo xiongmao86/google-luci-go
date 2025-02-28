@@ -33,6 +33,24 @@
       "message": "if `!selectedTab` we probably don\u0027t want to display this message, right?\nAlso if I see it correctly we don\u0027t have a loader and for the time of loading dutId is undefined, right?",
       "revId": "97de067ae14a2efadb4884596e049402e3d4e833",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffa494b2_333365b0",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-02-28T14:50:10Z",
+      "side": 1,
+      "message": "Adjusted `selectedTab` and added loader.",
+      "parentUuid": "dd67165c_9410f639",
+      "revId": "97de067ae14a2efadb4884596e049402e3d4e833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
