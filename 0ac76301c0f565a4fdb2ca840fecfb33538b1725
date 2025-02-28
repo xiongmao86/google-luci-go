@@ -16,6 +16,24 @@
       "message": "nits: (Not for this CL) I found that it\u0027s hard to remember that both `ParseTestVariantIdentifier` and `PopulateTestVariantIdentifierHashes` needs to be called to get a full testVariantIndentifer. What about make two functions `PopulateTestVariantIdentifier` and `PopulateTestVariantIdentifierExcludingOutputOnly`, one populate every field, another excludes the ouput only field?",
       "revId": "0ac76301c0f565a4fdb2ca840fecfb33538b1725",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed1539c8_3bfbdce9",
+        "filename": "resultdb/internal/testutil/insert/insert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-02-28T04:00:51Z",
+      "side": 1,
+      "message": "Ack... what about naming them PopulateTestVariantID(For)Input and PopulateTestVariantID(For)Output? I worry about making either the default since what is correct really depends on the context.",
+      "parentUuid": "eb3874d6_0154b416",
+      "revId": "0ac76301c0f565a4fdb2ca840fecfb33538b1725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
