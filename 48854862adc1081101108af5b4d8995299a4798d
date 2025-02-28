@@ -315,6 +315,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f0c8ee_5d8f0aa0",
+        "filename": "cipd/client/cipd/internal/proxy/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-28T20:45:39Z",
+      "side": 1,
+      "message": "ah, ok. No I don\u0027t think we care about HTTP/1.x at all",
+      "parentUuid": "0909718d_64d8353f",
+      "revId": "48854862adc1081101108af5b4d8995299a4798d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4a5ab19_64c9fcef",
