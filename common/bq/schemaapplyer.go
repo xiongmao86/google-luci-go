@@ -151,6 +151,8 @@ type ensureTableOpts struct {
 	viewRefreshEnabled bool
 	// The view refresh interval.
 	viewRefreshInterval time.Duration
+	// Whether to enforce column order.
+	applyColumnOrder bool
 }
 
 // EnsureTableOption defines an option passed to EnsureTable(...).
@@ -236,6 +238,23 @@ const MetadataVersionKey = "metadata_version"
 func UpdateMetadata() EnsureTableOption {
 	return func(opts *ensureTableOpts) {
 		opts.metadataVersioned = true
+	}
+}
+
+// ApplyColumnOrder allows the order of columns to be applied in
+// EnsureTable(...).
+//
+// If this option is set, whenever the set of columns in the table
+// changes, the order of columns in the table schema will be
+// updated to match the requested schema. If there are columns
+// already existing the table not in the requested schema, they
+// will be moved to the end.
+//
+// If this option is not set, new columns will always be added
+// at the end.
+func ApplyColumnOrder() EnsureTableOption {
+	return func(opts *ensureTableOpts) {
+		opts.applyColumnOrder = true
 	}
 }
 
@@ -336,9 +355,15 @@ func ensureBQTable(ctx context.Context, t Table, spec *bigquery.TableMetadata, o
 		var update bigquery.TableMetadataToUpdate
 		mutated := false
 
+		// Only consider Schema updates for tables that are not views.
 		if md.Type != bigquery.ViewTable {
-			// Only consider Schema updates for tables that are not views.
-			combinedSchema, updated := appendMissing(md.Schema, spec.Schema)
+			var combinedSchema bigquery.Schema
+			var updated bool
+			if opts.applyColumnOrder {
+				combinedSchema, updated = mergeSchema(spec.Schema, md.Schema)
+			} else {
+				combinedSchema, updated = appendMissing(md.Schema, spec.Schema)
+			}
 			if updated {
 				mutated = true
 				update.Schema = combinedSchema
@@ -464,6 +489,54 @@ func appendMissing(schema, newFields bigquery.Schema) (combinedSchema bigquery.S
 			if didUpdate {
 				updated = true
 			}
+		}
+	}
+	return combinedSchema, updated
+}
+
+// mergeSchema merges BigQuery schemas, adding to requestedSchema
+// the fields that only exist in existingFields and returning
+// the result.
+// If in requestedSchema there is a field which does not exist
+// in existingFields, updated is set to true.
+// Schema merging happens recursively, e.g. so that missing
+// fields are added to struct-valued fields as well.
+func mergeSchema(requestedSchema, existingFields bigquery.Schema) (combinedSchema bigquery.Schema, updated bool) {
+	// Start with the target schema so that the order of columns
+	// in the result matches the requestedSchema.
+	// Shallow copy schema to avoid changes propogating backwards
+	// to the caller via arguments.
+	combinedSchema = copySchema(requestedSchema)
+
+	indexedRequested := make(map[string]*bigquery.FieldSchema, len(requestedSchema))
+	for _, fs := range combinedSchema {
+		indexedRequested[fs.Name] = fs
+	}
+
+	indexedExisting := make(map[string]*bigquery.FieldSchema, len(existingFields))
+	for _, fs := range existingFields {
+		indexedExisting[fs.Name] = fs
+	}
+
+	for _, requestedField := range combinedSchema {
+		if existingField := indexedExisting[requestedField.Name]; existingField != nil {
+			// The requested field already exists. Merge the existing field into it.
+			var didUpdate bool
+			requestedField.Schema, didUpdate = mergeSchema(requestedField.Schema, existingField.Schema)
+			if didUpdate {
+				updated = true
+			}
+		} else {
+			// The requested field is new and needs to be applied to the table.
+			updated = true
+		}
+	}
+	for _, field := range existingFields {
+		if requestedField := indexedRequested[field.Name]; requestedField == nil {
+			// This existing field isn't in the set of requested fields.
+			combinedSchema = append(combinedSchema, field)
+
+			// Do not set updated = true as the field is already in the table.
 		}
 	}
 	return combinedSchema, updated
