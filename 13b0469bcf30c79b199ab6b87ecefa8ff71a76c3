@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a068a034_6dfb94c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-02-28T10:05:40Z",
+      "side": 1,
+      "message": "Hey Tiff! Just doing some cleanup of open CLs and wondering if this one is still relevant or we can close/abandon it?",
+      "revId": "13b0469bcf30c79b199ab6b87ecefa8ff71a76c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
