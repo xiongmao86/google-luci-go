@@ -22,6 +22,30 @@
       },
       "revId": "afa0d36bd92b4cead558fce233eca9297cb712d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3810d05a_315fa779",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-28T00:05:56Z",
+      "side": 1,
+      "message": "Done. Can be changed when there are actually more than one flag...",
+      "parentUuid": "4ced396e_fcbfd570",
+      "range": {
+        "startLine": 269,
+        "startChar": 1,
+        "endLine": 273,
+        "endChar": 2
+      },
+      "revId": "afa0d36bd92b4cead558fce233eca9297cb712d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
