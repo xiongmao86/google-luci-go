@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39054a59_295015c6",
+        "filename": "resultdb/internal/exonerations/exoneration.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-02-28T03:13:05Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"erronously\" is a possible misspelling of \"erroneously\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"erronously\" is a possible misspelling of \"erroneously\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 14
+      },
+      "revId": "132dc40150c9fea59c9dc5709b2d2fb4f662a7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7bd0da8_7bd75477",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_exonerations_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-02-28T03:13:05Z",
+      "side": 1,
+      "message": "We the varianthash is populated here, not at where we create `expected`?",
+      "revId": "132dc40150c9fea59c9dc5709b2d2fb4f662a7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
