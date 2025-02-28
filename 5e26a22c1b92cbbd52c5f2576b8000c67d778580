@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da996322_d47859e5",
+        "filename": "cipd/client/cipd/proxyserver/obfuscator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-28T21:19:47Z",
+      "side": 1,
+      "message": "I don\u0027t know. I can put a panic on it, I guess.\n\nTracing through (hard to trace) tink code, one possible failure is \"plaintext too long\". I can also imagine they may have some key exhaustion protection (i.e. if you encrypt 1000000000000 blobs using this key, it will start returning an error), but I\u0027m not sure about that.\n\nConsidering we don\u0027t really know what happens inside Tink, I think it will be slighly better to keep propagating the error.",
+      "parentUuid": "8b6b5275_75a12a24",
+      "range": {
+        "startLine": 69,
+        "startChar": 13,
+        "endLine": 69,
+        "endChar": 16
+      },
+      "revId": "5e26a22c1b92cbbd52c5f2576b8000c67d778580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02beb9db_9a8ca39c",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcfa3049_dd746d60",
+        "filename": "cipd/client/cipd/proxyserver/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-28T21:19:47Z",
+      "side": 1,
+      "message": "I think making server do that will make the graph more convoluted (it will be a cycle):\n\n```\nserver -\u003e impl (to expose as pRPC)\nimpl -\u003e server (to obfuscate URLs)\n``` \n\nThis will also make initialization weirder (because we\u0027ll need to \"connect\" the cycle).\n\n\nWith a separate object it is more like:\n\n```\nserver -\u003e [impl, obfuscator]\nimpl -\u003e obfuscator\n```\n\nand this can be constructed linearly \n\n(and also tested separately)",
+      "parentUuid": "02beb9db_9a8ca39c",
+      "range": {
+        "startLine": 57,
+        "startChar": 66,
+        "endLine": 58,
+        "endChar": 50
+      },
+      "revId": "5e26a22c1b92cbbd52c5f2576b8000c67d778580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da0ff608_8ee554ec",
@@ -60,6 +108,24 @@
       "writtenOn": "2025-02-28T21:09:35Z",
       "side": 1,
       "message": "this is the bit I was thinking is weird - I would prefer if Repository and Storage could both be normal clients, but then Server itself wraps them in order to interpose on the bits which need obfuscation.",
+      "revId": "5e26a22c1b92cbbd52c5f2576b8000c67d778580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00626c4b_e45a4ac1",
+        "filename": "cipd/client/cipd/proxyserver/server_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-28T21:19:47Z",
+      "side": 1,
+      "message": "This will require splitting RPC implementations into two places: the actual logic of checking the policy and then separately a bit that does URL obfuscation. I don\u0027t think this is nice.\n\nOr use reflection magic for URL obfuscation, which seems like an overkill, considering we need to obfuscate only two RPC proto responses.\n\nRight now the actual RPC implementations are in a single place, as you\u0027ll see in the next CL.",
+      "parentUuid": "da0ff608_8ee554ec",
       "revId": "5e26a22c1b92cbbd52c5f2576b8000c67d778580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
