@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "210404dc_129f5266",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-28T09:16:32Z",
+      "side": 1,
+      "message": "I would remove some of the elses: \n```suggestion\n  if (aIsVisible \u0026\u0026 !bIsVisible) {\n    return -1; // a comes before b (a is visible)\n  }\n  if (!aIsVisible \u0026\u0026 bIsVisible) {\n    return 1; // b comes before a (b is visible)\n  }\n\n  // Both visible or neither visible, then check common columns\n  if (aCommonIndex !\u003d\u003d -1 \u0026\u0026 bCommonIndex !\u003d\u003d -1) {\n    return aCommonIndex \u003c bCommonIndex ? -1 : 1; // Sort as in COMMON_COLUMNS\n  }\n  if (aCommonIndex !\u003d\u003d -1 \u0026\u0026 bCommonIndex \u003d\u003d\u003d -1) {\n    return -1;\n  }\n  if (aCommonIndex \u003d\u003d\u003d -1 \u0026\u0026 bCommonIndex !\u003d\u003d -1) {\n    return 1;\n  }\n  return a.localeCompare(b); // Sort alphabetically\n```",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "150001c803e0f7ee85d957a94ae30895eaf7f5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7fa9e65_366f55e4",
+        "filename": "milo/ui/src/fleet/components/device_table/dimensions.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-28T09:16:32Z",
+      "side": 1,
+      "message": "I dont think type should be a base dimension now that we are using ufs data.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "150001c803e0f7ee85d957a94ae30895eaf7f5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
