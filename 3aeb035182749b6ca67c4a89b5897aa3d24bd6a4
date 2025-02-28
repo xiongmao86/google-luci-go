@@ -34,6 +34,24 @@
       "parentUuid": "13a0b55d_f2665674",
       "revId": "3aeb035182749b6ca67c4a89b5897aa3d24bd6a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bef8f421_4513be4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-02-28T05:41:27Z",
+      "side": 1,
+      "message": "The URL is out of sync with the tab selection, so if someone bookmarks the listing tab, they will end up returning to the overview tab.\n\ne.g.\n1. Go to `adminitstrators` group.\n2. Click the `FULL LISTING` tab.\n3. Scroll down and click the `mdb/chrome-troopers` link within the Nested Groups section.\n-\u003e The `tab` URL parameter is gone.\n\nI don\u0027t think you need a state in the group page to persist. Maintenance of the tab parameter in the URL should be sufficient. You could update the `GroupLink` component to check for the `tab` parameter in the current URL before navigating away.",
+      "parentUuid": "b077575a_6eab2cef",
+      "revId": "3aeb035182749b6ca67c4a89b5897aa3d24bd6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
