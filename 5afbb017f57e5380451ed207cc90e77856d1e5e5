@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3bbdc2_e765a49a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-28T21:08:52Z",
+      "side": 1,
+      "message": "There\u0027s an architectural mismatch, kind of.\n\nBuildbucket is supposedly supporting multiple backends. Why should Swarming validation be used for all of builds then?\n\nEither this validation should apply only to builds that use Swarming backend, or Buildbucket should just document its own validation rules that \"accidentally\" match Swarming\u0027s (and which should be implemented independently of Swarming code).",
+      "revId": "5afbb017f57e5380451ed207cc90e77856d1e5e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91a07e85_150cd385",
