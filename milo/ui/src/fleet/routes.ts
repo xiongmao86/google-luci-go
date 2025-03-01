@@ -41,6 +41,15 @@ export const fleetRoutes: RouteObject[] = [
             ],
           },
           {
+            path: 'metrics',
+            children: [
+              {
+                index: true,
+                lazy: () => import('@/fleet/pages/metrics_page'),
+              },
+            ],
+          },
+          {
             path: 'requests',
             children: [
               {

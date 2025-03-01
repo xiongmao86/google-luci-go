@@ -15,6 +15,7 @@
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import DevicesIcon from '@mui/icons-material/Devices';
 import LanIcon from '@mui/icons-material/Lan';
+import LeaderboardIcon from '@mui/icons-material/Leaderboard';
 import TopicIcon from '@mui/icons-material/Topic';
 import React from 'react';
 
@@ -46,6 +47,11 @@ function generateFleetConsoleSection(): SidebarSection {
         label: 'Devices',
         url: '/ui/fleet/labs/devices',
         icon: <DevicesIcon />,
+      },
+      {
+        label: 'Metrics',
+        url: '/ui/fleet/labs/metrics',
+        icon: <LeaderboardIcon />,
       },
     ],
   };
