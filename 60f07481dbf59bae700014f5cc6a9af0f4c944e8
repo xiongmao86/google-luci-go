@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "60f07481dbf59bae700014f5cc6a9af0f4c944e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b90aac5_c0116114",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-01T00:58:36Z",
+      "side": 1,
+      "message": "I think this should be in validateNewTask just like the rest of validations.",
+      "range": {
+        "startLine": 794,
+        "startChar": 0,
+        "endLine": 810,
+        "endChar": 2
+      },
+      "revId": "60f07481dbf59bae700014f5cc6a9af0f4c944e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
