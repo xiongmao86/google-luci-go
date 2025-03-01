@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b93d9416_a126c0cd",
+        "filename": "swarming/server/botapi/claim.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-01T01:32:18Z",
+      "side": 1,
+      "message": "If the state is invalid, do we need to quarantine the bot?",
+      "range": {
+        "startLine": 263,
+        "startChar": 3,
+        "endLine": 263,
+        "endChar": 37
+      },
+      "revId": "fb05ca1c61641175f5859ff80eb8bac7c002997b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31f803c9_2ed4a234",
+        "filename": "swarming/server/botapi/claim.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-01T01:32:18Z",
+      "side": 1,
+      "message": "FailedPrecondition? I don\u0027t think this failure is retriable.",
+      "range": {
+        "startLine": 293,
+        "startChar": 34,
+        "endLine": 293,
+        "endChar": 42
+      },
+      "revId": "fb05ca1c61641175f5859ff80eb8bac7c002997b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
