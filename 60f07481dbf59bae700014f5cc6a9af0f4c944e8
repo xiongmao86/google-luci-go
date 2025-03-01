@@ -39,6 +39,30 @@
       },
       "revId": "60f07481dbf59bae700014f5cc6a9af0f4c944e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03d3d5d4_b3e59082",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-01T01:43:24Z",
+      "side": 1,
+      "message": "If directly put this validation in validateNewTask, the missing pool would result in an error like \"pool xyz not found\" and I feel that could potentially leak information. So I add it here after pool perm check.\n\nOn second thought, I could probably return an PermissionDenied error with a similar message as CheckPoolPerm() would return. Maybe I should do that...",
+      "parentUuid": "7b90aac5_c0116114",
+      "range": {
+        "startLine": 794,
+        "startChar": 0,
+        "endLine": 810,
+        "endChar": 2
+      },
+      "revId": "60f07481dbf59bae700014f5cc6a9af0f4c944e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
