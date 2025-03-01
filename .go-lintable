@@ -26,6 +26,7 @@ paths =
     client
     common
     examples
+    experimental
     hardcoded
     lucictx
     starlark
