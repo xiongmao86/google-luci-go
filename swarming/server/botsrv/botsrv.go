@@ -228,6 +228,28 @@ func JSON[B any, RB RequestBodyConstraint[B]](s *Server, route string, h Handler
 			writeErr(status.Errorf(codes.Unauthenticated, "failed to verify or deserialize session token: %s", err), req, wrt, RB(body), nil)
 			return
 		}
+
+		// Verify the session has all necessary fields to avoid random panics if
+		// the session is broken for whatever reason (which should not happen).
+		var brokenErr string
+		if session.BotId == "" {
+			brokenErr = "no bot_id"
+		} else if session.SessionId == "" {
+			brokenErr = "no session_id"
+		} else if session.Expiry == nil {
+			brokenErr = "no expiry"
+		} else if session.BotConfig == nil {
+			brokenErr = "no bot_config"
+		} else if session.LastSeenConfig == nil {
+			brokenErr = "no last_seen_config"
+		}
+		if brokenErr != "" {
+			writeErr(status.Errorf(codes.Internal, "session proto is broken: %s", brokenErr), req, wrt, RB(body), session)
+			return
+		}
+
+		// Check expiration time. It is occasionally bumped by various backend
+		// handlers.
 		if dt := clock.Now(ctx).Sub(session.Expiry.AsTime()); dt > 0 {
 			writeErr(status.Errorf(codes.Unauthenticated, "session token has expired %s ago", dt), req, wrt, RB(body), session)
 			return
