@@ -641,7 +641,11 @@ func toTaskRequestEntities(ctx context.Context, req *apipb.NewTaskRequest, pool 
 	var totalExpirationSecs int32
 	for _, s := range req.GetTaskSlices() {
 		totalExpirationSecs += s.ExpirationSecs
-		props, propsTags := toTaskProperties(s.Properties)
+		props, propsTags, err := toTaskProperties(ctx, s.Properties, pool)
+		if err != nil {
+			return nil, status.Error(
+				codes.InvalidArgument, err.Error())
+		}
 		ts := model.TaskSlice{
 			Properties:     props,
 			ExpirationSecs: int64(s.ExpirationSecs),
@@ -739,7 +743,7 @@ func checkParent(ctx context.Context, tr *model.TaskRequest) error {
 	return nil
 }
 
-func toTaskProperties(p *apipb.TaskProperties) (model.TaskProperties, []string) {
+func toTaskProperties(ctx context.Context, p *apipb.TaskProperties, pool string) (model.TaskProperties, []string, error) {
 	props := model.TaskProperties{
 		Idempotent:           p.Idempotent,
 		ExecutionTimeoutSecs: int64(p.ExecutionTimeoutSecs),
@@ -786,6 +790,23 @@ func toTaskProperties(p *apipb.TaskProperties) (model.TaskProperties, []string) 
 		for kv := range filter.Pairs() {
 			tags = append(tags, kv)
 		}
+
+		// Check Informational dimensions here so it can be done after pool perm
+		// check.
+		poolCfg := State(ctx).Config.Pool(pool)
+		if poolCfg == nil {
+			panic(fmt.Sprintf("pool %q not found after pool perm check", pool))
+		}
+
+		for _, re := range poolCfg.InformationalDimensionRe {
+			for _, dim := range p.Dimensions {
+				if re.MatchString(dim.Key) {
+					return props, nil, errors.Reason(
+						"dimension %q is informational, cannot use it for task creation",
+						dim.Key).Err()
+				}
+			}
+		}
 	}
 
 	// Env
@@ -827,7 +848,7 @@ func toTaskProperties(p *apipb.TaskProperties) (model.TaskProperties, []string) 
 		}
 	}
 
-	return props, tags
+	return props, tags, nil
 }
 
 func selectTaskTemplate(ctx context.Context, state *RequestState, pool string, poolTaskTemplate apipb.NewTaskRequest_PoolTaskTemplateField) (*configpb.TaskTemplate, []string) {

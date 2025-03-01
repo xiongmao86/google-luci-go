@@ -1621,6 +1621,9 @@ func mockNewTaskRequestState() *MockedRequestState {
 	state := NewMockedRequestState()
 	visiblePool := state.Configs.MockPool("visible-pool", "project:visible-pool-realm")
 	visiblePool.DefaultTaskRealm = "project:visible-task-realm"
+	visiblePool.InformationalDimensionRe = []string{
+		"label-*",
+	}
 	state.Configs.MockPool("visible-pool2", "project:visible-pool2-realm")
 	state.MockPerm("project:visible-pool-realm", acls.PermPoolsCreateTask)
 	state.MockPerm("project:visible-task-realm", acls.PermTasksCreateInRealm)
@@ -1809,6 +1812,25 @@ func TestNewTask(t *testing.T) {
 		assert.That(t, res.TaskId, should.NotEqual(id))
 		assert.Loosely(t, logs, convey.Adapt(memlogger.ShouldHaveLog)(
 			logging.Info, "Created the task after 2 attempts"))
+	})
+
+	ftt.Run("informational_dimensions", t, func(t *ftt.Test) {
+		ctx, _ := testclock.UseTime(ctx, time.Date(2025, time.January, 1, 2, 3, 4, 0, time.UTC))
+		ctx = MockRequestState(ctx, state)
+		ctx = cryptorand.MockForTest(ctx, 0)
+
+		req := simpliestValidRequest("visible-pool")
+		req.PoolTaskTemplate = apipb.NewTaskRequest_SKIP
+		req.TaskSlices[0].Properties.Dimensions = append(
+			req.TaskSlices[0].Properties.Dimensions,
+			&apipb.StringPair{
+				Key:   "label-key",
+				Value: "label-value",
+			})
+
+		_, err := srv.NewTask(ctx, req)
+		assert.That(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+		assert.That(t, err, should.ErrLike(`dimension "label-key" is informational, cannot use it for task creation`))
 	})
 
 	ftt.Run("OK-simple", t, func(t *ftt.Test) {
