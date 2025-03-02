@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0979e2ea_0c7226eb",
+        "filename": "lucicfg/starlark/pkg/pkg.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-02T23:41:24Z",
+      "side": 1,
+      "message": "package",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "61d938dcff2981e3831df493394faad612970e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89a2a9cf_b3238e84",
+        "filename": "lucicfg/starlark/pkg/pkg.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-02T23:41:24Z",
+      "side": 1,
+      "message": "package dependency",
+      "range": {
+        "startLine": 47,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "61d938dcff2981e3831df493394faad612970e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4622166_da3a8024",
+        "filename": "lucicfg/starlark/pkg/source.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-02T23:41:24Z",
+      "side": 1,
+      "message": "this is internal host names: this should be documented as:\n\n```\nhttps://\u003chost\u003e.googlesource.com/\u003crepo\u003e\n```",
+      "range": {
+        "startLine": 20,
+        "startChar": 34,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "61d938dcff2981e3831df493394faad612970e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbbe0259_da7e5d4a",
+        "filename": "lucicfg/starlark/pkg/source.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-02T23:41:24Z",
+      "side": 1,
+      "message": "this must be a full ref, e.g. `refs/heads/main`. Specifically something like \u0027main\u0027 or \u0027HEAD\u0027 would not be allowed here.",
+      "revId": "61d938dcff2981e3831df493394faad612970e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cea2d733_1db257b2",
+        "filename": "lucicfg/starlark/pkg/source.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-02T23:41:24Z",
+      "side": 1,
+      "message": "make sure this is documented as a full commit ID",
+      "range": {
+        "startLine": 24,
+        "startChar": 31,
+        "endLine": 24,
+        "endChar": 38
+      },
+      "revId": "61d938dcff2981e3831df493394faad612970e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "263d1de0_816a13ee",
+        "filename": "lucicfg/starlark/pkg/source.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-02T23:41:24Z",
+      "side": 1,
+      "message": "constraint",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "61d938dcff2981e3831df493394faad612970e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa14c0ef_81504c1e",
+        "filename": "lucicfg/starlark/pkg/source.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-02T23:41:24Z",
+      "side": 1,
+      "message": "hm... not sure about this. Can local things have a minimum_version?",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 5
+      },
+      "revId": "61d938dcff2981e3831df493394faad612970e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
