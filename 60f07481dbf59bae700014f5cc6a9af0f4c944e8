@@ -159,6 +159,30 @@
       },
       "revId": "60f07481dbf59bae700014f5cc6a9af0f4c944e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7b55173_6a62a40c",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-03T21:24:13Z",
+      "side": 1,
+      "message": "Without knowing which dimensions are informational, the caller cannot easily create a request with them, especially if they want to use this to look for existing pools, right?\n\nWith that said, I changed the code to do pool perm check before validations to be extra cautious.",
+      "parentUuid": "8e6f6b20_422e4b6a",
+      "range": {
+        "startLine": 794,
+        "startChar": 0,
+        "endLine": 810,
+        "endChar": 2
+      },
+      "revId": "60f07481dbf59bae700014f5cc6a9af0f4c944e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
