@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e65f09ca_d93068d4",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-03T10:25:12Z",
+      "side": 1,
+      "message": "\u003e and when you don\u0027t keep the sorting order and do multiple select-unselect operations they are basically having random sorting after a while\n\nOk that makes sense, sounds good.",
+      "parentUuid": "340d497d_66d4d157",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "revId": "3d80a86efa7f66a1bfc542e0a08e59ec7f5a0155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c1c768d_c7682e58",
