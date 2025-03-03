@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a91eddaa_d9eaa42c",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-03T22:21:21Z",
+      "side": 1,
+      "message": "need to return an error if this is empty, otherwise this function returns (\"\", nil) and this would result in a confusing error message",
+      "range": {
+        "startLine": 203,
+        "startChar": 19,
+        "endLine": 203,
+        "endChar": 33
+      },
+      "revId": "ca302aa8d27ae3e12be25f4b60aa242709671921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c1a423_4b65b52b",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-03T22:21:21Z",
+      "side": 1,
+      "message": "this is possible if the request was authorized using server-level permission\nwe kind of support working with unknown (usually recently deleted) pools via server-level permissions\n\nJust skip this validation if poolCfg is nil.",
+      "range": {
+        "startLine": 545,
+        "startChar": 1,
+        "endLine": 547,
+        "endChar": 2
+      },
+      "revId": "ca302aa8d27ae3e12be25f4b60aa242709671921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
