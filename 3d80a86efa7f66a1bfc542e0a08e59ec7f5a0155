@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "340d497d_66d4d157",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-03-03T10:23:17Z",
+      "side": 1,
+      "message": "It actually sorts both groups - selected and not selected ones. The thing is that from the backend we receive sorted options, and when you don\u0027t keep the sorting order and do multiple select-unselect operations they are basically having random sorting after a while.",
+      "parentUuid": "6aeaf63b_b6433362",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "revId": "3d80a86efa7f66a1bfc542e0a08e59ec7f5a0155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c1c768d_c7682e58",
         "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.tsx",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-03T09:28:44Z",
       "side": 1,
       "message": "I would memoise this and change the name to a new variable (sortedFilterOptions or something like that) to avoid mutations.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "3d80a86efa7f66a1bfc542e0a08e59ec7f5a0155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc49eb10_57db9fb3",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-03-03T10:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c1c768d_c7682e58",
       "range": {
         "startLine": 54,
         "startChar": 0,
