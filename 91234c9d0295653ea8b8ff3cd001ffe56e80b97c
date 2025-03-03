@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d6a6002_b6b7ae18",
+        "filename": "common/errors/errtag/collect.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-03T00:05:17Z",
+      "side": 1,
+      "message": "er... looks like not quite all the way.\n\nI got rid of half of this, but I\u0027m now remembering the other reason I had this - it\u0027s so that I could go down through the error once per tag, using the correct merge function.",
+      "parentUuid": "7fbac53c_c53b312d",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "91234c9d0295653ea8b8ff3cd001ffe56e80b97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49df37b9_1fe36e31",
         "filename": "common/errors/errtag/doc.go",
         "patchSetId": 12
