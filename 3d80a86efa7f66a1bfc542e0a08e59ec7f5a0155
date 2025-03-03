@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aeaf63b_b6433362",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-03T09:28:44Z",
+      "side": 1,
+      "message": "I\u0027s a bit weird to alphabetically sort just the selected options, it feels a bit out of the scope of this functio. I would just return 0 so they stay where they are.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "revId": "3d80a86efa7f66a1bfc542e0a08e59ec7f5a0155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c1c768d_c7682e58",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-03T09:28:44Z",
+      "side": 1,
+      "message": "I would memoise this and change the name to a new variable (sortedFilterOptions or something like that) to avoid mutations.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "3d80a86efa7f66a1bfc542e0a08e59ec7f5a0155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
