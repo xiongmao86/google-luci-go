@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af6c3a8_45b98999",
+        "filename": "swarming/server/botapi/claim.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-03T16:56:34Z",
+      "side": 1,
+      "message": "Not sure. A quarantined bot should not be running any tasks. But here we already got a task from RBE and we can\u0027t just drop it (and there\u0027s no mechanism to push it back to RBE). But returning InvalidArgument indeed is not nice.\n\nI think a lesser evil will be to ignore broken state. At some point the bot will call /bot/poll, which will recognized the state is broken and will qurantine the bot.\n\nIn practice, this just checks `state` is a valid JSON. It is very unlikely to be not-JSON. So it doesn\u0027t matter.",
+      "parentUuid": "b93d9416_a126c0cd",
+      "range": {
+        "startLine": 263,
+        "startChar": 3,
+        "endLine": 263,
+        "endChar": 37
+      },
+      "revId": "fb05ca1c61641175f5859ff80eb8bac7c002997b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31f803c9_2ed4a234",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-01T01:32:18Z",
       "side": 1,
       "message": "FailedPrecondition? I don\u0027t think this failure is retriable.",
+      "range": {
+        "startLine": 293,
+        "startChar": 34,
+        "endLine": 293,
+        "endChar": 42
+      },
+      "revId": "fb05ca1c61641175f5859ff80eb8bac7c002997b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "164c0168_bfd1a07d",
+        "filename": "swarming/server/botapi/claim.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-03T16:56:34Z",
+      "side": 1,
+      "message": "Replaced with \"claimSkipped\".",
+      "parentUuid": "31f803c9_2ed4a234",
       "range": {
         "startLine": 293,
         "startChar": 34,
