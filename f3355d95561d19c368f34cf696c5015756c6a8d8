@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f05d73b_46c31144",
+        "filename": "milo/ui/src/authdb/components/collapsible_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-03-03T03:57:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82cd472a_3c78fba5",
+      "revId": "f3355d95561d19c368f34cf696c5015756c6a8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f436fde_2c211097",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-02-28T06:20:11Z",
       "side": 1,
       "message": "You could do this check much earlier on - if it\u0027s empty, there\u0027s no need to have expansion.\n\nAn early return when the list is empty will simplify the conditional rendering.",
+      "revId": "f3355d95561d19c368f34cf696c5015756c6a8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc02340_c102d4a8",
+        "filename": "milo/ui/src/authdb/components/collapsible_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-03-03T03:57:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f436fde_2c211097",
       "revId": "f3355d95561d19c368f34cf696c5015756c6a8d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
