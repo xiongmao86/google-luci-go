@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e92081_c9186649",
+        "filename": "cv/internal/run/impl/handler/tryjobs_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-03-03T18:01:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f53f7e9_903ce8f9",
+      "range": {
+        "startLine": 811,
+        "startChar": 0,
+        "endLine": 813,
+        "endChar": 43
+      },
+      "revId": "df35e5d487ba2540c8d95985f67ab89996a6dcda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d7fcb33_794b8d22",
@@ -113,6 +137,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f3f1650_7b61f4e4",
+        "filename": "cv/internal/run/impl/handler/tryjobs_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-03-03T18:01:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d7fcb33_794b8d22",
+      "range": {
+        "startLine": 831,
+        "startChar": 0,
+        "endLine": 832,
+        "endChar": 45
+      },
+      "revId": "df35e5d487ba2540c8d95985f67ab89996a6dcda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efb4fb9e_925f8abb",
@@ -126,6 +174,30 @@
       "writtenOn": "2025-03-03T17:53:15Z",
       "side": 1,
       "message": "Please fix this WARNING reported by golangci-lint: Linter: gosimple\n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\nLinter: gosimple\n\nS1005: unnecessary assignment to the blank identifier",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "df35e5d487ba2540c8d95985f67ab89996a6dcda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b7e2302_bb11ccbb",
+        "filename": "cv/internal/tryjob/util_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-03-03T18:01:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efb4fb9e_925f8abb",
       "range": {
         "startLine": 87,
         "startChar": 0,
