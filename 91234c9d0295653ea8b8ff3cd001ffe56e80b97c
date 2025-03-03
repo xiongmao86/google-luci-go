@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f705a69a_4aad90f5",
+        "filename": "common/errors/errtag/collect.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-03T01:07:47Z",
+      "side": 1,
+      "message": "Yeah, unfortunately had to register the merge function - still I think this is better than the original version.",
+      "parentUuid": "0d6a6002_b6b7ae18",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "91234c9d0295653ea8b8ff3cd001ffe56e80b97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49df37b9_1fe36e31",
@@ -71,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1510f90a_9c8052a8",
+        "filename": "common/errors/errtag/doc.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-03T01:07:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49df37b9_1fe36e31",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 4
+      },
+      "revId": "91234c9d0295653ea8b8ff3cd001ffe56e80b97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcee1dea_6649cea6",
@@ -84,6 +132,30 @@
       "writtenOn": "2025-02-27T23:57:24Z",
       "side": 1,
       "message": "looks stale",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 69,
+        "endChar": 17
+      },
+      "revId": "91234c9d0295653ea8b8ff3cd001ffe56e80b97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1259300_02e64384",
+        "filename": "common/errors/errtag/tag.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-03T01:07:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcee1dea_6649cea6",
       "range": {
         "startLine": 69,
         "startChar": 3,
