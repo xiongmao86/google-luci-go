@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f7f46e_52d1eb52",
+        "filename": "swarming/server/botsrv/botsrv.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-03T23:48:19Z",
+      "side": 1,
+      "message": "switch?",
+      "range": {
+        "startLine": 235,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 3
+      },
+      "revId": "f13037b02c4ae5c161835b79d9cdf578395f22ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
