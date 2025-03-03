@@ -135,6 +135,30 @@
       },
       "revId": "60f07481dbf59bae700014f5cc6a9af0f4c944e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e6f6b20_422e4b6a",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-03T17:48:23Z",
+      "side": 1,
+      "message": "It will leak existence of pools. If you see \"this dimension is informational\" error, then you stumbled upon an existing pool.",
+      "parentUuid": "a068bddc_d9fe42e7",
+      "range": {
+        "startLine": 794,
+        "startChar": 0,
+        "endLine": 810,
+        "endChar": 2
+      },
+      "revId": "60f07481dbf59bae700014f5cc6a9af0f4c944e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
