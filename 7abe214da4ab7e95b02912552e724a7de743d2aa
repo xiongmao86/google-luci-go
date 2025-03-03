@@ -492,6 +492,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1100b40_b4b2a7e4",
+        "filename": "cv/internal/tryjob/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-03-03T17:53:15Z",
+      "side": 1,
+      "message": "Oh I forgot run.IsRunEnded already does that. IsEnded SGTM",
+      "parentUuid": "38cb58fc_91c2a620",
+      "range": {
+        "startLine": 120,
+        "startChar": 5,
+        "endLine": 120,
+        "endChar": 18
+      },
+      "revId": "7abe214da4ab7e95b02912552e724a7de743d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e21af154_de72876b",
