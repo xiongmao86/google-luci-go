@@ -25,8 +25,10 @@ import (
 
 var Tag = errtag.Make("debug.Stack()", "")
 
-// Capture will capture and attach a debug stack to the error, but only if the
-// error doesn't already contain a stack trace.
+// Capture will capture and attach a debug stack to the error.
+//
+// If the error already contains a stack trace, this will pick the larger of the
+// two stack traces and returns an error containing that.
 func Capture(err error, skipFrames int) error {
 	if _, ok := Tag.Value(err); ok {
 		return err
