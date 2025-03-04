@@ -30,6 +30,8 @@ import (
 	"sync"
 	"time"
 
+	_ "crypto/sha1" // Import required otherwise crypto.SHA1.New() panics.
+
 	"go.chromium.org/luci/common/data/text/units"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
