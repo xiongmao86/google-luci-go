@@ -18,7 +18,58 @@ import { SelectedOptions } from '@/fleet/types';
 
 import { parseFilters, stringifyFilters } from './search_param_utils';
 
-const sharedTestCases: [SelectedOptions, string][] = [
+const stringifyCases: [SelectedOptions, string][] = [
+  [{}, ''],
+  [
+    {
+      key: ['value'],
+    },
+    'key = "value"',
+  ],
+  [
+    {
+      key1: ['value1'],
+      key2: ['value2'],
+    },
+    'key1 = "value1" key2 = "value2"',
+  ],
+  [
+    {
+      'labels.key1': ['value1'],
+      key2: ['value2'],
+    },
+    'labels.key1 = "value1" key2 = "value2"',
+  ],
+  [
+    {
+      key1: ['value1', 'value2'],
+      key2: ['value1', 'value2'],
+    },
+    'key1 = ("value1" OR "value2") key2 = ("value1" OR "value2")',
+  ],
+  [
+    {
+      key1: ['value   1', 'value2'],
+      key2: ['value'],
+    },
+    'key1 = ("value   1" OR "value2") key2 = "value"',
+  ],
+  [
+    {
+      key: ['value1'],
+      emptyKey: [],
+    },
+    'key = "value1"',
+  ],
+  [
+    {
+      emptyKey: [],
+    },
+    '',
+  ],
+];
+
+const parseCases: [SelectedOptions, string][] = [
   [{}, ''],
   [
     {
@@ -54,25 +105,6 @@ const sharedTestCases: [SelectedOptions, string][] = [
     },
     'key1 = (value1 OR value2) key2 = value',
   ],
-];
-
-const justStringifyCases: [SelectedOptions, string][] = [
-  [
-    {
-      key: ['value1'],
-      emptyKey: [],
-    },
-    'key = value1',
-  ],
-  [
-    {
-      emptyKey: [],
-    },
-    '',
-  ],
-];
-
-const justParseCases: [SelectedOptions, string][] = [
   [
     {
       key1: ['value1', 'value2'],
@@ -89,29 +121,23 @@ const justParseCases: [SelectedOptions, string][] = [
 
 describe('multi_select_search_param_utils', () => {
   describe('stringifyFilters', () => {
-    it.each(sharedTestCases.concat(justStringifyCases))(
-      'stringifyFilters(%o)',
-      (input, expectedOutput) => {
-        expect(stringifyFilters(input)).toBe(expectedOutput);
-      },
-    );
+    it.each(stringifyCases)('stringifyFilters(%o)', (input, expectedOutput) => {
+      expect(stringifyFilters(input)).toBe(expectedOutput);
+    });
   });
 
   describe('parseFilters', () => {
-    it.each(sharedTestCases.concat(justParseCases))(
-      'parseFilters(%s)',
-      (expectedOutput, input) => {
-        const realOutput = parseFilters(input);
+    it.each(parseCases)('parseFilters(%s)', (expectedOutput, input) => {
+      const realOutput = parseFilters(input);
 
-        try {
-          expect(realOutput).toEqual(expectedOutput);
-        } catch {
-          throw Error(
-            `Expected:\t ${prettyFormat(expectedOutput)},\ngot:\t ${prettyFormat(realOutput)}`,
-          );
-        }
-      },
-    );
+      try {
+        expect(realOutput).toEqual(expectedOutput);
+      } catch {
+        throw Error(
+          `Expected:\t ${prettyFormat(expectedOutput)},\ngot:\t ${prettyFormat(realOutput)}`,
+        );
+      }
+    });
   });
 
   describe('parseFilters wrong examples', () => {

@@ -65,6 +65,10 @@ export const parseFilters = (
  * For now it's limited to outputs following the format:
  *   "key1 = (value1 OR value2) key = value".
  * E.g.: "fleet_labels.pool = (default OR test)"
+ * It also encloses values in quotes, as values can contain whitespaces,
+ * and AIP-160 treats them as a whole.
+ * More information: see the STRING description:
+ * https://google.aip.dev/assets/misc/ebnf-filtering.txt
  * TODO: Consider moving this to a shared location
  */
 export const stringifyFilters = (filters: SelectedOptions): string =>
@@ -72,8 +76,8 @@ export const stringifyFilters = (filters: SelectedOptions): string =>
     .filter(([_key, values]) => values && values[0])
     .map(([key, values]) =>
       values.length > 1
-        ? `${key} = (${values.join(' OR ')})`
-        : `${key} = ${values[0]}`,
+        ? `${key} = (${values.map((v) => `"${v}"`).join(' OR ')})`
+        : `${key} = "${values[0]}"`,
     )
     .join(' ');
 
