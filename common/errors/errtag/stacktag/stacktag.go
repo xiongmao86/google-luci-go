@@ -18,12 +18,11 @@
 package stacktag
 
 import (
-	"runtime/debug"
-
 	"go.chromium.org/luci/common/errors/errtag"
+	"go.chromium.org/luci/common/runtime/debugstack"
 )
 
-var Tag = errtag.Make("debug.Stack()", "")
+var Tag = errtag.Make("stacktag.Capture", "")
 
 // Capture will capture and attach a debug stack to the error.
 //
@@ -33,5 +32,5 @@ func Capture(err error, skipFrames int) error {
 	if _, ok := Tag.Value(err); ok {
 		return err
 	}
-	return Tag.ApplyValue(err, string(debug.Stack()))
+	return Tag.ApplyValue(err, debugstack.Capture(skipFrames+1))
 }
