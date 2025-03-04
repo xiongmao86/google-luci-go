@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf396196_32b2295e",
+        "filename": "server/sqldb/context.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-04T22:02:41Z",
+      "side": 1,
+      "message": "nit: it would be nice to panic with a specific error message if there is no sqldb in ctx",
+      "revId": "f25042fb09174580ac7508173b6972e9541fb9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a99124ee_e8a6ce91",
+        "filename": "server/sqldb/dbwrapper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-04T22:02:41Z",
+      "side": 1,
+      "message": "can you explain why a subset?",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "f25042fb09174580ac7508173b6972e9541fb9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2eb729d_e35e908d",
+        "filename": "server/sqldb/dbwrapper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-04T22:02:41Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "revId": "f25042fb09174580ac7508173b6972e9541fb9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acdcbb5e_fd4bcd42",
+        "filename": "server/sqldb/dbwrapper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-04T22:02:41Z",
+      "side": 1,
+      "message": "does `return ...` not work?\n\nI assume that we need dbWrapper at all because it has methods which return concrete impls instead of the Rows interface?",
+      "revId": "f25042fb09174580ac7508173b6972e9541fb9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "534e7305_679558a0",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-04T22:02:41Z",
+      "side": 1,
+      "message": "why both? Why not just the plaintext flavor?",
+      "range": {
+        "startLine": 37,
+        "startChar": 24,
+        "endLine": 37,
+        "endChar": 78
+      },
+      "revId": "f25042fb09174580ac7508173b6972e9541fb9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff4ce7c4_9298798f",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-04T22:02:41Z",
+      "side": 1,
+      "message": "Since there can only be one database in context, I think it would be worth having a way for the service to connect to any database within the remote? i.e. a given service module may need connections to multiple databases.\n\nMaybe just worth thinking about how this would be supported if not.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "f25042fb09174580ac7508173b6972e9541fb9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99acc85d_1e700b3c",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-04T22:02:41Z",
+      "side": 1,
+      "message": "mega nit: just wrap fmt.Sprintf(\"...\", ...) across two lines.",
+      "revId": "f25042fb09174580ac7508173b6972e9541fb9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
