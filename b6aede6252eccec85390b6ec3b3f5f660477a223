@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33d5d0f3_f2b68612",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-04T01:31:17Z",
+      "side": 0,
+      "message": "strictly speaking this was a bug, since it compares a multierror to a singular error. As a precaution, I changed similar comparisions here to errors.Is(...).",
+      "range": {
+        "startLine": 107,
+        "startChar": 3,
+        "endLine": 107,
+        "endChar": 38
+      },
+      "revId": "b6aede6252eccec85390b6ec3b3f5f660477a223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "521cc921_93d43d25",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-04T01:31:17Z",
+      "side": 0,
+      "message": "I found it weirdly inconsistent that this error is annotated, but a very similar error from cancelRunning is not. Now they are both not annotated (this functions can\u0027t fail anyway...).",
+      "range": {
+        "startLine": 196,
+        "startChar": 60,
+        "endLine": 198,
+        "endChar": 3
+      },
+      "revId": "b6aede6252eccec85390b6ec3b3f5f660477a223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
