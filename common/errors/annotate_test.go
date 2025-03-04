@@ -19,7 +19,9 @@ import (
 	"regexp"
 	"testing"
 
+	"go.chromium.org/luci/common/errors/errtag"
 	"go.chromium.org/luci/common/errors/errtag/stacktag"
+	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -47,6 +49,12 @@ func (e emptyWrapper) Unwrap() error {
 	return nil
 }
 
+type customTagValue struct {
+	Field int
+}
+
+var customTag = errtag.Make("custom tag", customTagValue{})
+
 func TestAnnotation(t *testing.T) {
 	t.Parallel()
 
@@ -58,11 +66,16 @@ func TestAnnotation(t *testing.T) {
 		})
 
 		t.Run("annotation can render itself", func(t *ftt.Test) {
-			e = stacktag.Tag.ApplyValue(e, "I am a stack")
+			e = transient.Tag.Apply(stacktag.Tag.ApplyValue(e, "I am a stack"))
+			e = customTag.ApplyValue(e, customTagValue{42})
 			lines := RenderStack(e, excludedPkgs...)
 
 			assert.Loosely(t, lines, should.Match([]string{
 				`20 some error: "stringy": bad thing`,
+				``,
+				`errtags:`,
+				`  "custom tag": errors.customTagValue{Field:42}`,
+				`  "error is transient": true`,
 				``,
 				`I am a stack`,
 			}))

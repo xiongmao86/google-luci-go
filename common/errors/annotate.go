@@ -21,6 +21,7 @@ import (
 	"slices"
 	"strings"
 
+	"go.chromium.org/luci/common/errors/errtag"
 	"go.chromium.org/luci/common/errors/errtag/stacktag"
 	"go.chromium.org/luci/common/logging"
 )
@@ -78,18 +79,21 @@ func Log(ctx context.Context, err error, excludePkgs ...string) {
 
 	stack := stacktag.Tag.ValueOrDefault(err)
 
-	// TODO: Log all errtags.
-
 	if stack == "" {
-		// Not an annotated error. Just log it normally.
+		// No stack in error, just log it normally.
 		logging.Errorf(ctx, "%s", err)
 	} else {
-		// This is an annotated error. Report it with a stack trace attached.
+		// This has a stacktrace. Report it with a stack trace attached.
 		stack := logging.StackTrace{
 			// TODO: filter stack
 			Standard: stack,
+			Textual:  strings.Join(RenderStack(err, excludePkgs...), "\n"),
 		}
 		logging.ErrorWithStackTrace(ctx, stack, "error: %s", err)
+	}
+
+	if tags := errtag.Collect(err, stacktag.Tag); len(tags) > 0 {
+		logging.Errorf(ctx, "errtags:\n%s", strings.Join(tags.Format("  "), "\n"))
 	}
 }
 
@@ -101,6 +105,10 @@ func RenderStack(err error, excludePkgs ...string) []string {
 		return nil
 	}
 	ret := []string{err.Error()}
+	if tags := errtag.Collect(err, stacktag.Tag); len(tags) > 0 {
+		ret = append(ret, "", "errtags:")
+		ret = append(ret, tags.Format("  ")...)
+	}
 	if stack := stacktag.Tag.ValueOrDefault(err); stack != "" {
 		ret = append(ret, strings.Split(strings.TrimSuffix("\n"+stack, "\n"), "\n")...)
 	}
