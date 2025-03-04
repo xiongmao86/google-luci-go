@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a582a263_1c30803c",
+        "filename": "resultdb/internal/exonerations/exoneration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-04T03:07:20Z",
+      "side": 1,
+      "message": "This does result in a redundant calculation given the workaround below but I thought this was closer to the intent and means things work properly once the workaround can be removed.",
+      "range": {
+        "startLine": 79,
+        "startChar": 59,
+        "endLine": 79,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "446bd942_7cd634a3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/exonerations/exoneration.go",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "\tret.TestVariantId, err \u003d pbutil.ParseTestVariantIdentifier(ret.TestId, ret.Variant)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba8832f8991590ea5c364ab0912045451936bfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
