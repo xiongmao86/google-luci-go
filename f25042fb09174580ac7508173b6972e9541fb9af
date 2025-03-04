@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef0f243a_17cafbb9",
+        "filename": "server/sqldb/context.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-04T22:57:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf396196_32b2295e",
+      "revId": "f25042fb09174580ac7508173b6972e9541fb9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a99124ee_e8a6ce91",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-04T22:02:41Z",
       "side": 1,
       "message": "can you explain why a subset?",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "f25042fb09174580ac7508173b6972e9541fb9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d48101_fcee00f5",
+        "filename": "server/sqldb/dbwrapper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-04T22:57:29Z",
+      "side": 1,
+      "message": "Removed based on discussion.",
+      "parentUuid": "a99124ee_e8a6ce91",
       "range": {
         "startLine": 22,
         "startChar": 13,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3bb7688_eb009143",
+        "filename": "server/sqldb/dbwrapper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-04T22:57:29Z",
+      "side": 1,
+      "message": "Also removed. The original plan was to implement just the functionality that some leaf code was using and ALSO to steer people away from things like Query (with no context parameter) since calling the DB without a timeout is nearly always a mistake in my opinion.",
+      "parentUuid": "e2eb729d_e35e908d",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "revId": "f25042fb09174580ac7508173b6972e9541fb9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acdcbb5e_fd4bcd42",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44032318_c9ad58a6",
+        "filename": "server/sqldb/dbwrapper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-04T22:57:29Z",
+      "side": 1,
+      "message": "That is correct. It is because of interface shenanigans. I removed this code.",
+      "parentUuid": "acdcbb5e_fd4bcd42",
+      "revId": "f25042fb09174580ac7508173b6972e9541fb9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "534e7305_679558a0",
@@ -94,6 +178,30 @@
       "writtenOn": "2025-03-04T22:02:41Z",
       "side": 1,
       "message": "why both? Why not just the plaintext flavor?",
+      "range": {
+        "startLine": 37,
+        "startChar": 24,
+        "endLine": 37,
+        "endChar": 78
+      },
+      "revId": "f25042fb09174580ac7508173b6972e9541fb9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d36c9ce5_880b088f",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-04T22:57:29Z",
+      "side": 1,
+      "message": "Both are supported by the secret library. I don\u0027t know why.",
+      "parentUuid": "534e7305_679558a0",
       "range": {
         "startLine": 37,
         "startChar": 24,
@@ -127,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d792a07_ec1dc15a",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-04T22:57:29Z",
+      "side": 1,
+      "message": "I think we should have a primary database in addition to some secondary databases, but I don\u0027t know how to make the command line flags work in that case.\n\nWe can cross that bridge when we get to it. I don\u0027t know of any of our applications that need multiple database connections right now.",
+      "parentUuid": "ff4ce7c4_9298798f",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "f25042fb09174580ac7508173b6972e9541fb9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "99acc85d_1e700b3c",
@@ -140,6 +272,24 @@
       "writtenOn": "2025-03-04T22:02:41Z",
       "side": 1,
       "message": "mega nit: just wrap fmt.Sprintf(\"...\", ...) across two lines.",
+      "revId": "f25042fb09174580ac7508173b6972e9541fb9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be0a7fb9_86058449",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-04T22:57:29Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "99acc85d_1e700b3c",
       "revId": "f25042fb09174580ac7508173b6972e9541fb9af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
