@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "062157a3_03a6cbf8",
+        "filename": "resultdb/proto/v1/schema.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-03-04T06:06:24Z",
+      "side": 1,
+      "message": "Where are we going to define schema?",
+      "revId": "c71da5c71c09e9c91d39599c69b4667a71854422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
