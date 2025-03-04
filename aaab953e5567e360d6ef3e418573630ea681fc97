@@ -22,6 +22,30 @@
       },
       "revId": "aaab953e5567e360d6ef3e418573630ea681fc97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5647ab28_70404d47",
+        "filename": "common/errors/errtag/stacktag/stacktag.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-04T01:01:36Z",
+      "side": 1,
+      "message": "Getting back to this - yeah this is a tough one. I think we still need an `errors` package, but we could have like... `errors.Fmt` which works exactly like:\n\n```\nfunc Fmt(fmtStr string, args ...any) error {\n  return stacktag.Capture(fmt.Errorf(fmt, args...), 1)\n}\n```\n\nand keep errors.Annotate, but make it:\n\n```\nfunc Annotate(err error, fmtStr string, args ...any) error {\n  if err \u003d\u003d nil {\n    return nil\n  }\n  args \u003d append(args, err)\n  return Fmt(fmtStr+\": %w\", args...)\n}\n```\n\n(but fixing up skipFrames)\n\nSo.... making a new error (w/ stacktrace) would look like:\n\n```\nerrors.Fmt(\"some random format stuff\", ...)\n```\n\nAnd annotating an error would look like\n\n```\nerrors.Annotate(err, \"some random format stuff\", ...)\n```\n\n`errors.New` as it exists would go away, as well as the Annotator object or the need to call `Annotator.Err()` to get an actual error out.",
+      "parentUuid": "0b7c3452_59af0d48",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 12
+      },
+      "revId": "aaab953e5567e360d6ef3e418573630ea681fc97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
