@@ -16,6 +16,24 @@
       "message": "needs tests.",
       "revId": "7da62c56cbf55c100f215f3a1d9f12f24747c84e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff5c981b_48ea3557",
+        "filename": "common/errors/errtag/stacktag/stacktag.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-04T16:50:34Z",
+      "side": 1,
+      "message": "Yeah it does, but in this CL it\u0027s hard/silly to test. I\u0027ll get the rest of the stack up, I was going to add most of the tests later.",
+      "parentUuid": "2687813f_ca6fae42",
+      "revId": "7da62c56cbf55c100f215f3a1d9f12f24747c84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
