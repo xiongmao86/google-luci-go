@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "054258b8_66f0172a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-04T01:12:34Z",
+      "side": 1,
+      "message": "Actually there\u0027s [no server-level permission on \"PermPoolsCreateTask\"](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/swarming/server/acls/acls.go;l\u003d197;drc\u003d90bea018be364e7f7b681107f59428e1b956470f). So we could safely panic on missing pool after pool perm check.",
+      "parentUuid": "0ade6caf_f661f6ca",
+      "revId": "e3b8e01c8552bbfb56663381e45e9a167ca6dfe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f6275519_973a7384",
         "filename": "swarming/server/rpcs/tasks_new_task.go",
         "patchSetId": 6
