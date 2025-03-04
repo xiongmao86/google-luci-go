@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "323bef5e_358f59f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-04T01:14:28Z",
+      "side": 1,
+      "message": "I have a feeling we had this conversation before. Maybe add a comment where `state.ACL.CheckPoolPerm(ctx, pool, acls.PermPoolsCreateTask)` is called to note that if it returns success, then the pool exists.",
+      "parentUuid": "054258b8_66f0172a",
+      "revId": "e3b8e01c8552bbfb56663381e45e9a167ca6dfe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f6275519_973a7384",
         "filename": "swarming/server/rpcs/tasks_new_task.go",
         "patchSetId": 6
