@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c94a8a7a_85e59e32",
+        "filename": "common/data/caching/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-04T17:40:56Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\n\nImport order is not sorted.\nRun `golangci-lint run --fix common/data/caching/cache` to fix this.\n\nOr just switch it to use sha1.New directly instead of going through crypto\u0027s registry.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "63f5596bc9e2bf378cd5a9604e5ddb446deededb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "360acdf8_5df9b51c",
+        "filename": "common/errors/errtag/stacktag/stacktag.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-04T17:40:56Z",
+      "side": 1,
+      "message": "where is this implemented? Does the default mergefn for strings pick longest string?",
+      "range": {
+        "startLine": 30,
+        "startChar": 48,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "63f5596bc9e2bf378cd5a9604e5ddb446deededb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
