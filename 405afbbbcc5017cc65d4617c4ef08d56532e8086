@@ -22,6 +22,30 @@
       },
       "revId": "405afbbbcc5017cc65d4617c4ef08d56532e8086",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a253f9_67a42088",
+        "filename": "common/errors/annotate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-04T18:54:28Z",
+      "side": 1,
+      "message": "you\u0027re right - this is a rebase error (originally I was just logging here, then later added to RenderStack\u0027s output), and this also was before logging.ErrorWithStackTrace landed.",
+      "parentUuid": "7e59397e_61482c9b",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 2
+      },
+      "revId": "405afbbbcc5017cc65d4617c4ef08d56532e8086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
