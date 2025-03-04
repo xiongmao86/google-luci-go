@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0ade6caf_f661f6ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-04T00:20:31Z",
+      "side": 1,
+      "message": "Actually submitting tasks into unknown pool is probably too weird. \n\nI think right after the permission check, we can separately check if the pool is unknown, and if so, return informative message that there\u0027s no such pool (that way callers with global server permissions will see a cleaner error message, and callers without the global permission will see generic PermissionDenied error).",
+      "revId": "e3b8e01c8552bbfb56663381e45e9a167ca6dfe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f6275519_973a7384",
         "filename": "swarming/server/rpcs/tasks_new_task.go",
         "patchSetId": 6
