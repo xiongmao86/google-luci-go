@@ -159,6 +159,9 @@ export function setSingleQueryParam(
   return updatedSearchParams;
 }
 
-export function getURLPathFromAuthGroup(groupName: string): string {
-  return `/ui/auth/groups/${groupName}`;
+export function getURLPathFromAuthGroup(
+  groupName: string,
+  currentTab: string,
+): string {
+  return `/ui/auth/groups/${groupName}?tab=${currentTab}`;
 }
