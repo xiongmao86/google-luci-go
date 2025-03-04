@@ -100,7 +100,7 @@ func TestCancel(t *testing.T) {
 
 		t.Run("failed to get some entity", func(t *ftt.Test) {
 			_, _, err := c.Run(ctx)
-			assert.Loosely(t, err, should.ErrLike("datastore error fetching entities for task 65aba3a3e6b99310"))
+			assert.Loosely(t, err, should.ErrLike("missing TaskResultSummary for task 65aba3a3e6b99310"))
 		})
 
 		t.Run("mismatcked task id and request", func(t *ftt.Test) {
