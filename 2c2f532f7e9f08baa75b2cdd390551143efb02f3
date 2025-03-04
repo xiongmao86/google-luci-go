@@ -69,6 +69,24 @@
       "parentUuid": "513c66e1_531d7c1e",
       "revId": "2c2f532f7e9f08baa75b2cdd390551143efb02f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61323aec_aebb97b6",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-04T11:32:45Z",
+      "side": 1,
+      "message": "Good point! Thank you! Refactored a bit, let me know what do you think.",
+      "parentUuid": "6c253e29_7411ac31",
+      "revId": "2c2f532f7e9f08baa75b2cdd390551143efb02f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
