@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e59397e_61482c9b",
+        "filename": "common/errors/annotate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-04T17:44:59Z",
+      "side": 1,
+      "message": "Why do we log this twice (once on line 92 as part of Textual stack trace, and another here).\n\nAlso multiple sequential logging.Errorf produce multiple separate structured log records. Better to group all into a single call.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 2
+      },
+      "revId": "405afbbbcc5017cc65d4617c4ef08d56532e8086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
