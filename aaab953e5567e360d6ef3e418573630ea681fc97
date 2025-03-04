@@ -46,6 +46,30 @@
       },
       "revId": "aaab953e5567e360d6ef3e418573630ea681fc97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18b16b1e_bf839275",
+        "filename": "common/errors/errtag/stacktag/stacktag.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-04T01:13:59Z",
+      "side": 1,
+      "message": "(or rather, errors.New just works the same way as errors.Fmt, but calling stdlib errors.New instead)",
+      "parentUuid": "5647ab28_70404d47",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 12
+      },
+      "revId": "aaab953e5567e360d6ef3e418573630ea681fc97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
