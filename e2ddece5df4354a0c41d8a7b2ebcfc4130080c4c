@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ce6d89_7d1c044c",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-04T00:00:48Z",
+      "side": 1,
+      "message": "It is uglier, but it is ~5x faster than the previous version and it doesn\u0027t produce garbage for GC 🤷‍♂️",
+      "range": {
+        "startLine": 650,
+        "startChar": 28,
+        "endLine": 650,
+        "endChar": 40
+      },
+      "revId": "e2ddece5df4354a0c41d8a7b2ebcfc4130080c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
