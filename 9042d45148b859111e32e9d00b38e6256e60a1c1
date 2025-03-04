@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea87a873_f5c2525d",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/use_device_data.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-04T11:59:50Z",
+      "side": 1,
+      "message": "NIT: I think types should be pascal case ;)",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "9042d45148b859111e32e9d00b38e6256e60a1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37540d7c_82f59ec5",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/use_device_data.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-04T11:59:50Z",
+      "side": 1,
+      "message": "NIT: instead of the mutatable object you could instead do\n```\nreturn {\n  isLoading: false,\n  device: devicesQuery.data.devices[0] ?? null;\n}\n```\n\nthat\u0027s a completely subjective thing, please feel free to ignore it",
+      "revId": "9042d45148b859111e32e9d00b38e6256e60a1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
