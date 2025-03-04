@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5286de50_9c6600ea",
+        "filename": "milo/ui/src/authdb/components/collapsible_list.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-04T00:19:41Z",
+      "side": 1,
+      "message": "nit: I think it\u0027d be neater to use the same expansion condition. You could add:\n```\nconst expandable \u003d items.length \u003e expansionThreshold;\n```\nThen you could use `expandable` and `!expandable` in lines 45 and 75 respectively.",
+      "revId": "360a07721b0702ec988aacbd7aba079e83fc6de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
