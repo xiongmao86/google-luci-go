@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e1b8ec_09eb3a49",
+        "filename": "common/runtime/goroutine/goroutine_id.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-04T02:04:42Z",
+      "side": 0,
+      "message": "I am glad this is gone. `goroutine_id` is a terrifying name.",
+      "revId": "7da62c56cbf55c100f215f3a1d9f12f24747c84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
