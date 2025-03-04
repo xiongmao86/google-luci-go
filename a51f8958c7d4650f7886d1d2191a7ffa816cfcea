@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6400ade_492b17dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-04T17:51:11Z",
+      "side": 1,
+      "message": "Looks somewhat complicated 😅",
+      "revId": "a51f8958c7d4650f7886d1d2191a7ffa816cfcea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fb891be_7efd29b1",
+        "filename": "common/runtime/debugstack/filter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-04T17:51:11Z",
+      "side": 1,
+      "message": "Probably need to regexp.QuoteMeta these, since they can have dots.",
+      "range": {
+        "startLine": 65,
+        "startChar": 35,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "a51f8958c7d4650f7886d1d2191a7ffa816cfcea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcbd1cde_0aed9c5e",
+        "filename": "common/runtime/debugstack/filter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-04T17:51:11Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 95,
+        "startChar": 56,
+        "endLine": 95,
+        "endChar": 60
+      },
+      "revId": "a51f8958c7d4650f7886d1d2191a7ffa816cfcea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
