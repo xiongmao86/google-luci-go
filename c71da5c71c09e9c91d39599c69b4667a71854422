@@ -16,6 +16,24 @@
       "message": "Where are we going to define schema?",
       "revId": "c71da5c71c09e9c91d39599c69b4667a71854422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ece8c80_3dec1bf3",
+        "filename": "resultdb/proto/v1/schema.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-04T06:08:18Z",
+      "side": 1,
+      "message": "The schemes are defined in the project configuration. That is currently the only thing here. I might nest schemes inside a Schema block in the project config for a bit more structure.",
+      "parentUuid": "062157a3_03a6cbf8",
+      "revId": "c71da5c71c09e9c91d39599c69b4667a71854422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
