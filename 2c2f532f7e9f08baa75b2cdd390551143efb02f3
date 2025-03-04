@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebf1e024_6eaa5b51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-04T10:52:00Z",
+      "side": 1,
+      "message": "Sometimes the `dut_id` can be defined but we still won\u0027t have any devices back from `ListTasks`. See https://luci-milo-dev.appspot.com/ui/fleet/labs/devices/jetstream-b946-cq-host1?tab\u003dtasks for example. The response looks like `{\"now\":\"2025-03-04T10:47:26.924356064Z\"}` so no tasks will be shown. I think we should handle that case as well.",
+      "revId": "2c2f532f7e9f08baa75b2cdd390551143efb02f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "513c66e1_531d7c1e",
         "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
         "patchSetId": 5
