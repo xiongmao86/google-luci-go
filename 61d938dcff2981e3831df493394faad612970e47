@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb9aacb0_c4f02738",
+        "filename": "lucicfg/starlark/pkg/pkg.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-03-04T14:41:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0979e2ea_0c7226eb",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "61d938dcff2981e3831df493394faad612970e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89a2a9cf_b3238e84",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-02T23:41:24Z",
       "side": 1,
       "message": "package dependency",
+      "range": {
+        "startLine": 47,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "61d938dcff2981e3831df493394faad612970e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea2e145_f14cd731",
+        "filename": "lucicfg/starlark/pkg/pkg.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-03-04T14:41:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89a2a9cf_b3238e84",
       "range": {
         "startLine": 47,
         "startChar": 13,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd447596_f08515a6",
+        "filename": "lucicfg/starlark/pkg/source.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-03-04T14:41:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4622166_da3a8024",
+      "range": {
+        "startLine": 20,
+        "startChar": 34,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "61d938dcff2981e3831df493394faad612970e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbbe0259_da7e5d4a",
@@ -87,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5431870b_1c3fcbd5",
+        "filename": "lucicfg/starlark/pkg/source.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-03-04T14:41:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbbe0259_da7e5d4a",
+      "revId": "61d938dcff2981e3831df493394faad612970e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cea2d733_1db257b2",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-03-02T23:41:24Z",
       "side": 1,
       "message": "make sure this is documented as a full commit ID",
+      "range": {
+        "startLine": 24,
+        "startChar": 31,
+        "endLine": 24,
+        "endChar": 38
+      },
+      "revId": "61d938dcff2981e3831df493394faad612970e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b3448b_c8f8d1bd",
+        "filename": "lucicfg/starlark/pkg/source.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-03-04T14:41:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cea2d733_1db257b2",
       "range": {
         "startLine": 24,
         "startChar": 31,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3e10ff8_3c555039",
+        "filename": "lucicfg/starlark/pkg/source.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-03-04T14:41:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "263d1de0_816a13ee",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "61d938dcff2981e3831df493394faad612970e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa14c0ef_81504c1e",
@@ -146,6 +284,30 @@
       "writtenOn": "2025-03-02T23:41:24Z",
       "side": 1,
       "message": "hm... not sure about this. Can local things have a minimum_version?",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 5
+      },
+      "revId": "61d938dcff2981e3831df493394faad612970e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33495c6f_ac7f7e9e",
+        "filename": "lucicfg/starlark/pkg/source.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-03-04T14:41:41Z",
+      "side": 1,
+      "message": "theses options are only for luci config internal use (not part of user interface). iiuc local things can have a minimum_version, just exactly same as the package depending on it returned by _read_local(...).",
+      "parentUuid": "aa14c0ef_81504c1e",
       "range": {
         "startLine": 39,
         "startChar": 1,
