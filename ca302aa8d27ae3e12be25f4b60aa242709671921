@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c7238a_de1b0420",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-04T00:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a91eddaa_d9eaa42c",
+      "range": {
+        "startLine": 203,
+        "startChar": 19,
+        "endLine": 203,
+        "endChar": 33
+      },
+      "revId": "ca302aa8d27ae3e12be25f4b60aa242709671921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66c1a423_4b65b52b",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-03T22:21:21Z",
       "side": 1,
       "message": "this is possible if the request was authorized using server-level permission\nwe kind of support working with unknown (usually recently deleted) pools via server-level permissions\n\nJust skip this validation if poolCfg is nil.",
+      "range": {
+        "startLine": 545,
+        "startChar": 1,
+        "endLine": 547,
+        "endChar": 2
+      },
+      "revId": "ca302aa8d27ae3e12be25f4b60aa242709671921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e98b29_64146b1e",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-04T00:15:32Z",
+      "side": 1,
+      "message": "Done.\n\nI assume we need to do the same for other missing poolCfg after pool perm check then.",
+      "parentUuid": "66c1a423_4b65b52b",
       "range": {
         "startLine": 545,
         "startChar": 1,
