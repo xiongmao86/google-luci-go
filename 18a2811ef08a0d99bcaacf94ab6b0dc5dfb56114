@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5cdf440_cf3c1e5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2025-03-04T23:35:18Z",
+      "side": 1,
+      "message": "FYI, the most extreme change I could find was this console:\nhttps://screenshot.googleplex.com/48NB5THwBiZdXhV\nbecomes:\nhttp://screen/5LuisXwJUEsxwki\n\nThat seems like a better use of screenspace though. Also if there\u0027s a better way to fix the horizontal spacing please let me know",
+      "revId": "18a2811ef08a0d99bcaacf94ab6b0dc5dfb56114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
