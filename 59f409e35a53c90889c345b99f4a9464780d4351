@@ -96,6 +96,24 @@
       "parentUuid": "8443a95e_adf9a02b",
       "revId": "59f409e35a53c90889c345b99f4a9464780d4351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb996391_b7113d90",
+        "filename": "common/runtime/debugstack/capture.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-05T21:29:04Z",
+      "side": 1,
+      "message": "Added a bit more flavor (but not the path)",
+      "parentUuid": "6a13d16e_c0796d00",
+      "revId": "59f409e35a53c90889c345b99f4a9464780d4351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
