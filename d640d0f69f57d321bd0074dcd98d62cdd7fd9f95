@@ -33,6 +33,24 @@
       "message": "Should we return an error here?",
       "revId": "d640d0f69f57d321bd0074dcd98d62cdd7fd9f95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bbf7c6a_631afff6",
+        "filename": "swarming/server/tasks/claim.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-05T00:32:18Z",
+      "side": 1,
+      "message": "This should never happen, but I\u0027m not sure Python side is 100% consistent. I think just going ahead and launching the task will be more useful than skipping it.",
+      "parentUuid": "47b45a92_d220c5f2",
+      "revId": "d640d0f69f57d321bd0074dcd98d62cdd7fd9f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
