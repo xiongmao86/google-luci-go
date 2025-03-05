@@ -16,6 +16,23 @@
       "message": "This is surprisingly easy considering the amount of spaghetti Python code has. I wonder if I forgot something...",
       "revId": "d640d0f69f57d321bd0074dcd98d62cdd7fd9f95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b45a92_d220c5f2",
+        "filename": "swarming/server/tasks/claim.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-05T00:20:47Z",
+      "side": 1,
+      "message": "Should we return an error here?",
+      "revId": "d640d0f69f57d321bd0074dcd98d62cdd7fd9f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
