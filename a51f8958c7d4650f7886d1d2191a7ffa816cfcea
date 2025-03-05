@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92d0f45b_dfd59a70",
+        "filename": "common/runtime/debugstack/filter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-05T06:10:46Z",
+      "side": 1,
+      "message": "Ah, sorry - I did intend for DropIfInPkg to be regexps, so not quoting them here is correct.\n\nI\u0027ve added more tests.",
+      "parentUuid": "730e7afe_06ea3b66",
+      "range": {
+        "startLine": 65,
+        "startChar": 35,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "a51f8958c7d4650f7886d1d2191a7ffa816cfcea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcbd1cde_0aed9c5e",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "bcbd1cde_0aed9c5e",
+      "range": {
+        "startLine": 95,
+        "startChar": 56,
+        "endLine": 95,
+        "endChar": 60
+      },
+      "revId": "a51f8958c7d4650f7886d1d2191a7ffa816cfcea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9470149_2da5254f",
+        "filename": "common/runtime/debugstack/filter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-05T06:10:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40d22689_9af9a875",
       "range": {
         "startLine": 95,
         "startChar": 56,
