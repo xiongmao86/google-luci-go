@@ -321,6 +321,56 @@ func TestDatastore(t *testing.T) {
 				}
 			})
 
+			t.Run(`Can allocate IDs in Put`, func(t *ftt.Test) {
+				type Ent struct {
+					ID  int64 `gae:"$id"`
+					Val int
+				}
+				ent := &Ent{Val: 123}
+				assert.That(t, ds.KeyForObj(c, ent).IsIncomplete(), should.BeTrue)
+
+				getVal := func(c context.Context, id int64) int {
+					ent := &Ent{ID: id}
+					if err := ds.Get(c, ent); err != nil {
+						return 0
+					}
+					return ent.Val
+				}
+
+				t.Run(`Outside of txn`, func(t *ftt.Test) {
+					assert.NoErr(t, ds.Put(c, ent))
+					assert.That(t, ds.KeyForObj(c, ent).IsIncomplete(), should.BeFalse)
+					assert.That(t, ent.ID, should.NotEqual(int64(0)))
+					assert.That(t, getVal(c, ent.ID), should.Equal(123))
+				})
+
+				t.Run(`In txn by default`, func(t *ftt.Test) {
+					err := ds.RunInTransaction(c, func(c context.Context) error {
+						assert.NoErr(t, ds.Put(c, ent))
+						assert.That(t, ds.KeyForObj(c, ent).IsIncomplete(), should.BeFalse)
+						assert.That(t, ent.ID, should.NotEqual(int64(0)))
+						return nil
+					}, nil)
+					assert.NoErr(t, err)
+					assert.That(t, getVal(c, ent.ID), should.Equal(123))
+				})
+
+				t.Run(`Delayed when AllocateIDsOnCommit`, func(t *ftt.Test) {
+					err := ds.RunInTransaction(c, func(c context.Context) error {
+						assert.NoErr(t, ds.Put(c, ent))
+						assert.That(t, ds.KeyForObj(c, ent).IsIncomplete(), should.BeTrue)
+						return nil
+					}, &ds.TransactionOptions{AllocateIDsOnCommit: true})
+					assert.NoErr(t, err)
+
+					// Actually stored it with some ID.
+					var ents []*Ent
+					assert.NoErr(t, ds.GetAll(c, ds.NewQuery("Ent"), &ents))
+					assert.Loosely(t, ents, should.HaveLength(1))
+					assert.That(t, ents[0].Val, should.Equal(123))
+				})
+			})
+
 			t.Run(`Can get, put, and delete entities`, func(t *ftt.Test) {
 				// Put: "foo", "bar", "baz".
 				put := []ds.PropertyMap{
