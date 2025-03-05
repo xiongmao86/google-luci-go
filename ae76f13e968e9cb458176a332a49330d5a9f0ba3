@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d240666e_8b8778a8",
+        "filename": "milo/ui/src/fleet/components/device_table/pagination.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-05T15:36:39Z",
+      "side": 1,
+      "message": "beautiful number :P\n\nNIT: I guess the cookie bar is 1400? If so, maybe we could use it as a const or add a comment to avoid confusion?",
+      "range": {
+        "startLine": 116,
+        "startChar": 26,
+        "endLine": 116,
+        "endChar": 30
+      },
+      "revId": "ae76f13e968e9cb458176a332a49330d5a9f0ba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
