@@ -111,6 +111,11 @@ export function Pagination({
             disabled: !hasNextPage,
           },
         },
+        select: {
+          MenuProps: {
+            sx: { zIndex: 1401 },
+          },
+        },
       }}
     />
   );
