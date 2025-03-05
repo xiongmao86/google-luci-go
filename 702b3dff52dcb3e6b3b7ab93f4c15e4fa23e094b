@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a2883c2_a1661d88",
+        "filename": "swarming/server/rbe/session.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-05T20:04:43Z",
+      "side": 1,
+      "message": "Reading the proto I think RBE should accept this and reading http://shortn/_BqMLhObWVU I think RBE would not use this as scheduling property.\n\nBut on second thought, maybe just drop them from the properties is cleaner.",
+      "parentUuid": "ac5cc301_258acbc8",
+      "range": {
+        "startLine": 537,
+        "startChar": 4,
+        "endLine": 537,
+        "endChar": 32
+      },
+      "revId": "702b3dff52dcb3e6b3b7ab93f4c15e4fa23e094b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "218f5c25_ae5994fe",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-03-05T19:14:12Z",
       "side": 1,
       "message": "Please extract this logic into a separate function and add a unit test for it.",
+      "range": {
+        "startLine": 512,
+        "startChar": 1,
+        "endLine": 550,
+        "endChar": 2
+      },
+      "revId": "702b3dff52dcb3e6b3b7ab93f4c15e4fa23e094b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a636ca47_a4d6d8aa",
+        "filename": "swarming/server/rbe/session.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-05T20:04:43Z",
+      "side": 1,
+      "message": "I didn\u0027t add tests because I want to get your opinion on this approach generally first. Looks like you\u0027re on board, so done.",
+      "parentUuid": "218f5c25_ae5994fe",
       "range": {
         "startLine": 512,
         "startChar": 1,
