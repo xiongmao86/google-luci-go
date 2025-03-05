@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b674e166_157d4ff7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-05T17:46:47Z",
+      "side": 1,
+      "message": "FYI, this fix is buggy and ran into the same issue I initially ran into in http://b/393602662 when I was looking into this. \n\nThe column state, when edited from an individual column, is not synced with the overall state.",
+      "revId": "e045f713b330536458a801fbc469a10feeb41583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
