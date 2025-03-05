@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48cbf266_abd7bbaa",
+        "filename": "swarming/server/rbe/session.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-05T22:09:59Z",
+      "side": 1,
+      "message": "nit: it would be better to keep working on \"k:v\" level and avoid allocating this map and the slice of keys to sort them.\n\nWe expect InformationalDimensionRe to be nil most of the time. We\u0027ll do this map \u003d\u003e sort \u003d\u003e slice conversion for no good reason most of the time. Instead can just iterate over \"k:v\" pairs and check \"k\" each time (even if we need to do it a bunch of times).\n\nIf this is a concern, InformationalDimensionRe can also be collapsed into a single \"(re1)|(re2)|(re3)\" regexp. This will make checking the regexp even cheaper.",
+      "range": {
+        "startLine": 557,
+        "startChar": 1,
+        "endLine": 557,
+        "endChar": 23
+      },
+      "revId": "ad5ff85a5fa593f4559d28e45d4857e6b712cac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d62b1b4_aee70330",
+        "filename": "swarming/server/rbe/session.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-05T22:09:59Z",
+      "side": 1,
+      "message": "This is possible if a pool is removed while the bot is running a task. I don\u0027t think panic is approriate here. At very least this should be some gRPC error.\n\nWe don\u0027t have a way to tell the bot here it should abandon the task. But I think if bot sees enough errors it will give up.\n\nAnother approach would be to put informational dimension in the bot snapshot of the config in the bot session proto. Then we wouldn\u0027t need to worry that they change while the bot is running a task.",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 566,
+        "endChar": 2
+      },
+      "revId": "ad5ff85a5fa593f4559d28e45d4857e6b712cac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
