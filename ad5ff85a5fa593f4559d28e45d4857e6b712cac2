@@ -45,6 +45,30 @@
       },
       "revId": "ad5ff85a5fa593f4559d28e45d4857e6b712cac2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a92d05e4_d19a6bc1",
+        "filename": "swarming/server/rbe/session.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-05T22:31:49Z",
+      "side": 1,
+      "message": "\u003e Another approach would be to put informational dimension in the bot snapshot of the config in the bot session proto. Then we wouldn\u0027t need to worry that they change while the bot is running a task.\n\nI\u0027ve thought about this, it means that the dimensions and informational dimensions are unchanged in one bot session until the next bot/poll. My problem with that is if a previous information dimension is changed to be a normal dimension, NewTask will accept requests using that dimension pretty quickly. And by then RBE may not have been updated to know about that dimension and will reject those tasks (Adding infomational dimensions on the other hand would be fine).\n\nMaybe I should just skip getting the informational dimensions if the pool is gone.",
+      "parentUuid": "5d62b1b4_aee70330",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 566,
+        "endChar": 2
+      },
+      "revId": "ad5ff85a5fa593f4559d28e45d4857e6b712cac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
