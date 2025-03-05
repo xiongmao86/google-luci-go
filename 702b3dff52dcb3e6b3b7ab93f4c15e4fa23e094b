@@ -16,6 +16,52 @@
       "message": "PTAL\n\nThis is a draft change I want to get your opinion on.\n\nBasically I want to use the freshest informational dimensions info for each CreateBotSession/UpdateBotSession call. So that if there\u0027s update on informational dimensions (expecially if removing some previous informational dimensions to make them as scheduling dimensions again), RBE can get the updates sooner.",
       "revId": "702b3dff52dcb3e6b3b7ab93f4c15e4fa23e094b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac5cc301_258acbc8",
+        "filename": "swarming/server/rbe/session.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-05T19:14:12Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is useful, we won\u0027t be able to see them anywhere. I\u0027m also not sure RBE will accept this.",
+      "range": {
+        "startLine": 537,
+        "startChar": 4,
+        "endLine": 537,
+        "endChar": 32
+      },
+      "revId": "702b3dff52dcb3e6b3b7ab93f4c15e4fa23e094b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "218f5c25_ae5994fe",
+        "filename": "swarming/server/rbe/session.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-05T19:14:12Z",
+      "side": 1,
+      "message": "Please extract this logic into a separate function and add a unit test for it.",
+      "range": {
+        "startLine": 512,
+        "startChar": 1,
+        "endLine": 550,
+        "endChar": 2
+      },
+      "revId": "702b3dff52dcb3e6b3b7ab93f4c15e4fa23e094b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
