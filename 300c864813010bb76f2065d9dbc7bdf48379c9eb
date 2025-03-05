@@ -16,6 +16,24 @@
       "message": "can we remove this comment / fix this bug?",
       "revId": "300c864813010bb76f2065d9dbc7bdf48379c9eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c8305b5_aad71b8d",
+        "filename": "milo/ui/src/fleet/components/device_table/column_menu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-03-05T11:15:46Z",
+      "side": 1,
+      "message": "Besides the `hide column` functionality there is also the manage columns. I refactored the code for that, but didn\u0027t added that functionality there cause cause wasn\u0027t sure what `anchor` should be used there (also not sure whether we need it there or not). So didn\u0027t wanted to spend much time on that now as it is not a priority. Left the comment to be sure to get back to it later )).",
+      "parentUuid": "900529ba_0d8a44c1",
+      "revId": "300c864813010bb76f2065d9dbc7bdf48379c9eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
