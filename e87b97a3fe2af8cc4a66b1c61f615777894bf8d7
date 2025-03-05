@@ -16,6 +16,24 @@
       "message": "Great refactor! Thank you!",
       "revId": "e87b97a3fe2af8cc4a66b1c61f615777894bf8d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b50d8aa_e2dfa945",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-05T20:48:27Z",
+      "side": 1,
+      "message": "Thank you! I appreciate you checking over my judgment calls~",
+      "parentUuid": "fece283f_3ad0323c",
+      "revId": "e87b97a3fe2af8cc4a66b1c61f615777894bf8d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
