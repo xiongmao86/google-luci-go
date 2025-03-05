@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "509ad416_61bc0ea3",
+        "filename": "swarming/server/rbe/session.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-05T23:59:03Z",
+      "side": 1,
+      "message": "Here I just use the first pool.\n\nI think maybe we should make it clear that informational dimensions don\u0027t support bots belongs to multiple pools.\n\nIf we really want to support it, I think we\u0027d need to start to use \"\u003cpool\u003e+botID\" as the botID for RBE sessions and create one RBE session per pool for the bot.",
+      "revId": "ae55187db0da9ba2ba5c7158547e5654444fc7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
