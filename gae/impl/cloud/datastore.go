@@ -86,10 +86,17 @@ func (bds *boundDatastore) RunInTransaction(fn func(context.Context) error, opts
 		}
 	}
 
-	_, err := bds.client.RunInTransaction(bds, func(tx *datastore.Transaction) error {
-		return fn(withDatastoreTransaction(bds, tx))
+	var tw *transactionWrapper
+	commit, err := bds.client.RunInTransaction(bds, func(tx *datastore.Transaction) error {
+		tw = &transactionWrapper{tx: tx, opts: opts}
+		return fn(withDatastoreTransaction(bds, tw))
 	}, txOpts...)
-	return normalizeError(err)
+	if err != nil {
+		return normalizeError(err)
+	}
+
+	tw.onCommitted(bds, commit)
+	return nil
 }
 
 func (bds *boundDatastore) DecodeCursor(s string) (ds.Cursor, error) {
@@ -211,51 +218,65 @@ func (bds *boundDatastore) PutMulti(keys []*ds.Key, vals []ds.PropertyMap, cb ds
 		nativePLS[i] = &nativePropertySaver{kc: bds.kc, pmap: vals[i]}
 	}
 
+	outKeys := append(make([]*ds.Key, 0, len(keys)), keys...)
+
 	var err error
-	if bds.transaction != nil {
-		// Transactional PutMulti.
+	switch {
+	case bds.transaction != nil && bds.transaction.allocateIDsEagerly():
+		// Transactional PutMulti with eager key ID allocation.
 		//
 		// In order to simulate the presence of mid-transaction key allocation, we
 		// will identify any incomplete keys and allocate IDs for them. This is
 		// potentially wasteful in the event of failed or retried transactions, but
-		// it is required to maintain API compatibility with the datastore
+		// it is required to maintain API compatibility with the GAE datastore
 		// interface.
 		var incompleteKeys []*datastore.Key
-		var incompleteKeyMap map[int]int
-		for i, k := range nativeKeys {
-			if k.Incomplete() {
-				if incompleteKeyMap == nil {
-					// Optimization: if there are any incomplete keys, allocate room for
-					// the full range.
-					incompleteKeyMap = make(map[int]int, len(nativeKeys)-i)
-					incompleteKeys = make([]*datastore.Key, 0, len(nativeKeys)-i)
-				}
-				incompleteKeyMap[len(incompleteKeys)] = i
-				incompleteKeys = append(incompleteKeys, k)
+		for i, k := range keys {
+			if k.IsIncomplete() {
+				incompleteKeys = append(incompleteKeys, nativeKeys[i])
 			}
 		}
 		if len(incompleteKeys) > 0 {
-			idKeys, err := bds.client.AllocateIDs(bds, incompleteKeys)
+			completeKeys, err := bds.client.AllocateIDs(bds, incompleteKeys)
 			if err != nil {
 				return err
 			}
-			for i, idKey := range idKeys {
-				nativeKeys[incompleteKeyMap[i]] = idKey
+			cursor := 0
+			for i, k := range keys {
+				if k.IsIncomplete() {
+					nativeKeys[i] = completeKeys[cursor]
+					outKeys[i] = nativeKeyToGAE(bds.kc, nativeKeys[i])
+					cursor++
+				}
 			}
 		}
+		err = bds.transaction.PutMulti(nativeKeys, nativePLS, nil)
 
-		_, err = bds.transaction.PutMulti(nativeKeys, nativePLS)
-	} else {
+	case bds.transaction != nil:
+		// Transactional PutMulti with delayed key allocation. Keys will be filled
+		// in after the transaction lands in bds.transaction.onCommitted. We pass
+		// outKeys to allow onCommitted to do this late replacement.
+		err = bds.transaction.PutMulti(nativeKeys, nativePLS, outKeys)
+
+	default:
 		// Non-transactional PutMulti.
 		nativeKeys, err = bds.client.PutMulti(bds, nativeKeys, nativePLS)
+		// Copy newly minted keys into `keys`, if any.
+		if err == nil {
+			for i, k := range keys {
+				if k.IsIncomplete() {
+					outKeys[i] = nativeKeyToGAE(bds.kc, nativeKeys[i])
+				}
+			}
+		}
 	}
 
 	return idxCallbacker(err, len(nativeKeys), func(idx int, err error) {
 		if err == nil {
-			cb(idx, nativeKeyToGAE(bds.kc, nativeKeys[idx]), nil)
-			return
+			cb(idx, outKeys[idx], nil)
+		} else {
+			cb(idx, nil, err)
 		}
-		cb(idx, nil, err)
 	})
 }
 
@@ -687,33 +708,75 @@ func (nps *nativePropertySaver) Save() ([]datastore.Property, error) {
 // This is required until https://github.com/googleapis/google-cloud-go/issues/3750
 // is fixed.
 type transactionWrapper struct {
-	mu sync.Mutex
-	tx *datastore.Transaction
+	mu               sync.Mutex
+	tx               *datastore.Transaction
+	opts             *ds.TransactionOptions
+	pendingToResolve []pendingKey
 }
 
-func (tw *transactionWrapper) GetMulti(keys []*datastore.Key, dst any) (err error) {
+type pendingKey struct {
+	native *datastore.PendingKey
+	gae    *ds.Key // will be mutated in-place
+}
+
+func (tw *transactionWrapper) allocateIDsEagerly() bool {
+	return tw.opts == nil || !tw.opts.AllocateIDsOnCommit
+}
+
+func (tw *transactionWrapper) GetMulti(keys []*datastore.Key, dst any) error {
 	// We don't acquire a lock here because as of 2021 Q1 Transaction.GetMulti
 	// only reads the Transaction.id field, and doesn't make any mutations to the
 	// *Transaction state at all.
 	return tw.tx.GetMulti(keys, dst)
 }
 
-func (tw *transactionWrapper) PutMulti(keys []*datastore.Key, src any) (ret []*datastore.PendingKey, err error) {
+func (tw *transactionWrapper) PutMulti(keys []*datastore.Key, src any, toFillIn []*ds.Key) error {
 	tw.mu.Lock()
 	defer tw.mu.Unlock()
-	return tw.tx.PutMulti(keys, src)
+	pending, err := tw.tx.PutMulti(keys, src)
+	if err != nil || len(toFillIn) == 0 {
+		return err
+	}
+	if len(pending) != len(toFillIn) {
+		panic(fmt.Sprintf("unexpected key count mismatch %d != %d", len(pending), len(toFillIn)))
+	}
+	for i, k := range toFillIn {
+		if k.IsIncomplete() {
+			tw.pendingToResolve = append(tw.pendingToResolve, pendingKey{
+				native: pending[i],
+				gae:    k,
+			})
+		}
+	}
+	return nil
 }
 
-func (tw *transactionWrapper) DeleteMulti(keys []*datastore.Key) (err error) {
+func (tw *transactionWrapper) DeleteMulti(keys []*datastore.Key) error {
 	tw.mu.Lock()
 	defer tw.mu.Unlock()
 	return tw.tx.DeleteMulti(keys)
 }
 
+func (tw *transactionWrapper) onCommitted(bds *boundDatastore, commit *datastore.Commit) {
+	if tw.allocateIDsEagerly() {
+		return
+	}
+	tw.mu.Lock()
+	defer tw.mu.Unlock()
+
+	for _, pair := range tw.pendingToResolve {
+		resolved := nativeKeyToGAE(bds.kc, commit.Key(pair.native))
+		if resolved.IsIncomplete() || !resolved.Incomplete().Equal(pair.gae) {
+			panic(fmt.Sprintf("unexpected resolved key %s vs %s", resolved, pair.gae))
+		}
+		*pair.gae = *resolved
+	}
+}
+
 var datastoreTransactionKey = "*transactionWrapper"
 
-func withDatastoreTransaction(c context.Context, tx *datastore.Transaction) context.Context {
-	return context.WithValue(c, &datastoreTransactionKey, &transactionWrapper{tx: tx})
+func withDatastoreTransaction(c context.Context, tw *transactionWrapper) context.Context {
+	return context.WithValue(c, &datastoreTransactionKey, tw)
 }
 
 func withoutDatastoreTransaction(c context.Context) context.Context {

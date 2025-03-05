@@ -36,9 +36,24 @@ type TransactionOptions struct {
 	// Attempts controls the number of retries to perform when commits fail
 	// due to a conflicting transaction. If omitted, it defaults to 3.
 	Attempts int
+
 	// ReadOnly controls whether the transaction is a read only transaction.
 	// Read only transactions are potentially more efficient.
 	ReadOnly bool
+
+	// AllocateIDsOnCommit controls how entity ID auto-allocation behaves.
+	//
+	// If it is false, IDs for incomplete keys are allocated eagerly inside the
+	// transaction callback whenever datastore.Put is performed. This fully
+	// completes the key, allowing it to be referenced by other parts of the
+	// transaction.
+	//
+	// If it is true, IDs allocation is delayed until the transaction is
+	// committed. Keys passed to datastore.Put remain incomplete until the
+	// successful commit (i.e. until RunInTransaction returns nil). This reduces
+	// number of round trips to the datastore, but auto-allocated keys can't be
+	// referenced in the transaction callback.
+	AllocateIDsOnCommit bool
 }
 
 // Toggle is a tri-state boolean (Auto/True/False), which allows structs
