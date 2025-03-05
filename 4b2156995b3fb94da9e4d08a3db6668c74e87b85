@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c662bc3_495656a8",
+        "filename": "gae/impl/prod/raw_datastore.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-05T21:18:36Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "4b2156995b3fb94da9e4d08a3db6668c74e87b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3206e9f3_0a2d1630",
+        "filename": "gae/service/datastore/types.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-05T21:18:36Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 32
+      },
+      "revId": "4b2156995b3fb94da9e4d08a3db6668c74e87b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
