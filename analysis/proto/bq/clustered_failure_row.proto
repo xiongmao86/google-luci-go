@@ -17,6 +17,7 @@ syntax = "proto3";
 package luci.analysis.bq;
 
 import "google/protobuf/timestamp.proto";
+import "go.chromium.org/luci/analysis/proto/bq/common.proto";
 import "go.chromium.org/luci/analysis/proto/v1/common.proto";
 import "go.chromium.org/luci/analysis/proto/v1/sources.proto";
 import "go.chromium.org/luci/analysis/proto/v1/failure_reason.proto";
@@ -25,6 +26,7 @@ option go_package = "go.chromium.org/luci/analysis/proto/bq;bqpb";
 
 // ClusteredFailureRow represents a row in a BigQuery table for a clustered
 // test failure.
+// Next ID: 46.
 message ClusteredFailureRow {
   // The LUCI project that the test failure belongs to.
   string project = 39;
@@ -146,8 +148,15 @@ message ClusteredFailureRow {
   // "{LUCI_PROJECT}:{REALM_SUFFIX}", for example "chromium:ci".
   string realm = 11;
 
-  // The unique identifier of the test.
-  // For test results from ResultDB, see luci.resultdb.v1.TestResult.test_id.
+  // Structured-form test variant identifier.
+  TestVariantIdentifier test_variant_id = 45;
+
+  // The unique identifier of the test in a LUCI project.
+  //
+  // This is the flat-form encoding of the test component of the structured test variant
+  // identifier test_variant_id.
+  // See TestVariantIdentifier for details how a structured test identifier is converted
+  // to a flat test ID.
   string test_id = 12;
 
   // key:value pairs to specify the way of running a particular test.
@@ -354,6 +363,4 @@ message ClusteredFailureRow {
 
   // Information about the test variant branch the result is from.
   TestVariantBranch test_variant_branch = 44;
-
-  // Next ID: 45.
 }
