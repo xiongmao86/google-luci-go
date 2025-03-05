@@ -69,6 +69,30 @@
       },
       "revId": "ad5ff85a5fa593f4559d28e45d4857e6b712cac2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7e098df_d4919fd4",
+        "filename": "swarming/server/rbe/session.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-05T22:43:28Z",
+      "side": 1,
+      "message": "\u003e Maybe I should just skip getting the informational dimensions if the pool is gone.\n\nYeah, it probably will be good enough. We risk blowing up bot class limit if some huge pool with lots of bots is removed, while bots are still online (because they all suddently will grew new variety of dimensions), but it is probably acceptable risk.",
+      "parentUuid": "a92d05e4_d19a6bc1",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 566,
+        "endChar": 2
+      },
+      "revId": "ad5ff85a5fa593f4559d28e45d4857e6b712cac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
