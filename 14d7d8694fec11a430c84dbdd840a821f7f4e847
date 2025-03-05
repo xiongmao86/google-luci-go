@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e2af31a_794e1fbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-05T18:55:46Z",
+      "side": 1,
+      "message": "Removing myself from reviewers here since lots of folks are already lookign at this, and I think some of the other folks added might be able to provide a better review of this particular change than me.",
+      "revId": "14d7d8694fec11a430c84dbdd840a821f7f4e847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
