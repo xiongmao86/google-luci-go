@@ -36,6 +36,7 @@ import (
 	internalspb "go.chromium.org/luci/swarming/proto/internals"
 	"go.chromium.org/luci/swarming/server/botsession"
 	"go.chromium.org/luci/swarming/server/botsrv"
+	"go.chromium.org/luci/swarming/server/cfg"
 	"go.chromium.org/luci/swarming/server/hmactoken"
 )
 
@@ -44,14 +45,16 @@ type SessionServer struct {
 	rbe        remoteworkers.BotsClient
 	hmacSecret *hmactoken.Secret // to generate session tokens
 	backendVer string            // to put into the DebugInfo in the tokens
+	cfg        *cfg.Provider     // to update updated informational dimension regexes
 }
 
 // NewSessionServer creates a new session server given an RBE client connection.
-func NewSessionServer(ctx context.Context, cc []grpc.ClientConnInterface, hmacSecret *hmactoken.Secret, backendVer string) *SessionServer {
+func NewSessionServer(ctx context.Context, cc []grpc.ClientConnInterface, hmacSecret *hmactoken.Secret, backendVer string, cfg *cfg.Provider) *SessionServer {
 	return &SessionServer{
 		rbe:        botsConnectionPool(cc),
 		hmacSecret: hmacSecret,
 		backendVer: backendVer,
+		cfg:        cfg,
 	}
 }
 
@@ -117,11 +120,15 @@ func (srv *SessionServer) CreateBotSession(ctx context.Context, body *CreateBotS
 		return nil, status.Errorf(codes.FailedPrecondition, "the bot is not in RBE mode")
 	}
 
+	cfg, err := srv.cfg.FreshEnough(ctx, r.Session.LastSeenConfig.AsTime())
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to fetch service config")
+	}
 	// Actually open the RBE session. This should not block, since we aren't
 	// picking up any tasks yet (indicated by INITIALIZING status).
 	rbeSession, err := srv.rbe.CreateBotSession(ctx, &remoteworkers.CreateBotSessionRequest{
 		Parent:     rbeInstance,
-		BotSession: rbeBotSession("", remoteworkers.BotStatus_INITIALIZING, r.Dimensions, body.BotVersion, body.WorkerProperties, nil),
+		BotSession: rbeBotSession(ctx, "", remoteworkers.BotStatus_INITIALIZING, r.Dimensions, cfg, body.BotVersion, body.WorkerProperties, nil),
 	})
 	if err != nil {
 		// Return the exact same gRPC error in a reply. This is fine, we trust the
@@ -339,9 +346,14 @@ func (srv *SessionServer) UpdateBotSession(ctx context.Context, body *UpdateBotS
 	rpcCtx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 
+	cfg, err := srv.cfg.FreshEnough(ctx, r.Session.LastSeenConfig.AsTime())
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to fetch service config")
+	}
+
 	session, err := srv.rbe.UpdateBotSession(rpcCtx, &remoteworkers.UpdateBotSessionRequest{
 		Name:       rbeSessionID,
-		BotSession: rbeBotSession(rbeSessionID, botStatus, r.Dimensions, body.BotVersion, body.WorkerProperties, leaseIn),
+		BotSession: rbeBotSession(ctx, rbeSessionID, botStatus, r.Dimensions, cfg, body.BotVersion, body.WorkerProperties, leaseIn),
 	})
 
 	if err != nil {
@@ -488,15 +500,28 @@ func (srv *SessionServer) updateSessionToken(ctx context.Context, s *internalspb
 // rbeBotSession constructs remoteworkers.BotSession based on validated bot
 // dimensions and the current lease.
 func rbeBotSession(
+	ctx context.Context,
 	sessionID string,
 	status remoteworkers.BotStatus,
-	dims []string,
+	dims botsrv.BotDimensions,
+	cfg *cfg.Config,
 	botVersion string,
 	workerProps *WorkerProperties,
 	lease *remoteworkers.Lease,
 ) *remoteworkers.BotSession {
 	// Note that at this point `dims` are validated already by botsrv.Server and
 	// we can panic on unexpected values.
+	dimMap := dims.ToMap()
+	pools := dimMap["pool"]
+	if len(pools) == 0 {
+		panic(`"pool" dimension is required`)
+	}
+	pool := pools[0]
+	poolCfg := cfg.Pool(pool)
+	if poolCfg == nil {
+		panic(fmt.Sprintf("unknown pool %q", pool))
+	}
+
 	botID := ""
 	props := make([]*remoteworkers.Device_Property, 0, len(dims))
 	for _, kv := range dims {
@@ -507,8 +532,18 @@ func rbeBotSession(
 				}
 				botID = val
 			} else {
+				var keyPrefix string
+				for _, re := range poolCfg.InformationalDimensionRe {
+					if re.MatchString(key) {
+						keyPrefix = "informational:"
+						break
+					}
+				}
+				if keyPrefix == "" {
+					keyPrefix = "label:"
+				}
 				props = append(props, &remoteworkers.Device_Property{
-					Key:   "label:" + key,
+					Key:   keyPrefix + key,
 					Value: val,
 				})
 			}
