@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ac709d_52d95060",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-03-06T17:58:39Z",
+      "side": 1,
+      "message": "Fixed the other code path to avoid unitentional deletion of VMs",
+      "revId": "b892bdcfe9ce252c26e8b35f0a36d640c9bbb6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
