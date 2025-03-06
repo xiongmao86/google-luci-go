@@ -22,7 +22,7 @@ import {
   Skeleton,
 } from '@mui/material';
 import _ from 'lodash';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { SelectedOptions } from '@/fleet/types';
 import { OptionCategory, OptionValue } from '@/fleet/types/option';
@@ -98,25 +98,57 @@ export function AddFilterDropdown({
     }
   }
 
-  if (innerCardRef.current) {
-    const outerMenuRect = anchorElInner?.getBoundingClientRect();
-    if (outerMenuRect && anchorRect) {
-      innerCardRef.current.style.left = `${anchorRect.left - (anchorParentRect?.left || 0) + outerMenuRect.width + 2}px`;
-      if (outerMenuRect.top > window.innerHeight / 2) {
-        innerCardRef.current.style.top = '';
-        innerCardRef.current.style.bottom = `${-outerMenuRect.bottom + anchorRect.top - 10}px`;
-      } else {
-        innerCardRef.current.style.bottom = '';
-        innerCardRef.current.style.top = `${outerMenuRect.top - anchorRect.top - 10}px`;
-      }
-    }
-  }
+  const [innerCardRefPosition, setInnerCardRefPosition] = useState<{
+    openCategory: string;
+    left: string;
+    top: string;
+    bottom: string;
+  }>();
 
-  const closeInnerMenu = () => {
+  useEffect(() => {
+    const anchorRect = anchorEl?.getBoundingClientRect();
+    if (!anchorRect) return;
+    if (!anchorElInner) return;
+    if (!openCategory) return;
+
+    // we only set a new position on open and when we change openCategory
+    if (
+      innerCardRefPosition !== undefined &&
+      innerCardRefPosition.openCategory === openCategory
+    )
+      return;
+
+    const outerMenuRect = anchorElInner.getBoundingClientRect();
+
+    const newInnerCardRefPosition = {
+      openCategory,
+      left: `${anchorRect.left - (anchorParentRect?.left || 0) + outerMenuRect.width + 2}px`,
+      top: '',
+      bottom: '',
+    };
+    if (outerMenuRect.top > window.innerHeight / 2) {
+      newInnerCardRefPosition.top = '';
+      newInnerCardRefPosition.bottom = `${-outerMenuRect.bottom + anchorRect.top - 10}px`;
+    } else {
+      newInnerCardRefPosition.top = `${outerMenuRect.top - anchorRect.top - 10}px`;
+      newInnerCardRefPosition.bottom = '';
+    }
+    setInnerCardRefPosition(newInnerCardRefPosition);
+  }, [
+    anchorEl,
+    anchorElInner,
+    anchorParentRect?.left,
+    anchorRect,
+    innerCardRefPosition,
+    openCategory,
+  ]);
+
+  const closeInnerMenu = useCallback(() => {
     setOpenCategory(undefined);
     anchorElInner?.focus();
     setAnchorELInner(null);
-  };
+    setInnerCardRefPosition(undefined);
+  }, [anchorElInner]);
   const closeMenu = () => {
     setSearchQuery('');
     closeInnerMenu();
@@ -143,12 +175,21 @@ export function AddFilterDropdown({
         .map((c) => c as SortedElement<OptionValue>),
     }));
     if (searchQuery === '') return categories;
-    return categories.filter(
+    const newFilterResults = categories.filter(
       (g) =>
         g.parent.score > 0 ||
         (g.children.length > 0 && g.children[0].score > 0),
     );
-  }, [filterOptions, searchQuery]);
+
+    if (
+      newFilterResults.filter((f) => f.parent.el.value === openCategory)
+        .length === 0
+    ) {
+      closeInnerMenu();
+    }
+
+    return newFilterResults;
+  }, [closeInnerMenu, filterOptions, openCategory, searchQuery]);
 
   const applyOptions = () => {
     closeMenu();
@@ -287,9 +328,18 @@ export function AddFilterDropdown({
             )}
           </MenuList>
         </Card>
-        <div ref={innerCardRef} css={{ position: 'absolute' }}>
+        <div
+          ref={innerCardRef}
+          css={{
+            position: 'absolute',
+            top: innerCardRefPosition?.top,
+            bottom: innerCardRefPosition?.bottom,
+            left: innerCardRefPosition?.left,
+          }}
+        >
           {anchorElInner &&
             innerCardRef.current &&
+            innerCardRefPosition &&
             openCategory !== undefined && (
               <Card onClick={(e) => e.stopPropagation()}>
                 <MenuList
