@@ -14,6 +14,7 @@
 
 import { TokenType } from '@/common/components/auth_state_provider';
 import { usePrpcServiceClient } from '@/common/hooks/prpc_query';
+import { BotsClientImpl } from '@/proto/go.chromium.org/luci/swarming/proto/api_v2/swarming.pb';
 import { FleetConsoleClientImpl } from '@/proto/infra/fleetconsole/api/fleetconsolerpc/service.pb';
 
 export function useFleetConsoleClient() {
@@ -22,5 +23,12 @@ export function useFleetConsoleClient() {
     tokenType: TokenType.Id,
     insecure: SETTINGS.fleetConsole.host.startsWith('localhost'), // use http for local development
     ClientImpl: FleetConsoleClientImpl,
+  });
+}
+
+export function useBotsClient(host: string) {
+  return usePrpcServiceClient({
+    host,
+    ClientImpl: BotsClientImpl,
   });
 }
