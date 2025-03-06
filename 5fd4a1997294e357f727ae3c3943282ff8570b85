@@ -16,6 +16,102 @@
       "message": "It may be worth checking the proprtion of bots that don\u0027t have `dut_id` in their dimensions to see how bad/good this is.",
       "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e2311d_d7aae8ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-06T22:56:31Z",
+      "side": 1,
+      "message": "Nice! This looks good - Mostly feedback on code sharing practices. \n\nOne other high level thing just for completeness - Consider whether it might make sense to add tests for this CL. I know a lot of the logic in this CL is API integrations, which can be kind of tricky to test but want to leave this comment open for you to think whether any tests mgiht make sense.",
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ab7cd46_371de5ca",
+        "filename": "milo/ui/src/fleet/hooks/prpc_clients.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-06T22:56:31Z",
+      "side": 1,
+      "message": "Nit: Since we Milo already has shared UI code for accessing Swarming, I think it might make sense to add this new function here: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/swarming/hooks/prpc_clients.ts;l\u003d23\n\nThat way, if anyone is looking for shared Swarming clients in the future, it will be easier to find all of them in one place.\n\nNote that you will need to get an LGTM from Milo UI team to make that change (mdraz@ is a good person to ask for that) - they\u0027re based in the APAC timezone, which I think has some overlap with EMEA in the morning.",
+      "fixSuggestions": [
+        {
+          "fixId": "701429b7_ad231b56",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/hooks/prpc_clients.ts",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "milo/ui/src/fleet/hooks/prpc_clients.ts",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ebfde44_519b9127",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-06T22:56:31Z",
+      "side": 1,
+      "message": "Thanks for adding an error for this case!",
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55db1128_0622bd5b",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-06T22:56:31Z",
+      "side": 1,
+      "message": "This seems to be copied from similar code we\u0027re using in DeivceTable and MainMetrics: \n\n1.https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/components/device_table/device_table.tsx;l\u003d54\n2.https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/components/main_metrics/main_metrics.tsx;l\u003d26\n\nWhile I know this CL didn\u0027t introduce the pattern of copying code, I think we\u0027re now using this in enough places that we should consider moving this into a shared function. I think will be helpful because it will make it easier for us to change how our error messages for pRPC requests look / work if we ever want to change them in the future. \n\nAlso, we may eventually want to add more errors for cases under than permission issues, and it\u0027d be nice to add those for all of these. \n\nCould we refactor this into a shared function? Or, alternatively, if not doing in this CL, could we file a TODO for this reactor?",
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
