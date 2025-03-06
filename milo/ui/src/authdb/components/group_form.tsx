@@ -41,7 +41,7 @@ import {
 } from '@/authdb/components/groups_form_list';
 import { GroupsFormListReadonly } from '@/authdb/components/groups_form_list_readonly';
 import { useAuthServiceGroupsClient } from '@/authdb/hooks/prpc_clients';
-import { getURLPathFromAuthGroup } from '@/common/tools/url_utils';
+import { getURLPathFromAuthGroupWithTab } from '@/common/tools/url_utils';
 import {
   AuthGroup,
   UpdateGroupRequest,
@@ -135,7 +135,9 @@ export function GroupForm({ name, refetchList }: GroupFormProps) {
       return client.DeleteGroup(request);
     },
     onSuccess: () => {
-      navigate(getURLPathFromAuthGroup('administrators'), { replace: true });
+      navigate(getURLPathFromAuthGroupWithTab('administrators', 'overview'), {
+        replace: true,
+      });
       // The list of groups must be the latest, to ensure the group that
       // was just deleted is removed.
       refetchList(true);
