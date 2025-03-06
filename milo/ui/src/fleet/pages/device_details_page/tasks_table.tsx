@@ -12,14 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { GrpcError } from '@chopsui/prpc-client';
+import { Alert, AlertTitle, Link } from '@mui/material';
 import { GridColDef, GridRowParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
 
+import CentralizedProgress from '@/clusters/components/centralized_progress/centralized_progress';
+import { genFeedbackUrl } from '@/common/tools/utils';
 import { StyledGrid } from '@/fleet/components/styled_data_grid';
+import { FEEDBACK_BUGANIZER_BUG_ID } from '@/fleet/constants/feedback';
 import {
   TASK_ONGOING_STATES,
   TASK_EXCEPTIONAL_STATES,
 } from '@/fleet/constants/tasks';
+import { useBotsClient } from '@/fleet/hooks/prpc_clients';
 import { colors } from '@/fleet/theme/colors';
 import {
   DEVICE_TASKS_MILO_HOST,
@@ -28,13 +34,15 @@ import {
 } from '@/fleet/utils/builds';
 import { prettyDateTime, prettySeconds } from '@/fleet/utils/dates';
 import {
+  BotTasksRequest,
+  SortQuery,
   StateQuery,
   TaskResultResponse,
   TaskState,
   taskStateToJSON,
-  TasksWithPerfRequest,
 } from '@/proto/go.chromium.org/luci/swarming/proto/api_v2/swarming.pb';
-import { useTasksClient } from '@/swarming/hooks/prpc_clients';
+
+import { useBotId } from './use_bot_id';
 
 // Similar to Swarming's implementation in:
 // https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/luci/appengine/swarming/ui2/modules/task-page/task-page-helpers.js;l=100;drc=6c1b10b83a339300fc10d5f5e08a56f1c48b3d3e
@@ -81,6 +89,17 @@ const getTaskDuration = (task: TaskResultResponse): string => {
   return prettySeconds(duration);
 };
 
+const getErrorMessage = (error: unknown): string => {
+  if (error instanceof GrpcError) {
+    if (error.code === 7) {
+      return "You don't have permission to list tasks";
+    }
+
+    return error.description;
+  }
+  return 'Unknown error';
+};
+
 export const Tasks = ({
   dutId,
   swarmingHost = DEVICE_TASKS_SWARMING_HOST,
@@ -88,22 +107,76 @@ export const Tasks = ({
   dutId: string;
   swarmingHost?: string;
 }) => {
-  const swarmingCli = useTasksClient(swarmingHost);
-  const taskData = useQuery({
-    ...swarmingCli.ListTasks.query(
-      TasksWithPerfRequest.fromPartial({
-        tags: [`dut_id:${dutId}`],
+  const client = useBotsClient(swarmingHost);
+  const {
+    botId,
+    error: botError,
+    isError: botIsError,
+    isLoading: botIsLoading,
+  } = useBotId(client, dutId);
+  const { data, error, isError, isLoading } = useQuery({
+    ...client.ListBotTasks.query(
+      BotTasksRequest.fromPartial({
+        botId: botId,
+        limit: 30,
         state: StateQuery.QUERY_ALL,
-        limit: 20,
+        sort: SortQuery.QUERY_STARTED_TS,
       }),
     ),
     refetchInterval: 60000,
+    // The query will not execute until `botId` is available.
+    enabled: !!botId,
   });
 
-  const tasks = taskData?.data?.items || [];
+  if (botId === '') {
+    return (
+      <Alert severity="error">
+        <AlertTitle>Bot not found!</AlertTitle>
+        <p>
+          Oh no! No bots were found for this device (<code>dut_id={dutId}</code>
+          ).
+        </p>
+        <p>
+          If you believe that the device should be associated to a bot, let us
+          know by submitting your{' '}
+          <Link
+            href={genFeedbackUrl({
+              bugComponent: FEEDBACK_BUGANIZER_BUG_ID,
+              errMsg: `Bot not found for device: ${dutId}`,
+            })}
+            target="_blank"
+          >
+            feedback
+          </Link>
+          !
+        </p>
+      </Alert>
+    );
+  }
 
+  if (isError || botIsError) {
+    return (
+      <Alert severity="error">
+        {getErrorMessage(botIsError ? botError : error)}
+      </Alert>
+    );
+  }
+
+  if (isLoading || botIsLoading) {
+    return (
+      <div
+        css={{
+          width: '100%',
+          margin: '24px 0px',
+        }}
+      >
+        <CentralizedProgress />
+      </div>
+    );
+  }
+
+  const tasks = data.items;
   const taskMap = new Map(tasks.map((t) => [t.taskId, t]));
-
   const taskGridData = tasks.map((t) => ({
     id: t.taskId,
     task: t.name,
