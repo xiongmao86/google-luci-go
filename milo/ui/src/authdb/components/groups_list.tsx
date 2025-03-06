@@ -150,7 +150,7 @@ export const GroupsList = forwardRef<GroupsListElement, GroupsListProps>(
             sx={{ m: '16px', mb: 0 }}
             data-testid="create-button"
             component={Link}
-            to={getURLPathFromAuthGroup('new!')}
+            to={getURLPathFromAuthGroup('new!', '')}
             endIcon={<AddCircleOutlineIcon />}
           >
             Create Group
