@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e53ad4_11780bde",
+        "filename": "server/sqldb/context.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-06T17:44:48Z",
+      "side": 1,
+      "message": "I think instead of putting a *sql.DB in the context, we could consider something like:\n\n```\n  -sqldb logicalname\u003ddriver://user:secret@hostname:port/databasename\n```\n\nAnd then `GetDB(ctx, logicalname) *sql.DB` where secret is either base64 plaintext or `$smname`\n\nWDYT?",
+      "revId": "830fbe2d9cc414c217e84d871ffa3d183fd25c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b046b2_8696b7ac",
+        "filename": "server/sqldb/context.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-06T17:44:48Z",
+      "side": 1,
+      "message": "recommend GetDB returns (*sql.DB, error), and have MustGetDB which panics",
+      "revId": "830fbe2d9cc414c217e84d871ffa3d183fd25c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
