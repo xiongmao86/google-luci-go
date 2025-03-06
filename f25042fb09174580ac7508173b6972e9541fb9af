@@ -212,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a190b8e_a86d8482",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-06T03:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d36c9ce5_880b088f",
+      "range": {
+        "startLine": 37,
+        "startChar": 24,
+        "endLine": 37,
+        "endChar": 78
+      },
+      "revId": "f25042fb09174580ac7508173b6972e9541fb9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff4ce7c4_9298798f",
@@ -249,6 +273,30 @@
       "side": 1,
       "message": "I think we should have a primary database in addition to some secondary databases, but I don\u0027t know how to make the command line flags work in that case.\n\nWe can cross that bridge when we get to it. I don\u0027t know of any of our applications that need multiple database connections right now.",
       "parentUuid": "ff4ce7c4_9298798f",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "f25042fb09174580ac7508173b6972e9541fb9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7b662f_470e865b",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-06T03:29:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7d792a07_ec1dc15a",
       "range": {
         "startLine": 41,
         "startChar": 0,
