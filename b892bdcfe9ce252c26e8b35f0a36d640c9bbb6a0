@@ -16,6 +16,23 @@
       "message": "Fixed the other code path to avoid unitentional deletion of VMs",
       "revId": "b892bdcfe9ce252c26e8b35f0a36d640c9bbb6a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda04e8b_a2e7713a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-06T18:03:20Z",
+      "side": 1,
+      "message": "Have you considered extracting this into a function instead of copy-pasting this logic?",
+      "revId": "b892bdcfe9ce252c26e8b35f0a36d640c9bbb6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
