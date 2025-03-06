@@ -33,6 +33,52 @@
       "message": "recommend GetDB returns (*sql.DB, error), and have MustGetDB which panics",
       "revId": "830fbe2d9cc414c217e84d871ffa3d183fd25c49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c182bfeb_607b38b5",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-06T18:01:31Z",
+      "side": 1,
+      "message": "nit: drop SQL prefixes from here. This is already sqldb module, SQL is implied.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 4
+      },
+      "revId": "830fbe2d9cc414c217e84d871ffa3d183fd25c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05106093_854ad4cf",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-06T18:01:31Z",
+      "side": 1,
+      "message": "`sqldb-...` to make all flags live in the same `sqldb-...` namespace",
+      "range": {
+        "startLine": 53,
+        "startChar": 3,
+        "endLine": 53,
+        "endChar": 7
+      },
+      "revId": "830fbe2d9cc414c217e84d871ffa3d183fd25c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
