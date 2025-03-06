@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aec22c50_e313851a",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/add_filter_dropdown.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-06T15:22:01Z",
+      "side": 1,
+      "message": "Needed as now closeInnerMenu is part of a dependency array",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 44
+      },
+      "revId": "e76c98ce4f01ed02f81972a77a234e5a3ed31395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
