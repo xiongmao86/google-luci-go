@@ -16,6 +16,24 @@
       "message": "nit: move \u0027overview\u0027 to a constant variable and reuse in all those places.\n\nAlso you can wrap this function in another function which calls getURLPathFromAuthGroup but uses the default \u0027overview\u0027 tab, which would reduce repetitions",
       "revId": "c0ab3196f132caf7c291551166e0dd1b6925106c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b49f170_f7c070cc",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-03-06T05:07:40Z",
+      "side": 1,
+      "message": "I realised because I use the same function to link to new groups form (which has no tab) -\u003e i needed the default path without the tab parameter.\n\nchanged it so null will default to just the group path (so can avoid repetition if the search param doesn\u0027t exist), which will show the overview tab anyways for the groups.\n\nBut LMK if you think this should be done differently.",
+      "parentUuid": "38645bed_c90ec5ab",
+      "revId": "c0ab3196f132caf7c291551166e0dd1b6925106c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
