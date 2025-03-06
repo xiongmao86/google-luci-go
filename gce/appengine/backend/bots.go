@@ -159,7 +159,7 @@ func manageBot(c context.Context, payload proto.Message) error {
 	botIsTerminated := bot.IsDead && bot.GetTerminationTaskId() != ""
 	if botIsDeeeead || bot.Deleted || botIsTerminated {
 		// If the bot is dead or deleted, schedule a task to destroy the instance
-		logging.Debugf(c, "manageBot: bot %s is_dead[%v] deleted[%v] terminated[%v] last_seen[%v] timeout[%v]. Destroying instance", bot.BotId, bot.IsDead, bot.Deleted, bot.TerminationTaskId, bot.LastSeenTs, vm.Timeout)
+		logging.Debugf(c, "manageBot: bot %s is_dead[%v] deleted[%v] terminated[%v]  time since last_seen[%s] timeout[%v]. Destroying instance", bot.BotId, bot.IsDead, bot.Deleted, bot.TerminationTaskId, time.Since(bot.LastSeenTs.AsTime()).String(), vm.Timeout)
 		// A bot may be returned as deleted or dead if a bot with the same ID was previously connected to Swarming, but this new VM's bot hasn't connected yet
 		if time.Since(time.Unix(vm.Created, 0)) <= minPendingForBotConnected {
 			logging.Debugf(c, "bot %s is newly created, wait for %s minutes at least to destroy", vm.Hostname, minPendingForBotConnected.Minutes())
@@ -231,15 +231,24 @@ func inspectSwarming(c context.Context, payload proto.Message) error {
 	for _, bot := range listRPCResp.Items {
 		qV := datastore.NewQuery("VM").Eq("hostname", bot.BotId)
 		if err := datastore.Run(c, qV, func(vm *model.VM) {
-			if bot.IsDead || bot.Deleted {
+			// botIsDeeeead represents that the bot is in dead state and was last seen more than `vm.Timeout` seconds ago
+			botIsDeeeead := bot.IsDead && time.Since(bot.LastSeenTs.AsTime()) > time.Duration(vm.Timeout*int64(time.Second))
+			// botIsTerminated is set if it has been terminated in swarming
+			botIsTerminated := bot.IsDead && bot.GetTerminationTaskId() != ""
+			if botIsDeeeead || bot.Deleted || botIsTerminated {
 				// If the bot is dead or deleted, schedule a task to destroy the instance
-				logging.Debugf(c, "bot %s is dead[%v]/deleted[%v]. Destroying instance", bot.BotId, bot.IsDead, bot.Deleted)
-				inpectSwarmingSubtasks = append(inpectSwarmingSubtasks, &tq.Task{
-					Payload: &tasks.DestroyInstance{
-						Id:  vm.ID,
-						Url: vm.URL,
-					},
-				})
+				logging.Debugf(c, "InspectSwarming: bot %s is_dead[%v] deleted[%v] terminated[%v]  time since last_seen[%s] timeout[%v]. Destroying instance", bot.BotId, bot.IsDead, bot.Deleted, bot.TerminationTaskId, time.Since(bot.LastSeenTs.AsTime()).String(), vm.Timeout)
+				// A bot may be returned as deleted or dead if a bot with the same ID was previously connected to Swarming, but this new VM's bot hasn't connected yet
+				if time.Since(time.Unix(vm.Created, 0)) <= minPendingForBotConnected {
+					logging.Debugf(c, "bot %s is newly created, wait for %s minutes at least to destroy", vm.Hostname, minPendingForBotConnected.Minutes())
+				} else {
+					inpectSwarmingSubtasks = append(inpectSwarmingSubtasks, &tq.Task{
+						Payload: &tasks.DestroyInstance{
+							Id:  vm.ID,
+							Url: vm.URL,
+						},
+					})
+				}
 			} else {
 				batchPayload.Bots = append(batchPayload.Bots, &tasks.DeleteStaleSwarmingBot{
 					Id:          vm.ID,
