@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e377952_dd3d827f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-06T16:45:43Z",
+      "side": 1,
+      "message": "It may be worth checking the proprtion of bots that don\u0027t have `dut_id` in their dimensions to see how bad/good this is.",
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
