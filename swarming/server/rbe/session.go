@@ -129,7 +129,7 @@ func (srv *SessionServer) CreateBotSession(ctx context.Context, body *CreateBotS
 	// picking up any tasks yet (indicated by INITIALIZING status).
 	rbeSession, err := srv.rbe.CreateBotSession(ctx, &remoteworkers.CreateBotSessionRequest{
 		Parent:     rbeInstance,
-		BotSession: rbeBotSession("", remoteworkers.BotStatus_INITIALIZING, r.Dimensions, cfg, body.BotVersion, body.WorkerProperties, nil),
+		BotSession: rbeBotSession(ctx, "", remoteworkers.BotStatus_INITIALIZING, r.Dimensions, cfg, body.BotVersion, body.WorkerProperties, nil),
 	})
 	if err != nil {
 		// Return the exact same gRPC error in a reply. This is fine, we trust the
@@ -354,7 +354,7 @@ func (srv *SessionServer) UpdateBotSession(ctx context.Context, body *UpdateBotS
 
 	session, err := srv.rbe.UpdateBotSession(rpcCtx, &remoteworkers.UpdateBotSessionRequest{
 		Name:       rbeSessionID,
-		BotSession: rbeBotSession(rbeSessionID, botStatus, r.Dimensions, cfg, body.BotVersion, body.WorkerProperties, leaseIn),
+		BotSession: rbeBotSession(ctx, rbeSessionID, botStatus, r.Dimensions, cfg, body.BotVersion, body.WorkerProperties, leaseIn),
 	})
 
 	if err != nil {
@@ -501,6 +501,7 @@ func (srv *SessionServer) updateSessionToken(ctx context.Context, s *internalspb
 // rbeBotSession constructs remoteworkers.BotSession based on validated bot
 // dimensions and the current lease.
 func rbeBotSession(
+	ctx context.Context,
 	sessionID string,
 	status remoteworkers.BotStatus,
 	dims botsrv.BotDimensions,
@@ -509,7 +510,7 @@ func rbeBotSession(
 	workerProps *WorkerProperties,
 	lease *remoteworkers.Lease,
 ) *remoteworkers.BotSession {
-	botID, props := toDeviceProperties(dims, cfg)
+	botID, props := toDeviceProperties(ctx, dims, cfg)
 
 	// These are used to associated the RBE worker with its worker provider pool.
 	var workerPropsList []*remoteworkers.Worker_Property
@@ -551,7 +552,7 @@ func rbeBotSession(
 	}
 }
 
-func toDeviceProperties(dims botsrv.BotDimensions, cfg *cfg.Config) (string, []*remoteworkers.Device_Property) {
+func toDeviceProperties(ctx context.Context, dims botsrv.BotDimensions, cfg *cfg.Config) (string, []*remoteworkers.Device_Property) {
 	// Note that at this point `dims` are validated already by botsrv.Server and
 	// we can panic on unexpected values.
 	var pool string
@@ -588,6 +589,8 @@ func toDeviceProperties(dims botsrv.BotDimensions, cfg *cfg.Config) (string, []*
 			var informational bool
 			for _, re := range infoDimRes {
 				if re.MatchString(key) {
+					// TODO(b/394956532): remove after confirming the feature works.
+					logging.Infof(ctx, "dimension %q is skipped as it is informational per %q", key, re)
 					informational = true
 					break
 				}
