@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c7fbd0c_fe39b967",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-06T00:46:56Z",
+      "side": 1,
+      "message": "Apparently nil slices serializes to null, not an empty list :-/ https://go.dev/play/p/1OAdVuDFUns",
+      "revId": "35a72eb45d2a89a777dd8002e480eb743e93fe90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
