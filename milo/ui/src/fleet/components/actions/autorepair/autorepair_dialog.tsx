@@ -77,6 +77,16 @@ export default function AutorepairDialog({
     <>
       <DialogTitle>Running autorepair</DialogTitle>
       <DialogContent>
+        {/* TODO: b/401004801 - remove this alert. */}
+        <Alert severity="error" style={{ marginBottom: '16px' }}>
+          Running autorepair from the Fleet Console is currently broken. Please
+          copy the shivas command below to run tasks for now. For more info,
+          see:{' '}
+          <a href="http://b/401004801" target="_blank" rel="noreferrer">
+            b/401004801
+          </a>
+        </Alert>
+
         {/* TODO: b/394429368 - remove this alert. */}
         <Alert severity="info">
           At this time, devices in the <code>ready</code> and{' '}
