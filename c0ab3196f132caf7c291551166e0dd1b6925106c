@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38645bed_c90ec5ab",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-03-06T02:55:35Z",
+      "side": 1,
+      "message": "nit: move \u0027overview\u0027 to a constant variable and reuse in all those places.\n\nAlso you can wrap this function in another function which calls getURLPathFromAuthGroup but uses the default \u0027overview\u0027 tab, which would reduce repetitions",
+      "revId": "c0ab3196f132caf7c291551166e0dd1b6925106c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
