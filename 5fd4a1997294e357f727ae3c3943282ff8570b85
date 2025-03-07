@@ -174,6 +174,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38c848aa_3ccba2af",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-07T12:30:43Z",
+      "side": 1,
+      "message": "nit: I guess you could wrap these 2 calls into one hook. Then in this component you wouldn\u0027t neet to handle 2 different error/loading states, we could treat it as one",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 5
+      },
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0380049c_2fd20d7c",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-07T12:30:43Z",
+      "side": 1,
+      "message": "I think instead of empty string it would be better to have it more explicit (if it\u0027s an error scenario I would expect error to be non null and botId to be undefined)",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 131,
+        "endChar": 18
+      },
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9521ef1b_0eeb2063",
         "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
         "patchSetId": 5
