@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e11e1d45_772c4e0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-07T08:36:22Z",
+      "side": 1,
+      "message": "One general thing to note related to test as they are failing right now. Also, it would be good to add a test for displaying alert if there is no tasks for a device. \n\nSecond thing, please adjust CL description and add b/400442580 as this CL solves that. Thank you!",
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ab7cd46_371de5ca",
@@ -97,6 +114,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d215fdf8_f6e93305",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-07T08:36:22Z",
+      "side": 1,
+      "message": "I\u0027m thinking if we should check it here or in `\u003cTasks/\u003e` component. If you\u0027d agree to passing `device` instead of `dutId` (my other comment) then it would make sense to move into the `\u003cTasks/\u003e` component.",
+      "parentUuid": "4ebfde44_519b9127",
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55db1128_0622bd5b",
@@ -110,6 +145,75 @@
       "writtenOn": "2025-03-06T22:56:31Z",
       "side": 1,
       "message": "This seems to be copied from similar code we\u0027re using in DeivceTable and MainMetrics: \n\n1.https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/components/device_table/device_table.tsx;l\u003d54\n2.https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/components/main_metrics/main_metrics.tsx;l\u003d26\n\nWhile I know this CL didn\u0027t introduce the pattern of copying code, I think we\u0027re now using this in enough places that we should consider moving this into a shared function. I think will be helpful because it will make it easier for us to change how our error messages for pRPC requests look / work if we ever want to change them in the future. \n\nAlso, we may eventually want to add more errors for cases under than permission issues, and it\u0027d be nice to add those for all of these. \n\nCould we refactor this into a shared function? Or, alternatively, if not doing in this CL, could we file a TODO for this reactor?",
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c03fa7f_b013e296",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-07T08:36:22Z",
+      "side": 1,
+      "message": "`dutId` can be an empty string as I tested. If we pass `device` instead of `dutId` (which we can extract by `extractDutId`) then we would be able to show device name in the warning regading no tasks found.",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 7
+      },
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9521ef1b_0eeb2063",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-07T08:36:22Z",
+      "side": 1,
+      "message": "Wondering if it is an error, I\u0027d say it\u0027s `warning`.",
+      "range": {
+        "startLine": 133,
+        "startChar": 23,
+        "endLine": 133,
+        "endChar": 28
+      },
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f10a71a_984ae3cc",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-07T08:36:22Z",
+      "side": 1,
+      "message": "If we\u0027d pass device instead of dutId we could change to:\n```suggestion\n          Oh no! We didn\u0026apos;t find tasks for \u003ccode\u003e{device.id}\u003c/code\u003e.\n```",
+      "range": {
+        "startLine": 136,
+        "startChar": 10,
+        "endLine": 137,
+        "endChar": 12
+      },
       "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
