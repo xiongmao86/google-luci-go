@@ -45,6 +45,30 @@
       },
       "revId": "63f5596bc9e2bf378cd5a9604e5ddb446deededb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1deecc5f_c900cdbf",
+        "filename": "common/errors/errtag/stacktag/stacktag.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-07T07:03:41Z",
+      "side": 1,
+      "message": "This is a leftover goober - reverted; If the error already has a trace, we don\u0027t want to capture again.\n\nHowever picking the longest in a multierror scenario seems OK (which I now did in the previous CL)",
+      "parentUuid": "360acdf8_5df9b51c",
+      "range": {
+        "startLine": 30,
+        "startChar": 48,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "63f5596bc9e2bf378cd5a9604e5ddb446deededb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
