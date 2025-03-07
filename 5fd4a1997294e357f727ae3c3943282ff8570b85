@@ -472,6 +472,30 @@
       },
       "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f483d1_fbbff49c",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-07T14:06:53Z",
+      "side": 1,
+      "message": "Sure, we have in the URL but I think having a component that is independent would benefit that as we may want to use it in different places where we don\u0027t have a name in url.",
+      "parentUuid": "ff589feb_0c92aeb4",
+      "range": {
+        "startLine": 136,
+        "startChar": 10,
+        "endLine": 137,
+        "endChar": 12
+      },
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
