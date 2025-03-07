@@ -358,6 +358,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eab5536f_755eb735",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-07T13:33:31Z",
+      "side": 1,
+      "message": "that makes sense. Still I would suggest to have it more explicit. When you look at the type of botId it\u0027s `string | undefined`. Most people would interpret it as - if it\u0027s not undefined then it\u0027s a valid botId. I would suggest that if we don\u0027t actually have botId then it should be undefined. Then use an explicit field to specify why we don\u0027t have it. It could be `status` or `isNotFound` or whatever else. It\u0027s good to just avoid magic string completely",
+      "parentUuid": "34a2b3cd_2822371f",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 131,
+        "endChar": 18
+      },
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9521ef1b_0eeb2063",
         "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
         "patchSetId": 5
