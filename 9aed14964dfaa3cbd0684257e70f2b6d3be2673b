@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd58347_ea04e0b3",
+        "filename": "lucicfg/starlark/pkg/pkg.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-07T22:15:38Z",
+      "side": 1,
+      "message": "hm, this seems unnecessary, but I guess this is already implemented for the other thingy?",
+      "range": {
+        "startLine": 97,
+        "startChar": 31,
+        "endLine": 97,
+        "endChar": 68
+      },
+      "revId": "9aed14964dfaa3cbd0684257e70f2b6d3be2673b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
