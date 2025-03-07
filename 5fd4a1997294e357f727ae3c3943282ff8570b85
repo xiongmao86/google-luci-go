@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9aa4501a_4db59bec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-07T13:17:03Z",
+      "side": 1,
+      "message": "Yes, I agree it\u0027d be nice to have tests for this. However, we do have a bug filed to [add integration tests](https://taskflow.corp.google.com/workspaces/4383608/work_item/b/383379469?tab\u003dChildren). I would hope this would perfectly fit there. My Jest skills are not very up to date so it might take some time to properly do it right now.",
+      "parentUuid": "45e2311d_d7aae8ad",
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ab7cd46_371de5ca",
         "filename": "milo/ui/src/fleet/hooks/prpc_clients.ts",
         "patchSetId": 5
@@ -97,6 +115,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a62de08_3c418b60",
+        "filename": "milo/ui/src/fleet/hooks/prpc_clients.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-07T13:17:03Z",
+      "side": 1,
+      "message": "That makes perfect sense. I\u0027ve thought about that initially but wasn\u0027t sure of the process to submit changes in other repos. I have made the change now. Thanks!",
+      "parentUuid": "5ab7cd46_371de5ca",
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4ebfde44_519b9127",
@@ -132,6 +168,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e8c6fb_f4197cd2",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-07T13:17:03Z",
+      "side": 1,
+      "message": "If we pass it to the `Tasks` component, we\u0027ll have something like:\n```\nif (!dutID) {\n    return \u003c/\u003e\n}\n```\nat the top of the component meaning some hooks will be rendered conditionally. That\u0027s the approach I had initially but the linter wasn\u0027t happy with that.",
+      "parentUuid": "d215fdf8_f6e93305",
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55db1128_0622bd5b",
@@ -149,6 +203,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7248afa1_91d8eb7d",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-07T13:17:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "55db1128_0622bd5b",
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c03fa7f_b013e296",
@@ -162,6 +234,30 @@
       "writtenOn": "2025-03-07T08:36:22Z",
       "side": 1,
       "message": "`dutId` can be an empty string as I tested. If we pass `device` instead of `dutId` (which we can extract by `extractDutId`) then we would be able to show device name in the warning regading no tasks found.",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 7
+      },
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "187ea20c_c60b53a3",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-07T13:17:03Z",
+      "side": 1,
+      "message": "Isn\u0027t the device name available in the URL?",
+      "parentUuid": "0c03fa7f_b013e296",
       "range": {
         "startLine": 104,
         "startChar": 2,
@@ -220,6 +316,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34a2b3cd_2822371f",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-07T13:17:03Z",
+      "side": 1,
+      "message": "It\u0027s not necessarily an error scenario. We know that some devices won\u0027t be associated to a bot. When there is an error or we are still loading, the `botId` is undefined. Only when we get data back do we set it to the first value available or to the empty string to notify that there were no errors but the operation didn\u0027t \u0027succeed\u0027.",
+      "parentUuid": "0380049c_2fd20d7c",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 131,
+        "endChar": 18
+      },
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9521ef1b_0eeb2063",
         "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
         "patchSetId": 5
@@ -231,6 +351,30 @@
       "writtenOn": "2025-03-07T08:36:22Z",
       "side": 1,
       "message": "Wondering if it is an error, I\u0027d say it\u0027s `warning`.",
+      "range": {
+        "startLine": 133,
+        "startChar": 23,
+        "endLine": 133,
+        "endChar": 28
+      },
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a35754c_c88c4195",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-07T13:17:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9521ef1b_0eeb2063",
       "range": {
         "startLine": 133,
         "startChar": 23,
@@ -254,6 +398,30 @@
       "writtenOn": "2025-03-07T08:36:22Z",
       "side": 1,
       "message": "If we\u0027d pass device instead of dutId we could change to:\n```suggestion\n          Oh no! We didn\u0026apos;t find tasks for \u003ccode\u003e{device.id}\u003c/code\u003e.\n```",
+      "range": {
+        "startLine": 136,
+        "startChar": 10,
+        "endLine": 137,
+        "endChar": 12
+      },
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff589feb_0c92aeb4",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-07T13:17:03Z",
+      "side": 1,
+      "message": "See my comment above regarding some info being available on the URL. I\u0027ll happy to update it if you feel this is a better option.",
+      "parentUuid": "6f10a71a_984ae3cc",
       "range": {
         "startLine": 136,
         "startChar": 10,
