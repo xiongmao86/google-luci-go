@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9dda6f6_75b767cc",
+        "filename": "common/data/caching/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-07T07:07:14Z",
+      "side": 1,
+      "message": "Don\u0027t want to get into this too deeply - moving the import to this package\u0027s tests is better than here (which I did)",
+      "parentUuid": "c94a8a7a_85e59e32",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "63f5596bc9e2bf378cd5a9604e5ddb446deededb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "360acdf8_5df9b51c",
