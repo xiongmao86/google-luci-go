@@ -206,7 +206,11 @@ export const DeviceDetailsPage = () => {
           </TabList>
         </Box>
         <TabPanel value={TabValue.TASKS}>
-          <Tasks dutId={dutId} />
+          {dutId === '' ? (
+            <Alert severity="error">No dut_id set on this device</Alert>
+          ) : (
+            <Tasks dutId={dutId} />
+          )}
         </TabPanel>
         <TabPanel value={TabValue.SCHEDULING}>
           <SchedulingData device={device} />
