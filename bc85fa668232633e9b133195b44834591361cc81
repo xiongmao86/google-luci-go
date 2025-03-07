@@ -52,6 +52,24 @@
       "parentUuid": "8795bfd7_a2ed81c2",
       "revId": "bc85fa668232633e9b133195b44834591361cc81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aebca7f3_ca94b78e",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-07T07:02:23Z",
+      "side": 1,
+      "message": "(the batch command is generally is started once and persists for the duration of the calling process)",
+      "parentUuid": "0f4e5d36_0c3132f7",
+      "revId": "bc85fa668232633e9b133195b44834591361cc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
