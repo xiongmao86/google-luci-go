@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52957664_d53fec53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-07T14:20:48Z",
+      "side": 1,
+      "message": "Well the test file wasn\u0027t testing much really. As I\u0027ve noted in another comment, we have a bug to add more tests to the frontend. I think we could address it there. I guess another important point is that I haven\u0027t written Jest tests for a while now so it will take time. If we absolutely want to have tests for this, I\u0027d say let\u0027s make a separate CL so this one isn\u0027t blocked. What do you think?\n\nI\u0027ve updated the description to add the bug you mentioned, thanks!",
+      "parentUuid": "71a2c362_5c722b2e",
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ab7cd46_371de5ca",
         "filename": "milo/ui/src/fleet/hooks/prpc_clients.ts",
         "patchSetId": 5
@@ -327,6 +345,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78881403_58ef6d76",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-07T14:20:48Z",
+      "side": 1,
+      "message": "Good idea, done!",
+      "parentUuid": "38c848aa_3ccba2af",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 5
+      },
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0380049c_2fd20d7c",
@@ -388,6 +430,30 @@
       "side": 1,
       "message": "that makes sense. Still I would suggest to have it more explicit. When you look at the type of botId it\u0027s `string | undefined`. Most people would interpret it as - if it\u0027s not undefined then it\u0027s a valid botId. I would suggest that if we don\u0027t actually have botId then it should be undefined. Then use an explicit field to specify why we don\u0027t have it. It could be `status` or `isNotFound` or whatever else. It\u0027s good to just avoid magic string completely",
       "parentUuid": "34a2b3cd_2822371f",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 131,
+        "endChar": 18
+      },
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba3afb1_bf5cee74",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-07T14:20:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eab5536f_755eb735",
       "range": {
         "startLine": 131,
         "startChar": 6,
@@ -506,6 +572,30 @@
       "side": 1,
       "message": "Sure, we have in the URL but I think having a component that is independent would benefit that as we may want to use it in different places where we don\u0027t have a name in url.",
       "parentUuid": "ff589feb_0c92aeb4",
+      "range": {
+        "startLine": 136,
+        "startChar": 10,
+        "endLine": 137,
+        "endChar": 12
+      },
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e98e9b30_91488eaf",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-07T14:20:48Z",
+      "side": 1,
+      "message": "I\u0027m leaning towards letting it as is until we really need to.",
+      "parentUuid": "35f483d1_fbbff49c",
       "range": {
         "startLine": 136,
         "startChar": 10,
