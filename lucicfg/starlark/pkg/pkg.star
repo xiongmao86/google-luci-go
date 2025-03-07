@@ -12,60 +12,186 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-def declare(name):
-  """Sets the import name for this lucicfg package.
+"""Symbols available in the default namespace when loading PACKAGE.star file.
 
-  The name must start with @ - all load statements referring to this package as
-  remote code will use this name to refer to .star files within this
-  package.
+Only these symbols (plus Starlark builtins) are available. load(...) is
+forbidden.
+"""
 
-  For repos containing recipes, this should be the same value as the recipe
-  repo-name for consistency, though to avoid recipe<->lucicfg entanglement,
-  this is not a requirement.
+def _declare(name):
+    """Sets the import name for this lucicfg package.
 
-  This statement is required exactly once.
+    The name must start with `@`: all load statements referring to this package
+    from other packages will use this name:
 
-  The names `@stdlib`, `@__main__` and `@proto` are reserved.
+    ```
+    load("@importname//path/within/the/package.star", ...)
+    ```
 
-  Args:
-    name: the name for this package. Required.
-  """
+    See [Modules and packages](#modules-and-packages) for more details.
 
-  _unused(name)
+    This name should be reasonably unique: it is impossible to use two
+    different packages with the same name as dependencies in a single
+    dependency tree (even if they are indirect dependencies).
 
-def require_lucicfg(ver):
-  """Set the minimal lucicfg version required by this package.
+    For repos containing recipes, this should be the same value as the recipe
+    repo-name for consistency, though to avoid recipe<->lucicfg entanglement,
+    this is not a requirement.
 
-  This statement is required exactly once.
+    This statement is required exactly once.
 
-  Args:
-    ver: the minimal lucicfg version required. Required.
-  """
-  _unused(ver)
+    The names `@stdlib`, `@__main__` and `@proto` are reserved.
 
-def depend(name, src):
-  """Require package dependency for the .star files in this package.
+    Args:
+      name: the name for this package. Required.
+    """
+    _unused(name)
 
-  Source information need to be provided and a pin file will be calculated
-  based on its constrains.
+def _require_lucicfg(version):
+    """Sets the minimal lucicfg version required by this package.
 
-  Name must match the name declared by the packacke.
+    This statement is required exactly once.
 
-  Args:
-    name: the name of the depended package. Required.
-    src: a source definition for fetcher to make package source available. Required.
-  """
-  _unused(name, src)
+    Args:
+      version: a string `major.minor.revision` with minimally accepted version.
+        Required.
+    """
+    _unused(version)
+
+def _depend(*, name, source):
+    """Declares a dependency on another lucicfg package.
+
+    This essentially declares that `load("@<name>//<path>", ...)` statements
+    should be resolved to files from the given source at a revision no older
+    than the one specified in the pkg.source.googlesource(...) declaration.
+
+    The name must match the name declared by the dependent package itself in
+    its pkg.declare(...) statement.
+
+    Packages form a dependency DAG. All dependencies with a given name should
+    all be fetched from the same source (the same repo and the same ref), but
+    perhaps have different minimal version constraints. The final single version
+    of the dependency that will be used by all packages in the DAG is picked as
+    a maximal among all collected minimal version constraints (using the git
+    ref's history for finding which version is "larger").
+
+    Thus resolved versions are written into a lock file for the current package.
+    This lock file is used exclusively when this package is the entry point
+    package for some lucicfg execution. In other words, lock files of imported
+    dependencies have no effect on dependency resolution process at all.
+
+    Args:
+      name: the name of the depended package. Required.
+      source: a source definition for fetcher to make package source available.
+        Required.
+    """
+    _unused(name, source)
+
+def _googlesource(*, host, repo, ref, path, minimum_version):
+    """Defines a reference to package source stored in a googlesource.com repo.
+
+    Args:
+      host: a googlesource.com source host name (e.g. `chromium`). Required.
+      repo: a name of the repository on the host (e.g. `chromium/src`).
+        Required.
+      ref: a full git reference (e.g. `refs/heads/main`) to fetch. The history
+        of this reference is used to determine the ordering of all commits when
+        resolving versions of dependencies. Required.
+      path: a directory path to the lucicfg package root (a directory with
+        PACKAGE.star file) within the source repo. Required.
+      minimum_version: a full git commit hash with a minimum compatible version
+        of this dependency. In the final resolved dependency set, the dependency
+        will be at this revision or newer (in case some other package depends
+        on a newer version). Must be reachable from the given git ref. Required.
+
+    Returns:
+      A pkg.source.ref struct that can be passed to pkg.depend(...).
+    """
+    _unused(host, repo, ref, path, minimum_version)
+
+def _read_submodule(path):
+    """Builds a reference to package source by reading a git submodule.
+
+    Works relative to the repository of the package that declared the
+    dependency (aka "the current package repository").
+
+    Constructs pkg.source.googlesource(...) by reading the checked in
+    `.gitmodules` file of the current package repository to figure out the host,
+    the repo, the ref and the minimum version of the dependency identified by
+    the given path.
+
+    Recursive submodules are not supported.
+
+    Args:
+      path: a relative path from the current package directory to the
+        directory (within some git submodule) with the target dependency.
+        Required.
+
+    Returns:
+      A pkg.source.ref struct that can be passed to pkg.depend(...).
+    """
+    _unused(path)
+
+def _read_local(path):
+    """Builds a reference to package source stored in the current repository.
+
+    Works relative to the repository of the package that declared the
+    dependency (aka "the current package repository").
+
+    Constructs pkg.source.googlesource(...) by taking the source reference of
+    the current package and replacing the path there to point to another
+    package.
+
+    Args:
+      path: a relative path from the current package directory to the
+        directory (within the same repository) with the target dependency.
+        Required.
+
+    Returns:
+      A pkg.source.ref struct that can be passed to pkg.depend(...).
+    """
+    _unused(path)
+
+def _fmt_sort_func_args(*, paths, args):
+    """Adds a rule for ordering functions arguments in `lucicfg fmt`.
+
+    Args:
+      paths: forward-slash delimited path prefixes for which this rule applies.
+        lucicfg will organize all rules by path. Rules with duplicate path
+        values are not permitted (i.e. you cannot have two rules with a path
+        of "something", nor can you have the path "something" duplicated within
+        a single rule). When processing files, lucicfg will calculate the file's
+        path as relative to the current lucicfg package, and will select a
+        single rule set based on the longest matching path prefix. For example,
+        if there are two rule sets, one formatting "a" and another formatting
+        "a/folder", then for the file "a/folder/file.star", only the second
+        rules set would apply. If NO rules set matches the file path, then only
+        default formatting will occur. Required.
+      args: a list of arguments allows you to reorder the function call sites,
+        based on the name of the arguments. If this is set, then all functions
+        will be sorted first by the order of its `arg` field, and then
+        alphanumerically. This implies that setting this message without setting
+        any `arg` values will sort all function call sites alphabetically. The
+        sorting only applies to kwarg-style arguments in files matching the
+        rule's paths. Required.
+    """
+    _unused(paths, args)
 
 def _unused(*args):  # @unused
-    """Used exclusively to shut up `unused-variable` lint.
+    """Used exclusively to shut up `unused-variable` lint."""
 
-    DocTags:
-      Hidden.
-    """
-
-load("@pkg//source.star", _source = "source")
-load("@pkg//options.star", _options = "options")
-
-source = _source
-options = _options
+pkg = struct(
+    declare = _declare,
+    require_lucicfg = _require_lucicfg,
+    depend = _depend,
+    source = struct(
+        googlesource = _googlesource,
+        read_submodule = _read_submodule,
+        read_local = _read_local,
+    ),
+    options = struct(
+        fmt = struct(
+            sort_func_args = _fmt_sort_func_args,
+        ),
+    ),
+)
