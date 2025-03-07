@@ -157,8 +157,14 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
         .filter((item) => item !== '');
       const hasValues = (value: string) => {
         for (const item of items) {
-          if (item.value === value) {
-            return true;
+          if (name === 'Members') {
+            if (item.value.toLowerCase() === value.toLowerCase()) {
+              return true;
+            }
+          } else {
+            if (item.value === value) {
+              return true;
+            }
           }
         }
         return false;
