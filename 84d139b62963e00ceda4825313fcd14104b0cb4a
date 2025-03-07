@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17c56a04_1791393a",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-07T14:31:40Z",
+      "side": 1,
+      "message": "I\u0027d say that\u0027s an improvement, but I want to dig a bit deeper.\n\n1. I thought if we wrap the 2 calls into `useTasks` we will hide `botId` from this component. So basically we fetch tasks for this dut and we don\u0027t care about how it is done underneath\n\n2. this still looks like a magic string. You would expect `botId` to be an actual Bot Id and not some magic string. Why wouldn\u0027t we instead just use some status enum? I would expect the signature to look like this:\n\n```\nconst { tasks, error, status, isLoading } \u003d useTasks(\n    dutId,\n    swarmingHost,\n  );\n```\n\nwhere status looks like this:\n\n```\nenum FetchTasksStatus {\n  Ok,\n  BotNotFound,\n  Error\n}\n```",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 29
+      },
+      "revId": "84d139b62963e00ceda4825313fcd14104b0cb4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
