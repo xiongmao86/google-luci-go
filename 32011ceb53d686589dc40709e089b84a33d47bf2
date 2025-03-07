@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bd615cb_1fdbe783",
+        "filename": "lucicfg/depsource/gitsource/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-07T07:00:09Z",
+      "side": 1,
+      "message": "yeah sure",
+      "parentUuid": "a11324ff_f1268c83",
+      "revId": "32011ceb53d686589dc40709e089b84a33d47bf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8127d9e8_f47c8e52",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-05T02:18:44Z",
       "side": 1,
       "message": "Is there any reason we want to change cwd? I feels like `--git-dir` should be enough, no?",
+      "revId": "32011ceb53d686589dc40709e089b84a33d47bf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4137e2b2_d7eaa46a",
+        "filename": "lucicfg/depsource/gitsource/repo_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-07T07:00:09Z",
+      "side": 1,
+      "message": "yeah you\u0027re right",
+      "parentUuid": "8127d9e8_f47c8e52",
       "revId": "32011ceb53d686589dc40709e089b84a33d47bf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
