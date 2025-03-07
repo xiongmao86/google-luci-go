@@ -124,7 +124,7 @@ describe('<GroupsFormList editable/>', () => {
     ).toBeInTheDocument();
   });
 
-  test('shows error message on duplicate item added', async () => {
+  test('shows error message on duplicate item added (case-insensitive)', async () => {
     // Click add button.
     const addButton = screen.queryByTestId('add-button');
     expect(addButton).not.toBeNull();
@@ -134,13 +134,13 @@ describe('<GroupsFormList editable/>', () => {
       .getByTestId('add-textfield')
       .querySelector('textarea');
     expect(textfield).toBeInTheDocument();
-    await userEvent.type(textfield!, 'member1@email.com');
+    await userEvent.type(textfield!, 'member1@Email.com');
     // Add member that already exists.
     const confirmButton = screen.queryByTestId('confirm-button');
     expect(confirmButton).toBeNull();
     // Check correct error message is shown.
     expect(
-      screen.getByText('Invalid Members: member1@email.com'),
+      screen.getByText('Invalid Members: member1@Email.com'),
     ).toBeInTheDocument();
   });
 
@@ -196,6 +196,37 @@ describe('<GroupsFormList editable globs/>', () => {
     // Check correct error message is shown.
     expect(screen.getByText('Invalid Globs: .glob')).toBeInTheDocument();
   });
+  test('shows error message on duplicate item added, case-sensitive', async () => {
+    // Click add button.
+    const addButton = screen.queryByTestId('add-button');
+    expect(addButton).not.toBeNull();
+    act(() => addButton!.click());
+    // Type in textfield.
+    const textfield = screen
+      .getByTestId('add-textfield')
+      .querySelector('textarea');
+    await userEvent.type(textfield!, '*@email.com');
+    // Add member that already exists.
+    const confirmButton = screen.queryByTestId('confirm-button');
+    expect(confirmButton).toBeNull();
+    // Check correct error message is shown.
+    expect(screen.getByText('Invalid Globs: *@email.com')).toBeInTheDocument();
+  });
+  test('allows adding globs, case-sensitive', async () => {
+    // Click add button.
+    const addButton = screen.queryByTestId('add-button');
+    expect(addButton).not.toBeNull();
+    act(() => addButton!.click());
+    // Type in textfield.
+    const textfield = screen
+      .getByTestId('add-textfield')
+      .querySelector('textarea');
+    await userEvent.type(textfield!, '*@Email.com');
+    const confirmButton = screen.queryByTestId('confirm-button');
+    act(() => confirmButton!.click());
+    // Check new member shown in list?
+    expect(screen.getByText('*@Email.com')).toBeInTheDocument();
+  });
 });
 
 describe('<GroupsFormList editable subgroups/>', () => {
@@ -229,7 +260,24 @@ describe('<GroupsFormList editable subgroups/>', () => {
     // Check correct error message is shown.
     expect(screen.getByText('Invalid Subgroups: Subgroup')).toBeInTheDocument();
   });
-
+  test('shows error message on duplicate subgroup added', async () => {
+    // Click add button.
+    const addButton = screen.queryByTestId('add-button');
+    expect(addButton).not.toBeNull();
+    act(() => addButton!.click());
+    // Type in textfield.
+    const textfield = screen
+      .getByTestId('add-textfield')
+      .querySelector('textarea');
+    await userEvent.type(textfield!, 'subgroup1');
+    // Add member that already exists.
+    const confirmButton = screen.queryByTestId('confirm-button');
+    expect(confirmButton).toBeNull();
+    // Check correct error message is shown.
+    expect(
+      screen.getByText('Invalid Subgroups: subgroup1'),
+    ).toBeInTheDocument();
+  });
   test('subgroups link correctly', async () => {
     const groups = mockGroup.nested;
     groups.forEach((group) => {
