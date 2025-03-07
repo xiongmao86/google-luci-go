@@ -696,7 +696,9 @@ func checkGroupsExist(ctx context.Context, groups []string) error {
 				missingRefs = append(missingRefs, r)
 			}
 		}
-		return fmt.Errorf("%w: %s", customerrors.ErrInvalidReference, strings.Join(missingRefs, ", "))
+		hint := "Did you mean google/<group> or mdb/<group>?"
+		return fmt.Errorf("%w: %s. %s",
+			customerrors.ErrInvalidReference, strings.Join(missingRefs, ", "), hint)
 	}
 	return nil
 }
