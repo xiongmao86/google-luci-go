@@ -34,6 +34,9 @@ import (
 	"go.chromium.org/luci/server/tq"
 )
 
+var errRetryTag = errtag.MakeBool("this error should be retried")
+var errIgnoreTag = errtag.MakeBool("this error should be ignored")
+
 func TestTQifyError(t *testing.T) {
 	t.Parallel()
 
