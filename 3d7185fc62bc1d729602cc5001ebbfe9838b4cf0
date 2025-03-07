@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2874c9a_bb083c59",
+        "filename": "lucicfg/doc/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 4341,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-07T22:22:13Z",
+      "side": 1,
+      "message": "all these extra newlines is funny to me 😄",
+      "revId": "3d7185fc62bc1d729602cc5001ebbfe9838b4cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
