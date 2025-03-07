@@ -16,6 +16,41 @@
       "message": "nit: so this can also be wrapped with another function that calls this function with null, this function can then be used whereever you want a url with a default value.\nThat will document what is being done and why null is passed.",
       "revId": "27a7174f321672cd20cf47ae6fc0a3adc9965c09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc395cc7_91d076f2",
+        "filename": "milo/ui/src/common/tools/url_utils/url_utils.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-07T02:10:40Z",
+      "side": 1,
+      "message": "I think you could make this arg optional. Then instead of passing `null` in the other files, just don\u0027t specify the arg.",
+      "fixSuggestions": [
+        {
+          "fixId": "48e4ead1_914e4332",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/common/tools/url_utils/url_utils.ts",
+              "range": {
+                "startLine": 164,
+                "startChar": 0,
+                "endLine": 165,
+                "endChar": 0
+              },
+              "replacement": "  currentTab?: string,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "27a7174f321672cd20cf47ae6fc0a3adc9965c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
