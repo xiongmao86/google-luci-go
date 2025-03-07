@@ -16,6 +16,24 @@
       "message": "Maybe I overlooked something but looks like all usage of batchProc disposes the command process immediately within the function call. So why do we want to store the command in the structure? if we just pass it through arg I imaging we don\u0027t need the lock anymore, right?",
       "revId": "bc85fa668232633e9b133195b44834591361cc81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8795bfd7_a2ed81c2",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-03-07T04:19:20Z",
+      "side": 1,
+      "message": "Or make batchProc a wrapper for exec.Cmd and create a new one every time when we want to call it? WDYT?",
+      "parentUuid": "a7edfd00_3dcccefe",
+      "revId": "bc85fa668232633e9b133195b44834591361cc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
