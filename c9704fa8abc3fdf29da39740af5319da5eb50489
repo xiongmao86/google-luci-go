@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd7d0d94_7e36be99",
+        "filename": "lucicfg/starlark/pkg/pkg.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-07T22:50:53Z",
+      "side": 1,
+      "message": "Doesn\u0027t fit into only line, tripping the linter. Split into separate sentences.",
+      "parentUuid": "14deff3a_9ff2b0af",
+      "revId": "c9704fa8abc3fdf29da39740af5319da5eb50489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5582e55d_91c3af42",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-07T22:22:13Z",
       "side": 1,
       "message": "newest",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "c9704fa8abc3fdf29da39740af5319da5eb50489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a7bbc3_8241de85",
+        "filename": "lucicfg/starlark/pkg/pkg.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-07T22:50:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5582e55d_91c3af42",
       "range": {
         "startLine": 67,
         "startChar": 6,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "766d1a8c_65b366d0",
+        "filename": "lucicfg/starlark/pkg/pkg.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-07T22:50:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74322d14_a10bcd8b",
+      "range": {
+        "startLine": 68,
+        "startChar": 48,
+        "endLine": 68,
+        "endChar": 54
+      },
+      "revId": "c9704fa8abc3fdf29da39740af5319da5eb50489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f23e9ff9_0f88b9af",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-03-07T22:22:13Z",
       "side": 1,
       "message": "The?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 4
+      },
+      "revId": "c9704fa8abc3fdf29da39740af5319da5eb50489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d0c0cf_c7a79fb1",
+        "filename": "lucicfg/starlark/pkg/pkg.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-07T22:50:53Z",
+      "side": 1,
+      "message": "Done. Also added more details about the lock file.",
+      "parentUuid": "f23e9ff9_0f88b9af",
       "range": {
         "startLine": 70,
         "startChar": 0,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca128d12_11bb116d",
+        "filename": "lucicfg/starlark/pkg/pkg.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-07T22:50:53Z",
+      "side": 1,
+      "message": "It says \"to the directory\". Clarified.",
+      "parentUuid": "19574fcf_e2ac206b",
+      "range": {
+        "startLine": 120,
+        "startChar": 62,
+        "endLine": 120,
+        "endChar": 72
+      },
+      "revId": "c9704fa8abc3fdf29da39740af5319da5eb50489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cb643fc_4c3f8931",
@@ -123,6 +237,30 @@
       "writtenOn": "2025-03-07T22:22:13Z",
       "side": 1,
       "message": "unsure about this - local stuff may need to actually be a different construct under the hood for e.g. uncommitted things. We should read local things off disk/checkout, not via googlesource cache.",
+      "range": {
+        "startLine": 134,
+        "startChar": 26,
+        "endLine": 134,
+        "endChar": 38
+      },
+      "revId": "c9704fa8abc3fdf29da39740af5319da5eb50489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6944aaa_1a39bd94",
+        "filename": "lucicfg/starlark/pkg/pkg.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-07T22:50:53Z",
+      "side": 1,
+      "message": "This is formulated from the pespective of checked in files for now. We\u0027ll need a separate design/docs pass for supporting dirty checkouts. I don\u0027t have a good mental picture of how this will work with dirty checkouts yet.",
+      "parentUuid": "7cb643fc_4c3f8931",
       "range": {
         "startLine": 134,
         "startChar": 26,
