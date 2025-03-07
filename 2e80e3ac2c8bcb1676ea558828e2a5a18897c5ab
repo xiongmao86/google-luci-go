@@ -33,6 +33,24 @@
       "message": "lgtm assuming you verified there are no existing pools like that",
       "revId": "2e80e3ac2c8bcb1676ea558828e2a5a18897c5ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "055e7267_efe99921",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-07T01:25:13Z",
+      "side": 1,
+      "message": "Yes confirmed by checking all existing pools.cfg",
+      "parentUuid": "f630bb59_98a93d89",
+      "revId": "2e80e3ac2c8bcb1676ea558828e2a5a18897c5ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
