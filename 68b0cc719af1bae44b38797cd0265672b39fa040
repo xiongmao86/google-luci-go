@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ff74d51e_ff9694ea",
+        "filename": "milo/ui/src/fleet/pages/redirects/single_device_redirect.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-08T09:58:37Z",
+      "side": 1,
+      "message": "It was a decent amount of work in this CL to try to set up initial test code for us to mock ListDevices and test routing logic (though I was able to reference LUCI UI code for ideas) - \n\nI think these are things we hadn\u0027t previously been doing in Fleet Console code, but I\u0027m hoping it will be easier for us to start using these test patterns more now that we have them handy~",
+      "revId": "68b0cc719af1bae44b38797cd0265672b39fa040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "19b3f982_90448153",
         "filename": "milo/ui/src/fleet/pages/redirects/single_device_redirect.tsx",
         "patchSetId": 1
