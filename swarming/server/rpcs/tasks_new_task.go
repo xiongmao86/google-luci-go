@@ -1056,6 +1056,7 @@ func applyRBE(ctx context.Context, tr *model.TaskRequest, state *RequestState, p
 	if useRBE {
 		tr.RBEInstance = poolCfg.RBEInstance
 		tr.Tags = append(tr.Tags, fmt.Sprintf("rbe:%s", poolCfg.RBEInstance))
+		tr.RBEEffectiveBotIDDimension = poolCfg.RBEEffectiveBotIDDimension
 	} else {
 		tr.Tags = append(tr.Tags, "rbe:none")
 	}

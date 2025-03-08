@@ -585,7 +585,8 @@ func EnqueueNew(ctx context.Context, tr *model.TaskRequest, ttr *model.TaskToRun
 	taskID := model.RequestKeyToTaskID(tr.Key, model.AsRequest)
 	sliceIndex := ttr.TaskSliceIndex()
 	s := tr.TaskSlices[sliceIndex]
-	botID, constrains, err := dimsToBotIDAndConstraints(s.Properties.Dimensions)
+	pool := tr.Pool()
+	botID, constrains, err := dimsToBotIDAndConstraints(ctx, s.Properties.Dimensions, tr.RBEEffectiveBotIDDimension, pool)
 	if err != nil {
 		return err
 	}
@@ -619,20 +620,27 @@ func EnqueueNew(ctx context.Context, tr *model.TaskRequest, ttr *model.TaskToRun
 	})
 }
 
-func dimsToBotIDAndConstraints(dims model.TaskDimensions) (botID string, constraints []*internalspb.EnqueueRBETask_Constraint, err error) {
-	// TODO(chanli): handle the special ChromeOS case where Scheduke schedules
-	// tasks targeting specific duts.
-	// The short-term workaround would be using `dut_id` as bot id when
-	// communicating with RBE, since bots and duts are 1-1 mapped as of now.
-	// In the long term after bots and duts are decoupled (bots become generic
-	// and can talk to any duts), we could remove it.
+func dimsToBotIDAndConstraints(ctx context.Context, dims model.TaskDimensions, rbeEffectiveBotIDDim, pool string) (botID string, constraints []*internalspb.EnqueueRBETask_Constraint, err error) {
+	var effectiveBotIDFromBot, effectiveBotID string
 	for key, values := range dims {
-		switch key {
-		case "id":
+		switch {
+		case key == "id":
 			if len(values) != 1 || strings.Contains(values[0], "|") {
 				return "", nil, errors.Reason("invalid id dimension: %q", values).Err()
 			}
 			botID = values[0]
+			if rbeEffectiveBotIDDim != "" {
+				var err error
+				effectiveBotIDFromBot, err = getEffectiveBotID(ctx, botID)
+				if err != nil {
+					return "", nil, errors.Annotate(err, "failed to get effective bot ID").Err()
+				}
+			}
+		case rbeEffectiveBotIDDim != "" && key == rbeEffectiveBotIDDim:
+			if len(values) != 1 || strings.Contains(values[0], "|") {
+				return "", nil, errors.Reason("invalid %q dimension: %q", rbeEffectiveBotIDDim, values).Err()
+			}
+			effectiveBotID = deriveEffectiveBotID(pool, values[0])
 		default:
 			for _, v := range values {
 				constraints = append(constraints, &internalspb.EnqueueRBETask_Constraint{
@@ -642,6 +650,29 @@ func dimsToBotIDAndConstraints(dims model.TaskDimensions) (botID string, constra
 			}
 		}
 	}
+	if effectiveBotIDFromBot != "" && effectiveBotID != "" && effectiveBotIDFromBot != effectiveBotID {
+		return "", nil, errors.Reason(
+			"conflicting effective bot IDs: %q (according to bot %q) and %q (according to task)",
+			effectiveBotIDFromBot, botID, effectiveBotID).Err()
+	}
+	if effectiveBotIDFromBot != "" {
+		botID = effectiveBotIDFromBot
+	}
+	if effectiveBotID != "" {
+		botID = effectiveBotID
+	}
 
 	return botID, constraints, nil
+}
+
+func getEffectiveBotID(ctx context.Context, botID string) (string, error) {
+	info := &model.BotInfo{Key: model.BotInfoKey(ctx, botID)}
+	if err := datastore.Get(ctx, info); err != nil {
+		return "", err
+	}
+	return info.RBEEffectiveBotID, nil
+}
+
+func deriveEffectiveBotID(pool, base string) string {
+	return fmt.Sprintf("%s--%s", pool, base)
 }
