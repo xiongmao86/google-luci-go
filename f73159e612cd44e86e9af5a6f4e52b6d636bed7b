@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf1a48c7_e68bca1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-08T04:17:42Z",
+      "side": 1,
+      "message": "Stupid problems are stupid.",
+      "revId": "f73159e612cd44e86e9af5a6f4e52b6d636bed7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ba35fd9_0bcf6fa6",
+        "filename": "lucicfg/path.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-08T04:17:42Z",
+      "side": 1,
+      "message": "Paths like \"../../.\". Maybe I\u0027m missing some subtlety?..",
+      "range": {
+        "startLine": 109,
+        "startChar": 22,
+        "endLine": 109,
+        "endChar": 65
+      },
+      "revId": "f73159e612cd44e86e9af5a6f4e52b6d636bed7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
