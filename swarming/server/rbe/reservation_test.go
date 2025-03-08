@@ -648,12 +648,23 @@ func TestEnqueueTasks(t *testing.T) {
 
 func TestDimsToBotIDAndConstraints(t *testing.T) {
 	t.Parallel()
+	ctx := memory.Use(context.Background())
+
+	bot2 := "bot2"
+	botInfo := &model.BotInfo{
+		Key:               model.BotInfoKey(ctx, bot2),
+		RBEEffectiveBotID: "pool--bot2",
+	}
+	assert.NoErr(t, datastore.Put(ctx, botInfo))
+
 	cases := []struct {
-		name        string
-		dims        model.TaskDimensions
-		botID       string
-		constraints []*internalspb.EnqueueRBETask_Constraint
-		err         string
+		name                 string
+		dims                 model.TaskDimensions
+		botID                string
+		constraints          []*internalspb.EnqueueRBETask_Constraint
+		rbeEffectiveBotIDDim string
+		pool                 string
+		err                  string
 	}{
 		{
 			name: "ok_with_bot_id",
@@ -676,12 +687,58 @@ func TestDimsToBotIDAndConstraints(t *testing.T) {
 				{Key: "key", AllowedValues: []string{"value"}},
 			},
 		},
+		{
+			name: "ok_to_translate_id_with_effective_one",
+			dims: model.TaskDimensions{
+				"id": {"bot2"},
+			},
+			botID:                "pool--bot2",
+			rbeEffectiveBotIDDim: "dut_id",
+		},
+		{
+			name: "ok_with_effective_bot_id",
+			dims: model.TaskDimensions{
+				"dut_id": {"value"},
+			},
+			botID:                "pool--value",
+			rbeEffectiveBotIDDim: "dut_id",
+			pool:                 "pool",
+		},
+		{
+			name: "ok_with_id_and_effective_bot_id_if_not_confilicting",
+			dims: model.TaskDimensions{
+				"id":     {"bot2"},
+				"dut_id": {"bot2"},
+			},
+			botID:                "pool--bot2",
+			rbeEffectiveBotIDDim: "dut_id",
+			pool:                 "pool",
+		},
+		{
+			name: "failed_to_get_effective_bot_id",
+			dims: model.TaskDimensions{
+				"id": {"bot1"},
+			},
+			rbeEffectiveBotIDDim: "dut_id",
+			pool:                 "pool",
+			err:                  `failed to get effective bot ID`,
+		},
+		{
+			name: "confilicting_effective_bot_id",
+			dims: model.TaskDimensions{
+				"id":     {"bot2"},
+				"dut_id": {"value"},
+			},
+			rbeEffectiveBotIDDim: "dut_id",
+			pool:                 "pool",
+			err:                  `conflicting effective bot IDs: "pool--bot2" (according to bot "bot2") and "pool--value" (according to task)`,
+		},
 	}
 
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
-			botID, constraints, err := dimsToBotIDAndConstraints(tc.dims)
+			botID, constraints, err := dimsToBotIDAndConstraints(ctx, tc.dims, tc.rbeEffectiveBotIDDim, tc.pool)
 			assert.That(t, botID, should.Equal(tc.botID))
 			assert.That(t, constraints, should.Match(tc.constraints))
 			if tc.err == "" {

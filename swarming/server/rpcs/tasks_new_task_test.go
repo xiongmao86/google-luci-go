@@ -1951,6 +1951,7 @@ func TestApplyRBE(t *testing.T) {
 					BotModeAllocation: []*configpb.Pool_RBEMigration_BotModeAllocation{
 						{Mode: configpb.Pool_RBEMigration_BotModeAllocation_HYBRID, Percent: 100},
 					},
+					EffectiveBotIdDimension: "dut_id",
 				}
 			}
 			return MockRequestState(ctx, state)
@@ -1990,6 +1991,7 @@ func TestApplyRBE(t *testing.T) {
 			assert.NoErr(t, err)
 			assert.That(t, ents.request.RBEInstance, should.Equal("rbe_instance"))
 			assert.That(t, ents.request.Tags, should.Contain("rbe:rbe_instance"))
+			assert.That(t, ents.request.RBEEffectiveBotIDDimension, should.Equal("dut_id"))
 		})
 
 		t.Run("rbe_0", func(t *ftt.Test) {
