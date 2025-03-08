@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b3f982_90448153",
+        "filename": "milo/ui/src/fleet/pages/redirects/single_device_redirect.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-08T09:56:47Z",
+      "side": 1,
+      "message": "I was initially planning to make this part of the same code as \u003cDeviceListPage /\u003e, but I decided that it would be easier to maintain if this was a separate route. \n\nAlso, for a URL redirect that I think will mostly be used by automation, I don\u0027t think it matters too much what the specific URL format used is.",
+      "revId": "68b0cc719af1bae44b38797cd0265672b39fa040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9951a4d0_1e6ad3cf",
+        "filename": "milo/ui/src/fleet/routes.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-08T09:56:47Z",
+      "side": 1,
+      "message": "FYI, I was thinking this new redirects route path might be a good place to add our future Swarming redirect logic ( See: http://b/398954696#comment3 ) as well",
+      "fixSuggestions": [
+        {
+          "fixId": "f38b1893_be51582c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/routes.ts",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "          {\n            path: \u0027swarming\u0027,\n            index: true,\n            lazy: () \u003d\u003e import(\u0027@/fleet/pages/redirects/swarming_redirect\u0027),\n          },\n"
+            }
+          ]
+        }
+      ],
+      "revId": "68b0cc719af1bae44b38797cd0265672b39fa040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
