@@ -309,6 +309,12 @@ type BotInfo struct {
 	// This is used to skip recording the same event over and over if the bot
 	// retries the call.
 	LastEventDedupKey string `gae:"last_event_dedup_key,noindex"`
+
+	// RBEEffectiveBotID is the derived bot ID to use to communicate with RBE.
+	//
+	// It is stored here so that if a task requests a bot by ID, we can find
+	// the mapped RBE bot ID to create RBE reservation.
+	RBEEffectiveBotID string `gae:"rbe_effective_bot_id,noindex"`
 }
 
 // LastTaskDetails holds information about the task most recently finished by
