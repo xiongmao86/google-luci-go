@@ -17,8 +17,10 @@ package lucicfg
 import (
 	"context"
 	"fmt"
+	"path"
 	"path/filepath"
 	"sort"
+	"strings"
 
 	"go.starlark.net/starlark"
 
@@ -45,7 +47,7 @@ type State struct {
 	Inputs  Inputs   // all inputs, exactly as passed to Generate.
 	Output  Output   // all generated config files, populated at the end
 	Meta    Meta     // lucicfg parameters, settable through Starlark
-	Visited []string // visited Starlark modules from Inputs
+	Visited []string // visited Starlark modules from the main package in Inputs
 
 	vars        vars.Vars         // holds state of lucicfg.var() variables
 	seq         sequences         // holds state for __native__.sequence_next()
@@ -228,19 +230,59 @@ func init() {
 		return call.State.vars.Get(call.Thread, id, def)
 	})
 
-	// package_dir(from_dir) returns a relative path to the main package.
+	// package_dir(from_dir) returns a relative path from the given `from_dir`
+	// to the main package root.
+	//
+	// `from_dir` is itself given as relative path from the main package root
+	// and it is allowed to have ".." in it and be outside of the main package
+	// root (but it should still be within the repository containing the main
+	// package).
+	//
+	// This function essentially reverses the relative path.
+	//
+	// For example, imagine the following repository layout:
+	//   generated/
+	//      luci/
+	//         project.cfg
+	//         ...
+	//   starlark/    <- the main package root
+	//       main.star
+	//
+	// Then a reasonable question to ask is what is a relative path from the
+	// generated files to the package root. Here `from_dir` will be
+	// "../generated/luci" and package_dir("../generated/luci") return value
+	// will be "../../starlark".
+	//
+	// Answering this question requires knowing the path to the main package
+	// within its hosting repository.
+	//
+	// Returns (rel_path, True) on success and ("", False) if the "from_dir" is
+	// outside of the repository.
 	declNative("package_dir", func(call nativeCall) (starlark.Value, error) {
 		var fromDir starlark.String
 		if err := call.unpack(1, &fromDir); err != nil {
 			return nil, err
 		}
-		// Abs path to the generated output.
-		fromAbs := filepath.Join(call.State.Inputs.Path, filepath.FromSlash(fromDir.GoString()))
-		// Relative path from generated outputs to the main package dir.
-		rel, err := filepath.Rel(fromAbs, call.State.Inputs.Path)
-		if err != nil {
-			return nil, err
+
+		// Cleaned path from the repository root to the requested directory.
+		repoPath := path.Join(call.State.Inputs.Entry.Path, fromDir.GoString())
+		if strings.HasPrefix(repoPath, "../") {
+			return starlark.Tuple{starlark.String(""), starlark.False}, nil
 		}
-		return starlark.String(filepath.ToSlash(rel)), nil
+
+		// Relative path from the requested directory to the main package root.
+		// Note that filepath.Rel doesn't actually use cwd nor touches file system,
+		// so it is fine to use it.
+		rel, err := filepath.Rel(
+			filepath.FromSlash(repoPath),
+			filepath.FromSlash(call.State.Inputs.Entry.Path),
+		)
+		if err != nil {
+			return starlark.Tuple{starlark.String(""), starlark.False}, nil
+		}
+		return starlark.Tuple{
+			starlark.String(filepath.ToSlash(rel)),
+			starlark.True,
+		}, nil
 	})
 }
