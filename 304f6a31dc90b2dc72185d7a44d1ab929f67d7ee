@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c52e6ed_f9acf6da",
+        "filename": "starlark/interpreter/interpreter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-08T02:16:50Z",
+      "side": 1,
+      "message": "yeah this is now really close to depsource.Fetcher...",
+      "revId": "304f6a31dc90b2dc72185d7a44d1ab929f67d7ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
