@@ -172,11 +172,7 @@ export function GroupForm({ name, refetchList }: GroupFormProps) {
       membersRef.current?.getItems() || [],
     );
     const editedSubgroups = subgroupsRef.current?.getItems();
-    const editedGlobs = addPrefixToItems(
-      'user',
-      globsRef.current?.getItems() || [],
-    );
-
+    const editedGlobs = globsRef.current?.getItems();
     const editedGroup = AuthGroup.fromPartial({
       name: name,
       description: description || '',
