@@ -16,6 +16,12 @@ import { Alert, AlertTitle, Link } from '@mui/material';
 import { GridColDef, GridRowParams } from '@mui/x-data-grid';
 
 import CentralizedProgress from '@/clusters/components/centralized_progress/centralized_progress';
+import {
+  getCurrentPageIndex,
+  getPageSize,
+  getPageToken,
+  usePagerContext,
+} from '@/common/components/params_pager';
 import { genFeedbackUrl } from '@/common/tools/utils';
 import { StyledGrid } from '@/fleet/components/styled_data_grid';
 import { FEEDBACK_BUGANIZER_BUG_ID } from '@/fleet/constants/feedback';
@@ -31,13 +37,19 @@ import {
 } from '@/fleet/utils/builds';
 import { prettyDateTime, prettySeconds } from '@/fleet/utils/dates';
 import { getErrorMessage } from '@/fleet/utils/errors';
+import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 import {
   TaskResultResponse,
   TaskState,
   taskStateToJSON,
 } from '@/proto/go.chromium.org/luci/swarming/proto/api_v2/swarming.pb';
 
+import { Pagination } from './pagination';
 import { BOT_NOT_FOUND, useTasks } from './use_tasks';
+
+const UNKNOWN_ROW_COUNT = -1;
+const DEFAULT_PAGE_SIZE = 25;
+const DEFAULT_PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 
 // Similar to Swarming's implementation in:
 // https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/luci/appengine/swarming/ui2/modules/task-page/task-page-helpers.js;l=100;drc=6c1b10b83a339300fc10d5f5e08a56f1c48b3d3e
@@ -91,10 +103,17 @@ export const Tasks = ({
   dutId: string;
   swarmingHost?: string;
 }) => {
-  const { botId, tasks, error, isError, isLoading } = useTasks(
+  const [searchParams] = useSyncedSearchParams();
+  const pagerCtx = usePagerContext({
+    pageSizeOptions: DEFAULT_PAGE_SIZE_OPTIONS,
+    defaultPageSize: DEFAULT_PAGE_SIZE,
+  });
+  const { botId, tasks, nextPageToken, error, isError, isLoading } = useTasks({
     dutId,
     swarmingHost,
-  );
+    limit: getPageSize(pagerCtx, searchParams),
+    cursor: getPageToken(pagerCtx, searchParams),
+  });
 
   if (botId === BOT_NOT_FOUND) {
     return (
@@ -210,12 +229,23 @@ export const Tasks = ({
 
   return (
     <StyledGrid
+      slots={{ pagination: Pagination }}
+      slotProps={{
+        pagination: { pagerCtx: pagerCtx, nextPageToken: nextPageToken },
+      }}
+      paginationMode="server"
+      pageSizeOptions={pagerCtx.options.pageSizeOptions}
+      paginationModel={{
+        page: getCurrentPageIndex(pagerCtx),
+        pageSize: getPageSize(pagerCtx, searchParams),
+      }}
+      rowCount={UNKNOWN_ROW_COUNT}
       rows={taskGridData}
       columns={columns}
+      loading={isLoading}
       disableColumnMenu
       disableColumnFilter
       disableRowSelectionOnClick
-      hideFooterPagination
       getRowClassName={getRowClassName}
       sx={{
         '& .row--failure': {
