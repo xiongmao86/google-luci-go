@@ -15,15 +15,21 @@
 package gsutil
 
 import (
+	"bufio"
 	"bytes"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"go.chromium.org/luci/common/errors"
 )
 
+const defaultBotoEnvVar = "BOTO_CONFIG"
+const botoFileBotoBlockHeader = "[Boto]"
+
 // Boto represents a subset of .boto gsutil configuration file.
 type Boto struct {
+	botoSection       []byte // [Boto] block of a .boto file.
 	StateDir          string // value of GSUtil.state_dir
 	RefreshToken      string // value of Credentials.gs_oauth2_refresh_token
 	GCEServiceAccount string // value of GoogleCompute.service_account
@@ -73,7 +79,54 @@ func (b *Boto) Write(path string) error {
 		opts("provider_token_uri", b.ProviderTokenURI)
 	}
 
+	if b.botoSection != nil {
+		line("")
+		line(botoFileBotoBlockHeader)
+		buf.Write(b.botoSection)
+	}
+
 	return os.WriteFile(path, buf.Bytes(), 0600)
+}
+
+func readBotoSection(path string) ([]byte, error) {
+	f, err := os.OpenFile(path, os.O_RDONLY, 0600)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to read existing .boto file at %s", path).Err()
+	}
+
+	defer f.Close()
+
+	buf := bytes.Buffer{}
+
+	s := bufio.NewScanner(f)
+	sectionFound := false
+	for s.Scan() {
+		ln := s.Text()
+		if ln == botoFileBotoBlockHeader {
+			sectionFound = true
+			continue
+		}
+
+		if sectionFound && strings.HasPrefix(ln, "[") {
+			break
+		}
+
+		if sectionFound {
+			buf.WriteString(ln)
+			buf.WriteRune('\n')
+			continue
+		}
+	}
+
+	if s.Err() != nil {
+		return nil, errors.Annotate(s.Err(), "failed to read existing .boto file at %s", path).Err()
+	}
+
+	if !sectionFound {
+		return nil, nil
+	}
+
+	return buf.Bytes(), nil
 }
 
 // PrepareStateDir prepares a directory (based on b.StateDir) for gsutil to keep
@@ -83,6 +136,19 @@ func (b *Boto) Write(path string) error {
 func PrepareStateDir(b *Boto) (string, error) {
 	if err := os.MkdirAll(b.StateDir, 0700); err != nil {
 		return "", errors.Annotate(err, "failed to create gsutil state dir at %s", b.StateDir).Err()
+	}
+
+	// If BOTO_CONFIG is set and '[Boto]' block in the config exists, copy
+	// the block into the newly generated config. This block contains
+	// proxy configuration.
+	if current, ok := os.LookupEnv(defaultBotoEnvVar); ok {
+		botoSection, err := readBotoSection(current)
+		if err != nil {
+			if !errors.Is(err, os.ErrNotExist) {
+				return "", err
+			}
+		}
+		b.botoSection = botoSection
 	}
 
 	botoCfg := filepath.Join(b.StateDir, ".boto")
