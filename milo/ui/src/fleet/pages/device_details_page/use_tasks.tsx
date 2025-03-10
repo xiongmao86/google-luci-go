@@ -26,12 +26,20 @@ import { useBotsClient } from '@/swarming/hooks/prpc_clients';
 
 export const BOT_NOT_FOUND = '_BOT_NOT_FOUND';
 
-export const useTasks = (
-  dutId: string,
-  swarmingHost: string,
-): {
+export const useTasks = ({
+  dutId,
+  limit,
+  cursor,
+  swarmingHost,
+}: {
+  dutId: string;
+  limit: number;
+  cursor: string;
+  swarmingHost: string;
+}): {
   botId: string | undefined;
   tasks: readonly TaskResultResponse[] | undefined;
+  nextPageToken: string;
   error: unknown;
   isError: boolean;
   isLoading: boolean;
@@ -63,7 +71,8 @@ export const useTasks = (
     ...client.ListBotTasks.query(
       BotTasksRequest.fromPartial({
         botId: botId,
-        limit: 30,
+        limit: limit,
+        cursor: cursor,
         state: StateQuery.QUERY_ALL,
         sort: SortQuery.QUERY_STARTED_TS,
       }),
@@ -76,6 +85,7 @@ export const useTasks = (
   return {
     botId,
     tasks: tasksQuery.data?.items,
+    nextPageToken: tasksQuery.data?.cursor || '',
     error: botQuery.error || tasksQuery.error,
     isError: botQuery.isError || tasksQuery.isError,
     isLoading: botQuery.isLoading || tasksQuery.isLoading,
