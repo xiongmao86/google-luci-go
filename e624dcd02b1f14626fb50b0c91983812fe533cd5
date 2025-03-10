@@ -16,6 +16,24 @@
       "message": "A more accurate representation would be `[\u0027user:member1@email.com\u0027, \u0027user:member2@email.com\u0027]`.\n\nAnd for globs, the identity type is also specified, e.g. `[\u0027user:*@email.com\u0027]`.",
       "revId": "e624dcd02b1f14626fb50b0c91983812fe533cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4b295d0_f1cd95ec",
+        "filename": "milo/ui/src/authdb/testing_tools/mocks/group_individual_mock.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-03-10T03:57:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faa76603_2f176b19",
+      "revId": "e624dcd02b1f14626fb50b0c91983812fe533cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
