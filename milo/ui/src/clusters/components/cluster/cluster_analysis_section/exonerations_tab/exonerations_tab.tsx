@@ -38,13 +38,17 @@ import {
 import { prpcRetrier } from '@/clusters/tools/prpc_retrier';
 import {
   QueryTestVariantFailureRateRequest,
-  TestVariantIdentifier,
 } from '@/proto/go.chromium.org/luci/analysis/proto/v1/test_variants.pb';
 
 import { ClusterContext } from '../../cluster_context';
 
 import ExonerationsTableHead from './exonerations_table_head/exonerations_table_head';
 import ExonerationsTableRow from './exonerations_table_row/exonerations_table_row';
+
+// TODO(gregorynisbet): Remove this.
+//
+// This temporarily works around the effects of https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6312274 .
+const TestVariantIdentifier = QueryTestVariantFailureRateRequest.TestVariant
 
 interface Props {
   // The name of the tab.
