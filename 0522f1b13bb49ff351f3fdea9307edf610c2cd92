@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c21ef6e9_39ae8b9f",
+        "filename": "lucicfg/generator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-10T15:48:29Z",
+      "side": 1,
+      "message": "🤔",
+      "range": {
+        "startLine": 85,
+        "startChar": 39,
+        "endLine": 85,
+        "endChar": 50
+      },
+      "revId": "0522f1b13bb49ff351f3fdea9307edf610c2cd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "529bfdec_af743a0b",
+        "filename": "lucicfg/path.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-10T15:48:29Z",
+      "side": 1,
+      "message": "I wonder... should we use `path` instead of `filepath`? Will this introduce non-determinism based on host OS now (if anyone actually ever runs lucicfg on windows at least...)",
+      "revId": "0522f1b13bb49ff351f3fdea9307edf610c2cd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be42755a_bbf921aa",
+        "filename": "lucicfg/pkg/findroot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-10T15:48:29Z",
+      "side": 1,
+      "message": "closest",
+      "range": {
+        "startLine": 26,
+        "startChar": 55,
+        "endLine": 26,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "83bca0c0_fc727cbf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "lucicfg/pkg/findroot.go",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "// findRoot, given a directory path on disk, finds the closest repository or\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0522f1b13bb49ff351f3fdea9307edf610c2cd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac58c3e8_506e7f25",
+        "filename": "lucicfg/pkg/findroot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-10T15:48:29Z",
+      "side": 1,
+      "message": "should this be allowed? Probably should be an error?",
+      "revId": "0522f1b13bb49ff351f3fdea9307edf610c2cd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f2b6b42_d11ab0d0",
+        "filename": "lucicfg/pkg/pkg.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-10T15:48:29Z",
+      "side": 1,
+      "message": "maybe Script or ScriptPath? So Entry.Script or Entry.ScriptPath in other contexts?",
+      "revId": "0522f1b13bb49ff351f3fdea9307edf610c2cd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90dfc7be_3579a7cf",
+        "filename": "lucicfg/pkg/pkg.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-10T15:48:29Z",
+      "side": 1,
+      "message": "I assume without a declared package name (just @__main__?)? I guess package name only matters when loading from other dependencies, and nothing would be able to depend on this until there is a real PACKAGE.star?",
+      "revId": "0522f1b13bb49ff351f3fdea9307edf610c2cd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16639302_f9f6a50a",
+        "filename": "lucicfg/pkg/pkg.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-10T15:48:29Z",
+      "side": 1,
+      "message": "Why not just add this to entry?",
+      "range": {
+        "startLine": 54,
+        "startChar": 34,
+        "endLine": 55,
+        "endChar": 20
+      },
+      "revId": "0522f1b13bb49ff351f3fdea9307edf610c2cd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

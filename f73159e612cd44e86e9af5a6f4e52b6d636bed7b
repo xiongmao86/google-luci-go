@@ -39,6 +39,30 @@
       },
       "revId": "f73159e612cd44e86e9af5a6f4e52b6d636bed7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f51b3d1_f629fa6e",
+        "filename": "lucicfg/path.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-10T15:48:29Z",
+      "side": 1,
+      "message": "I think its a side effect of these functions all want to produce non-empty strings for all inputs.",
+      "parentUuid": "1ba35fd9_0bcf6fa6",
+      "range": {
+        "startLine": 109,
+        "startChar": 22,
+        "endLine": 109,
+        "endChar": 65
+      },
+      "revId": "f73159e612cd44e86e9af5a6f4e52b6d636bed7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
