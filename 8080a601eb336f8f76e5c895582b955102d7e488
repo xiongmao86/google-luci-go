@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08e8866b_0d3fcabe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-03-10T21:08:35Z",
+      "side": 1,
+      "message": "Thanks for taking time from your vacation to approve my CL",
+      "revId": "8080a601eb336f8f76e5c895582b955102d7e488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
