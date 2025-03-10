@@ -108,6 +108,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8affb20_1882d9e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-10T14:44:33Z",
+      "side": 1,
+      "message": "As discussed on GVC (thank you for this discussion, it was much easier to see you POV), please take some time on Jest ramp-up and prepare tests for this CL as well. Thank you!",
+      "parentUuid": "52957664_d53fec53",
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "534db5e1_e7a0b7d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-10T14:44:33Z",
+      "side": 1,
+      "message": "As per discussion and previous comment, please work on adding tests. Thank you!",
+      "parentUuid": "9aa4501a_4db59bec",
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ab7cd46_371de5ca",
         "filename": "milo/ui/src/fleet/hooks/prpc_clients.ts",
         "patchSetId": 5
@@ -312,6 +348,30 @@
       "side": 1,
       "message": "Isn\u0027t the device name available in the URL?",
       "parentUuid": "0c03fa7f_b013e296",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 7
+      },
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dc0c056_b1acccfe",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-10T14:44:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "187ea20c_c60b53a3",
       "range": {
         "startLine": 104,
         "startChar": 2,
@@ -596,6 +656,30 @@
       "side": 1,
       "message": "I\u0027m leaning towards letting it as is until we really need to.",
       "parentUuid": "35f483d1_fbbff49c",
+      "range": {
+        "startLine": 136,
+        "startChar": 10,
+        "endLine": 137,
+        "endChar": 12
+      },
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3372feac_e8d8e73d",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-10T14:44:33Z",
+      "side": 1,
+      "message": "As discussed, lets stay with `dutId`.",
+      "parentUuid": "e98e9b30_91488eaf",
       "range": {
         "startLine": 136,
         "startChar": 10,
