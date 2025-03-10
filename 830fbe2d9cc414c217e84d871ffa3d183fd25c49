@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee28db7_64bc0653",
+        "filename": "server/sqldb/context.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-10T23:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70e53ad4_11780bde",
+      "revId": "830fbe2d9cc414c217e84d871ffa3d183fd25c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23b046b2_8696b7ac",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-06T17:44:48Z",
       "side": 1,
       "message": "recommend GetDB returns (*sql.DB, error), and have MustGetDB which panics",
+      "revId": "830fbe2d9cc414c217e84d871ffa3d183fd25c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fec1f33_0ae20800",
+        "filename": "server/sqldb/context.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-10T23:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23b046b2_8696b7ac",
       "revId": "830fbe2d9cc414c217e84d871ffa3d183fd25c49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c9faead_b354347c",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-10T23:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c182bfeb_607b38b5",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 4
+      },
+      "revId": "830fbe2d9cc414c217e84d871ffa3d183fd25c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05106093_854ad4cf",
@@ -71,6 +131,30 @@
       "writtenOn": "2025-03-06T18:01:31Z",
       "side": 1,
       "message": "`sqldb-...` to make all flags live in the same `sqldb-...` namespace",
+      "range": {
+        "startLine": 53,
+        "startChar": 3,
+        "endLine": 53,
+        "endChar": 7
+      },
+      "revId": "830fbe2d9cc414c217e84d871ffa3d183fd25c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73901345_24d1026f",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-10T23:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05106093_854ad4cf",
       "range": {
         "startLine": 53,
         "startChar": 3,
