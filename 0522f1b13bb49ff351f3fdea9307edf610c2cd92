@@ -41,6 +41,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e871aa4_2ac3f5b7",
+        "filename": "lucicfg/path.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-10T16:53:48Z",
+      "side": 1,
+      "message": "There\u0027s no \"path.Rel\" :-/\n\nI looked at filepath.Rel code, it looks deterministic.",
+      "parentUuid": "529bfdec_af743a0b",
+      "revId": "0522f1b13bb49ff351f3fdea9307edf610c2cd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be42755a_bbf921aa",
@@ -82,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0593c54d_45367e65",
+        "filename": "lucicfg/pkg/findroot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-10T16:53:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be42755a_bbf921aa",
+      "range": {
+        "startLine": 26,
+        "startChar": 55,
+        "endLine": 26,
+        "endChar": 61
+      },
+      "revId": "0522f1b13bb49ff351f3fdea9307edf610c2cd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac58c3e8_506e7f25",
@@ -95,6 +137,24 @@
       "writtenOn": "2025-03-10T15:48:29Z",
       "side": 1,
       "message": "should this be allowed? Probably should be an error?",
+      "revId": "0522f1b13bb49ff351f3fdea9307edf610c2cd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63499453_f881f7d8",
+        "filename": "lucicfg/pkg/findroot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-10T16:53:48Z",
+      "side": 1,
+      "message": "I\u0027m not 100% certain lucicfg is always used within git repositories currently.",
+      "parentUuid": "ac58c3e8_506e7f25",
       "revId": "0522f1b13bb49ff351f3fdea9307edf610c2cd92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd6751d_35ed2315",
+        "filename": "lucicfg/pkg/pkg.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-10T16:53:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f2b6b42_d11ab0d0",
+      "revId": "0522f1b13bb49ff351f3fdea9307edf610c2cd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90dfc7be_3579a7cf",
@@ -133,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59bee9c_389781e2",
+        "filename": "lucicfg/pkg/pkg.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-10T16:53:48Z",
+      "side": 1,
+      "message": "Yes, nothing will be able to depend on this, nor will it be able to have any dependencies. This is exclusively for backward compatibility.",
+      "parentUuid": "90dfc7be_3579a7cf",
+      "revId": "0522f1b13bb49ff351f3fdea9307edf610c2cd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16639302_f9f6a50a",
@@ -146,6 +242,30 @@
       "writtenOn": "2025-03-10T15:48:29Z",
       "side": 1,
       "message": "Why not just add this to entry?",
+      "range": {
+        "startLine": 54,
+        "startChar": 34,
+        "endLine": 55,
+        "endChar": 20
+      },
+      "revId": "0522f1b13bb49ff351f3fdea9307edf610c2cd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa519dc_20ab72c5",
+        "filename": "lucicfg/pkg/pkg.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-10T16:53:48Z",
+      "side": 1,
+      "message": "Because pkg.Entry is not assuming the package lives on disk. At some point we\u0027ll be loading it through some abstract FS API, where there\u0027s no absolute path (on TBI).",
+      "parentUuid": "16639302_f9f6a50a",
       "range": {
         "startLine": 54,
         "startChar": 34,
