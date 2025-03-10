@@ -16,6 +16,24 @@
       "message": "As it\u0027s an important change, can you please share a link to demo instance, so we can test how it works?",
       "revId": "d5e57835d13197b6afee1e1e2a50961d6ef1e84b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4365210_ac435db4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-10T15:00:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e31c9349_bc7a29ba",
+      "revId": "d5e57835d13197b6afee1e1e2a50961d6ef1e84b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
