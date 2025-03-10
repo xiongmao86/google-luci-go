@@ -172,11 +172,7 @@ export function GroupForm({ name, refetchList }: GroupFormProps) {
       membersRef.current?.getItems() || [],
     );
     const editedSubgroups = subgroupsRef.current?.getItems();
-    const editedGlobs = addPrefixToItems(
-      'user',
-      globsRef.current?.getItems() || [],
-    );
-
+    const editedGlobs = globsRef.current?.getItems();
     const editedGroup = AuthGroup.fromPartial({
       name: name,
       description: description || '',
@@ -286,9 +282,7 @@ export function GroupForm({ name, refetchList }: GroupFormProps) {
     setEtag(response?.etag);
   }
 
-  const members: string[] =
-    response?.members?.map((member) => stripPrefix('user', member)) ||
-    ([] as string[]);
+  const members: string[] = (response?.members || []) as string[];
   const subgroups: string[] = (response?.nested || []) as string[];
   const globs: string[] = (response?.globs || []) as string[];
   const callerCanModify: boolean = response?.callerCanModify || false;
