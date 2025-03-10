@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d245588_e64d422f",
+        "filename": "milo/ui/src/fleet/pages/redirects/single_device_redirect.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-10T04:57:32Z",
+      "side": 1,
+      "message": "SGTM - I was on the fence between error vs. warning for this - updated: https://screenshot.googleplex.com/7NjTS2Rus46xCrw",
+      "parentUuid": "17f8c166_86e55d66",
+      "range": {
+        "startLine": 48,
+        "startChar": 60,
+        "endLine": 48,
+        "endChar": 67
+      },
+      "revId": "68b0cc719af1bae44b38797cd0265672b39fa040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "027aa879_3afa1c0d",
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee525be8_14f55fcd",
+        "filename": "milo/ui/src/fleet/pages/redirects/single_device_redirect.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-10T04:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "027aa879_3afa1c0d",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 44
+      },
+      "revId": "68b0cc719af1bae44b38797cd0265672b39fa040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5706c3c_a46a3258",
@@ -111,6 +159,30 @@
       "writtenOn": "2025-03-09T16:49:02Z",
       "side": 1,
       "message": "NIT/question: do we have code style guide we can refer to or just `.eslint` rules? Wondering about one-line if statements (without brackets) and we should separete conditional statements with new line (51/52 lines).",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 6
+      },
+      "revId": "68b0cc719af1bae44b38797cd0265672b39fa040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af7e7c7_a878ae9b",
+        "filename": "milo/ui/src/fleet/pages/redirects/single_device_redirect.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-10T04:57:32Z",
+      "side": 1,
+      "message": "We use the Google TypeScript style guide, and our linter is configured based on that as well: https://google.github.io/styleguide/tsguide.html\n\nI can\u0027t find any guidance for this particular case - but I agree with you that brackets are better here given the return stretches multiple lines. I added them.",
+      "parentUuid": "c5706c3c_a46a3258",
       "range": {
         "startLine": 43,
         "startChar": 0,
