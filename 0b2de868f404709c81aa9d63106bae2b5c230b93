@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e33b743_b928b98b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-10T17:08:41Z",
+      "side": 1,
+      "message": "I wonder if the same treatment should be done to [Boto] section. It looks innocent enough: https://cloud.google.com/storage/docs/boto-gsutil#config-file-structure\n\nI also wonder if we should try following all the rules for finding existing boto files (i.e. looking at ~/.boto and BOTO_PATH, see https://cloud.google.com/storage/docs/boto-gsutil#location)",
+      "revId": "0b2de868f404709c81aa9d63106bae2b5c230b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "733135ab_b1ba9106",
+        "filename": "auth/integration/gsutil/boto.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-10T17:08:41Z",
+      "side": 1,
+      "message": "nit: just `os.Open(path)`, it is the same thing",
+      "range": {
+        "startLine": 92,
+        "startChar": 11,
+        "endLine": 92,
+        "endChar": 47
+      },
+      "revId": "0b2de868f404709c81aa9d63106bae2b5c230b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a729734e_aa3e991e",
+        "filename": "auth/integration/gsutil/boto.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-10T17:08:41Z",
+      "side": 1,
+      "message": "nit: `defer func() { _ \u003d f.Close() }()` to shut up the linter",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 16
+      },
+      "revId": "0b2de868f404709c81aa9d63106bae2b5c230b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95dd77d5_8738d485",
+        "filename": "auth/integration/gsutil/boto.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-10T17:08:41Z",
+      "side": 1,
+      "message": "probably need to skip comments (e.g. if `strings.TrimLeft(ln, \" \\t\")` starts with \"#\")",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 16
+      },
+      "revId": "0b2de868f404709c81aa9d63106bae2b5c230b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3b120a0_3b1ea10f",
+        "filename": "auth/integration/gsutil/boto_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-10T17:08:41Z",
+      "side": 1,
+      "message": "modifying env vars makes this test no longer eligible to be t.Parallel() since it will mess with other concurrently running tests\n\neither need to remove this env var reads from here (e.g. by making PrepareStateDir accept \"existingBotoPath string\") or making test non-parallel",
+      "range": {
+        "startLine": 109,
+        "startChar": 3,
+        "endLine": 109,
+        "endChar": 54
+      },
+      "revId": "0b2de868f404709c81aa9d63106bae2b5c230b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
