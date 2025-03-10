@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3621a4d7_2c6d5221",
+        "filename": "milo/ui/src/authdb/components/group_form.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-10T05:30:22Z",
+      "side": 1,
+      "message": "The group link could be conditionally rendered:\n```\n{owners \u0026\u0026 \u003cGroupLink name\u003d{owners} /\u003e}\n```",
+      "revId": "6bc3a48bb7d246a707f19e1ebef3fbd38014aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
