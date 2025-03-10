@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcfa13dd_14b8f7d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-10T05:36:23Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "a8098208f60049fd93588051125dc019eca38ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d55eb0_4c843bd5",
+        "filename": "resultdb/internal/services/resultdb/list_artifact_lines_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-10T05:36:23Z",
+      "side": 1,
+      "message": "Please add a line like:\n\nassert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))\n\nTo assert the gRPC error code returned by the response.",
+      "fixSuggestions": [
+        {
+          "fixId": "b1fb4881_1b2baa39",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/resultdb/list_artifact_lines_test.go",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tassert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a8098208f60049fd93588051125dc019eca38ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a920ab03_58333416",
+        "filename": "resultdb/internal/services/resultdb/main_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-10T05:36:23Z",
+      "side": 1,
+      "message": "optional: a new new method for just the one test case might be a bit excessive, what about using the existing method and pass the new FakeCASReader?",
+      "fixSuggestions": [
+        {
+          "fixId": "8cad0420_c31436db",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/resultdb/main_test.go",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a8098208f60049fd93588051125dc019eca38ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
