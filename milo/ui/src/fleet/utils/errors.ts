@@ -11,21 +11,23 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-import { render, screen } from '@testing-library/react';
 
-import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider';
+import { GrpcError } from '@chopsui/prpc-client';
 
-import { Tasks } from './tasks_table';
+/**
+ * Retrieves a human readable description of an error.
+ * @param error Error to handle.
+ * @param operation Operation the user was performing.
+ * @returns String with formatted error message.
+ */
+export const getErrorMessage = (error: unknown, operation: string): string => {
+  if (error instanceof GrpcError) {
+    if (error.code === 7) {
+      return `You don't have permission to ${operation}`;
+    }
 
-describe('<Tasks />', () => {
-  it('should render', async () => {
-    render(
-      <FakeContextProvider>
-        <Tasks dutId="dut1331" swarmingHost={SETTINGS.swarming.defaultHost} />
-      </FakeContextProvider>,
-    );
-
-    expect(screen.getByRole('grid')).toBeVisible();
-    expect(screen.getByText('Task')).toBeVisible();
-  });
-});
+    return error.description;
+  }
+  // TODO: b/401486024 - Handle more error types.
+  return 'Unknown error';
+};
