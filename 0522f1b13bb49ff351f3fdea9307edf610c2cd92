@@ -274,6 +274,30 @@
       },
       "revId": "0522f1b13bb49ff351f3fdea9307edf610c2cd92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee593d98_4f49ab1f",
+        "filename": "lucicfg/pkg/pkg.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-10T16:59:20Z",
+      "side": 1,
+      "message": "Ah, right, good point.",
+      "parentUuid": "2aa519dc_20ab72c5",
+      "range": {
+        "startLine": 54,
+        "startChar": 34,
+        "endLine": 55,
+        "endChar": 20
+      },
+      "revId": "0522f1b13bb49ff351f3fdea9307edf610c2cd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
