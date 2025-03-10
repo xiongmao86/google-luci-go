@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efadc393_14200102",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.test.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-10T19:22:07Z",
+      "side": 0,
+      "message": "As Piotr mentioned, please make sure there are tests for this CL - since this CL is introducing new functionality, we should both make sure that old tests are still working and that new tests are being added.",
+      "revId": "0bb487c262a1b6c8bd82092c7e30ffeed23c1421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

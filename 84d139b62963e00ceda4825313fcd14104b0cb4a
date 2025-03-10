@@ -46,6 +46,30 @@
       },
       "revId": "84d139b62963e00ceda4825313fcd14104b0cb4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d211e34_3ae7f640",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-10T19:22:07Z",
+      "side": 1,
+      "message": "I agree with Konrad\u0027s feedback that having botId sometimes be a magic string feels unexpected here. \n\nRe: `botId` being used - I think we should think about why this is used. I think I see two options:\n\n1. If `botId` truly is an important concept for this code to understand separately from the task history, then I think we might need to split up the code for fetching a botId from the code to fetch tasks - at the end of the day, I think if botId is truly important to the calling code, then trying to abstract out this detail might not be the right call for this use case. \n2. Another way to look at this could be to see the bot not being found as one of many different kinds of errors handled by this hook. In this model, I would expect Bot not found to be handled not be the calling code checking botId but rather by the presence of an error saying no bot was found. This might be difficult to implement a good API for, though, given that error resposnes in `useTasks` currently combine both bot fetching ad task fetching errors. \n\nMy leaning is towards doing 1. - I think in this case, it feels to me a bit like trying to abstract out the concept of fetching a bot is causing us more toruble than it\u0027s saving, so I\u0027m tempted to say it might be the wrong abstraction for this use case.",
+      "parentUuid": "df124552_0f23193a",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 29
+      },
+      "revId": "84d139b62963e00ceda4825313fcd14104b0cb4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
