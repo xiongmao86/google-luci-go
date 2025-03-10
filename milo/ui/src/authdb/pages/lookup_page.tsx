@@ -38,6 +38,14 @@ export function LookupPage() {
   const searchQuery = () => {
     setPrincipal(query);
   };
+
+  const checkFieldSubmit = (keyPressed: string) => {
+    if (keyPressed !== 'Enter') {
+      return;
+    }
+    searchQuery();
+  };
+
   return (
     <Paper className="lookup-container-paper">
       <Alert severity="warning">
@@ -66,6 +74,7 @@ export function LookupPage() {
           <TextField
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => checkFieldSubmit(e.key)}
             label="Look up an email, glob, or group name to find its ancestors. e.g. person@example.com, *@google.com, administrators."
             slotProps={{
               input: {
