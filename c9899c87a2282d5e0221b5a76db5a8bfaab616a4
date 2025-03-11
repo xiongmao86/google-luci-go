@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b402d766_58fd2c4e",
+        "filename": "milo/ui/src/authdb/pages/lookup_page.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-11T02:26:33Z",
+      "side": 1,
+      "message": "This test could break if the mock subgraph changes. What about:\n```\nmockSubgraph.nodes.forEach((node) \u003d\u003e {\n  expect(screen.getByText(node.principal.name)).toBeInTheDocument();\n});\n```",
+      "revId": "c9899c87a2282d5e0221b5a76db5a8bfaab616a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb52046e_d84f23c8",
+        "filename": "milo/ui/src/authdb/pages/lookup_page.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-11T02:26:33Z",
+      "side": 1,
+      "message": "Similar comment as above.",
+      "revId": "c9899c87a2282d5e0221b5a76db5a8bfaab616a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
