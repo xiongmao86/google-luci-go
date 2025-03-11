@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37e3ff5f_2cc25922",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T05:24:55Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "cf4e93fb822c22ef10479c5b263298101fa173dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69dfe344_cd6a4fd4",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T05:24:55Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: Linter: stylecheck\n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\nLinter: stylecheck\n\nST1000: at least one file in a package should have a package comment",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "cf4e93fb822c22ef10479c5b263298101fa173dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b914da4_8d0d2fe0",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T05:24:55Z",
+      "side": 1,
+      "message": "devsecret://\u003cbase64\u003e",
+      "fixSuggestions": [
+        {
+          "fixId": "83850df5_74e437c3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "server/sqldb/sqldb.go",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "\t\t`Either sm://\u003cproject\u003e/\u003csecret\u003e or devsecret://\u003cbase64\u003e or devsecret-text://\u003cvalue\u003e`,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cf4e93fb822c22ef10479c5b263298101fa173dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdbc55af_00317c4e",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T05:24:55Z",
+      "side": 1,
+      "message": "this is not an internal error - the user provided dbConnectionURL?",
+      "revId": "cf4e93fb822c22ef10479c5b263298101fa173dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d95b25d_19ff8337",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T05:24:55Z",
+      "side": 1,
+      "message": "why do we need to translate? If possible I would prefer the thing specified on the commandline to equal the driver that gets used (or an error if it\u0027s not available).",
+      "revId": "cf4e93fb822c22ef10479c5b263298101fa173dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c7050fe_c63bd82e",
+        "filename": "server/sqldb/sqldb_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T05:24:55Z",
+      "side": 1,
+      "message": "you should use a real example password instead of `******`",
+      "range": {
+        "startLine": 37,
+        "startChar": 15,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "cf4e93fb822c22ef10479c5b263298101fa173dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e31e91b2_baed0f76",
+        "filename": "server/sqldb/sqldb_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T05:24:55Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 39,
+        "startChar": 35,
+        "endLine": 39,
+        "endChar": 42
+      },
+      "revId": "cf4e93fb822c22ef10479c5b263298101fa173dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
