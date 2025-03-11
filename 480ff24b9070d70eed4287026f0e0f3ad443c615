@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8700277c_1b72f6f9",
+        "filename": "milo/ui/src/fleet/config/device_config.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-11T09:02:29Z",
+      "side": 1,
+      "message": "I think this is good enough and I am good to LGTM it but a better solution would be to change this function to take in the whole `Device` object and go to `ui/fleet/devices/{Device.Id}` directly.\nUp to you if you want to change it now or leave it for an other time.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 65
+      },
+      "revId": "480ff24b9070d70eed4287026f0e0f3ad443c615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
