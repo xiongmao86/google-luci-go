@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6415d9fb_cdaaddf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-11T22:13:07Z",
+      "side": 1,
+      "message": "Added tests, PTAL!",
+      "revId": "edc81b4f04afde4ad5b4203a625ffed65dc0bf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12614127_d1f481af",
+        "filename": "lucicfg/generator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-11T22:13:07Z",
+      "side": 1,
+      "message": "🤷‍♂️",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 62
+      },
+      "revId": "edc81b4f04afde4ad5b4203a625ffed65dc0bf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
