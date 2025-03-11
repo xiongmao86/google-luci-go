@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e854abc3_54d84ead",
+        "filename": "lucicfg/starlark_core_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-11T21:45:19Z",
+      "side": 1,
+      "message": "No new code here, just extracted existing logic into resuable functions.",
+      "revId": "58160488992b332d34ea5c68bda9143034ddd3ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
