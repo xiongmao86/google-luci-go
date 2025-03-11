@@ -15,9 +15,12 @@
 package gitsource
 
 import (
+	"context"
 	"os/exec"
 	"strings"
 	"testing"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
 )
 
 var currentRepoPath string
@@ -42,4 +45,14 @@ func currentRepo(t *testing.T) string {
 		t.Skipf("cannot resolve current repo path: %s", currentRepoErr.Error())
 	}
 	return currentRepoPath
+}
+
+func currentRepoCache(t *testing.T) *RepoCache {
+	cache, err := New(t.TempDir())
+	assert.NoErr(t, err)
+
+	ret, err := cache.ForRepo(context.Background(), currentRepo(t))
+	assert.NoErr(t, err)
+
+	return ret
 }
