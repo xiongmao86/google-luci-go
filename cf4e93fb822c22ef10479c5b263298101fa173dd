@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5098c02_cc51de1a",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-11T17:59:32Z",
+      "side": 1,
+      "message": "Added package documentation.",
+      "parentUuid": "69dfe344_cd6a4fd4",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "cf4e93fb822c22ef10479c5b263298101fa173dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b914da4_8d0d2fe0",
@@ -76,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "763c3d87_2f93b370",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-11T17:59:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b914da4_8d0d2fe0",
+      "revId": "cf4e93fb822c22ef10479c5b263298101fa173dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdbc55af_00317c4e",
@@ -93,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed966c4_32235989",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-11T17:59:32Z",
+      "side": 1,
+      "message": "Done. I cleaned up this function and added a comment not to make it public in future refactors.",
+      "parentUuid": "bdbc55af_00317c4e",
+      "revId": "cf4e93fb822c22ef10479c5b263298101fa173dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d95b25d_19ff8337",
@@ -106,6 +166,24 @@
       "writtenOn": "2025-03-11T05:24:55Z",
       "side": 1,
       "message": "why do we need to translate? If possible I would prefer the thing specified on the commandline to equal the driver that gets used (or an error if it\u0027s not available).",
+      "revId": "cf4e93fb822c22ef10479c5b263298101fa173dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "714cd300_21b4efdb",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-11T17:59:32Z",
+      "side": 1,
+      "message": "The driver we use (https://github.com/jackc/pgx) installs itself as `pgx`, but it expects a connection string starting with `postgres` if you\u0027re going the URL route.\n\nI added a separate flag for the driver\n\nWe can always make the driver flag default to the scheme of the connection URL in the future.\n\nFor the moment, though, I would prefer to keep things explicit so we can give people using this thing locally better error messages.",
+      "parentUuid": "9d95b25d_19ff8337",
       "revId": "cf4e93fb822c22ef10479c5b263298101fa173dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
