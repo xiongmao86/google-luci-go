@@ -34,6 +34,24 @@
       "parentUuid": "dd02664e_10e6cbd6",
       "revId": "4275d2c44f9168e6139bc94b5bde60eb66235c45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f6e2fc_bcf217a7",
+        "filename": "milo/ui/src/proto/go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/common_types.pb.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-11T18:49:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c46c5e21_877ffa19",
+      "revId": "4275d2c44f9168e6139bc94b5bde60eb66235c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
