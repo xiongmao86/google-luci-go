@@ -33,6 +33,24 @@
       "message": "Why do we need to store this in entities?",
       "revId": "f4ee32df4031358e96342d1d6129487286c18069",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f8d393f_a38cf882",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-11T20:00:54Z",
+      "side": 1,
+      "message": "We need to store effective_bot_id to BotInfo so that if a task uses the bot id we could find the effective_bot_id for the Bot.\n\nSaving effective_bot_id_dimension to TaskRequest is to make sure the same effective_bot_id_dimension is used in [resubmitReservation](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/swarming/server/rbe/reservation.go;l\u003d460;drc\u003d290a88e5909f8cffcdb58a8d304562724ee7679e). If this is not a concern I could drop it and get it from the pool config.",
+      "parentUuid": "bb9279e3_2ea83d1a",
+      "revId": "f4ee32df4031358e96342d1d6129487286c18069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
