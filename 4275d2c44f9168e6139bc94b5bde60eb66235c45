@@ -16,6 +16,24 @@
       "message": "isn\u0027t it weird that this file is moved to go.chromium.org, while the other proto file (service.proto) from the same folder is not moved to go.chromium.org?",
       "revId": "4275d2c44f9168e6139bc94b5bde60eb66235c45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c46c5e21_877ffa19",
+        "filename": "milo/ui/src/proto/go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/common_types.pb.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-11T18:43:33Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the root cause for the problem. The fix is actually to switch *everything* over to go.chromium.org paths (which requires fixing up some imports)",
+      "parentUuid": "dd02664e_10e6cbd6",
+      "revId": "4275d2c44f9168e6139bc94b5bde60eb66235c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
