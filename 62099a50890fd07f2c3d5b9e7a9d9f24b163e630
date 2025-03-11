@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "62099a50890fd07f2c3d5b9e7a9d9f24b163e630",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a4befe4_3c8c9021",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-11T18:03:18Z",
+      "side": 1,
+      "message": "I am on board with this API change.\n\nI think that returning `[]string`s (to give people flexibility to indent stuff as they please? Maybe? I think that\u0027s the original rationale) is unnecessary.\n\nI haven\u0027t yet seen leaf code that wants to control indentation level like that.",
+      "revId": "62099a50890fd07f2c3d5b9e7a9d9f24b163e630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
