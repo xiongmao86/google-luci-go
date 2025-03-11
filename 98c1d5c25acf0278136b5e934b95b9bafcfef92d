@@ -16,6 +16,224 @@
       "message": "Looks great! Thank you for updating error handling!",
       "revId": "98c1d5c25acf0278136b5e934b95b9bafcfef92d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0d3bbfe_497f1fbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-11T14:46:46Z",
+      "side": 1,
+      "message": "LGTM with nits and a request to add tests",
+      "revId": "98c1d5c25acf0278136b5e934b95b9bafcfef92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "338aab3f_2cdfea09",
+        "filename": "milo/ui/src/fleet/pages/swarming_redirect/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-11T14:46:46Z",
+      "side": 1,
+      "message": "It would be good to move this to /redirects/ subdirectory: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/pages/redirects/",
+      "revId": "98c1d5c25acf0278136b5e934b95b9bafcfef92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9d237ed_21e72aba",
+        "filename": "milo/ui/src/fleet/pages/swarming_redirect/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-11T14:46:46Z",
+      "side": 1,
+      "message": "I think it would be good to add tests for this component. My rationale is that the logic in this component is fairly complex already, and redirections tend to be long lived code. \n\nie: Becuase people make links depending on redirection code working, it can break users\u0027 workflows is redirections are not working properly. Additionally, because redirection code doesn\u0027t have a UI, it can be easy for us to forget to manually test it as devs when we\u0027re changign related code. So, I think we want to protect this code against eg. refactors of dependent code. \n\nI recently added tests for a different redirect here, including routing tests, so you can use those as a model: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6335971/3/milo/ui/src/fleet/pages/redirects/single_device_redirect.test.tsx",
+      "revId": "98c1d5c25acf0278136b5e934b95b9bafcfef92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a179e1df_1e7f90ca",
+        "filename": "milo/ui/src/fleet/pages/swarming_redirect/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-11T14:46:46Z",
+      "side": 1,
+      "message": "Nit: Update contentGroup to be specific to this page.",
+      "range": {
+        "startLine": 43,
+        "startChar": 41,
+        "endLine": 43,
+        "endChar": 64
+      },
+      "revId": "98c1d5c25acf0278136b5e934b95b9bafcfef92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2887be9_c9571b2e",
+        "filename": "milo/ui/src/fleet/pages/swarming_redirect/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-11T14:46:46Z",
+      "side": 1,
+      "message": "Nit: Update pageTitle for page (or maybe can remove for a redirect page)",
+      "range": {
+        "startLine": 44,
+        "startChar": 19,
+        "endLine": 44,
+        "endChar": 37
+      },
+      "revId": "98c1d5c25acf0278136b5e934b95b9bafcfef92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2b7416_4c18d782",
+        "filename": "milo/ui/src/fleet/pages/swarming_redirect/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-11T14:46:46Z",
+      "side": 1,
+      "message": "Nit: Update key to be specific to this page.",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "98c1d5c25acf0278136b5e934b95b9bafcfef92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1fc25e9_0bd1d302",
+        "filename": "milo/ui/src/fleet/pages/swarming_redirect/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-11T14:46:46Z",
+      "side": 1,
+      "message": "Nit: Unkown -\u003e Unknown",
+      "range": {
+        "startLine": 54,
+        "startChar": 62,
+        "endLine": 54,
+        "endChar": 68
+      },
+      "revId": "98c1d5c25acf0278136b5e934b95b9bafcfef92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d06c4ac_31f0570a",
+        "filename": "milo/ui/src/fleet/pages/swarming_redirect/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-11T14:46:46Z",
+      "side": 1,
+      "message": "Nit: To make it easier to read this code, I think it\u0027d be helpful to include a comment explaining which Swarming routes are supported for redirect (maybe linking to Swarming so it\u0027s eaiser for someone less familiar with Swarming ot understand the code).",
+      "revId": "98c1d5c25acf0278136b5e934b95b9bafcfef92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb88b93_fb9d0513",
+        "filename": "milo/ui/src/fleet/pages/swarming_redirect/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-11T14:46:46Z",
+      "side": 1,
+      "message": "Nit: Can not -\u003e Cannot",
+      "range": {
+        "startLine": 97,
+        "startChar": 33,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "98c1d5c25acf0278136b5e934b95b9bafcfef92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d82530ed_8d315489",
+        "filename": "milo/ui/src/fleet/routes.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-11T14:46:46Z",
+      "side": 1,
+      "message": "Nit: Apologies for the churn in suggested URLs - but I had recently added a /redirects/ subroute when implementing a different redirect: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/routes.ts;l\u003d27\n\nI think it might make sense to move this to live alongside that just so we can have all of our redirects in one place. We can name it something like /redirects/swarming",
+      "fixSuggestions": [
+        {
+          "fixId": "5ab46a54_a5ff050d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/routes.ts",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "            path: \u0027redirects/*\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "98c1d5c25acf0278136b5e934b95b9bafcfef92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
