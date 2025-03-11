@@ -51,6 +51,10 @@ export const fleetRoutes: RouteObject[] = [
             ],
           },
           { path: 'sandbox', lazy: () => import('@/fleet/pages/sandbox_page') },
+          {
+            path: 'swarmingredirect/*',
+            lazy: () => import('@/fleet/pages/swarming_redirect'),
+          },
         ],
       },
     ],
