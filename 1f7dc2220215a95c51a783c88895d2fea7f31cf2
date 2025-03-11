@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64d9a50f_82d35a48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T05:14:32Z",
+      "side": 1,
+      "message": "Awesome, I forgot about `lucicfg.config(..., lint_checks...)`. This will definitely be better.",
+      "revId": "1f7dc2220215a95c51a783c88895d2fea7f31cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
