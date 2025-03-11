@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "addc3ac3_3dee502a",
+        "filename": "lucicfg/pkg/pkg.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-11T18:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3f1e6a1_12dbf747",
+      "revId": "7d9a95f7dee2504df785f6655cea5824325e04bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bbf6e65_e7b0216c",
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "7d9a95f7dee2504df785f6655cea5824325e04bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625e07a2_62e907a1",
+        "filename": "lucicfg/pkg/pkgdef.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-11T18:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bbf6e65_e7b0216c",
       "revId": "7d9a95f7dee2504df785f6655cea5824325e04bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61ca7885_1c00023c",
+        "filename": "lucicfg/pkg/pkgdef.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-11T18:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7546ba0_8866440f",
+      "range": {
+        "startLine": 58,
+        "startChar": 29,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "7d9a95f7dee2504df785f6655cea5824325e04bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "376af766_ab167122",
@@ -125,6 +185,24 @@
           ]
         }
       ],
+      "revId": "7d9a95f7dee2504df785f6655cea5824325e04bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70632b78_b386c5ec",
+        "filename": "lucicfg/pkg/pkgdef.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-11T18:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "376af766_ab167122",
       "revId": "7d9a95f7dee2504df785f6655cea5824325e04bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -169,6 +247,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51f3f32_9c8f75ae",
+        "filename": "lucicfg/pkg/pkgdef.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-11T18:29:51Z",
+      "side": 1,
+      "message": "fail - probably (I can imagine some assertions on loaded .gitmodules state or something)\nstruct - don\u0027t know, but it is harmless and may help in organizing code",
+      "parentUuid": "b9e8d089_c243cd69",
+      "revId": "7d9a95f7dee2504df785f6655cea5824325e04bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b8c2bc1_7010d346",
@@ -182,6 +278,30 @@
       "writtenOn": "2025-03-11T05:06:35Z",
       "side": 1,
       "message": "this looks weird... I kind of want to require that the path here must \u003d\u003d\u003d the cleaned version of the path...",
+      "range": {
+        "startLine": 40,
+        "startChar": 34,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "revId": "7d9a95f7dee2504df785f6655cea5824325e04bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97252c69_df8d4997",
+        "filename": "lucicfg/pkg/pkgdef_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-11T18:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b8c2bc1_7010d346",
       "range": {
         "startLine": 40,
         "startChar": 34,
@@ -209,6 +329,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "139a6d5f_1aa24e86",
+        "filename": "lucicfg/pkg/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-11T18:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a163dca0_b607ed24",
+      "revId": "7d9a95f7dee2504df785f6655cea5824325e04bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6eb483f6_e0d56609",
@@ -222,6 +360,24 @@
       "writtenOn": "2025-03-11T05:06:35Z",
       "side": 1,
       "message": "Do we also want to check max length?",
+      "revId": "7d9a95f7dee2504df785f6655cea5824325e04bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c6b1ddc_acea3330",
+        "filename": "lucicfg/pkg/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-11T18:29:51Z",
+      "side": 1,
+      "message": "not sure what it should be? Put arbitrary limit on 300 chars on the total package name length.",
+      "parentUuid": "6eb483f6_e0d56609",
       "revId": "7d9a95f7dee2504df785f6655cea5824325e04bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
