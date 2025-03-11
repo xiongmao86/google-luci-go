@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c83d4e_84830546",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-11T09:27:12Z",
+      "side": 1,
+      "message": "Reassigning Vaghinak as a reviewer as he\u0027s OOO this week.",
+      "revId": "bb3f32f79864ed81c884fa536d0f87ca68f90264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
