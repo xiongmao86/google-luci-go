@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f24be96_2ee82cd5",
+        "filename": "milo/ui/src/authdb/pages/lookup_page.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-11T02:40:00Z",
+      "side": 1,
+      "message": "Ohhhh. It\u0027d be good to have the searched entity in a title. Not so useful for users, but for groups it\u0027d be nice to be able to click to the searched group. Could do that in another CL.",
+      "parentUuid": "69f75864_1d4f6838",
+      "revId": "c9899c87a2282d5e0221b5a76db5a8bfaab616a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb52046e_d84f23c8",
