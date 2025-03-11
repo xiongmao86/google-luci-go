@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c79659af_f950c5cb",
+        "filename": "common/errors/errtag/stacktag/stacktag_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-11T21:09:24Z",
+      "side": 1,
+      "message": "Can we get a test with multiple stack frames to check the skipping logic?",
+      "revId": "8c4101210f2a57d3ff1347f35b2bbabb8abfffcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
