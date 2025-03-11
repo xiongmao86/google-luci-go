@@ -51,6 +51,24 @@
       "parentUuid": "bb9279e3_2ea83d1a",
       "revId": "f4ee32df4031358e96342d1d6129487286c18069",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87b38227_2e5b5ee9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-11T20:37:36Z",
+      "side": 1,
+      "message": "For BotInfo: ok.\n\nFor TaskRequest: it looks weird there to me. Probably better either to always fetch it from the config or put it into https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/swarming/proto/internals/rbe.proto;l\u003d74",
+      "parentUuid": "0f8d393f_a38cf882",
+      "revId": "f4ee32df4031358e96342d1d6129487286c18069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
