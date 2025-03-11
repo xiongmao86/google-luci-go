@@ -39,6 +39,23 @@
       },
       "revId": "edc81b4f04afde4ad5b4203a625ffed65dc0bf04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae5e5c02_d8d523a7",
+        "filename": "lucicfg/internal/testing.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T22:15:41Z",
+      "side": 1,
+      "message": "hax",
+      "revId": "edc81b4f04afde4ad5b4203a625ffed65dc0bf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
