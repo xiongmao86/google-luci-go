@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "891abd7d_7d41530f",
+        "filename": "lucicfg/pkg/pkg.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T05:12:28Z",
+      "side": 1,
+      "message": "hm, not sure about the slice - I was anticipating that the selected, ultimate, version would show up in the lock file (including which package was the determinant). Though... maybe this is weird (I just checked and go doesn\u0027t do this, but I think `go mod tidy` will yell if you depend on a module which specifies a newer go version than the one in the local go.mod)\n\nUnless this JUST to accomodate a `lucicfg.check_version` call? It looks like this is for accomodating the constraint across multiple packages tho.",
+      "revId": "440a64a53a42071a7b515889b599a0377d51807d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c8bc926_96cc37d7",
+        "filename": "lucicfg/starlark/stdlib/internal/lucicfg.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T05:12:28Z",
+      "side": 1,
+      "message": "can\u0027t we just recommend that they remove the lucicfg.check_version call if they already specify it in PACKAGE.star?",
+      "range": {
+        "startLine": 60,
+        "startChar": 53,
+        "endLine": 60,
+        "endChar": 87
+      },
+      "revId": "440a64a53a42071a7b515889b599a0377d51807d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
