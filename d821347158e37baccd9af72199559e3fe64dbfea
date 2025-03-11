@@ -16,6 +16,24 @@
       "message": "nit: maybe we should check whether path schema is valid (is abs) before conducting fs operation? I would expect this returns `not absolute`.",
       "revId": "d821347158e37baccd9af72199559e3fe64dbfea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ed2b90_42803077",
+        "filename": "lucicfg/depsource/gitsource/cache_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T08:10:47Z",
+      "side": 1,
+      "message": "sure, flipped these two checks.",
+      "parentUuid": "f835dcf4_33c91bda",
+      "revId": "d821347158e37baccd9af72199559e3fe64dbfea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
