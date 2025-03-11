@@ -16,6 +16,23 @@
       "message": "PTAL\n\nI split the CL and only keep the part of adding/saving effective bot ID info in entities here. I\u0027ll deploy Swarming after this and before landing the other half of using effective bot ID in RBE reservation creation.",
       "revId": "f4ee32df4031358e96342d1d6129487286c18069",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb9279e3_2ea83d1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-11T18:58:00Z",
+      "side": 1,
+      "message": "Why do we need to store this in entities?",
+      "revId": "f4ee32df4031358e96342d1d6129487286c18069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
