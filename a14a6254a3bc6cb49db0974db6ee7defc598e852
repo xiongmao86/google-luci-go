@@ -22,6 +22,30 @@
       },
       "revId": "a14a6254a3bc6cb49db0974db6ee7defc598e852",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e288ce5c_d5113f0a",
+        "filename": "server/sqldb/doc.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-11T23:05:08Z",
+      "side": 1,
+      "message": "That\u0027s not in patchset #12.",
+      "parentUuid": "69a6e3ea_f6e8b879",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "a14a6254a3bc6cb49db0974db6ee7defc598e852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
