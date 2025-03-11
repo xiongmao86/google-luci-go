@@ -22,6 +22,7 @@ import (
 	"slices"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/lucicfg/internal"
 	"go.chromium.org/luci/starlark/interpreter"
 )
 
@@ -120,11 +121,13 @@ func EntryOnDisk(ctx context.Context, path string) (entry *Entry, root string, e
 	}
 
 	// Verify the entry point is known.
-	if !slices.Contains(def.Entrypoints, script) {
-		return nil, "", errors.Reason(
-			"%s is not declared as a pkg.entrypoint(...) in %s and "+
-				"thus cannot be executed. Available entrypoints: %v",
-			script, PackageScript, def.Entrypoints).Err()
+	if !internal.GetTestingTweaks(ctx).SkipEntrypointCheck {
+		if !slices.Contains(def.Entrypoints, script) {
+			return nil, "", errors.Reason(
+				"%s is not declared as a pkg.entrypoint(...) in %s and "+
+					"thus cannot be executed. Available entrypoints: %v",
+				script, PackageScript, def.Entrypoints).Err()
+		}
 	}
 
 	return &Entry{
