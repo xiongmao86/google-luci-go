@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff131d3_33d667ef",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T23:03:14Z",
+      "side": 1,
+      "message": "```suggestion\n// schemeMap maps driver names to database URI connection schemes.\n//\n// This is needed because the `pgx` driver requires the `postgres` scheme for\n// its connection URL. It\u0027s possible that other drivers do/will require similar\n// mapping.\n//\n// The alternative to this would be to add another flag to control the driver\n// independently, but this would end up with two flags controlling the same thing,\n// which would be hard to use / a configuration \"gotcha\".\n```",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 66
+      },
+      "revId": "3fe15eb1457332e5c8e56dee34f44fd346c73f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
