@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ac7a02_fa2b7dc2",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-11T05:42:10Z",
+      "side": 1,
+      "message": "nit: I think the error message could be more helpful if it differentiated between invalid and duplicate values. Could do that in a different CL though.",
+      "revId": "c42529f95e6e4e1ad03fade904df5e87a7dd08a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
