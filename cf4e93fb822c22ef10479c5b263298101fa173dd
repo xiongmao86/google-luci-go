@@ -190,6 +190,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "17758536_d0750c7d",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-11T20:12:32Z",
+      "side": 1,
+      "message": "Speculatively closing comment.",
+      "parentUuid": "714cd300_21b4efdb",
+      "revId": "cf4e93fb822c22ef10479c5b263298101fa173dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0c7050fe_c63bd82e",
         "filename": "server/sqldb/sqldb_test.go",
         "patchSetId": 9
