@@ -22,6 +22,30 @@
       },
       "revId": "480ff24b9070d70eed4287026f0e0f3ad443c615",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3955b27e_4e1f296e",
+        "filename": "milo/ui/src/fleet/config/device_config.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-11T14:54:17Z",
+      "side": 1,
+      "message": "Great point! I like the idea - though I think as is, this would be a non-trivial refactor given that surrounding code only passes in values for the labels. \n\nAdded a TODO for this: http://b/402410880",
+      "parentUuid": "8700277c_1b72f6f9",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 65
+      },
+      "revId": "480ff24b9070d70eed4287026f0e0f3ad443c615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
