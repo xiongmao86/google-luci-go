@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9f6751_fc5deb49",
+        "filename": "milo/ui/src/fleet/pages/swarming_redirect/index.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-11T12:30:28Z",
+      "side": 1,
+      "message": "NIT: to be consistent with the other comment. \n```suggestion\n      return { pathname: `${pathPrefix}/devices` };\n```",
+      "range": {
+        "startLine": 63,
+        "startChar": 25,
+        "endLine": 63,
+        "endChar": 47
+      },
+      "revId": "78cc242823d7a83e1bf0763cd0e68479e2109109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf4b956d_d5424c18",
+        "filename": "milo/ui/src/fleet/pages/swarming_redirect/index.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-11T12:30:28Z",
+      "side": 1,
+      "message": "In both cases, when we are throwing an error, I\u0027m wondering what user experience would be. Can you share a screen shot of it?\nAlso, I think it would make sense to add a [link to report it](https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx#127), to include the information of which `dut` or mapping doesn\u0027t work, so we can investigate/fix.",
+      "range": {
+        "startLine": 75,
+        "startChar": 6,
+        "endLine": 75,
+        "endChar": 77
+      },
+      "revId": "78cc242823d7a83e1bf0763cd0e68479e2109109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed17462c_17abf4a3",
+        "filename": "milo/ui/src/fleet/pages/swarming_redirect/index.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-11T12:30:28Z",
+      "side": 1,
+      "message": "NIT: we can leverage template strings.\n```suggestion\n        pathname: `${pathPrefix}/devices/${dutName}`,\n```",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 52
+      },
+      "revId": "78cc242823d7a83e1bf0763cd0e68479e2109109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
