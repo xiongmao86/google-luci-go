@@ -22,6 +22,30 @@
       },
       "revId": "3fe15eb1457332e5c8e56dee34f44fd346c73f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6486c49_ee5966fe",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-11T23:05:57Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "bff131d3_33d667ef",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 66
+      },
+      "revId": "3fe15eb1457332e5c8e56dee34f44fd346c73f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
