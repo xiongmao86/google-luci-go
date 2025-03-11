@@ -57,7 +57,8 @@ def _check_version(min, message = None):
             ("Version passed to lucicfg.check_version (which is %r) should match the " +
              "lucicfg version in pkg.declare(...) in PACKAGE.star (which is %r). " +
              "Eventually pkg.declare(...) in PACKAGE.star will become authoritative and " +
-             "lucicfg.check_version will be retired. Until then the versions must agree.") % (
+             "lucicfg.check_version will be retired. Until then the versions must agree. " +
+             "Please update lucicfg.check_version(...) call.") % (
                 "%d.%d.%d" % min_ver,
                 "%d.%d.%d" % __native__.pkg_min_lucicfg,
             ),
@@ -143,6 +144,17 @@ def _config(
     if fail_on_warnings != None:
         __native__.set_meta("fail_on_warnings", fail_on_warnings)
     if lint_checks != None:
+        if __native__.pkg_lint_checks != None and __native__.pkg_lint_checks != tuple(lint_checks):
+            fail(
+                ("Lint checks set via lucicfg.config(...) (which are %s) " +
+                 "do not match lint checks set via pkg.options.lint_checks(...) in PACKAGE.star (which are %s). " +
+                 "Eventually pkg.options.lint_checks(...) in PACKAGE.star will become authoritative and " +
+                 "setting lint checks via lucicfg.config(...) will be retired. Until then the values must agree. " +
+                 "Please update lucicfg.config(...) call.") % (
+                    list(lint_checks),
+                    list(__native__.pkg_lint_checks),
+                ),
+            )
         __native__.set_meta("lint_checks", lint_checks)
 
 def _enable_experiment(experiment):
