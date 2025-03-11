@@ -1,0 +1,229 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f1e6a1_12dbf747",
+        "filename": "lucicfg/pkg/pkg.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T05:06:35Z",
+      "side": 1,
+      "message": "didn\u0027t we split this up on line 74 already?",
+      "revId": "7d9a95f7dee2504df785f6655cea5824325e04bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bbf6e65_e7b0216c",
+        "filename": "lucicfg/pkg/pkgdef.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T05:06:35Z",
+      "side": 1,
+      "message": "nit \u0027other\u0027 (since we don\u0027t actually know if it\u0027s newer or not...)",
+      "fixSuggestions": [
+        {
+          "fixId": "ab475c9c_ce20c2cc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "lucicfg/pkg/pkgdef.go",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "// Older returns true if `v` is older than `other`.\nfunc (v LucicfgVersion) Older(other LucicfgVersion) bool {\n\treturn slices.Compare(v[:], other[:]) \u003c 0\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7d9a95f7dee2504df785f6655cea5824325e04bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7546ba0_8866440f",
+        "filename": "lucicfg/pkg/pkgdef.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T05:06:35Z",
+      "side": 1,
+      "message": "declared",
+      "range": {
+        "startLine": 58,
+        "startChar": 29,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "13ab8872_6ad575ad",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "lucicfg/pkg/pkgdef.go",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "\t// MinLucicfgVersion is the declared minimum required lucicfg version.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7d9a95f7dee2504df785f6655cea5824325e04bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "376af766_ab167122",
+        "filename": "lucicfg/pkg/pkgdef.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T05:06:35Z",
+      "side": 1,
+      "message": "relative to the package root",
+      "fixSuggestions": [
+        {
+          "fixId": "66b03d67_1d7927b6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "lucicfg/pkg/pkgdef.go",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "\t// Entrypoints is the declared list of entry points as slash-separated paths\n\t// relative to the package root.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7d9a95f7dee2504df785f6655cea5824325e04bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dcb02a3_6b2f12ce",
+        "filename": "lucicfg/pkg/pkgdef.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T05:06:35Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 45
+      },
+      "revId": "7d9a95f7dee2504df785f6655cea5824325e04bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9e8d089_c243cd69",
+        "filename": "lucicfg/pkg/pkgdef.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T05:06:35Z",
+      "side": 1,
+      "message": "do we expect these to be used directly?",
+      "revId": "7d9a95f7dee2504df785f6655cea5824325e04bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b8c2bc1_7010d346",
+        "filename": "lucicfg/pkg/pkgdef_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T05:06:35Z",
+      "side": 1,
+      "message": "this looks weird... I kind of want to require that the path here must \u003d\u003d\u003d the cleaned version of the path...",
+      "range": {
+        "startLine": 40,
+        "startChar": 34,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "revId": "7d9a95f7dee2504df785f6655cea5824325e04bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a163dca0_b607ed24",
+        "filename": "lucicfg/pkg/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T05:06:35Z",
+      "side": 1,
+      "message": "nit - move this check to validatePathComponent\n\n(I missed it here and left a comment on validatePathComponent and then saw the test cases did catch it)",
+      "revId": "7d9a95f7dee2504df785f6655cea5824325e04bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eb483f6_e0d56609",
+        "filename": "lucicfg/pkg/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T05:06:35Z",
+      "side": 1,
+      "message": "Do we also want to check max length?",
+      "revId": "7d9a95f7dee2504df785f6655cea5824325e04bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
