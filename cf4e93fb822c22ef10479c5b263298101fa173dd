@@ -208,6 +208,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c5596ad8_5a688f6a",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-11T22:07:24Z",
+      "side": 1,
+      "message": "oh, that\u0027s gross 😞",
+      "parentUuid": "17758536_d0750c7d",
+      "revId": "cf4e93fb822c22ef10479c5b263298101fa173dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0c7050fe_c63bd82e",
         "filename": "server/sqldb/sqldb_test.go",
         "patchSetId": 9
