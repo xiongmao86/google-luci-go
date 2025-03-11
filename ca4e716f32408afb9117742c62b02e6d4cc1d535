@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d989b4_94ebb61a",
+        "filename": "lucicfg/pkg/diskloader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-11T23:45:07Z",
+      "side": 1,
+      "message": "strictly speaking this can be improved (by utilizing `l.vis` during traversal up), but I think the performance difference will be miniscule, since we don\u0027t have reaaally nested paths",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 76
+      },
+      "revId": "ca4e716f32408afb9117742c62b02e6d4cc1d535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
