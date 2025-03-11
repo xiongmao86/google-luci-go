@@ -178,6 +178,12 @@ type TaskRequest struct {
 	// Initialized when creating a task based on pools.cfg config.
 	RBEInstance string `gae:"rbe_instance,noindex"`
 
+	// RBEEffectiveBotIDDimension is the dimension key for the derived effective
+	// bot ID to use to communicate with RBE.
+	//
+	// Initialized when creating a task based on pools.cfg config.
+	RBEEffectiveBotIDDimension string `gae:"rbe_effective_bot_id_dimension,noindex"`
+
 	// PubSubTopic is a topic to send a task completion notification to.
 	PubSubTopic string `gae:"pubsub_topic,noindex"`
 
