@@ -18,6 +18,10 @@ import (
 	"fmt"
 
 	"go.starlark.net/starlark"
+
+	"go.chromium.org/luci/common/errors"
+
+	"go.chromium.org/luci/lucicfg/pkg"
 )
 
 const (
@@ -29,6 +33,25 @@ const (
 	// UserAgent is used for User-Agent header in HTTP requests from lucicfg.
 	UserAgent = "lucicfg v" + Version
 )
+
+// VerifyVersion checks if the current lucicfg is fresh enough.
+func VerifyVersion(constraint pkg.LucicfgVersionConstraint) error {
+	cur, err := pkg.ValidateVersion(Version)
+	if err != nil {
+		panic(err)
+	}
+	if cur.Older(constraint.Min) {
+		msg := fmt.Sprintf("your lucicfg version v%s is older than v%s", cur, constraint.Min)
+		if constraint.Main {
+			msg += " as specified in pkg.declare(...) in PACKAGE.star"
+		} else {
+			msg += fmt.Sprintf(" as required by lucicfg package %q", constraint.Package)
+		}
+		msg += ". Please update."
+		return errors.New(msg)
+	}
+	return nil
+}
 
 // versionTuple converts the given version string to a 3-tuple.
 func versionTuple(ver string) starlark.Tuple {
