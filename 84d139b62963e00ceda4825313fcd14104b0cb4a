@@ -70,6 +70,30 @@
       },
       "revId": "84d139b62963e00ceda4825313fcd14104b0cb4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dee3273d_81029e54",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-11T17:30:00Z",
+      "side": 1,
+      "message": "Ok, I\u0027ve now splitted the code to fetch tasks from the one to fetch botId. Right now, we show the user the `botId` when we don\u0027t find any tasks associated to it.\n Refactoring the tasks fetching logic means we can use for different bot IDs say we wanted to try the next bot when the first one doesn\u0027t have any tasks for example.",
+      "parentUuid": "0d211e34_3ae7f640",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 29
+      },
+      "revId": "84d139b62963e00ceda4825313fcd14104b0cb4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
