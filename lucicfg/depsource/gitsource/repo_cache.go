@@ -20,7 +20,9 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"maps"
 	"os"
+	"slices"
 	"sync"
 
 	"go.chromium.org/luci/common/exec"
@@ -139,8 +141,8 @@ type configBlock struct {
 func (c configBlock) hash() string {
 	h := sha1.New()
 	fmt.Fprintln(h, "section", c.section)
-	for key, val := range c.config {
-		fmt.Fprintln(h, key, val)
+	for _, key := range slices.Sorted(maps.Keys(c.config)) {
+		fmt.Fprintln(h, key, c.config[key])
 	}
 	return hex.EncodeToString(h.Sum(nil))
 }
@@ -148,11 +150,8 @@ func (c configBlock) hash() string {
 func filterCode(err error, codes ...int) error {
 	var exitErr *exec.ExitError
 	if errors.As(err, &exitErr) {
-		ec := exitErr.ExitCode()
-		for _, code := range codes {
-			if ec == code {
-				return nil
-			}
+		if slices.Contains(codes, exitErr.ExitCode()) {
+			return nil
 		}
 	}
 	return err
