@@ -67,6 +67,23 @@ func Generate(ctx context.Context, in Inputs) (*State, error) {
 		ver = in.testVersion
 	}
 
+	// Should satisfy version constraint of all dependencies.
+	pkgMinLucicfg := starlark.Value(starlark.None)
+	for _, constraint := range in.Entry.LucicfgVersionConstraints {
+		if err := VerifyVersion(constraint); err != nil {
+			return nil, err
+		}
+		asTuple := starlark.Tuple{
+			starlark.MakeInt(constraint.Min[0]),
+			starlark.MakeInt(constraint.Min[1]),
+			starlark.MakeInt(constraint.Min[2]),
+		}
+		if constraint.Main {
+			pkgMinLucicfg = asTuple
+			state.experiments.setMinVersion(asTuple)
+		}
+	}
+
 	// All available symbols implemented in go.
 	predeclared := starlark.StringDict{
 		// Part of public API of the generator.
@@ -86,6 +103,8 @@ func Generate(ctx context.Context, in Inputs) (*State, error) {
 			"main_pkg_path": starlark.String(in.Entry.Path),
 			"var_flags":     asFrozenDict(in.Vars),
 			"running_tests": starlark.Bool(in.testThreadModifier != nil),
+			// Data pulled from PACKAGE.star, if any.
+			"pkg_min_lucicfg": pkgMinLucicfg,
 			// Some built-in utilities implemented in `builtins` package.
 			"ctor":          builtins.Ctor,
 			"genstruct":     builtins.GenStruct,
