@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e915bc73_801a1a41",
+        "filename": "lucicfg/pkg/pkg.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-11T18:47:26Z",
+      "side": 1,
+      "message": "This is to accomodate the overall check, not only for lucicfg.check_version. It is a tiny bit of information to preserve in the lock file and I feel like it may be useful in the future in case we decide to implement something like set_min_version_for_experiments(...) on **per package** basis (i.e. code imported from a concrete package will execute in an environment tweaked based on this package\u0027s requirement). I don\u0027t expect we\u0027ll need it, but if we do, adding it back will be PITA.\n\nWe may revisit this decision when implementing lock files. I\u0027m not yet exactly sure how it will look (but I\u0027m leaning towards basically a serialized representation of executed PACKAGE.star of all dependnecies + revisions info, perhaps dropping formatting and linting options).",
+      "parentUuid": "891abd7d_7d41530f",
+      "revId": "440a64a53a42071a7b515889b599a0377d51807d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c8bc926_96cc37d7",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-11T05:12:28Z",
       "side": 1,
       "message": "can\u0027t we just recommend that they remove the lucicfg.check_version call if they already specify it in PACKAGE.star?",
+      "range": {
+        "startLine": 60,
+        "startChar": 53,
+        "endLine": 60,
+        "endChar": 87
+      },
+      "revId": "440a64a53a42071a7b515889b599a0377d51807d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "978e00d9_5b8fded2",
+        "filename": "lucicfg/starlark/stdlib/internal/lucicfg.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-11T18:47:26Z",
+      "side": 1,
+      "message": "We\u0027ll need to have both for a while until all lucicfg deployments across all workstations are updated.\n\nBecause if an old lucicfg finds code with PACKAGE.star, but without lucicfg.check_version(...) it will just ignore PACKAGE.star and will likely fail with cryptic errors.\n\nBut if we keep lucicfg.check_version(...) for some time, eventually everyone will see the \"your lucicfg is too old\" error and will updated to the version that understands PACKAGE.star. Only then we can remove lucicfg.check_version(...). \n\nI expect this will take few months.",
+      "parentUuid": "3c8bc926_96cc37d7",
       "range": {
         "startLine": 60,
         "startChar": 53,
