@@ -89,6 +89,13 @@ func (s *Server) Start(ctx context.Context) (botoCfg string, err error) {
 		}
 	}()
 
+	// If a user has a configured .boto existing, provide it to PrepareStateDir
+	// to import the [Boto] block in the new .boto config.
+	userBotoPath, err := findUserBotoConfig()
+	if err != nil {
+		return "", errors.Annotate(err, "failed to find user .boto config").Err()
+	}
+
 	// Prepare a state directory for gsutil (otherwise it uses '~/.gsutil'), drop
 	// .boto file there pointing to this directory and to our server.
 	return PrepareStateDir(&Boto{
@@ -97,7 +104,7 @@ func (s *Server) Start(ctx context.Context) (botoCfg string, err error) {
 		ProviderLabel:    "LUCI Local",
 		ProviderAuthURI:  fmt.Sprintf("http://%s/gsutil/authorization", addr),
 		ProviderTokenURI: fmt.Sprintf("http://%s/gsutil/token", addr),
-	})
+	}, userBotoPath)
 }
 
 // Stop closes the listening socket, notifies pending requests to abort and
