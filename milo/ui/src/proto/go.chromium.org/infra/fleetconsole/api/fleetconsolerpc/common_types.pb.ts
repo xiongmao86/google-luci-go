@@ -2,7 +2,7 @@
 // versions:
 //   protoc-gen-ts_proto  v2.2.5
 //   protoc               v5.29.3
-// source: infra/fleetconsole/api/fleetconsolerpc/common_types.proto
+// source: go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/common_types.proto
 
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";

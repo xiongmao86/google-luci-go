@@ -6,8 +6,8 @@
 
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
+import { DateOnly } from "../../../../go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/common_types.pb";
 import { Empty } from "../../../../google/protobuf/empty.pb";
-import { DateOnly } from "./common_types.pb";
 
 export const protobufPackage = "fleetconsole";
 
@@ -283,6 +283,10 @@ export interface ResourceRequest {
   readonly rrId: string;
   /** The details of the resource request. */
   readonly resourceDetails: string;
+  /** Expected ETA for the resource request. */
+  readonly expectedEta:
+    | DateOnly
+    | undefined;
   /** The procurement end date of the resource request. */
   readonly procurementEndDate:
     | DateOnly
@@ -2334,6 +2338,7 @@ function createBaseResourceRequest(): ResourceRequest {
     name: "",
     rrId: "",
     resourceDetails: "",
+    expectedEta: undefined,
     procurementEndDate: undefined,
     buildEndDate: undefined,
     qaEndDate: undefined,
@@ -2351,6 +2356,9 @@ export const ResourceRequest: MessageFns<ResourceRequest> = {
     }
     if (message.resourceDetails !== "") {
       writer.uint32(26).string(message.resourceDetails);
+    }
+    if (message.expectedEta !== undefined) {
+      DateOnly.encode(message.expectedEta, writer.uint32(66).fork()).join();
     }
     if (message.procurementEndDate !== undefined) {
       DateOnly.encode(message.procurementEndDate, writer.uint32(34).fork()).join();
@@ -2396,6 +2404,14 @@ export const ResourceRequest: MessageFns<ResourceRequest> = {
           }
 
           message.resourceDetails = reader.string();
+          continue;
+        }
+        case 8: {
+          if (tag !== 66) {
+            break;
+          }
+
+          message.expectedEta = DateOnly.decode(reader, reader.uint32());
           continue;
         }
         case 4: {
@@ -2444,6 +2460,7 @@ export const ResourceRequest: MessageFns<ResourceRequest> = {
       name: isSet(object.name) ? globalThis.String(object.name) : "",
       rrId: isSet(object.rrId) ? globalThis.String(object.rrId) : "",
       resourceDetails: isSet(object.resourceDetails) ? globalThis.String(object.resourceDetails) : "",
+      expectedEta: isSet(object.expectedEta) ? DateOnly.fromJSON(object.expectedEta) : undefined,
       procurementEndDate: isSet(object.procurementEndDate) ? DateOnly.fromJSON(object.procurementEndDate) : undefined,
       buildEndDate: isSet(object.buildEndDate) ? DateOnly.fromJSON(object.buildEndDate) : undefined,
       qaEndDate: isSet(object.qaEndDate) ? DateOnly.fromJSON(object.qaEndDate) : undefined,
@@ -2461,6 +2478,9 @@ export const ResourceRequest: MessageFns<ResourceRequest> = {
     }
     if (message.resourceDetails !== "") {
       obj.resourceDetails = message.resourceDetails;
+    }
+    if (message.expectedEta !== undefined) {
+      obj.expectedEta = DateOnly.toJSON(message.expectedEta);
     }
     if (message.procurementEndDate !== undefined) {
       obj.procurementEndDate = DateOnly.toJSON(message.procurementEndDate);
@@ -2485,6 +2505,9 @@ export const ResourceRequest: MessageFns<ResourceRequest> = {
     message.name = object.name ?? "";
     message.rrId = object.rrId ?? "";
     message.resourceDetails = object.resourceDetails ?? "";
+    message.expectedEta = (object.expectedEta !== undefined && object.expectedEta !== null)
+      ? DateOnly.fromPartial(object.expectedEta)
+      : undefined;
     message.procurementEndDate = (object.procurementEndDate !== undefined && object.procurementEndDate !== null)
       ? DateOnly.fromPartial(object.procurementEndDate)
       : undefined;
