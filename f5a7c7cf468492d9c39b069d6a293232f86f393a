@@ -50,6 +50,24 @@
       "message": "I think we may want to consider using React Router\u0027s API\u0027s for nevigaiton here instead: https://api.reactrouter.com/v7/functions/react_router.useNavigate.html\n\n\nI\u0027m not 100% sure, but I think there\u0027s a possibility that if we direclty call window.location.pathname like this instead of React Router API\u0027s it might break React Router features like history saving.",
       "revId": "f5a7c7cf468492d9c39b069d6a293232f86f393a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5afa40ea_4ccce04e",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-12T18:58:58Z",
+      "side": 1,
+      "message": "Used `useLocation` for that.",
+      "parentUuid": "2deb8d75_240ba7e0",
+      "revId": "f5a7c7cf468492d9c39b069d6a293232f86f393a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

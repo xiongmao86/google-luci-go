@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfa0bab9_cfc8ea16",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-12T18:58:58Z",
+      "side": 1,
+      "message": "Added a todo.",
+      "parentUuid": "74a673a1_d8861299",
+      "revId": "7dfa592cd1f0b88c98c8fb0aee6aafb9b4426211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35eb7ff8_6414847b",
@@ -89,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e16284_e4aebfd4",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-12T18:58:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfbd5e67_7f76c765",
+      "revId": "7dfa592cd1f0b88c98c8fb0aee6aafb9b4426211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "920b2a13_9bf53410",
@@ -102,6 +138,24 @@
       "writtenOn": "2025-03-12T12:14:14Z",
       "side": 1,
       "message": "Nitpick: we are reusing this pattern a few times now. Might be worth considering a helper component?",
+      "revId": "7dfa592cd1f0b88c98c8fb0aee6aafb9b4426211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b0c4f52_f4880339",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-12T18:58:58Z",
+      "side": 1,
+      "message": "I\u0027m wondering about this as we will have multiple variables here - severity, title, first and second paragraph will change as well. Would like to see your and @zhangtiff@chromium.org POV.",
+      "parentUuid": "920b2a13_9bf53410",
       "revId": "7dfa592cd1f0b88c98c8fb0aee6aafb9b4426211",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
