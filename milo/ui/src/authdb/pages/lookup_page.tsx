@@ -14,6 +14,9 @@
 
 import '../components/groups.css';
 import SearchIcon from '@mui/icons-material/Search';
+import TabContext from '@mui/lab/TabContext';
+import TabList from '@mui/lab/TabList';
+import TabPanel from '@mui/lab/TabPanel';
 import Alert from '@mui/material/Alert';
 import AlertTitle from '@mui/material/AlertTitle';
 import Box from '@mui/material/Box';
@@ -21,6 +24,7 @@ import FormControl from '@mui/material/FormControl';
 import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import Paper from '@mui/material/Paper';
+import Tab from '@mui/material/Tab';
 import TextField from '@mui/material/TextField';
 import { useState } from 'react';
 import { Helmet } from 'react-helmet';
@@ -29,11 +33,13 @@ import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { useDeclarePageId } from '@/common/components/page_meta';
 import { UiPage } from '@/common/constants/view';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
+import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 
 import { LookupResults } from '../components/lookup_results';
 export function LookupPage() {
   const [query, setQuery] = useState<string>('');
   const [principal, setPrincipal] = useState<string>('');
+  const [searchParams, setSearchParams] = useSyncedSearchParams();
 
   const searchQuery = () => {
     setPrincipal(query);
@@ -45,6 +51,31 @@ export function LookupPage() {
     }
     searchQuery();
   };
+
+  const handleTabChange = (newValue: string) => {
+    setSearchParams(
+      (params) => {
+        params.set('tab', newValue);
+        return params;
+      },
+      { replace: true },
+    );
+  };
+
+  const validValues = ['ancestors', 'permissions'];
+
+  let value = searchParams.get('tab');
+  if (!value || validValues.indexOf(value) === -1) {
+    value = 'ancestors';
+  }
+
+  function a11yProps(value: string) {
+    return {
+      id: `tab-${value}`,
+      'aria-controls': `tabpanel-${value}`,
+      value: `${value}`,
+    };
+  }
 
   return (
     <Paper className="lookup-container-paper">
@@ -93,7 +124,30 @@ export function LookupPage() {
             }}
           ></TextField>
         </FormControl>
-        <LookupResults name={principal || ''} />
+        <TabContext value={value}>
+          <Box sx={{ borderBottom: 1, borderColor: 'divider', pt: 1.5 }}>
+            <TabList onChange={(_, newValue) => handleTabChange(newValue)}>
+              <Tab label="Ancestors" {...a11yProps('ancestors')} />
+              <Tab label="Permissions" {...a11yProps('permissions')} />
+            </TabList>
+          </Box>
+          <TabPanel
+            value="ancestors"
+            role="tabpanel"
+            id="tabpanel-ancestors"
+            sx={{ pt: 1 }}
+          >
+            <LookupResults name={principal || ''} />
+          </TabPanel>
+
+          <TabPanel
+            value="permissions"
+            role="tabpanel"
+            id="tabpanel-permissions"
+          >
+            <span>Permissions</span>
+          </TabPanel>
+        </TabContext>
       </Box>
     </Paper>
   );
