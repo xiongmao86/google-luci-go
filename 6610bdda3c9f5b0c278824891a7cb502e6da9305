@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb655b80_15fe714a",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-03-12T07:21:08Z",
+      "side": 1,
+      "message": "optional: make a common function now that the auth check is more complicated?",
+      "revId": "6610bdda3c9f5b0c278824891a7cb502e6da9305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
