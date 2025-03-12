@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc87f5a_42e4d0fb",
+        "filename": "lucicfg/vars/vars.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-12T19:20:17Z",
+      "side": 0,
+      "message": "why the **** was it here, inside a package that implements lucicfg.var(...)?",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 26
+      },
+      "revId": "6ef4905f003f2fff90d17951ce7e163af86c461b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

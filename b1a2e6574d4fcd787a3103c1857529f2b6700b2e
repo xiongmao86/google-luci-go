@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cf8a54f_1908f2a0",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-12T19:20:17Z",
+      "side": 1,
+      "message": "This code was written by aliens, I\u0027ll be fully rewriting it. This CL changes it in a minimal way to avoid breaking the functionality.",
+      "revId": "b1a2e6574d4fcd787a3103c1857529f2b6700b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78adf3f4_e1e597c4",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-12T19:20:17Z",
+      "side": 1,
+      "message": "This will be gone. We\u0027ll discover all packages recursively (using pkg.ScanForRoots) and format them separately using their individual rules. This will also allow to avoid depending on absolute paths.",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 51
+      },
+      "revId": "b1a2e6574d4fcd787a3103c1857529f2b6700b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
