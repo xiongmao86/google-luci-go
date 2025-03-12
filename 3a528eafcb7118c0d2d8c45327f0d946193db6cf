@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd4e5456_3d5f04b4",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-12T22:39:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76b6393d_88b2a303",
+      "revId": "3a528eafcb7118c0d2d8c45327f0d946193db6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69e71039_5b9da652",
@@ -119,6 +137,30 @@
       "writtenOn": "2025-03-12T21:40:58Z",
       "side": 1,
       "message": "this map seems suspect... could just have []errors.MultiError of length len(paths) and use the index in paths to pick the slot.... no mutex necessary (I\u0027m pretty sure?)",
+      "range": {
+        "startLine": 258,
+        "startChar": 1,
+        "endLine": 258,
+        "endChar": 8
+      },
+      "revId": "3a528eafcb7118c0d2d8c45327f0d946193db6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0094626c_2b84ae1a",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-12T22:39:14Z",
+      "side": 1,
+      "message": "Done. Also tweaked WorkPool a bit (replaced with errgroup and changed NumCPU to a constant, since I\u0027m not so sure it is 100% CPU limited).",
+      "parentUuid": "69e71039_5b9da652",
       "range": {
         "startLine": 258,
         "startChar": 1,
