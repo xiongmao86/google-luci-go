@@ -27,16 +27,17 @@ import {
 } from '@/common/components/params_pager';
 import { Pagination } from '@/fleet/components/device_table/pagination';
 import { LoggedInBoundary } from '@/fleet/components/logged_in_boundary';
-import { MultiSelectFilter } from '@/fleet/components/multi_select_filter';
 import {
   filtersUpdater,
   getFilters,
+  stringifyFilters,
 } from '@/fleet/components/multi_select_filter/search_param_utils/search_param_utils';
 import { StyledGrid } from '@/fleet/components/styled_data_grid';
+import { TextFilter } from '@/fleet/components/text_filter';
 import { useOrderByParam } from '@/fleet/hooks/order_by';
 import { useFleetConsoleClient } from '@/fleet/hooks/prpc_clients';
 import { FleetHelmet } from '@/fleet/layouts/fleet_helmet';
-import { OptionCategory, SelectedOptions } from '@/fleet/types';
+import { SelectedOptions } from '@/fleet/types';
 import { toIsoString } from '@/fleet/utils/dates';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
@@ -155,71 +156,9 @@ const getOrderByDto = (sortModel: GridSortModel) => {
   return `${getColumnByField(sortColumn.field)?.id ?? DEFAULT_SORT_COLUMN.id} ${sortColumn.sort}`;
 };
 
-// TODO(justinsuen): remove hardcoded filter categories and pull them from BQ.
-const filterOpts: OptionCategory[] = [
-  {
-    label: 'RR ID',
-    value: 'rr_id',
-    options: [
-      {
-        label: 'filter 1',
-        value: 'filter value 1',
-      },
-    ],
-  },
-  {
-    label: 'Resource Details',
-    value: 'resource_details',
-    options: [
-      {
-        label: 'filter 1',
-        value: 'filter value 1',
-      },
-    ],
-  },
-  {
-    label: 'Procurement End Date',
-    value: 'procurement_end_date',
-    options: [
-      {
-        label: 'filter 1',
-        value: 'filter value 1',
-      },
-    ],
-  },
-  {
-    label: 'Build Target End Date',
-    value: 'build_target_end_date',
-    options: [
-      {
-        label: 'filter 1',
-        value: 'filter value 1',
-      },
-    ],
-  },
-  {
-    label: 'QA Target End Date',
-    value: 'qa_end_date',
-    options: [
-      {
-        label: 'filter 1',
-        value: 'filter value 1',
-      },
-    ],
-  },
-  {
-    label: 'Config Target End Date',
-    value: 'config_target_end_date',
-    options: [
-      {
-        label: 'filter 1',
-        value: 'filter value 1',
-      },
-    ],
-  },
-];
-
 export const ResourceRequestListPage = () => {
+  const client = useFleetConsoleClient();
+
   const [searchParams, setSearchParams] = useSyncedSearchParams();
   const [orderByParam, updateOrderByParam] = useOrderByParam();
   const pagerCtx = usePagerContext({
@@ -228,15 +167,19 @@ export const ResourceRequestListPage = () => {
   });
 
   const sortModel = getSortModelFromOrderByParam(orderByParam);
+  const handleSortModelChange = (newSortModel: GridSortModel) => {
+    updateOrderByParam(getOrderByParamFromSortModel(newSortModel));
+    setSearchParams(emptyPageTokenUpdater(pagerCtx));
+  };
 
-  // Hardcoding filter options
-  const [selectedOptions, setSelectedOptions] = useState<SelectedOptions>(
+  const [textFilterValues, setTextFilterValues] = useState<SelectedOptions>(
     getFilters(searchParams),
   );
 
-  const onSelectedOptionsChange = (newSelectedOptions: SelectedOptions) => {
-    setSelectedOptions(newSelectedOptions);
-    setSearchParams(filtersUpdater(newSelectedOptions));
+  const onTextFilterValuesChange = (newTextFilterValues: SelectedOptions) => {
+    console.log(newTextFilterValues);
+    setTextFilterValues(newTextFilterValues);
+    setSearchParams(filtersUpdater(newTextFilterValues));
 
     // Clear out all the page tokens when the filter changes.
     // An AIP-158 page token is only valid for the filter
@@ -244,16 +187,10 @@ export const ResourceRequestListPage = () => {
     setSearchParams(emptyPageTokenUpdater(pagerCtx));
   };
 
-  const handleSortModelChange = (newSortModel: GridSortModel) => {
-    updateOrderByParam(getOrderByParamFromSortModel(newSortModel));
-    setSearchParams(emptyPageTokenUpdater(pagerCtx));
-  };
-
-  const client = useFleetConsoleClient();
-
+  const stringifiedTextFilters = stringifyFilters(textFilterValues);
   const query = useQuery(
     client.ListResourceRequests.query({
-      filter: '', // TODO: b/396079336 add filtering
+      filter: stringifiedTextFilters,
       orderBy: getOrderByDto(sortModel),
       pageSize: pagerCtx.options.defaultPageSize,
       pageToken: getPageToken(pagerCtx, searchParams),
@@ -272,6 +209,11 @@ export const ResourceRequestListPage = () => {
         </div>
       </Container>
     );
+  }
+
+  if (!query.isLoading) {
+    console.log(stringifiedTextFilters);
+    console.log(query.data);
   }
 
   const rows: Record<string, string>[] = query.data.resourceRequests.map(
@@ -298,11 +240,10 @@ export const ResourceRequestListPage = () => {
           borderRadius: 4,
         }}
       >
-        <MultiSelectFilter
-          filterOptions={filterOpts}
-          selectedOptions={selectedOptions}
-          onSelectedOptionsChange={onSelectedOptionsChange}
-          isLoading={false}
+        <TextFilter
+          selectedOptions={textFilterValues}
+          onSelectedOptionsChange={onTextFilterValuesChange}
+          placeholder="Enter filter (e.g. rr_id:RR-1,RR-2)"
         />
       </div>
 
