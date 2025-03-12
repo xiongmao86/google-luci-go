@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "051682e3_985a6393",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-12T12:14:14Z",
+      "side": 1,
+      "message": "Can we avoid hardcoding this? I remember Tiff saying once we\u0027ll remove the `labs` part of the URL once we go live so it\u0027d be nice if this is resilient to changes in the URL structure.",
+      "revId": "7dfa592cd1f0b88c98c8fb0aee6aafb9b4426211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35eb7ff8_6414847b",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-12T12:14:14Z",
+      "side": 1,
+      "message": "Question: is this approach simpler, less error-prone and more accessible than having a button - similarly to Swarming - that users will click to be redirected to the new device detail page?",
+      "revId": "7dfa592cd1f0b88c98c8fb0aee6aafb9b4426211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "920b2a13_9bf53410",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-12T12:14:14Z",
+      "side": 1,
+      "message": "Nitpick: we are reusing this pattern a few times now. Might be worth considering a helper component?",
+      "revId": "7dfa592cd1f0b88c98c8fb0aee6aafb9b4426211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
