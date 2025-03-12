@@ -158,6 +158,24 @@
       "parentUuid": "920b2a13_9bf53410",
       "revId": "7dfa592cd1f0b88c98c8fb0aee6aafb9b4426211",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1266e78d_5b0404d2",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-12T19:06:20Z",
+      "side": 1,
+      "message": "I\u0027m on the fence on this one, but I think a shared component could be nice. \n\nIf we made a helper component, I\u0027d expect it to look like:\n\n- The middle paragraph is the child\n- Properties for severity, title, bugErrorMessage\n- I\u0027d guess we\u0027d probably keep the final paragraph the same always and make the text more generic, so we don\u0027t have to try to customize it. \n\nI think the main advantage of making this as shared component is that it would make easier to edit all of the places where we\u0027re asking for feeback from users and make it easier to make sure we\u0027re providing a consistent UX (ie: it would be easier to change this if we wanted a different UX in the future.",
+      "parentUuid": "8b0c4f52_f4880339",
+      "revId": "7dfa592cd1f0b88c98c8fb0aee6aafb9b4426211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
