@@ -39,6 +39,8 @@ import (
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
+const trustedCreatorGroup = "luci-resultdb-trusted-invocation-creators"
+
 // TestMagicOverdueDeadlineUnixSecs is a magic value used by tests to set an
 // invocation's deadline in the past.
 const TestMagicOverdueDeadlineUnixSecs = 904924800
@@ -201,7 +203,12 @@ func verifyCreateInvocationPermissions(ctx context.Context, in *pb.CreateInvocat
 		case err != nil:
 			return err
 		case !allowed:
-			return appstatus.Errorf(codes.PermissionDenied, `only invocations created by trusted systems may have id not starting with "u-"; please generate "u-{GUID}" or reach out to ResultDB owners`)
+			switch isTrustedCreator, err := auth.IsMember(ctx, trustedCreatorGroup); {
+			case err != nil:
+				return err
+			case !isTrustedCreator:
+				return appstatus.Errorf(codes.PermissionDenied, `only invocations created by trusted systems may have id not starting with "u-"; please generate "u-{GUID}" or reach out to ResultDB owners`)
+			}
 		}
 	}
 
@@ -213,7 +220,12 @@ func verifyCreateInvocationPermissions(ctx context.Context, in *pb.CreateInvocat
 		case err != nil:
 			return err
 		case !allowed:
-			return appstatus.Errorf(codes.PermissionDenied, `creator does not have permission to set export roots in realm %q`, realm)
+			switch isTrustedCreator, err := auth.IsMember(ctx, trustedCreatorGroup); {
+			case err != nil:
+				return err
+			case !isTrustedCreator:
+				return appstatus.Errorf(codes.PermissionDenied, `creator does not have permission to set export roots in realm %q`, realm)
+			}
 		}
 	}
 
@@ -257,7 +269,12 @@ func verifyCreateInvocationPermissions(ctx context.Context, in *pb.CreateInvocat
 		case err != nil:
 			return err
 		case !allowed:
-			return appstatus.Errorf(codes.PermissionDenied, `only invocations created by trusted system may have a populated producer_resource field`)
+			switch isTrustedCreator, err := auth.IsMember(ctx, trustedCreatorGroup); {
+			case err != nil:
+				return err
+			case !isTrustedCreator:
+				return appstatus.Errorf(codes.PermissionDenied, `only invocations created by trusted system may have a populated producer_resource field`)
+			}
 		}
 	}
 
