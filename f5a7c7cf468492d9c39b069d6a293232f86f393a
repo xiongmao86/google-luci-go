@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af478a44_a96c6ef9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-12T15:43:23Z",
+      "side": 1,
+      "message": "WIP: need to fix sync between the URL and text field.",
+      "revId": "f5a7c7cf468492d9c39b069d6a293232f86f393a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
