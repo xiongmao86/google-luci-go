@@ -16,6 +16,24 @@
       "message": "You can delete the entire `authdb/hooks/feature_flags.ts` file.",
       "revId": "a5679c797de51e16fd9bbc8b4aaafc2d8478f928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd1a90f5_38a1f9fd",
+        "filename": "milo/ui/src/authdb/components/group_details.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-12T03:30:16Z",
+      "side": 0,
+      "message": "I did this in crrev.com/c/6344212.",
+      "parentUuid": "d9724346_e3ead9d2",
+      "revId": "a5679c797de51e16fd9bbc8b4aaafc2d8478f928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
