@@ -22,6 +22,30 @@
       },
       "revId": "ca4e716f32408afb9117742c62b02e6d4cc1d535",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcdbb510_4dd8b2de",
+        "filename": "lucicfg/pkg/diskloader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-12T19:19:53Z",
+      "side": 1,
+      "message": "can you just add this as a comment in the code to the next spelunker?\n\n```suggestion\n\t\t// NOTE: if the following has poor performance in practice, consider utilizing l.vis\n\t\t// during the upward traversal.\n\t\tpkgRoot, found, err :\u003d findRoot(filepath.Join(l.root, rel), PackageScript)\n```",
+      "parentUuid": "c0d989b4_94ebb61a",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 76
+      },
+      "revId": "ca4e716f32408afb9117742c62b02e6d4cc1d535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
