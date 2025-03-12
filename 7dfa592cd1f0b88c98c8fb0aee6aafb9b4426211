@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9573f2a6_2aa5ec60",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-12T13:38:27Z",
+      "side": 1,
+      "message": "That is a valid point! Thank you for that! Do we have any way to generate routes and don\u0027t hardcode them? I didn\u0027t see anything like this so far.",
+      "parentUuid": "051682e3_985a6393",
+      "revId": "7dfa592cd1f0b88c98c8fb0aee6aafb9b4426211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35eb7ff8_6414847b",
         "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
         "patchSetId": 3
