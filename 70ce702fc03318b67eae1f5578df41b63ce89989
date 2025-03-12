@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2d0c939_03a5e2dc",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-12T04:37:06Z",
+      "side": 1,
+      "message": "Discussion: Typical logic is \u0027don\u0027t force people to parse fields\u0027.\n\nShould this be made a repeated string?\nThe corollary is that:\n- the subtests/extra hierarchy case is expected to be only interesting to a small fraction of our clients, and arrays are more annoying to use than simple strings  in code\nand\n- we want to export such protos to BigQuery where people want to group by them - arrays make that hard.\n\nOf course, we can have one format in RPC and one in the table (or offer both in the table).",
+      "fixSuggestions": [
+        {
+          "fixId": "d8c9bc03_dbe2dfd6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/common.proto",
+              "range": {
+                "startLine": 225,
+                "startChar": 0,
+                "endLine": 226,
+                "endChar": 0
+              },
+              "replacement": "  //   Important: each component of a test case ID structured in this way must not be blank.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70ce702fc03318b67eae1f5578df41b63ce89989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
