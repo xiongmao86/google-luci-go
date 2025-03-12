@@ -16,6 +16,24 @@
       "message": "is this just for error messages?",
       "revId": "4330846ae61ac7d8b6d390a42aea72db66839fb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6b29548_7dfe98f8",
+        "filename": "lucicfg/pkg/pkg.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-12T19:34:23Z",
+      "side": 1,
+      "message": "No, it will be used for some local workflows (like \"lucicfg fmt\" writing formatted files, it needs real paths on disk).",
+      "parentUuid": "0542a2bc_b17ba71b",
+      "revId": "4330846ae61ac7d8b6d390a42aea72db66839fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
