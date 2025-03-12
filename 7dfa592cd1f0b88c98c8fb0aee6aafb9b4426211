@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfbd5e67_7f76c765",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-12T13:37:12Z",
+      "side": 1,
+      "message": "Swarming has this feature and during UXR sessions with users it was often used. For example if they have several devices in the rack and they want to quickly check them, it\u0027s more switching between the tabs/clicking than just chaging it in the text field. For example: chrome-chromeos8-row29-rack4-host41, you can easily go to host40, 42, etc. without leaving the page. As it seems like low hanging fruit that technicians use, I\u0027ve decided to go with the implementation. @zhangtiff@chromium.org open to your comments. @tidianedia@google.com does it answers you question?",
+      "parentUuid": "35eb7ff8_6414847b",
+      "revId": "7dfa592cd1f0b88c98c8fb0aee6aafb9b4426211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "920b2a13_9bf53410",
         "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
         "patchSetId": 3
