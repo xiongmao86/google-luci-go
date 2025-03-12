@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb8a426_3ba90e8c",
+        "filename": "lucicfg/pkg/scan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-12T19:44:56Z",
+      "side": 1,
+      "message": "No, as the comment says, it is a subset of files passed to ScanForRoots that belong to this concrete package. We don\u0027t care about entry points here. It is also impossible to guess them for legacy packages.",
+      "parentUuid": "50e2b92d_75ea6943",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 6
+      },
+      "revId": "a671cb2cae489e2227e689084a4aa416c8d4db62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7807b093_e833a769",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-03-12T19:38:43Z",
       "side": 1,
       "message": "docstring would be nice",
+      "revId": "a671cb2cae489e2227e689084a4aa416c8d4db62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7996e7_19b00ea7",
+        "filename": "lucicfg/pkg/scan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-12T19:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7807b093_e833a769",
       "revId": "a671cb2cae489e2227e689084a4aa416c8d4db62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "270f1046_37305cf9",
+        "filename": "lucicfg/pkg/scan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-12T19:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05ea805c_c86bbdf4",
+      "range": {
+        "startLine": 180,
+        "startChar": 40,
+        "endLine": 180,
+        "endChar": 66
+      },
+      "revId": "a671cb2cae489e2227e689084a4aa416c8d4db62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b7c93d7_16a70901",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-03-12T19:38:43Z",
       "side": 1,
       "message": "p?\n\nOr does WalkDir already describe the path that had the error? (I guess the only way to know is to read WalkDir...)",
+      "range": {
+        "startLine": 188,
+        "startChar": 12,
+        "endLine": 188,
+        "endChar": 13
+      },
+      "revId": "a671cb2cae489e2227e689084a4aa416c8d4db62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7568656a_b1387caf",
+        "filename": "lucicfg/pkg/scan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-12T19:44:56Z",
+      "side": 1,
+      "message": "Done.\n\nIt doesn\u0027t matter, the only caller of this function ignores the path on errors.",
+      "parentUuid": "6b7c93d7_16a70901",
       "range": {
         "startLine": 188,
         "startChar": 12,
