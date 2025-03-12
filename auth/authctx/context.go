@@ -630,7 +630,7 @@ func (ac *Context) setupGCEEmulationAuth(ctx context.Context, tokens *auth.Token
 	ac.gsutilBoto, err = gsutil.PrepareStateDir(&gsutil.Boto{
 		StateDir:          ac.gsutilState,
 		GCEServiceAccount: botoGCEAccount, // may be "" in anonymous mode
-	})
+	}, "")
 	return errors.Annotate(err, "failed to setup .boto for %q account", ac.ID).Err()
 }
 
