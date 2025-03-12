@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74fd749d_2f58e695",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/pagination.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-12T15:37:27Z",
+      "side": 1,
+      "message": "can\u0027t we use the same Pagination component as device table and RRI are using?",
+      "revId": "2c94415e5222e9314f9de861a0883d2c680b6cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
