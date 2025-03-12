@@ -21,7 +21,8 @@ import {
 } from '@/authdb/testing_tools/mocks/group_subgraph_mock';
 import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider';
 
-import { GroupLookup, interpretLookupResults } from './group_lookup';
+import { interpretLookupResults } from '@/authdb/common/helpers';
+import { GroupLookup } from './group_lookup';
 
 describe('<GroupLookup />', () => {
   test('interprets lookup results correctly', async () => {

@@ -16,7 +16,7 @@ import { render, screen } from '@testing-library/react';
 
 import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider';
 
-import { GroupLink } from './group_link';
+import { GroupLink } from '@/authdb/components/group_link';
 
 describe('<GroupLink />', () => {
   test('routes correctly', async () => {
