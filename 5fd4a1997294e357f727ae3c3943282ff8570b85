@@ -277,6 +277,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e5ad0f9_b8676290",
+        "filename": "milo/ui/src/fleet/hooks/prpc_clients.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-03-12T03:46:32Z",
+      "side": 1,
+      "message": "sorry I left a comment but left it a draft a while ago. Basically we don\u0027t really need this client here, it can be created in fleet for now. \nThe client wrapper method is not followed as well as it should be in our code unfortuanetly, so only a few clients actually have wrappers. \nI am also happy to approve if it was moved to `swarming` directory, but just wanted to flag that Milo team approval might not be needed here",
+      "parentUuid": "bf5fe763_2e73d10d",
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4ebfde44_519b9127",
