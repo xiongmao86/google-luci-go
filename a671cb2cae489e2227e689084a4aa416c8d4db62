@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e2b92d_75ea6943",
+        "filename": "lucicfg/pkg/scan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-12T19:38:43Z",
+      "side": 1,
+      "message": "will this be package entrypoints?",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 6
+      },
+      "revId": "a671cb2cae489e2227e689084a4aa416c8d4db62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7807b093_e833a769",
+        "filename": "lucicfg/pkg/scan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-12T19:38:43Z",
+      "side": 1,
+      "message": "docstring would be nice",
+      "revId": "a671cb2cae489e2227e689084a4aa416c8d4db62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05ea805c_c86bbdf4",
+        "filename": "lucicfg/pkg/scan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-12T19:38:43Z",
+      "side": 1,
+      "message": "nit: is this the same as `strings.HasSuffix(path, \".star\")` with more steps?",
+      "range": {
+        "startLine": 180,
+        "startChar": 40,
+        "endLine": 180,
+        "endChar": 66
+      },
+      "revId": "a671cb2cae489e2227e689084a4aa416c8d4db62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b7c93d7_16a70901",
+        "filename": "lucicfg/pkg/scan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-12T19:38:43Z",
+      "side": 1,
+      "message": "p?\n\nOr does WalkDir already describe the path that had the error? (I guess the only way to know is to read WalkDir...)",
+      "range": {
+        "startLine": 188,
+        "startChar": 12,
+        "endLine": 188,
+        "endChar": 13
+      },
+      "revId": "a671cb2cae489e2227e689084a4aa416c8d4db62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
