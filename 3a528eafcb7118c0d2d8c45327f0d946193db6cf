@@ -1,0 +1,149 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76b6393d_88b2a303",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-12T21:40:58Z",
+      "side": 1,
+      "message": "nit: swap Path and Root",
+      "fixSuggestions": [
+        {
+          "fixId": "eaef170b_1b8d790b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "lucicfg/buildifier/buildifier.go",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "\tRoot       string    `json:\"root\"` // absolute path to the package root\n"
+            },
+            {
+              "path": "lucicfg/buildifier/buildifier.go",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "lucicfg/buildifier/buildifier.go",
+              "range": {
+                "startLine": 179,
+                "startChar": 0,
+                "endLine": 179,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\tRoot: root,\n"
+            },
+            {
+              "path": "lucicfg/buildifier/buildifier.go",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "lucicfg/buildifier/buildifier.go",
+              "range": {
+                "startLine": 202,
+                "startChar": 0,
+                "endLine": 202,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\tRoot:       root,\n"
+            },
+            {
+              "path": "lucicfg/buildifier/buildifier.go",
+              "range": {
+                "startLine": 203,
+                "startChar": 0,
+                "endLine": 204,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "lucicfg/buildifier/buildifier.go",
+              "range": {
+                "startLine": 210,
+                "startChar": 0,
+                "endLine": 210,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\tRoot:       root,\n"
+            },
+            {
+              "path": "lucicfg/buildifier/buildifier.go",
+              "range": {
+                "startLine": 211,
+                "startChar": 0,
+                "endLine": 212,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "3a528eafcb7118c0d2d8c45327f0d946193db6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e71039_5b9da652",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-12T21:40:58Z",
+      "side": 1,
+      "message": "this map seems suspect... could just have []errors.MultiError of length len(paths) and use the index in paths to pick the slot.... no mutex necessary (I\u0027m pretty sure?)",
+      "range": {
+        "startLine": 258,
+        "startChar": 1,
+        "endLine": 258,
+        "endChar": 8
+      },
+      "revId": "3a528eafcb7118c0d2d8c45327f0d946193db6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a44918_afb7e0de",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-12T21:40:58Z",
+      "side": 1,
+      "message": "can\u0027t wait for this thing to go away too",
+      "revId": "3a528eafcb7118c0d2d8c45327f0d946193db6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
