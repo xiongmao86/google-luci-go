@@ -16,6 +16,24 @@
       "message": "optional: make a common function now that the auth check is more complicated?",
       "revId": "6610bdda3c9f5b0c278824891a7cb502e6da9305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7036f69d_b953c3cd",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-03-12T10:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb655b80_15fe714a",
+      "revId": "6610bdda3c9f5b0c278824891a7cb502e6da9305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
