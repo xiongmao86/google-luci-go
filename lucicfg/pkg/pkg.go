@@ -155,6 +155,65 @@ func EntryOnDisk(ctx context.Context, path string) (entry *Entry, root string, e
 	}, root, nil
 }
 
+// Local represents some local package without any of its dependencies.
+//
+// Information here is used for purely local operations (like formatting and
+// linting) that don't need remote dependencies.
+type Local struct {
+	// Code contains the code of the package.
+	Code interpreter.Loader
+	// DiskPath is an absolute path to the package directory on disk.
+	DiskPath string
+	// Definition is the full package definition.
+	Definition *Definition
+}
+
+// PackageOnDisk loads a local package from a directory on disk.
+//
+// This is similar to EntryOnDisk, except it doesn't fetch (or validate) any
+// dependencies and doesn't require an entry point.
+//
+// This is used for local "fmt" and "lint" checks that don't care about external
+// dependencies and do not actually run any Starlark code (but they still need
+// options from PACKAGE.star and an interpreter.Loader to read file bodies).
+//
+// The given directory should contain PACKAGE.star. If it doesn't, this
+// directory will be treated as a legacy package directory for compatibility
+// with pre-PACKAGE.star code (some minimal package definition will be
+// synthesized for it).
+func PackageOnDisk(ctx context.Context, dir string) (*Local, error) {
+	abs, err := filepath.Abs(dir)
+	if err != nil {
+		return nil, errors.Annotate(err, "taking absolute path of %q", dir).Err()
+	}
+
+	switch body, err := os.ReadFile(filepath.Join(abs, PackageScript)); {
+	case err == nil:
+		def, err := LoadDefinition(ctx, body, &diskLoaderValidator{root: abs})
+		if err != nil {
+			return nil, errors.Annotate(err, "loading package definition").Err()
+		}
+		return &Local{
+			Code:       diskPackageLoader(abs),
+			DiskPath:   abs,
+			Definition: def,
+		}, nil
+
+	case errors.Is(err, os.ErrNotExist):
+		// Legacy mode.
+		return &Local{
+			Code:     interpreter.FileSystemLoader(abs),
+			DiskPath: abs,
+			Definition: &Definition{
+				Name: "legacy-unknown",
+			},
+		}, nil
+
+	default:
+		return nil, errors.Annotate(err, "reading %s", PackageScript).Err()
+	}
+}
+
 type diskLoaderValidator struct {
 	root string
 }
