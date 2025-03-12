@@ -16,6 +16,24 @@
       "message": "Thank you!!",
       "revId": "5852abbbbd3da1538f1f96b2d84ade09f0fcf0aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "427a0adb_e6c044a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3920236
+      },
+      "writtenOn": "2025-03-12T10:24:07Z",
+      "side": 1,
+      "message": "Ty slapka",
+      "parentUuid": "3d077f84_f814a95a",
+      "revId": "5852abbbbd3da1538f1f96b2d84ade09f0fcf0aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
