@@ -16,6 +16,40 @@
       "message": "WIP: need to fix sync between the URL and text field.",
       "revId": "f5a7c7cf468492d9c39b069d6a293232f86f393a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd40a002_7156a568",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-12T16:55:55Z",
+      "side": 1,
+      "message": "Nice! I like the spirit of improving the UX here.\n\nOne place where we could even take this further than Swarming in the future is that we could potentially add support for an autocomplete for this search, using GetDeviceDimensions - since we already have that as an endpoint that includes all IDs.",
+      "revId": "f5a7c7cf468492d9c39b069d6a293232f86f393a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2deb8d75_240ba7e0",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-12T16:55:55Z",
+      "side": 1,
+      "message": "I think we may want to consider using React Router\u0027s API\u0027s for nevigaiton here instead: https://api.reactrouter.com/v7/functions/react_router.useNavigate.html\n\n\nI\u0027m not 100% sure, but I think there\u0027s a possibility that if we direclty call window.location.pathname like this instead of React Router API\u0027s it might break React Router features like history saving.",
+      "revId": "f5a7c7cf468492d9c39b069d6a293232f86f393a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

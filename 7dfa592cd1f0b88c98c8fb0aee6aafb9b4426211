@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74a673a1_d8861299",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-12T16:55:55Z",
+      "side": 1,
+      "message": "I think this is a tech improvement we can do in the future, but we don\u0027t have to do this right now. In past projects, I\u0027ve been on this is usually accomplished by having something like a shared urls.ts constants file. \n\nI\u0027d recommend filing a TODO against http://b/398775902 for now to track this. Otherwise this CL will have a lot of changes to unrelated files.",
+      "parentUuid": "9573f2a6_2aa5ec60",
+      "revId": "7dfa592cd1f0b88c98c8fb0aee6aafb9b4426211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35eb7ff8_6414847b",
         "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
         "patchSetId": 3
