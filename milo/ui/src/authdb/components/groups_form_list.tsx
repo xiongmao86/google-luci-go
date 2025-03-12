@@ -39,8 +39,7 @@ import {
 } from 'react';
 
 import { isGlob, isMember, isSubgroup } from '@/authdb/common/helpers';
-
-import { GroupLink } from './group_link';
+import { GroupLink } from '@/authdb/components/group_link';
 
 import './groups.css';
 
