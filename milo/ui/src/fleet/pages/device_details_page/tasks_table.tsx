@@ -46,7 +46,8 @@ import {
 } from '@/proto/go.chromium.org/luci/swarming/proto/api_v2/swarming.pb';
 import { useBotsClient } from '@/swarming/hooks/prpc_clients';
 
-import { useBotId, useTasks } from './hooks';
+import { useBot, useTasks } from './hooks';
+import { TasksToolbar } from './tasks_toolbar';
 
 const UNKNOWN_ROW_COUNT = -1;
 const DEFAULT_PAGE_SIZE = 50;
@@ -111,10 +112,10 @@ export const Tasks = ({
   });
 
   const client = useBotsClient(swarmingHost);
-  const botData = useBotId(client, dutId);
+  const botData = useBot(client, dutId);
   const tasksData = useTasks({
     client,
-    botId: botData.botId,
+    botId: botData?.info?.botId,
     limit: getPageSize(pagerCtx, searchParams),
     pageToken: getPageToken(pagerCtx, searchParams),
   });
@@ -193,7 +194,7 @@ export const Tasks = ({
           <dt>DUT ID</dt>
           <dd>{dutId}</dd>
           <dt>Bot ID</dt>
-          <dd>{botData.botId}</dd>
+          <dd>{botData?.info?.botId}</dd>
         </dl>
       </Alert>
     );
@@ -256,8 +257,12 @@ export const Tasks = ({
     <StyledGrid
       rows={taskGridData}
       columns={columns}
-      slots={{ pagination: Pagination }}
+      slots={{
+        toolbar: TasksToolbar,
+        pagination: Pagination,
+      }}
       slotProps={{
+        toolbar: { bot: botData.info },
         pagination: {
           pagerCtx: pagerCtx,
           nextPageToken: tasksData.nextPageToken,
