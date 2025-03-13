@@ -70,7 +70,8 @@ type RBEConfig struct {
 	// Mode defines how the bot should be interacting with the RBE.
 	Mode configpb.Pool_RBEMigration_BotModeAllocation_BotMode
 	// Instance is a full RBE instance name to poll tasks from, if any.
-	Instance string
+	Instance                string
+	EffectiveBotIDDimension string
 }
 
 // rbeConfig returns RBE-related configuration for a bot in this pool.
