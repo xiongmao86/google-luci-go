@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d816b69_2b6b8268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-13T15:11:55Z",
+      "side": 1,
+      "message": "Thank you! That sounds great. Adding this as a new tab still makes sense even if it requires adding bot code in more places. I think the change in extra code we\u0027d have to update later is small enough to not be a major deciding factor. \n\nMore context - \n\nNote that one reason I recommend moving this data to a separate tab in 1.) is related 2.) - If we think about how this UX evovles long-term, then I see two directions: \n\nA. We started adding more embedded \"bot info\" into the Fleet Console UI to allow users to get info on bots even after they\u0027re not longer using Swarming. This might be useful in case there are more cases where the concept of a bot contiues to be important even after out bot / DUT decoupling. Note that we\u0027re not completely getting rid of Swarming or bots long-term - it\u0027s just that the mapping between DUTs and bots will change. ie: If this becomes a bot info tab, then it would probably show info on all bots related to a DUT in the post-bot-decoupling world. \nB. Long-term, I think we eventually want to add a \"Physical inventory info\" tab to the UI - much of the data in bot_state is currently being used by users because it\u0027s part of a hack we used to display physical inventory info form UFS in Swarming. So another way this UI could evolve would be for it to eventually become our physical inventory info tab. \n\nOne thing to consider whenever designing a UX is that user habits can be hard to change in the future - once we add a UX path like this, users will start to train themselves to use it, so when we can, it\u0027s a good idea to try to set up UIs in ways that match how we might want them to change in the future.",
+      "parentUuid": "edf3e4fa_19012964",
+      "revId": "d05713d60f63e37d6417d8db6f4b87fed8b53757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4355e15d_3aba4282",
