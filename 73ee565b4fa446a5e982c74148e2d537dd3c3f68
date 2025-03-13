@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853630fc_153817bb",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-13T14:51:57Z",
+      "side": 0,
+      "message": "Aren\u0027t we losing some type safety by deleting this? What is the reason for the rollback ?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "73ee565b4fa446a5e982c74148e2d537dd3c3f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
