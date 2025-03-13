@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d5ccf35_4f5d4b6f",
+        "filename": "lucicfg/pkg/pkg.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-13T01:14:12Z",
+      "side": 1,
+      "message": "this is slightly different from the existing logic: in the existing logic, we\u0027d look for the config up the tree. This will matter if an entry point script is not at the root of the \"package\". \n\nI believe only chromium uses .lucicfgfmtrc and all entry points there are at the root of the package, so it should be fine.",
+      "range": {
+        "startLine": 135,
+        "startChar": 16,
+        "endLine": 135,
+        "endChar": 37
+      },
+      "revId": "1b5c7e0c98459fa3af9681103b45724c5a851f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
