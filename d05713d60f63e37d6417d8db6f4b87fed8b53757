@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b36a4196_7d598b2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-13T15:05:19Z",
+      "side": 1,
+      "message": "Thanks Tiffany.\n\n1. My initial idea was to add it as a new tab. However, that would mean the device details page component will need to know about the bot increasing coupling between devices and bots. However, I think a separate tab make more sense.\n\n2. I\u0027ll add a TODO for it.",
+      "parentUuid": "edf3e4fa_19012964",
+      "revId": "d05713d60f63e37d6417d8db6f4b87fed8b53757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4355e15d_3aba4282",
