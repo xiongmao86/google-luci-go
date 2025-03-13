@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edf3e4fa_19012964",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-13T14:59:33Z",
+      "side": 1,
+      "message": "Thanks for adding this! My high level thoughts are: \n\n1. I think it\u0027s unexpected for this button to be in the task table because bot_state is not related to tasks. I think it would be more intuitive if this was either a separate tab - ie: \"Bot state\" or a button outside of the tab table. \n\n2. For the future: It\u0027s not launch blocking because this does get us to feature parity with Swarming, but it\u0027s worth noting that the existing Swarming bot state implementation for how users get the information they want here is a hack. The bot state JSON contains a lot of information that lab techs don\u0027t necessarily care about for debugging - historically we added critical information for debugging into the bot_state JSON simply because it was convenient. Eventually, we should try to find a way to display this information in a way that\u0027s more meaningful to users.",
+      "revId": "d05713d60f63e37d6417d8db6f4b87fed8b53757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4355e15d_3aba4282",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_toolbar.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-13T14:59:33Z",
+      "side": 1,
+      "message": "May not be needed if we change the UX for this, but FYI - I think to make this match our design spec better, we\u0027d want to update the outline color for the button to grey. We might be able to update global styles for MUI for the Fleet Console to change this for all instances.\n\nSee: https://carbon.googleplex.com/android-tools-and-data/pages/buttons/spec?edit\u003dtrue",
+      "revId": "d05713d60f63e37d6417d8db6f4b87fed8b53757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
