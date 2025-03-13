@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12065bb4_dc2d32c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-13T15:58:07Z",
+      "side": 1,
+      "message": "done only a few tests, but noticed this one doesn\u0027t work\n\nbotlist?c\u003did\u0026c\u003ddut_name\u0026c\u003ddut_state\u0026c\u003dlabel-bluetooth_state\u0026c\u003dlabel-board\u0026d\u003dasc\u0026k\u003dbot_size\u0026s\u003ddut_name\n\nit errors with missing columns dut_name and label-bluetooth_state, even though we can select them in FC ui manually",
+      "revId": "e886e0214ac2851066df72b7281c70937c1d278a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
