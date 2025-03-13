@@ -4,3 +4,7 @@ pkg.declare(
 )
 pkg.entrypoint("main.star")
 pkg.options.lint_checks(["default", "+formatting"])
+pkg.options.fmt_rules(
+    paths = ["."],
+    function_args_sort = ["arg1"],
+)
