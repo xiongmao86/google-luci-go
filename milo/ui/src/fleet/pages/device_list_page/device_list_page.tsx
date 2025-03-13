@@ -11,9 +11,10 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+import { Alert, Chip } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import _ from 'lodash';
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import {
@@ -43,7 +44,11 @@ import {
   ListDevicesRequest,
 } from '@/proto/go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/service.pb';
 
-import { dimensionsToFilterOptions, filterOptionsPlaceholder } from './helpers';
+import {
+  dimensionsToFilterOptions,
+  filterOptionsPlaceholder,
+  getMissingParmsColumns,
+} from './helpers';
 
 const DEFAULT_PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 const DEFAULT_PAGE_SIZE = 100;
@@ -56,12 +61,12 @@ export const DeviceListPage = () => {
     defaultPageSize: DEFAULT_PAGE_SIZE,
   });
 
-  const [selectedOptions, setSelectedOptions] = useState<SelectedOptions>(
-    getFilters(searchParams),
+  const selectedOptions = useMemo(
+    () => getFilters(searchParams),
+    [searchParams],
   );
 
   const onSelectedOptionsChange = (newSelectedOptions: SelectedOptions) => {
-    setSelectedOptions(newSelectedOptions);
     setSearchParams(filtersUpdater(newSelectedOptions));
 
     // Clear out all the page tokens when the filter changes.
@@ -70,16 +75,19 @@ export const DeviceListPage = () => {
     setSearchParams(emptyPageTokenUpdater(pagerCtx));
   };
 
-  const stringifiedSelectedOptions = stringifyFilters(selectedOptions);
+  const stringifiedSelectedOptions = selectedOptions.error
+    ? ''
+    : stringifyFilters(selectedOptions.filters);
+
   const client = useFleetConsoleClient();
   const dimensionsQuery = useQuery(client.GetDeviceDimensions.query({}));
-  const countQuery = useQuery(
-    client.CountDevices.query(
+  const countQuery = useQuery({
+    ...client.CountDevices.query(
       CountDevicesRequest.fromPartial({
         filter: stringifiedSelectedOptions,
       }),
     ),
-  );
+  });
   const request = ListDevicesRequest.fromPartial({
     pageSize: getPageSize(pagerCtx, searchParams),
     pageToken: getPageToken(pagerCtx, searchParams),
@@ -90,13 +98,36 @@ export const DeviceListPage = () => {
   const devicesQuery = useDevices(request);
 
   const { devices = [], nextPageToken = '' } = devicesQuery.data || {};
-  const columns = dimensionsQuery.data
-    ? _.uniq(
-        Object.keys(dimensionsQuery.data.baseDimensions).concat(
-          Object.keys(dimensionsQuery.data.labels),
-        ),
-      )
-    : [];
+  const columns = useMemo(
+    () =>
+      dimensionsQuery.data
+        ? _.uniq(
+            Object.keys(dimensionsQuery.data.baseDimensions).concat(
+              Object.keys(dimensionsQuery.data.labels),
+            ),
+          )
+        : [],
+    [dimensionsQuery.data],
+  );
+
+  const [warnings, setWarnings] = useState<string[]>([]);
+  useEffect(() => {
+    const newWarnings: string[] = [];
+
+    const missingParamsColoumns = getMissingParmsColumns(searchParams, columns);
+    if (missingParamsColoumns.length > 0)
+      newWarnings.push(
+        'The following columns are not available: ' +
+          missingParamsColoumns?.join(', '),
+      );
+
+    if (selectedOptions.error) newWarnings.push('Invalid filters');
+
+    setWarnings(newWarnings);
+
+    const timeout = setTimeout(() => setWarnings([]), 5_000);
+    return () => clearTimeout(timeout);
+  }, [columns, searchParams, selectedOptions.error, setWarnings]);
 
   return (
     <div
@@ -104,6 +135,21 @@ export const DeviceListPage = () => {
         margin: '24px',
       }}
     >
+      {warnings.length > 0 &&
+        warnings.map((message, i) => (
+          <Alert
+            key={message}
+            sx={{
+              position: 'absolute',
+              top: 64 + 10 + 55 * i,
+              right: 10,
+              zIndex: 10_000,
+            }}
+            severity="warning"
+          >
+            {message}
+          </Alert>
+        ))}
       <MainMetrics countQuery={countQuery} />
       <div
         css={{
@@ -116,16 +162,25 @@ export const DeviceListPage = () => {
           borderRadius: 4,
         }}
       >
-        <MultiSelectFilter
-          filterOptions={
-            dimensionsQuery.data
-              ? dimensionsToFilterOptions(dimensionsQuery.data)
-              : filterOptionsPlaceholder(selectedOptions)
-          }
-          selectedOptions={selectedOptions}
-          onSelectedOptionsChange={onSelectedOptionsChange}
-          isLoading={dimensionsQuery.isLoading}
-        />
+        {selectedOptions.error ? (
+          <Chip
+            variant="outlined"
+            onDelete={() => setSearchParams(filtersUpdater({}))}
+            label="Invalid filters"
+            color="error"
+          />
+        ) : (
+          <MultiSelectFilter
+            filterOptions={
+              dimensionsQuery.data
+                ? dimensionsToFilterOptions(dimensionsQuery.data)
+                : filterOptionsPlaceholder(selectedOptions.filters)
+            }
+            selectedOptions={selectedOptions.filters}
+            onSelectedOptionsChange={onSelectedOptionsChange}
+            isLoading={dimensionsQuery.isLoading}
+          />
+        )}
       </div>
       <div
         css={{

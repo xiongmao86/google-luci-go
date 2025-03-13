@@ -18,10 +18,7 @@ import { Navigate } from 'react-router';
 import { Link } from 'react-router-dom';
 
 import { genFeedbackUrl } from '@/common/tools/utils';
-import {
-  getFilters,
-  stringifyFilters,
-} from '@/fleet/components/multi_select_filter/search_param_utils/search_param_utils';
+import { getFilterValue } from '@/fleet/components/multi_select_filter/search_param_utils/search_param_utils';
 import { FEEDBACK_BUGANIZER_BUG_ID } from '@/fleet/constants/feedback';
 import { useOrderByParam } from '@/fleet/hooks/order_by';
 import { useDevices } from '@/fleet/hooks/use_devices';
@@ -32,7 +29,7 @@ import { ListDevicesRequest } from '@/proto/go.chromium.org/infra/fleetconsole/a
 export function SingleDeviceRedirect() {
   const [searchParams] = useSyncedSearchParams();
   const [orderByParam] = useOrderByParam();
-  const filter = stringifyFilters(getFilters(searchParams));
+  const filter = getFilterValue(searchParams);
 
   const request = ListDevicesRequest.fromPartial({
     pageSize: 1,

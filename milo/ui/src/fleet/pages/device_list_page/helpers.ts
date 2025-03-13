@@ -16,6 +16,8 @@ import {
   BASE_DIMENSIONS,
   CROS_DIMENSION_OVERRIDES,
 } from '@/fleet/components/device_table/dimensions';
+import { DEFAULT_DEVICE_COLUMNS } from '@/fleet/config/device_config';
+import { COLUMNS_PARAM_KEY } from '@/fleet/constants/param_keys';
 import { OptionCategory, SelectedOptions } from '@/fleet/types';
 import { GetDeviceDimensionsResponse } from '@/proto/go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/service.pb';
 
@@ -92,4 +94,19 @@ export const filterOptionsPlaceholder = (
       } as OptionCategory;
     })
     .sort((a, b) => a.label.localeCompare(b.label)); // Sort alphabetically
+};
+
+// TODO better name
+export const getMissingParmsColumns = (
+  searchParams: URLSearchParams,
+  columnIds: string[],
+) => {
+  const visibleColumns = searchParams.getAll(COLUMNS_PARAM_KEY);
+  if (visibleColumns.length === 0) return [];
+
+  return visibleColumns.filter(
+    (visibleColumn) =>
+      !columnIds.includes(visibleColumn) &&
+      !DEFAULT_DEVICE_COLUMNS.includes(visibleColumn),
+  );
 };
