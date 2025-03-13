@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2972907_c79d7c79",
+        "filename": "milo/ui/src/authdb/components/permissions_results.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-13T04:41:13Z",
+      "side": 1,
+      "message": "`As everywhere in the UI, if there is no identity type prefix, we assume the \u0027user:\u0027 prefix for emails and globs.`",
+      "revId": "359e433500956a28e4620e0c8e44d312c6bbd2f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79b2c1da_b08b4ec1",
+        "filename": "milo/ui/src/authdb/components/permissions_results.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-13T04:41:13Z",
+      "side": 1,
+      "message": "I think this principal code should be moved to `authdb/common/helpers.tsx`. `principalAsRequestProto` or something like that?",
+      "revId": "359e433500956a28e4620e0c8e44d312c6bbd2f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d5a8484_03e81c4d",
+        "filename": "milo/ui/src/authdb/components/permissions_results.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-13T04:41:13Z",
+      "side": 1,
+      "message": "It\u0027s not group-specific anymore, right?",
+      "revId": "359e433500956a28e4620e0c8e44d312c6bbd2f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "536224d2_87767c18",
+        "filename": "milo/ui/src/authdb/pages/lookup_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-13T04:41:13Z",
+      "side": 1,
+      "message": "Prefer absolute import statements, i.e. `@/authdb/components/...`",
+      "revId": "359e433500956a28e4620e0c8e44d312c6bbd2f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
