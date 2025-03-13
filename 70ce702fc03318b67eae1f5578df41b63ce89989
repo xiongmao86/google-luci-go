@@ -34,6 +34,24 @@
       ],
       "revId": "70ce702fc03318b67eae1f5578df41b63ce89989",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d56a3d19_5170439f",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-03-13T05:00:26Z",
+      "side": 1,
+      "message": "In this case I think the parsing is the lesser evil.  This should be a relatively uncommon case.",
+      "parentUuid": "c2d0c939_03a5e2dc",
+      "revId": "70ce702fc03318b67eae1f5578df41b63ce89989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
