@@ -46,6 +46,30 @@
       },
       "revId": "838a8b38f2e07d2dce90e281b61598e135b67e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa70cb85_ebb230dc",
+        "filename": "auth/authctx/context.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-13T18:02:59Z",
+      "side": 1,
+      "message": "Yes, this is in fact the main code path (setupDevShellAuth is some legacy code path).",
+      "parentUuid": "8c97cd4d_24051032",
+      "range": {
+        "startLine": 633,
+        "startChar": 4,
+        "endLine": 633,
+        "endChar": 6
+      },
+      "revId": "838a8b38f2e07d2dce90e281b61598e135b67e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
