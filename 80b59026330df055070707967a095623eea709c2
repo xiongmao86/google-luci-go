@@ -16,6 +16,29 @@
       "message": "Alright all the tests are good to go, if you can PTAL that would be helpful.",
       "revId": "80b59026330df055070707967a095623eea709c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42dc30fd_7311e320",
+        "filename": "auth/integration/gsutil/boto.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-13T18:46:34Z",
+      "side": 1,
+      "message": "consider \n\n```\n// PerpareStateDir prepares ...\n//\n// Reads \"[Boto]\" block from an existing boto, discovering it based on the\n// passed environment.\n//\n// ... \nPerpareStateDir(b *Boto, env environ.Env) ...\n```\n\nand then in context.go use `environ.FromCtx(ctx)` to get the env (or constructing it from scratch using environ.New(...) in tests, and avoiding os.Getenv completely).",
+      "range": {
+        "startLine": 181,
+        "startChar": 5,
+        "endLine": 181,
+        "endChar": 46
+      },
+      "revId": "80b59026330df055070707967a095623eea709c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

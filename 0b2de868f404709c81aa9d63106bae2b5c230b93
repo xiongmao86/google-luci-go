@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e27f9b4_e9117cf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-13T18:46:34Z",
+      "side": 1,
+      "message": "Sorry, I meant [GSUtil] section. It seems to have various fine tunning like \"parallel_composite_upload_threshold\".",
+      "parentUuid": "19208c94_961809f5",
+      "revId": "0b2de868f404709c81aa9d63106bae2b5c230b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "733135ab_b1ba9106",
         "filename": "auth/integration/gsutil/boto.go",
         "patchSetId": 5
