@@ -22,6 +22,30 @@
       },
       "revId": "73ee565b4fa446a5e982c74148e2d537dd3c3f68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e2e82e4_724c19f2",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-13T14:57:36Z",
+      "side": 0,
+      "message": "yeah, good catch, that was kind of a mistake in the first place. Basically previously I had the ids of the grid columns duplicated for no reason, as the row mapping was done with hardcoded names. So I introduced the type safety to make them the same. But now I removed the duplication, so I\u0027m generating the columns based on column descriptors directly, as I should\u0027ve from the beginning. Since now it\u0027s only defined in 1 place the type safety thing doesn\u0027t apply anymore",
+      "parentUuid": "853630fc_153817bb",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "73ee565b4fa446a5e982c74148e2d537dd3c3f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
