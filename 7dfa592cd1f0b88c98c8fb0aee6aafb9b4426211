@@ -176,6 +176,24 @@
       "parentUuid": "8b0c4f52_f4880339",
       "revId": "7dfa592cd1f0b88c98c8fb0aee6aafb9b4426211",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83a3789_52e55146",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-13T11:00:57Z",
+      "side": 1,
+      "message": "Created new helper component and extracted as advised.Please take a look and let me know what do you think. Thanks!",
+      "parentUuid": "1266e78d_5b0404d2",
+      "revId": "7dfa592cd1f0b88c98c8fb0aee6aafb9b4426211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
