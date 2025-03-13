@@ -297,6 +297,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aaa21435_b31002e9",
+        "filename": "milo/ui/src/fleet/hooks/prpc_clients.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-13T11:35:43Z",
+      "side": 1,
+      "message": "Thanks both, Pietro added this in another CL.",
+      "parentUuid": "4e5ad0f9_b8676290",
+      "revId": "5fd4a1997294e357f727ae3c3943282ff8570b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4ebfde44_519b9127",
         "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
         "patchSetId": 5

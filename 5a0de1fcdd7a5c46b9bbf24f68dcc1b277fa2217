@@ -44,6 +44,24 @@
       ],
       "revId": "5a0de1fcdd7a5c46b9bbf24f68dcc1b277fa2217",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "030e33d8_bbb2595a",
+        "filename": "milo/ui/src/swarming/hooks/prpc_clients.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-13T11:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2829aa55_7bdf162f",
+      "revId": "5a0de1fcdd7a5c46b9bbf24f68dcc1b277fa2217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
