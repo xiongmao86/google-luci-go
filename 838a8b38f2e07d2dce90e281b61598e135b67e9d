@@ -22,6 +22,30 @@
       },
       "revId": "838a8b38f2e07d2dce90e281b61598e135b67e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c97cd4d_24051032",
+        "filename": "auth/authctx/context.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2025-03-13T00:55:55Z",
+      "side": 1,
+      "message": "@vadimsh@chromium.org friendly ping.",
+      "parentUuid": "290c4e7d_3fe4a770",
+      "range": {
+        "startLine": 633,
+        "startChar": 4,
+        "endLine": 633,
+        "endChar": 6
+      },
+      "revId": "838a8b38f2e07d2dce90e281b61598e135b67e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
