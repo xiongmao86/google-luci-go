@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a578ab0_da0e4698",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-14T01:58:33Z",
+      "side": 1,
+      "message": "nit: probably should move this above github.com. No idea why the robot didn\u0027t complain...",
+      "revId": "6feea81f896b3bbb7da4b7cb6089e6e4c0ff6eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac6746a_cd059d68",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-14T01:58:33Z",
+      "side": 1,
+      "message": "diceroll()",
+      "range": {
+        "startLine": 105,
+        "startChar": 14,
+        "endLine": 105,
+        "endChar": 15
+      },
+      "revId": "6feea81f896b3bbb7da4b7cb6089e6e4c0ff6eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
