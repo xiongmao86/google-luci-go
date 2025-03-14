@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "449011a6_82e9a2b6",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-14T19:21:20Z",
+      "side": 1,
+      "message": "No, this is correct ordering.",
+      "parentUuid": "7a578ab0_da0e4698",
+      "revId": "6feea81f896b3bbb7da4b7cb6089e6e4c0ff6eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fac6746a_cd059d68",
         "filename": "lucicfg/cli/cmds/fmt/fmt.go",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-14T01:58:33Z",
       "side": 1,
       "message": "diceroll()",
+      "range": {
+        "startLine": 105,
+        "startChar": 14,
+        "endLine": 105,
+        "endChar": 15
+      },
+      "revId": "6feea81f896b3bbb7da4b7cb6089e6e4c0ff6eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "771c8461_3f6878b6",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-14T19:21:20Z",
+      "side": 1,
+      "message": "In all cases I know of, number of packages in a repo is \u003c\u003d3, so this should be fine.\n\nEach individual buildifier.Visit also runs up to 200 goroutines (this actually sped up formatting of chromium/src ~\u003d 2x compared to NumCPU number of goroutines as before... or maybe it was because I rewrite super confusing fmt rule picker to use radix tree instead of GetCommonAncestor in a loop).",
+      "parentUuid": "fac6746a_cd059d68",
       "range": {
         "startLine": 105,
         "startChar": 14,
