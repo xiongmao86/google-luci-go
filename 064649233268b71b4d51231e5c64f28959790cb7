@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3166fd83_d3f9f8a0",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/helpers.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-14T13:29:55Z",
+      "side": 1,
+      "message": "nit: you could probably convert it to a hook `useWarnings, move the state inside and return `addWarning` function. The caller could only take care of displaying them. This looks nice though!",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "91e4ce97_0c0f2812",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/pages/device_list_page/helpers.ts",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Returns a list of columns that are not in the default list of columns.\n * @param searchParams URLSearchParams\n * @param columnIds List of column IDs\n * @returns List of wrong columns.\n */\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/pages/device_list_page/helpers.ts",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Adds a warning to the list of warnings.\n * @param setWarnings Function to set the list of warnings.\n * @param warning Warning to add.\n */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "064649233268b71b4d51231e5c64f28959790cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
