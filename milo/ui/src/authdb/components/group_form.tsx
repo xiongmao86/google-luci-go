@@ -34,7 +34,8 @@ import { useQuery, useMutation } from '@tanstack/react-query';
 import { useState, createRef, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { addPrefixToItems, nameRe, stripPrefix } from '@/authdb/common/helpers';
+import { nameRe, stripPrefix } from '@/authdb/common/helpers';
+import { GroupLink } from '@/authdb/components/group_link';
 import {
   GroupsFormList,
   FormListElement,
@@ -47,8 +48,6 @@ import {
   UpdateGroupRequest,
   DeleteGroupRequest,
 } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
-
-import { GroupLink } from './group_link';
 
 // True if group name starts with '<something>/' prefix, where
 // <something> is a non-empty string.
@@ -169,16 +168,9 @@ export function GroupForm({ name, refetchList }: GroupFormProps) {
     setIsUpdating(true);
     setErrorMessage('');
     setSuccessEditedGroup(false);
-    const editedMembers = addPrefixToItems(
-      'user',
-      membersRef.current?.getItems() || [],
-    );
+    const editedMembers = membersRef.current?.getItems();
     const editedSubgroups = subgroupsRef.current?.getItems();
-    const editedGlobs = addPrefixToItems(
-      'user',
-      globsRef.current?.getItems() || [],
-    );
-
+    const editedGlobs = globsRef.current?.getItems();
     const editedGroup = AuthGroup.fromPartial({
       name: name,
       description: description || '',
@@ -288,9 +280,7 @@ export function GroupForm({ name, refetchList }: GroupFormProps) {
     setEtag(response?.etag);
   }
 
-  const members: string[] =
-    response?.members?.map((member) => stripPrefix('user', member)) ||
-    ([] as string[]);
+  const members: string[] = (response?.members || []) as string[];
   const subgroups: string[] = (response?.nested || []) as string[];
   const globs: string[] = (response?.globs || []) as string[];
   const callerCanModify: boolean = response?.callerCanModify || false;

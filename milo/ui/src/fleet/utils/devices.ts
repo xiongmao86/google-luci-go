@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { Device } from '@/proto/infra/fleetconsole/api/fleetconsolerpc/service.pb';
+import { Device } from '@/proto/go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/service.pb';
 
 /**
  * Gets the state of a DUT from a device object if it exists.
@@ -36,7 +36,7 @@ export const extractDutState = (device?: Device): string => {
  * @param device Device data type from the Fleet Console backend.
  * @returns String with the id of the DUT.
  */
-export const extractDutId = (device?: Device): string => {
+export const extractDutId = (device?: Device | null): string => {
   if (!device) {
     return '';
   }

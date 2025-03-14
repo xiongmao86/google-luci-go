@@ -20,7 +20,7 @@ import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
 import { useState } from 'react';
 
-import { GroupLink } from './group_link';
+import { GroupLink } from '@/authdb/components/group_link';
 
 interface CollapsibleListProps {
   items: string[];
@@ -36,7 +36,7 @@ export function CollapsibleList({
   renderAsGroupLinks,
   title,
 }: CollapsibleListProps) {
-  const [expanded, setExpanded] = useState<boolean>(true);
+  const [expanded, setExpanded] = useState<boolean>(false);
   const expandable = items.length > expansionThreshold;
 
   const titleRow = (

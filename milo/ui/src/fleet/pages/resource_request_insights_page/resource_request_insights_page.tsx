@@ -1,7 +1,22 @@
+// Copyright 2025 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 import styled from '@emotion/styled';
 import { Alert, CircularProgress } from '@mui/material';
 import { GridColDef, GridSortItem, GridSortModel } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import {
@@ -12,14 +27,24 @@ import {
 } from '@/common/components/params_pager';
 import { Pagination } from '@/fleet/components/device_table/pagination';
 import { LoggedInBoundary } from '@/fleet/components/logged_in_boundary';
+import { MultiSelectFilter } from '@/fleet/components/multi_select_filter';
+import {
+  filtersUpdater,
+  getFilters,
+  GetFiltersResult,
+} from '@/fleet/components/multi_select_filter/search_param_utils/search_param_utils';
 import { StyledGrid } from '@/fleet/components/styled_data_grid';
 import { useOrderByParam } from '@/fleet/hooks/order_by';
 import { useFleetConsoleClient } from '@/fleet/hooks/prpc_clients';
 import { FleetHelmet } from '@/fleet/layouts/fleet_helmet';
+import { OptionCategory, SelectedOptions } from '@/fleet/types';
 import { toIsoString } from '@/fleet/utils/dates';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
-import { ResourceRequest } from '@/proto/infra/fleetconsole/api/fleetconsolerpc/service.pb';
+import {
+  ResourceRequest,
+  ResourceRequest_Status,
+} from '@/proto/go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/service.pb';
 
 const DEFAULT_PAGE_SIZE_OPTIONS = [10, 25, 50];
 const DEFAULT_PAGE_SIZE = 25;
@@ -33,6 +58,22 @@ interface ColumnDescriptor {
   gridColDef: GridColDef;
   valueGetter: (rr: ResourceRequest) => string;
 }
+
+const mapFulfillmentStatus = (
+  fulfillmentStatus: ResourceRequest_Status | undefined,
+): string => {
+  if (fulfillmentStatus === undefined) return '';
+  switch (fulfillmentStatus) {
+    case ResourceRequest_Status.NOT_STARTED:
+      return 'Not Started';
+    case ResourceRequest_Status.IN_PROGRESS:
+      return 'In Progress';
+    case ResourceRequest_Status.COMPLETED:
+      return 'Completed';
+    default:
+      return '';
+  }
+};
 
 const columns: ColumnDescriptor[] = [
   {
@@ -54,42 +95,61 @@ const columns: ColumnDescriptor[] = [
     valueGetter: (rr: ResourceRequest) => rr.resourceDetails,
   },
   {
-    id: 'procurement_end_date',
+    id: 'expected_eta',
     gridColDef: {
-      field: 'procurement_end_date',
-      headerName: 'Procurement End Date',
+      field: 'expected_eta',
+      headerName: 'Expected ETA',
+      flex: 1,
+    },
+    valueGetter: (rr: ResourceRequest) => toIsoString(rr.expectedEta),
+  },
+  {
+    id: 'fulfillment_status',
+    gridColDef: {
+      field: 'fulfillment_status',
+      headerName: 'Fulfillment Status',
+      flex: 1,
+    },
+    valueGetter: (rr: ResourceRequest) =>
+      mapFulfillmentStatus(rr.fulfillmentStatus),
+  },
+  {
+    id: 'material_sourcing_target_delivery_date',
+    gridColDef: {
+      field: 'material_sourcing_target_delivery_date',
+      headerName: 'Material Sourcing Target Delivery Date',
       flex: 1,
     },
     valueGetter: (rr: ResourceRequest) => toIsoString(rr.procurementEndDate),
   },
   {
-    id: 'build_end_date',
+    id: 'build_target_delivery_date',
     gridColDef: {
-      field: 'build_end_date',
-      headerName: 'Build End Date',
+      field: 'build_target_delivery_date',
+      headerName: 'Build Target Delivery Date',
       flex: 1,
     },
     valueGetter: (rr: ResourceRequest) => toIsoString(rr.buildEndDate),
   },
   {
-    id: 'qa_end_date',
+    id: 'qa_target_delivery_date',
     gridColDef: {
-      field: 'qa_end_date',
-      headerName: 'QA End Date',
+      field: 'qa_target_delivery_date',
+      headerName: 'QA Target Delivery Date',
       flex: 1,
     },
     valueGetter: (rr: ResourceRequest) => toIsoString(rr.qaEndDate),
   },
   {
-    id: 'config_end_date',
+    id: 'config_target_delivery_date',
     gridColDef: {
-      field: 'config_end_date',
-      headerName: 'Config End Date',
+      field: 'config_target_delivery_date',
+      headerName: 'Config Target Delivery Date',
       flex: 1,
     },
     valueGetter: (rr: ResourceRequest) => toIsoString(rr.configEndDate),
   },
-];
+] as const;
 
 const DEFAULT_SORT_COLUMN: ColumnDescriptor =
   columns.find((c) => c.id === 'rr_id') ?? columns[0];
@@ -134,16 +194,94 @@ const getOrderByDto = (sortModel: GridSortModel) => {
   return `${getColumnByField(sortColumn.field)?.id ?? DEFAULT_SORT_COLUMN.id} ${sortColumn.sort}`;
 };
 
+// TODO(justinsuen): remove hardcoded filter categories and pull them from BQ.
+const filterOpts: OptionCategory[] = [
+  {
+    label: 'RR ID',
+    value: 'rr_id',
+    options: [
+      {
+        label: 'filter 1',
+        value: 'filter value 1',
+      },
+    ],
+  },
+  {
+    label: 'Resource Details',
+    value: 'resource_details',
+    options: [
+      {
+        label: 'filter 1',
+        value: 'filter value 1',
+      },
+    ],
+  },
+  {
+    label: 'Procurement End Date',
+    value: 'procurement_delivery_date',
+    options: [
+      {
+        label: 'filter 1',
+        value: 'filter value 1',
+      },
+    ],
+  },
+  {
+    label: 'Build Target End Date',
+    value: 'build_target_delivery_date',
+    options: [
+      {
+        label: 'filter 1',
+        value: 'filter value 1',
+      },
+    ],
+  },
+  {
+    label: 'QA Target End Date',
+    value: 'qa_delivery_date',
+    options: [
+      {
+        label: 'filter 1',
+        value: 'filter value 1',
+      },
+    ],
+  },
+  {
+    label: 'Config Target End Date',
+    value: 'config_target_delivery_date',
+    options: [
+      {
+        label: 'filter 1',
+        value: 'filter value 1',
+      },
+    ],
+  },
+];
+
 export const ResourceRequestListPage = () => {
+  const [searchParams, setSearchParams] = useSyncedSearchParams();
+  const [orderByParam, updateOrderByParam] = useOrderByParam();
   const pagerCtx = usePagerContext({
     pageSizeOptions: DEFAULT_PAGE_SIZE_OPTIONS,
     defaultPageSize: DEFAULT_PAGE_SIZE,
   });
 
-  const [orderByParam, updateOrderByParam] = useOrderByParam();
-  const [searchParams, setSearchParams] = useSyncedSearchParams();
-
   const sortModel = getSortModelFromOrderByParam(orderByParam);
+
+  // Hardcoding filter options
+  const [selectedOptions, setSelectedOptions] = useState<GetFiltersResult>(
+    getFilters(searchParams),
+  );
+
+  const onSelectedOptionsChange = (newSelectedOptions: SelectedOptions) => {
+    setSelectedOptions({ filters: newSelectedOptions, error: undefined });
+    setSearchParams(filtersUpdater(newSelectedOptions));
+
+    // Clear out all the page tokens when the filter changes.
+    // An AIP-158 page token is only valid for the filter
+    // option that generated it.
+    setSearchParams(emptyPageTokenUpdater(pagerCtx));
+  };
 
   const handleSortModelChange = (newSortModel: GridSortModel) => {
     updateOrderByParam(getOrderByParamFromSortModel(newSortModel));
@@ -161,7 +299,7 @@ export const ResourceRequestListPage = () => {
     }),
   );
 
-  if (query.isError) {
+  if (selectedOptions.error || query.isError) {
     return <Alert severity="error">Something went wrong</Alert>; // TODO: b/397421370 add nice error handling
   }
 
@@ -176,43 +314,68 @@ export const ResourceRequestListPage = () => {
   }
 
   const rows: Record<string, string>[] = query.data.resourceRequests.map(
-    (resourceRequest) => ({
-      id: resourceRequest.rrId,
-      resource_details: resourceRequest.resourceDetails,
-      procurement_end_date: toIsoString(resourceRequest.procurementEndDate),
-      build_end_date: toIsoString(resourceRequest.buildEndDate),
-      qa_end_date: toIsoString(resourceRequest.qaEndDate),
-      config_end_date: toIsoString(resourceRequest.configEndDate),
-    }),
+    (resourceRequest) => {
+      const row: Record<string, string> = {};
+      for (const column of columns) {
+        row[column.gridColDef.field] = column.valueGetter(resourceRequest);
+      }
+      return row;
+    },
   );
 
   return (
     <Container>
+      <div
+        css={{
+          marginTop: 24,
+          width: '100%',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 28,
+          borderRadius: 4,
+        }}
+      >
+        <MultiSelectFilter
+          filterOptions={filterOpts}
+          selectedOptions={selectedOptions.filters}
+          onSelectedOptionsChange={onSelectedOptionsChange}
+          isLoading={false}
+        />
+      </div>
+
       {/* TODO: this piece of code is similar to data_table.tsx and could probably be separated to a shared component */}
-      <StyledGrid
-        columns={columns.map((column) => column.gridColDef)}
-        rows={rows}
-        slots={{
-          pagination: Pagination,
+      <div
+        css={{
+          borderRadius: 4,
+          marginTop: 24,
         }}
-        slotProps={{
-          pagination: {
-            pagerCtx: pagerCtx,
-            nextPageToken: query.data.nextPageToken,
-          },
-        }}
-        paginationMode="server"
-        pageSizeOptions={pagerCtx.options.pageSizeOptions}
-        rowCount={-1}
-        paginationModel={{
-          page: getCurrentPageIndex(pagerCtx),
-          pageSize: pagerCtx.options.defaultPageSize,
-        }}
-        rowSelection={false}
-        sortModel={sortModel}
-        sortingMode="server"
-        onSortModelChange={handleSortModelChange}
-      />
+      >
+        <StyledGrid
+          columns={columns.map((column) => column.gridColDef)}
+          rows={rows}
+          slots={{
+            pagination: Pagination,
+          }}
+          slotProps={{
+            pagination: {
+              pagerCtx: pagerCtx,
+              nextPageToken: query.data.nextPageToken,
+            },
+          }}
+          paginationMode="server"
+          pageSizeOptions={pagerCtx.options.pageSizeOptions}
+          rowCount={-1}
+          paginationModel={{
+            page: getCurrentPageIndex(pagerCtx),
+            pageSize: pagerCtx.options.defaultPageSize,
+          }}
+          rowSelection={false}
+          sortModel={sortModel}
+          sortingMode="server"
+          onSortModelChange={handleSortModelChange}
+        />
+      </div>
     </Container>
   );
 };
