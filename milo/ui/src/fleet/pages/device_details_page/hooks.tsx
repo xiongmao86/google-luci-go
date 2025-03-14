@@ -16,6 +16,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { DecoratedClient } from '@/common/hooks/prpc_query';
 import {
+  BotInfo,
   BotsClientImpl,
   BotsRequest,
   BotTasksRequest,
@@ -24,11 +25,11 @@ import {
   TaskResultResponse,
 } from '@/proto/go.chromium.org/luci/swarming/proto/api_v2/swarming.pb';
 
-export const useBotId = (
+export const useBot = (
   client: DecoratedClient<BotsClientImpl>,
   dutId: string,
 ): {
-  botId: string;
+  info: BotInfo | undefined;
   botFound: boolean;
   error: unknown;
   isError: boolean;
@@ -45,34 +46,35 @@ export const useBotId = (
     refetchInterval: 60000,
   });
 
-  let botId = '';
+  let info = undefined;
   let botFound = false;
   if (!isError && !isLoading && data.items.length) {
+    info = data.items[0];
     botFound = true;
-    botId = data.items[0].botId;
   }
 
-  return { botId, botFound, error, isError, isLoading };
+  return { info, botFound, error, isError, isLoading };
 };
+
+interface useTasksProps {
+  client: DecoratedClient<BotsClientImpl>;
+  botId: string | undefined;
+  limit: number;
+  pageToken: string;
+}
 
 export const useTasks = ({
   client,
   botId,
   limit,
   pageToken,
-}: {
-  client: DecoratedClient<BotsClientImpl>;
-  botId: string;
-  limit: number;
-  pageToken: string;
-}): {
+}: useTasksProps): {
   tasks: readonly TaskResultResponse[] | undefined;
   nextPageToken: string;
   error: unknown;
   isError: boolean;
   isLoading: boolean;
 } => {
-  // Fetch tasks for the associated bot.
   const { data, error, isError, isLoading } = useQuery({
     ...client.ListBotTasks.query(
       BotTasksRequest.fromPartial({
