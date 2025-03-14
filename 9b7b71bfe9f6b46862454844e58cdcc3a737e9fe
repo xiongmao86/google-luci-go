@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e940dc86_4d87f1ca",
+        "filename": "lucicfg/pkg/fmt.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-14T01:43:58Z",
+      "side": 1,
+      "message": "fancy... shame it\u0027s not generic on Value.",
+      "revId": "9b7b71bfe9f6b46862454844e58cdcc3a737e9fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6340549a_be9fad31",
+        "filename": "lucicfg/pkg/fmt.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-14T01:43:58Z",
+      "side": 1,
+      "message": "is \u0027non-relative\u0027 the correct term here? this looks like `!clean || ../ || /` which seems a bit confusing... At least ../blah seems like a relative path. I guess the panic is because this is ~impossible.",
+      "range": {
+        "startLine": 51,
+        "startChar": 36,
+        "endLine": 51,
+        "endChar": 48
+      },
+      "revId": "9b7b71bfe9f6b46862454844e58cdcc3a737e9fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc88c9b_9e90f473",
+        "filename": "lucicfg/pkg/fmt.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-14T01:43:58Z",
+      "side": 1,
+      "message": "I was going to say you could lazily initialize this, but not worth it...",
+      "revId": "9b7b71bfe9f6b46862454844e58cdcc3a737e9fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
