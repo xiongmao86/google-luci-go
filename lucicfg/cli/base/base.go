@@ -33,6 +33,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/flag/stringmapflag"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/lucicfg/errs"
 
 	"go.chromium.org/luci/lucicfg"
 )
@@ -233,7 +234,7 @@ func (c *Subcommand) printError(err error) {
 		fmt.Fprintf(os.Stderr, "Bad command line: %s.\n\n", err)
 		c.Flags.Usage()
 	} else {
-		os.Stderr.WriteString(strings.Join(CollectErrorMessages(err, nil), "\n"))
+		os.Stderr.WriteString(strings.Join(errs.Collect(err, nil), "\n"))
 		os.Stderr.WriteString("\n")
 	}
 }
@@ -263,7 +264,7 @@ func (c *Subcommand) writeJSONOutput(result any, err error) error {
 	output.Result = result
 	if err != nil {
 		output.Error = err.Error()
-		for _, msg := range CollectErrorMessages(err, nil) {
+		for _, msg := range errs.Collect(err, nil) {
 			output.Errors = append(output.Errors, detailedError{Message: msg})
 		}
 	}
