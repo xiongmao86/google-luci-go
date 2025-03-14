@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af9bd84b_1d3937a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2025-03-14T10:13:10Z",
+      "side": 1,
+      "message": "A bit more polished for text-based filtering.",
+      "revId": "828bed54e51294f2be9642d086dd2a7bb3c6a6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
