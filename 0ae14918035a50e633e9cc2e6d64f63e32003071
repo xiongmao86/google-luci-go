@@ -16,6 +16,75 @@
       "message": "PTAL this go side implementation.",
       "revId": "0ae14918035a50e633e9cc2e6d64f63e32003071",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93ed7bc7_5d32d12f",
+        "filename": "swarming/server/cfg/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-14T22:56:59Z",
+      "side": 1,
+      "message": "nit: make is a stringset.Set (but add \"\" to it as well). I think it should be fine if the bot in a multiple pools, but they all agree on the EffectiveBotIDDimension used.",
+      "range": {
+        "startLine": 343,
+        "startChar": 30,
+        "endLine": 343,
+        "endChar": 38
+      },
+      "revId": "0ae14918035a50e633e9cc2e6d64f63e32003071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3ee35ec_f9e23dd8",
+        "filename": "swarming/server/rbe/reservation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-14T22:56:59Z",
+      "side": 1,
+      "message": "nit: swap to match the field definition order",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 21
+      },
+      "revId": "0ae14918035a50e633e9cc2e6d64f63e32003071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5effdd45_4ca050b6",
+        "filename": "swarming/server/rbe/reservation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-14T22:56:59Z",
+      "side": 1,
+      "message": "should return \"\" only on ErrNoSuchEntity. All other errors should be propagated up and result in an overall error (to eventually be retried by the caller)\n\nIn Python it is implicit ( ndb.Key.get() raises an exception on errors).",
+      "range": {
+        "startLine": 693,
+        "startChar": 0,
+        "endLine": 696,
+        "endChar": 2
+      },
+      "revId": "0ae14918035a50e633e9cc2e6d64f63e32003071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
