@@ -36,13 +36,20 @@ def test_bad_syntax():
         'template: <str>:1: function "zzzz" not defined',
     )
 
+# TODO(gregorynisbet): Enable this test when we are on go1.24.
+#                      Also, this test is kinda terrible.
+# def test_range_over_number_ok():
+#     t = strutil.template("{{range .number}}{{end}}")
+#     assert.eq((lambda: t.render(number = 12))(), "")
+
 def test_bad_execution():
     t = strutil.template("{{range .number}}{{end}}")
-    assert.fails(lambda: t.render(number = 123), "range can't iterate over 123")
+    assert.fails(lambda: t.render(number = 123.4), "range can't iterate over 123.4")
 
 test_template_works()
 test_iteration_works()
 test_template_cache()
 test_template_hash()
 test_bad_syntax()
+# test_range_over_number_ok()
 test_bad_execution()
