@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b5bcfff_b6c2b3eb",
+        "filename": "swarming/server/cfg/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-14T23:36:14Z",
+      "side": 1,
+      "message": "As we discussed earlier, if a bot belongs to different pools, even if they all agree on the EffectiveBotIDDimension, only one pool will be chosen as the effective bot ID prefix when creating the bot session. Which means tasks using the EffectiveBotIDDimension and the other pools would fail with NO_RESOURCE.",
+      "parentUuid": "93ed7bc7_5d32d12f",
+      "range": {
+        "startLine": 343,
+        "startChar": 30,
+        "endLine": 343,
+        "endChar": 38
+      },
+      "revId": "0ae14918035a50e633e9cc2e6d64f63e32003071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3ee35ec_f9e23dd8",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f825d51_14797ba4",
+        "filename": "swarming/server/rbe/reservation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-14T23:36:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3ee35ec_f9e23dd8",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 21
+      },
+      "revId": "0ae14918035a50e633e9cc2e6d64f63e32003071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5effdd45_4ca050b6",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-03-14T22:56:59Z",
       "side": 1,
       "message": "should return \"\" only on ErrNoSuchEntity. All other errors should be propagated up and result in an overall error (to eventually be retried by the caller)\n\nIn Python it is implicit ( ndb.Key.get() raises an exception on errors).",
+      "range": {
+        "startLine": 693,
+        "startChar": 0,
+        "endLine": 696,
+        "endChar": 2
+      },
+      "revId": "0ae14918035a50e633e9cc2e6d64f63e32003071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6ca520e_c3a381a1",
+        "filename": "swarming/server/rbe/reservation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-14T23:36:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5effdd45_4ca050b6",
       "range": {
         "startLine": 693,
         "startChar": 0,
