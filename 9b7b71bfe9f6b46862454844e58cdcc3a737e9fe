@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eb7836b5_8d1920f2",
+        "filename": "lucicfg/pkg/fmt.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-14T19:18:12Z",
+      "side": 1,
+      "message": "Yes, it is impossibly per contract of buildifier.FormatterPolicy (or rather the thing that uses it). Changed the panic message.",
+      "parentUuid": "6340549a_be9fad31",
+      "range": {
+        "startLine": 51,
+        "startChar": 36,
+        "endLine": 51,
+        "endChar": 48
+      },
+      "revId": "9b7b71bfe9f6b46862454844e58cdcc3a737e9fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6dc88c9b_9e90f473",
         "filename": "lucicfg/pkg/fmt.go",
         "patchSetId": 3
@@ -54,6 +78,24 @@
       "writtenOn": "2025-03-14T01:43:58Z",
       "side": 1,
       "message": "I was going to say you could lazily initialize this, but not worth it...",
+      "revId": "9b7b71bfe9f6b46862454844e58cdcc3a737e9fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf14c4b3_448557c3",
+        "filename": "lucicfg/pkg/fmt.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-14T19:18:12Z",
+      "side": 1,
+      "message": "It is lazily initialized. standardFormatter is not used directly, it is always wrapped by either legacyFormatter or legacyCompatibleFormatter which initialize standardFormatter lazily.",
+      "parentUuid": "6dc88c9b_9e90f473",
       "revId": "9b7b71bfe9f6b46862454844e58cdcc3a737e9fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
