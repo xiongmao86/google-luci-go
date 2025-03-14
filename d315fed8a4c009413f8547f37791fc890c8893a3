@@ -1,0 +1,183 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8faefba_9b3cb3e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-14T13:12:27Z",
+      "side": 1,
+      "message": "what do you think about putting it actually inside of the Add Filter dropdown? In the primary menu you would see RR ID and Resource Details and in the secondary you would have these fields?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 49
+      },
+      "revId": "d315fed8a4c009413f8547f37791fc890c8893a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74881798_dd4e6073",
+        "filename": "milo/ui/src/fleet/components/filters/filter.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-14T13:12:27Z",
+      "side": 1,
+      "message": "it looks very similar to MultiselectFilter, would it be possible to extract a shared component that MultiselectFilter and this filter would extend?\nI would imagine the layout itself (TwoPanedMenu or something like that), in which we could override the secondary menu content? Because it seems for now the primary menu will be the same - list of categories + search\n\nAlso I think it would be best to do it ASAP because there are still bugs related to filters, especially positioning etc, so it would be great if we didn\u0027t have to fix these bugs separately",
+      "range": {
+        "startLine": 30,
+        "startChar": 16,
+        "endLine": 30,
+        "endChar": 22
+      },
+      "revId": "d315fed8a4c009413f8547f37791fc890c8893a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c91ca66_14becdb0",
+        "filename": "milo/ui/src/fleet/components/filters/filter.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-14T13:12:27Z",
+      "side": 1,
+      "message": "do we need this pageKey? seems like we only use it in one place at the moment?",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 9
+      },
+      "revId": "d315fed8a4c009413f8547f37791fc890c8893a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d312b4cd_bbd9c8c9",
+        "filename": "milo/ui/src/fleet/components/filters/filter.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-14T13:12:27Z",
+      "side": 1,
+      "message": "what does this line do?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 10
+      },
+      "revId": "d315fed8a4c009413f8547f37791fc890c8893a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad1dadd8_0b97619a",
+        "filename": "milo/ui/src/fleet/components/filters/filter_configs.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-14T13:12:27Z",
+      "side": 1,
+      "message": "are these keys used for communication with the backend? If so we should probably keep it aligned with the column ids in `resource_request_insights_page.tsx`",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "32f48200_2ca58065",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/filters/filter_configs.ts",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "    { key: \u0027resource_request_id\u0027, type: FilterType.TextField },\n    { key: \u0027resource_details\u0027, type: FilterType.TextField },\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d315fed8a4c009413f8547f37791fc890c8893a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce3714c5_bd10c556",
+        "filename": "milo/ui/src/fleet/components/filters/text_filter/text_filter.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-14T13:12:27Z",
+      "side": 1,
+      "message": "I think you could convert this whole code with\n```\n...new Set([...values, ...newValues])\n```\nor you could use a set for all these values all along",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 52
+      },
+      "revId": "d315fed8a4c009413f8547f37791fc890c8893a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ed375e1_41f4fc5a",
+        "filename": "milo/ui/src/fleet/components/filters/text_filter/text_filter.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-14T13:12:27Z",
+      "side": 1,
+      "message": "did it actually cause issues without setTimeout? In theory when you call a setter it runs only in the next event loop iteration, so it shouldn\u0027t affect current rerender",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 12
+      },
+      "revId": "d315fed8a4c009413f8547f37791fc890c8893a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
