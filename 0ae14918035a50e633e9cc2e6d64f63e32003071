@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f0a1d86_30a7fbea",
+        "filename": "swarming/server/cfg/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-14T23:40:50Z",
+      "side": 1,
+      "message": "oh, right",
+      "parentUuid": "9b5bcfff_b6c2b3eb",
+      "range": {
+        "startLine": 343,
+        "startChar": 30,
+        "endLine": 343,
+        "endChar": 38
+      },
+      "revId": "0ae14918035a50e633e9cc2e6d64f63e32003071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3ee35ec_f9e23dd8",
