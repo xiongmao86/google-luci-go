@@ -122,3 +122,12 @@ export function filtersUpdater(newFilters: SelectedOptions) {
     return searchParams;
   };
 }
+
+/**
+ * Get URL query part with provided filters.
+ */
+export function getFilterQuery(newFilters: SelectedOptions): URLSearchParams {
+  const searchParams = new URLSearchParams();
+  searchParams.set(FILTERS_PARAM_KEY, stringifyFilters(newFilters));
+  return searchParams;
+}
