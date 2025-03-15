@@ -77,10 +77,10 @@ function renderCellWithLink(
       <DeviceDataCell
         {...props}
         value={links.map((link: React.ReactElement, i: number) => (
-          <>
+          <React.Fragment key={i}>
             {link}
             {i < links.length - 1 ? DIMENSION_SEPARATOR : ''}
-          </>
+          </React.Fragment>
         ))}
         tooltipTitle={value}
       />
