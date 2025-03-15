@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5319ea8_3e24f3f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-15T20:53:01Z",
+      "side": 1,
+      "message": "Thank you for adding this! Added some thoughts but overall, I like the filter icon approach~",
+      "revId": "c98e063ddb759f5caa6954fe08c2b83bd6dddaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "444cc658_aad24dcf",
+        "filename": "milo/ui/src/fleet/components/main_metrics/main_metrics.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-15T20:53:01Z",
+      "side": 1,
+      "message": "Nit: this feels like it could live as another helper alongside getFilterQuery",
+      "revId": "c98e063ddb759f5caa6954fe08c2b83bd6dddaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424cff10_dc7e97e0",
+        "filename": "milo/ui/src/fleet/components/main_metrics/main_metrics.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-15T20:53:01Z",
+      "side": 1,
+      "message": "Nit: Doesn\u0027t need to block this CL / can be a follow up / TODO, but I think it would be even better if we used the existing filters that the user has selected and added the query for the search on top of those - \n\nEspecially because the main metrics view updates based on the user\u0027s current query, I think this behavior would be more expected.\n\nIf both cases are useful, I could also see this long-term becoming.a dropdown with links to either \"view all\" or \"view for this search\"",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 17
+      },
+      "revId": "c98e063ddb759f5caa6954fe08c2b83bd6dddaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1ffca86_b9b06bd2",
+        "filename": "milo/ui/src/fleet/components/main_metrics/main_metrics.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-15T20:53:01Z",
+      "side": 1,
+      "message": "Style feedback: I thik the blue color for the icon here stands out and currently feels like one of the most noticeable elements on the page - that level of emphasis feels unexpected to me for an secondary / tertiary action on the page. \n\nI think it might make most sense to use a grey color similar to what we use for some other icons on the page. ie: https://screenshot.googleplex.com/krvmiyTGi8oaZdJ",
+      "range": {
+        "startLine": 244,
+        "startChar": 14,
+        "endLine": 244,
+        "endChar": 48
+      },
+      "revId": "c98e063ddb759f5caa6954fe08c2b83bd6dddaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5bc0cbf_3e42f798",
+        "filename": "milo/ui/src/fleet/components/main_metrics/main_metrics.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-15T20:53:01Z",
+      "side": 1,
+      "message": "CSS nit: The icon feels misaligned from the text to me. I think it would look best if the bottom of the icon lined up with the bottom of the text or if they were both centered. \n\nScreenshot: https://screenshot.googleplex.com/9CcHzzfy2BA9Y7Z\n\nI think using flexbox with `align-items: baseline;` might help here.",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 19
+      },
+      "revId": "c98e063ddb759f5caa6954fe08c2b83bd6dddaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a7c3c96_ff13ea29",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-15T20:53:01Z",
+      "side": 1,
+      "message": "Optional nit: Not related to this CL, but I think we should update this as the code evolves - I think we should probably eventually move a lot of this search_param_utils.ts file to a shared location outside of multi_select_filter because: \n\n1. The logic for parsing our URL params is not really core to multi_select and is used in a lot of different places outside of this UI component.\n2. Feels like there might be some overlap with other search_param_utils we have in other places (ie: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/components/device_table/search_param_utils.ts)",
+      "fixSuggestions": [
+        {
+          "fixId": "d2772f76_22dda054",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "// TODO: Consider moving this to a shared location\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c98e063ddb759f5caa6954fe08c2b83bd6dddaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
