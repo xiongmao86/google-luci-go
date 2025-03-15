@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "821fdeb8_12b38a58",
+        "filename": "lucicfg/pkg/diskloader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-15T03:50:17Z",
+      "side": 1,
+      "message": "it\u0027s a shame that Contains returns an error instead of just a boolean :/",
+      "revId": "3fb8cc2afa4889d368dfdcea51adea76f5fc50cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0093625_1a66d40c",
+        "filename": "lucicfg/pkg/pkgdef.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-15T03:50:17Z",
+      "side": 1,
+      "message": "I don\u0027t suppose we could validate the pattern in `str` here, could we?",
+      "revId": "3fb8cc2afa4889d368dfdcea51adea76f5fc50cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
