@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f53659ec_dde40b2b",
+        "filename": "gae/service/datastore/legacy_proto_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-15T03:41:24Z",
+      "side": 1,
+      "message": "I don\u0027t think I understand why this is necessary",
+      "revId": "fce2c72f35892aca5bdcfb71b10d1bd380922e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db21678_dfb7bc58",
+        "filename": "gae/service/datastore/legacy_proto_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-15T03:41:24Z",
+      "side": 1,
+      "message": "please don\u0027t add typed here, the rest of the tests in this package use truth",
+      "revId": "fce2c72f35892aca5bdcfb71b10d1bd380922e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
