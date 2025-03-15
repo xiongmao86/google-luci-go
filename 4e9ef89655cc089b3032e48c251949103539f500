@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99da45cf_e320c70c",
+        "filename": "lucicfg/fileset/fileset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-15T03:47:22Z",
+      "side": 1,
+      "message": "I don\u0027t suppose Set can be rendered to like... two regexes...\n\nedit: I see this is using path.Match so it\u0027s probably more trouble than it\u0027s worth...",
+      "revId": "4e9ef89655cc089b3032e48c251949103539f500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
