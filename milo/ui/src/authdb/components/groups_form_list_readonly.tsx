@@ -21,7 +21,7 @@ import { useState, useEffect } from 'react';
 
 import { stripPrefix } from '@/authdb/common/helpers';
 
-import './groups.css';
+import '@/authdb/components/groups.css';
 
 interface GroupsFormListReadonlyProps {
   initialItems: string[];

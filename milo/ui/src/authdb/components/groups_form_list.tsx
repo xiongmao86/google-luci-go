@@ -47,7 +47,7 @@ import {
 } from '@/authdb/common/helpers';
 import { GroupLink } from '@/authdb/components/group_link';
 
-import './groups.css';
+import '@/authdb/components/groups.css';
 
 const expansionThreshold = 10;
 
