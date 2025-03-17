@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1d1fcb_ae52c10d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-17T19:08:42Z",
+      "side": 1,
+      "message": "Nice! I like the new button approach. This LGTM, but I have one CSS nit I noticed in testing.",
+      "revId": "bd240190b839c8b693752626ce56abe8af82c00a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42563c1d_5dbc8e30",
+        "filename": "milo/ui/src/fleet/components/main_metrics/main_metrics.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-17T19:08:42Z",
+      "side": 1,
+      "message": "Nit: I think there might be a CSS regression from this change where the main metrics items get misaligned if some of the items are 0%: https://screenshot.googleplex.com/BqG827ndvJrpmMh",
+      "revId": "bd240190b839c8b693752626ce56abe8af82c00a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
