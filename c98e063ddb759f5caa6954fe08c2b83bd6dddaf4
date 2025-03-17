@@ -310,6 +310,24 @@
       "parentUuid": "4a7c3c96_ff13ea29",
       "revId": "c98e063ddb759f5caa6954fe08c2b83bd6dddaf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d70ee9_3cb89c65",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-17T18:50:39Z",
+      "side": 1,
+      "message": "Actually implemented that in last fix, because previous implementation was disarding any other query params, sorting for example.",
+      "parentUuid": "1929070d_fb288388",
+      "revId": "c98e063ddb759f5caa6954fe08c2b83bd6dddaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
