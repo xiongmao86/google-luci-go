@@ -94,6 +94,30 @@
       },
       "revId": "e49dae8a75d4e08eabda00cd73832d8bd7b11a43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ebc38e8_e3960789",
+        "filename": "milo/ui/src/fleet/components/device_table/dimensions.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-17T16:29:22Z",
+      "side": 1,
+      "message": "I see you added a link as a key, but link is currently a ReactNode, I think it should be the link string (we could just make `links` of type `string[]` and move the rendering part here)",
+      "parentUuid": "817c1dc7_70e980aa",
+      "range": {
+        "startLine": 80,
+        "startChar": 31,
+        "endLine": 80,
+        "endChar": 32
+      },
+      "revId": "e49dae8a75d4e08eabda00cd73832d8bd7b11a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
