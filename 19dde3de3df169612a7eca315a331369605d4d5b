@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "640229b1_8784b8f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-17T15:52:31Z",
+      "side": 1,
+      "message": "Thanks for taking the time to ramp up on Jest and write tests - this CL is looking great - \n\nSome comments but mostly LGTM - \n\nOne high level bit of feedback: For a major change like this, I think it would be good to upload a demo in the CL description by running `make up-dev`",
+      "revId": "19dde3de3df169612a7eca315a331369605d4d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2aa67ce9_db4eed36",
         "filename": "milo/ui/src/fleet/pages/device_details_page/hooks.tsx",
         "patchSetId": 15
@@ -19,6 +36,162 @@
         "startChar": 13,
         "endLine": 79,
         "endChar": 20
+      },
+      "revId": "19dde3de3df169612a7eca315a331369605d4d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e130fd9_f3f0bc30",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.test.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-17T15:52:31Z",
+      "side": 1,
+      "message": "Nit: Would expect this to use DEVICE_TASKS_SWARMING_HOST, which is different from SETTINGS.swarming.defaultHost",
+      "range": {
+        "startLine": 34,
+        "startChar": 21,
+        "endLine": 34,
+        "endChar": 51
+      },
+      "revId": "19dde3de3df169612a7eca315a331369605d4d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b3f76f7_06f1b5d7",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.test.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-17T15:52:31Z",
+      "side": 1,
+      "message": "Nit: I think I would expect this to use DEVICE_TASKS_SWARMING_HOST, which might not be the same as SETTINGS.swarming.defaultHost",
+      "range": {
+        "startLine": 34,
+        "startChar": 21,
+        "endLine": 34,
+        "endChar": 51
+      },
+      "revId": "19dde3de3df169612a7eca315a331369605d4d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea8f5c49_ef37e888",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-17T15:52:31Z",
+      "side": 1,
+      "message": "I\u0027m a bit surprised that this works since this is using a BotsClient rather than a TasksClient to fetch tasks - is that expected?",
+      "range": {
+        "startLine": 97,
+        "startChar": 29,
+        "endLine": 97,
+        "endChar": 35
+      },
+      "revId": "19dde3de3df169612a7eca315a331369605d4d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeca30e9_00dba61a",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-17T15:52:31Z",
+      "side": 1,
+      "message": "Nit: We can now use the new \u003cAlertWithFeedback /\u003e component that you suggested creating in a separate code review for this :D https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/components/feedback/alert_with_feedback.tsx;l\u003d28",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 3
+      },
+      "revId": "19dde3de3df169612a7eca315a331369605d4d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d62e1f_c53bb7f4",
+        "filename": "milo/ui/src/fleet/testing_tools/mocks/bots_mock.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-17T15:52:31Z",
+      "side": 1,
+      "message": "Nit: Would expect this to use DEVICE_TASKS_SWARMING_HOST, which is different from SETTINGS.swarming.defaultHost",
+      "range": {
+        "startLine": 22,
+        "startChar": 38,
+        "endLine": 22,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "92848518_4cc07ed5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/testing_tools/mocks/bots_mock.ts",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "const LIST_BOTS_ENDPOINT \u003d `https://${DEVICE_TASKS_SWARMING_HOST}/prpc/swarming.v2.Bots/ListBots`;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "19dde3de3df169612a7eca315a331369605d4d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc8a159d_fe85c830",
+        "filename": "milo/ui/src/fleet/testing_tools/mocks/tasks_mock.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-17T15:52:31Z",
+      "side": 1,
+      "message": "Nit: Would expect this to use DEVICE_TASKS_SWARMING_HOST, which is different from SETTINGS.swarming.defaultHost",
+      "range": {
+        "startLine": 22,
+        "startChar": 43,
+        "endLine": 22,
+        "endChar": 72
       },
       "revId": "19dde3de3df169612a7eca315a331369605d4d5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
