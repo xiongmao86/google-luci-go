@@ -39,6 +39,30 @@
       },
       "revId": "80b59026330df055070707967a095623eea709c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d4e3912_5092778e",
+        "filename": "auth/integration/gsutil/boto.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2025-03-17T04:46:22Z",
+      "side": 1,
+      "message": "So I plumbed this through but I kind of don\u0027t like it because environ doesn\u0027t handle getting a users home dir. (as in os.UserHomeDir can\u0027t check env context) So in the tests you have to explicity set it in the test context outside of environ as to carry that context through to the method. Instead of just setting the env vars per sub test",
+      "parentUuid": "42dc30fd_7311e320",
+      "range": {
+        "startLine": 181,
+        "startChar": 5,
+        "endLine": 181,
+        "endChar": 46
+      },
+      "revId": "80b59026330df055070707967a095623eea709c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
