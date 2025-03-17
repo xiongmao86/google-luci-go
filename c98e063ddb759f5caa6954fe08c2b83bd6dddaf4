@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91fd0a2c_642f2d34",
+        "filename": "milo/ui/src/fleet/components/main_metrics/main_metrics.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-17T18:22:55Z",
+      "side": 1,
+      "message": "Decided not to go with this helper function at all. Although in the current patchset the code for generating URLs is repeated I\u0027m not sure if it\u0027s needed to extract that into a separate function.",
+      "parentUuid": "444cc658_aad24dcf",
+      "revId": "c98e063ddb759f5caa6954fe08c2b83bd6dddaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "424cff10_dc7e97e0",
@@ -65,6 +83,30 @@
       "writtenOn": "2025-03-15T20:53:01Z",
       "side": 1,
       "message": "Nit: Doesn\u0027t need to block this CL / can be a follow up / TODO, but I think it would be even better if we used the existing filters that the user has selected and added the query for the search on top of those - \n\nEspecially because the main metrics view updates based on the user\u0027s current query, I think this behavior would be more expected.\n\nIf both cases are useful, I could also see this long-term becoming.a dropdown with links to either \"view all\" or \"view for this search\"",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 17
+      },
+      "revId": "c98e063ddb759f5caa6954fe08c2b83bd6dddaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d32b2543_bf261a52",
+        "filename": "milo/ui/src/fleet/components/main_metrics/main_metrics.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-17T18:22:55Z",
+      "side": 1,
+      "message": "Done, now clicking on the metric adds this as a filter. Does not removes other filters but sets the filter for a given label (ex. if I selected `device state \u003d ready` and click `needs repair` - then it will replace the device state filter) - in this case I think it\u0027s OK yet can be adjusted if needed.",
+      "parentUuid": "424cff10_dc7e97e0",
       "range": {
         "startLine": 121,
         "startChar": 0,
@@ -146,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a2338d2_513bee17",
+        "filename": "milo/ui/src/fleet/components/main_metrics/main_metrics.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-17T18:22:55Z",
+      "side": 1,
+      "message": "Decided to go with button-like approach. Let me know what do you think.",
+      "parentUuid": "76a2416e_29fb035e",
+      "range": {
+        "startLine": 244,
+        "startChar": 14,
+        "endLine": 244,
+        "endChar": 48
+      },
+      "revId": "c98e063ddb759f5caa6954fe08c2b83bd6dddaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5bc0cbf_3e42f798",
@@ -159,6 +225,30 @@
       "writtenOn": "2025-03-15T20:53:01Z",
       "side": 1,
       "message": "CSS nit: The icon feels misaligned from the text to me. I think it would look best if the bottom of the icon lined up with the bottom of the text or if they were both centered. \n\nScreenshot: https://screenshot.googleplex.com/9CcHzzfy2BA9Y7Z\n\nI think using flexbox with `align-items: baseline;` might help here.",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 19
+      },
+      "revId": "c98e063ddb759f5caa6954fe08c2b83bd6dddaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01177000_7eb3242c",
+        "filename": "milo/ui/src/fleet/components/main_metrics/main_metrics.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-17T18:22:55Z",
+      "side": 1,
+      "message": "Good point yet changed the approach.",
+      "parentUuid": "d5bc0cbf_3e42f798",
       "range": {
         "startLine": 238,
         "startChar": 0,
@@ -200,6 +290,24 @@
           ]
         }
       ],
+      "revId": "c98e063ddb759f5caa6954fe08c2b83bd6dddaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1929070d_fb288388",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-17T18:22:55Z",
+      "side": 1,
+      "message": "Decided not to go with this change in the CL, yet created a bug for tracking it.",
+      "parentUuid": "4a7c3c96_ff13ea29",
       "revId": "c98e063ddb759f5caa6954fe08c2b83bd6dddaf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
