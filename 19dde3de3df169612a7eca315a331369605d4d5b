@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aa67ce9_db4eed36",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/hooks.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-17T15:42:33Z",
+      "side": 1,
+      "message": "if botId is of type `string` does this line make sense?",
+      "range": {
+        "startLine": 79,
+        "startChar": 13,
+        "endLine": 79,
+        "endChar": 20
+      },
+      "revId": "19dde3de3df169612a7eca315a331369605d4d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
