@@ -71,7 +71,13 @@ export function GroupDetails({ name, refetchList }: GroupDetailsProps) {
     );
   };
 
-  const validValues = ['overview', 'permissions', 'descendants', 'ancestors'];
+  const validValues = [
+    'overview',
+    'permissions',
+    'descendants',
+    'ancestors',
+    'history',
+  ];
 
   let value = searchParams.get('tab');
   if (!value || validValues.indexOf(value) === -1) {
@@ -100,6 +106,7 @@ export function GroupDetails({ name, refetchList }: GroupDetailsProps) {
                 <Tab label="Permissions" {...a11yProps('permissions')} />
                 <Tab label="Descendants" {...a11yProps('descendants')} />
                 <Tab label="Ancestors" {...a11yProps('ancestors')} />
+                <Tab label="History" {...a11yProps('history')} />
               </TabList>
             </Box>
             <TabPanel value="overview" role="tabpanel" id="tabpanel-overview">
@@ -121,6 +128,9 @@ export function GroupDetails({ name, refetchList }: GroupDetailsProps) {
             </TabPanel>
             <TabPanel value="ancestors" role="tabpanel" id="tabpanel-ancestors">
               <GroupLookup name={name}></GroupLookup>
+            </TabPanel>
+            <TabPanel value="history" role="tabpanel" id="tabpanel-history">
+              <span>History</span>
             </TabPanel>
           </Box>
         </TabContext>
