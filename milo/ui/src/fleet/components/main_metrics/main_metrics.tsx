@@ -16,12 +16,17 @@ import { GrpcError } from '@chopsui/prpc-client';
 import styled from '@emotion/styled';
 import ErrorIcon from '@mui/icons-material/Error';
 import WarningIcon from '@mui/icons-material/Warning';
-import { Alert, Skeleton, Typography } from '@mui/material';
+import { Alert, Button, Skeleton, Typography } from '@mui/material';
 import { UseQueryResult } from '@tanstack/react-query';
 import { ReactElement } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { colors } from '@/fleet/theme/colors';
+import { theme } from '@/fleet/theme/theme';
+import { SelectedOptions } from '@/fleet/types';
 import { CountDevicesResponse } from '@/proto/go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/service.pb';
+
+import { getFilterQuery } from '../multi_select_filter/search_param_utils/search_param_utils';
 
 function getErrorMessage(error: unknown): string {
   if (error instanceof GrpcError) {
@@ -48,10 +53,13 @@ const HAS_RIGHT_SIBLING_STYLES = {
 
 interface MainMetricsProps {
   countQuery: UseQueryResult<CountDevicesResponse, unknown>;
+  selectedFilters: SelectedOptions | undefined;
 }
 
 // TODO: b/393624377 - Refactor this component to make it easier to test.
-export function MainMetrics({ countQuery }: MainMetricsProps) {
+export function MainMetrics({ countQuery, selectedFilters }: MainMetricsProps) {
+  selectedFilters = selectedFilters ?? {};
+
   const getContent = () => {
     if (countQuery.isError) {
       return (
@@ -109,12 +117,26 @@ export function MainMetrics({ countQuery }: MainMetricsProps) {
               value={countQuery.data?.taskState?.busy}
               total={countQuery.data?.total}
               loading={countQuery.isLoading}
+              filterUrl={
+                '?' +
+                getFilterQuery({
+                  ...selectedFilters,
+                  state: ['DEVICE_STATE_LEASED'],
+                })
+              }
             />
             <SingleMetric
               name="Available"
               value={countQuery.data?.taskState?.idle}
               total={countQuery.data?.total}
               loading={countQuery.isLoading}
+              filterUrl={
+                '?' +
+                getFilterQuery({
+                  ...selectedFilters,
+                  state: ['DEVICE_STATE_AVAILABLE'],
+                })
+              }
             />
           </div>
         </div>
@@ -132,6 +154,13 @@ export function MainMetrics({ countQuery }: MainMetricsProps) {
               value={countQuery.data?.deviceState?.ready}
               total={countQuery.data?.total}
               loading={countQuery.isLoading}
+              filterUrl={
+                '?' +
+                getFilterQuery({
+                  ...selectedFilters,
+                  'labels.dut_state': ['ready'],
+                })
+              }
             />
             <SingleMetric
               name="Need repair"
@@ -143,6 +172,13 @@ export function MainMetrics({ countQuery }: MainMetricsProps) {
                 />
               }
               loading={countQuery.isLoading}
+              filterUrl={
+                '?' +
+                getFilterQuery({
+                  ...selectedFilters,
+                  'labels.dut_state': ['needs_repair'],
+                })
+              }
             />
             <SingleMetric
               name="Repair failed"
@@ -150,6 +186,13 @@ export function MainMetrics({ countQuery }: MainMetricsProps) {
               total={countQuery.data?.total}
               Icon={<ErrorIcon sx={{ color: colors.red[600] }} />}
               loading={countQuery.isLoading}
+              filterUrl={
+                '?' +
+                getFilterQuery({
+                  ...selectedFilters,
+                  'labels.dut_state': ['repair_failed'],
+                })
+              }
             />
             <SingleMetric
               name="Need manual repair"
@@ -157,6 +200,13 @@ export function MainMetrics({ countQuery }: MainMetricsProps) {
               total={countQuery.data?.total}
               Icon={<ErrorIcon sx={{ color: colors.red[600] }} />}
               loading={countQuery.isLoading}
+              filterUrl={
+                '?' +
+                getFilterQuery({
+                  ...selectedFilters,
+                  'labels.dut_state': ['needs_manual_repair'],
+                })
+              }
             />
           </div>
         </div>
@@ -177,6 +227,7 @@ type SingleMetricProps = {
   value?: number;
   total?: number;
   Icon?: ReactElement;
+  filterUrl?: string;
   loading?: boolean;
 };
 
@@ -185,8 +236,10 @@ export function SingleMetric({
   value,
   total,
   Icon,
+  filterUrl,
   loading,
 }: SingleMetricProps) {
+  const navigate = useNavigate();
   const percentage = total && value ? value / total : -1;
 
   const renderPercent = () => {
@@ -204,8 +257,8 @@ export function SingleMetric({
     );
   };
 
-  return (
-    <div css={{ marginRight: 'auto' }}>
+  const content = (
+    <>
       <Typography variant="body2">{name}</Typography>
       <div css={{ display: 'flex', gap: 4, alignItems: 'center' }}>
         {Icon && Icon}
@@ -223,6 +276,28 @@ export function SingleMetric({
         )}
       </div>
       {renderPercent()}
-    </div>
+    </>
+  );
+
+  return (
+    <>
+      {filterUrl && (
+        <Button
+          variant="text"
+          sx={{
+            marginRight: 'auto',
+            display: 'block',
+            textAlign: 'left',
+            color: theme.palette.text.primary,
+          }}
+          onClick={() => {
+            navigate(filterUrl);
+          }}
+        >
+          {content}
+        </Button>
+      )}
+      {!filterUrl && <div css={{ marginRight: 'auto' }}>{content}</div>}
+    </>
   );
 }
