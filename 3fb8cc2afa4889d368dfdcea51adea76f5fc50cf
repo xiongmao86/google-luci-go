@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d989467_aa0de3ef",
+        "filename": "lucicfg/pkg/diskloader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-17T17:29:53Z",
+      "side": 1,
+      "message": "It is because there\u0027s no dedicated function to check a glob pattern is syntactically correct. It is actually parsed \"lazilly\", so if some of its tail is incorrect, it will be discovered only when matching against a string that matches the head (i.e. it is not possible to verify the pattern correctness without first \"guessing\" a string that will fully match it).",
+      "parentUuid": "821fdeb8_12b38a58",
+      "revId": "3fb8cc2afa4889d368dfdcea51adea76f5fc50cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0093625_1a66d40c",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-15T03:50:17Z",
       "side": 1,
       "message": "I don\u0027t suppose we could validate the pattern in `str` here, could we?",
+      "revId": "3fb8cc2afa4889d368dfdcea51adea76f5fc50cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f69d093e_3a8b2b5c",
+        "filename": "lucicfg/pkg/pkgdef.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-17T17:29:53Z",
+      "side": 1,
+      "message": "Same answer as ^^^",
+      "parentUuid": "a0093625_1a66d40c",
       "revId": "3fb8cc2afa4889d368dfdcea51adea76f5fc50cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
