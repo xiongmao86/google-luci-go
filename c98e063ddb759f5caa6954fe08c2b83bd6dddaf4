@@ -328,6 +328,24 @@
       "parentUuid": "1929070d_fb288388",
       "revId": "c98e063ddb759f5caa6954fe08c2b83bd6dddaf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96746a0f_69c08bba",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-17T18:52:15Z",
+      "side": 1,
+      "message": "*implemented part of it and added new helper there.",
+      "parentUuid": "f1d70ee9_3cb89c65",
+      "revId": "c98e063ddb759f5caa6954fe08c2b83bd6dddaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
