@@ -60,27 +60,25 @@ function renderCellWithLink(
   const CellWithLink = (props: GridRenderCellParams) => {
     const { value = '' } = props;
 
-    const links = value.split(DIMENSION_SEPARATOR).map((v: string) => (
-      <Link
-        key={v}
-        to={linkGenerator(v)}
-        state={{
-          navigatedFromLink: getPathnameWithParams(),
-        }}
-        target={newTab ? '_blank' : '_self'}
-      >
-        {v}
-      </Link>
-    ));
-
     return (
       <DeviceDataCell
         {...props}
-        value={links.map((link: React.ReactElement, i: number) => (
-          <>
-            {link}
-            {i < links.length - 1 ? DIMENSION_SEPARATOR : ''}
-          </>
+        value={value.split(DIMENSION_SEPARATOR).map((v: string, i: number) => (
+          <React.Fragment key={v}>
+            <Link
+              key={v}
+              to={linkGenerator(v)}
+              state={{
+                navigatedFromLink: getPathnameWithParams(),
+              }}
+              target={newTab ? '_blank' : '_self'}
+            >
+              {v}
+            </Link>
+            {i < value.split(DIMENSION_SEPARATOR).length - 1
+              ? DIMENSION_SEPARATOR
+              : ''}
+          </React.Fragment>
         ))}
         tooltipTitle={value}
       />
