@@ -17,290 +17,177 @@ import {
   Menu,
   MenuItem,
   MenuList,
-  MenuProps,
-  PopoverOrigin,
   Skeleton,
+  ClickAwayListener,
+  Popper,
 } from '@mui/material';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { OptionCategory, SelectedOptions } from '@/fleet/types';
-import { fuzzySort } from '@/fleet/utils/fuzzy_sort';
+import { OptionValue } from '@/fleet/types/option';
+import { fuzzySort, SortedElement } from '@/fleet/utils/fuzzy_sort';
 
 import { hasAnyModifier, keyboardUpDownHandler } from '../../utils';
+import { FilterChip } from '../filters/filter_chip';
 import { OptionsMenu } from '../multi_select_filter/options_menu';
 import { SearchInput } from '../search_input';
 
 import { Footer } from './footer';
 
-type OptionsDropdownProps = MenuProps & {
-  onClose?: (event: object, reason: 'backdropClick' | 'escapeKeyDown') => void;
-  anchorEl: HTMLElement | null;
-  open: boolean;
-  option: OptionCategory;
-  selectedOptions: SelectedOptions;
-  onSelectedOptionsChange?: (newSelectedOptions: SelectedOptions) => void;
-  anchorOrigin?: PopoverOrigin | undefined;
-  highlightedCharacters?: Record<string, number[]>;
-  disableFooter?: boolean;
-  enableSearchInput?: boolean;
-  onFlipOption?: (value: string) => void;
-  maxHeight?: number;
-  isLoading?: boolean;
-};
-
-function MenuSkeleton({
-  itemCount,
-  maxHeight,
-  disableFooter,
-}: {
-  itemCount: number;
-  maxHeight: number;
-  disableFooter: boolean;
-}) {
-  return (
-    <Box key="menu-container-skeleton">
-      {' '}
-      <MenuList
-        sx={{
-          overflowY: 'auto',
-        }}
-        tabIndex={-1}
-        key="menu-skeleton"
-      >
-        <Box
-          sx={{
-            width: 280,
-            maxHeight: maxHeight,
-            px: '10px',
-          }}
-          key="options-container-skeleton"
-        >
-          {Array.from({ length: itemCount }).map((_, index) => (
-            <MenuItem
-              sx={{
-                height: 30,
-                display: 'flex',
-                alignItems: 'center',
-                padding: '4px 0',
-              }}
-              key={`option-${index}-skeleton`}
-            >
-              <Skeleton
-                variant="rectangular"
-                sx={{
-                  width: 20,
-                  height: 20,
-                  marginRight: 1,
-                }}
-              />
-              <Skeleton
-                variant="text"
-                height={32}
-                sx={{ width: '100%', marginBottom: '1px' }}
-              />
-            </MenuItem>
-          ))}
-        </Box>
-      </MenuList>
-      {!disableFooter && (
-        <Box
-          sx={{
-            height: 30,
-            display: 'flex',
-            padding: 2,
-            justifyContent: 'space-between',
-          }}
-          key="menu-footer-skeleton"
-        >
-          <Skeleton
-            variant="rectangular"
-            width={80}
-            height={36}
-            key="menu-footer-cancel-skeleton"
-          />
-          <Skeleton
-            variant="rectangular"
-            width={80}
-            height={36}
-            key="menu-footer-apply-skeleton"
-          />
-        </Box>
-      )}
-    </Box>
-  );
-}
-
 export function OptionsDropdown({
-  onClose,
   anchorEl,
   open,
+  onClose,
   option,
   selectedOptions,
   onSelectedOptionsChange,
-  anchorOrigin = {
-    vertical: 'top',
-    horizontal: 'right',
-  },
-  onKeyDown,
-  highlightedCharacters,
-  disableFooter = false,
-  enableSearchInput = false,
-  onFlipOption,
-  maxHeight = 200,
+  anchorOrigin,
   isLoading,
-  ...menuProps
-}: OptionsDropdownProps) {
+  handleDeleteOption,
+}: {
+  anchorEl: HTMLElement | null;
+  open: boolean;
+  onClose: () => void;
+  option: OptionCategory;
+  selectedOptions: SelectedOptions;
+  onSelectedOptionsChange: (newSelectedOptions: SelectedOptions) => void;
+  anchorOrigin: {
+    vertical: 'top' | 'bottom';
+    horizontal: 'left' | 'right' | 'center';
+  };
+  isLoading?: boolean;
+  handleDeleteOption?: (optionValue: string) => void;
+}) {
   const [tempSelectedOptions, setTempSelectedOptions] =
     useState(selectedOptions);
 
   useEffect(() => {
-    if (open) {
-      setTempSelectedOptions(selectedOptions);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+    setTempSelectedOptions(selectedOptions);
+  }, [selectedOptions]);
 
-  const flipOption = (o2Value: string) => {
-    const currentValues = tempSelectedOptions[option.value] ?? [];
+  const options = useMemo(() => {
+    return option.options ?? [];
+  }, [option]);
 
-    const newValues = currentValues.includes(o2Value)
-      ? currentValues.filter((v) => v !== o2Value)
-      : currentValues.concat(o2Value);
+  const selectedFilterChips = options
+    .filter((o2) => tempSelectedOptions[option.value]?.includes(o2.value))
+    .map((o2) => (
+      <FilterChip
+        key={o2.value}
+        filterValue={o2.value}
+        handleDeleteOption={handleDeleteOption}
+        onRemove={() => {
+          const newSelectedOptions = { ...tempSelectedOptions };
+          newSelectedOptions[option.value] = newSelectedOptions[
+            option.value
+          ].filter((v) => v !== o2.value);
+          setTempSelectedOptions(newSelectedOptions);
+        }}
+      />
+    ));
 
-    setTempSelectedOptions({
-      ...(tempSelectedOptions ?? {}),
-      [option.value]: newValues,
-    });
+  const applyOptions = useCallback(() => {
+    onSelectedOptionsChange(tempSelectedOptions);
+    onClose();
+  }, [onClose, onSelectedOptionsChange, tempSelectedOptions]);
 
-    if (onFlipOption) onFlipOption(o2Value);
-  };
-
-  const resetTempOptions = () => setTempSelectedOptions(selectedOptions);
-  const confirmTempOptions = () => {
-    if (onSelectedOptionsChange) {
-      onSelectedOptionsChange(tempSelectedOptions);
-    }
-    if (onClose) onClose({}, 'backdropClick');
-  };
-
-  const searchInput = useRef<HTMLInputElement>(null);
-  const [searchQuery, setSearchQuery] = useState('');
-
-  const [options, highlightedCharactersWrapper] = useMemo(() => {
-    if (enableSearchInput && searchQuery !== '') {
-      const results = fuzzySort(searchQuery)(
-        option.options,
-        (el) => el.label,
-      ).filter((sr) => sr.score > 0);
-
-      const highlightedCharacters = Object.fromEntries(
-        results.map((sr) => [sr.el.value, sr.matches]),
-      );
-      return [
-        results.map((sr) => ({ label: sr.el.label, value: sr.el.value })),
-        highlightedCharacters,
-      ];
-    } else {
-      return [option.options, highlightedCharacters];
-    }
-  }, [option.options, searchQuery, highlightedCharacters, enableSearchInput]);
+  const cancelOptions = useCallback(() => {
+    setTempSelectedOptions(selectedOptions);
+    onClose();
+  }, [onClose, selectedOptions]);
 
   return (
-    <Menu
-      variant="selectedMenu"
-      onClose={(...args) => {
-        if (onClose) onClose(...args);
-        resetTempOptions();
-        if (enableSearchInput) {
-          setSearchQuery('');
-        }
-      }}
+    <Popper
       open={open}
       anchorEl={anchorEl}
-      anchorOrigin={anchorOrigin}
-      elevation={2}
-      onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => {
-        if (e.key === 'Enter' && e.ctrlKey) {
-          confirmTempOptions();
-        }
-
-        if (enableSearchInput) {
-          keyboardUpDownHandler(e);
-          switch (e.key) {
-            case 'Delete':
-            case 'Cancel':
-            case 'Backspace':
-              setSearchQuery('');
-              searchInput?.current?.focus();
-          }
-          // if the key is a single alphanumeric character without modifier
-          if (/^[a-zA-Z0-9]\b/.test(e.key) && !hasAnyModifier(e)) {
-            searchInput?.current?.focus();
-            setSearchQuery((old) => old + e.key);
-            e.preventDefault(); // Avoid race condition to type twice in the input
-          }
-        }
-
-        if (onKeyDown) onKeyDown(e);
-      }}
-      MenuListProps={{
-        sx: {
-          padding: '8px 0',
-        },
-      }}
-      {...menuProps}
+      placement="bottom-start"
+      disablePortal
     >
-      {enableSearchInput && (
-        <SearchInput
-          searchInput={searchInput}
-          searchQuery={searchQuery}
-          onChange={(e) => {
-            setSearchQuery(e.currentTarget.value);
+      <ClickAwayListener onClickAway={onClose}>
+        <Menu
+          anchorEl={anchorEl}
+          open={open}
+          onClose={onClose}
+          MenuListProps={{
+            onKeyDown: keyboardUpDownHandler,
+            sx: {
+              outline: 'none',
+            },
           }}
-        />
-      )}
-      {isLoading ? (
-        <MenuSkeleton
-          itemCount={Math.min(options.length, 30)}
-          maxHeight={maxHeight}
-          disableFooter={disableFooter}
-        />
-      ) : (
-        [
-          <div
-            css={{
-              maxHeight: maxHeight,
-              overflow: 'hidden',
-              width: 300,
-            }}
-            tabIndex={-1}
-            key="options-menu-container"
-          >
-            <OptionsMenu
-              elements={options.map((o) => ({
-                el: o,
-                matches:
-                  (highlightedCharactersWrapper &&
-                    highlightedCharactersWrapper[o.value]) ??
-                  [],
-                score: 0,
-              }))}
-              selectedElements={new Set(tempSelectedOptions[option.value])}
-              flipOption={flipOption}
-            />
-          </div>,
-          !disableFooter && (
-            <Footer
-              onCancelClick={(e) => {
-                if (onClose) onClose(e, 'escapeKeyDown');
-                resetTempOptions();
+          PaperProps={{
+            sx: {
+              boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',
+              borderRadius: '8px',
+            },
+          }}
+        >
+          {isLoading ? (
+            <Box
+              sx={{
+                height: 300,
+                width: 258,
+                px: '10px',
               }}
-              onApplyClick={confirmTempOptions}
-              key="options-menu-footer"
-            />
-          ),
-        ]
-      )}
-    </Menu>
+            >
+              {Array.from({ length: 8 }).map((_, index) => (
+                <Skeleton
+                  key={`item-skeleton-${index}`}
+                  variant="text"
+                  height={36}
+                  sx={{ width: '100%' }}
+                />
+              ))}
+            </Box>
+          ) : (
+            <Box
+              sx={{
+                minHeight: 30,
+                minWidth: 300,
+              }}
+            >
+              <OptionsMenu
+                elements={
+                  options.map((el) => ({
+                    el: el,
+                    matches: [],
+                    score: 1,
+                  })) as SortedElement<OptionValue>[]
+                }
+                selectedElements={
+                  new Set(tempSelectedOptions[option.value] ?? [])
+                }
+                flipOption={(value) =>
+                  flipOption(
+                    option.value,
+                    value,
+                    tempSelectedOptions,
+                    setTempSelectedOptions,
+                  )
+                }
+              />
+            </Box>
+          )}
+          <Footer onCancelClick={cancelOptions} onApplyClick={applyOptions} />
+        </Menu>
+      </ClickAwayListener>
+    </Popper>
   );
 }
+
+const flipOption = (
+  parentValue: string,
+  o2Value: string,
+  tempSelectedOptions: SelectedOptions,
+  setTempSelectedOptions: React.Dispatch<React.SetStateAction<SelectedOptions>>,
+) => {
+  const currentValues = tempSelectedOptions[parentValue] ?? [];
+
+  const newValues = currentValues.includes(o2Value)
+    ? currentValues.filter((v) => v !== o2Value)
+    : currentValues.concat(o2Value);
+
+  setTempSelectedOptions({
+    ...(tempSelectedOptions ?? {}),
+    [parentValue]: newValues,
+  });
+};

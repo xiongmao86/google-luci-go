@@ -15,7 +15,7 @@
 import { Alert, Chip } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import _ from 'lodash';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import {
@@ -25,9 +25,9 @@ import {
   usePagerContext,
 } from '@/common/components/params_pager';
 import { DeviceTable } from '@/fleet/components/device_table';
+import { Filter } from '@/fleet/components/filters/filter';
 import { LoggedInBoundary } from '@/fleet/components/logged_in_boundary';
 import { MainMetrics } from '@/fleet/components/main_metrics';
-import { MultiSelectFilter } from '@/fleet/components/multi_select_filter';
 import {
   filtersUpdater,
   getFilters,
@@ -63,6 +63,10 @@ export const DeviceListPage = () => {
     pageSizeOptions: DEFAULT_PAGE_SIZE_OPTIONS,
     defaultPageSize: DEFAULT_PAGE_SIZE,
   });
+
+  const [anchorEl, setAnchorEL] = useState<HTMLElement | null>(null);
+  const [anchorElInner, setAnchorELInner] = useState<HTMLElement | null>(null);
+  const [openCategory, setOpenCategory] = useState<string | undefined>();
 
   const selectedOptions = useMemo(
     () => getFilters(searchParams),
@@ -184,15 +188,21 @@ export const DeviceListPage = () => {
             color="error"
           />
         ) : (
-          <MultiSelectFilter
-            filterOptions={
+          <Filter
+            selectedOptions={selectedOptions.filters}
+            onSelectedOptionsChange={onSelectedOptionsChange}
+            anchorEl={anchorEl}
+            setAnchorEL={setAnchorEL}
+            anchorElInner={anchorElInner}
+            setAnchorELInner={setAnchorELInner}
+            openCategory={openCategory}
+            setOpenCategory={setOpenCategory}
+            filterConfigs={
               dimensionsQuery.data
                 ? dimensionsToFilterOptions(dimensionsQuery.data)
                 : filterOptionsPlaceholder(selectedOptions.filters)
             }
-            selectedOptions={selectedOptions.filters}
-            onSelectedOptionsChange={onSelectedOptionsChange}
-            isLoading={dimensionsQuery.isLoading}
+            isLoading={dimensionsQuery.isLoading} // Pass isLoading
           />
         )}
       </div>

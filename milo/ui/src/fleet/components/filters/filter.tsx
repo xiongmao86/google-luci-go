@@ -13,36 +13,44 @@
 // limitations under the License.
 
 import AddIcon from '@mui/icons-material/Add';
-import { Card, Chip, colors, MenuItem, MenuList } from '@mui/material';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Chip, colors } from '@mui/material';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { TextFilter } from '@/fleet/components/filters/text_filter';
-import { SelectedOptions } from '@/fleet/types';
+import { MultiSelectFilter } from '@/fleet/components/multi_select_filter';
+import { AddFilterDropdown } from '@/fleet/components/multi_select_filter/add_filter_dropdown';
+import { OptionCategory, SelectedOptions } from '@/fleet/types';
 
-import { keyboardUpDownHandler } from '../../utils';
-
-import {
-  filterConfiguration,
-  FilterConfig,
-  FilterType,
-} from './filter_configs';
+import { FilterConfig, FilterType } from './filter_configs';
 
 export function Filter({
   selectedOptions,
   onSelectedOptionsChange,
-  pageKey,
   anchorEl,
   setAnchorEL,
+  anchorElInner,
+  setAnchorELInner,
+  openCategory,
+  setOpenCategory,
+  filterConfigs,
+  isLoading,
 }: {
   selectedOptions: SelectedOptions;
   onSelectedOptionsChange: (newSelectedOptions: SelectedOptions) => void;
-  pageKey: string;
   anchorEl: HTMLElement | null;
   setAnchorEL: React.Dispatch<React.SetStateAction<HTMLElement | null>>;
+  anchorElInner: HTMLElement | null;
+  setAnchorELInner: React.Dispatch<React.SetStateAction<HTMLElement | null>>;
+  openCategory: string | undefined;
+  setOpenCategory: React.Dispatch<React.SetStateAction<string | undefined>>;
+  filterConfigs: FilterConfig[];
+  isLoading: boolean;
 }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeTextFilter, setActiveTextFilter] = useState<string | null>(null);
-  const [anchorElInner, setAnchorELInner] = useState<HTMLElement | null>(null);
+  const [activeMultiSelectFilter, setActiveMultiSelectFilter] = useState<
+    string | null
+  >(null);
 
   useState(selectedOptions);
   const searchInput = useRef<HTMLInputElement>(null);
@@ -51,6 +59,8 @@ export function Filter({
     if (filterConfig.type === FilterType.TextField) {
       setActiveTextFilter(filterConfig.key);
       setIsMenuOpen(false);
+    } else if (filterConfig.type === FilterType.MultiSelect) {
+      setActiveMultiSelectFilter(filterConfig.key);
     }
   };
 
@@ -62,58 +72,48 @@ export function Filter({
     }
   }, [anchorEl]);
 
-  const closeInnerMenu = useCallback(() => {
-    anchorElInner?.focus();
-    setAnchorELInner(null);
-  }, [anchorElInner]);
+  const filterOptions = useMemo(() => {
+    return filterConfigs
+      .filter((f) => f.type === FilterType.MultiSelect)
+      .flatMap((f) => f.options) as OptionCategory[];
+  }, [filterConfigs]);
 
-  const closeMenu = () => {
-    closeInnerMenu();
+  const handleClose = () => {
+    setIsMenuOpen(false);
     setAnchorEL(null);
+    setAnchorELInner(null);
+    setOpenCategory(undefined);
   };
+
+  console.log(filterConfigs);
 
   return (
     <div>
       <Chip
-        onClick={() => setIsMenuOpen(!isMenuOpen)}
+        onClick={(event) => {
+          setAnchorEL(event.currentTarget);
+          setIsMenuOpen(!isMenuOpen);
+        }}
         label="Add filter"
         variant="outlined"
         icon={<AddIcon sx={{ color: colors.blue[600], width: 18 }} />}
       />
       {isMenuOpen && (
-        <Card
-          elevation={2}
-          onClick={(e) => e.stopPropagation()}
-          sx={{
-            position: 'absolute',
-            zIndex: 1300,
-            ...getCardRefPosition(anchorEl),
-          }}
-        >
-          <MenuList
-            sx={{
-              minWidth: 200,
-              maxHeight: 300,
-              overflow: 'auto',
-            }}
-            onKeyDown={(e) => {
-              keyboardUpDownHandler(e);
-              switch (e.key) {
-                case 'Escape':
-                  closeMenu();
-              }
-            }}
-          >
-            {filterConfiguration[pageKey].map((filterConfig) => (
-              <MenuItem
-                key={filterConfig.key}
-                onClick={() => handleFilterClick(filterConfig)}
-              >
-                {filterConfig.key}
-              </MenuItem>
-            ))}
-          </MenuList>
-        </Card>
+        <AddFilterDropdown
+          filterOptions={filterOptions}
+          selectedOptions={selectedOptions}
+          onSelectedOptionsChange={onSelectedOptionsChange}
+          onFilterClick={handleFilterClick}
+          filterConfigs={filterConfigs}
+          anchorEl={anchorEl}
+          setAnchorEL={setAnchorEL}
+          anchorElInner={anchorElInner}
+          setAnchorELInner={setAnchorELInner}
+          openCategory={openCategory}
+          setOpenCategory={setOpenCategory}
+          onClose={handleClose}
+          isLoading={isLoading}
+        />
       )}
       {activeTextFilter && (
         <TextFilter
@@ -129,13 +129,23 @@ export function Filter({
           placeholder={`Enter ${activeTextFilter} filter values.`}
         />
       )}
+      {activeMultiSelectFilter && (
+        <MultiSelectFilter
+          key={activeMultiSelectFilter}
+          filterOptions={filterOptions}
+          selectedOptions={selectedOptions}
+          onSelectedOptionsChange={onSelectedOptionsChange}
+          filterKey={activeMultiSelectFilter}
+        />
+      )}
       {Object.entries(selectedOptions).map(([key, value]) => {
-        const filterType = filterConfiguration[pageKey]?.find(
+        const filterConfig = filterConfigs?.find(
           (config) => config.key === key,
-        )?.type;
+        );
+        if (!filterConfig) return null;
 
         if (
-          filterType === FilterType.TextField &&
+          filterConfig.type === FilterType.TextField &&
           activeTextFilter !== key &&
           value.length > 0
         ) {
@@ -160,19 +170,23 @@ export function Filter({
             />
           );
         }
+        if (
+          filterConfig.type === FilterType.MultiSelect &&
+          activeMultiSelectFilter !== key &&
+          value.length > 0
+        ) {
+          return (
+            <MultiSelectFilter
+              key={key}
+              filterOptions={filterOptions}
+              selectedOptions={selectedOptions}
+              onSelectedOptionsChange={onSelectedOptionsChange}
+              filterKey={key}
+            />
+          );
+        }
         return null;
       })}
     </div>
   );
 }
-
-const getCardRefPosition = (anchorEl: HTMLElement | null) => {
-  const anchorRect = anchorEl?.getBoundingClientRect();
-  const anchorParentRect = anchorEl?.parentElement?.getBoundingClientRect();
-  if (!anchorRect || !anchorParentRect) return {};
-
-  return {
-    left: `${anchorRect.left - (anchorParentRect?.left || 0)}px`,
-    top: `${anchorEl?.parentElement?.getBoundingClientRect().height || anchorRect.height}px`,
-  };
-};

@@ -17,7 +17,6 @@ import { useMemo } from 'react';
 import { OptionCategory } from '@/fleet/types';
 import { SelectedOptions } from '@/fleet/types';
 
-import { AddFilterButton } from './add_filter_button';
 import { SelectedChip } from './selected_chip';
 
 function elevateSelectedFiltersToTheTop(
@@ -47,11 +46,13 @@ export const MultiSelectFilter = ({
   selectedOptions,
   onSelectedOptionsChange,
   isLoading,
+  filterKey,
 }: {
   filterOptions: OptionCategory[];
   selectedOptions: SelectedOptions;
   onSelectedOptionsChange: (newSelectedOptions: SelectedOptions) => void;
   isLoading?: boolean;
+  filterKey: string;
 }) => {
   const sortedFilterOptions = useMemo(
     () => elevateSelectedFiltersToTheTop(filterOptions, selectedOptions),
@@ -60,26 +61,25 @@ export const MultiSelectFilter = ({
 
   return (
     <div css={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-      {sortedFilterOptions.map(
-        (option, idx) =>
+      {sortedFilterOptions.map((option, idx) => {
+        if (
           option.options?.some((o2) =>
-            selectedOptions[option.value]?.includes(o2.value),
-          ) && (
+            selectedOptions[filterKey]?.includes(o2.value),
+          )
+        ) {
+          return (
             <SelectedChip
               option={option}
               key={`selected-chip-${idx}`}
               selectedOptions={selectedOptions}
               onSelectedOptionsChange={onSelectedOptionsChange}
               isLoading={isLoading}
+              filterKey={filterKey}
             />
-          ),
-      )}
-      <AddFilterButton
-        filterOptions={sortedFilterOptions}
-        selectedOptions={selectedOptions}
-        onSelectedOptionsChange={onSelectedOptionsChange}
-        isLoading={isLoading}
-      />
+          );
+        }
+        return null;
+      })}
     </div>
   );
 };

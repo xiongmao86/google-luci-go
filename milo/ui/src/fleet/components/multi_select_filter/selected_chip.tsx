@@ -21,18 +21,29 @@ import { OptionCategory, SelectedOptions } from '@/fleet/types';
 import { DIMENSION_SEPARATOR } from '../device_table/dimensions';
 import { OptionsDropdown } from '../options_dropdown';
 
-export function SelectedChip({
+export const SelectedChip = ({
   option,
   selectedOptions,
   onSelectedOptionsChange,
   isLoading,
+  filterKey,
 }: {
   option: OptionCategory;
   selectedOptions: SelectedOptions;
   onSelectedOptionsChange: (newSelectedOptions: SelectedOptions) => void;
   isLoading?: boolean;
-}) {
+  filterKey: string;
+}) => {
   const [anchorEl, setAnchorEL] = useState<HTMLElement | null>(null);
+  const optionValue = option.value;
+
+  const handleDelete = (optionToRemove: string) => {
+    const newSelectedOptions = { ...selectedOptions };
+    newSelectedOptions[filterKey] = newSelectedOptions[filterKey].filter(
+      (v) => v !== optionToRemove,
+    );
+    onSelectedOptionsChange(newSelectedOptions);
+  };
 
   return (
     <>
@@ -79,7 +90,8 @@ export function SelectedChip({
           horizontal: 'left',
         }}
         isLoading={isLoading}
+        handleDeleteOption={handleDelete}
       />
     </>
   );
-}
+};

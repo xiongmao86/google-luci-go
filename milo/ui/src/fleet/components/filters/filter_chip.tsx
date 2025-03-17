@@ -15,15 +15,20 @@
 import { Chip } from '@mui/material';
 
 export function FilterChip({
-  label,
-  categoryValue,
+  filterValue,
+  categoryLabel,
   onRemove,
+  handleDeleteOption,
 }: {
-  label: string;
-  categoryValue: string;
+  filterValue: string;
+  categoryLabel?: string;
   onRemove?: () => void;
+  handleDeleteOption?: (categoryLabel: string) => void;
 }) {
   const handleDelete = () => {
+    if (handleDeleteOption) {
+      handleDeleteOption(categoryLabel);
+    }
     if (onRemove) {
       onRemove();
     }
@@ -31,7 +36,7 @@ export function FilterChip({
 
   return (
     <Chip
-      label={`${categoryValue}:${label}`}
+      label={categoryLabel ? `${categoryLabel}:${filterValue}` : filterValue}
       variant="outlined"
       onDelete={handleDelete}
       sx={{

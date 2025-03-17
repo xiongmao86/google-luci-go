@@ -18,9 +18,13 @@ import {
   BASE_DIMENSIONS,
   CROS_DIMENSION_OVERRIDES,
 } from '@/fleet/components/device_table/dimensions';
+import {
+  FilterConfig,
+  FilterType,
+} from '@/fleet/components/filters/filter_configs';
 import { DEFAULT_DEVICE_COLUMNS } from '@/fleet/config/device_config';
 import { COLUMNS_PARAM_KEY } from '@/fleet/constants/param_keys';
-import { OptionCategory, SelectedOptions } from '@/fleet/types';
+import { SelectedOptions } from '@/fleet/types';
 import { GetDeviceDimensionsResponse } from '@/proto/go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/service.pb';
 
 /**
@@ -31,17 +35,29 @@ import { GetDeviceDimensionsResponse } from '@/proto/go.chromium.org/infra/fleet
  */
 export const dimensionsToFilterOptions = (
   response: GetDeviceDimensionsResponse,
-): OptionCategory[] => {
+): FilterConfig[] => {
   const baseDimensions = Object.entries(response.baseDimensions).map(
     ([key, value]) => {
-      return {
+      const conf: FilterConfig = {
+        key: key,
         label:
           BASE_DIMENSIONS.find((dim) => dim.id === key)?.displayName || key,
-        value: key,
-        options: value.values.map((value) => {
-          return { label: value, value: value };
-        }),
-      } as OptionCategory;
+        type: FilterType.MultiSelect,
+        options: [
+          {
+            label:
+              BASE_DIMENSIONS.find((dim) => dim.id === key)?.displayName || key,
+            value: key,
+            options: value.values.map((v) => {
+              return {
+                label: v,
+                value: v,
+              };
+            }),
+          },
+        ],
+      };
+      return conf;
     },
   );
 
@@ -54,14 +70,25 @@ export const dimensionsToFilterOptions = (
 
     return [
       {
+        key: 'labels.' + key,
         label:
           CROS_DIMENSION_OVERRIDES.find((dim) => dim.id === key)?.displayName ||
           key,
-        value: 'labels.' + key,
-        options: value.values.map((value) => {
-          return { label: value, value: value };
-        }),
-      } as OptionCategory,
+        type: FilterType.MultiSelect,
+        options: [
+          {
+            label:
+              BASE_DIMENSIONS.find((dim) => dim.id === key)?.displayName || key,
+            value: key,
+            options: value.values.map((v) => {
+              return {
+                label: v,
+                value: v,
+              };
+            }),
+          },
+        ],
+      } as FilterConfig,
     ];
   });
 
@@ -79,23 +106,34 @@ export const dimensionsToFilterOptions = (
  */
 export const filterOptionsPlaceholder = (
   selectedOptions: SelectedOptions,
-): OptionCategory[] => {
+): FilterConfig[] => {
   return Object.entries(selectedOptions)
     .map(([key, values]) => {
       const value = key;
       key = key.replace('labels.', '');
       return {
+        key: value,
         label:
           BASE_DIMENSIONS.find((dim) => dim.id === key)?.displayName ||
           CROS_DIMENSION_OVERRIDES.find((dim) => dim.id === key)?.displayName ||
           key,
-        value: value,
-        options: values.map((value) => {
-          return { label: value, value: value };
-        }),
-      } as OptionCategory;
+        type: FilterType.MultiSelect,
+        options: [
+          {
+            label:
+              BASE_DIMENSIONS.find((dim) => dim.id === key)?.displayName || key,
+            value: key,
+            options: values.map((v) => {
+              return {
+                label: v,
+                value: v,
+              };
+            }),
+          },
+        ],
+      } as FilterConfig;
     })
-    .sort((a, b) => a.label.localeCompare(b.label)); // Sort alphabetically
+    .sort((a, b) => a.label.localeCompare(b.label));
 };
 
 export const getWrongColumnsFromParams = (

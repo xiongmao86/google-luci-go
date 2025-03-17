@@ -99,8 +99,8 @@ export const TextFilter = ({
       {value.map((textValue, index) => (
         <FilterChip
           key={`${filterKey}-${index}`}
-          label={textValue}
-          categoryValue={filterKey}
+          filterValue={textValue}
+          categoryLabel={filterKey}
           onRemove={() => handleRemoveTextFilter(textValue)}
         />
       ))}

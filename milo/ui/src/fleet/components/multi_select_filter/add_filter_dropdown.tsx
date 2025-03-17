@@ -12,7 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import ArrowRightIcon from '@mui/icons-material/ArrowRight';
 import {
   Backdrop,
   Box,
@@ -29,7 +28,7 @@ import { OptionCategory, OptionValue } from '@/fleet/types/option';
 import { fuzzySort, SortedElement } from '@/fleet/utils/fuzzy_sort';
 
 import { hasAnyModifier, keyboardUpDownHandler } from '../../utils';
-import { HighlightCharacter } from '../highlight_character';
+import { FilterConfig, FilterType } from '../filters/filter_configs';
 import { Footer } from '../options_dropdown/footer';
 import { SearchInput } from '../search_input';
 
@@ -39,22 +38,34 @@ export function AddFilterDropdown({
   filterOptions,
   selectedOptions: initSelectedOptions,
   onSelectedOptionsChange,
+  isLoading,
+  onFilterClick,
+  filterConfigs,
   anchorEl,
   setAnchorEL,
-  isLoading,
+  anchorElInner,
+  setAnchorELInner,
+  openCategory,
+  setOpenCategory,
+  onClose,
 }: {
   filterOptions: OptionCategory[];
   selectedOptions: SelectedOptions;
   onSelectedOptionsChange: (newSelectedOptions: SelectedOptions) => void;
+  isLoading?: boolean;
+  onFilterClick: (filterConfig: FilterConfig) => void;
+  filterConfigs: FilterConfig[];
   anchorEl: HTMLElement | null;
   setAnchorEL: React.Dispatch<React.SetStateAction<HTMLElement | null>>;
-  isLoading?: boolean;
+  anchorElInner: HTMLElement | null;
+  setAnchorELInner: React.Dispatch<React.SetStateAction<HTMLElement | null>>;
+  openCategory: string | undefined;
+  setOpenCategory: React.Dispatch<React.SetStateAction<string | undefined>>;
+  onClose: () => void;
 }) {
-  const [anchorElInner, setAnchorELInner] = useState<HTMLElement | null>(null);
-  const [openCategory, setOpenCategory] = useState<string | undefined>();
   const [searchQuery, setSearchQuery] = useState('');
   const [tempSelectedOptions, setTempSelectedOptions] =
-    useState(initSelectedOptions);
+    useState<SelectedOptions>(initSelectedOptions);
   const searchInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -65,20 +76,15 @@ export function AddFilterDropdown({
     }
   }, [anchorEl]);
 
-  useEffect(() => {
-    setTempSelectedOptions(initSelectedOptions);
-  }, [initSelectedOptions, openCategory]);
-
   const closeInnerMenu = useCallback(() => {
     setOpenCategory(undefined);
-    anchorElInner?.focus();
     setAnchorELInner(null);
-  }, [anchorElInner]);
+  }, [setAnchorELInner, setOpenCategory]);
 
   const closeMenu = () => {
     setSearchQuery('');
     closeInnerMenu();
-    setAnchorEL(null);
+    onClose();
   };
 
   const applyOptions = () => {
@@ -87,16 +93,14 @@ export function AddFilterDropdown({
   };
 
   const filterResults = useMemo(() => {
-    const newFilterResults = updateFilterResults(filterOptions, searchQuery);
-    if (
-      newFilterResults.filter((f) => f.parent.el.value === openCategory)
-        .length === 0
-    ) {
+    return updateFilterResults(filterOptions, searchQuery);
+  }, [filterOptions, searchQuery]);
+
+  useEffect(() => {
+    if (!anchorEl) {
       closeInnerMenu();
     }
-
-    return newFilterResults;
-  }, [closeInnerMenu, filterOptions, openCategory, searchQuery]);
+  }, [filterResults, openCategory, closeInnerMenu]);
 
   const handleRandomTextInput: (
     e: React.KeyboardEvent<HTMLUListElement>,
@@ -113,14 +117,12 @@ export function AddFilterDropdown({
     <>
       <Backdrop
         open={!!anchorEl}
-        onClick={() => {
-          closeMenu();
-        }}
+        onClick={closeMenu}
         invisible={true}
         sx={{
           zIndex: 2,
         }}
-      ></Backdrop>
+      />
       <div
         css={{
           zIndex: 3,
@@ -182,30 +184,19 @@ export function AddFilterDropdown({
               </Box>
             ) : (
               [
-                filterResults.map((searchResult) => {
-                  const parent = searchResult.parent;
-                  const parentMatches = parent.matches;
-
+                filterConfigs.map((filterConfig) => {
                   return (
                     <MenuItem
                       onClick={(event) => {
-                        // The onClick fires also when closing the menu
-                        if (openCategory !== parent.el.value) {
-                          setOpenCategory(parent.el.value);
+                        event.stopPropagation();
+                        if (filterConfig.type === FilterType.MultiSelect) {
                           setAnchorELInner(event.currentTarget);
-                        } else {
-                          setOpenCategory(undefined);
-                          setAnchorELInner(null);
+                          setOpenCategory(filterConfig.key);
                         }
+                        onFilterClick(filterConfig);
                       }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'ArrowRight') {
-                          e.currentTarget.click();
-                        }
-                      }}
-                      key={`item-${parent.el.value}`}
+                      key={`item-${filterConfig.key}`}
                       disableRipple
-                      selected={openCategory === parent.el.value}
                       sx={{
                         display: 'flex',
                         alignItems: 'center',
@@ -214,13 +205,7 @@ export function AddFilterDropdown({
                         minHeight: 'auto',
                       }}
                     >
-                      <HighlightCharacter
-                        variant="body2"
-                        highlightIndexes={parentMatches}
-                      >
-                        {parent.el.label}
-                      </HighlightCharacter>
-                      <ArrowRightIcon />
+                      {filterConfig.label}
                     </MenuItem>
                   );
                 }),
@@ -235,7 +220,10 @@ export function AddFilterDropdown({
           }}
         >
           {anchorElInner && openCategory !== undefined && (
-            <Card onClick={(e) => e.stopPropagation()}>
+            <Card
+              onClick={(e) => e.stopPropagation()}
+              sx={{ position: 'relative' }}
+            >
               <MenuList
                 variant="selectedMenu"
                 sx={{
@@ -327,26 +315,19 @@ const getInnerCardRefPositions = (
   const anchorRect = anchorEl?.getBoundingClientRect();
   const outerMenuRect = anchorElInner?.getBoundingClientRect();
 
-  if (!anchorRect) return;
-  if (!outerMenuRect) return;
-  if (!openCategory) return;
+  if (!anchorRect || !outerMenuRect || !openCategory) return {};
 
   const anchorParentRect = anchorEl?.parentElement?.getBoundingClientRect();
-
-  const newInnerCardRefPosition = {
+  const left =
+    anchorRect.left - (anchorParentRect?.left || 0) + outerMenuRect.width + 5;
+  const top = outerMenuRect.top - anchorRect.top - 15;
+  const bottom = -outerMenuRect.bottom + anchorRect.top - 15;
+  return {
     openCategory,
-    left: `${anchorRect.left - (anchorParentRect?.left || 0) + outerMenuRect.width + 15}px`,
-    top: '',
-    bottom: '',
+    left: `${left}px`,
+    top: outerMenuRect.top > window.innerHeight / 2 ? 'auto' : `${top}px`,
+    bottom: outerMenuRect.top > window.innerHeight / 2 ? `${bottom}px` : 'auto',
   };
-  if (outerMenuRect.top > window.innerHeight / 2) {
-    newInnerCardRefPosition.top = '';
-    newInnerCardRefPosition.bottom = `${-outerMenuRect.bottom + anchorRect.top - 30}px`;
-  } else {
-    newInnerCardRefPosition.top = `${outerMenuRect.top - anchorRect.top - 30}px`;
-    newInnerCardRefPosition.bottom = '';
-  }
-  return newInnerCardRefPosition;
 };
 
 const updateFilterResults = (
@@ -355,7 +336,7 @@ const updateFilterResults = (
 ) => {
   const flatMapWithParent = filterOptions.flatMap((category) => [
     { ...category, parent: undefined },
-    ...category.options.map((o) => ({ ...o, parent: category })),
+    ...(category.options?.map((o) => ({ ...o, parent: category })) ?? []),
   ]);
   const groupsByCategory = Object.values(
     _.groupBy(

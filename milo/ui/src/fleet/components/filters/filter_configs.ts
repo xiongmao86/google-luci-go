@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { OptionCategory } from '@/fleet/types';
+
 export enum FilterType {
   TextField = 'TextField',
   DateTimeRange = 'DateTimeRange',
@@ -20,12 +22,35 @@ export enum FilterType {
 
 export interface FilterConfig {
   key: string;
+  label: string;
   type: FilterType;
+  options?: OptionCategory[];
 }
 
 export const filterConfiguration: Record<string, FilterConfig[]> = {
   resourceRequestInsights: [
-    { key: 'RRID', type: FilterType.TextField },
-    { key: 'ResourceDetails', type: FilterType.TextField },
+    { key: 'rrid', label: 'RRID', type: FilterType.TextField },
+    {
+      key: 'resource_details',
+      label: 'Resource Details',
+      type: FilterType.TextField,
+    },
+    {
+      key: 'fulfillment_status',
+      label: 'Fulfillment Status',
+      type: FilterType.MultiSelect,
+      options: [
+        {
+          label: 'Fulfillment Status',
+          value: 'fulfillment_status',
+          options: [
+            { label: 'Not Started', value: 'NOT_STARTED' },
+            { label: 'In Progress', value: 'IN_PROGRESS' },
+            { label: 'Completed', value: 'COMPLETED' },
+          ],
+        },
+      ],
+    },
   ],
+  deviceList: [],
 };

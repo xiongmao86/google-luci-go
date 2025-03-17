@@ -16,7 +16,7 @@ import styled from '@emotion/styled';
 import { Alert, CircularProgress } from '@mui/material';
 import { GridColDef, GridSortItem, GridSortModel } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import {
@@ -27,6 +27,7 @@ import {
 } from '@/common/components/params_pager';
 import { Pagination } from '@/fleet/components/device_table/pagination';
 import { Filter } from '@/fleet/components/filters/filter';
+import { filterConfiguration } from '@/fleet/components/filters/filter_configs';
 import { LoggedInBoundary } from '@/fleet/components/logged_in_boundary';
 import {
   getFilters,
@@ -212,21 +213,26 @@ export const ResourceRequestListPage = () => {
   };
 
   const [anchorEl, setAnchorEL] = useState<HTMLElement | null>(null);
+  const [anchorElInner, setAnchorELInner] = useState<HTMLElement | null>(null);
+  const [openCategory, setOpenCategory] = useState<string | undefined>();
   const [selectedOptions, setSelectedOptions] = useState<SelectedOptions>(
     getFilters(searchParams),
   );
 
-  const handleSelectedOptionsChange = (
-    newSelectedOptions: Record<string, string[]>,
-  ) => {
+  const handleSelectedOptionsChange = (newSelectedOptions: SelectedOptions) => {
     setSelectedOptions(newSelectedOptions);
-    setSearchParams(filtersUpdater(newSelectedOptions));
+  };
+
+  useEffect(() => {
+    // This effect runs *after* the component has rendered.
+    // It's safe to call setSearchParams here.
+    setSearchParams(filtersUpdater(selectedOptions));
 
     // Clear out all the page tokens when the filter changes.
     // An AIP-158 page token is only valid for the filter
     // option that generated it.
     setSearchParams(emptyPageTokenUpdater(pagerCtx));
-  };
+  }, [selectedOptions, setSearchParams, pagerCtx]);
 
   const stringifiedTextFilters = stringifyFilters(selectedOptions);
   const query = useQuery(
@@ -277,9 +283,14 @@ export const ResourceRequestListPage = () => {
         <Filter
           selectedOptions={selectedOptions}
           onSelectedOptionsChange={handleSelectedOptionsChange}
-          pageKey={PAGE_KEY}
           anchorEl={anchorEl}
           setAnchorEL={setAnchorEL}
+          anchorElInner={anchorElInner}
+          setAnchorELInner={setAnchorELInner}
+          openCategory={openCategory}
+          setOpenCategory={setOpenCategory}
+          filterConfigs={filterConfiguration[PAGE_KEY]}
+          isLoading={query.isLoading}
         />
       </div>
 
