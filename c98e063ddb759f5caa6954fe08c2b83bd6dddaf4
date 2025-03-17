@@ -124,6 +124,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76a2416e_29fb035e",
+        "filename": "milo/ui/src/fleet/components/main_metrics/main_metrics.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-17T15:30:30Z",
+      "side": 1,
+      "message": "That\u0027s a good point - I\u0027m okay with the filter icon (as long as it\u0027s de-emphasized a bit), but I think it\u0027s totally fine to just make the text clickable as well. That might be even better because it\u0027s simpler and probably just as intuitive.",
+      "parentUuid": "5960fa27_2ea61168",
+      "range": {
+        "startLine": 244,
+        "startChar": 14,
+        "endLine": 244,
+        "endChar": 48
+      },
+      "revId": "c98e063ddb759f5caa6954fe08c2b83bd6dddaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5bc0cbf_3e42f798",
         "filename": "milo/ui/src/fleet/components/main_metrics/main_metrics.tsx",
         "patchSetId": 2
