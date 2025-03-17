@@ -55,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1366c3b9_6471a369",
+        "filename": "lucicfg/errs/errs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-17T17:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "624a9f30_c0b5e8f2",
+      "revId": "2e349c99c770666f61292dd83796f8fb33e3a646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c02e4ccf_86725cd0",
         "filename": "lucicfg/errs/errs.go",
         "patchSetId": 3
@@ -93,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "591e2f38_22927f53",
+        "filename": "lucicfg/errs/errs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-17T17:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78d81995_4eb6d12a",
+      "range": {
+        "startLine": 93,
+        "startChar": 17,
+        "endLine": 93,
+        "endChar": 27
+      },
+      "revId": "2e349c99c770666f61292dd83796f8fb33e3a646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52f034ca_561c3851",
@@ -106,6 +148,30 @@
       "writtenOn": "2025-03-15T03:59:26Z",
       "side": 1,
       "message": "again, errors.Annotate no longer contains tags (it\u0027s ~\u003d fmt.Errorf now, and will ACTUALLY be fmt.Errorf shortly)\n\nIf you want to collect all tags, you can do https://pkg.go.dev/go.chromium.org/luci/common/errors/errtag#Collect, though",
+      "range": {
+        "startLine": 96,
+        "startChar": 55,
+        "endLine": 96,
+        "endChar": 75
+      },
+      "revId": "2e349c99c770666f61292dd83796f8fb33e3a646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae804e9_b3ff4681",
+        "filename": "lucicfg/errs/errs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-17T17:35:09Z",
+      "side": 1,
+      "message": "Reformulated.",
+      "parentUuid": "52f034ca_561c3851",
       "range": {
         "startLine": 96,
         "startChar": 55,
