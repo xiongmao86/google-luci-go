@@ -26,18 +26,18 @@ import {
   usePagerContext,
 } from '@/common/components/params_pager';
 import { Pagination } from '@/fleet/components/device_table/pagination';
+import { Filter } from '@/fleet/components/filters/filter';
 import { LoggedInBoundary } from '@/fleet/components/logged_in_boundary';
-import { MultiSelectFilter } from '@/fleet/components/multi_select_filter';
 import {
-  filtersUpdater,
   getFilters,
-  GetFiltersResult,
+  filtersUpdater,
+  stringifyFilters,
 } from '@/fleet/components/multi_select_filter/search_param_utils/search_param_utils';
 import { StyledGrid } from '@/fleet/components/styled_data_grid';
 import { useOrderByParam } from '@/fleet/hooks/order_by';
 import { useFleetConsoleClient } from '@/fleet/hooks/prpc_clients';
 import { FleetHelmet } from '@/fleet/layouts/fleet_helmet';
-import { OptionCategory, SelectedOptions } from '@/fleet/types';
+import { SelectedOptions } from '@/fleet/types';
 import { toIsoString } from '@/fleet/utils/dates';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
@@ -48,6 +48,7 @@ import {
 
 const DEFAULT_PAGE_SIZE_OPTIONS = [10, 25, 50];
 const DEFAULT_PAGE_SIZE = 25;
+const PAGE_KEY = 'resourceRequestInsights';
 
 const Container = styled.div`
   margin: 24px;
@@ -194,71 +195,9 @@ const getOrderByDto = (sortModel: GridSortModel) => {
   return `${getColumnByField(sortColumn.field)?.id ?? DEFAULT_SORT_COLUMN.id} ${sortColumn.sort}`;
 };
 
-// TODO(justinsuen): remove hardcoded filter categories and pull them from BQ.
-const filterOpts: OptionCategory[] = [
-  {
-    label: 'RR ID',
-    value: 'rr_id',
-    options: [
-      {
-        label: 'filter 1',
-        value: 'filter value 1',
-      },
-    ],
-  },
-  {
-    label: 'Resource Details',
-    value: 'resource_details',
-    options: [
-      {
-        label: 'filter 1',
-        value: 'filter value 1',
-      },
-    ],
-  },
-  {
-    label: 'Procurement End Date',
-    value: 'procurement_delivery_date',
-    options: [
-      {
-        label: 'filter 1',
-        value: 'filter value 1',
-      },
-    ],
-  },
-  {
-    label: 'Build Target End Date',
-    value: 'build_target_delivery_date',
-    options: [
-      {
-        label: 'filter 1',
-        value: 'filter value 1',
-      },
-    ],
-  },
-  {
-    label: 'QA Target End Date',
-    value: 'qa_delivery_date',
-    options: [
-      {
-        label: 'filter 1',
-        value: 'filter value 1',
-      },
-    ],
-  },
-  {
-    label: 'Config Target End Date',
-    value: 'config_target_delivery_date',
-    options: [
-      {
-        label: 'filter 1',
-        value: 'filter value 1',
-      },
-    ],
-  },
-];
-
 export const ResourceRequestListPage = () => {
+  const client = useFleetConsoleClient();
+
   const [searchParams, setSearchParams] = useSyncedSearchParams();
   const [orderByParam, updateOrderByParam] = useOrderByParam();
   const pagerCtx = usePagerContext({
@@ -267,14 +206,20 @@ export const ResourceRequestListPage = () => {
   });
 
   const sortModel = getSortModelFromOrderByParam(orderByParam);
+  const handleSortModelChange = (newSortModel: GridSortModel) => {
+    updateOrderByParam(getOrderByParamFromSortModel(newSortModel));
+    setSearchParams(emptyPageTokenUpdater(pagerCtx));
+  };
 
-  // Hardcoding filter options
-  const [selectedOptions, setSelectedOptions] = useState<GetFiltersResult>(
+  const [anchorEl, setAnchorEL] = useState<HTMLElement | null>(null);
+  const [selectedOptions, setSelectedOptions] = useState<SelectedOptions>(
     getFilters(searchParams),
   );
 
-  const onSelectedOptionsChange = (newSelectedOptions: SelectedOptions) => {
-    setSelectedOptions({ filters: newSelectedOptions, error: undefined });
+  const handleSelectedOptionsChange = (
+    newSelectedOptions: Record<string, string[]>,
+  ) => {
+    setSelectedOptions(newSelectedOptions);
     setSearchParams(filtersUpdater(newSelectedOptions));
 
     // Clear out all the page tokens when the filter changes.
@@ -283,16 +228,10 @@ export const ResourceRequestListPage = () => {
     setSearchParams(emptyPageTokenUpdater(pagerCtx));
   };
 
-  const handleSortModelChange = (newSortModel: GridSortModel) => {
-    updateOrderByParam(getOrderByParamFromSortModel(newSortModel));
-    setSearchParams(emptyPageTokenUpdater(pagerCtx));
-  };
-
-  const client = useFleetConsoleClient();
-
+  const stringifiedTextFilters = stringifyFilters(selectedOptions);
   const query = useQuery(
     client.ListResourceRequests.query({
-      filter: '', // TODO: b/396079336 add filtering
+      filter: stringifiedTextFilters,
       orderBy: getOrderByDto(sortModel),
       pageSize: pagerCtx.options.defaultPageSize,
       pageToken: getPageToken(pagerCtx, searchParams),
@@ -330,17 +269,17 @@ export const ResourceRequestListPage = () => {
           marginTop: 24,
           width: '100%',
           display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
+          alignItems: 'flex-start',
           gap: 28,
           borderRadius: 4,
         }}
       >
-        <MultiSelectFilter
-          filterOptions={filterOpts}
-          selectedOptions={selectedOptions.filters}
-          onSelectedOptionsChange={onSelectedOptionsChange}
-          isLoading={false}
+        <Filter
+          selectedOptions={selectedOptions}
+          onSelectedOptionsChange={handleSelectedOptionsChange}
+          pageKey={PAGE_KEY}
+          anchorEl={anchorEl}
+          setAnchorEL={setAnchorEL}
         />
       </div>
 
