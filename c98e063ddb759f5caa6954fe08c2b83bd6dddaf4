@@ -100,6 +100,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5960fa27_2ea61168",
+        "filename": "milo/ui/src/fleet/components/main_metrics/main_metrics.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-17T09:39:58Z",
+      "side": 1,
+      "message": "do you think the icon is necessary? TBH I imagined that when you hover over specific metric you should just get a feedback that it\u0027s clickable (e.g. highlight the count / change cursor). And then you are able to click on the count instead of a separate icon. This is how it usually works for BA tools like powerbi, tableu etc.",
+      "parentUuid": "c1ffca86_b9b06bd2",
+      "range": {
+        "startLine": 244,
+        "startChar": 14,
+        "endLine": 244,
+        "endChar": 48
+      },
+      "revId": "c98e063ddb759f5caa6954fe08c2b83bd6dddaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5bc0cbf_3e42f798",
         "filename": "milo/ui/src/fleet/components/main_metrics/main_metrics.tsx",
         "patchSetId": 2
