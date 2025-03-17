@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f571a2f2_a144549f",
+        "filename": "grpc/cmd/prpc/call.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-17T22:45:43Z",
+      "side": 1,
+      "message": "This message will be printed even if a message on STDIN has been provided.\n\nMaybe you should do something similar to https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/led/ledcli/util.go;l\u003d92;drc\u003d507206de083252eaba2cd868270d0de783e81d7e?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 2
+      },
+      "revId": "4a9ed6c7276e47d1fa0fd380d799030d5bc9c53a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
