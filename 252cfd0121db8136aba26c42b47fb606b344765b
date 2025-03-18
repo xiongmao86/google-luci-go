@@ -16,6 +16,23 @@
       "message": "(Assigning to a Milo owner)",
       "revId": "252cfd0121db8136aba26c42b47fb606b344765b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "075f61ba_37f26ea6",
+        "filename": "milo/ui/src/build/legacy/build_page/infra_tab/infra_section/dut_rows.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-03-18T09:00:57Z",
+      "side": 1,
+      "message": "nit: I guess this should have been `dutName` instead.",
+      "revId": "252cfd0121db8136aba26c42b47fb606b344765b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
