@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7067917_3fb17024",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_details_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-18T16:43:13Z",
+      "side": 1,
+      "message": "This raises 2 issues:\n1- We don\u0027t let the user know the dutId isn\u0027t available so they will just see a blank page\n2- If only dutId is null and device is cdefined, users won\u0027t see the Scheduling data tab which seems wrong",
+      "revId": "846a28fc961786abc7081be7e25522971eb9c3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
