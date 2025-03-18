@@ -63,6 +63,30 @@
       },
       "revId": "80b59026330df055070707967a095623eea709c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bcc4752_269c7d09",
+        "filename": "auth/integration/gsutil/boto.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-18T02:15:42Z",
+      "side": 1,
+      "message": "You can put os.UserHomeDir mock into the context as well.\n\n```\nvar homeDirKey \u003d \"mocked os.UserHomeDir\"\n\nfunc withMockHomeDir(ctx context.Context, dir string) context.Context {\n  return context.WithValue(ctx, \u0026homeDirKey, dir)\n}\n\nfunc userHomeDir(ctx context.Context) (string, error) {\n  val, _ :\u003d ctx.Value(\u0026homeDirKey).(string)\n  if val !\u003d \"\" {\n    return val, nil\n  }\n  return os.UserHomeDir()\n}\n```\n\nThis will be sufficient for boto_test.go",
+      "parentUuid": "5d4e3912_5092778e",
+      "range": {
+        "startLine": 181,
+        "startChar": 5,
+        "endLine": 181,
+        "endChar": 46
+      },
+      "revId": "80b59026330df055070707967a095623eea709c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

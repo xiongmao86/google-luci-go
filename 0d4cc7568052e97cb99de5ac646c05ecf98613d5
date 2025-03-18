@@ -16,6 +16,29 @@
       "message": "please take a look",
       "revId": "0d4cc7568052e97cb99de5ac646c05ecf98613d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "329afb23_3d2f8584",
+        "filename": "auth/integration/gsutil/boto_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-18T02:15:42Z",
+      "side": 1,
+      "message": "need to put empty environ.Environ there, otherwise the tests will be discovering the real environment\n\n```\nctx :\u003d environ.New(nil).SetInCtx(context.Background())\n```\n\nOr get the current environ, kick out all BOTO env vars from it, and put it back via SetInCtx.\n\nSame in TestFindUserBotoConfig.",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 29
+      },
+      "revId": "0d4cc7568052e97cb99de5ac646c05ecf98613d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
