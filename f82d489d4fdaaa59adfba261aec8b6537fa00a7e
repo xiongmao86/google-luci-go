@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0269e825_26c4ba23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-18T15:50:12Z",
+      "side": 1,
+      "message": "LGTM with some comments to address before submitting - Apologies if you were waiting on my review for this for a while.",
+      "revId": "f82d489d4fdaaa59adfba261aec8b6537fa00a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41deee1c_a6d8aec7",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/bot_data.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-18T15:50:12Z",
+      "side": 1,
+      "message": "Nit: This can probably use AlertWithFeedback now: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/components/feedback/alert_with_feedback.tsx;l\u003d28",
+      "revId": "f82d489d4fdaaa59adfba261aec8b6537fa00a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f84dd00_ef8ffab1",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/bot_data.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-18T15:50:12Z",
+      "side": 1,
+      "message": "Style nit: I think the elevation is unnecessary here and feels a little bit like it doesn\u0027t match the styles in the rest of the page because we don\u0027t use elevation for most of our data tables, display panes, etc. \n\nFor an alternate style suggestion, I think especially since this is a JSON, we should considr using the \u003cCodeMirrorEditor /\u003e shared UI compoennt from Milo: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/generic_libs/components/code_mirror_editor.tsx;l\u003d64\n\nThis component looks like this: https://screenshot.googleplex.com/sYAwwd8QNLEdEka \n\nPage: https://ci.chromium.org/ui/p/chromeos/builders/labpack_runner/repair/b8720252664801482321/infra",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 14
+      },
+      "revId": "f82d489d4fdaaa59adfba261aec8b6537fa00a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
