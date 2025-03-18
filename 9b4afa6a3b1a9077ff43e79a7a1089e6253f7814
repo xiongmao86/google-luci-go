@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "418d06db_a01e17a1",
+        "filename": "resultdb/pbutil/test_id.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-03-18T03:23:10Z",
+      "side": 1,
+      "message": "`continue`, otherwise it will enter the next swtich statement at line 220?",
+      "fixSuggestions": [
+        {
+          "fixId": "dbabe8a3_c77473cf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/pbutil/test_id.go",
+              "range": {
+                "startLine": 205,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tcontinue\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9b4afa6a3b1a9077ff43e79a7a1089e6253f7814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f6189d1_21db867f",
+        "filename": "resultdb/pbutil/test_id.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-03-18T03:23:10Z",
+      "side": 1,
+      "message": "Need to update this to `\\\\:`\nAnd when broken up by `:`",
+      "revId": "9b4afa6a3b1a9077ff43e79a7a1089e6253f7814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35819c53_8c41dbe2",
+        "filename": "resultdb/pbutil/test_id.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-03-18T03:23:10Z",
+      "side": 1,
+      "message": "nits: I found it helpful if you can document what is escaped and not escaped in the encoding algorithm here. \nSomething like: \nEncode structured test id to flat test id requires escaping `#` `!` `:` `//` in each id component,but for case_name only escape `#` and `!`, `\\:` `:` `\\\\` are perserved as it is.",
+      "fixSuggestions": [
+        {
+          "fixId": "3399f1af_0a2bd786",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/pbutil/test_id.go",
+              "range": {
+                "startLine": 600,
+                "startChar": 0,
+                "endLine": 602,
+                "endChar": 0
+              },
+              "replacement": "// writeEscapedTestIDComponent writes the string s to builder, escaping any\n// occurrences of the characters \u0027:\u0027, \u0027\\\u0027, \u0027#\u0027 and \u0027!\u0027.\n//\n// For case names, do not escape : and \\ as any occurrences in the case name\n// parts have already been escaped when encoded into the case name and we want to\n// avoid double-escaping.\n"
+            },
+            {
+              "path": "resultdb/pbutil/test_id.go",
+              "range": {
+                "startLine": 606,
+                "startChar": 0,
+                "endLine": 609,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9b4afa6a3b1a9077ff43e79a7a1089e6253f7814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
