@@ -193,6 +193,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adac1988_3b6e0d79",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/hooks.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-18T15:50:47Z",
+      "side": 1,
+      "message": "so it\u0027s for comparison to empty string. Usually it is used to check for undefined. I thought you were able to replace magic strings with proper types. Overall I\u0027d suggest making it more clear with \u003d\u003d\u003d \"\" or adding a comment, but I leave it up to you",
+      "parentUuid": "8204db56_778914f8",
+      "range": {
+        "startLine": 79,
+        "startChar": 13,
+        "endLine": 79,
+        "endChar": 20
+      },
+      "revId": "19dde3de3df169612a7eca315a331369605d4d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e130fd9_f3f0bc30",
         "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.test.tsx",
         "patchSetId": 15
