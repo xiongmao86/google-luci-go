@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ce11925_c7fad12b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-18T15:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba057e9d_a8de43c9",
+      "revId": "19dde3de3df169612a7eca315a331369605d4d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aa67ce9_db4eed36",
@@ -347,6 +365,30 @@
       "side": 1,
       "message": "I don\u0027t get the error locally and my `env.development` already includes that line. Let me push to see if the tests will succeed in CI.",
       "parentUuid": "eaa97d7c_d60a77eb",
+      "range": {
+        "startLine": 34,
+        "startChar": 21,
+        "endLine": 34,
+        "endChar": 51
+      },
+      "revId": "19dde3de3df169612a7eca315a331369605d4d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf2df1e_f0d80e9e",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.test.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-18T15:54:05Z",
+      "side": 1,
+      "message": "Sounds good - if it doesn\u0027t pass CI, then I think it might be because CI is not configured to match dev. \n\nI think in that case, we can leave this, file a bug against Milo through http://go/fleet-console-milo-request, and add a TODO to the code to fix it later.",
+      "parentUuid": "aa58a257_4a8ae5f7",
       "range": {
         "startLine": 34,
         "startChar": 21,
