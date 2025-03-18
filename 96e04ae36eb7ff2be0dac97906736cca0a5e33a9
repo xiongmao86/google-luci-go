@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "96e04ae36eb7ff2be0dac97906736cca0a5e33a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc0ef5e4_271d5c30",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-18T21:21:47Z",
+      "side": 1,
+      "message": "nit: \"being expired with NO_RESOURCE error\"",
+      "range": {
+        "startLine": 391,
+        "startChar": 59,
+        "endLine": 392,
+        "endChar": 11
+      },
+      "revId": "96e04ae36eb7ff2be0dac97906736cca0a5e33a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
