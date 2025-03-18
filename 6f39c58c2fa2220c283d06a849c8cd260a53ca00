@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "555492ba_eda2654a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-18T18:47:27Z",
+      "side": 1,
+      "message": "PTAL\n\nb/308167808 has been fixed. I will work on reviving `wait_for_capacity` feature",
+      "revId": "6f39c58c2fa2220c283d06a849c8cd260a53ca00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
