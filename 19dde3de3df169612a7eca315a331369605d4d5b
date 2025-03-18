@@ -169,6 +169,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e57b12d_6cd9aaff",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/hooks.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-18T15:49:03Z",
+      "side": 1,
+      "message": "That would be a trick to evaluate truthy/falsy values - https://stackoverflow.com/a/29312197",
+      "parentUuid": "8204db56_778914f8",
+      "range": {
+        "startLine": 79,
+        "startChar": 13,
+        "endLine": 79,
+        "endChar": 20
+      },
+      "revId": "19dde3de3df169612a7eca315a331369605d4d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e130fd9_f3f0bc30",
         "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.test.tsx",
         "patchSetId": 15
