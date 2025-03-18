@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6da4733_726c4daf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-18T16:23:23Z",
+      "side": 1,
+      "message": "just run `go build ./... \u0026\u0026 go test -run\u003dpatternthatwillnotmatch ./...` from luci-go and from the infra repo",
+      "range": {
+        "startLine": 16,
+        "startChar": 17,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "2eebb29d09ca7459f1202f0eaf910c9b15da102b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b5ba470_4641524f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-18T16:23:23Z",
+      "side": 1,
+      "message": "I really don\u0027t think we need the grep output in the commit message. This just poorly replicates data from git.",
+      "revId": "2eebb29d09ca7459f1202f0eaf910c9b15da102b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
