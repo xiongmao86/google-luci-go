@@ -39,6 +39,30 @@
       },
       "revId": "0d4cc7568052e97cb99de5ac646c05ecf98613d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fc1bd7c_cae2f8ec",
+        "filename": "auth/integration/gsutil/boto_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2025-03-18T05:01:21Z",
+      "side": 1,
+      "message": "ty !",
+      "parentUuid": "329afb23_3d2f8584",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 29
+      },
+      "revId": "0d4cc7568052e97cb99de5ac646c05ecf98613d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
