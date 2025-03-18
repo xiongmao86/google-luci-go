@@ -88,6 +88,11 @@ export function stripPrefix(prefix: string, value: string) {
   return value;
 }
 
+// Applies 'stripPrefix' to each item of a list.
+export function stripPrefixFromItems(prefix: string, items: string[]) {
+  return items.map((item) => stripPrefix(prefix, item));
+}
+
 export const toComparableGroupName = (group: AuthGroup) => {
   // Note: callerCanModify is optional; it can be undefined.
   const prefix = group.callerCanModify ? 'A' : 'B';
@@ -266,4 +271,87 @@ export const principalAsRequestProto = (principal: string) => {
     principal: principalRequest,
   };
   return request;
+};
+// Converts UTC timestamp (in microseconds) to a readable string in local TZ.
+export const utcTimestampToString = (utc: string) => {
+  const t = new Date(utc);
+  let yyyy = `${t.getFullYear()}`;
+  yyyy = yyyy.padStart(4, '0');
+  let mm = `${t.getMonth() + 1}`;
+  mm = mm.padStart(2, '0');
+  let dd = `${t.getDate()}`;
+  dd = dd.padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}, ${t.toLocaleTimeString()}`;
+};
+
+const CHANGE_FORMATTERS = new Map([
+  [
+    'GROUP_MEMBERS_ADDED',
+    (change: AuthDBChange) => formatPrincipals(change.members as string[]),
+  ],
+  [
+    'GROUP_MEMBERS_REMOVED',
+    (change: AuthDBChange) => formatPrincipals(change.members as string[]),
+  ],
+  [
+    'GROUP_GLOBS_ADDED',
+    (change: AuthDBChange) => formatPrincipals(change.globs as string[]),
+  ],
+  [
+    'GROUP_GLOBS_REMOVED',
+    (change: AuthDBChange) => formatPrincipals(change.globs as string[]),
+  ],
+
+  [
+    'GROUP_NESTED_ADDED',
+    (change: AuthDBChange) => formatList(change.nested as string[]),
+  ],
+  [
+    'GROUP_NESTED_REMOVED',
+    (change: AuthDBChange) => formatList(change.nested as string[]),
+  ],
+
+  [
+    'GROUP_DESCRIPTION_CHANGED',
+    (change: AuthDBChange) => formatValue(change.description),
+  ],
+  ['GROUP_CREATED', (change) => formatValue(change.description)],
+
+  [
+    'GROUP_OWNERS_CHANGED',
+    (change: AuthDBChange) =>
+      formatValue(`${change.oldOwners} \u2192 ${change.owners}`),
+  ],
+]);
+
+function formatValue(value: string) {
+  if (!value) {
+    // No tooltip needed for an undefined/empty value.
+    return null;
+  }
+  return <Typography variant="body2">${value}</Typography>;
+}
+
+function formatList(items: string[]) {
+  return (
+    <>
+      {items.map((item, index) => (
+        <Typography variant="body2" key={index}>
+          {item}
+        </Typography>
+      ))}
+    </>
+  );
+}
+function formatPrincipals(principals: string[]) {
+  const names = stripPrefixFromItems('user', principals);
+  return formatList(names);
+}
+
+const getPrincipalsFromChangeType = (change: AuthDBChange) => {
+  if (CHANGE_FORMATTERS.has(change.changeType)) {
+    const formatter = CHANGE_FORMATTERS.get(change.changeType)!;
+    return formatter(change) || null;
+  }
+  return null;
 };
