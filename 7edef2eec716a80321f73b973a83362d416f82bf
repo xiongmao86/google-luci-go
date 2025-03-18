@@ -16,6 +16,108 @@
       "message": "demo so far: https://17927-42aa9e0-tainted-heidichan-history-tab-dot-luci-milo-dev.appspot.com/ui/auth/groups\nstill wip for tests",
       "revId": "7edef2eec716a80321f73b973a83362d416f82bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c685e791_fcccad54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-18T23:59:21Z",
+      "side": 1,
+      "message": "Would be cool if the change type was used to have a prefix for the change details, like a green `+` for additions and a red `-` for deletions. What do you think?",
+      "revId": "7edef2eec716a80321f73b973a83362d416f82bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "123905d3_77c6ef45",
+        "filename": "milo/ui/src/authdb/common/helpers.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-18T23:59:21Z",
+      "side": 1,
+      "message": "There\u0027s a `Timestamp` component in `@/common/components/timestamp` which would be better to use than manual here.",
+      "revId": "7edef2eec716a80321f73b973a83362d416f82bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b6d2e4_2b86f271",
+        "filename": "milo/ui/src/authdb/components/group_history.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-18T23:59:21Z",
+      "side": 1,
+      "message": "New line please",
+      "revId": "7edef2eec716a80321f73b973a83362d416f82bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34b987e3_a871778d",
+        "filename": "milo/ui/src/authdb/components/group_history.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-18T23:59:21Z",
+      "side": 1,
+      "message": "`getDetailsFromChange`?",
+      "revId": "7edef2eec716a80321f73b973a83362d416f82bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62998b34_3d36bab9",
+        "filename": "milo/ui/src/authdb/components/group_history.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-18T23:59:21Z",
+      "side": 1,
+      "message": "I think the demo app may be out of date? There\u0027s no `Rev` column.",
+      "revId": "7edef2eec716a80321f73b973a83362d416f82bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43ecabde_2b7c01f7",
+        "filename": "milo/ui/src/authdb/components/group_history.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-18T23:59:21Z",
+      "side": 1,
+      "message": "`Details`?",
+      "revId": "7edef2eec716a80321f73b973a83362d416f82bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
