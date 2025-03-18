@@ -51,6 +51,24 @@
       "parentUuid": "075f61ba_37f26ea6",
       "revId": "252cfd0121db8136aba26c42b47fb606b344765b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e381880_20caf01c",
+        "filename": "milo/ui/src/build/legacy/build_page/infra_tab/infra_section/dut_rows.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-03-18T10:27:38Z",
+      "side": 1,
+      "message": "Also please change the error message as well (sorry, didn\u0027t mention it before).",
+      "parentUuid": "5c49189a_d790caa4",
+      "revId": "252cfd0121db8136aba26c42b47fb606b344765b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
