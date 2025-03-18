@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0666703_0ac77886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-18T15:39:05Z",
+      "side": 1,
+      "message": "Perfect! Thank you. Apologies if I missed it earlier.",
+      "parentUuid": "d719aa79_69ec58fa",
+      "revId": "19dde3de3df169612a7eca315a331369605d4d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aa67ce9_db4eed36",
@@ -143,6 +161,30 @@
       "side": 1,
       "message": "When I use DEVICE_TASKS_SWARMING_HOST, I get the following error `chromeos-swarming.appspot.com\u0027 is not an allowed host` making all the tests fail.",
       "parentUuid": "5b3f76f7_06f1b5d7",
+      "range": {
+        "startLine": 34,
+        "startChar": 21,
+        "endLine": 34,
+        "endChar": 51
+      },
+      "revId": "19dde3de3df169612a7eca315a331369605d4d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaa97d7c_d60a77eb",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.test.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-18T15:39:05Z",
+      "side": 1,
+      "message": "That\u0027s surprising - if you get that error during tests, I would expect that you would get the same error when testing this change locally. \n\nIf this is in dev, I think you might need to update your .env.development to include:\n\n`VITE_SWARMING_ALLOWED_HOSTS\u003d\"chromeos-swarming.appspot.com;chromium-swarm-dev.appspot.com\"`\n\nNote that milo-dev is configured to allow chromeos-swarming as a host here: https://chrome-internal.googlesource.com/infradata/config/+/refs/changes/44/8001944/3/configs/luci-milo-dev/settings.cfg#14",
+      "parentUuid": "7b53cee8_0942ae79",
       "range": {
         "startLine": 34,
         "startChar": 21,
