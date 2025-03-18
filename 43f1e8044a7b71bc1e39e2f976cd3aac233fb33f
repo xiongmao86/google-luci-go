@@ -33,6 +33,29 @@
       "message": "ah, wait, going to change this to use a dummy repo instead",
       "revId": "43f1e8044a7b71bc1e39e2f976cd3aac233fb33f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a783724_aee397cc",
+        "filename": "lucicfg/depsource/gitsource/repo_cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-18T17:08:55Z",
+      "side": 1,
+      "message": "nit: if this has a possibility of containing remotely controlled data, it should do somehting like `fmt.Fprintf(h, \"%s \u003d %s\", key, val)` (with assertion that neither key nor val can contain \"\u003d\"). Otherwise it is very easy to do hash collisions. (An exploit is unlikely, but doing it \"right\" is also trivial, so why not).",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 37
+      },
+      "revId": "43f1e8044a7b71bc1e39e2f976cd3aac233fb33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
