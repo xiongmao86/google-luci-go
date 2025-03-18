@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c166d575_eb3e5759",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-18T10:04:36Z",
+      "side": 1,
+      "message": "the new style looks awesome! One nit, right now the button\u0027s width is relative to the count width and there are some distances between the buttons. I think it would look better if there was no space between the underlying buttons\n\nHere is what I\u0027m thinking:\nhttps://screencast.googleplex.com/cast/NTIyNjkwNTgwMzQyMzc0NHwwNjQ4ODc5My1iZA\n\nHere is what it looks like now: https://screencast.googleplex.com/cast/NTI5NTM0OTUyOTgzNzU2OHw4MGU5Y2E4Ni1iYg",
+      "revId": "8445f1a9baf8b4756615a7307253af30311024ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
