@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c41a76ae_42b654d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-19T06:20:28Z",
+      "side": 1,
+      "message": "As I said in the email thread, I didn\u0027t think super deeply about this, but this may be good enough to let folks prune out the default set.\n\n(probably) a better version of this feature would be to explicitly emit all the user packages into the builder config, but this would:\n  1) bloat the config by quite a bit without some sort of reference hack thing\n  2) mean that updating these sort of base environmental packages would be even more annoying than it is now.\n  \nAnother flavor of this would be to group packages into categories or something so that the config could just say to skip \"python\", but this adds another layer of indirection.\n\nThis CL at least lets you look at the build that ran and say \"oh this installed some/kind/of/pkg and I don\u0027t want that, so add some/kind/of to the config and it goes away\"",
+      "revId": "d8ec478b7e5eb09239408b482b4b8b6986c94ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
