@@ -69,6 +69,7 @@ export function GroupDescendants({ name }: GroupDescendantsProps) {
   const globs = response?.globs as string[];
   const nested = response?.nested as string[];
 
+  console.log(response);
   return (
     <>
       <TableContainer sx={{ p: 0 }}>
@@ -78,16 +79,22 @@ export function GroupDescendants({ name }: GroupDescendantsProps) {
               items={members}
               renderAsGroupLinks={false}
               title="Members"
+              isRedacted={response?.callerCanViewMembers}
+              numRedacted={response?.numRedacted}
             />
             <CollapsibleList
               items={globs}
               renderAsGroupLinks={false}
               title="Globs"
+              isRedacted={false}
+              numRedacted={0}
             />
             <CollapsibleList
               items={nested}
               renderAsGroupLinks={true}
               title="Nested Groups"
+              isRedacted={false}
+              numRedacted={0}
             />
           </TableBody>
         </Table>
