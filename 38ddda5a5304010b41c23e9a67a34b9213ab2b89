@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7c53e81_c240028f",
+        "filename": "lucicfg/internal/syncmap.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-19T23:41:42Z",
+      "side": 1,
+      "message": "SyncWriteMap?",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2b6ccce5_9c9daf5c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "lucicfg/internal/syncmap.go",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "// SyncWriteMap is a map that can be written to concurrently.\n"
+            },
+            {
+              "path": "lucicfg/internal/syncmap.go",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "type SyncWriteMap[K comparable, V any] struct {\n"
+            },
+            {
+              "path": "lucicfg/internal/syncmap.go",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "func (s *SyncWriteMap[K, V]) Put(k K, v V) {\n"
+            },
+            {
+              "path": "lucicfg/internal/syncmap.go",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "func (s *SyncWriteMap[K, V]) Get(k K) V {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "38ddda5a5304010b41c23e9a67a34b9213ab2b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d609ef5_c0510f20",
+        "filename": "lucicfg/internal/syncmap_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-19T23:41:42Z",
+      "side": 1,
+      "message": "stupid llm... SyncWriteMap",
+      "fixSuggestions": [
+        {
+          "fixId": "ecbdedef_36dab8c1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "lucicfg/internal/syncmap_test.go",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "func TestSyncWriteMap(t *testing.T) {\n"
+            },
+            {
+              "path": "lucicfg/internal/syncmap_test.go",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "\tvar sm SyncWriteMap[string, int]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "38ddda5a5304010b41c23e9a67a34b9213ab2b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e0a0956_53dca497",
+        "filename": "lucicfg/internal/workqueue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-19T23:41:42Z",
+      "side": 1,
+      "message": "why not dispatcher? It can work in this mode and if you need to add limits or whatever it can do this too...",
+      "revId": "38ddda5a5304010b41c23e9a67a34b9213ab2b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
