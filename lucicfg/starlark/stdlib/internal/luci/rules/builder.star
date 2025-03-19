@@ -42,6 +42,7 @@ def _generate_builder(
         grace_period = None,
         heartbeat_timeout = None,
         max_concurrent_builds = None,
+        skip_user_packages = None,
 
         # Scheduling parameters.
         dimensions = None,
@@ -161,6 +162,23 @@ def _generate_builder(
         are mutated dynamically. Supports the module-scoped default.
       retriable: control if the builds on the builder can be retried. Supports
         the module-scoped default.
+      skip_user_packages: A list of package prefixes to skip installing.
+        See cr-buildbucket.cfg for the current "user_packages" list.
+        A value of "*" indicates to not install ANY global packages.
+        Currently the globally installed packages are:
+          * infra/3pp/tools/git
+          * infra/3pp/tools/cpython3
+          * infra/tools/git
+          * infra/tools/luci/git-credential-luci
+          * infra/tools/luci/docker-credential-luci
+          * infra/tools/luci/vpython3
+          * infra/tools/luci/lucicfg
+          * infra/tools/luci-auth
+          * infra/tools/bb
+          * infra/tools/cloudtail
+          * infra/tools/prpc
+          * infra/tools/rdb
+          * infra/tools/luci/led
 
       schedule: string with a cron schedule that describes when to run this
         builder. See [Defining cron schedules](#schedules-doc) for the expected
@@ -269,6 +287,7 @@ def _generate_builder(
         "grace_period": validate.duration("grace_period", grace_period, required = False),
         "heartbeat_timeout": validate.duration("heartbeat_timeout", heartbeat_timeout, required = False),
         "max_concurrent_builds": validate.int("max_concurrent_builds", max_concurrent_builds, min = 0, required = False),
+        "skip_user_packages": validate.str_list("skip_user_packages", skip_user_packages),
         "dimensions": swarming.validate_dimensions("dimensions", dimensions, allow_none = True),
         "priority": validate.int("priority", priority, min = 1, max = 255, required = False),
         "swarming_host": validate.string("swarming_host", swarming_host, required = False),
@@ -408,6 +427,7 @@ def _builder(
         expiration_timeout = None,
         wait_for_capacity = None,
         retriable = None,
+        skip_user_packages = None,
 
         # LUCI Scheduler parameters.
         schedule = None,
@@ -562,6 +582,23 @@ def _builder(
         are mutated dynamically. Supports the module-scoped default.
       retriable: control if the builds on the builder can be retried. Supports
         the module-scoped default.
+      skip_user_packages: A list of package prefixes to skip installing.
+        See cr-buildbucket.cfg for the current "user_packages" list.
+        A value of "*" indicates to not install ANY global packages.
+        Currently the globally installed packages are:
+          * infra/3pp/tools/git
+          * infra/3pp/tools/cpython3
+          * infra/tools/git
+          * infra/tools/luci/git-credential-luci
+          * infra/tools/luci/docker-credential-luci
+          * infra/tools/luci/vpython3
+          * infra/tools/luci/lucicfg
+          * infra/tools/luci-auth
+          * infra/tools/bb
+          * infra/tools/cloudtail
+          * infra/tools/prpc
+          * infra/tools/rdb
+          * infra/tools/luci/led
 
       schedule: string with a cron schedule that describes when to run this
         builder. See [Defining cron schedules](#schedules-doc) for the expected
@@ -677,6 +714,7 @@ def _builder(
         expiration_timeout = expiration_timeout,
         wait_for_capacity = wait_for_capacity,
         retriable = retriable,
+        skip_user_packages = skip_user_packages,
 
         # LUCI Scheduler parameters.
         schedule = schedule,
@@ -810,6 +848,7 @@ builder = lucicfg.rule(
         "expiration_timeout": validate.duration,
         "wait_for_capacity": validate.bool,
         "retriable": validate.bool,
+        "skip_user_packages": validate.str_list,
         "triggering_policy": schedulerimpl.validate_policy,
         "build_numbers": validate.bool,
         "experimental": validate.bool,

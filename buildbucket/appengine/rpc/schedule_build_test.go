@@ -8074,6 +8074,8 @@ func TestScheduleBuild(t *testing.T) {
 	})
 
 	ftt.Run("setInfraAgent", t, func(t *ftt.Test) {
+		ctx := context.Background()
+
 		t.Run("bbagent+userpackages", func(t *ftt.Test) {
 			b := &pb.Build{
 				Builder: &pb.BuilderID{
@@ -8155,7 +8157,7 @@ func TestScheduleBuild(t *testing.T) {
 					},
 				},
 			}
-			err := setInfraAgent(b, cfg)
+			err := setInfraAgent(ctx, b, nil, cfg)
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, b.Infra.Buildbucket.Agent, should.Resemble(&pb.BuildInfra_Buildbucket_Agent{
 				Source: &pb.BuildInfra_Buildbucket_Agent_Source{
@@ -8234,6 +8236,97 @@ func TestScheduleBuild(t *testing.T) {
 			}))
 		})
 
+		t.Run("skip all userpackages", func(t *ftt.Test) {
+			b := &pb.Build{
+				Builder: &pb.BuilderID{
+					Project: "project",
+					Bucket:  "bucket",
+					Builder: "builder",
+				},
+				Infra: &pb.BuildInfra{
+					Buildbucket: &pb.BuildInfra_Buildbucket{
+						Hostname: "app.appspot.com",
+					},
+				},
+			}
+			cfg := &pb.SettingsCfg{
+				Swarming: &pb.SwarmingSettings{
+					BbagentPackage: &pb.SwarmingSettings_Package{
+						PackageName:   "infra/tools/luci/bbagent/${platform}",
+						Version:       "version",
+						VersionCanary: "canary-version",
+					},
+					UserPackages: []*pb.SwarmingSettings_Package{
+						{
+							PackageName:   "include",
+							Version:       "version",
+							VersionCanary: "canary-version",
+						},
+						{
+							PackageName:   "other_pkg",
+							Version:       "version",
+							VersionCanary: "canary-version",
+						},
+					},
+				},
+			}
+			err := setInfraAgent(ctx, b, &pb.BuilderConfig{
+				SkipUserPackages: []string{"*"},
+			}, cfg)
+			assert.NoErr(t, err)
+			assert.Loosely(t, b.Infra.Buildbucket.Agent.Input.Data, should.BeEmpty)
+		})
+
+		t.Run("skip some userpackages", func(t *ftt.Test) {
+			b := &pb.Build{
+				Builder: &pb.BuilderID{
+					Project: "project",
+					Bucket:  "bucket",
+					Builder: "builder",
+				},
+				Infra: &pb.BuildInfra{
+					Buildbucket: &pb.BuildInfra_Buildbucket{
+						Hostname: "app.appspot.com",
+					},
+				},
+			}
+			cfg := &pb.SettingsCfg{
+				Swarming: &pb.SwarmingSettings{
+					BbagentPackage: &pb.SwarmingSettings_Package{
+						PackageName:   "infra/tools/luci/bbagent/${platform}",
+						Version:       "version",
+						VersionCanary: "canary-version",
+					},
+					UserPackages: []*pb.SwarmingSettings_Package{
+						{
+							PackageName:   "include",
+							Version:       "version",
+							VersionCanary: "canary-version",
+						},
+						{
+							PackageName:   "other/pkg/${platform}",
+							Version:       "version",
+							VersionCanary: "canary-version",
+						},
+					},
+				},
+			}
+			err := setInfraAgent(ctx, b, &pb.BuilderConfig{
+				SkipUserPackages: []string{"unrelated", "other/"},
+			}, cfg)
+			assert.NoErr(t, err)
+			assert.That(t, b.Infra.Buildbucket.Agent.Input.Data, should.Match(map[string]*pb.InputDataRef{
+				"cipd_bin_packages": {
+					DataType: &pb.InputDataRef_Cipd{Cipd: &pb.InputDataRef_CIPD{
+						Specs: []*pb.InputDataRef_CIPD_PkgSpec{
+							{Package: "include", Version: "version"},
+						},
+					}},
+					OnPath: []string{"cipd_bin_packages", "cipd_bin_packages/bin"},
+				},
+			}))
+		})
+
 		t.Run("bad bbagent cfg", func(t *ftt.Test) {
 			b := &pb.Build{
 				Builder: &pb.BuilderID{
@@ -8266,7 +8359,7 @@ func TestScheduleBuild(t *testing.T) {
 					},
 				},
 			}
-			err := setInfraAgent(b, cfg)
+			err := setInfraAgent(ctx, b, nil, cfg)
 			assert.Loosely(t, err, should.ErrLike("bad settings: bbagent package name must end with '/${platform}'"))
 			assert.Loosely(t, b.Infra.Buildbucket.Agent.Source, should.BeNil)
 		})
@@ -8284,7 +8377,7 @@ func TestScheduleBuild(t *testing.T) {
 					},
 				},
 			}
-			err := setInfraAgent(b, &pb.SettingsCfg{})
+			err := setInfraAgent(ctx, b, nil, &pb.SettingsCfg{})
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, b.Infra.Buildbucket.Agent.Source, should.BeNil)
 			assert.Loosely(t, b.Infra.Buildbucket.Agent.Input.Data, should.BeEmpty)
@@ -8332,7 +8425,7 @@ func TestScheduleBuild(t *testing.T) {
 						Server: "cipd server",
 					},
 				}
-				err := setInfraAgent(b, cfg)
+				err := setInfraAgent(ctx, b, nil, cfg)
 				assert.Loosely(t, err, should.ErrLike("cannot decide buildbucket agent source"))
 			})
 			t.Run("pass", func(t *ftt.Test) {
@@ -8359,7 +8452,7 @@ func TestScheduleBuild(t *testing.T) {
 						},
 					},
 				}
-				err := setInfraAgent(b, cfg)
+				err := setInfraAgent(ctx, b, nil, cfg)
 				assert.Loosely(t, err, should.BeNil)
 				assert.Loosely(t, b.Infra.Buildbucket.Agent, should.Resemble(&pb.BuildInfra_Buildbucket_Agent{
 					Source: &pb.BuildInfra_Buildbucket_Agent_Source{
@@ -8476,7 +8569,7 @@ func TestScheduleBuild(t *testing.T) {
 					},
 				},
 			}
-			err := setInfraAgent(b, cfg)
+			err := setInfraAgent(ctx, b, nil, cfg)
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, b.Infra.Buildbucket.Agent, should.Resemble(&pb.BuildInfra_Buildbucket_Agent{
 				Source: &pb.BuildInfra_Buildbucket_Agent_Source{

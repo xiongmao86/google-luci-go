@@ -1463,6 +1463,7 @@ luci.builder(
     expiration_timeout = None,
     wait_for_capacity = None,
     retriable = None,
+    skip_user_packages = None,
     schedule = None,
     triggering_policy = None,
     build_numbers = None,
@@ -1554,6 +1555,7 @@ Buildbucket.
 * **expiration_timeout**: how long to wait for a build to be picked up by a matching bot (based on `dimensions`) before canceling the build and marking it as expired. If None, defer the decision to Buildbucket service. Supports the module-scoped default.
 * **wait_for_capacity**: tell swarming to wait for `expiration_timeout` even if it has never seen a bot whose dimensions are a superset of the requested dimensions. This is useful if this builder has bots whose dimensions are mutated dynamically. Supports the module-scoped default.
 * **retriable**: control if the builds on the builder can be retried. Supports the module-scoped default.
+* **skip_user_packages**: A list of package prefixes to skip installing. See cr-buildbucket.cfg for the current "user_packages" list. A value of "*" indicates to not install ANY global packages. Currently the globally installed packages are:   * infra/3pp/tools/git   * infra/3pp/tools/cpython3   * infra/tools/git   * infra/tools/luci/git-credential-luci   * infra/tools/luci/docker-credential-luci   * infra/tools/luci/vpython3   * infra/tools/luci/lucicfg   * infra/tools/luci-auth   * infra/tools/bb   * infra/tools/cloudtail   * infra/tools/prpc   * infra/tools/rdb   * infra/tools/luci/led
 * **schedule**: string with a cron schedule that describes when to run this builder. See [Defining cron schedules](#schedules-doc) for the expected format of this field. If None, the builder will not be running periodically.
 * **triggering_policy**: [scheduler.policy(...)](#scheduler.policy) struct with a configuration that defines when and how LUCI Scheduler should launch new builds in response to triggering requests from [luci.gitiles_poller(...)](#luci.gitiles-poller) or from EmitTriggers API. Does not apply to builds started directly through Buildbucket. By default, only one concurrent build is allowed and while it runs, triggering requests accumulate in a queue. Once the build finishes, if the queue is not empty, a new build starts right away, "consuming" all pending requests. See [scheduler.policy(...)](#scheduler.policy) doc for more details. Supports the module-scoped default.
 * **build_numbers**: if True, generate monotonically increasing contiguous numbers for each build, unique within the builder. If None, defer the decision to Buildbucket service. Supports the module-scoped default.
