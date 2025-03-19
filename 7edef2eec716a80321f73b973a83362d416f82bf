@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f15082dd_6aa21c95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-19T00:01:31Z",
+      "side": 1,
+      "message": "Also, is there any way to move the page size down? Having next to the PREVIOUS PAGE` and`NEXT PAGE` buttons was initially confusing - I thought it was the page I was on, not the page size.",
+      "revId": "7edef2eec716a80321f73b973a83362d416f82bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "123905d3_77c6ef45",
         "filename": "milo/ui/src/authdb/common/helpers.tsx",
         "patchSetId": 9
