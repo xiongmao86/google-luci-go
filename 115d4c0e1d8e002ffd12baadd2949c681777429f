@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33417408_04f2fecc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-19T16:46:16Z",
+      "side": 1,
+      "message": "We already use `omit_on_experiment` mechanism for this in some places and it seems to be good enough workaround, considering this is a niche use case. I think we should just keep using it...",
+      "revId": "115d4c0e1d8e002ffd12baadd2949c681777429f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
