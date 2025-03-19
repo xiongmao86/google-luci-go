@@ -16,6 +16,23 @@
       "message": "We already use `omit_on_experiment` mechanism for this in some places and it seems to be good enough workaround, considering this is a niche use case. I think we should just keep using it...",
       "revId": "115d4c0e1d8e002ffd12baadd2949c681777429f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "474a8f9b_7f34e2ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-19T16:51:01Z",
+      "side": 1,
+      "message": "I guess I\u0027m mostly against tight coupling between the set of concrete package names in global configs and builder configs (which are very far away from one another). Experiment hack allows us to operate in terms of \"groups of packages\" (if an experiment is set, a whole group is skipped, and this group can change independently of builder configs).\n\nI think it we want to stop using experiments mechanism, we\u0027ll need an equivalent replacement (e.g. introduce \"package group\" concept or \"package tag\" or something like that and allow builders to opt-out of particular \"package groups\" or \"package tags\" without explicitly enumerating packages in them).",
+      "revId": "115d4c0e1d8e002ffd12baadd2949c681777429f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
