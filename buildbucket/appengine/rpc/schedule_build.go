@@ -21,6 +21,7 @@ import (
 	"fmt"
 	"net/url"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -1342,9 +1343,9 @@ func buildFromScheduleRequest(ctx context.Context, req *pb.ScheduleBuildRequest,
 	setInput(ctx, req, cfg, b)
 	setTags(req, b, pRunID)
 	setTimeouts(req, cfg, b)
-	setExperiments(ctx, req, cfg, globalCfg, b)         // Requires setExecutable, setInfra, setInput.
-	setSwarmingOrBackend(ctx, req, cfg, b, globalCfg)   // Requires setExecutable, setInfra, setInput, setExperiments.
-	if err := setInfraAgent(b, globalCfg); err != nil { // Requires setExecutable, setInfra, setExperiments, setSwarmingOrBackend.
+	setExperiments(ctx, req, cfg, globalCfg, b)                   // Requires setExecutable, setInfra, setInput.
+	setSwarmingOrBackend(ctx, req, cfg, b, globalCfg)             // Requires setExecutable, setInfra, setInput, setExperiments.
+	if err := setInfraAgent(ctx, b, cfg, globalCfg); err != nil { // Requires setExecutable, setInfra, setExperiments, setSwarmingOrBackend.
 		// TODO(crbug.com/1266060) bubble up the error after TaskBackend workflow is ready.
 		// The current ScheduleBuild doesn't need this info. Swallow it to not interrupt the normal workflow.
 		logging.Warningf(ctx, "Failed to set build.Infra.Buildbucket.Agent for build %d: %s", b.Id, err)
@@ -1360,7 +1361,7 @@ func buildFromScheduleRequest(ctx context.Context, req *pb.ScheduleBuildRequest,
 // Mutates the given *pb.Build.
 // The build.Builder, build.Canary, build.Exe build.Infra.Buildbucket
 // and one of build.Infra.Swarming or build.Infra.Backend must be set.
-func setInfraAgent(build *pb.Build, globalCfg *pb.SettingsCfg) error {
+func setInfraAgent(ctx context.Context, build *pb.Build, cfg *pb.BuilderConfig, globalCfg *pb.SettingsCfg) error {
 	build.Infra.Buildbucket.Agent = &pb.BuildInfra_Buildbucket_Agent{}
 	experiments := stringset.NewFromSlice(build.GetInput().GetExperiments()...)
 	builderID := protoutil.FormatBuilderID(build.Builder)
@@ -1375,7 +1376,7 @@ func setInfraAgent(build *pb.Build, globalCfg *pb.SettingsCfg) error {
 		"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
 	}
 
-	setInfraAgentInputData(build, globalCfg, experiments, builderID)
+	setInfraAgentInputData(ctx, build, cfg, globalCfg, experiments, builderID)
 	if len(build.Infra.Buildbucket.Agent.Input.Data) > 0 {
 		setCipdPackagesCache(build)
 	}
@@ -1424,7 +1425,7 @@ func addInfraAgentInputData(build *pb.Build, builderID, cipdServer, basePath str
 // In the future, they can be also from per-builder-level or per-request-level.
 // Mutates the given *pb.Build.
 // The build.Builder, build.Canary, build.Exe, and build.Infra.Buildbucket.Agent must be set
-func setInfraAgentInputData(build *pb.Build, globalCfg *pb.SettingsCfg, experiments stringset.Set, builderID string) {
+func setInfraAgentInputData(ctx context.Context, build *pb.Build, cfg *pb.BuilderConfig, globalCfg *pb.SettingsCfg, experiments stringset.Set, builderID string) {
 	inputData := make(map[string]*pb.InputDataRef)
 	build.Infra.Buildbucket.Agent.Input = &pb.BuildInfra_Buildbucket_Agent_Input{
 		Data: inputData,
@@ -1462,7 +1463,30 @@ func setInfraAgentInputData(build *pb.Build, globalCfg *pb.SettingsCfg, experime
 	}
 
 	// add user packages.
-	addInfraAgentInputData(build, builderID, cipdServer, UserPackageDir, experiments, globalCfg.GetSwarming().GetUserPackages())
+	userPackages := globalCfg.GetSwarming().GetUserPackages()
+	if skipList := cfg.GetSkipUserPackages(); len(skipList) > 0 {
+		skips := stringset.NewFromSlice(skipList...)
+		if skips.Has("*") {
+			userPackages = nil
+		} else {
+			patBld := strings.Builder{}
+			for skip := range skips {
+				fmt.Fprintf(&patBld, "(?:%s.*)|", regexp.QuoteMeta(skip))
+			}
+			patS := patBld.String()
+			patS = patS[:len(patS)-1] // trim trailing |
+			pat, err := regexp.Compile(fmt.Sprintf("^(?:%s)$", patS))
+			if err != nil {
+				logging.Warningf(ctx, "bad SkipUserPackages pattern %q: %s", patS)
+			} else {
+				userPackages = slices.DeleteFunc(slices.Clone(userPackages), func(pkg *pb.SwarmingSettings_Package) bool {
+					return pat.MatchString(pkg.GetPackageName())
+				})
+			}
+		}
+	}
+
+	addInfraAgentInputData(build, builderID, cipdServer, UserPackageDir, experiments, userPackages)
 
 	// add bbagent utility packages.
 	addInfraAgentInputData(build, builderID, cipdServer, BbagentUtilPkgDir, experiments, globalCfg.GetSwarming().GetBbagentUtilityPackages())
