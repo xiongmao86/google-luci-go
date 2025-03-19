@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65c8bcdc_115dbbf5",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/bot_data.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-19T14:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41deee1c_a6d8aec7",
+      "revId": "f82d489d4fdaaa59adfba261aec8b6537fa00a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f84dd00_ef8ffab1",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-03-18T15:50:12Z",
       "side": 1,
       "message": "Style nit: I think the elevation is unnecessary here and feels a little bit like it doesn\u0027t match the styles in the rest of the page because we don\u0027t use elevation for most of our data tables, display panes, etc. \n\nFor an alternate style suggestion, I think especially since this is a JSON, we should considr using the \u003cCodeMirrorEditor /\u003e shared UI compoennt from Milo: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/generic_libs/components/code_mirror_editor.tsx;l\u003d64\n\nThis component looks like this: https://screenshot.googleplex.com/sYAwwd8QNLEdEka \n\nPage: https://ci.chromium.org/ui/p/chromeos/builders/labpack_runner/repair/b8720252664801482321/infra",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 14
+      },
+      "revId": "f82d489d4fdaaa59adfba261aec8b6537fa00a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e7e8e2_dd31c999",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/bot_data.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-19T14:32:30Z",
+      "side": 1,
+      "message": "The `CodeMirrorEditor` is what I was looking for, many thanks!",
+      "parentUuid": "2f84dd00_ef8ffab1",
       "range": {
         "startLine": 85,
         "startChar": 0,
