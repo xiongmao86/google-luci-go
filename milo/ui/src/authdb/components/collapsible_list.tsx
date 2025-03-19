@@ -18,7 +18,7 @@ import IconButton from '@mui/material/IconButton';
 import TableCell from '@mui/material/TableCell';
 import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
-import { useState } from 'react';
+import { useState, forwardRef, useImperativeHandle } from 'react';
 
 import { GroupLink } from '@/authdb/components/group_link';
 
@@ -29,30 +29,34 @@ interface CollapsibleListProps {
   title: string;
 }
 
-const expansionThreshold = 10;
+export interface CollapsibleListElement {
+  expandList: (expand: boolean) => void;
+}
 
-export function CollapsibleList({
-  items,
-  renderAsGroupLinks,
-  title,
-}: CollapsibleListProps) {
+export const CollapsibleList = forwardRef<
+  CollapsibleListElement,
+  CollapsibleListProps
+>(({ items, renderAsGroupLinks, title }, ref) => {
   const [expanded, setExpanded] = useState<boolean>(false);
-  const expandable = items.length > expansionThreshold;
+
+  useImperativeHandle(ref, () => ({
+    expandList: (expand: boolean) => {
+      setExpanded(expand);
+    },
+  }));
 
   const titleRow = (
     <TableRow>
       <TableCell>
         <Typography variant="h6">{title}</Typography>
-        {expandable && (
-          <IconButton
-            sx={{ pb: 0, pt: 0 }}
-            onClick={() => {
-              setExpanded(!expanded);
-            }}
-          >
-            {expanded ? <ExpandLessIcon /> : <ExpandMoreIcon />}
-          </IconButton>
-        )}
+        <IconButton
+          sx={{ pb: 0, pt: 0 }}
+          onClick={() => {
+            setExpanded(!expanded);
+          }}
+        >
+          {expanded ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+        </IconButton>
       </TableCell>
     </TableRow>
   );
@@ -74,7 +78,7 @@ export function CollapsibleList({
   return (
     <>
       {titleRow}
-      {(expanded || !expandable) && (
+      {expanded && (
         <>
           <TableRow>
             <TableCell sx={{ pt: 0, pb: '16px' }}>
@@ -97,4 +101,5 @@ export function CollapsibleList({
       )}
     </>
   );
-}
+});
+CollapsibleList.displayName = 'CollapsibleList';
