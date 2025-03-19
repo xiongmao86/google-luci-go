@@ -69,6 +69,42 @@
       "parentUuid": "474a8f9b_7f34e2ac",
       "revId": "115d4c0e1d8e002ffd12baadd2949c681777429f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "598cc32a_7bd0b288",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-19T19:46:40Z",
+      "side": 1,
+      "message": "Yeah I did notice when I was poking at the settings.cfg. It does feel like a hack though, and maybe not something that should be a permanent API surface.",
+      "parentUuid": "80b8efd8_5b254f35",
+      "revId": "115d4c0e1d8e002ffd12baadd2949c681777429f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e369e49c_04550b5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-19T19:46:40Z",
+      "side": 1,
+      "message": "I think override still has the same fundamental coupling problem though - if we change the name of a package globally then all of a sudden it starts being installed on builders we thought it was banished from.\n\nI considered package groups, but it felt like another layer of indirection and fundamentally I feel like we probably should be getting away from the globally installed package thing (but... the alternative of putting verison #\u0027s into the lucicfg seems like also a good way to get very stale packages). I am thinking that maybe being able to make stdlib a remote package could be a good compromise for this (so - update default package set in stdlib, do a roll to all projects; if some project doesn\u0027t want the default set, their config can edit it, or \"package groups\" could be a fully documented in-starlark thing).\n\nI was hoping that this CL would be a good enough way to start walking away from the global package thing without relying on experiments.",
+      "parentUuid": "7a60c5d3_1a2c4720",
+      "revId": "115d4c0e1d8e002ffd12baadd2949c681777429f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
