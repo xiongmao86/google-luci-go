@@ -105,6 +105,24 @@
       "parentUuid": "7a60c5d3_1a2c4720",
       "revId": "115d4c0e1d8e002ffd12baadd2949c681777429f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "239a9a4d_d11e325f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-19T20:12:07Z",
+      "side": 1,
+      "message": "\u003e update default package set in stdlib, do a roll to all projects\n\nThis will not work realiably. We\u0027ll have a zoo of different versions. This will make updates of globally used packages quite difficult.\n\nPerhaps we can add a mechanism similar to experiments, but \"more permanent\", e.g. \"builder tags\" (i.e. each builder can be tagged with \"k:v\" pairs describing its purpose or whatever).\n\nSeparately, we need to think how this new feature will interact with variety of other complicated BB features, like dynamic builders and \"shadow buckets\". Will led correctly pick up this package override? (I think it does pick up experiments now).\n\n(Personally, I think using experiments mechanism is totally fine...).",
+      "parentUuid": "e369e49c_04550b5d",
+      "revId": "115d4c0e1d8e002ffd12baadd2949c681777429f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
