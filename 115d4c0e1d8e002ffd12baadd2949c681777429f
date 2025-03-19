@@ -33,6 +33,42 @@
       "message": "I guess I\u0027m mostly against tight coupling between the set of concrete package names in global configs and builder configs (which are very far away from one another). Experiment hack allows us to operate in terms of \"groups of packages\" (if an experiment is set, a whole group is skipped, and this group can change independently of builder configs).\n\nI think it we want to stop using experiments mechanism, we\u0027ll need an equivalent replacement (e.g. introduce \"package group\" concept or \"package tag\" or something like that and allow builders to opt-out of particular \"package groups\" or \"package tags\" without explicitly enumerating packages in them).",
       "revId": "115d4c0e1d8e002ffd12baadd2949c681777429f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b8efd8_5b254f35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-19T17:38:38Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "33417408_04f2fecc",
+      "revId": "115d4c0e1d8e002ffd12baadd2949c681777429f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a60c5d3_1a2c4720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-19T17:38:38Z",
+      "side": 1,
+      "message": "Or allow builders to define their own packages to install and make it overrides the packages in global settings (i.e. use packages in global settings as fallback when builders don\u0027t set them)?",
+      "parentUuid": "474a8f9b_7f34e2ac",
+      "revId": "115d4c0e1d8e002ffd12baadd2949c681777429f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
