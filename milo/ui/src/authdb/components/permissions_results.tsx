@@ -96,6 +96,7 @@ export function PermissionsResults({ principal }: PermissionsResultsProps) {
                               items={realm.permissions as string[]}
                               renderAsGroupLinks={false}
                               title={realm.name}
+                              numRedacted={0}
                             />
                           </Fragment>
                         );
@@ -115,6 +116,7 @@ export function PermissionsResults({ principal }: PermissionsResultsProps) {
                               renderAsGroupLinks={false}
                               title={realm.name}
                               key={realm.name}
+                              numRedacted={0}
                             />
                           </Fragment>
                         );

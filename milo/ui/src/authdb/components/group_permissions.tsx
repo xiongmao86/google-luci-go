@@ -91,6 +91,8 @@ export function GroupPermissions({ name }: GroupPermissionsProps) {
                         items={realm.permissions as string[]}
                         renderAsGroupLinks={false}
                         title={realm.name}
+                        isRedacted={false}
+                        numRedacted={0}
                       />
                     </Fragment>
                   );
