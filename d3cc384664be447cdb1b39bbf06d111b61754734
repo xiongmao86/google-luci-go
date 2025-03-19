@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c1db770_1e1e8160",
+        "filename": "milo/ui/src/fleet/config/device_config.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-19T17:07:56Z",
+      "side": 0,
+      "message": "Links are differently rendered cells so they are now part of `CROS_DIMENSION_OVERRIDES`",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 57
+      },
+      "revId": "d3cc384664be447cdb1b39bbf06d111b61754734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
