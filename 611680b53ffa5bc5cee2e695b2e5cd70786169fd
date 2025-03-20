@@ -16,6 +16,24 @@
       "message": "For the descendants, it can be the case that only some members are redacted. e.g. https://chrome-infra-auth.appspot.com/auth/listing?group\u003dchromeos-inventory-privileged-access",
       "revId": "611680b53ffa5bc5cee2e695b2e5cd70786169fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "831d35e5_7d4da7b1",
+        "filename": "milo/ui/src/authdb/components/collapsible_list.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-03-20T02:10:35Z",
+      "side": 1,
+      "message": "Done, changed collapsible list to show both.",
+      "parentUuid": "5ccb7195_355db248",
+      "revId": "611680b53ffa5bc5cee2e695b2e5cd70786169fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
