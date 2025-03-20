@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d20fae_14f9db61",
+        "filename": "lucicfg/pkg/repo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-20T00:19:14Z",
+      "side": 1,
+      "message": "their",
+      "range": {
+        "startLine": 35,
+        "startChar": 57,
+        "endLine": 35,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f8ce84aa_bb92ad62",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "lucicfg/pkg/repo.go",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "// When loading packages from disk, we don\u0027t really know their real revision.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f8664ecff6ab8a8be4d2438fa0dcf3091341b228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44590c9a_125e6508",
+        "filename": "lucicfg/pkg/repo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-20T00:19:14Z",
+      "side": 1,
+      "message": "in the remote repo",
+      "range": {
+        "startLine": 37,
+        "startChar": 32,
+        "endLine": 37,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fa8caf6f_5030e289",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "lucicfg/pkg/repo.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "// not comparable with anything checked in the remote repo. Essentially local\n// dependencies exists at some indeterminable \"virtual\" version not comparable\n// with any other remote version (and consequently this version can\u0027t participate\n// in the Minimal Version Selection algorithm). \"@pinned\" represents such a\n// version.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f8664ecff6ab8a8be4d2438fa0dcf3091341b228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e39bd85_02b0ba72",
+        "filename": "lucicfg/pkg/repo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-20T00:19:14Z",
+      "side": 1,
+      "message": "encountering it while evaluating",
+      "range": {
+        "startLine": 51,
+        "startChar": 43,
+        "endLine": 51,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "40d8f6e7_99d0b6ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "lucicfg/pkg/repo.go",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "// For now this edge case is forbidden and encountering it while evaluating\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f8664ecff6ab8a8be4d2438fa0dcf3091341b228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bba6ba2_9e168f88",
+        "filename": "lucicfg/pkg/repo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-20T00:19:14Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 52,
+        "startChar": 16,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1a5abb7b_fc26e2e9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "lucicfg/pkg/repo.go",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "// dependencies will result in an error.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f8664ecff6ab8a8be4d2438fa0dcf3091341b228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e9637c5_c3245363",
+        "filename": "lucicfg/pkg/repo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-20T00:19:14Z",
+      "side": 1,
+      "message": "ack: I wasn\u0027t sure if sorting `vers` would be better than just returning the most recent one. Looks like I could simplify the gitsource stuff.",
+      "range": {
+        "startLine": 107,
+        "startChar": 36,
+        "endLine": 107,
+        "endChar": 59
+      },
+      "revId": "f8664ecff6ab8a8be4d2438fa0dcf3091341b228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d54d214_3724a954",
+        "filename": "lucicfg/pkg/repo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-20T00:19:14Z",
+      "side": 1,
+      "message": "does this need to be in `pkg` or should it be just in the test files?",
+      "revId": "f8664ecff6ab8a8be4d2438fa0dcf3091341b228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
