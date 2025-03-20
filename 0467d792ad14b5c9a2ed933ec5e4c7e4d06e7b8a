@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a2b509b_36ab7707",
+        "filename": "resultdb/sink/test_result_channel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-03-20T06:28:23Z",
+      "side": 1,
+      "message": "populate previousTestID here, or you are planning to do it in another CL?",
+      "revId": "0467d792ad14b5c9a2ed933ec5e4c7e4d06e7b8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
