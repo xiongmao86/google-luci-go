@@ -371,7 +371,7 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
                       value={newItems}
                       data-testid="add-textfield"
                       error={errorMessage !== ''}
-                      helperText={errorMessage}
+                      helperText={errorMessage.substring(0, 250) + '...'}
                     ></TextField>
                   </TableCell>
                 </TableRow>
