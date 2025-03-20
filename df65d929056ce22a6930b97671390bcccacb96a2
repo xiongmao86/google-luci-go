@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8815cb9_3c3fd4d8",
+        "filename": "lucicfg/testdata/pkg/deps-io/dep/load.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-20T21:47:10Z",
+      "side": 1,
+      "message": "I decided this is good enough and I won\u0027t introduce new APIs.",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 48
+      },
+      "revId": "df65d929056ce22a6930b97671390bcccacb96a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
