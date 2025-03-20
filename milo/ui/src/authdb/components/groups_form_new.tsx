@@ -24,7 +24,7 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { useMutation } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import {
@@ -206,6 +206,10 @@ export function GroupsFormNew({ onCreate }: GroupsFormNewProps) {
     setSubgroupsErrorMessage(message);
     return message === '';
   };
+
+  useEffect(() => {
+    document.getElementById('nameTextfield')?.focus();
+  }, []);
 
   return (
     <Box sx={{ minHeight: '500px', p: '20px' }}>
