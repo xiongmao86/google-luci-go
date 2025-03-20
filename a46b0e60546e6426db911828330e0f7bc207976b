@@ -1,0 +1,183 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af1c91b4_c61e0e03",
+        "filename": "lucicfg/pkg/deps.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-20T00:56:35Z",
+      "side": 1,
+      "message": "note: we will probably want to do all this in as parallel a way as possible (I assume that\u0027s what the mini dispatcher was for)",
+      "revId": "a46b0e60546e6426db911828330e0f7bc207976b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "808b36c9_14535efd",
+        "filename": "lucicfg/pkg/deps.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-20T00:56:35Z",
+      "side": 1,
+      "message": "this seems like something that we need as a utility function at this point...",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 61
+      },
+      "revId": "a46b0e60546e6426db911828330e0f7bc207976b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f94d38_545070d7",
+        "filename": "lucicfg/pkg/deps.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-20T00:56:35Z",
+      "side": 1,
+      "message": "pure curiousity: why not a method?",
+      "revId": "a46b0e60546e6426db911828330e0f7bc207976b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9e62215_07d3aa0d",
+        "filename": "lucicfg/pkg/deps.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-20T00:56:35Z",
+      "side": 1,
+      "message": "nit: put this in a var for here and 278. I would do the ai suggested fix but it\u0027s stupid and tries to change line 263 as well.",
+      "range": {
+        "startLine": 273,
+        "startChar": 43,
+        "endLine": 273,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9ce6b80a_cd3afaaa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "lucicfg/pkg/deps.go",
+              "range": {
+                "startLine": 249,
+                "startChar": 0,
+                "endLine": 249,
+                "endChar": 0
+              },
+              "replacement": "\t\tsrcPkg :\u003d msvPkg(src)\n\n"
+            },
+            {
+              "path": "lucicfg/pkg/deps.go",
+              "range": {
+                "startLine": 263,
+                "startChar": 0,
+                "endLine": 264,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tPackage: dstPkg,\n"
+            },
+            {
+              "path": "lucicfg/pkg/deps.go",
+              "range": {
+                "startLine": 273,
+                "startChar": 0,
+                "endLine": 274,
+                "endChar": 0
+              },
+              "replacement": "\t\tfor _, unexplored :\u003d range graph.Require(srcPkg, deps) {\n"
+            },
+            {
+              "path": "lucicfg/pkg/deps.go",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "\t\tvisited.Put(srcPkg, src)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a46b0e60546e6426db911828330e0f7bc207976b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "332d5459_e48bd69d",
+        "filename": "lucicfg/pkg/deps.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-20T00:56:35Z",
+      "side": 1,
+      "message": "nom nom",
+      "revId": "a46b0e60546e6426db911828330e0f7bc207976b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d96576_870821dd",
+        "filename": "lucicfg/pkg/deps.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-20T00:56:35Z",
+      "side": 1,
+      "message": "nit: you can check len(seenRepoKeys) before collecting them",
+      "revId": "a46b0e60546e6426db911828330e0f7bc207976b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68503928_5235cc5e",
+        "filename": "lucicfg/pkg/deps.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-20T00:56:35Z",
+      "side": 1,
+      "message": "nit: you could accumulate strVers and seenRepoKeys in the same loop, then error out if len(seenRepoKeys) \u003e 1. If you do this, you can also just assign repoKey to the first value you see instead of collecting into a slice. Directly iterating seenRepoKeys should be sufficient for the error report as well.",
+      "revId": "a46b0e60546e6426db911828330e0f7bc207976b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
