@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6902d8a7_6e7f429d",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-20T05:11:57Z",
+      "side": 1,
+      "message": "Instead of `document.getElementById`, you could use `useRef`:\n```\nconst nameRef \u003d useRef(null);\nuseEffect(() \u003d\u003e {\n  nameRef.current.focus();\n}, []);\n...\n// On the name field, add\n... ref\u003d{nameRef} ...\n```",
+      "revId": "9d1ee376dc89ccbb526e530e23ffb35dc998260f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
