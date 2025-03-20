@@ -55,14 +55,14 @@ export function CollapsibleList({
   return (
     <>
       <TableRow>
-        <TableCell>
+        <TableCell
+          onClick={() => {
+            setExpanded(!expanded);
+          }}
+          style={{ cursor: 'pointer' }}
+        >
           <Typography variant="h6">{title}</Typography>
-          <IconButton
-            sx={{ pb: 0, pt: 0 }}
-            onClick={() => {
-              setExpanded(!expanded);
-            }}
-          >
+          <IconButton sx={{ pb: 0, pt: 0 }}>
             {expanded ? <ExpandLessIcon /> : <ExpandMoreIcon />}
           </IconButton>
         </TableCell>
