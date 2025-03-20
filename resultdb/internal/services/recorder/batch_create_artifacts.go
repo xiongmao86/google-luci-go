@@ -15,9 +15,12 @@
 package recorder
 
 import (
+	"bytes"
+	"compress/gzip"
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"fmt"
 	"mime"
 	"time"
 
@@ -35,6 +38,7 @@ import (
 	"go.chromium.org/luci/server/auth/realms"
 	"go.chromium.org/luci/server/span"
 
+	"go.chromium.org/luci/resultdb/internal/artifactcontent"
 	"go.chromium.org/luci/resultdb/internal/artifacts"
 	"go.chromium.org/luci/resultdb/internal/config"
 	"go.chromium.org/luci/resultdb/internal/gsutil"
@@ -447,6 +451,7 @@ func (s *recorderServer) BatchCreateArtifacts(ctx context.Context, in *pb.BatchC
 	if err := createArtifactStates(ctx, realm, invID, artsToCreate); err != nil {
 		return nil, err
 	}
+	writeSizeMetrics(ctx, arts, invID)
 
 	// Return all the artifacts to indicate that they were created.
 	ret := &pb.BatchCreateArtifactsResponse{Artifacts: make([]*pb.Artifact, len(arts))}
@@ -459,4 +464,46 @@ func (s *recorderServer) BatchCreateArtifacts(ctx context.Context, in *pb.BatchC
 		}
 	}
 	return ret, nil
+}
+
+func writeSizeMetrics(ctx context.Context, arts []*artifactCreationRequest, invID invocations.ID) {
+	for _, art := range arts {
+		writeSizeMetric(ctx, art.size, art.contentType)
+		compressedSize, err := compressedArtifactSize(art)
+		if err != nil {
+			// non-critical error, just log.
+			logging.Errorf(ctx, "compress artifact content %s", art.name(invID))
+		}
+		artifactcontent.ArtifactCompressionRatio.Set(ctx, float64(compressedSize)/float64(art.size), art.contentType)
+	}
+}
+
+func writeSizeMetric(ctx context.Context, size int64, contentType string) {
+	sizeBucket := artifactcontent.SizeBucket(size)
+	artifactcontent.ArtifactSizeCounter.Add(ctx, size, sizeBucket, contentType)
+}
+
+func compressedArtifactSize(art *artifactCreationRequest) (int64, error) {
+	compressed, err := compressGzip(art.data)
+	if err != nil {
+		return 0, err
+	}
+	return int64(len(compressed)), nil
+}
+
+// compressGzip compresses a byte slice using gzip.
+func compressGzip(data []byte) ([]byte, error) {
+	var buf bytes.Buffer
+	zw := gzip.NewWriter(&buf)
+
+	_, err := zw.Write(data)
+	if err != nil {
+		zw.Close()
+		return nil, fmt.Errorf("failed to write to gzip writer: %w", err)
+	}
+
+	if err := zw.Close(); err != nil {
+		return nil, fmt.Errorf("failed to close gzip writer: %w", err)
+	}
+	return buf.Bytes(), nil
 }

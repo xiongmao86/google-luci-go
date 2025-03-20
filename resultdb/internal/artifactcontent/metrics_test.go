@@ -24,9 +24,9 @@ import (
 
 func TestMetrics(t *testing.T) {
 	ftt.Run("sizeBucket", t, func(t *ftt.Test) {
-		assert.Loosely(t, sizeBucket(-1), should.Equal(firstBucket))
-		assert.Loosely(t, sizeBucket(0), should.Equal(firstBucket))
-		assert.Loosely(t, sizeBucket(1000), should.BeLessThan(sizeBucket(1000*1000)))
-		assert.Loosely(t, sizeBucket(0x7FFFFFFFFFFFFFFF), should.BeGreaterThan(0))
+		assert.Loosely(t, SizeBucket(-1), should.Equal(firstBucket))
+		assert.Loosely(t, SizeBucket(0), should.Equal(firstBucket))
+		assert.Loosely(t, SizeBucket(1000), should.BeLessThan(SizeBucket(1000*1000)))
+		assert.Loosely(t, SizeBucket(0x7FFFFFFFFFFFFFFF), should.BeGreaterThan(0))
 	})
 }
