@@ -334,7 +334,9 @@ export function GroupForm({ name, refetchList }: GroupFormProps) {
                         id="descriptionTextfield"
                         data-testid="description-textfield"
                         error={descriptionErrorMessage !== ''}
-                        helperText={descriptionErrorMessage}
+                        helperText={
+                          descriptionErrorMessage.substring(0, 250) + '...'
+                        }
                         onBlur={validateDescription}
                       ></TextField>
                     ) : (
@@ -383,7 +385,9 @@ export function GroupForm({ name, refetchList }: GroupFormProps) {
                         id="ownersTextfield"
                         data-testid="owners-textfield"
                         error={ownersErrorMessage !== ''}
-                        helperText={ownersErrorMessage}
+                        helperText={
+                          ownersErrorMessage.substring(0, 250) + '...'
+                        }
                         onBlur={validateOwners}
                         placeholder="administrators"
                       ></TextField>
