@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1e9c555_6b889557",
+        "filename": "milo/ui/src/authdb/components/group_form.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-20T04:43:09Z",
+      "side": 1,
+      "message": "`// Reset all fields to saved values, otherwise ...` - not just groups form list.",
+      "revId": "7a30617f519fdbb0eda2bb3d8d9578ba4cc31678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
