@@ -184,6 +184,55 @@ func TestEntryOnDisk(t *testing.T) {
 		assert.That(t, err, should.ErrLike(
 			`main.star is not declared as a pkg.entrypoint(...) in PACKAGE.star and thus cannot be executed. Available entrypoints: [another1.star another2.star]`))
 	})
+
+	t.Run("Local dependency outside of the repo root", func(t *testing.T) {
+		tmp := prepDisk(t, map[string]string{
+			"a/.git/config": `# Denotes repo root`,
+			"a/pkg/PACKAGE.star": `
+				pkg.declare(name = "@some/pkg", lucicfg = "1.2.3")
+				pkg.depend(
+					name = "@local",
+					source = pkg.source.local(
+						path = "../../b",
+					)
+				)
+				pkg.entrypoint("main.star")
+			`,
+			"a/pkg/main.star": `print("Hi")`,
+			"b/PACKAGE.star": `
+				pkg.declare(name = "@some/dep", lucicfg = "1.2.3")
+			`,
+		})
+
+		_, err := EntryOnDisk(ctx, filepath.Join(tmp, "a/pkg/main.star"), nil)
+		assert.That(t, err, should.ErrLike(
+			`bad dependency on "@local": a local dependency must point to a directory within the same repository (in particular git submodules are not allowed)`))
+	})
+
+	t.Run("Local dependency inside a git submodule", func(t *testing.T) {
+		tmp := prepDisk(t, map[string]string{
+			".git/config": `# Denotes repo root`,
+			"pkg/PACKAGE.star": `
+				pkg.declare(name = "@some/pkg", lucicfg = "1.2.3")
+				pkg.depend(
+					name = "@local",
+					source = pkg.source.local(
+						path = "../submod",
+					)
+				)
+				pkg.entrypoint("main.star")
+			`,
+			"pkg/main.star":      `print("Hi")`,
+			"submod/.git/config": `# Denotes a submodule root`,
+			"submod/PACKAGE.star": `
+				pkg.declare(name = "@some/dep", lucicfg = "1.2.3")
+			`,
+		})
+
+		_, err := EntryOnDisk(ctx, filepath.Join(tmp, "pkg/main.star"), nil)
+		assert.That(t, err, should.ErrLike(
+			`bad dependency on "@local": a local dependency must point to a directory within the same repository (in particular git submodules are not allowed)`))
+	})
 }
 
 func TestPackageOnDisk(t *testing.T) {

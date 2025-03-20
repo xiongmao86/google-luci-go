@@ -92,54 +92,48 @@ func EntryOnDisk(ctx context.Context, path string, remotes RepoManager) (*Entry,
 		return nil, errors.Annotate(err, "taking absolute path of %q", path).Err()
 	}
 
-	var def *Definition
+	statCache := unsyncStatCache()
 
 	// Find PACKAGE.star indicating the root of the package.
 	var found bool
+	var pkgScript string
 	scriptDir, main := filepath.Split(abs)
-	root, found, err := findRoot(scriptDir, PackageScript, nil)
+	pkgRoot, found, err := findRoot(scriptDir, PackageScript, statCache)
 	if err != nil {
 		return nil, errors.Annotate(err, "searching for %s", PackageScript).Err()
 	}
 	if found {
-		main, err = filepath.Rel(root, abs)
+		main, err = filepath.Rel(pkgRoot, abs)
 		if err != nil {
-			return nil, errors.Annotate(err, "getting relative path from %s to %s", root, abs).Err()
+			return nil, errors.Annotate(err, "getting relative path from %s to %s", pkgRoot, abs).Err()
 		}
-		pkgScript := filepath.Join(root, PackageScript)
-		pkgBody, err := os.ReadFile(pkgScript)
-		if err != nil {
-			return nil, errors.Annotate(err, "reading %s", PackageScript).Err()
-		}
-		def, err = LoadDefinition(ctx, pkgBody, &diskLoaderValidator{root: root})
-		if err != nil {
-			return nil, errors.Annotate(err, "loading %s", cwdRel(pkgScript)).Err()
-		}
+		pkgScript = filepath.Join(pkgRoot, PackageScript)
 	} else {
 		// Fallback to the pre-PACKAGE.star behavior where entry point scripts were
 		// assumed to be at the root of the main package.
-		root = scriptDir
+		pkgRoot = scriptDir
 	}
 
 	// Drop trailing "/" from the root path.
-	root = filepath.Clean(root)
+	pkgRoot = filepath.Clean(pkgRoot)
 
 	// Calculate path from the repo root to the package root. This is needed by
 	// some lucicfg introspection functionality (these paths end up in
-	// project.cfg).
-	repoRoot, _, err := findRoot(root, "", nil)
+	// project.cfg) and when loading local dependencies (to verify they are indeed
+	// local).
+	repoRoot, _, err := findRoot(pkgRoot, "", statCache)
 	if err != nil {
 		return nil, errors.Annotate(err, "could not determine the repository or volume root of %q", abs).Err()
 	}
-	rel, err := filepath.Rel(repoRoot, root)
+	rel, err := filepath.Rel(repoRoot, pkgRoot)
 	if err != nil {
-		return nil, errors.Annotate(err, "calculating path of %q relative to %q", root, repoRoot).Err()
+		return nil, errors.Annotate(err, "calculating path of %q relative to %q", pkgRoot, repoRoot).Err()
 	}
 	script := filepath.ToSlash(main)
 
 	// If no PACKAGE.star, return minimal package for compatibility with old code.
-	if def == nil {
-		code := interpreter.FileSystemLoader(root)
+	if pkgScript == "" {
+		code := interpreter.FileSystemLoader(pkgRoot)
 		return &Entry{
 			Main:    code,
 			Package: LegacyPackageNamePlaceholder,
@@ -147,11 +141,25 @@ func EntryOnDisk(ctx context.Context, path string, remotes RepoManager) (*Entry,
 			Script:  script,
 			Local: &Local{
 				Code:       code,
-				DiskPath:   root,
+				DiskPath:   pkgRoot,
 				Definition: legacyDefinition(),
-				Formatter:  legacyFormatter(root),
+				Formatter:  legacyFormatter(pkgRoot),
 			},
 		}, nil
+	}
+
+	// Load the package definition from PACKAGE.star.
+	pkgBody, err := os.ReadFile(pkgScript)
+	if err != nil {
+		return nil, errors.Annotate(err, "reading %s", PackageScript).Err()
+	}
+	def, err := LoadDefinition(ctx, pkgBody, &diskLoaderValidator{
+		pkgRoot:   pkgRoot,
+		repoRoot:  repoRoot,
+		statCache: statCache,
+	})
+	if err != nil {
+		return nil, errors.Annotate(err, "loading %s", cwdRel(pkgScript)).Err()
 	}
 
 	// Verify the entry point is known.
@@ -218,7 +226,7 @@ func EntryOnDisk(ctx context.Context, path string, remotes RepoManager) (*Entry,
 		})
 	}
 
-	code, err := diskPackageLoader(root, def.Resources)
+	code, err := diskPackageLoader(pkgRoot, def.Resources)
 	if err != nil {
 		return nil, err
 	}
@@ -231,9 +239,9 @@ func EntryOnDisk(ctx context.Context, path string, remotes RepoManager) (*Entry,
 		LucicfgVersionConstraints: constraints,
 		Local: &Local{
 			Code:       code,
-			DiskPath:   root,
+			DiskPath:   pkgRoot,
 			Definition: def,
-			Formatter:  legacyCompatibleFormatter(root, def.FmtRules),
+			Formatter:  legacyCompatibleFormatter(pkgRoot, def.FmtRules),
 		},
 	}, nil
 }
@@ -277,7 +285,10 @@ func PackageOnDisk(ctx context.Context, dir string) (*Local, error) {
 	pkgScript := filepath.Join(abs, PackageScript)
 	switch body, err := os.ReadFile(pkgScript); {
 	case err == nil:
-		def, err := LoadDefinition(ctx, body, &diskLoaderValidator{root: abs})
+		def, err := LoadDefinition(ctx, body, &diskLoaderValidator{
+			pkgRoot:  abs,
+			repoRoot: "", // do not attempt to validate dependencies, we don't load them
+		})
 		if err != nil {
 			return nil, errors.Annotate(err, "loading %s", cwdRel(pkgScript)).Err()
 		}
@@ -330,11 +341,13 @@ func legacyDefinition() *Definition {
 }
 
 type diskLoaderValidator struct {
-	root string
+	pkgRoot   string     // absolute path to the package root (it is under repoRoot)
+	repoRoot  string     // absolute path to the repository root or "" to skip this validation
+	statCache *statCache // dedup os.Stat calls
 }
 
 func (d *diskLoaderValidator) ValidateEntrypoint(ctx context.Context, entrypoint string) error {
-	switch info, err := os.Stat(filepath.Join(d.root, filepath.FromSlash(entrypoint))); {
+	switch info, err := os.Stat(filepath.Join(d.pkgRoot, filepath.FromSlash(entrypoint))); {
 	case err == nil:
 		if !info.Mode().IsRegular() {
 			return errors.Reason("not a regular file").Err()
@@ -345,4 +358,19 @@ func (d *diskLoaderValidator) ValidateEntrypoint(ctx context.Context, entrypoint
 	default:
 		return err
 	}
+}
+
+func (d *diskLoaderValidator) ValidateDepDecl(ctx context.Context, dep *DepDecl) error {
+	// Verify a local dependency is in the same repository as the root package
+	// (i.e. not inside a submodule or outside of the repo root).
+	if dep.LocalPath != "" && d.repoRoot != "" {
+		depAbs := filepath.Join(d.pkgRoot, filepath.FromSlash(dep.LocalPath))
+		switch depRepoRoot, _, err := findRoot(depAbs, "", d.statCache); {
+		case err != nil:
+			return errors.Annotate(err, "unexpected error checking the local dependency").Err()
+		case depRepoRoot != d.repoRoot:
+			return errors.Reason("a local dependency must point to a directory within the same repository (in particular git submodules are not allowed)").Err()
+		}
+	}
+	return nil
 }
