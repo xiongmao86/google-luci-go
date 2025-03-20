@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf9c4c4b_50147b1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-20T02:16:33Z",
+      "side": 1,
+      "message": "Unit test for a group which has some or all members redacted? Would need a new mock response I believe.",
+      "revId": "d3871836650a08e6f177e3cdab0f956ef55d4e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6fbde9c_cf1ad420",
+        "filename": "milo/ui/src/authdb/components/collapsible_list.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-20T02:16:33Z",
+      "side": 1,
+      "message": "Could make this optional?",
+      "revId": "d3871836650a08e6f177e3cdab0f956ef55d4e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
