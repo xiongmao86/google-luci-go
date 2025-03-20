@@ -16,6 +16,47 @@
       "message": "PTAL",
       "revId": "dd71be4a3be5ddc7c845bd9244651aa7f6451562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a45b5ab2_63a5a65c",
+        "filename": "swarming/server/botapi/task_update.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-20T21:36:13Z",
+      "side": 1,
+      "message": "Just saw this, I thought TaskID is required. Let me check...",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ccb9cbb0_6051de91",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/botapi/task_update.go",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "dd71be4a3be5ddc7c845bd9244651aa7f6451562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
