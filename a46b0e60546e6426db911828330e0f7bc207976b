@@ -58,6 +58,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d6f21c1_5f291b4b",
+        "filename": "lucicfg/pkg/deps.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-20T19:17:26Z",
+      "side": 1,
+      "message": "No reason. Wanted to make *DepsContext more cute by having no private stuff.",
+      "parentUuid": "02f94d38_545070d7",
+      "revId": "a46b0e60546e6426db911828330e0f7bc207976b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9e62215_07d3aa0d",
@@ -131,6 +149,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "126c55ca_9df54345",
+        "filename": "lucicfg/pkg/deps.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-20T19:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9e62215_07d3aa0d",
+      "range": {
+        "startLine": 273,
+        "startChar": 43,
+        "endLine": 273,
+        "endChar": 54
+      },
+      "revId": "a46b0e60546e6426db911828330e0f7bc207976b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "332d5459_e48bd69d",
         "filename": "lucicfg/pkg/deps.go",
         "patchSetId": 6
@@ -163,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dabca4e_127c5c1f",
+        "filename": "lucicfg/pkg/deps.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-20T19:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1d96576_870821dd",
+      "revId": "a46b0e60546e6426db911828330e0f7bc207976b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68503928_5235cc5e",
@@ -176,6 +236,24 @@
       "writtenOn": "2025-03-20T00:56:35Z",
       "side": 1,
       "message": "nit: you could accumulate strVers and seenRepoKeys in the same loop, then error out if len(seenRepoKeys) \u003e 1. If you do this, you can also just assign repoKey to the first value you see instead of collecting into a slice. Directly iterating seenRepoKeys should be sufficient for the error report as well.",
+      "revId": "a46b0e60546e6426db911828330e0f7bc207976b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ec3aa7_b07121ed",
+        "filename": "lucicfg/pkg/deps.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-20T19:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68503928_5235cc5e",
       "revId": "a46b0e60546e6426db911828330e0f7bc207976b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
