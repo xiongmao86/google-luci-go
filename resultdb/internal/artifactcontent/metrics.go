@@ -49,6 +49,31 @@ var (
 		field.Int("size_bucket"),
 		field.String("op"), // "upload" or "download".
 	)
+
+	// ArtifactSize tracks the size of artifacts.
+	// ArtifactSize = metric.NewCumulativeDistribution(
+	// 	"resultdb/artifact/size",
+	// 	"Size of artifact uploads to ResultDB",
+	// 	&types.MetricMetadata{Units: types.Bytes},
+	// 	distribution.DefaultBucketer,
+	// 	field.Int("content_type"),
+	// )
+
+	ArtifactSizeCounter = metric.NewCounter(
+		"resultdb/artifact/size",
+		"Size of artifact uploads to ResultDB",
+		&types.MetricMetadata{Units: types.Bytes},
+		field.Int("size_bucket"),
+		field.String("content_type"),
+	)
+
+	ArtifactCompressedRatio = metric.NewFloat(
+		"resultdb/artifact/compress_ratio",
+		"Compress ratio of artifact uploads to ResultDB",
+		&types.MetricMetadata{Units: types.Bytes},
+		field.Int("size_bucket"), // Size bucket of the compressed size.
+		field.String("content_type"),
+	)
 )
 
 // NewMetricsWriter creates a MetricsWriter to be used after the transfer is
@@ -105,7 +130,7 @@ func (w *statusTrackingWriter) WriteHeader(status int) {
 // I.e. the smallest power of 4 that is greater or equal to the given size,
 // starting at firstBucket.
 // E.g. 1024, 4096, 16Ki, 64Ki, 256Ki, 1Mi, ...
-func sizeBucket(s int64) (b int64) {
+func SizeBucket(s int64) (b int64) {
 	b = firstBucket
 	// Shift b left 2 bits at a time, until it's greater than or equal to s, or
 	// until shifting it further would cause an overflow.
