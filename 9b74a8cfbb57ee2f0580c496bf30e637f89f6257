@@ -16,6 +16,24 @@
       "message": "Do you want it on the cell or the whole row?",
       "revId": "9b74a8cfbb57ee2f0580c496bf30e637f89f6257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e2f97c_484f3521",
+        "filename": "milo/ui/src/authdb/components/collapsible_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-03-20T04:27:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01b85f99_5984e21d",
+      "revId": "9b74a8cfbb57ee2f0580c496bf30e637f89f6257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
