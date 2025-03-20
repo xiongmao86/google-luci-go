@@ -49,6 +49,22 @@ var (
 		field.Int("size_bucket"),
 		field.String("op"), // "upload" or "download".
 	)
+
+	ArtifactSizeCounter = metric.NewCounter(
+		"resultdb/artifact/size",
+		"Size of artifact uploads to ResultDB",
+		&types.MetricMetadata{Units: types.Bytes},
+		field.Int("size_bucket"),
+		field.String("content_type"),
+	)
+
+	ArtifactCompressionRatio = metric.NewFloat(
+		"resultdb/artifact/compression_ratio",
+		"Compression ratio of artifact uploads to ResultDB, excluding artifacts uploaded with the streaming API",
+		nil,
+		field.Int("size_bucket"), // Size bucket of the uncompressed size.
+		field.String("content_type"),
+	)
 )
 
 // NewMetricsWriter creates a MetricsWriter to be used after the transfer is
@@ -85,7 +101,7 @@ func (mw *MetricsWriter) Download(ctx context.Context, size int64) {
 
 func (mw *MetricsWriter) writeRequestMetrics(ctx context.Context, size int64, op string) {
 	duration := clock.Since(ctx, mw.startTime)
-	sizeB := sizeBucket(size)
+	sizeB := SizeBucket(size)
 	artifactTransferDurations.Add(ctx, duration.Seconds()*1000, sizeB, op)
 	artifactTransferStatus.Add(ctx, 1, mw.statusTracker.status, sizeB, op)
 }
@@ -105,7 +121,7 @@ func (w *statusTrackingWriter) WriteHeader(status int) {
 // I.e. the smallest power of 4 that is greater or equal to the given size,
 // starting at firstBucket.
 // E.g. 1024, 4096, 16Ki, 64Ki, 256Ki, 1Mi, ...
-func sizeBucket(s int64) (b int64) {
+func SizeBucket(s int64) (b int64) {
 	b = firstBucket
 	// Shift b left 2 bits at a time, until it's greater than or equal to s, or
 	// until shifting it further would cause an overflow.

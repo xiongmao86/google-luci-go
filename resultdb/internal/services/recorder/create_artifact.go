@@ -83,6 +83,7 @@ func (h *artifactCreationHandler) Handle(c *router.Context) {
 	ac := &artifactCreator{artifactCreationHandler: h}
 	mw := artifactcontent.NewMetricsWriter(c)
 	defer func() {
+		writeSizeMetric(c.Request.Context(), ac.size, ac.contentType)
 		mw.Upload(c.Request.Context(), ac.size)
 	}()
 
