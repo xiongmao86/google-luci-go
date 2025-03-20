@@ -1,0 +1,66 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13657db2_246a6fd2",
+        "filename": "resultdb/sink/sink_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-20T06:26:31Z",
+      "side": 1,
+      "message": "This method is moved from another file",
+      "revId": "f8a87cd252c77d2fd80f3e2a5b799415877ce9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d608437d_8bbbd44c",
+        "filename": "resultdb/sink/sink_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-20T06:26:31Z",
+      "side": 1,
+      "message": "This method is moved from another file",
+      "fixSuggestions": [
+        {
+          "fixId": "be7cc8e4_19ff7d92",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/sink/sink_server.go",
+              "range": {
+                "startLine": 295,
+                "startChar": 0,
+                "endLine": 295,
+                "endChar": 0
+              },
+              "replacement": "// prepareRDBTestResult prepares a ResultDB TestResult from a sinkpb.TestResult.\n"
+            },
+            {
+              "path": "resultdb/sink/sink_server.go",
+              "range": {
+                "startLine": 421,
+                "startChar": 0,
+                "endLine": 421,
+                "endChar": 0
+              },
+              "replacement": "// prepareRDBTestMetadata prepares a ResultDB TestMetadata from a sinkpb.TestMetadata.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f8a87cd252c77d2fd80f3e2a5b799415877ce9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
