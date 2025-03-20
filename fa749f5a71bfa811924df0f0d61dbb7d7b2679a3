@@ -54,6 +54,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "545ec1ba_4555386d",
+        "filename": "lucicfg/pkg/mvs/graph.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-20T00:11:59Z",
+      "side": 1,
+      "message": "Mostly to decouple this package from the rest of the implementation. The version is actually `(host, repo, ref, version)` tuple (and I also anticipate it will have even more structure when we implement the lockfile to track version derived from the git submodule state or something). Didn\u0027t want to put this all into relatively straightforward graph package.",
+      "parentUuid": "aba4dcbf_9afb7ad8",
+      "revId": "fa749f5a71bfa811924df0f0d61dbb7d7b2679a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ae85c797_ab690d2e",
         "filename": "lucicfg/pkg/mvs/graph.go",
         "patchSetId": 3
