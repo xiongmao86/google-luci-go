@@ -91,11 +91,13 @@ export function GroupLookup({ name }: GroupLookupProps) {
               items={getGroupNames(directIncluders)}
               renderAsGroupLinks={true}
               title="Directly included by"
+              numRedacted={0}
             />
             <CollapsibleList
               items={getGroupNames(indirectIncluders)}
               renderAsGroupLinks={true}
               title="Indirectly included by"
+              numRedacted={0}
             />
           </TableBody>
         </Table>

@@ -27,6 +27,7 @@ interface CollapsibleListProps {
   // Determines whether to use GroupLink or not.
   renderAsGroupLinks: boolean;
   title: string;
+  numRedacted: number;
 }
 
 const expansionThreshold = 10;
@@ -35,6 +36,7 @@ export function CollapsibleList({
   items,
   renderAsGroupLinks,
   title,
+  numRedacted,
 }: CollapsibleListProps) {
   const [expanded, setExpanded] = useState<boolean>(false);
   const expandable = items.length > expansionThreshold;
@@ -79,6 +81,17 @@ export function CollapsibleList({
           <TableRow>
             <TableCell sx={{ pt: 0, pb: '16px' }}>
               <ul>
+                {numRedacted > 0 && (
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      fontStyle: 'italic',
+                      color: 'grey',
+                    }}
+                  >
+                    {numRedacted.toString()} members redacted.
+                  </Typography>
+                )}
                 {items.map((item) => {
                   return (
                     <li key={item}>

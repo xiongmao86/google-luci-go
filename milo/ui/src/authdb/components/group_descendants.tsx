@@ -78,16 +78,19 @@ export function GroupDescendants({ name }: GroupDescendantsProps) {
               items={members}
               renderAsGroupLinks={false}
               title="Members"
+              numRedacted={response?.numRedacted}
             />
             <CollapsibleList
               items={globs}
               renderAsGroupLinks={false}
               title="Globs"
+              numRedacted={0}
             />
             <CollapsibleList
               items={nested}
               renderAsGroupLinks={true}
               title="Nested Groups"
+              numRedacted={0}
             />
           </TableBody>
         </Table>
