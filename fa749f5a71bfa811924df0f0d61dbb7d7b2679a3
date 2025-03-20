@@ -16,6 +16,63 @@
       "message": "PTAL. Expect there will be more stuff here in the future. This is what\u0027s needed for the basic version of the algorithm.",
       "revId": "fa749f5a71bfa811924df0f0d61dbb7d7b2679a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "042b859e_489872f7",
+        "filename": "lucicfg/pkg/mvs/graph.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-20T00:03:52Z",
+      "side": 1,
+      "message": "sidenote: it\u0027s slightly annoying that `string` doesn\u0027t implement fmt.Stringer...",
+      "revId": "fa749f5a71bfa811924df0f0d61dbb7d7b2679a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba4dcbf_9afb7ad8",
+        "filename": "lucicfg/pkg/mvs/graph.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-20T00:03:52Z",
+      "side": 1,
+      "message": "I assume I\u0027ll see why Package has to be generic on Version later, but it may be worth a comment here.",
+      "revId": "fa749f5a71bfa811924df0f0d61dbb7d7b2679a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae85c797_ab690d2e",
+        "filename": "lucicfg/pkg/mvs/graph.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-20T00:03:52Z",
+      "side": 1,
+      "message": "why is `stack, cur :\u003d slices.Pop(stack)` not a thing 😞\n\n\"why yes, I do like writing `stack` 5 TIMES on the same line for a simple operation\"...",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 56
+      },
+      "revId": "fa749f5a71bfa811924df0f0d61dbb7d7b2679a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
