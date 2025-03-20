@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e95460d_8e224479",
+        "filename": "lucicfg/pkg/repo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-20T00:27:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6d20fae_14f9db61",
+      "range": {
+        "startLine": 35,
+        "startChar": 57,
+        "endLine": 35,
+        "endChar": 61
+      },
+      "revId": "f8664ecff6ab8a8be4d2438fa0dcf3091341b228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44590c9a_125e6508",
@@ -83,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "629b4284_f64f541f",
+        "filename": "lucicfg/pkg/repo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-20T00:27:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44590c9a_125e6508",
+      "range": {
+        "startLine": 37,
+        "startChar": 32,
+        "endLine": 37,
+        "endChar": 42
+      },
+      "revId": "f8664ecff6ab8a8be4d2438fa0dcf3091341b228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e39bd85_02b0ba72",
@@ -120,6 +168,30 @@
           ]
         }
       ],
+      "revId": "f8664ecff6ab8a8be4d2438fa0dcf3091341b228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fcfaf76_138c7f81",
+        "filename": "lucicfg/pkg/repo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-20T00:27:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e39bd85_02b0ba72",
+      "range": {
+        "startLine": 51,
+        "startChar": 43,
+        "endLine": 51,
+        "endChar": 55
+      },
       "revId": "f8664ecff6ab8a8be4d2438fa0dcf3091341b228",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -167,6 +239,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8c27fe3e_268096ac",
+        "filename": "lucicfg/pkg/repo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-20T00:27:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bba6ba2_9e168f88",
+      "range": {
+        "startLine": 52,
+        "startChar": 16,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "f8664ecff6ab8a8be4d2438fa0dcf3091341b228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4e9637c5_c3245363",
         "filename": "lucicfg/pkg/repo.go",
         "patchSetId": 3
@@ -201,6 +297,24 @@
       "writtenOn": "2025-03-20T00:19:14Z",
       "side": 1,
       "message": "does this need to be in `pkg` or should it be just in the test files?",
+      "revId": "f8664ecff6ab8a8be4d2438fa0dcf3091341b228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edc1617c_bcfd12e0",
+        "filename": "lucicfg/pkg/repo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-20T00:27:58Z",
+      "side": 1,
+      "message": "it will be imported by starlark_pkg_test.go which is outside of pkg/",
+      "parentUuid": "1d54d214_3724a954",
       "revId": "f8664ecff6ab8a8be4d2438fa0dcf3091341b228",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
