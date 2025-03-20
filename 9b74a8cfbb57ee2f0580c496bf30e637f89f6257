@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01b85f99_5984e21d",
+        "filename": "milo/ui/src/authdb/components/collapsible_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-20T04:22:15Z",
+      "side": 1,
+      "message": "Do you want it on the cell or the whole row?",
+      "revId": "9b74a8cfbb57ee2f0580c496bf30e637f89f6257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
