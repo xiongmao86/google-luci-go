@@ -128,6 +128,10 @@ export function GroupForm({ name, refetchList }: GroupFormProps) {
     onError: () => {
       setErrorMessage('Error editing group');
       setIsUpdating(false);
+      // Reset all groups form list to saved values, otherwise an invalid value will be showing.
+      membersRef.current?.resetToSavedValues();
+      globsRef.current?.resetToSavedValues();
+      subgroupsRef.current?.resetToSavedValues();
     },
   });
 
