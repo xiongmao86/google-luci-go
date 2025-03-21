@@ -16,6 +16,24 @@
       "message": "Any client currently set `TestIDPrefix` to empty? I think the code treat the scenario when TestIDPrefix, ModuleName and ModuleScheme are all empty as using legacy test id without prefix. Can you document that as well?",
       "revId": "87d315d79465c8b74647c13db525fa338c2026fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "404dda0e_64e25c2d",
+        "filename": "resultdb/sink/sink.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-21T06:58:52Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "cff1a575_d676ab68",
+      "revId": "87d315d79465c8b74647c13db525fa338c2026fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
