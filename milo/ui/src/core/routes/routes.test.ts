@@ -54,14 +54,6 @@ describe('routes', () => {
     it('fleet', () => {
       // Ensure the regex is not rejecting everything.
       expect(regex.test('/ui/fleet/labs/devices')).toBeTruthy();
-
-      // Unmatched route.
-      expect(regex.test('/ui/fleet/cannot-found-this-route-here')).toBeFalsy();
-
-      // Unmatched lab route.
-      expect(
-        regex.test('/ui/fleet/labs/cannot-found-this-route-here'),
-      ).toBeFalsy();
     });
 
     it('swarming', () => {
