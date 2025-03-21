@@ -34,7 +34,7 @@ import (
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
-func TestSchemas(t *testing.T) {
+func TestGetSchema(t *testing.T) {
 	ftt.Run("With a schemas server", t, func(t *ftt.Test) {
 		// For user identification.
 		ctx := authtest.MockAuthConfig(context.Background())
@@ -63,15 +63,15 @@ func TestSchemas(t *testing.T) {
 					HumanReadableName: "JUnit",
 					Coarse: &configpb.Scheme_Level{
 						HumanReadableName: "Package",
-						ValidationRegexp:  "PackageRe.*",
+						ValidationRegexp:  "^PackageRe.*$",
 					},
 					Fine: &configpb.Scheme_Level{
 						HumanReadableName: "Class",
-						ValidationRegexp:  "ClassRe.*",
+						ValidationRegexp:  "^ClassRe.*$",
 					},
 					Case: &configpb.Scheme_Level{
 						HumanReadableName: "Method",
-						ValidationRegexp:  "MethodRe.*",
+						ValidationRegexp:  "^MethodRe.*$",
 					},
 				},
 			},
@@ -80,13 +80,14 @@ func TestSchemas(t *testing.T) {
 		assert.NoErr(t, err)
 
 		request := &pb.GetSchemaRequest{
-			Name: "schemas/global",
+			Name: "schema",
 		}
 
 		expectedResponse := &pb.Schema{
-			Name: "schemas/global",
+			Name: "schema",
 			Schemes: map[string]*pb.Scheme{
 				"legacy": {
+					Name:              "schema/schemes/legacy",
 					Id:                "legacy",
 					HumanReadableName: "Legacy test results",
 					Case: &pb.Scheme_Level{
@@ -94,6 +95,7 @@ func TestSchemas(t *testing.T) {
 					},
 				},
 				"gtest": {
+					Name:              "schema/schemes/gtest",
 					Id:                "gtest",
 					HumanReadableName: "GTest",
 					Fine: &pb.Scheme_Level{
@@ -104,19 +106,20 @@ func TestSchemas(t *testing.T) {
 					},
 				},
 				"junit": {
+					Name:              "schema/schemes/junit",
 					Id:                "junit",
 					HumanReadableName: "JUnit",
 					Coarse: &pb.Scheme_Level{
 						HumanReadableName: "Package",
-						ValidationRegexp:  "PackageRe.*",
+						ValidationRegexp:  "^PackageRe.*$",
 					},
 					Fine: &pb.Scheme_Level{
 						HumanReadableName: "Class",
-						ValidationRegexp:  "ClassRe.*",
+						ValidationRegexp:  "^ClassRe.*$",
 					},
 					Case: &pb.Scheme_Level{
 						HumanReadableName: "Method",
-						ValidationRegexp:  "MethodRe.*",
+						ValidationRegexp:  "^MethodRe.*$",
 					},
 				},
 			},
@@ -124,39 +127,37 @@ func TestSchemas(t *testing.T) {
 
 		server := NewSchemasServer()
 
-		t.Run("Get", func(t *ftt.Test) {
-			t.Run("Baseline", func(t *ftt.Test) {
-				response, err := server.Get(ctx, request)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, response, should.Match(expectedResponse))
-			})
-			t.Run("Invalid request", func(t *ftt.Test) {
-				t.Run("Name", func(t *ftt.Test) {
-					t.Run("Empty", func(t *ftt.Test) {
-						request.Name = ""
-						_, err := server.Get(ctx, request)
-						assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
-						assert.Loosely(t, err, should.ErrLike("name: unspecified"))
-					})
-					t.Run("Invalid", func(t *ftt.Test) {
-						request.Name = "blah"
-						_, err := server.Get(ctx, request)
-						assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
-						assert.Loosely(t, err, should.ErrLike(`name: invalid; "schemas/global" is currently the only valid schema resource name`))
-					})
+		t.Run("Exists", func(t *ftt.Test) {
+			response, err := server.Get(ctx, request)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, response, should.Match(expectedResponse))
+		})
+		t.Run("Invalid request", func(t *ftt.Test) {
+			t.Run("Name", func(t *ftt.Test) {
+				t.Run("Empty", func(t *ftt.Test) {
+					request.Name = ""
+					_, err := server.Get(ctx, request)
+					assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+					assert.Loosely(t, err, should.ErrLike("name: unspecified"))
+				})
+				t.Run("Invalid", func(t *ftt.Test) {
+					request.Name = "blah"
+					_, err := server.Get(ctx, request)
+					assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+					assert.Loosely(t, err, should.ErrLike(`name: invalid; "schema" is currently the only valid schema resource name`))
 				})
 			})
-			t.Run("No project config", func(t *ftt.Test) {
-				err := config.SetServiceConfigForTesting(ctx, &configpb.Config{})
-				assert.NoErr(t, err)
+		})
+		t.Run("No project config", func(t *ftt.Test) {
+			err := config.SetServiceConfigForTesting(ctx, &configpb.Config{})
+			assert.NoErr(t, err)
 
-				delete(expectedResponse.Schemes, "gtest")
-				delete(expectedResponse.Schemes, "junit")
+			delete(expectedResponse.Schemes, "gtest")
+			delete(expectedResponse.Schemes, "junit")
 
-				response, err := server.Get(ctx, request)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, response, should.Match(expectedResponse))
-			})
+			response, err := server.Get(ctx, request)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, response, should.Match(expectedResponse))
 		})
 	})
 }
