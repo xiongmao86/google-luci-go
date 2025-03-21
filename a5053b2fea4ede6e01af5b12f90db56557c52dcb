@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ac9f4e2_290b80f0",
+        "filename": "resultdb/sink/validation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-03-21T06:56:37Z",
+      "side": 1,
+      "message": "it can be simplified to `if msg.TestId \u003d\u003d \"\"` (without `msg.TestIdStructured !\u003d nil` )?",
+      "revId": "a5053b2fea4ede6e01af5b12f90db56557c52dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
