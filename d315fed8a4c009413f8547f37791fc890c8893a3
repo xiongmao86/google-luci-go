@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40fd6086_f1def921",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-21T12:39:31Z",
+      "side": 1,
+      "message": "I\u0027m working on making filter component generic, so then we could do it in another CL",
+      "parentUuid": "a8faefba_9b3cb3e8",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 49
+      },
+      "revId": "d315fed8a4c009413f8547f37791fc890c8893a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74881798_dd4e6073",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-14T13:12:27Z",
       "side": 1,
       "message": "it looks very similar to MultiselectFilter, would it be possible to extract a shared component that MultiselectFilter and this filter would extend?\nI would imagine the layout itself (TwoPanedMenu or something like that), in which we could override the secondary menu content? Because it seems for now the primary menu will be the same - list of categories + search\n\nAlso I think it would be best to do it ASAP because there are still bugs related to filters, especially positioning etc, so it would be great if we didn\u0027t have to fix these bugs separately",
+      "range": {
+        "startLine": 30,
+        "startChar": 16,
+        "endLine": 30,
+        "endChar": 22
+      },
+      "revId": "d315fed8a4c009413f8547f37791fc890c8893a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e73f0898_941652f7",
+        "filename": "milo/ui/src/fleet/components/filters/filter.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-21T12:39:31Z",
+      "side": 1,
+      "message": "since I\u0027m working on that, we can merge this CL without this part",
+      "parentUuid": "74881798_dd4e6073",
       "range": {
         "startLine": 30,
         "startChar": 16,
