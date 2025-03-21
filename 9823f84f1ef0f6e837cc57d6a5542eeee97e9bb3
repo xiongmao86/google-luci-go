@@ -16,6 +16,121 @@
       "message": "OMG I love the sad bass.",
       "revId": "9823f84f1ef0f6e837cc57d6a5542eeee97e9bb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6247b916_275487e7",
+        "filename": "milo/ui/src/core/routes/routes.test.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-03-21T18:53:08Z",
+      "side": 1,
+      "message": "Q1. could you explain what\u0027s the reason for the fleet pages to be exempted from this rule? So, I imagine that the unhandled routes under /ui/fleet/* may be served by potentially outdated 404 pages. For example, even if you add a new URL under fleet, it would still appear as 404 until the cache is cleared out.\n\nQ2. can you also update this inline comment for the reason of treating fleet pages differently?",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ee097d5e_c5e24654",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/core/routes/routes.test.ts",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "  // In particular, we should never define a catch all route in `routes` (we can\n  // still use catch all routes when defining a router, just don\u0027t include them in\n  // the `routes` variable).\n"
+            },
+            {
+              "path": "milo/ui/src/core/routes/routes.test.ts",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "    // Fleet routes are not tested here because they are not served by the\n    // `routes` variable. They are served by the `fleet` router.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9823f84f1ef0f6e837cc57d6a5542eeee97e9bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c8e3d49_43b2cff6",
+        "filename": "milo/ui/src/fleet/pages/not_found_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-03-21T18:53:08Z",
+      "side": 1,
+      "message": "nit; I\u0027m just curious why this is `4 0 4` instead of `404`. Arguably, `404` is more codesearch friendly",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "9823f84f1ef0f6e837cc57d6a5542eeee97e9bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c89be79d_0a9183ad",
+        "filename": "milo/ui/src/fleet/routes.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-03-21T18:53:08Z",
+      "side": 1,
+      "message": "I think it\u0027d be good to copy \u0026 paste the deescription from the unit test to somewhere in this file, if it\u0027s a key implementation decision in UI. Also, adding an inline-comment to this section to explain why this is exempted from it.\n\n```\n\n  // Undefined routes should always be tested false. We rely on this to ensure\n  // unhandled routes are not served by the potentially outdated cache layer,\n  // so newly added routes can work correctly even when the cache is not\n  // refreshed yet.\n```",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "975a3303_685ea0b3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/routes.ts",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "      // Undefined routes should always be tested for, as they can be caused by\n      // typos or other errors.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9823f84f1ef0f6e837cc57d6a5542eeee97e9bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
