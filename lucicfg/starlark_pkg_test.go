@@ -79,7 +79,7 @@ func runPkgTest(t *testing.T, dir string) bool {
 	}
 
 	var state *State
-	entry, err := pkg.EntryOnDisk(ctx, main, repoMgr)
+	entry, err := pkg.EntryOnDisk(ctx, main, repoMgr, nil)
 
 	// Verify formatter is initialized..
 	if err == nil && entry.Local.Formatter != nil {
