@@ -57,6 +57,30 @@
       ],
       "revId": "dd71be4a3be5ddc7c845bd9244651aa7f6451562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2409df21_13cae985",
+        "filename": "swarming/server/botapi/task_update.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-21T21:23:04Z",
+      "side": 1,
+      "message": "So the \"TaskID\" is optional as route parameter but should be required in TaskUpdateRequest. From what I can tell we always use the TaskID from the request, so remove this comment.",
+      "parentUuid": "a45b5ab2_63a5a65c",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 11
+      },
+      "revId": "dd71be4a3be5ddc7c845bd9244651aa7f6451562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
