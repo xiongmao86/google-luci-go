@@ -32,6 +32,7 @@ import (
 	"go.chromium.org/luci/server/auth"
 
 	configpb "go.chromium.org/luci/swarming/proto/config"
+	internalspb "go.chromium.org/luci/swarming/proto/internals"
 	"go.chromium.org/luci/swarming/server/botsession"
 	"go.chromium.org/luci/swarming/server/botsrv"
 	"go.chromium.org/luci/swarming/server/botstate"
@@ -366,7 +367,7 @@ func (srv *BotAPIServer) Claim(ctx context.Context, body *ClaimRequest, r *botsr
 			if bot == nil {
 				return false, errors.Reason("unexpectedly missing BotInfo entity").Err()
 			}
-			outcome, err = srv.claimTxn(ctx, claimOp, &tasks.BotDetails{
+			outcome, err = srv.taskWriteOp.ClaimTxn(ctx, claimOp, &tasks.BotDetails{
 				Dimensions:       r.Dimensions.ToMap(),
 				Version:          bot.Version,
 				LogsCloudProject: r.Session.BotConfig.LogsCloudProject,
@@ -388,7 +389,7 @@ func (srv *BotAPIServer) Claim(ctx context.Context, body *ClaimRequest, r *botsr
 	if err := srv.submitUpdate(ctx, update); err != nil {
 		return nil, status.Errorf(codes.Internal, "failed to claim the task: %s", err)
 	}
-	srv.finishClaimOp(ctx, claimOp, outcome)
+	srv.taskWriteOp.FinishClaimOp(ctx, claimOp, outcome)
 
 	if outcome.Unavailable != "" {
 		return srv.claimSkipped(ctx, ttr, outcome.Unavailable)
@@ -523,10 +524,7 @@ func (srv *BotAPIServer) claimTask(ctx context.Context, d *claimDetails, r *bots
 	// by a malicious bot that was removed from config. Otherwise it can keep
 	// running tasks back-to-back forever, continuously bumping config expiry.
 	maxRuntimeSec := props.ExecutionTimeoutSecs + props.GracePeriodSecs + 300
-	r.Session.BotConfig.Expiry = timestamppb.New(clock.Now(ctx).Add(time.Second * time.Duration(maxRuntimeSec)))
-	r.Session.DebugInfo = botsession.DebugInfo(ctx, srv.version)
-	r.Session.Expiry = timestamppb.New(clock.Now(ctx).Add(botsession.Expiry))
-	session, err := botsession.Marshal(r.Session, srv.hmacSecret)
+	session, err := srv.refreshBotSession(ctx, r.Session, maxRuntimeSec)
 	if err != nil {
 		return nil, status.Errorf(codes.Internal, "fail to marshal session proto: %s", err)
 	}
@@ -607,4 +605,19 @@ func valueOrNone(val string) string {
 		return val
 	}
 	return "none"
+}
+
+// refreshBotSession bumps the token expiration time, optionally also updating
+// the config expiration.
+func (srv *BotAPIServer) refreshBotSession(ctx context.Context, session *internalspb.Session, maxRuntimeSec int64) ([]byte, error) {
+	if maxRuntimeSec != 0 {
+		session.BotConfig.Expiry = timestamppb.New(clock.Now(ctx).Add(time.Second * time.Duration(maxRuntimeSec)))
+	}
+	session.DebugInfo = botsession.DebugInfo(ctx, srv.version)
+	session.Expiry = timestamppb.New(clock.Now(ctx).Add(botsession.Expiry))
+	newSession, err := botsession.Marshal(session, srv.hmacSecret)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "fail to marshal session proto: %s", err)
+	}
+	return newSession, nil
 }
