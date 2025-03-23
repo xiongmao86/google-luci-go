@@ -16,6 +16,7 @@ package interpreter
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"testing"
 
@@ -566,5 +567,68 @@ Error: invalid call of non-function (NoneType)`))
 			},
 		})
 		assert.Loosely(t, err, should.ErrLike("cannot exec //mod.star: boooo"))
+	})
+
+	ftt.Run("CheckVisible: pass", t, func(t *ftt.Test) {
+		var checks []string
+		_, _, err := runIntr(intrParams{
+			stdlib: map[string]string{
+				"lib.star": `loaded_sym = True`,
+			},
+			scripts: map[string]string{
+				"main.star": `
+					load("loaded.star", _loaded_sym1="loaded_sym")
+					exec("execed.star")
+					load("@stdlib//lib.star", _loaded_sym2="loaded_sym")
+				`,
+				"loaded.star": `loaded_sym = True`,
+				"execed.star": `
+					load("loaded.star", _loaded_sym1="loaded_sym")
+					load("@stdlib//lib.star", _loaded_sym2="loaded_sym")
+				`,
+			},
+			checkVisible: func(_ *starlark.Thread, loader, loaded ModuleKey) error {
+				checks = append(checks, fmt.Sprintf("%s -> %s", loader, loaded))
+				return nil
+			},
+		})
+		assert.Loosely(t, err, should.BeNil)
+		assert.That(t, checks, should.Match([]string{
+			"@test_main//main.star -> @test_main//loaded.star",
+			"@test_main//main.star -> @test_main//execed.star",
+			"@test_main//execed.star -> @test_main//loaded.star",
+			"@test_main//execed.star -> @stdlib//lib.star",
+			"@test_main//main.star -> @stdlib//lib.star",
+		}))
+	})
+
+	ftt.Run("CheckVisible: deny load", t, func(t *ftt.Test) {
+		_, _, err := runIntr(intrParams{
+			scripts: map[string]string{
+				"main.star": `
+					load("loaded.star", _loaded_sym1="loaded_sym")
+				`,
+				"loaded.star": `will never be used`,
+			},
+			checkVisible: func(_ *starlark.Thread, loader, loaded ModuleKey) error {
+				return errors.New("boo")
+			},
+		})
+		assert.Loosely(t, err, should.ErrLike("cannot load loaded.star: boo"))
+	})
+
+	ftt.Run("CheckVisible: deny exec", t, func(t *ftt.Test) {
+		_, _, err := runIntr(intrParams{
+			scripts: map[string]string{
+				"main.star": `
+					exec("execed.star")
+				`,
+				"execed.star": `will never be used`,
+			},
+			checkVisible: func(_ *starlark.Thread, loader, loaded ModuleKey) error {
+				return errors.New("boo")
+			},
+		})
+		assert.Loosely(t, err, should.ErrLike("cannot exec execed.star: boo"))
 	})
 }
