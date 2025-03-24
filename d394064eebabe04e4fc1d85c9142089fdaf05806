@@ -1,0 +1,126 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a55e70_9386bb8a",
+        "filename": "resultdb/internal/artifactcontent/metrics.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-24T05:47:42Z",
+      "side": 1,
+      "message": "optional: insert \u0027Cumulative\u0027",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cc5c913d_1869e5e1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/artifactcontent/metrics.go",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Count of artifact uploads to ResultDB, broken down by whether the compressed size is less than or equal to 15kb and the content type\",\n"
+            },
+            {
+              "path": "resultdb/internal/artifactcontent/metrics.go",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Logical size of artifact uploads to ResultDB, broken down by whether the compressed size is less than or equal to 15kb and the content type\",\n"
+            },
+            {
+              "path": "resultdb/internal/artifactcontent/metrics.go",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Compressed size of artifact uploads to ResultDB, broken down by whether the compressed size is less than or equal to 15kb and the content type\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d394064eebabe04e4fc1d85c9142089fdaf05806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67a4a310_2ae2cad8",
+        "filename": "resultdb/internal/artifactcontent/metrics.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-24T05:47:42Z",
+      "side": 1,
+      "message": "optional: insert \u0027Cumulative\u0027",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2080b96a_1d991176",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/artifactcontent/metrics.go",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Cumulative count of artifact uploads to ResultDB\",\n"
+            },
+            {
+              "path": "resultdb/internal/artifactcontent/metrics.go",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Cumulative logical size of artifact uploads to ResultDB\",\n"
+            },
+            {
+              "path": "resultdb/internal/artifactcontent/metrics.go",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Cumulative compressed size of artifact uploads to ResultDB\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d394064eebabe04e4fc1d85c9142089fdaf05806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
