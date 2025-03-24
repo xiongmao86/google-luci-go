@@ -62,6 +62,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e157b2_7e51f5fa",
+        "filename": "resultdb/internal/artifactcontent/metrics.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-03-24T05:56:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9a55e70_9386bb8a",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 3
+      },
+      "revId": "d394064eebabe04e4fc1d85c9142089fdaf05806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67a4a310_2ae2cad8",
@@ -119,6 +143,30 @@
           ]
         }
       ],
+      "revId": "d394064eebabe04e4fc1d85c9142089fdaf05806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64d0f02c_e2adc1c6",
+        "filename": "resultdb/internal/artifactcontent/metrics.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-03-24T05:56:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67a4a310_2ae2cad8",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 3
+      },
       "revId": "d394064eebabe04e4fc1d85c9142089fdaf05806",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
