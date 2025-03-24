@@ -64,6 +64,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ecdebe0_8a7b360f",
+        "filename": "resultdb/internal/artifactcontent/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-24T05:45:08Z",
+      "side": 1,
+      "message": "It might be enough, maybe compare the two metrics and let me know what you find out? 😊",
+      "parentUuid": "b4583cc4_63f7ef9b",
+      "revId": "79a9f839fac68216fdbc304a0124350839f06cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6780f440_6a65b803",
