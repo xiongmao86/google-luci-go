@@ -48,6 +48,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4583cc4_63f7ef9b",
+        "filename": "resultdb/internal/artifactcontent/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-03-24T05:38:13Z",
+      "side": 1,
+      "message": "Added the counter. I originally thought I can use the COUNT aggregate function with ArtifactSizeCounter to get the number of data point?",
+      "parentUuid": "dde50a8c_c76a6868",
+      "revId": "79a9f839fac68216fdbc304a0124350839f06cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6780f440_6a65b803",
         "filename": "resultdb/internal/artifactcontent/metrics.go",
         "patchSetId": 7
@@ -83,6 +101,30 @@
           ]
         }
       ],
+      "revId": "79a9f839fac68216fdbc304a0124350839f06cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bebc49b_4277276b",
+        "filename": "resultdb/internal/artifactcontent/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-03-24T05:38:13Z",
+      "side": 1,
+      "message": "Thanks Patrick. I misunderstood the float metric.",
+      "parentUuid": "6780f440_6a65b803",
+      "range": {
+        "startLine": 63,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 107
+      },
       "revId": "79a9f839fac68216fdbc304a0124350839f06cba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -124,6 +166,30 @@
           ]
         }
       ],
+      "revId": "79a9f839fac68216fdbc304a0124350839f06cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17be4ed1_b93114de",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-03-24T05:38:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7930f72e_305ffb26",
+      "range": {
+        "startLine": 454,
+        "startChar": 23,
+        "endLine": 454,
+        "endChar": 27
+      },
       "revId": "79a9f839fac68216fdbc304a0124350839f06cba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -175,6 +241,30 @@
           ]
         }
       ],
+      "revId": "79a9f839fac68216fdbc304a0124350839f06cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f36d9875_8d8d6b52",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-03-24T05:38:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19a350e8_8400d964",
+      "range": {
+        "startLine": 469,
+        "startChar": 5,
+        "endLine": 469,
+        "endChar": 21
+      },
       "revId": "79a9f839fac68216fdbc304a0124350839f06cba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -321,6 +411,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e4f70b6_ac7148b0",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-03-24T05:38:13Z",
+      "side": 1,
+      "message": "The break even point is 15KB. This bucket algorithm have a bucket boundary of 16834.1122 (which I was planning to use).\n\nbreak even point: https://docs.google.com/spreadsheets/d/1FBSRuvxQvd6cYjMG13sr1P94_rQfi1qtkPZiJ-2hMuE/edit?gid\u003d397769382#gid\u003d397769382\n\n I still updated the metrics to track whether the compressed size is less than 15KB to avoid the need of summing up all relevent buckets.",
+      "parentUuid": "952bd138_49e6f3ac",
+      "range": {
+        "startLine": 482,
+        "startChar": 15,
+        "endLine": 482,
+        "endChar": 47
+      },
+      "revId": "79a9f839fac68216fdbc304a0124350839f06cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a50cdd_2a6003a9",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-03-24T05:38:13Z",
+      "side": 1,
+      "message": "Added ArtifactCounter, LogicalSizeCounter and CompressedSizeCounter.",
+      "parentUuid": "40a73421_e60e1448",
+      "range": {
+        "startLine": 482,
+        "startChar": 42,
+        "endLine": 482,
+        "endChar": 46
+      },
+      "revId": "79a9f839fac68216fdbc304a0124350839f06cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36f140de_eb2e1683",
@@ -412,6 +550,24 @@
           ]
         }
       ],
+      "revId": "79a9f839fac68216fdbc304a0124350839f06cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a0046f_62a0127e",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-03-24T05:38:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36f140de_eb2e1683",
       "revId": "79a9f839fac68216fdbc304a0124350839f06cba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
