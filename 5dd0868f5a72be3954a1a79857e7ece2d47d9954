@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab13f96d_d88a90cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-24T15:20:09Z",
+      "side": 1,
+      "message": "Looks great!",
+      "revId": "5dd0868f5a72be3954a1a79857e7ece2d47d9954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47b02cc_72322b96",
+        "filename": "milo/ui/src/fleet/layouts/sidebar_sections.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-24T15:20:09Z",
+      "side": 1,
+      "message": "This is not something that needs to block this CL, but I think we might want to revisit the organization on these sidebar links - \n\nOrganizing by Chrome vs. ChromeOS vs. Android kind of leads to several things being a bit confusing. ie:\n\n- go/chrome-fleet-dashboard, despite its name, is actually main a ChromeOS dashboard rather than a Chrome Browser one. \n- Nlyte is intended to be used by all fleets, not just Chrome. It\u0027s actively being adopted by Android. \n- The Device list page that we\u0027ve currently implemented shows only ChromeOS devices, so there\u0027s an argument that we might want to put it under \"ChromeOS\" at least in the short-term until we add more fleets.",
+      "fixSuggestions": [
+        {
+          "fixId": "64c8fb91_336aa918",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/layouts/sidebar_sections.tsx",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "milo/ui/src/fleet/layouts/sidebar_sections.tsx",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "milo/ui/src/fleet/layouts/sidebar_sections.tsx",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "milo/ui/src/fleet/layouts/sidebar_sections.tsx",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5dd0868f5a72be3954a1a79857e7ece2d47d9954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
