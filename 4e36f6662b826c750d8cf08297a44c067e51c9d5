@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "386695b8_0723aa47",
+        "filename": "swarming/server/botapi/handshake.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-24T20:55:46Z",
+      "side": 1,
+      "message": "It is used only in HYBRID mode.",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 62
+      },
+      "revId": "4e36f6662b826c750d8cf08297a44c067e51c9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
