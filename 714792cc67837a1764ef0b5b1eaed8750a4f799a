@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f42ea196_8653d5af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-24T18:49:21Z",
+      "side": 1,
+      "message": "Depends on uncommitted code for https://github.com/grpc/grpc-go/issues/8080",
+      "revId": "714792cc67837a1764ef0b5b1eaed8750a4f799a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
