@@ -16,6 +16,24 @@
       "message": "Can you add a comment in `configs/luci-resultdb/config.cfg` mentioning that the shema is publicily visible?",
       "revId": "186f436bb2d8da9e25cb9ba3d1918ccae7e836c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d14099_38581728",
+        "filename": "resultdb/internal/services/resultdb/schema/get_schema.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-24T00:50:02Z",
+      "side": 1,
+      "message": "Agreed",
+      "parentUuid": "bdab7ab2_b10d6513",
+      "revId": "186f436bb2d8da9e25cb9ba3d1918ccae7e836c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
