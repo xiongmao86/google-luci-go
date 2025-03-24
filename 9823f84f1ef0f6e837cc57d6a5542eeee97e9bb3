@@ -93,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1aa85cf_18383e51",
+        "filename": "milo/ui/src/core/routes/routes.test.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-03-24T18:19:04Z",
+      "side": 1,
+      "message": "I am actually not sure if the commented claim (unmatching to prevent outdated caches from being served) is valid or not. I also don\u0027t understand why the comment was in this unit test only. If it is an intended decision, it should have been documented in the actualy routing map file, not in a unit test file.\n\nThat said, I have never contributed any to Milo, and I assumed that the claim is valid. ;)\n\nSo, please make your judgement, and consider updating this inline comment block if the claim is not valid. If it\u0027s valid, the new comment in L59-59 seems good enough.",
+      "parentUuid": "9a0a8074_802e4821",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "9823f84f1ef0f6e837cc57d6a5542eeee97e9bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c8e3d49_43b2cff6",
@@ -177,6 +201,30 @@
           ]
         }
       ],
+      "revId": "9823f84f1ef0f6e837cc57d6a5542eeee97e9bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b526122_f7baa7f4",
+        "filename": "milo/ui/src/fleet/routes.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-03-24T18:19:04Z",
+      "side": 1,
+      "message": "left a comment in another thread. please make your own judgement and decide whether the comment should be copied in this file or not; closing",
+      "parentUuid": "c89be79d_0a9183ad",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 8
+      },
       "revId": "9823f84f1ef0f6e837cc57d6a5542eeee97e9bb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
