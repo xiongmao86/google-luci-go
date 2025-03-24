@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "160e5ebb_0f7fdce7",
+        "filename": "swarming/server/botsrv/session.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-24T21:13:11Z",
+      "side": 1,
+      "message": "I think these functions could be put in swarming/server/botsession/botsession.go instead.",
+      "revId": "288b5a73e7198b76288c9ee0c37192629e3d0f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
