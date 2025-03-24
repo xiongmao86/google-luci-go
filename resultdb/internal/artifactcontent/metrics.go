@@ -28,6 +28,8 @@ import (
 
 const firstBucket = 1024
 
+const BreakEvenSize = 15e3 // 15kb.
+
 var (
 	// artifactTransferDurations tracks the duration of artifacts transfers
 	// between client and storage, e.g. RBE-CAS.
@@ -48,6 +50,29 @@ var (
 		field.Int("http_status"),
 		field.Int("size_bucket"),
 		field.String("op"), // "upload" or "download".
+	)
+
+	ArtifactCounter = metric.NewCounter(
+		"resultdb/artifact/count",
+		"Count of artifact uploads to ResultDB",
+		&types.MetricMetadata{Units: types.Bytes},
+		field.Bool("less_than_15kb"),
+		field.String("content_type"),
+	)
+
+	LogicalSizeCounter = metric.NewCounter(
+		"resultdb/artifact/logical_size",
+		"Logical size of artifact uploads to ResultDB",
+		&types.MetricMetadata{Units: types.Bytes},
+		field.Bool("less_than_15kb"), // Whether the compressed size is less than 15kb.
+		field.String("content_type"),
+	)
+	CompressedSizeCounter = metric.NewCounter(
+		"resultdb/artifact/compressed_size",
+		"Compressed size of artifact uploads to ResultDB",
+		&types.MetricMetadata{Units: types.Bytes},
+		field.Bool("less_than_15kb"), // Whether the compressed size is less than 15kb.
+		field.String("content_type"),
 	)
 )
 
@@ -85,7 +110,7 @@ func (mw *MetricsWriter) Download(ctx context.Context, size int64) {
 
 func (mw *MetricsWriter) writeRequestMetrics(ctx context.Context, size int64, op string) {
 	duration := clock.Since(ctx, mw.startTime)
-	sizeB := sizeBucket(size)
+	sizeB := SizeBucket(size)
 	artifactTransferDurations.Add(ctx, duration.Seconds()*1000, sizeB, op)
 	artifactTransferStatus.Add(ctx, 1, mw.statusTracker.status, sizeB, op)
 }
@@ -105,7 +130,7 @@ func (w *statusTrackingWriter) WriteHeader(status int) {
 // I.e. the smallest power of 4 that is greater or equal to the given size,
 // starting at firstBucket.
 // E.g. 1024, 4096, 16Ki, 64Ki, 256Ki, 1Mi, ...
-func sizeBucket(s int64) (b int64) {
+func SizeBucket(s int64) (b int64) {
 	b = firstBucket
 	// Shift b left 2 bits at a time, until it's greater than or equal to s, or
 	// until shifting it further would cause an overflow.

@@ -230,6 +230,7 @@ func (ac *artifactCreator) writeToCAS(ctx context.Context, r io.Reader) (err err
 			FinishWrite: last,
 			WriteOffset: int64(bytesSent),
 		}
+		defer setSizeMetric(ctx, buf[:n], ac.contentType)
 
 		// Include the resource name only in the first request.
 		if first {
@@ -266,6 +267,7 @@ func (ac *artifactCreator) writeToCAS(ctx context.Context, r io.Reader) (err err
 	default:
 		return errors.Reason("unexpected blob commit size %d, expected %d", res.CommittedSize, ac.size).Err()
 	}
+
 }
 
 // genWriteResourceName generates a random resource name that can be used
