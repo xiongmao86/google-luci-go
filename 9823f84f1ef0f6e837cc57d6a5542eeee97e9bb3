@@ -71,6 +71,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a0a8074_802e4821",
+        "filename": "milo/ui/src/core/routes/routes.test.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-24T11:35:19Z",
+      "side": 1,
+      "message": "To be honest implementing a 404 page is the same as having a catch all route so I dont really see an other way of doing this. \nWhat I could do I to specify this route directly in `App.tsx` (just like the default luci 404) so that it\u0027s not in the `routes` variable but that to me looks much worst in terms of code quality.\n\nI also don\u0027t really undestand how page caching works in luci (especially since it\u0027s a SPA) so I dont know how this change will impact it or how I can work around it.\n\nDo you think my aproach will work or do I have to go the `App.tsx` route?",
+      "parentUuid": "6247b916_275487e7",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "9823f84f1ef0f6e837cc57d6a5542eeee97e9bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c8e3d49_43b2cff6",
         "filename": "milo/ui/src/fleet/pages/not_found_page.tsx",
         "patchSetId": 3
@@ -82,6 +106,30 @@
       "writtenOn": "2025-03-21T18:53:08Z",
       "side": 1,
       "message": "nit; I\u0027m just curious why this is `4 0 4` instead of `404`. Arguably, `404` is more codesearch friendly",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "9823f84f1ef0f6e837cc57d6a5542eeee97e9bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b11711a_54c53486",
+        "filename": "milo/ui/src/fleet/pages/not_found_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-24T11:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c8e3d49_43b2cff6",
       "range": {
         "startLine": 35,
         "startChar": 8,
