@@ -16,6 +16,24 @@
       "message": "It is not immediately obvious that this removes any previous tags rather than merging.  Can you please update the proto documentation to state this?",
       "revId": "e60ec87389e4b934358508a7eb41a54a48bf7ce4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2ec4f87_302b9379",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-03-25T05:47:52Z",
+      "side": 1,
+      "message": "Done. Would you mind stamping again? Thanks.",
+      "parentUuid": "c211b778_e02c4583",
+      "revId": "e60ec87389e4b934358508a7eb41a54a48bf7ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
