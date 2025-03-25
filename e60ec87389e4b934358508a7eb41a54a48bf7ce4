@@ -34,6 +34,24 @@
       "parentUuid": "c211b778_e02c4583",
       "revId": "e60ec87389e4b934358508a7eb41a54a48bf7ce4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "329b018c_aa110b72",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-03-25T06:20:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2ec4f87_302b9379",
+      "revId": "e60ec87389e4b934358508a7eb41a54a48bf7ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
