@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5734b70_b20f10b8",
+        "filename": "milo/ui/src/authdb/components/lookup_results.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-03-25T02:52:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6b69958_dc731ab8",
+      "revId": "f4b6b7fd3b3ebb6ff7b1e2b6e61d852e55eb9c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "471d2dab_545b5592",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-03-25T01:05:09Z",
       "side": 1,
       "message": "Does the tooltip actually stay rendered so you can click on the group?",
+      "revId": "f4b6b7fd3b3ebb6ff7b1e2b6e61d852e55eb9c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dfd88f3_820eb2f7",
+        "filename": "milo/ui/src/authdb/components/lookup_results.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-03-25T02:52:32Z",
+      "side": 1,
+      "message": "as discussed offline",
+      "parentUuid": "471d2dab_545b5592",
       "revId": "f4b6b7fd3b3ebb6ff7b1e2b6e61d852e55eb9c64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
