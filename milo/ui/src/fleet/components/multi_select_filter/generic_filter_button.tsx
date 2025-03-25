@@ -16,20 +16,16 @@ import AddIcon from '@mui/icons-material/Add';
 import { Chip, colors } from '@mui/material';
 import { useState } from 'react';
 
-import { OptionCategory, SelectedOptions } from '@/fleet/types';
+import { GenericFilter, GenericOptionCategory } from './generic_filter';
 
-import { AddFilterDropdown } from './add_filter_dropdown';
-
-export function AddFilterButton({
+export function GenericFilterButton<T>({
   filterOptions,
-  selectedOptions,
-  onSelectedOptionsChange,
   isLoading,
+  onApply,
 }: {
-  filterOptions: OptionCategory[];
-  selectedOptions: SelectedOptions;
-  onSelectedOptionsChange: (newSelectedOptions: SelectedOptions) => void;
+  filterOptions: GenericOptionCategory<T>[];
   isLoading?: boolean;
+  onApply: () => void;
 }) {
   const [anchorEl, setAnchorEL] = useState<HTMLElement | null>(null);
 
@@ -41,13 +37,12 @@ export function AddFilterButton({
         variant="outlined"
         icon={<AddIcon sx={{ color: colors.blue[600], width: 18 }} />}
       ></Chip>
-      <AddFilterDropdown
+      <GenericFilter
         filterOptions={filterOptions}
-        selectedOptions={selectedOptions}
-        onSelectedOptionsChange={onSelectedOptionsChange}
         anchorEl={anchorEl}
         setAnchorEL={setAnchorEL}
         isLoading={isLoading}
+        onApply={onApply}
       />
     </>
   );
