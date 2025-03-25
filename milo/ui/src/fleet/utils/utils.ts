@@ -17,7 +17,8 @@ import React from 'react';
 export function hasAnyModifier(
   e:
     | React.KeyboardEvent<HTMLDivElement>
-    | React.KeyboardEvent<HTMLUListElement>,
+    | React.KeyboardEvent<HTMLUListElement>
+    | React.KeyboardEvent<HTMLElement>,
 ) {
   return e.ctrlKey || e.altKey || e.metaKey || e.shiftKey;
 }
