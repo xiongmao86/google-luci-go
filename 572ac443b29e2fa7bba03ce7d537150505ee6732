@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb68c50_1f7ea439",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550313
+      },
+      "writtenOn": "2025-03-25T00:42:02Z",
+      "side": 1,
+      "message": "They took my things and blocking Android Oracle Overview and Android.developers.com and this needs to be fixed now it should show and should not happen",
+      "revId": "572ac443b29e2fa7bba03ce7d537150505ee6732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
