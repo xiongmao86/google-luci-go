@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ccbbed_728045d0",
+        "filename": "swarming/server/botapi/poll.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-25T00:53:21Z",
+      "side": 1,
+      "message": "This will be used in future CLs.",
+      "range": {
+        "startLine": 166,
+        "startChar": 23,
+        "endLine": 166,
+        "endChar": 36
+      },
+      "revId": "b10cbbd7db3d22115e90dc21da23b050c052fbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34373a07_ae233b64",
+        "filename": "swarming/server/botapi/poll.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-25T00:53:21Z",
+      "side": 1,
+      "message": "This will also be used in future CLs.",
+      "range": {
+        "startLine": 173,
+        "startChar": 45,
+        "endLine": 173,
+        "endChar": 72
+      },
+      "revId": "b10cbbd7db3d22115e90dc21da23b050c052fbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
