@@ -16,6 +16,24 @@
       "message": "Should we not retry NotFound error? As it is not likely to recovered with retry.",
       "revId": "ca5f36621fe0087a055caa7b29a7c4b821d7dcfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cd1b688_70eb8135",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-25T01:51:30Z",
+      "side": 1,
+      "message": "It is already not retried as it is not a transient error code.",
+      "parentUuid": "0bf017df_636caf0c",
+      "revId": "ca5f36621fe0087a055caa7b29a7c4b821d7dcfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
