@@ -94,6 +94,56 @@ func (a *artifactCreationRequest) parentID() string {
 	return artifacts.ParentID(a.testID, a.resultID)
 }
 
+func validateCreateArtifactRequest(req *pb.CreateArtifactRequest, requireInvocation bool, requireParent bool) error {
+	if requireInvocation || req.Invocation != "" {
+		if err := pbutil.ValidateInvocationName(req.Invocation); err != nil {
+			return errors.Annotate(err, "invocation").Err()
+		}
+	}
+	if req.GetArtifact() == nil {
+		return errors.Reason("artifact: unspecified").Err()
+	}
+	if err := pbutil.ValidateArtifactID(req.Artifact.ArtifactId); err != nil {
+		return errors.Annotate(err, "artifact_id").Err()
+	}
+	if req.Artifact.ContentType != "" {
+		if _, _, err := mime.ParseMediaType(req.Artifact.ContentType); err != nil {
+			return errors.Annotate(err, "content_type").Err()
+		}
+	}
+
+	// parent
+	if requireParent && req.Parent == "" {
+		return errors.Reason("parent: unspecified").Err()
+	}
+	if !requireParent && req.Parent != "" {
+		return errors.Reason("parent: unspecified").Err()
+	}
+	invIDStr, testID, resultID, err := pbutil.ParseTestResultName(req.Parent)
+	if err != nil {
+		if invIDStr, err = pbutil.ParseInvocationName(req.Parent); err != nil {
+			return errors.Reason("parent: neither valid invocation name nor valid test result name").Err()
+		}
+	}
+
+	if len(req.Artifact.Contents) != 0 && req.Artifact.GcsUri != "" {
+		return errors.Reason("only one of contents and gcs_uri can be given").Err()
+	}
+
+	sizeBytes := int64(len(req.Artifact.Contents))
+
+	if sizeBytes != 0 && req.Artifact.SizeBytes != 0 && sizeBytes != req.Artifact.SizeBytes {
+		return errors.Reason("sizeBytes and contents are specified but don't match").Err()
+	}
+
+	// If contents field is empty, try to set size from the request instead.
+	if sizeBytes == 0 {
+		if req.Artifact.SizeBytes != 0 {
+			sizeBytes = req.Artifact.SizeBytes
+		}
+	}
+}
+
 func parseCreateArtifactRequest(req *pb.CreateArtifactRequest) (invocations.ID, *artifactCreationRequest, error) {
 	if req.GetArtifact() == nil {
 		return "", nil, errors.Reason("artifact: unspecified").Err()
@@ -145,6 +195,38 @@ func parseCreateArtifactRequest(req *pb.CreateArtifactRequest) (invocations.ID, 
 		gcsURI:      req.Artifact.GcsUri,
 		testStatus:  req.Artifact.TestStatus,
 	}, nil
+}
+
+func validateBatchCreateArtifactsRequest(req *pb.BatchCreateArtifactsRequest) error {
+	if err := pbutil.ValidateInvocationName(req.Invocation); err != nil {
+		return errors.Annotate(err, "invocation").Err()
+	}
+
+	var tSize int64
+	var invID invocations.ID
+
+	if err := pbutil.ValidateBatchRequestCount(len(req.Requests)); err != nil {
+		return err
+	}
+	for i, req := range req.Requests {
+		inv, art, err := parseCreateArtifactRequest(req)
+		if err != nil {
+			return errors.Annotate(err, "requests[%d]", i).Err()
+		}
+		switch {
+		case invID == "":
+			invID = inv
+		case invID != inv:
+			return errors.Reason("requests[%d]: only one invocation is allowed: %q, %q", i, invID, inv).Err()
+		}
+
+		// TODO(ddoman): limit the max request body size in prpc level.
+		tSize += art.size
+		if tSize > MaxBatchCreateArtifactSize {
+			return errors.Reason("the total size of artifact contents exceeded %d", MaxBatchCreateArtifactSize).Err()
+		}
+	}
+	return nil
 }
 
 // parseBatchCreateArtifactsRequest parses a batch request and returns
