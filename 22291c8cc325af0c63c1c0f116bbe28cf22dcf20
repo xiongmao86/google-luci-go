@@ -22,6 +22,30 @@
       },
       "revId": "22291c8cc325af0c63c1c0f116bbe28cf22dcf20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4367200e_746f686b",
+        "filename": "swarming/server/botapi/poll.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-25T21:11:15Z",
+      "side": 1,
+      "message": "I don\u0027t have a strong opinion as long as it works self-consistently. Looks like using real bot ID if the effective ID is missing should be fine. But I think ignoring it when it has multiple values may be surprising, because `toDeviceProperties` will skip these values when registering the bot session, resulting in some weird state: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/swarming/server/rbe/session.go;l\u003d589?q\u003dkey%20%3D%3D%20swarmingSession.BotConfig.RbeEffectiveBotIdDimension\u0026ss\u003dchromium\n\nChanged it to ignore missing dimension.",
+      "parentUuid": "744a29d5_7b250fb2",
+      "range": {
+        "startLine": 318,
+        "startChar": 56,
+        "endLine": 319,
+        "endChar": 65
+      },
+      "revId": "22291c8cc325af0c63c1c0f116bbe28cf22dcf20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
