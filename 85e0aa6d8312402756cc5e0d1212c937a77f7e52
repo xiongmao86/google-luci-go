@@ -22,6 +22,30 @@
       },
       "revId": "85e0aa6d8312402756cc5e0d1212c937a77f7e52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f879c28e_95336d83",
+        "filename": "swarming/server/botapi/poll.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-25T02:33:06Z",
+      "side": 1,
+      "message": "No, nil means \"do not change the current one\". Empty struct means \"reset the current one\". BotInfoUpdate is a delta over the existing state.",
+      "parentUuid": "699f9af7_1c2829f4",
+      "range": {
+        "startLine": 370,
+        "startChar": 14,
+        "endLine": 370,
+        "endChar": 40
+      },
+      "revId": "85e0aa6d8312402756cc5e0d1212c937a77f7e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
