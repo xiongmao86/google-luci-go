@@ -123,10 +123,14 @@ export function LookupResults({ name }: LookupResultsProps) {
     const includers: string[][] =
       summary.includers.get(group).includesIndirectly;
     const content: string[] = [];
-    includers.forEach((groupNames: string[]) => {
-      const displayNames = groupNames.map((g) => (g === '' ? '\u2026' : g));
-      const pathResult = displayNames.join(' \u2192 ');
-      content.push(pathResult);
+    includers.forEach((groupNames: string[] | string) => {
+      if (Array.isArray(groupNames)) {
+        const displayNames = groupNames.map((g) => (g === '' ? '\u2026' : g));
+        const pathResult = displayNames.join(' \u2192 ');
+        content.push(pathResult);
+      } else {
+        content.push(groupNames === '' ? '\u2026' : groupNames);
+      }
     });
     return content.join('\n');
   };
