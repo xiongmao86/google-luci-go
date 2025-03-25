@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b69958_dc731ab8",
+        "filename": "milo/ui/src/authdb/components/lookup_results.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-25T01:05:09Z",
+      "side": 1,
+      "message": "nit: `Included via`",
+      "fixSuggestions": [
+        {
+          "fixId": "79de1ab6_51a7154f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/authdb/components/lookup_results.tsx",
+              "range": {
+                "startLine": 178,
+                "startChar": 0,
+                "endLine": 179,
+                "endChar": 0
+              },
+              "replacement": "                                  Included via\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f4b6b7fd3b3ebb6ff7b1e2b6e61d852e55eb9c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "471d2dab_545b5592",
+        "filename": "milo/ui/src/authdb/components/lookup_results.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-25T01:05:09Z",
+      "side": 1,
+      "message": "Does the tooltip actually stay rendered so you can click on the group?",
+      "revId": "f4b6b7fd3b3ebb6ff7b1e2b6e61d852e55eb9c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
