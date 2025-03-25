@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "964f7296_84760f73",
+        "filename": "milo/ui/src/authdb/common/helpers.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-25T06:56:07Z",
+      "side": 0,
+      "message": "This was the main issue. The rest of this CL is adding types to help future development.",
+      "revId": "dfcb9b1e5c204a5210cd092614ad7545e785b139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
