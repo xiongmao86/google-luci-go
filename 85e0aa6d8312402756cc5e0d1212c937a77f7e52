@@ -46,6 +46,30 @@
       },
       "revId": "85e0aa6d8312402756cc5e0d1212c937a77f7e52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4b2425_88c281ef",
+        "filename": "swarming/server/botapi/poll.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-25T16:52:43Z",
+      "side": 1,
+      "message": "Ah I read the botinfoupdate code wrong... I thought this empty TaskInfo would update BotInfo regardlessly, but in fact it\u0027ll only do that if `current.TaskID !\u003d \"\"`. So this is all good.",
+      "parentUuid": "f879c28e_95336d83",
+      "range": {
+        "startLine": 370,
+        "startChar": 14,
+        "endLine": 370,
+        "endChar": 40
+      },
+      "revId": "85e0aa6d8312402756cc5e0d1212c937a77f7e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
