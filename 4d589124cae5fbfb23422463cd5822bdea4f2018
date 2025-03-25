@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2766341_d4b6e060",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-25T21:44:59Z",
+      "side": 1,
+      "message": "I\u0027m sorry I forgot about existing usage \"--\" when reviewing your CLs.\n\nIIUC, this isn\u0027t used yet so it is fine to change it without any migrations. I\u0027ll also update the Python side.",
+      "revId": "4d589124cae5fbfb23422463cd5822bdea4f2018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
