@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "de2ef2e827a2caf433220cb4993b31e07c5b3845",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfda2fef_6d19f041",
+        "filename": "swarming/server/cfg/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-25T18:29:23Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"valiation\" is a possible misspelling of \"validation\" or \"valuation\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"valiation\" is a possible misspelling of \"validation\" or \"valuation\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 344,
+        "startChar": 50,
+        "endLine": 344,
+        "endChar": 59
+      },
+      "revId": "de2ef2e827a2caf433220cb4993b31e07c5b3845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "babb99ea_ac862dba",
+        "filename": "swarming/server/rbe/reservation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-25T18:29:23Z",
+      "side": 1,
+      "message": "nit: being",
+      "range": {
+        "startLine": 73,
+        "startChar": 65,
+        "endLine": 73,
+        "endChar": 69
+      },
+      "revId": "de2ef2e827a2caf433220cb4993b31e07c5b3845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
