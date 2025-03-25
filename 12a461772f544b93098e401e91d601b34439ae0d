@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcba4a9a_92b88373",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-25T21:43:31Z",
+      "side": 1,
+      "message": "Thanks for doing this! This looks like a great refactor to me with some high level thoughts: \n\n1. I have some feedback on the naming conventions - mostly,  Ithink we should drop the \"Generic\" prefix for this component in favor of names that are either shorter or more descriptive of what the component is. \n2. Can we confirm that this refactor makes no functional changes to the existing Device List filter widget? That would be my main concern from a big refactor like this. It can often be helpful to either thoroughly manually test to ensure there are no regressions and/or to make sure we have adequate test coverage to catch regressions. If helpful, feel free to upload a demo for reviewers to help test.",
+      "revId": "12a461772f544b93098e401e91d601b34439ae0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

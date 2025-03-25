@@ -1,6 +1,131 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "503d43c2_eeaf21e5",
+        "filename": "milo/ui/src/fleet/components/device_table/device_list_filter_button.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-25T21:43:31Z",
+      "side": 1,
+      "message": "Nit: Doesn\u0027t need to be in this CL, but it seems like support for fuzzy searching might be something we want to make generic in the future - should we add a TODO for that?",
+      "fixSuggestions": [
+        {
+          "fixId": "a17698c1_af2b7a4b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/device_table/device_list_filter_button.tsx",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "  // TODO: Make fuzzy searching generic\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f5b9f1da8c47c6701885f147f97e2e0620b800a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a21188_bc3f80fc",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/generic_filter.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-25T21:43:31Z",
+      "side": 1,
+      "message": "Nit: I feel like it\u0027s usually not common to call shared components something like \"GenericFilter\" - Can we name this something more descrirptive to what\u0027s being done here like FilterDropdown? \n\nie: Calling the component generic feels like it\u0027s not really adding much value because I\u0027d typically assume a component like this was generic unless designated otherwise.",
+      "fixSuggestions": [
+        {
+          "fixId": "ddca4690_dd61393d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/generic_filter.tsx",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "interface FilterDropdownProps\u003cT\u003e {\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/generic_filter.tsx",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "export function FilterDropdown\u003cT\u003e({\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/generic_filter.tsx",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "}: FilterDropdownProps\u003cT\u003e) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f5b9f1da8c47c6701885f147f97e2e0620b800a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66641216_54f01f38",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/generic_filter_button.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-25T21:43:31Z",
+      "side": 1,
+      "message": "Nit: I think calling this component just \u003cFilterButton\u003e is fine",
+      "fixSuggestions": [
+        {
+          "fixId": "6a33278b_abce81f7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/generic_filter_button.tsx",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "export function FilterButton\u003cT\u003e({\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f5b9f1da8c47c6701885f147f97e2e0620b800a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc3448db_5ff2e9c1",
@@ -32,6 +157,57 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "fc3448db_5ff2e9c1",
+      "revId": "4f5b9f1da8c47c6701885f147f97e2e0620b800a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f80b259_f5bf7281",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-25T21:43:31Z",
+      "side": 1,
+      "message": "I\u0027d recommend renaming GenericOptionCategory to just OptionCategory\n\nI think putting \"Generic\" prefixes in front of everything is a pattern that we don\u0027t want to establish in our codebase since it will make our names longer without adding much meaning to them. \n\nSee: http://go/longnamesarelong",
+      "range": {
+        "startLine": 312,
+        "startChar": 8,
+        "endLine": 312,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a79d6616_9c6afe83",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "  OptionCategory,\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+              "range": {
+                "startLine": 312,
+                "startChar": 0,
+                "endLine": 313,
+                "endChar": 0
+              },
+              "replacement": "    (): OptionCategory\u003cResourceRequestInsightsOptionComponentProps\u003e[] \u003d\u003e {\n"
+            }
+          ]
+        }
+      ],
       "revId": "4f5b9f1da8c47c6701885f147f97e2e0620b800a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
