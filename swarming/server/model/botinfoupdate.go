@@ -212,6 +212,16 @@ type BotInfoUpdate struct {
 	// If a pointer to an empty struct, the current values will be reset. This is
 	// used when the bot becomes idle.
 	TaskInfo *BotEventTaskInfo
+
+	// EffectiveBotIDInfo is used to set the bot ID to use for RBE sessions.
+	//
+	// Takes effect only non-nil and Dimensions are also populated.
+	//
+	// It is derived from the bot dimensions in the BotAPIServer.Poll handler.
+	//
+	// If non-nil but the actual ID is empty, the RBE session will just use BotID
+	// as its bot ID.
+	EffectiveBotIDInfo *RBEEffectiveBotIDInfo
 }
 
 // BotEventCallInfo is information describing the bot API call.
@@ -260,6 +270,14 @@ type BotEventTaskInfo struct {
 	TaskName string
 	// TaskFlags hold aspects of the task, see TaskFlag*.
 	TaskFlags TaskFlags
+}
+
+// RBEEffectiveBotIDInfo carries the bot ID to use in RBE sessions.
+type RBEEffectiveBotIDInfo struct {
+	// RBEEffectiveBotID is the bot ID to use in RBE sessions.
+	//
+	// An empty string means to use the standard bot ID.
+	RBEEffectiveBotID string
 }
 
 // SubmittedBotInfoUpdate is details about a submitted bot info update.
@@ -413,9 +431,14 @@ func (u *BotInfoUpdate) execute(ctx context.Context) (*SubmittedBotInfoUpdate, e
 	// the event type is not otherwise interesting. Most often this code path is
 	// hit when an idle bot is dynamically changing its dimensions.
 	dimensionsChanged := false
+	effectiveBotIDChanged := false
 	if len(u.Dimensions) != 0 {
 		dimensionsChanged = !slices.Equal(current.Dimensions, u.Dimensions)
 		current.Dimensions = u.Dimensions
+		if u.EffectiveBotIDInfo != nil {
+			effectiveBotIDChanged = current.RBEEffectiveBotID != u.EffectiveBotIDInfo.RBEEffectiveBotID
+			current.RBEEffectiveBotID = u.EffectiveBotIDInfo.RBEEffectiveBotID
+		}
 	}
 
 	// Unlike dimension changes, state changes do not trigger recording of the
@@ -541,7 +564,7 @@ func (u *BotInfoUpdate) execute(ctx context.Context) (*SubmittedBotInfoUpdate, e
 	// Store BotEvent only if it looks interesting enough. Otherwise we'll have
 	// tons and tons of BotEventIdle events.
 	var eventToPut *BotEvent
-	if !frequentEvents[u.EventType] || dimensionsChanged || compositeChanged {
+	if !frequentEvents[u.EventType] || dimensionsChanged || effectiveBotIDChanged || compositeChanged {
 		eventToPut = &BotEvent{
 			// Note: this key means the entity ID will be auto-generated when the
 			// transaction is committed. We don't expose BotEvent entity IDs anywhere.
