@@ -24,9 +24,8 @@ import { useEffect, useState } from 'react';
 
 import { SelectedOptions } from '@/fleet/types';
 
+import { DeviceListFilterBar } from './device_list_filter_bar';
 import { TEST_FILTER_OPTIONS } from './mock_data';
-
-import { MultiSelectFilter } from '.';
 
 const mockSelectedOptions = jest.fn();
 
@@ -37,7 +36,7 @@ const TestComponent = () => {
   }, [selectedOptions]);
 
   return (
-    <MultiSelectFilter
+    <DeviceListFilterBar
       filterOptions={TEST_FILTER_OPTIONS}
       selectedOptions={selectedOptions}
       onSelectedOptionsChange={setSelectedOptions}
@@ -108,7 +107,7 @@ const CTRL_K_KEY = {
   ctrlKey: true,
 };
 
-describe('<MultiSelectFilter />', () => {
+describe('<DeviceListFilterBar />', () => {
   beforeEach(() => {
     jest.useFakeTimers();
     mockMenuItemDomProperties();
@@ -144,6 +143,7 @@ describe('<MultiSelectFilter />', () => {
     await act(() => jest.runAllTimersAsync());
 
     click(['Add filter', 'Option 2', 'The second option', 'Apply']);
+    screen.debug();
     expect(
       screen.queryByText(
         '2 | [ Option 1 ]: The first option, The second option',
