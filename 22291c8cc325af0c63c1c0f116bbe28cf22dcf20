@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "744a29d5_7b250fb2",
+        "filename": "swarming/server/botapi/poll.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-25T20:23:25Z",
+      "side": 1,
+      "message": "This is more strict that the py side which just ignores effective bot ID if it\u0027s not usable (missing or multiple values). I assume you want to prevent such misconfiguration in one pool affecting the whole rbe instance?\n\nAlthough missing effective bot ID dimension should be fine ...",
+      "range": {
+        "startLine": 318,
+        "startChar": 56,
+        "endLine": 319,
+        "endChar": 65
+      },
+      "revId": "22291c8cc325af0c63c1c0f116bbe28cf22dcf20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
