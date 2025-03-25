@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "69737d9e_3a15fd87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-25T22:39:27Z",
+      "side": 1,
+      "message": "Hm, I thought we did. We definitely should validate that. I\u0027ll extend validate.DimensionValue to apply more validation rules if it is validating \"id\" or \"pool\" dimension. I\u0027ll do it in a separate CL.",
+      "parentUuid": "9a1bc39a_8ca670d2",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 43
+      },
+      "revId": "c7754f19bd555a3da03ca296d1cc1e9cdf63eeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "32455528_7090584d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
