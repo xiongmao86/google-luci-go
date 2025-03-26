@@ -168,8 +168,9 @@ func TestRead(t *testing.T) {
 			IsSourceSpecFinal:  true,
 			BaselineId:         "try:linux-rel",
 			Instructions:       instructionutil.InstructionsWithNames(instructions, "including"),
-			ExtendedProperties: extendedProperties,
 		}))
+		// Make sure ExtendedProperties is not return from "Read"
+		assert.Loosely(t, inv.ExtendedProperties, should.BeNil)
 	})
 }
 
@@ -310,6 +311,51 @@ func TestReadSubmitted(t *testing.T) {
 
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, submitted, should.BeFalse)
+		})
+	})
+}
+
+func TestReadExtendedPropertiesBatch(t *testing.T) {
+	ftt.Run(`TestReadExtendedPropertiesBatch`, t, func(t *ftt.Test) {
+		ctx := testutil.SpannerTestContext(t)
+
+		extendedProperties := testutil.TestInvocationExtendedProperties()
+		internalExtendedProperties := &invocationspb.ExtendedProperties{
+			ExtendedProperties: extendedProperties,
+		}
+		compressedExtendedProperties := spanutil.Compressed(pbutil.MustMarshal(internalExtendedProperties))
+
+		t.Run(`Valid`, func(t *ftt.Test) {
+			testutil.MustApply(ctx, t,
+				insertInvocation("inv0", map[string]any{"ExtendedProperties": compressedExtendedProperties}),
+				insertInvocation("inv1", map[string]any{"ExtendedProperties": compressedExtendedProperties}),
+			)
+			extendedPropertiesMap, _ := ReadExtendedPropertiesBatch(span.Single(ctx), NewIDSet("inv0", "inv1"))
+			assert.Loosely(t, extendedPropertiesMap, should.Match(map[ID]map[string]*structpb.Struct{
+				"inv0": extendedProperties,
+				"inv1": extendedProperties,
+			}))
+		})
+
+		t.Run(`Valid with empty ExtendedProperties`, func(t *ftt.Test) {
+			testutil.MustApply(ctx, t,
+				insertInvocation("inv0", map[string]any{"ExtendedProperties": compressedExtendedProperties}),
+				insertInvocation("inv1", nil),
+			)
+			extendedPropertiesMap, _ := ReadExtendedPropertiesBatch(span.Single(ctx), NewIDSet("inv0", "inv1"))
+			assert.Loosely(t, extendedPropertiesMap, should.Match(map[ID]map[string]*structpb.Struct{
+				"inv0": extendedProperties,
+				"inv1": nil,
+			}))
+		})
+
+		t.Run(`Not Found`, func(t *ftt.Test) {
+			testutil.MustApply(ctx, t,
+				insertInvocation("inv0", map[string]any{"ExtendedProperties": compressedExtendedProperties}),
+			)
+			_, err := ReadExtendedPropertiesBatch(span.Single(ctx), NewIDSet("inv0", "inv1"))
+			assert.Loosely(t, appstatus.Code(err), should.Equal(codes.NotFound))
+			assert.That(t, err, should.ErrLike("invocations/inv1 not found"))
 		})
 	})
 }
