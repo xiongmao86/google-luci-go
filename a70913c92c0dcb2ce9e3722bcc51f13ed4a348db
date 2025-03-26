@@ -70,6 +70,30 @@
       },
       "revId": "a70913c92c0dcb2ce9e3722bcc51f13ed4a348db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "817e4a57_171c91d6",
+        "filename": "swarming/server/botapi/event.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T21:37:02Z",
+      "side": 1,
+      "message": "Yes, wherever it makes sense.\n\nBeware that Python code will reject `request_uuid` since it rejects request with unknown fields by default. That\u0027s why I wasn\u0027t touching it yet. Wanted to do it once the backend is in Go.",
+      "parentUuid": "36585f4e_f3052be0",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "a70913c92c0dcb2ce9e3722bcc51f13ed4a348db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
