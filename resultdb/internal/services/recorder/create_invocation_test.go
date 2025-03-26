@@ -821,6 +821,9 @@ func TestCreateInvocation(t *testing.T) {
 
 			inv, err = invocations.Read(ctx, "u-inv")
 			assert.Loosely(t, err, should.BeNil)
+			extendedProperties, err := invocations.ReadExtendedProperties(ctx, "u-inv")
+			assert.Loosely(t, err, should.BeNil)
+			inv.ExtendedProperties = extendedProperties
 			assert.Loosely(t, inv, should.Match(expected))
 
 			// Check fields not present in the proto.
