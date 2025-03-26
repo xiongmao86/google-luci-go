@@ -94,6 +94,30 @@
       },
       "revId": "a70913c92c0dcb2ce9e3722bcc51f13ed4a348db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba165ee2_6672e895",
+        "filename": "swarming/server/botapi/event.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-26T21:58:27Z",
+      "side": 1,
+      "message": "Got it. Thanks for the info.",
+      "parentUuid": "817e4a57_171c91d6",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "a70913c92c0dcb2ce9e3722bcc51f13ed4a348db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
