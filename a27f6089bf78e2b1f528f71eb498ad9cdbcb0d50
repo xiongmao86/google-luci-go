@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a65f3725_70898a92",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-26T02:59:18Z",
+      "side": 1,
+      "message": "`new UI for`?",
+      "fixSuggestions": [
+        {
+          "fixId": "fa804438_158c1c99",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/authdb/pages/groups_page.tsx",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "        \u003cAlertTitle\u003eYou are using the new UI for Auth Service.\u003c/AlertTitle\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a27f6089bf78e2b1f528f71eb498ad9cdbcb0d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4877b5f1_a59d729d",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-26T02:59:18Z",
+      "side": 1,
+      "message": "`If there is additional functionality you would like supported, file a bug using the feedback link and use the [previous UI] in the meantime.`?",
+      "revId": "a27f6089bf78e2b1f528f71eb498ad9cdbcb0d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
