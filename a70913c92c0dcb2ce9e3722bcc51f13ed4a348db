@@ -22,6 +22,30 @@
       },
       "revId": "a70913c92c0dcb2ce9e3722bcc51f13ed4a348db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd6f8753_1eef633c",
+        "filename": "swarming/server/botapi/event.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T20:43:13Z",
+      "side": 1,
+      "message": "No, they need to be added everywhere in the bot code.",
+      "parentUuid": "6d7d2463_1e0d158c",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "a70913c92c0dcb2ce9e3722bcc51f13ed4a348db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
