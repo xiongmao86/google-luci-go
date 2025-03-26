@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f18d2771_28185b2f",
+        "filename": "swarming/server/botapi/poll.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T01:54:53Z",
+      "side": 1,
+      "message": "This should be impossible in theory, but who knows...",
+      "range": {
+        "startLine": 162,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 4
+      },
+      "revId": "d9021b640dd8133c5e63b17bb1642e1faf660e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcbbe912_54af6bb8",
+        "filename": "swarming/server/botapi/poll.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T01:54:53Z",
+      "side": 1,
+      "message": "I\u0027ll clean these up separately, need to double check the bot is not reading them at all.",
+      "range": {
+        "startLine": 224,
+        "startChar": 14,
+        "endLine": 224,
+        "endChar": 35
+      },
+      "revId": "d9021b640dd8133c5e63b17bb1642e1faf660e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf44271_5e6c3a9d",
+        "filename": "swarming/server/botapi/poll.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T01:54:53Z",
+      "side": 1,
+      "message": "to drop gRPC status, it is confusing in this context",
+      "range": {
+        "startLine": 312,
+        "startChar": 50,
+        "endLine": 312,
+        "endChar": 79
+      },
+      "revId": "d9021b640dd8133c5e63b17bb1642e1faf660e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5607c0b5_97f6696e",
+        "filename": "swarming/server/botapi/poll.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T01:54:53Z",
+      "side": 1,
+      "message": "Note this should also be put into *BotRBEParams to let the bot know when it changes, so it can reopen the RBE session with a new ID. Right now it will attempt to use a new bot ID with an existing session, I have no clue what will happen...\n\nI\u0027ll do it in separate CLs.",
+      "range": {
+        "startLine": 470,
+        "startChar": 44,
+        "endLine": 470,
+        "endChar": 55
+      },
+      "revId": "d9021b640dd8133c5e63b17bb1642e1faf660e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
