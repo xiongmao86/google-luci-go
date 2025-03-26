@@ -15,14 +15,21 @@
 package botapi
 
 import (
+	"bytes"
 	"context"
+	"encoding/base64"
 	"fmt"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/swarming/server/botsession"
 	"go.chromium.org/luci/swarming/server/botsrv"
 	"go.chromium.org/luci/swarming/server/model"
+	"go.chromium.org/luci/swarming/server/tasks"
 )
 
 // TaskUpdateRequest is sent by the bot.
@@ -128,7 +135,115 @@ type TaskUpdateResponse struct {
 
 // TaskUpdate implements handler that collects task state updates.
 //
-// TODO: Doc, implement.
+// Called by bots to report the tasks they are running to server.
 func (srv *BotAPIServer) TaskUpdate(ctx context.Context, body *TaskUpdateRequest, r *botsrv.Request) (botsrv.Response, error) {
-	return nil, status.Errorf(codes.Unimplemented, "not implemented yet")
+	if body.TaskID == "" {
+		return nil, status.Errorf(codes.InvalidArgument, "task ID is required")
+	}
+	if r.CurrentTaskID != body.TaskID {
+		return nil, status.Errorf(codes.InvalidArgument, "wrong task ID %q: the bot is not executing this task", body.TaskID)
+	}
+	reqKey, err := model.TaskIDToRequestKey(ctx, body.TaskID)
+	if err != nil {
+		// This should never happen, bot/claim should have validated the TaskID.
+		return nil, status.Errorf(codes.FailedPrecondition, "invalid task ID %q", body.TaskID)
+	}
+	perfStats := calculatePerformanceStats(body)
+	outputBytes := decodeOutput(ctx, body.Output)
+
+	updateOp := &tasks.UpdateOp{
+		RequestKey:       reqKey,
+		BotID:            r.Session.BotId,
+		PerformanceStats: perfStats,
+		Canceled:         body.Canceled,
+		CASOutputRoot:    body.CASOutputRoot,
+		CIPDPins:         body.CIPDPins,
+		CostUSD:          body.CostUSD,
+		Duration:         body.Duration,
+		ExitCode:         body.ExitCode,
+		HardTimeout:      body.HardTimeout,
+		IOTimeout:        body.IOTimeout,
+		Output:           outputBytes,
+		OutputChunkStart: body.OutputChunkStart,
+		LifecycleTasks:   srv.lifecycleTasks,
+		ServerVersion:    srv.version,
+	}
+
+	var outcome *tasks.UpdateTxnOutcome
+	update := &model.BotInfoUpdate{
+		BotID:         r.Session.BotId,
+		EventDedupKey: fmt.Sprintf("%s-%d", body.TaskID, clock.Now(ctx).UnixNano()),
+		Prepare: func(ctx context.Context, _ *model.BotInfo) (proceed bool, err error) {
+			outcome, err = srv.taskWriteOp.UpdateTxn(ctx, updateOp)
+			proceed = err == nil
+			return
+		},
+		CallInfo: botCallInfo(ctx, &model.BotEventCallInfo{
+			SessionID: r.Session.SessionId,
+		}),
+		CalculateEventType: func(ctx context.Context) model.BotEventType {
+			return outcome.BotEventType
+		},
+	}
+
+	if err := srv.submitUpdate(ctx, update); err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to update the task: %s", err)
+	}
+
+	// Bump the session expiry.
+	r.Session.DebugInfo = botsession.DebugInfo(ctx, srv.version)
+	r.Session.Expiry = timestamppb.New(clock.Now(ctx).Add(botsession.Expiry))
+	session, err := botsession.Marshal(r.Session, srv.hmacSecret)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "fail to marshal session proto: %s", err)
+	}
+
+	return &TaskUpdateResponse{
+		MustStop: outcome.MustStop,
+		OK:       true,
+		Session:  session}, nil
+}
+
+func calculatePerformanceStats(body *TaskUpdateRequest) *model.PerformanceStats {
+	if body.BotOverhead == 0 {
+		return nil
+	}
+	return &model.PerformanceStats{
+		BotOverheadSecs:      body.BotOverhead,
+		CacheTrim:            body.CacheTrimStats,
+		PackageInstallation:  body.CIPDStats,
+		NamedCachesInstall:   body.NamedCachesStats.Install,
+		NamedCachesUninstall: body.NamedCachesStats.Uninstall,
+		IsolatedDownload:     body.IsolatedStats.Download,
+		IsolatedUpload:       body.IsolatedStats.Upload,
+		Cleanup:              body.CleanupStats,
+	}
+}
+
+// decodeOutput decodes the base64 encoded output from the bot.
+// If decoding fails, it attempts to encode the output as ASCII, replacing
+// invalid characters.
+func decodeOutput(ctx context.Context, output string) []byte {
+	if output == "" {
+		return nil
+	}
+
+	decoded, err := base64.StdEncoding.DecodeString(output)
+	if err == nil {
+		return decoded
+	}
+
+	logging.Errorf(ctx, "Failed to decode base64 output\n%s\n%q", err, output)
+
+	// Attempt to encode as ASCII, replacing invalid characters.
+	var replaced bytes.Buffer
+	for _, b := range output {
+		if b >= 0 && b <= 127 {
+			replaced.WriteByte(byte(b))
+		} else {
+			replaced.WriteRune('?')
+		}
+	}
+
+	return replaced.Bytes()
 }
