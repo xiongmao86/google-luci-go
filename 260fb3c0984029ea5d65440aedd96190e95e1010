@@ -22,6 +22,30 @@
       },
       "revId": "260fb3c0984029ea5d65440aedd96190e95e1010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb33057f_cdb269d6",
+        "filename": "swarming/server/botapi/poll.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T18:17:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe9bd4c1_caa55442",
+      "range": {
+        "startLine": 416,
+        "startChar": 70,
+        "endLine": 417,
+        "endChar": 38
+      },
+      "revId": "260fb3c0984029ea5d65440aedd96190e95e1010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
