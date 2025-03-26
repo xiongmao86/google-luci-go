@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "00934c28_004b00f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T22:11:46Z",
+      "side": 1,
+      "message": "How? It\u0027s special only for backward compatibility, we could easily rename it to something else now. \n\nIt used to be more special (interpreter.Interpreter could load builting only from @stdlib/builtins.star, it was hardcoded).",
+      "parentUuid": "687f242f_e3c33db3",
+      "range": {
+        "startLine": 7,
+        "startChar": 54,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "d17004a121cd49551c791de2db4776b1da7aa32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7735f10b_541d28ea",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -83,6 +107,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0d4561fc_7efd79d1",
+        "filename": "lucicfg/generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T22:11:46Z",
+      "side": 1,
+      "message": "added, but this will never happen (that\u0027s why it is a panic)",
+      "parentUuid": "f027e6b1_0f0c564b",
+      "revId": "d17004a121cd49551c791de2db4776b1da7aa32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "aa47c8c3_06bbd557",
         "filename": "lucicfg/generator.go",
         "patchSetId": 1
@@ -121,6 +163,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ade777_1484b59a",
+        "filename": "lucicfg/pkg/pkgdef.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T22:11:46Z",
+      "side": 1,
+      "message": "I think it will make our life more complicated if we decide to actually create this package (because the interpreter will be refusing it).\n\n`@stdlib`, `@__main__` and `@proto` are all reserved because they had legacy meanings and substituting them will need to be done carefully to avoid breaking legacy code.",
+      "parentUuid": "fbc61804_8bba47cf",
+      "revId": "d17004a121cd49551c791de2db4776b1da7aa32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fee41ac_94aa7937",
@@ -138,6 +198,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c4f19f_1d4f0995",
+        "filename": "lucicfg/testdata/core/misc/can_exec.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T22:11:46Z",
+      "side": 1,
+      "message": "This will be a breaking change to the existing API (lucicfg.current_module()). I have no clue who depends on it (if anyone). I prefer not to touch it for now. Maybe in a separate CL.",
+      "parentUuid": "1fee41ac_94aa7937",
+      "revId": "d17004a121cd49551c791de2db4776b1da7aa32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfed7508_c33aba1d",
@@ -151,6 +229,24 @@
       "writtenOn": "2025-03-26T21:06:42Z",
       "side": 1,
       "message": "is this intentionally non-wrapping?",
+      "revId": "d17004a121cd49551c791de2db4776b1da7aa32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "835a7540_739003ec",
+        "filename": "starlark/interpreter/interpreter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T22:11:46Z",
+      "side": 1,
+      "message": "Yeah, it was breaking some tests that recursed to deep into the error. But I had to fix these tests anyway for some later CL, so I guess I\u0027ll just move this fix here.",
+      "parentUuid": "cfed7508_c33aba1d",
       "revId": "d17004a121cd49551c791de2db4776b1da7aa32a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
