@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f9e5583_229c8d8b",
+        "filename": "lucicfg/lockfilepb/lockfile.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-26T21:47:10Z",
+      "side": 1,
+      "message": "generate",
+      "range": {
+        "startLine": 33,
+        "startChar": 32,
+        "endLine": 33,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f9ee0f77_3fc2f119",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "lucicfg/lockfilepb/lockfile.proto",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "  // Version of lucicfg used to generate this lockfile.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba62a7d0df12dbdea49deabbeccdac0f28b66d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8df25254_feb561f7",
         "filename": "lucicfg/lockfilepb/lockfile.proto",
         "patchSetId": 1
@@ -50,6 +91,88 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7dee006_f98633b5",
+        "filename": "lucicfg/lockfilepb/lockfile.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-26T21:47:10Z",
+      "side": 1,
+      "message": "It",
+      "range": {
+        "startLine": 51,
+        "startChar": 9,
+        "endLine": 51,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4de09b8e_09e9b773",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "lucicfg/lockfilepb/lockfile.proto",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "      // It has the form \"https://\u003chost\u003e.googlesource.com/\u003crepo\u003e/+/\u003cref\u003e\" to\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba62a7d0df12dbdea49deabbeccdac0f28b66d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c3cab44_18163c0e",
+        "filename": "lucicfg/lockfilepb/lockfile.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-26T21:47:10Z",
+      "side": 1,
+      "message": "starts",
+      "range": {
+        "startLine": 69,
+        "startChar": 18,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fd28b844_14e3edef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "lucicfg/lockfilepb/lockfile.proto",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "      // it never starts with \"./\" or \"../\").\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba62a7d0df12dbdea49deabbeccdac0f28b66d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43713d43_b02e75cc",
         "filename": "lucicfg/lockfilepb/lockfile.proto",
         "patchSetId": 1
@@ -91,6 +214,70 @@
         "endLine": 75,
         "endChar": 17
       },
+      "revId": "ba62a7d0df12dbdea49deabbeccdac0f28b66d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d897562_b8adc379",
+        "filename": "lucicfg/lockfilepb/lockfile.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-26T21:47:10Z",
+      "side": 1,
+      "message": "this should be the maximum of pkg.declare(lucicfg\u003d...) across all deps though?",
+      "range": {
+        "startLine": 84,
+        "startChar": 41,
+        "endLine": 84,
+        "endChar": 49
+      },
+      "revId": "ba62a7d0df12dbdea49deabbeccdac0f28b66d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24bc2cbe_acaf4f2f",
+        "filename": "lucicfg/lockfilepb/lockfile.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-26T21:47:10Z",
+      "side": 1,
+      "message": "points",
+      "range": {
+        "startLine": 92,
+        "startChar": 38,
+        "endLine": 92,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f23588bf_ecf96d55",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "lucicfg/lockfilepb/lockfile.proto",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "    // Entrypoints is a list of entry points declared via pkg.entrypoint(...).\n"
+            }
+          ]
+        }
+      ],
       "revId": "ba62a7d0df12dbdea49deabbeccdac0f28b66d20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
