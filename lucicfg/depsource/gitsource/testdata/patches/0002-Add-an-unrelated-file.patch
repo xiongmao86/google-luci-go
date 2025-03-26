@@ -1,0 +1,17 @@
+From 8558640181de463d07b8eef152cc326741fc574a Mon Sep 17 00:00:00 2001
+From: Exemplar Exemplaris <exemplar@example.com>
+Date: Wed, 26 Mar 2025 09:44:53 -0700
+Subject: [PATCH 2/6] Add an unrelated file
+
+---
+ unrelated_file | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 unrelated_file
+
+diff --git a/unrelated_file b/unrelated_file
+new file mode 100644
+index 0000000..c166d3d
+--- /dev/null
++++ b/unrelated_file
+@@ -0,0 +1 @@
++This file is completely unrelated, and is outside of subdir.
