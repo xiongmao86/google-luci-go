@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8df25254_feb561f7",
+        "filename": "lucicfg/lockfilepb/lockfile.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T21:40:42Z",
+      "side": 1,
+      "message": "I guess this can be removed if we assume \"packages[0]\" is the main package.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "revId": "ba62a7d0df12dbdea49deabbeccdac0f28b66d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43713d43_b02e75cc",
+        "filename": "lucicfg/lockfilepb/lockfile.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T21:40:42Z",
+      "side": 1,
+      "message": "will be unset for the main package",
+      "range": {
+        "startLine": 75,
+        "startChar": 11,
+        "endLine": 75,
+        "endChar": 17
+      },
+      "revId": "ba62a7d0df12dbdea49deabbeccdac0f28b66d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
