@@ -459,9 +459,17 @@ func TestPollResponse(t *testing.T) {
 
 			resp, err := srv.pollResponse(ctx, req, &PollResponse{
 				Cmd: PollRBE,
+				RBE: &BotRBEParams{
+					Instance: "some-instance",
+				},
 			})
 			assert.NoErr(t, err)
-			assert.That(t, resp, should.Match(botsrv.Response(&PollResponse{Cmd: PollRBE})))
+			assert.That(t, resp, should.Match(botsrv.Response(&PollResponse{
+				Cmd: PollRBE,
+				RBE: &BotRBEParams{
+					Instance: "some-instance",
+				},
+			})))
 
 			assert.That(t, lastUpdate, should.Match(&model.BotInfoUpdate{
 				BotID:         testBotID,
@@ -487,7 +495,12 @@ func TestPollResponse(t *testing.T) {
 			req := fakePollRequest()
 			req.state = botstate.Dict{JSON: []byte(`{"rbe_idle": false}`)}
 
-			_, err := srv.pollResponse(ctx, req, &PollResponse{Cmd: PollRBE})
+			_, err := srv.pollResponse(ctx, req, &PollResponse{
+				Cmd: PollRBE,
+				RBE: &BotRBEParams{
+					Instance: "some-instance",
+				},
+			})
 			assert.NoErr(t, err)
 			assert.That(t, lastUpdate.EventType, should.Equal(model.BotEventPolling))
 		})
@@ -556,7 +569,12 @@ func TestPollResponse(t *testing.T) {
 		t.Run("SubmitUpdate error", func(t *ftt.Test) {
 			updateErr = errors.New("boom")
 
-			_, err := srv.pollResponse(ctx, fakePollRequest(), &PollResponse{Cmd: PollRBE})
+			_, err := srv.pollResponse(ctx, fakePollRequest(), &PollResponse{
+				Cmd: PollRBE,
+				RBE: &BotRBEParams{
+					Instance: "some-instance",
+				},
+			})
 			assert.That(t, status.Code(err), should.Equal(codes.Internal))
 			assert.That(t, err, should.ErrLike("failed to update bot info: boom"))
 		})
