@@ -93,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6647bae5_68caae88",
+        "filename": "lucicfg/depsource/gitsource/testdata/patches/0001-Add-basic-lucicfg-package.patch",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-26T23:39:51Z",
+      "side": 1,
+      "message": "you do `to-repo` and interact with that git repo",
+      "parentUuid": "a5103877_b3854b2e",
+      "range": {
+        "startLine": 1,
+        "startChar": 5,
+        "endLine": 1,
+        "endChar": 45
+      },
+      "revId": "394352edde345b7ea1b107d10e0a255f4e1c9293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57095e54_9a7d559d",
@@ -106,6 +130,30 @@
       "writtenOn": "2025-03-26T23:32:18Z",
       "side": 1,
       "message": "is that expected? Can we mock this as well?",
+      "range": {
+        "startLine": 3,
+        "startChar": 11,
+        "endLine": 3,
+        "endChar": 37
+      },
+      "revId": "394352edde345b7ea1b107d10e0a255f4e1c9293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c133ca_f93c2573",
+        "filename": "lucicfg/depsource/gitsource/testdata/patches/0001-Add-basic-lucicfg-package.patch",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-26T23:39:51Z",
+      "side": 1,
+      "message": "these are from when I did the commit - if you do a commit you\u0027ll get some local date time. These get reconstituted in the rendered repo verbatim (they aren\u0027t a source of non-deteriminism)",
+      "parentUuid": "57095e54_9a7d559d",
       "range": {
         "startLine": 3,
         "startChar": 11,
