@@ -40,8 +40,8 @@ type RepoCache struct {
 	// batchProc is a `git --no-lazy-fetch cat-file --batch` process. Interacting with this via
 	// batchProcStdin/batchProcStdout needs to hold batchProcMu until the entire
 	// response has been consumed from batchProcStdout.
-	//batchProc     batchProc
-	//batchProcLazy batchProc
+	batchProc     batchProc
+	batchProcLazy batchProc
 }
 
 func newRepoCache(repoRoot string) (*RepoCache, error) {
@@ -51,9 +51,9 @@ func newRepoCache(repoRoot string) (*RepoCache, error) {
 		return nil, fmt.Errorf("making root dir: %w", err)
 	}
 
-	//ret.batchProc.mkCmd = ret.mkGitCmd
-	//ret.batchProcLazy.mkCmd = ret.mkGitCmd
-	//ret.batchProcLazy.lazy = true
+	ret.batchProc.mkCmd = ret.mkGitCmd
+	ret.batchProcLazy.mkCmd = ret.mkGitCmd
+	ret.batchProcLazy.lazy = true
 	return ret, nil
 }
 

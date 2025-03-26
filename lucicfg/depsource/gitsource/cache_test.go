@@ -76,7 +76,7 @@ func TestCacheForRepo(t *testing.T) {
 
 		ctx := context.Background()
 
-		tempRepo := mkRepo(t)
+		tempRepo := mkRepoRaw(t)
 
 		repo, err := cache.ForRepo(ctx, tempRepo)
 		assert.NoErr(t, err)

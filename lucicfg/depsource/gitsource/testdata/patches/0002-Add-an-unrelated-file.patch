@@ -1,7 +1,7 @@
 From 2ee3f86c1b7f56cf8f9341b7d03064645ec99913 Mon Sep 17 00:00:00 2001
 From: Exemplar Exemplaris <exemplar@example.com>
 Date: Wed, 26 Mar 2025 09:44:53 -0700
-Subject: [PATCH 2/6] Add an unrelated file
+Subject: [PATCH 2/7] Add an unrelated file
 
 ---
  unrelated_file | 1 +
