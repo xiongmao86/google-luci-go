@@ -269,6 +269,12 @@ func (s *recorderServer) UpdateInvocation(ctx context.Context, in *pb.UpdateInvo
 		if ret, err = invocations.Read(ctx, invID); err != nil {
 			return err
 		}
+		extendedProperties, err := invocations.ReadExtendedProperties(ctx, invID)
+		if err != nil {
+			return err
+		}
+		ret.ExtendedProperties = extendedProperties
+
 		// Perform validation and permission checks in the same transaction
 		// as the update, to prevent the possibility of permission check bypass
 		// (TOC/TOU bug) in the event of an update-update race.
