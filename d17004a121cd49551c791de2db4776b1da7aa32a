@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "687f242f_e3c33db3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-26T21:06:42Z",
+      "side": 1,
+      "message": "well... stdlib is still be special though?",
+      "range": {
+        "startLine": 7,
+        "startChar": 54,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "d17004a121cd49551c791de2db4776b1da7aa32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7735f10b_541d28ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-26T21:06:42Z",
+      "side": 1,
+      "message": "ack",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "d17004a121cd49551c791de2db4776b1da7aa32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea7f50d_8f9ee129",
+        "filename": "lucicfg/generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-26T21:06:42Z",
+      "side": 1,
+      "message": "would it make sense to carve out @luci right now (for the luci libraries currently embedded in stdlib?)\n\nedit: eh, not right now",
+      "revId": "d17004a121cd49551c791de2db4776b1da7aa32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f027e6b1_0f0c564b",
+        "filename": "lucicfg/generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-26T21:06:42Z",
+      "side": 1,
+      "message": "add hint \"missing @\"?",
+      "revId": "d17004a121cd49551c791de2db4776b1da7aa32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa47c8c3_06bbd557",
+        "filename": "lucicfg/generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-26T21:06:42Z",
+      "side": 1,
+      "message": "nice",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 31
+      },
+      "revId": "d17004a121cd49551c791de2db4776b1da7aa32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc61804_8bba47cf",
+        "filename": "lucicfg/pkg/pkgdef.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-26T21:06:42Z",
+      "side": 1,
+      "message": "maybe at least add @luci here",
+      "revId": "d17004a121cd49551c791de2db4776b1da7aa32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fee41ac_94aa7937",
+        "filename": "lucicfg/testdata/core/misc/can_exec.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-26T21:06:42Z",
+      "side": 1,
+      "message": "should this start with @ for clarity?",
+      "revId": "d17004a121cd49551c791de2db4776b1da7aa32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfed7508_c33aba1d",
+        "filename": "starlark/interpreter/interpreter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-26T21:06:42Z",
+      "side": 1,
+      "message": "is this intentionally non-wrapping?",
+      "revId": "d17004a121cd49551c791de2db4776b1da7aa32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
