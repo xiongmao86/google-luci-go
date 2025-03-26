@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe9bd4c1_caa55442",
+        "filename": "swarming/server/botapi/poll.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-26T18:05:48Z",
+      "side": 1,
+      "message": "I missed this in last CL, could you remove it now that we are fine with missing effective bot ID dimension?",
+      "range": {
+        "startLine": 416,
+        "startChar": 70,
+        "endLine": 417,
+        "endChar": 38
+      },
+      "revId": "260fb3c0984029ea5d65440aedd96190e95e1010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
