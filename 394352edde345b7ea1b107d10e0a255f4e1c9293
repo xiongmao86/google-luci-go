@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dea1d43_55906509",
+        "filename": "common/git/testrepo/testrepo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T23:32:18Z",
+      "side": 1,
+      "message": "My next Diablo II character name (or maybe PoE II if it will run on my aging rig...).",
+      "range": {
+        "startLine": 62,
+        "startChar": 19,
+        "endLine": 62,
+        "endChar": 38
+      },
+      "revId": "394352edde345b7ea1b107d10e0a255f4e1c9293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b7183f_6a8522a5",
+        "filename": "common/git/testrepo/testrepo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T23:32:18Z",
+      "side": 1,
+      "message": "any significance? 😊",
+      "range": {
+        "startLine": 66,
+        "startChar": 20,
+        "endLine": 66,
+        "endChar": 50
+      },
+      "revId": "394352edde345b7ea1b107d10e0a255f4e1c9293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abdf6410_bd18f8ee",
+        "filename": "common/git/testrepo/testrepo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T23:32:18Z",
+      "side": 1,
+      "message": "can we tell git to ignore its global config completely? I suspect there may be more options there that affect how the patch is applied (e.g. autocrlf crap).\n\nthough we can worry about that when it becomes a real problem",
+      "range": {
+        "startLine": 167,
+        "startChar": 30,
+        "endLine": 167,
+        "endChar": 52
+      },
+      "revId": "394352edde345b7ea1b107d10e0a255f4e1c9293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5103877_b3854b2e",
+        "filename": "lucicfg/depsource/gitsource/testdata/patches/0001-Add-basic-lucicfg-package.patch",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T23:32:18Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with git patch format. Is that the commit this patch will result in?\n\nOr more concretely, how can I figure out commit SHA1\u0027s I can use in tests just by looking at these patches?\n\nIf they are unstable or hard to figure out, maybe we need a helper function that, given a patch filename, will return the corresponding commit?",
+      "range": {
+        "startLine": 1,
+        "startChar": 5,
+        "endLine": 1,
+        "endChar": 45
+      },
+      "revId": "394352edde345b7ea1b107d10e0a255f4e1c9293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57095e54_9a7d559d",
+        "filename": "lucicfg/depsource/gitsource/testdata/patches/0001-Add-basic-lucicfg-package.patch",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T23:32:18Z",
+      "side": 1,
+      "message": "is that expected? Can we mock this as well?",
+      "range": {
+        "startLine": 3,
+        "startChar": 11,
+        "endLine": 3,
+        "endChar": 37
+      },
+      "revId": "394352edde345b7ea1b107d10e0a255f4e1c9293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
