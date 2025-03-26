@@ -49,6 +49,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "08793abd_86eab9a8",
+        "filename": "swarming/server/botapi/poll.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T02:06:43Z",
+      "side": 1,
+      "message": "I remembered why it is here. This is for /handshake, so that ancient bots can reach /bot/poll and self-update. Without poll_token they\u0027ll crash.\n\nIt is not needed in /bot/poll itself, since here we already know the bot is up-to-date (and up-to-date bots don\u0027t use this field). Removed from here.",
+      "parentUuid": "fcbbe912_54af6bb8",
+      "range": {
+        "startLine": 224,
+        "startChar": 14,
+        "endLine": 224,
+        "endChar": 35
+      },
+      "revId": "d9021b640dd8133c5e63b17bb1642e1faf660e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7cf44271_5e6c3a9d",
         "filename": "swarming/server/botapi/poll.go",
         "patchSetId": 3
