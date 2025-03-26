@@ -72,6 +72,11 @@ func (b *bqExporter) exportInvocationToBigQuery(ctx context.Context, invID invoc
 	if inv.State != pb.Invocation_FINALIZED {
 		return errors.Reason("%s not finalized", invID.Name()).Err()
 	}
+	extendedProperties, err := invocations.ReadExtendedProperties(ctx, invID)
+	if err != nil {
+		return errors.Annotate(err, "error reading extended_properties").Err()
+	}
+	inv.ExtendedProperties = extendedProperties
 	row, err := prepareInvocationRow(inv)
 	if err != nil {
 		return errors.Annotate(err, "prepare invocation row").Err()

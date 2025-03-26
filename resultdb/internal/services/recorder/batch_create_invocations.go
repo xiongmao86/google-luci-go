@@ -231,12 +231,18 @@ func getCreatedInvocationsAndUpdateTokens(ctx context.Context, idSet invocations
 	if err != nil {
 		return nil, nil, err
 	}
+	extendedPropertiesMap, err := invocations.ReadExtendedPropertiesBatch(ctx, idSet)
+	if err != nil {
+		return nil, nil, err
+	}
 
 	// Arrange them in same order as the incoming requests.
 	// Ordering is important to match the tokens.
 	invs := make([]*pb.Invocation, len(reqs))
 	for i, req := range reqs {
-		invs[i] = invMap[invocations.ID(req.InvocationId)]
+		invId := invocations.ID(req.InvocationId)
+		invs[i] = invMap[invId]
+		invs[i].ExtendedProperties = extendedPropertiesMap[invId]
 	}
 
 	tokens, err := generateTokens(ctx, invs)
