@@ -57,5 +57,15 @@ func (s *resultDBServer) GetInvocation(ctx context.Context, in *pb.GetInvocation
 		return nil, appstatus.BadRequest(err)
 	}
 
-	return invocations.Read(ctx, invocations.MustParseName(in.Name))
+	invId := invocations.MustParseName(in.Name)
+	inv, err := invocations.Read(ctx, invId)
+	if err != nil {
+		return nil, err
+	}
+	extendedProperties, err := invocations.ReadExtendedProperties(ctx, invId)
+	if err != nil {
+		return nil, err
+	}
+	inv.ExtendedProperties = extendedProperties
+	return inv, nil
 }

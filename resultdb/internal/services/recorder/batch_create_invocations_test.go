@@ -345,11 +345,17 @@ func TestBatchCreateInvocations(t *testing.T) {
 
 			inv, err := invocations.Read(ctx, "u-batch-inv")
 			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, inv, should.Match(expected))
+			extendedProperties, err := invocations.ReadExtendedProperties(ctx, "u-batch-inv")
+			assert.Loosely(t, err, should.BeNil)
+			inv.ExtendedProperties = extendedProperties
+			assert.Loosely(t, inv, should.Resemble(expected))
 
 			inv2, err := invocations.Read(ctx, "u-batch-inv2")
 			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, inv2, should.Match(expected2))
+			extendedProperties2, err := invocations.ReadExtendedProperties(ctx, "u-batch-inv2")
+			assert.Loosely(t, err, should.BeNil)
+			inv2.ExtendedProperties = extendedProperties2
+			assert.Loosely(t, inv2, should.Resemble(expected2))
 
 			// Check fields not present in the proto.
 			var invExpirationTime, expectedResultsExpirationTime time.Time
