@@ -46,6 +46,30 @@
       },
       "revId": "a70913c92c0dcb2ce9e3722bcc51f13ed4a348db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36585f4e_f3052be0",
+        "filename": "swarming/server/botapi/event.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-26T21:28:55Z",
+      "side": 1,
+      "message": "By \"everywhere\" do you mean to add `request_uuid` to all bot requests? If so I could conveniently use it for task_update API as well.",
+      "parentUuid": "cd6f8753_1eef633c",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "a70913c92c0dcb2ce9e3722bcc51f13ed4a348db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
