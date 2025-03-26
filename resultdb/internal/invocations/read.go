@@ -57,6 +57,11 @@ func ReadColumns(ctx context.Context, id ID, ptrMap map[string]any) error {
 	}
 }
 
+// Note that though ExtendedProperties is part of Invocation, it is not returned
+// here due to its max size, i.e. pbutil.MaxSizeInvocationExtendedProperties.
+// When reading a large IDSet, the total size may be too big to fit into memory.
+// To get the ExtendedProperties, use the functions ReadExtendedProperties and
+// ReadExtendedPropertiesBatch.
 func readMulti(ctx context.Context, ids IDSet, f func(id ID, inv *pb.Invocation) error) error {
 	if len(ids) == 0 {
 		return nil
@@ -84,7 +89,6 @@ func readMulti(ctx context.Context, ids IDSet, f func(id ID, inv *pb.Invocation)
 		 i.BaselineId,
 		 i.Instructions,
 		 i.TestResultVariantUnion,
-		 i.ExtendedProperties,
 		FROM Invocations i
 		WHERE i.InvocationID IN UNNEST(@invIDs)
 	`)
@@ -108,7 +112,6 @@ func readMulti(ctx context.Context, ids IDSet, f func(id ID, inv *pb.Invocation)
 			isSourceSpecFinal  spanner.NullBool
 			baselineID         spanner.NullString
 			instructions       spanutil.Compressed
-			extendedProperties spanutil.Compressed
 		)
 		err := b.FromSpanner(row, &id,
 			&inv.State,
@@ -130,7 +133,6 @@ func readMulti(ctx context.Context, ids IDSet, f func(id ID, inv *pb.Invocation)
 			&baselineID,
 			&instructions,
 			&inv.TestResultVariantUnion,
-			&extendedProperties,
 		)
 		if err != nil {
 			return err
@@ -178,16 +180,6 @@ func readMulti(ctx context.Context, ids IDSet, f func(id ID, inv *pb.Invocation)
 				return err
 			}
 			inv.Instructions = instructionutil.InstructionsWithNames(inv.Instructions, string(id))
-		}
-
-		// Deserialize from luci.resultdb.internal.invocations.ExtendedProperties
-		// and assign the wrapped map to invocation.ExtendedProperties
-		if len(extendedProperties) > 0 {
-			internalExtendedProperties := &invocationspb.ExtendedProperties{}
-			if err := proto.Unmarshal(extendedProperties, internalExtendedProperties); err != nil {
-				return err
-			}
-			inv.ExtendedProperties = internalExtendedProperties.ExtendedProperties
 		}
 
 		return f(id, inv)
@@ -442,4 +434,45 @@ func ReadFinalizedNotificationInfo(ctx context.Context, invID ID) (FinalizedNoti
 	}
 	info.IsExportRoot = isExportRoot.Valid && isExportRoot.Bool
 	return info, nil
+}
+
+// ReadExtendedProperties returns the extended_properties of one invocation.
+func ReadExtendedProperties(ctx context.Context, id ID) (map[string]*structpb.Struct, error) {
+	extendedPropertiesMap, err := ReadExtendedPropertiesBatch(ctx, NewIDSet(id))
+	if err != nil {
+		return nil, err
+	}
+	return extendedPropertiesMap[id], nil
+}
+
+// ReadExtendedProperties returns the extended_properties of multiple invocations.
+func ReadExtendedPropertiesBatch(ctx context.Context, ids IDSet) (map[ID]map[string]*structpb.Struct, error) {
+	ret := make(map[ID]map[string]*structpb.Struct)
+	err := span.Read(ctx, "Invocations", ids.Keys(), []string{"InvocationID", "ExtendedProperties"}).Do(func(r *spanner.Row) error {
+		var id ID
+		var extendedProperties spanutil.Compressed
+		if err := spanutil.FromSpanner(r, &id, &extendedProperties); err != nil {
+			return errors.Annotate(err, "failed to fetch %s", ids).Err()
+		}
+		ret[id] = nil
+		// Deserialize from luci.resultdb.internal.invocations.ExtendedProperties
+		// and assign the wrapped map to invocation.ExtendedProperties
+		if len(extendedProperties) > 0 {
+			internalExtendedProperties := &invocationspb.ExtendedProperties{}
+			if err := proto.Unmarshal(extendedProperties, internalExtendedProperties); err != nil {
+				return err
+			}
+			ret[id] = internalExtendedProperties.ExtendedProperties
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	for id := range ids {
+		if _, ok := ret[id]; !ok {
+			return nil, appstatus.Errorf(codes.NotFound, "%s not found", id.Name())
+		}
+	}
+	return ret, nil
 }
