@@ -22,6 +22,29 @@
       },
       "revId": "df65d929056ce22a6930b97671390bcccacb96a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6490b4b_5272ea04",
+        "filename": "lucicfg/testdata/pkg/deps-io/dep/load.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-26T21:57:00Z",
+      "side": 1,
+      "message": "I missed _pkg at the top and did a wtf...\n\nWhat would you think about `lucicfg.current_module().resource_path(\"res.cfg\")` and have this be a path joiney type function? The format here looks a bit arcane to me. Could even have a `...resource(...)` version that implies the io.read_file and just returns the data?",
+      "range": {
+        "startLine": 14,
+        "startChar": 43,
+        "endLine": 14,
+        "endChar": 47
+      },
+      "revId": "df65d929056ce22a6930b97671390bcccacb96a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
