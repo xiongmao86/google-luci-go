@@ -16,6 +16,23 @@
       "message": "I think the link text should be `new Auth Service UI`.",
       "revId": "a8dff68a6251ecb15fad784d59bab70b66c12f4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39469361_1dd90bc6",
+        "filename": "auth_service/services/frontend/templates/includes/base.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-26T06:44:05Z",
+      "side": 1,
+      "message": "As discussed offline, we need to link to the correct env (this will currently make LUCI Auth Service dev point to Milo prod). I\u0027ve created https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6395677 to pass it through.\n\nOnce landed, this should check if there is a non-empty value for `{{.IntegratedUI}}` and render the alert if so.",
+      "revId": "a8dff68a6251ecb15fad784d59bab70b66c12f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
