@@ -45,6 +45,30 @@
       },
       "revId": "df65d929056ce22a6930b97671390bcccacb96a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8116abc9_4502cd3f",
+        "filename": "lucicfg/testdata/pkg/deps-io/dep/load.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T22:19:12Z",
+      "side": 1,
+      "message": "1. lucicfg.current_module() is the module that executes the current thread, it generally has no relation to the module that contains the function being executed (that\u0027s why we capture _pkg in the global scope, since the global scope is executed within a thread dedicated to loading this particular module). This starlark thread stuff is somewhat confusing, since it differs from regular meaning of thread. A starlark thread usually executes a single load(...) operation. load(...) calls done from within executed Starlark file are loaded or executed using their own threads. There\u0027s just no API to reuse an existing thread for a nested load(...).\n\n2. Extra APIs can be added later if necessary.",
+      "parentUuid": "b6490b4b_5272ea04",
+      "range": {
+        "startLine": 14,
+        "startChar": 43,
+        "endLine": 14,
+        "endChar": 47
+      },
+      "revId": "df65d929056ce22a6930b97671390bcccacb96a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
