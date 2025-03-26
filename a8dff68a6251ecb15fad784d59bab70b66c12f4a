@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ded4810_d8e4b915",
+        "filename": "auth_service/services/frontend/templates/includes/base.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-26T05:32:58Z",
+      "side": 1,
+      "message": "I think the link text should be `new Auth Service UI`.",
+      "revId": "a8dff68a6251ecb15fad784d59bab70b66c12f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
