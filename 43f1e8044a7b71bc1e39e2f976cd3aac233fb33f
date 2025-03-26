@@ -56,6 +56,30 @@
       },
       "revId": "43f1e8044a7b71bc1e39e2f976cd3aac233fb33f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dcf807b_192e8a54",
+        "filename": "lucicfg/depsource/gitsource/repo_cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-26T05:42:32Z",
+      "side": 1,
+      "message": "it\u0027s actually correct as-is becuase:\n  * key cannot have a space in it\n  * value cannot have a newline\n\nSo frpintln will do `key \u003csp\u003e value \u003cnl\u003e`. I changed to fprintf with %q anyway though to make it extra clear (since with %q the user won\u0027t be able to do some dumb quote escaping thing... even though \u0027the user\u0027 is literally just our own process with strings that belong to the process 😊)",
+      "parentUuid": "2a783724_aee397cc",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 37
+      },
+      "revId": "43f1e8044a7b71bc1e39e2f976cd3aac233fb33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
