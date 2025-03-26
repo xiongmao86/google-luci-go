@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8719cb47_0e6601a9",
+        "filename": "starlark/interpreter/interpreter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-26T22:06:17Z",
+      "side": 1,
+      "message": "they",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "15f63fb4_9391d380",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "starlark/interpreter/interpreter.go",
+              "range": {
+                "startLine": 264,
+                "startChar": 0,
+                "endLine": 265,
+                "endChar": 0
+              },
+              "replacement": "\t// (but affects loads and execs they may do in Starlark code).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1ac6ebed5a8c78f983d268a59f3ac5bc8741f101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a97281_f9c88680",
+        "filename": "starlark/interpreter/interpreter_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-26T22:06:17Z",
+      "side": 1,
+      "message": "btw you can just use t.Run for these since they aren\u0027t nested...",
+      "revId": "1ac6ebed5a8c78f983d268a59f3ac5bc8741f101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
