@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01e522e5_434c15a2",
+        "filename": "milo/ui/docs/guides/google_analytics_integration.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-03-26T22:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66967c29_574407dc",
+      "revId": "a127ba72381798acc659c864dd5cd8e86ff4466c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2da22cc_6d225966",
@@ -49,6 +67,30 @@
       "writtenOn": "2025-03-26T06:30:36Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 2
+      },
+      "revId": "a127ba72381798acc659c864dd5cd8e86ff4466c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce7cc5ec_69006d85",
+        "filename": "milo/ui/docs/guides/using_feature_flags.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-03-26T22:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2da22cc_6d225966",
       "range": {
         "startLine": 38,
         "startChar": 0,
