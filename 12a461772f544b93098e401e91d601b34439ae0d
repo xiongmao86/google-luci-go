@@ -212,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6263b5d3_ecd08b87",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-26T11:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb82669a_6f4415dc",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 0
+      },
+      "revId": "12a461772f544b93098e401e91d601b34439ae0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e08951a4_d14497b7",
@@ -279,6 +303,30 @@
           ]
         }
       ],
+      "revId": "12a461772f544b93098e401e91d601b34439ae0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "474a1d72_d6626c69",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-26T11:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e08951a4_d14497b7",
+      "range": {
+        "startLine": 282,
+        "startChar": 55,
+        "endLine": 282,
+        "endChar": 56
+      },
       "revId": "12a461772f544b93098e401e91d601b34439ae0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
