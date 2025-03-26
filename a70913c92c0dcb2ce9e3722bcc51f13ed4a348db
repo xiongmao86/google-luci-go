@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d7d2463_1e0d158c",
+        "filename": "swarming/server/botapi/event.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-26T20:16:26Z",
+      "side": 1,
+      "message": "It looks like only the [bot/poll requests have `request_uuid` field](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/luci/appengine/swarming/swarming_bot/bot_code/remote_client.py;l\u003d393). Did I miss anything?",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "a70913c92c0dcb2ce9e3722bcc51f13ed4a348db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
