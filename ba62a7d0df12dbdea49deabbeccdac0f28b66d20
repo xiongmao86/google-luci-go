@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba18704_61b7deac",
+        "filename": "lucicfg/lockfilepb/lockfile.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T21:52:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f9e5583_229c8d8b",
+      "range": {
+        "startLine": 33,
+        "startChar": 32,
+        "endLine": 33,
+        "endChar": 41
+      },
+      "revId": "ba62a7d0df12dbdea49deabbeccdac0f28b66d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8df25254_feb561f7",
@@ -130,6 +154,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "289d4334_2381ee50",
+        "filename": "lucicfg/lockfilepb/lockfile.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T21:52:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7dee006_f98633b5",
+      "range": {
+        "startLine": 51,
+        "startChar": 9,
+        "endLine": 51,
+        "endChar": 11
+      },
+      "revId": "ba62a7d0df12dbdea49deabbeccdac0f28b66d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c3cab44_18163c0e",
@@ -167,6 +215,30 @@
           ]
         }
       ],
+      "revId": "ba62a7d0df12dbdea49deabbeccdac0f28b66d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f9c0507_fdd8f556",
+        "filename": "lucicfg/lockfilepb/lockfile.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T21:52:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c3cab44_18163c0e",
+      "range": {
+        "startLine": 69,
+        "startChar": 18,
+        "endLine": 69,
+        "endChar": 23
+      },
       "revId": "ba62a7d0df12dbdea49deabbeccdac0f28b66d20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -241,6 +313,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d820a0e_888e67e0",
+        "filename": "lucicfg/lockfilepb/lockfile.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T21:52:21Z",
+      "side": 1,
+      "message": "no, it is more useful to keep it this way. We discussed that when I was adding https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/pkg/pkg.go#57",
+      "parentUuid": "0d897562_b8adc379",
+      "range": {
+        "startLine": 84,
+        "startChar": 41,
+        "endLine": 84,
+        "endChar": 49
+      },
+      "revId": "ba62a7d0df12dbdea49deabbeccdac0f28b66d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24bc2cbe_acaf4f2f",
@@ -278,6 +374,30 @@
           ]
         }
       ],
+      "revId": "ba62a7d0df12dbdea49deabbeccdac0f28b66d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0e83b6_5c8138f0",
+        "filename": "lucicfg/lockfilepb/lockfile.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-26T21:52:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24bc2cbe_acaf4f2f",
+      "range": {
+        "startLine": 92,
+        "startChar": 38,
+        "endLine": 92,
+        "endChar": 43
+      },
       "revId": "ba62a7d0df12dbdea49deabbeccdac0f28b66d20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
