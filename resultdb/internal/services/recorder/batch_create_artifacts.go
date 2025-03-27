@@ -58,6 +58,7 @@ const MaxShardContentSize = bq.RowMaxBytes - 10*1024
 const LookbackWindow = 1024
 
 type artifactCreationRequest struct {
+	// the flat test id.
 	testID      string
 	resultID    string
 	artifactID  string
@@ -94,27 +95,74 @@ func (a *artifactCreationRequest) parentID() string {
 	return artifacts.ParentID(a.testID, a.resultID)
 }
 
-func parseCreateArtifactRequest(req *pb.CreateArtifactRequest) (invocations.ID, *artifactCreationRequest, error) {
+func parseCreateArtifactRequest(req *pb.CreateArtifactRequest, isNestedRequest bool, cfg *config.CompiledServiceConfig) (invocations.ID, *artifactCreationRequest, error) {
 	if req.GetArtifact() == nil {
 		return "", nil, errors.Reason("artifact: unspecified").Err()
 	}
-	if err := pbutil.ValidateArtifactID(req.Artifact.ArtifactId); err != nil {
-		return "", nil, errors.Annotate(err, "artifact_id").Err()
+	var invID, testID, resultID string
+	var err error
+
+	if req.Parent != "" && (req.Invocation != "" || req.Artifact.TestIdStructured != nil || req.Artifact.ResultId != "") {
+		return "", nil, errors.Reason("invocation, test_id_structured, and result_id must be empty if parent is set").Err()
 	}
-	if req.Artifact.ContentType != "" {
-		if _, _, err := mime.ParseMediaType(req.Artifact.ContentType); err != nil {
-			return "", nil, errors.Annotate(err, "content_type").Err()
+
+	if req.Invocation != "" {
+		if invID, err = pbutil.ParseInvocationName(req.Invocation); err != nil {
+			return "", nil, errors.Annotate(err, "invocation").Err()
+		}
+	}
+	if req.Parent != "" {
+		invID, testID, resultID, err = pbutil.ParseTestResultName(req.Parent)
+		if err != nil {
+			if invID, err = pbutil.ParseInvocationName(req.Parent); err != nil {
+				return "", nil, errors.Reason("parent: neither valid invocation name nor valid test result name").Err()
+			}
 		}
 	}
 
-	// parent
-	if req.Parent == "" {
-		return "", nil, errors.Reason("parent: unspecified").Err()
+	if isNestedRequest && invID == "" {
+		return "", nil, errors.Reason("both invocation_id and parent are unspecified").Err()
+
 	}
-	invIDStr, testID, resultID, err := pbutil.ParseTestResultName(req.Parent)
-	if err != nil {
-		if invIDStr, err = pbutil.ParseInvocationName(req.Parent); err != nil {
-			return "", nil, errors.Reason("parent: neither valid invocation name nor valid test result name").Err()
+
+	if req.Artifact.TestIdStructured != nil {
+		// validate test id structured
+		testIDBase := pbutil.BaseTestIdentifier{
+			ModuleName:   req.Artifact.TestIdStructured.ModuleName,
+			ModuleScheme: req.Artifact.TestIdStructured.ModuleScheme,
+			CoarseName:   req.Artifact.TestIdStructured.CoarseName,
+			FineName:     req.Artifact.TestIdStructured.FineName,
+			CaseName:     req.Artifact.TestIdStructured.CaseName,
+		}
+		if err := pbutil.ValidateBaseTestIdentifier(testIDBase); err != nil {
+			return "", nil, err
+		}
+		// Validate the test identifier meets the requirements of the scheme.
+		// This is enforced only at upload time.
+		if err := validateTestIDToScheme(cfg, testIDBase); err != nil {
+			return "", nil, errors.Annotate(err, "test_id_structured").Err()
+		}
+		if req.Artifact.ResultId == "" {
+			return "", nil, errors.Reason("result_id is required if test_id_structured is specified").Err()
+		}
+		if err := pbutil.ValidateResultID(req.Artifact.ResultId); err != nil {
+			return "", nil, err
+		}
+		testID = pbutil.EncodeTestID(testIDBase)
+		resultID = req.Artifact.ResultId
+	}
+
+	if req.Artifact.ResultId != "" && req.Artifact.TestIdStructured == nil {
+		return "", nil, errors.Reason("test_id_structured is required if result_id is specified").Err()
+	}
+
+	if err := pbutil.ValidateArtifactID(req.Artifact.ArtifactId); err != nil {
+		return "", nil, errors.Annotate(err, "artifact_id").Err()
+	}
+
+	if req.Artifact.ContentType != "" {
+		if _, _, err := mime.ParseMediaType(req.Artifact.ContentType); err != nil {
+			return "", nil, errors.Annotate(err, "content_type").Err()
 		}
 	}
 
@@ -135,7 +183,7 @@ func parseCreateArtifactRequest(req *pb.CreateArtifactRequest) (invocations.ID, 
 		}
 	}
 
-	return invocations.ID(invIDStr), &artifactCreationRequest{
+	return invocations.ID(invID), &artifactCreationRequest{
 		artifactID:  req.Artifact.ArtifactId,
 		contentType: req.Artifact.ContentType,
 		data:        req.Artifact.Contents,
@@ -154,25 +202,40 @@ func parseCreateArtifactRequest(req *pb.CreateArtifactRequest) (invocations.ID, 
 // - the total size exceeds MaxBatchCreateArtifactSize, or
 // - there are more than one invocations associated with the artifacts.
 // - both data and a GCS URI are supplied
-func parseBatchCreateArtifactsRequest(in *pb.BatchCreateArtifactsRequest) (invocations.ID, []*artifactCreationRequest, error) {
+func parseBatchCreateArtifactsRequest(in *pb.BatchCreateArtifactsRequest, cfg *config.CompiledServiceConfig) (invocations.ID, []*artifactCreationRequest, error) {
 	var tSize int64
 	var invID invocations.ID
 
 	if err := pbutil.ValidateBatchRequestCount(len(in.Requests)); err != nil {
 		return "", nil, err
 	}
+
+	if in.Invocation != "" {
+		if err := pbutil.ValidateInvocationName(in.Invocation); err != nil {
+			return "", nil, errors.Annotate(err, "invocation").Err()
+		}
+		invID = invocations.MustParseName(in.Invocation)
+		// ensure parent are not set for all childs
+		if err := validateParentExistence(in.Requests, false); err != nil {
+			return "", nil, err
+		}
+	} else {
+		// ensure parent are set for all childs
+		if err := validateParentExistence(in.Requests, true); err != nil {
+			return "", nil, err
+		}
+	}
+
 	arts := make([]*artifactCreationRequest, len(in.Requests))
 	for i, req := range in.Requests {
-		inv, art, err := parseCreateArtifactRequest(req)
+		inv, art, err := parseCreateArtifactRequest(req, true, cfg)
 		if err != nil {
 			return "", nil, errors.Annotate(err, "requests[%d]", i).Err()
 		}
-		switch {
-		case invID == "":
-			invID = inv
-		case invID != inv:
+		if inv != "" && invID != "" && inv != invID {
 			return "", nil, errors.Reason("requests[%d]: only one invocation is allowed: %q, %q", i, invID, inv).Err()
 		}
+		invID = inv
 
 		// TODO(ddoman): limit the max request body size in prpc level.
 		tSize += art.size
@@ -182,6 +245,18 @@ func parseBatchCreateArtifactsRequest(in *pb.BatchCreateArtifactsRequest) (invoc
 		arts[i] = art
 	}
 	return invID, arts, nil
+}
+
+func validateParentExistence(requests []*pb.CreateArtifactRequest, existence bool) error {
+	for i, req := range requests {
+		if req.Parent == "" && existence {
+			return errors.Reason("requests[%d]: parent must be specified if top-level invocation is not set", i).Err()
+		}
+		if req.Parent != "" && !existence {
+			return errors.Reason("requests[%d]: parent must NOT be specified if top-level invocation is set", i).Err()
+		}
+	}
+	return nil
 }
 
 // findNewArtifacts returns a list of the artifacts that don't have states yet.
@@ -393,7 +468,12 @@ func (s *recorderServer) BatchCreateArtifacts(ctx context.Context, in *pb.BatchC
 		logging.Debugf(ctx, "Received a BatchCreateArtifactsRequest with 0 requests; returning")
 		return &pb.BatchCreateArtifactsResponse{}, nil
 	}
-	invID, arts, err := parseBatchCreateArtifactsRequest(in)
+	cfg, err := config.Service(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	invID, arts, err := parseBatchCreateArtifactsRequest(in, cfg)
 	if err != nil {
 		return nil, appstatus.BadRequest(err)
 	}
