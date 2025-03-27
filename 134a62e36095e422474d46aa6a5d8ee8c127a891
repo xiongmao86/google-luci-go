@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe79471c_e12b71ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-27T21:36:31Z",
+      "side": 1,
+      "message": "Thanks for working on this! I have some high level feedback:\n\n1. See comments for more detail - I think we should try to improve the separation of concerns in this code a bit. ie: Right now our `useExportData` seems to be very coupled to the logic of how data is rendered in our grid, and it would be good to adjust the design so that more presentation-specific logic is happening within presentaiton focused layers. \n2. This change introduces quite a lot of new logic but doesn\u0027t have any tests. I think it would be good for us to add some more tests.",
+      "revId": "134a62e36095e422474d46aa6a5d8ee8c127a891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b81bd5_6cb91812",
+        "filename": "milo/ui/src/fleet/components/device_table/export_button.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-27T21:36:31Z",
+      "side": 1,
+      "message": "Design nits on hideMenu: \n\n1. I think this should be explicitly listed as a prop that\u0027s defined explciitly in PropTypes, etc since this is a pretty important bit of functionality for this component. \n2. A best practice for event handlers is to name them after the event that\u0027s being triggered, not the functionality that triggering that event does. ie: In this case, we might want to name this function something like `handleExportComplete`, then the calling component can close the menu based on this. By writing the code this way we\u0027re not having this component make as many assumptions about what it\u0027s callers are doing.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "134a62e36095e422474d46aa6a5d8ee8c127a891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18bea8b2_b3d8688b",
+        "filename": "milo/ui/src/fleet/components/device_table/use_export_data.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-27T21:36:31Z",
+      "side": 1,
+      "message": "I\u0027m finding the relationship between `exportAll` and `selectedRowIds` to be confusing - I\u0027m also feeling a little bit like this distinction causes us to need to spread out too much logic across different layers. For example, it is surprising to me that `useExportData` needs to understand the current grid API context or what the notion of the current page we\u0027re on is.\n\nI have a proposal for simplifying the design of this code:\n\n1. Instead of having separate `exportAll` and `selectedRowIds` concepts, only have a `selectedRowIds` and default to exporting everything if no `selectedRowIds` are defined. \n2. Remove all gridApi code from `useExportData`. Instead, pass in the current page of IDs to `useExportData` if the user selected a set of options that results in exporting their current page. \n3. Rename `selectedRowIds` to something like `idsToExport` - and instead of passing in griw row models to `useExportData`, pass in only the IDs that we\u0027re sending our RPC. \n\nThis proposed design will make it easier for us to keeep the logic for determining what the user is exporting in one place (the component code) while making sure `useExportData` is focusing only on what it needs to know in order to executre its job of handling export requests to our pRPC API. \n\nThe core idea that `useExportData` probably shouldn\u0027t need to know about what export options are presented to the user, what the concept of a \"current page\" is, what the concept of a selected row is, etc - because these are presentation layer concerns.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "398ae06a_ce63d446",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/device_table/use_export_data.ts",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "export const useExportData \u003d () \u003d\u003e {\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/device_table/use_export_data.ts",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "  const selectedRowIds \u003d gridApi.current.getAllRowIds().map((id) \u003d\u003e id as string);\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/device_table/use_export_data.ts",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "      ids: selectedRowIds,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "134a62e36095e422474d46aa6a5d8ee8c127a891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e8b4977_cf17016c",
+        "filename": "milo/ui/src/fleet/components/device_table/use_export_data.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-27T21:36:31Z",
+      "side": 1,
+      "message": "Related to the above feedback, I think we might want to move the logic for passing in columns to `useExportData` to our calling compoennt. \n\nBy decoupling this logic from this function, that will enable us to more easily update our code in the future to support new use cases. For example, one day we might want to support exporting CSVs of devices outside the context of a data grid where the columns might be defined by something other than what the user has currently configured. \n\nThis design will make the code more robust to such possible future changes.",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 62,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "be1cf33a_cbc48bde",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/device_table/use_export_data.ts",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "milo/ui/src/fleet/components/device_table/use_export_data.ts",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "export const useExportData \u003d (exportAll: boolean, selectedRowIds?: string[]) \u003d\u003e {\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/device_table/use_export_data.ts",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "milo/ui/src/fleet/components/device_table/use_export_data.ts",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "134a62e36095e422474d46aa6a5d8ee8c127a891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
