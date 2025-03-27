@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9187b84a_39f0f874",
+        "filename": "lucicfg/depsource/gitsource/repo_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-27T01:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "205a89da_1b574616",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 60
+      },
+      "revId": "6bdf72ce55bcee27b1a760147b46c8a4985bd447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39ba77f0_64a1df5e",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-18T17:25:59Z",
       "side": 1,
       "message": "how does shutdown work? I don\u0027t think it is nice to keep these processes hanging like that",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "6bdf72ce55bcee27b1a760147b46c8a4985bd447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e7a55a_96fd1c70",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-27T01:53:15Z",
+      "side": 1,
+      "message": "Added a way to close these out for a given RepoCache.",
+      "parentUuid": "39ba77f0_64a1df5e",
       "range": {
         "startLine": 33,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e128d055_8032bf1d",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-27T01:53:15Z",
+      "side": 1,
+      "message": "Yeah... I\u0027m not sure why this is here. I\u0027ll remove it and fix whatever came out of this.",
+      "parentUuid": "6b23c0ec_f874387c",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "6bdf72ce55bcee27b1a760147b46c8a4985bd447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "903be8e2_d5b3b925",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-03-18T17:25:59Z",
       "side": 1,
       "message": "Does this have any chance of \"corrupting\" git state if killed midway though some write? Maybe need to do Terminate + timeout + kill instead?",
+      "range": {
+        "startLine": 52,
+        "startChar": 16,
+        "endLine": 52,
+        "endChar": 20
+      },
+      "revId": "6bdf72ce55bcee27b1a760147b46c8a4985bd447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e1ff541_26610d9a",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-27T01:53:15Z",
+      "side": 1,
+      "message": "No - any fetches it does will either be atomically added as packfiles or not.",
+      "parentUuid": "903be8e2_d5b3b925",
       "range": {
         "startLine": 52,
         "startChar": 16,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ebea643_0d7a586d",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-27T01:53:15Z",
+      "side": 1,
+      "message": "Killing the underlying process will already have closed this.",
+      "parentUuid": "ea41cd1b_30d0b75a",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 9
+      },
+      "revId": "6bdf72ce55bcee27b1a760147b46c8a4985bd447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ff73a7a_039a9c6c",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-03-18T17:25:59Z",
       "side": 1,
       "message": "I wonder if we should bother propagating context.Context here, and repsecting its timeout and cancelation (to make \"Ctrl+C\" snappy)",
+      "range": {
+        "startLine": 62,
+        "startChar": 20,
+        "endLine": 62,
+        "endChar": 46
+      },
+      "revId": "6bdf72ce55bcee27b1a760147b46c8a4985bd447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa3db38_653f1ddc",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-27T01:53:15Z",
+      "side": 1,
+      "message": "yeah this was a good call and not as much as a pain as I thought it would be - done",
+      "parentUuid": "6ff73a7a_039a9c6c",
       "range": {
         "startLine": 62,
         "startChar": 20,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa9c4a6_9727a02c",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-27T01:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67a48c62_ddf1e185",
+      "range": {
+        "startLine": 109,
+        "startChar": 25,
+        "endLine": 109,
+        "endChar": 38
+      },
+      "revId": "6bdf72ce55bcee27b1a760147b46c8a4985bd447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a95d4f2a_e1e6fae3",
@@ -175,6 +343,30 @@
       "writtenOn": "2025-03-18T17:25:59Z",
       "side": 1,
       "message": "if I remember defers correctly, mu is already unlocked?",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 17
+      },
+      "revId": "6bdf72ce55bcee27b1a760147b46c8a4985bd447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a89fb156_a2f304f2",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-27T01:53:15Z",
+      "side": 1,
+      "message": "oh. yep you\u0027re right.",
+      "parentUuid": "a95d4f2a_e1e6fae3",
       "range": {
         "startLine": 147,
         "startChar": 6,
