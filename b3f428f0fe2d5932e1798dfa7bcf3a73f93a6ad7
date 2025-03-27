@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "274b2367_2dd2bd73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-27T22:26:29Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "b3f428f0fe2d5932e1798dfa7bcf3a73f93a6ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "476be003_49fc279d",
+        "filename": "swarming/server/botapi/task_update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-27T22:26:29Z",
+      "side": 1,
+      "message": "changed these to pointers so we could tell the nil and zero values apart",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 45
+      },
+      "revId": "b3f428f0fe2d5932e1798dfa7bcf3a73f93a6ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0864312d_9a959ebb",
+        "filename": "swarming/server/botapi/task_update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-27T22:26:29Z",
+      "side": 1,
+      "message": "py side only requires duration to be set when performance_stats is set, but I think the requirement should be mutual.",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 56
+      },
+      "revId": "b3f428f0fe2d5932e1798dfa7bcf3a73f93a6ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e439b7f_d4f08409",
+        "filename": "swarming/server/botapi/task_update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-27T22:26:29Z",
+      "side": 1,
+      "message": "Py side has an additional check on if (isolated_stats or cipd_stats) and bot_overhead is None, but it doesn\u0027t check the other stats fields...\n\nI\u0027m not really sure if we need this kind of validation or not so I dropped it. WDYT?",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 2
+      },
+      "revId": "b3f428f0fe2d5932e1798dfa7bcf3a73f93a6ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
