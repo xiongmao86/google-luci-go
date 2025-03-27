@@ -59,9 +59,11 @@ func TestEntryOnDisk(t *testing.T) {
 			"a/b/c/main.star": `print("Hi")`,
 		})
 
-		entry, err := EntryOnDisk(ctx, filepath.Join(tmp, "a/b/c/main.star"), repoMgr, nil)
+		entry, lf, err := EntryOnDisk(ctx, filepath.Join(tmp, "a/b/c/main.star"), repoMgr, nil)
 		assert.NoErr(t, err)
 		assert.That(t, entry.Local.DiskPath, should.Equal(filepath.Join(tmp, "a/b/c")))
+
+		_ = lf // TODO
 
 		_, src, err := entry.Main(ctx, "main.star")
 		assert.NoErr(t, err)
@@ -83,9 +85,11 @@ func TestEntryOnDisk(t *testing.T) {
 			"a/b/c/main.star": `print("Hi")`,
 		})
 
-		entry, err := EntryOnDisk(ctx, filepath.Join(tmp, "a/b/c/main.star"), repoMgr, nil)
+		entry, lf, err := EntryOnDisk(ctx, filepath.Join(tmp, "a/b/c/main.star"), repoMgr, nil)
 		assert.NoErr(t, err)
 		assert.That(t, entry.Local.DiskPath, should.Equal(filepath.Join(tmp, "a/b")))
+
+		_ = lf // TOOD
 
 		_, src, err := entry.Main(ctx, "c/main.star")
 		assert.NoErr(t, err)
@@ -133,8 +137,10 @@ func TestEntryOnDisk(t *testing.T) {
 			`,
 		})
 
-		entry, err := EntryOnDisk(ctx, filepath.Join(tmp, "a/b/c/main.star"), repoMgr, nil)
+		entry, lf, err := EntryOnDisk(ctx, filepath.Join(tmp, "a/b/c/main.star"), repoMgr, nil)
 		assert.NoErr(t, err)
+
+		_ = lf // TODO
 
 		assert.That(t, slices.Sorted(maps.Keys(entry.Deps)), should.Match([]string{
 			"local",
@@ -162,7 +168,7 @@ func TestEntryOnDisk(t *testing.T) {
 			".git/config":  `# Denotes repo root`,
 			"PACKAGE.star": ``,
 		})
-		_, err := EntryOnDisk(ctx, filepath.Join(tmp, "main.star"), repoMgr, nil)
+		_, _, err := EntryOnDisk(ctx, filepath.Join(tmp, "main.star"), repoMgr, nil)
 		assert.That(t, err, should.ErrLike(`PACKAGE.star must call pkg.declare(...)`))
 	})
 
@@ -174,7 +180,7 @@ func TestEntryOnDisk(t *testing.T) {
 				pkg.entrypoint("missing.star")
 			`,
 		})
-		_, err := EntryOnDisk(ctx, filepath.Join(tmp, "missing.star"), repoMgr, nil)
+		_, _, err := EntryOnDisk(ctx, filepath.Join(tmp, "missing.star"), repoMgr, nil)
 		assert.That(t, err, should.ErrLike(`entry point "missing.star": no such file in the package`))
 	})
 
@@ -190,7 +196,7 @@ func TestEntryOnDisk(t *testing.T) {
 			"another1.star": `print("Hi")`,
 			"another2.star": `print("Hi")`,
 		})
-		_, err := EntryOnDisk(ctx, filepath.Join(tmp, "main.star"), repoMgr, nil)
+		_, _, err := EntryOnDisk(ctx, filepath.Join(tmp, "main.star"), repoMgr, nil)
 		assert.That(t, err, should.ErrLike(
 			`main.star is not declared as a pkg.entrypoint(...) in PACKAGE.star and thus cannot be executed. Available entrypoints: [another1.star another2.star]`))
 	})
@@ -214,7 +220,7 @@ func TestEntryOnDisk(t *testing.T) {
 			`,
 		})
 
-		_, err := EntryOnDisk(ctx, filepath.Join(tmp, "a/pkg/main.star"), nil, nil)
+		_, _, err := EntryOnDisk(ctx, filepath.Join(tmp, "a/pkg/main.star"), nil, nil)
 		assert.That(t, err, should.ErrLike(
 			`bad dependency on "@local": a local dependency must not point outside of the repository it is declared in`))
 	})
@@ -239,7 +245,7 @@ func TestEntryOnDisk(t *testing.T) {
 			`,
 		})
 
-		_, err := EntryOnDisk(ctx, filepath.Join(tmp, "pkg/main.star"), nil, nil)
+		_, _, err := EntryOnDisk(ctx, filepath.Join(tmp, "pkg/main.star"), nil, nil)
 		assert.That(t, err, should.ErrLike(
 			`bad dependency on "@local": a local dependency should not reside in a git submodule`))
 	})
@@ -273,7 +279,7 @@ func TestEntryOnDisk(t *testing.T) {
 			`,
 		})
 
-		_, err := EntryOnDisk(ctx, filepath.Join(tmp, "pkg/main.star"), nil, nil)
+		_, _, err := EntryOnDisk(ctx, filepath.Join(tmp, "pkg/main.star"), nil, nil)
 		assert.That(t, err, should.ErrLike(
 			`bad dependency on "@local-2": a local dependency should not reside in a git submodule`))
 	})
