@@ -22,10 +22,13 @@ import (
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
+	"go.chromium.org/luci/swarming/server/botsession"
 	"go.chromium.org/luci/swarming/server/botsrv"
 	"go.chromium.org/luci/swarming/server/model"
 	"go.chromium.org/luci/swarming/server/tasks"
@@ -146,8 +149,39 @@ func (srv *BotAPIServer) TaskUpdate(ctx context.Context, body *TaskUpdateRequest
 		return nil, err
 	}
 
-	_ = updateOp
-	return nil, status.Errorf(codes.Unimplemented, "not implemented yet")
+	var outcome *tasks.UpdateTxnOutcome
+	update := &model.BotInfoUpdate{
+		BotID:         r.Session.BotId,
+		EventDedupKey: body.RequestUUID,
+		Prepare: func(ctx context.Context, _ *model.BotInfo) (proceed bool, err error) {
+			outcome, err = srv.taskWriteOp.UpdateTxn(ctx, updateOp)
+			proceed = err == nil
+			return
+		},
+		CallInfo: botCallInfo(ctx, &model.BotEventCallInfo{
+			SessionID: r.Session.SessionId,
+		}),
+		CalculateEventType: func(ctx context.Context) model.BotEventType {
+			return outcome.BotEventType
+		},
+	}
+
+	if err := srv.submitUpdate(ctx, update); err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to update the task: %s", err)
+	}
+
+	// Bump the session expiry.
+	r.Session.DebugInfo = botsession.DebugInfo(ctx, srv.version)
+	r.Session.Expiry = timestamppb.New(clock.Now(ctx).Add(botsession.Expiry))
+	session, err := botsession.Marshal(r.Session, srv.hmacSecret)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "fail to marshal session proto: %s", err)
+	}
+
+	return &TaskUpdateResponse{
+		MustStop: outcome.MustStop,
+		OK:       true,
+		Session:  session}, nil
 }
 
 // processTaskUpdate validates body and prepares the parameters to perform the task update.

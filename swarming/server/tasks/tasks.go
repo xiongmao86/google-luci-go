@@ -105,6 +105,8 @@ type TaskWriteOp interface {
 	ClaimTxn(ctx context.Context, op *ClaimOp, bot *BotDetails) (*ClaimTxnOutcome, error)
 	// FinishClaimOp calls op.Finish, but it can be mocked in tests.
 	FinishClaimOp(ctx context.Context, op *ClaimOp, outcome *ClaimTxnOutcome)
+	// UpdateTxn calls op.UpdateTxn, but it can be mocked in tests.
+	UpdateTxn(ctx context.Context, op *UpdateOp) (*UpdateTxnOutcome, error)
 }
 
 type TaskWriteOpProd struct{}
@@ -115,4 +117,8 @@ func (t *TaskWriteOpProd) ClaimTxn(ctx context.Context, op *ClaimOp, bot *BotDet
 
 func (t *TaskWriteOpProd) FinishClaimOp(ctx context.Context, op *ClaimOp, outcome *ClaimTxnOutcome) {
 	op.Finished(ctx, outcome)
+}
+
+func (t *TaskWriteOpProd) UpdateTxn(ctx context.Context, op *UpdateOp) (*UpdateTxnOutcome, error) {
+	return op.UpdateTxn(ctx)
 }

@@ -15,6 +15,9 @@
 package tasks
 
 import (
+	"context"
+
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/swarming/server/model"
@@ -60,4 +63,22 @@ type UpdateOp struct {
 	LifecycleTasks LifecycleTasks
 	// ServerVersion is the current Swarming server version.
 	ServerVersion string
+}
+
+type UpdateTxnOutcome struct {
+	BotEventType model.BotEventType
+	MustStop     bool
+}
+
+// UpdateTxn is called inside a transaction to update task result entities.
+//
+// Below entities may be created/updated:
+// - TaskResultSummary
+// - TaskRunResult
+// - TaskOutputChunk
+// - PerformanceStats
+//
+// May be retried a bunch of times in case the transaction is retried.
+func (op *UpdateOp) UpdateTxn(ctx context.Context) (*UpdateTxnOutcome, error) {
+	return nil, errors.New("Not impplemented yet")
 }
