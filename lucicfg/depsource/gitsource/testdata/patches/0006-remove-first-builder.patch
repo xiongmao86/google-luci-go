@@ -1,7 +1,7 @@
 From 73bd1be998e9effd633fd2fc4428f8081b231fb6 Mon Sep 17 00:00:00 2001
 From: Exemplar Exemplaris <exemplar@example.com>
 Date: Wed, 26 Mar 2025 09:52:22 -0700
-Subject: [PATCH 6/6] remove first builder
+Subject: [PATCH 6/7] remove first builder
 
 ---
  subdir/builders.json | 1 -

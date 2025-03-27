@@ -1,7 +1,7 @@
 From 7b1085476b595ec17c51ffb664766efa2d3b2a28 Mon Sep 17 00:00:00 2001
 From: Exemplar Exemplaris <exemplar@example.com>
 Date: Wed, 26 Mar 2025 09:45:48 -0700
-Subject: [PATCH 3/6] Add luci project name
+Subject: [PATCH 3/7] Add luci project name
 
 ---
  subdir/generated/project.cfg | 16 ++++++++++++++++

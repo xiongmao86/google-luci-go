@@ -1,7 +1,7 @@
 From 0e63e40753dca5f413b7462add8566559d8083b5 Mon Sep 17 00:00:00 2001
 From: Exemplar Exemplaris <exemplar@example.com>
 Date: Wed, 26 Mar 2025 09:43:55 -0700
-Subject: [PATCH 1/6] Add basic lucicfg package.
+Subject: [PATCH 1/7] Add basic lucicfg package.
 
 ---
  subdir/PACKAGE.star | 6 ++++++
