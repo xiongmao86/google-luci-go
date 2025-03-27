@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2395cc10_1cb7458b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2025-03-27T16:06:12Z",
+      "side": 1,
+      "message": "LGTM but there are some small issues.",
+      "revId": "90a10b4ded3098f05a7393b71db4be37feb9449f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23bae5ec_b2cfaade",
