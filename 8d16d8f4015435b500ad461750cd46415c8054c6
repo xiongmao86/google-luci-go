@@ -16,6 +16,40 @@
       "message": "Thank you Haiyang.",
       "revId": "8d16d8f4015435b500ad461750cd46415c8054c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0234426c_fa91a4ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-27T02:13:45Z",
+      "side": 1,
+      "message": "Thanks for following up on this!",
+      "revId": "8d16d8f4015435b500ad461750cd46415c8054c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6306c713_b95a88f0",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-27T02:13:45Z",
+      "side": 1,
+      "message": "I think this change would be clearer if we modify Read and ReadBatch to take a mask value, e.g.\n\n```\ntype ReadMask int\n\nconst (\n   // Read all invocation properties. Note that each invocation may\n   // include large extended properties (2MB).\n   AllFields ReadMask \u003d iota\n   // Read all invocation fields, except extended properties.\n   ExcludeExtendedProperties\n)\n\n\nfunc Read(ctx context.Context, id ID, mask ReadMask) { ...}\n\nfunc ReadBatch(ctx context.Context, ids IDSet, mask ReadMask) { ... }\n```\n\nThis:\n- avoids the duplicated code of clients needing to merge the seperate extended properties read with the base read, as well as the minor benefit of avoiding two spanner read RPCs.\n- makes clear everywhere where an invocation is read what fields are read. Currently one might call Read(...) believing one gets a whole invocation, when, in fact, you don\u0027t.\n\nSites we\u0027d need to update:\nhttps://source.chromium.org/search?q\u003d%22invocations.Read%28%22%20lang:go\nhttps://source.chromium.org/search?q\u003d%22invocations.ReadBatch%28%22%20lang:go",
+      "revId": "8d16d8f4015435b500ad461750cd46415c8054c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
