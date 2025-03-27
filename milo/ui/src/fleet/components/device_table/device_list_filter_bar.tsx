@@ -12,8 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { useMemo } from 'react';
+import { Alert, Box } from '@mui/material';
+import { useMemo, useState } from 'react';
 
+import { SearchInput } from '@/common/components/search_input';
 import { OptionCategory, SelectedOptions } from '@/fleet/types';
 
 import { SelectedChip } from '../filter_dropdown/selected_chip';
@@ -41,6 +43,80 @@ function elevateSelectedFiltersToTheTop(
     return filter;
   });
 }
+
+const DeviceListSearchBar = ({
+  filterOptions,
+  onSelectedOptionsChange,
+  isLoading,
+}: {
+  filterOptions: OptionCategory[];
+  onSelectedOptionsChange: (newSelectedOptions: SelectedOptions) => void;
+  isLoading?: boolean;
+}) => {
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [message, setMessage] = useState<string>('');
+
+  const parseSearchQuery = (searchQuery: string) => {
+    const parts = searchQuery.split(':');
+    if (parts.length === 2) {
+      // "key:value" format
+      return parts;
+    } else if (parts.length === 1) {
+      // "value" only format; default key is "id"
+      return ['id', searchQuery];
+    } else {
+      // Any other case is considered invalid
+      throw new Error('Invalid query format.');
+    }
+  };
+
+  const handleSearch = (newSearchQuery: string) => {
+    setMessage('');
+    setSearchQuery(newSearchQuery);
+    if (!newSearchQuery) {
+      return;
+    }
+
+    let query;
+    try {
+      query = parseSearchQuery(newSearchQuery);
+    } catch (error) {
+      setMessage((error as Error).message);
+      return;
+    }
+    if (!query[1]) {
+      // No filter value specified yet
+      return;
+    }
+
+    const values = filterOptions.filter(
+      (o) => query[0] == o.label || query[0] == o.value,
+    )[0].options;
+    // Match prefixes too
+    const matches = values
+      .filter((o) => o.value.toLocaleLowerCase().startsWith(query[1]))
+      .map((o) => o.value);
+    if (matches.length) {
+      onSelectedOptionsChange({ [query[0]]: matches });
+    } else {
+      setMessage('No device matching the given filters found');
+    }
+  };
+
+  return (
+    <Box sx={{ px: 1, py: 0, maxWidth: '500px' }}>
+      <SearchInput
+        initDelayMs={300}
+        onValueChange={handleSearch}
+        size="small"
+        value={searchQuery}
+        placeholder="Search devices"
+        disabled={isLoading}
+      />
+      {message && <Alert severity="warning">{message}</Alert>}
+    </Box>
+  );
+};
 
 export const DeviceListFilterBar = ({
   filterOptions,
@@ -77,6 +153,12 @@ export const DeviceListFilterBar = ({
       <DeviceListFilterButton
         filterOptions={sortedFilterOptions}
         selectedOptions={selectedOptions}
+        onSelectedOptionsChange={onSelectedOptionsChange}
+        isLoading={isLoading}
+      />
+
+      <DeviceListSearchBar
+        filterOptions={sortedFilterOptions}
         onSelectedOptionsChange={onSelectedOptionsChange}
         isLoading={isLoading}
       />
