@@ -30,7 +30,7 @@ option java_multiple_files = true;
 // An invocation-level artifact might be related to tests, or it might not, for
 // example it may be used to store build step logs when streaming support is
 // added.
-// Next id: 11.
+// Next id: 15.
 message Artifact {
   // Can be used to refer to this artifact.
   // Format:
@@ -42,7 +42,32 @@ message Artifact {
   // https://golang.org/pkg/net/url/#PathEscape (see also https://aip.dev/122),
   // and ARTIFACT_ID is documented below.
   // Examples: "screenshot.png", "traces/a.txt".
-  string name = 1;
+  string name = 1 [
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    (google.api.field_behavior) = IMMUTABLE
+  ];
+
+  // The structured test identifier. Uniquely identifies the test that was run, excluding variant.
+  //
+  // This field is only populated for test-result-level artifacts.
+  // MUST set if result_id is set.
+  TestIdentifierBase test_id_structured = 12 [(google.api.field_behavior) = IMMUTABLE];
+
+  // A unique identifier of the test in a LUCI project, excluding variant.
+  // Regex: ^[[::print::]]{1,512}$
+  //
+  // This is the flat-form encoding of the test_id_structured above,
+  // only populated for test-result-level artifacts.
+  // See TestIdentifier for details how a structured test identifier is converted
+  // to flat test ID.
+  //
+  // Output only.
+  string test_id = 13 [(google.api.field_behavior) = OUTPUT_ONLY, (google.api.field_behavior) = IMMUTABLE];
+
+
+  // This field is only populated for test-result-level artifacts.
+  // MUST set if test_id_structured is set.
+  string result_id = 14 [(google.api.field_behavior) = IMMUTABLE];
 
   // A local identifier of the artifact, unique within the parent resource.
   // MAY have slashes, but MUST NOT start with a slash.
@@ -118,4 +143,24 @@ message ArtifactLine {
   // Lines are split on the \n character and the character is included in the line content that immediately precedes it.
   // Empty lines will be included in the response.
   bytes content = 4;
+}
+
+// TestIdentifierBase represent a structured test id message without variant information.
+// See luci.resultdb.v1.TestIdentifier for the full message structured test id message.
+message TestIdentifierBase {
+
+  // Equivalent of luci.resultdb.v1.TestIdentifier.module_name.
+  string module_name = 1;
+
+  // Equivalent of luci.resultdb.v1.TestIdentifier.module_scheme.
+  string module_scheme = 2;
+
+  // Equivalent of luci.resultdb.v1.TestIdentifier.coarse_name.
+  string coarse_name = 5;
+
+  // Equivalent of luci.resultdb.v1.TestIdentifier.fine_name.
+  string fine_name = 6;
+
+  // Equivalent of luci.resultdb.v1.TestIdentifier.case_name.
+  string case_name = 7;
 }

@@ -297,11 +297,20 @@ message BatchCreateTestExonerationsResponse {
 
 // A request message for CreateArtifactRequest.
 message CreateArtifactRequest {
+
+  // Deprecated: use invocation, artifact.structured_test_id, artifact.result_id instead.
+  // Only used by legacy uploader.
+  // If parent is specified, invocation, artifact.test_id_structured and artifact.result_id MUST be empty.
+  //
   // Name of the parent resource where the artifact will be created.
   //
   // For invocation-level artifacts, it is the invocation name.
   // For test-result-level artifacts, it is the TestResult name.
   string parent = 1 [ (google.api.field_behavior) = REQUIRED ];
+
+  // Name of the parent invocation, see Invocation.name.
+  // Can only be empty for legacy uploaders which specify the parent.
+  string invocation = 3 [ (google.api.field_behavior) = REQUIRED ];
 
   // Artifact to upload.
   // The length of the artifact contents MUST be <= 512KiB.
@@ -311,11 +320,17 @@ message CreateArtifactRequest {
 }
 
 // A request message for BatchCreateArtifactsRequest.
+// Next ID: 4.
 message BatchCreateArtifactsRequest {
+  // Required. Name of the parent invocation, see Invocation.name.
+  // Can only be empty for legacy uploaders which specify requests[i].parent.
+  string invocation = 3 [ (google.api.field_behavior) = REQUIRED ];
+
   // Requests to create Artifacts.
   // The sum of the content lengths MUST be <= 10MiB.
-  // The parents of all the requests must be derived from the same invocation.
-  //
+  // requests[i].invocation MUST be either empty or equal to invocation in this
+  // message.
+  // For legacy uploader requests[i].parent MUST be derived from the same invocation.
   // Up to 500 requests.
   repeated CreateArtifactRequest requests = 2;
 }
