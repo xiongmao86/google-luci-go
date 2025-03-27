@@ -71,78 +71,191 @@ func (c *fakeRBEClient) mockResp(err error, cds ...codes.Code) {
 }
 
 func TestNewArtifactCreationRequestsFromProto(t *testing.T) {
-	newArtReq := func(parent, artID, contentType string) *pb.CreateArtifactRequest {
+	newLegacyArtReq := func(parent, artID, contentType string) *pb.CreateArtifactRequest {
 		return &pb.CreateArtifactRequest{
 			Parent:   parent,
 			Artifact: &pb.Artifact{ArtifactId: artID, ContentType: contentType},
 		}
 	}
 
+	newTestArtReq := func(artifactID string) *pb.CreateArtifactRequest {
+		return &pb.CreateArtifactRequest{
+			Invocation: "invocations/abc",
+			Artifact: &pb.Artifact{
+				TestIdStructured: &pb.TestIdentifierBase{
+					ModuleName:   "module",
+					ModuleScheme: "junit",
+					CoarseName:   "coarse",
+					FineName:     "fine",
+					CaseName:     "case",
+				},
+				ResultId:    "resultid",
+				ArtifactId:  artifactID,
+				ContentType: "image/png",
+			},
+		}
+	}
+
+	newInvArtReq := func(artifactID string) *pb.CreateArtifactRequest {
+		return &pb.CreateArtifactRequest{
+			Invocation: "invocations/abc",
+			Artifact: &pb.Artifact{
+				ArtifactId:  artifactID,
+				ContentType: "text/plain",
+			},
+		}
+	}
+
 	ftt.Run("newArtifactCreationRequestsFromProto", t, func(t *ftt.Test) {
-		bReq := &pb.BatchCreateArtifactsRequest{}
-		invArt := newArtReq("invocations/inv1", "art1", "text/html")
-		trArt := newArtReq("invocations/inv1/tests/t1/results/r1", "art2", "image/png")
-
+		bReq := &pb.BatchCreateArtifactsRequest{Invocation: "invocations/abc"}
+		cfg, err := config.NewCompiledServiceConfig(config.CreatePlaceHolderServiceConfig(), "revision")
+		assert.NoErr(t, err)
 		t.Run("successes", func(t *ftt.Test) {
-			bReq.Requests = append(bReq.Requests, invArt)
-			bReq.Requests = append(bReq.Requests, trArt)
-			invID, arts, err := parseBatchCreateArtifactsRequest(bReq)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, invID, should.Equal(invocations.ID("inv1")))
-			assert.Loosely(t, len(arts), should.Equal(len(bReq.Requests)))
+			t.Run("use the legacy parent field", func(t *ftt.Test) {
+				invArt := newLegacyArtReq("invocations/inv1", "art1", "text/html")
+				trArt := newLegacyArtReq("invocations/inv1/tests/t1/results/r1", "art2", "image/png")
+				bReq.Requests = append(bReq.Requests, invArt)
+				bReq.Requests = append(bReq.Requests, trArt)
+				bReq.Invocation = ""
+				invID, arts, err := parseBatchCreateArtifactsRequest(bReq, cfg)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, invID, should.Equal(invocations.ID("inv1")))
+				assert.Loosely(t, len(arts), should.Equal(len(bReq.Requests)))
 
-			// invocation-level artifact
-			assert.Loosely(t, arts[0].artifactID, should.Equal("art1"))
-			assert.Loosely(t, arts[0].parentID(), should.Equal(artifacts.ParentID("", "")))
-			assert.Loosely(t, arts[0].contentType, should.Equal("text/html"))
+				// invocation-level artifact
+				assert.Loosely(t, arts[0].artifactID, should.Equal("art1"))
+				assert.Loosely(t, arts[0].parentID(), should.Equal(artifacts.ParentID("", "")))
+				assert.Loosely(t, arts[0].contentType, should.Equal("text/html"))
 
-			// test-result-level artifact
-			assert.Loosely(t, arts[1].artifactID, should.Equal("art2"))
-			assert.Loosely(t, arts[1].parentID(), should.Equal(artifacts.ParentID("t1", "r1")))
-			assert.Loosely(t, arts[1].contentType, should.Equal("image/png"))
+				// test-result-level artifact
+				assert.Loosely(t, arts[1].artifactID, should.Equal("art2"))
+				assert.Loosely(t, arts[1].parentID(), should.Equal(artifacts.ParentID("t1", "r1")))
+				assert.Loosely(t, arts[1].contentType, should.Equal("image/png"))
+			})
+
+			t.Run("use the top-level invocation field", func(t *ftt.Test) {
+				bReq.Requests = append(bReq.Requests, newInvArtReq("art1"))
+				bReq.Requests = append(bReq.Requests, newTestArtReq("art2"))
+
+				invID, arts, err := parseBatchCreateArtifactsRequest(bReq, cfg)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, invID, should.Equal(invocations.ID("abc")))
+				assert.Loosely(t, len(arts), should.Equal(2))
+
+				// invocation-level artifact
+				assert.Loosely(t, arts[0].artifactID, should.Equal("art1"))
+				assert.Loosely(t, arts[0].parentID(), should.Equal(artifacts.ParentID("", "")))
+				assert.Loosely(t, arts[0].contentType, should.Equal("text/plain"))
+
+				// test-result-level artifact
+				assert.Loosely(t, arts[1].artifactID, should.Equal("art2"))
+				assert.Loosely(t, arts[1].parentID(), should.Equal(artifacts.ParentID(":module!junit:coarse:fine#case", "resultid")))
+				assert.Loosely(t, arts[1].contentType, should.Equal("image/png"))
+			})
+		})
+
+		t.Run("neither of parent nor top level invocation is specified", func(t *ftt.Test) {
+			r := newTestArtReq("art1")
+			r.Invocation = "invocations/abc"
+			bReq.Requests = append(bReq.Requests, r)
+			bReq.Invocation = ""
+			r.Parent = ""
+
+			_, _, err := parseBatchCreateArtifactsRequest(bReq, cfg)
+			assert.Loosely(t, err, should.ErrLike("parent must be specified if top-level invocation is not set"))
+		})
+
+		t.Run("both of parent and top level invocation are specified", func(t *ftt.Test) {
+			r := newTestArtReq("art1")
+			r.Parent = "parent"
+			bReq.Requests = append(bReq.Requests, r)
+
+			_, _, err := parseBatchCreateArtifactsRequest(bReq, cfg)
+			assert.Loosely(t, err, should.ErrLike("parent must NOT be specified if top-level invocation is set"))
+		})
+
+		t.Run("both of parent and test_id_structured are specified", func(t *ftt.Test) {
+			r := newTestArtReq("art1")
+			r.Parent = "parent"
+			bReq.Requests = append(bReq.Requests, r)
+			bReq.Invocation = ""
+
+			_, _, err := parseBatchCreateArtifactsRequest(bReq, cfg)
+			assert.Loosely(t, err, should.ErrLike("invocation, test_id_structured, and result_id must be empty if parent is set"))
+		})
+
+		t.Run("test_id_structured not specified with result_id specified", func(t *ftt.Test) {
+			r := newTestArtReq("art1")
+			r.Artifact.TestIdStructured = nil
+			bReq.Requests = append(bReq.Requests, r)
+
+			_, _, err := parseBatchCreateArtifactsRequest(bReq, cfg)
+			assert.Loosely(t, err, should.ErrLike("test_id_structured is required if result_id is specified"))
+		})
+
+		t.Run("result_id not specified with test_id_structured specified", func(t *ftt.Test) {
+			r := newTestArtReq("art1")
+			r.Artifact.ResultId = ""
+			bReq.Requests = append(bReq.Requests, r)
+
+			_, _, err := parseBatchCreateArtifactsRequest(bReq, cfg)
+			assert.Loosely(t, err, should.ErrLike("result_id is required if test_id_structured is specified"))
 		})
 
 		t.Run("mismatched size_bytes", func(t *ftt.Test) {
+			trArt := newTestArtReq("art1")
 			bReq.Requests = append(bReq.Requests, trArt)
 			trArt.Artifact.SizeBytes = 123
 			trArt.Artifact.Contents = make([]byte, 10249)
-			_, _, err := parseBatchCreateArtifactsRequest(bReq)
+			_, _, err := parseBatchCreateArtifactsRequest(bReq, cfg)
 			assert.Loosely(t, err, should.ErrLike(`sizeBytes and contents are specified but don't match`))
 		})
 
 		t.Run("ignored size_bytes", func(t *ftt.Test) {
+			trArt := newTestArtReq("art1")
 			bReq.Requests = append(bReq.Requests, trArt)
 			trArt.Artifact.SizeBytes = 0
 			trArt.Artifact.Contents = make([]byte, 10249)
-			_, arts, err := parseBatchCreateArtifactsRequest(bReq)
+			_, arts, err := parseBatchCreateArtifactsRequest(bReq, cfg)
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, arts[0].size, should.Equal(10249))
 		})
 
 		t.Run("contents and gcs_uri both specified", func(t *ftt.Test) {
+			trArt := newTestArtReq("art1")
 			bReq.Requests = append(bReq.Requests, trArt)
 			trArt.Artifact.SizeBytes = 0
 			trArt.Artifact.Contents = make([]byte, 10249)
 			trArt.Artifact.GcsUri = "gs://testbucket/testfile"
-			_, _, err := parseBatchCreateArtifactsRequest(bReq)
+			_, _, err := parseBatchCreateArtifactsRequest(bReq, cfg)
 			assert.Loosely(t, err, should.ErrLike(`only one of contents and gcs_uri can be given`))
 		})
 
 		t.Run("sum() of artifact.Contents is too big", func(t *ftt.Test) {
 			for i := 0; i < 11; i++ {
-				req := newArtReq("invocations/inv1", fmt.Sprintf("art%d", i), "text/html")
+				req := newTestArtReq(fmt.Sprintf("art%d", i))
 				req.Artifact.Contents = make([]byte, 1024*1024)
 				bReq.Requests = append(bReq.Requests, req)
 			}
-			_, _, err := parseBatchCreateArtifactsRequest(bReq)
+			_, _, err := parseBatchCreateArtifactsRequest(bReq, cfg)
 			assert.Loosely(t, err, should.ErrLike("the total size of artifact contents exceeded"))
 		})
 
-		t.Run("if more than one invocations", func(t *ftt.Test) {
-			bReq.Requests = append(bReq.Requests, newArtReq("invocations/inv1", "art1", "text/html"))
-			bReq.Requests = append(bReq.Requests, newArtReq("invocations/inv2", "art1", "text/html"))
-			_, _, err := parseBatchCreateArtifactsRequest(bReq)
+		t.Run("if more than one invocations - legacy", func(t *ftt.Test) {
+			bReq.Requests = append(bReq.Requests, newLegacyArtReq("invocations/inv1", "art1", "text/html"))
+			bReq.Requests = append(bReq.Requests, newLegacyArtReq("invocations/inv2", "art1", "text/html"))
+			bReq.Invocation = ""
+
+			_, _, err := parseBatchCreateArtifactsRequest(bReq, cfg)
 			assert.Loosely(t, err, should.ErrLike(`only one invocation is allowed: "inv1", "inv2"`))
+		})
+
+		t.Run("if more than one invocations", func(t *ftt.Test) {
+			art1 := newInvArtReq("art2")
+			art1.Invocation = "invocations/other"
+			bReq.Requests = append(bReq.Requests, art1)
+			_, _, err := parseBatchCreateArtifactsRequest(bReq, cfg)
+			assert.Loosely(t, err, should.ErrLike(`only one invocation is allowed: "abc", "other"`))
 		})
 	})
 }
