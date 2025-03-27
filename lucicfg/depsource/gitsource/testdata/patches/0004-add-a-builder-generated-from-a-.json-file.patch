@@ -1,7 +1,7 @@
 From e0d8ad8ebb113bc1eb10be628cd57e3a7684df4f Mon Sep 17 00:00:00 2001
 From: Exemplar Exemplaris <exemplar@example.com>
 Date: Wed, 26 Mar 2025 09:51:38 -0700
-Subject: [PATCH 4/6] add a builder generated from a .json file
+Subject: [PATCH 4/7] add a builder generated from a .json file
 
 ---
  subdir/PACKAGE.star                 |  4 ++++
