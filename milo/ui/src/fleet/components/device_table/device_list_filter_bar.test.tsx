@@ -251,7 +251,7 @@ describe('<DeviceListFilterBar />', () => {
       expect(document.activeElement).toContainHTML('search');
 
       keyDown(DOWN_KEY);
-      keyDown(DOWN_KEY);
+      // keyDown(DOWN_KEY);
       keyDown(RIGHT_KEY);
       expect(document.activeElement!.nodeName.toLowerCase()).toBe('li');
       expect(document.activeElement).toContainHTML('The first option');
@@ -318,7 +318,7 @@ describe('<DeviceListFilterBar />', () => {
       screen.getByText('Option 1').focus();
 
       fireEvent.keyDown(document.activeElement!, CTRL_J_KEY);
-      fireEvent.keyDown(document.activeElement!, CTRL_J_KEY);
+      // fireEvent.keyDown(document.activeElement!, CTRL_J_KEY);
       expect(document.activeElement!.nodeName.toLowerCase()).toBe('li');
       expect(document.activeElement).toContainHTML('Option 1');
 

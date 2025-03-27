@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import { MenuList } from '@mui/material';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { OptionCategory, SelectedOptions } from '@/fleet/types';
 import { fuzzySort, fuzzySubstring } from '@/fleet/utils/fuzzy_sort';
@@ -39,6 +39,20 @@ export function DeviceListFilterButton({
   const [tempSelectedOptions, setTempSelectedOptions] =
     useState<SelectedOptions>(selectedOptions);
 
+  const buttonRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const focus = (e: KeyboardEvent) => {
+      if (e.key === 'f') {
+        e.stopPropagation();
+        e.preventDefault();
+        buttonRef.current?.click();
+      }
+    };
+    document?.addEventListener('keydown', focus);
+    return () => document?.removeEventListener('keydown', focus);
+  }, []);
+
   useEffect(() => {
     setTempSelectedOptions(selectedOptions);
   }, [selectedOptions]);
@@ -55,7 +69,7 @@ export function DeviceListFilterButton({
         getSearchScore: (searchQuery: string) => {
           const sortedChildren = fuzzySort(searchQuery)(
             option.options,
-            (o) => o.label,
+            (o) => `${option.label}:${o.label}`,
           );
           const [parentScore, parentMatches] = fuzzySubstring(
             searchQuery,
@@ -82,6 +96,7 @@ export function DeviceListFilterButton({
 
   return (
     <FilterButton
+      ref={buttonRef}
       filterOptions={filterCategoryDatas}
       isLoading={isLoading}
       onApply={() => {
@@ -117,7 +132,14 @@ const OptionComponent = ({
     onSelectedOptionsChange(newValues);
   };
 
-  const fuzzySorted = fuzzySort(searchQuery)(option.options, (o) => o.label);
+  const prefix = option.label + ':';
+  const fuzzySorted = fuzzySort(searchQuery)(
+    option.options,
+    (o) => prefix + o.label,
+  ).map((el) => ({
+    ...el,
+    matches: el.matches.map((n) => n - prefix.length),
+  }));
 
   return (
     <MenuList

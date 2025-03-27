@@ -35,10 +35,13 @@ export function keyboardUpDownHandler(e: React.KeyboardEvent) {
   switch (e.key) {
     case e.ctrlKey && 'j':
     case 'ArrowDown':
+      console.log(1);
       if (siblings.length === 0) return;
+      console.log(2);
       nextSibling = siblings[(currentIndex + 1) % siblings.length] as
         | HTMLElement
         | undefined;
+      console.log(3, nextSibling);
       nextSibling?.focus();
       e.preventDefault();
       e.stopPropagation();
