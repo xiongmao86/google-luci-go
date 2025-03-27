@@ -13,15 +13,12 @@
 // limitations under the License.
 
 import { Box } from '@mui/material';
-import {
-  GridRowModel,
-  GridToolbarContainer,
-  GridToolbarExport,
-} from '@mui/x-data-grid';
+import { GridRowModel, GridToolbarContainer } from '@mui/x-data-grid';
 
 import { RunAutorepair } from '../actions/autorepair/run_autorepair';
 
 import { ColumnsButton } from './columns_button';
+import { ExportButton } from './export_button';
 
 export interface FleetToolbarProps {
   selectedRows: GridRowModel[];
@@ -47,7 +44,7 @@ export function FleetToolbar({
       ) : (
         <></>
       )}
-      <GridToolbarExport printOptions={{ disableToolbarButton: true }} />
+      <ExportButton selectedRowIds={selectedRows.map((row) => `${row.id}`)} />
       <Box sx={{ flexGrow: 1 }} />
       <ColumnsButton isLoading={isLoadingColumns} />
     </GridToolbarContainer>
