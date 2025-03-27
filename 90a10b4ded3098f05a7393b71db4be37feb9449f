@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23bae5ec_b2cfaade",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/main_metrics.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2025-03-27T16:05:54Z",
+      "side": 1,
+      "message": "Looks like the directory name is malformed. The import technically works because you named the dir this way but can you fix the directory and the import?",
+      "range": {
+        "startLine": 32,
+        "startChar": 47,
+        "endLine": 32,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c0620446_e6b3144f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/pages/device_list_page/main_metrics.tsx",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "import { SingleMetric } from \u0027../../components/summary_header/single_metric\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "90a10b4ded3098f05a7393b71db4be37feb9449f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f00ca1a7_3869baf7",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/rri_summary_header.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2025-03-27T16:05:54Z",
+      "side": 1,
+      "message": "Nit: 2025",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8d9a71bc_2e4e96b9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/pages/resource_request_insights_page/rri_summary_header.tsx",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "// Copyright 2025 The LUCI Authors.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "90a10b4ded3098f05a7393b71db4be37feb9449f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
