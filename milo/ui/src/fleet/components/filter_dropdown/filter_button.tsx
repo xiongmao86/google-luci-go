@@ -14,28 +14,32 @@
 
 import AddIcon from '@mui/icons-material/Add';
 import { Chip, colors } from '@mui/material';
-import { useState } from 'react';
+import { ForwardedRef, forwardRef, useState } from 'react';
 
 import {
   FilterDropdown,
   FilterCategoryData as FilterCategoryData,
 } from './filter_dropdown';
 
-export function FilterButton<T>({
-  filterOptions,
-  isLoading,
-  onApply,
-}: {
+type FilterButtonProps<T> = {
   filterOptions: FilterCategoryData<T>[];
   isLoading?: boolean;
   onApply: () => void;
-}) {
+};
+
+function InnerFilterButton<T>(
+  { filterOptions, isLoading, onApply }: FilterButtonProps<T>,
+  ref: ForwardedRef<HTMLDivElement>,
+) {
   const [anchorEl, setAnchorEL] = useState<HTMLElement | null>(null);
 
   return (
     <>
       <Chip
-        onClick={(event) => setAnchorEL(event.currentTarget)}
+        ref={ref}
+        onClick={(event) => {
+          setAnchorEL(event.currentTarget);
+        }}
         label="Add filter"
         variant="outlined"
         icon={<AddIcon sx={{ color: colors.blue[600], width: 18 }} />}
@@ -50,3 +54,7 @@ export function FilterButton<T>({
     </>
   );
 }
+
+export const FilterButton = forwardRef(InnerFilterButton) as <T>(
+  props: FilterButtonProps<T> & { ref?: ForwardedRef<HTMLDivElement> },
+) => ReturnType<typeof InnerFilterButton>;

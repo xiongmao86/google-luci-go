@@ -22,6 +22,7 @@ import {
   MenuList,
   Skeleton,
 } from '@mui/material';
+import _ from 'lodash';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { SortedElement } from '@/fleet/utils/fuzzy_sort';
@@ -66,10 +67,12 @@ export function FilterDropdown<T>({
   isLoading,
 }: FilterDropdownProps<T>) {
   const [openCategory, setOpenCategory] = useState<
-    { value: string; anchor: HTMLElement } | undefined
+    { value: string } | undefined
   >();
   const [searchQuery, setSearchQuery] = useState('');
   const searchInput = useRef<HTMLInputElement>(null);
+
+  const listElRefs = useRef<Record<string, HTMLElement | null>>({});
 
   useEffect(() => {
     // The autofocus prop is not working
@@ -80,7 +83,7 @@ export function FilterDropdown<T>({
   }, [anchorEl]);
 
   const closeInnerMenu = useCallback(() => {
-    openCategory?.anchor?.focus();
+    openCategory?.value && listElRefs.current?.[openCategory?.value]?.focus();
     setOpenCategory(undefined);
   }, [openCategory]);
 
@@ -108,6 +111,23 @@ export function FilterDropdown<T>({
     .filter((a) => searchQuery === '' || a.score > 0)
     .sort((a, b) => b.score - a.score);
 
+  // Need to keep this in a ref so that the debounced function
+  // can get the latest updated value
+  const firstFilterResult = useRef<string>();
+  useEffect(() => {
+    firstFilterResult.current = filterResults.at(0)?.el.value;
+  }, [filterResults]);
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const debouncedOpenFirst = useCallback(
+    _.debounce(() => {
+      if (firstFilterResult.current) {
+        setOpenCategory({ value: firstFilterResult.current });
+      }
+    }, 200),
+    [setOpenCategory],
+  );
+
   const handleRandomTextInput: (e: React.KeyboardEvent<HTMLElement>) => void = (
     e: React.KeyboardEvent<HTMLElement>,
   ) => {
@@ -132,22 +152,26 @@ export function FilterDropdown<T>({
       <Card onClick={(e) => e.stopPropagation()}>
         <div
           onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => {
-            if (e.key === 'Tab') {
-              closeMenu();
-            }
-            if (e.key === 'Escape' || e.key === 'ArrowLeft') {
-              closeInnerMenu();
-            }
-            if (e.key === 'Enter' && e.ctrlKey) {
-              applyOptions();
-            }
-            if (
-              e.key === 'Delete' ||
-              e.key === 'Backspace' ||
-              e.key === 'Cancel'
-            ) {
-              setSearchQuery('');
-              searchInput.current?.focus();
+            switch (e.key) {
+              case 'Tab':
+                closeMenu();
+                break;
+
+              case 'Escape':
+              case 'ArrowLeft':
+                closeInnerMenu();
+                break;
+
+              case e.ctrlKey && 'Enter':
+                applyOptions();
+                break;
+
+              case 'Delete':
+              case 'Backspace':
+              case 'Cancel':
+                setSearchQuery('');
+                searchInput.current?.focus();
+                break;
             }
 
             handleRandomTextInput(e);
@@ -210,6 +234,7 @@ export function FilterDropdown<T>({
                   break;
                 case 'Escape':
                   closeMenu();
+                  break;
               }
 
               handleRandomTextInput(e);
@@ -222,6 +247,35 @@ export function FilterDropdown<T>({
                 setSearchQuery(e.currentTarget.value);
               }}
               key="search-input"
+              onKeyDown={(e) => {
+                switch (e.key) {
+                  case 'Enter': {
+                    // TODO: fix this horrible hack
+                    dispatchKeysWithDelay([
+                      { key: 'ArrowDown', code: 'ArrowDown' },
+                      { key: 'ArrowDown', code: 'ArrowDown' },
+                      { key: 'ArrowDown', code: 'ArrowDown' },
+                      { key: 'ArrowRight', code: 'ArrowRight' },
+                      { key: ' ', code: 'Space' },
+                      { key: 'Enter', code: 'Enter', ctrlKey: true },
+                    ]);
+                    break;
+                  }
+                  case e.ctrlKey && 'j':
+                  case 'ArrowDown':
+                    firstFilterResult.current &&
+                      listElRefs.current?.[firstFilterResult.current]?.focus();
+                    e.stopPropagation();
+                    e.preventDefault();
+                }
+                if (
+                  /^[a-zA-Z0-9]\b/.test(e.key) &&
+                  !hasAnyModifier(e) &&
+                  !openCategory?.value
+                ) {
+                  debouncedOpenFirst();
+                }
+              }}
             />
             {isLoading ? (
               <Box
@@ -248,19 +302,22 @@ export function FilterDropdown<T>({
 
                   return (
                     <MenuItem
-                      onClick={(event) => {
+                      onClick={() => {
                         // The onClick fires also when closing the menu
                         if (openCategory?.value !== parent.el.value) {
                           setOpenCategory({
                             value: parent.el.value,
-                            anchor: event.currentTarget,
                           });
                         } else {
                           setOpenCategory(undefined);
                         }
                       }}
+                      ref={(ref) => (listElRefs.current[parent.el.value] = ref)}
                       onKeyDown={(e) => {
-                        if (e.key === 'ArrowRight') {
+                        if (
+                          e.key === 'ArrowRight' ||
+                          (e.key === 'l' && e.ctrlKey)
+                        ) {
                           e.currentTarget.click();
                         }
                       }}
@@ -292,7 +349,13 @@ export function FilterDropdown<T>({
         <div
           css={{
             position: 'absolute',
-            ...getInnerCardRefPositions(anchorEl, openCategory?.anchor),
+            ...getInnerCardRefPositions(
+              anchorEl,
+
+              openCategory?.value
+                ? (listElRefs.current?.[openCategory.value] ?? undefined)
+                : undefined,
+            ),
           }}
         >
           {renderOpenCategory()}
@@ -339,3 +402,28 @@ const getInnerCardRefPositions = (
   }
   return newInnerCardRefPosition;
 };
+
+function sleep(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+// Async function to dispatch events sequentially with delay
+async function dispatchKeysWithDelay(
+  keySequence: { key: string; code: string; ctrlKey?: boolean }[],
+) {
+  for (let i = 0; i < keySequence.length; i++) {
+    const keyInfo = keySequence[i];
+    const event = new KeyboardEvent('keydown', {
+      ...keyInfo,
+      bubbles: true,
+      cancelable: true,
+    });
+
+    document.activeElement?.dispatchEvent(event);
+
+    if (i < keySequence.length - 1) {
+      // This yield the execution so that react can run updates
+      await sleep(0);
+    }
+  }
+}
