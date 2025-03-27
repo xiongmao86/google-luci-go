@@ -398,6 +398,30 @@
       },
       "revId": "6bdf72ce55bcee27b1a760147b46c8a4985bd447",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a99b89_8ee291ab",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-27T01:55:21Z",
+      "side": 1,
+      "message": "The non-lazy one is all local IO, the lazy one does network IO. I want to get to the end of this patch series and see if I can remove the lazy one entirely (in favor of requiring the callers to all prefetch what they need explicitly, since prefetching is generally a lot faster because you often know a whole batch of things to fetch)",
+      "parentUuid": "c17d811d_b1eabf6c",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 21
+      },
+      "revId": "6bdf72ce55bcee27b1a760147b46c8a4985bd447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
