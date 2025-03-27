@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5205ac0f_4d424aa4",
+        "filename": "lucicfg/cli/base/generate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-27T23:53:44Z",
+      "side": 1,
+      "message": "there\u0027s package import cycle, I decided not to bother and just populate Version here (since it can\u0027t be populated in pkg.EntryOnDisk).",
+      "range": {
+        "startLine": 172,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 35
+      },
+      "revId": "7b162ea55f774e1d392e1f8abfdc15a7cbe9d935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
