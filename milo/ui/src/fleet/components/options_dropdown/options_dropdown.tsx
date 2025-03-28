@@ -14,6 +14,7 @@
 
 import {
   Box,
+  Button,
   Menu,
   MenuItem,
   MenuList,
@@ -21,7 +22,7 @@ import {
   PopoverOrigin,
   Skeleton,
 } from '@mui/material';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 
 import { OptionCategory, SelectedOptions } from '@/fleet/types';
 import { fuzzySort } from '@/fleet/utils/fuzzy_sort';
@@ -46,6 +47,7 @@ type OptionsDropdownProps = MenuProps & {
   onFlipOption?: (value: string) => void;
   maxHeight?: number;
   isLoading?: boolean;
+  onReset?: () => unknown;
 };
 
 function MenuSkeleton({
@@ -59,7 +61,6 @@ function MenuSkeleton({
 }) {
   return (
     <Box key="menu-container-skeleton">
-      {' '}
       <MenuList
         sx={{
           overflowY: 'auto',
@@ -148,19 +149,17 @@ export function OptionsDropdown({
   onFlipOption,
   maxHeight = 200,
   isLoading,
+  onReset,
   ...menuProps
 }: OptionsDropdownProps) {
+  // Only used if the footer is enabled
   const [tempSelectedOptions, setTempSelectedOptions] =
     useState(selectedOptions);
 
-  useEffect(() => {
-    if (open) {
-      setTempSelectedOptions(selectedOptions);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
-
   const flipOption = (o2Value: string) => {
+    if (onFlipOption) onFlipOption(o2Value);
+    if (disableFooter) return;
+
     const currentValues = tempSelectedOptions[option.value] ?? [];
 
     const newValues = currentValues.includes(o2Value)
@@ -171,8 +170,6 @@ export function OptionsDropdown({
       ...(tempSelectedOptions ?? {}),
       [option.value]: newValues,
     });
-
-    if (onFlipOption) onFlipOption(o2Value);
   };
 
   const resetTempOptions = () => setTempSelectedOptions(selectedOptions);
@@ -250,57 +247,89 @@ export function OptionsDropdown({
       }}
       {...menuProps}
     >
-      {enableSearchInput && (
-        <SearchInput
-          searchInput={searchInput}
-          searchQuery={searchQuery}
-          onChange={(e) => {
-            setSearchQuery(e.currentTarget.value);
-          }}
-        />
-      )}
-      {isLoading ? (
-        <MenuSkeleton
-          itemCount={Math.min(options.length, 30)}
-          maxHeight={maxHeight}
-          disableFooter={disableFooter}
-        />
-      ) : (
-        [
+      <div css={{ width: 300 }}>
+        {enableSearchInput && (
           <div
             css={{
-              maxHeight: maxHeight,
-              overflow: 'hidden',
-              width: 300,
+              display: 'flex',
+              alignItems: 'center',
+              paddingRight: '10px',
             }}
-            tabIndex={-1}
-            key="options-menu-container"
           >
-            <OptionsMenu
-              elements={options.map((o) => ({
-                el: o,
-                matches:
-                  (highlightedCharactersWrapper &&
-                    highlightedCharactersWrapper[o.value]) ??
-                  [],
-                score: 0,
-              }))}
-              selectedElements={new Set(tempSelectedOptions[option.value])}
-              flipOption={flipOption}
-            />
-          </div>,
-          !disableFooter && (
-            <Footer
-              onCancelClick={(e) => {
-                if (onClose) onClose(e, 'escapeKeyDown');
-                resetTempOptions();
+            <div css={{ flexGrow: 1 }}>
+              <SearchInput
+                searchInput={searchInput}
+                searchQuery={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.currentTarget.value);
+                }}
+              />
+            </div>
+            {onReset && (
+              <Button
+                sx={{
+                  // padding: 0,
+                  margin: '3px',
+                  display: 'inline-block',
+                }}
+                variant="outlined"
+                disableElevation
+                tabIndex={-1}
+                onClick={() => onReset()}
+              >
+                Reset
+              </Button>
+            )}
+          </div>
+        )}
+        {isLoading ? (
+          <MenuSkeleton
+            itemCount={Math.min(options.length, 30)}
+            maxHeight={maxHeight}
+            disableFooter={disableFooter}
+          />
+        ) : (
+          <>
+            <div
+              css={{
+                maxHeight: maxHeight,
+                overflow: 'hidden',
               }}
-              onApplyClick={confirmTempOptions}
-              key="options-menu-footer"
-            />
-          ),
-        ]
-      )}
+              tabIndex={-1}
+              key="options-menu-container"
+            >
+              <OptionsMenu
+                elements={options.map((o) => ({
+                  el: o,
+                  matches:
+                    (highlightedCharactersWrapper &&
+                      highlightedCharactersWrapper[o.value]) ??
+                    [],
+                  score: 0,
+                }))}
+                selectedElements={
+                  new Set(
+                    disableFooter
+                      ? selectedOptions[option.value]
+                      : tempSelectedOptions[option.value],
+                  )
+                }
+                flipOption={flipOption}
+              />
+            </div>
+            {!disableFooter && (
+              <Footer
+                onCancelClick={(e) => {
+                  if (onClose) onClose(e, 'escapeKeyDown');
+                  resetTempOptions();
+                }}
+                onApplyClick={confirmTempOptions}
+                key="options-menu-footer"
+              />
+            )}
+          </>
+        )}
+      </div>
     </Menu>
   );
 }

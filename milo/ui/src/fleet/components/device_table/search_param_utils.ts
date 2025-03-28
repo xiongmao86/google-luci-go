@@ -12,50 +12,52 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { GridColDef, GridColumnVisibilityModel } from '@mui/x-data-grid';
+import { GridColumnVisibilityModel } from '@mui/x-data-grid';
 
 import { COLUMNS_PARAM_KEY } from '@/fleet/constants/param_keys';
 
 const areVisibilityModelsEqual = (
   a: GridColumnVisibilityModel,
-  b: GridColumnVisibilityModel,
+  b: string[],
 ) => {
   const keys = Object.keys(a);
-  return (
-    keys.length === Object.keys(a).length &&
-    keys.every((key) => key in b && a[key] === b[key])
-  );
+  return keys.every((key) => !!a[key] === b.includes(key));
 };
 
 export function getVisibleColumns(
   params: URLSearchParams,
-  defaultColumnVisibilityModel: GridColumnVisibilityModel,
-  allColumns: GridColDef[],
-) {
-  const visibleColumns = params.getAll(COLUMNS_PARAM_KEY);
-  return visibleColumns.length !== 0
-    ? allColumns.reduce(
-        (visibilityModel, column) => ({
-          ...visibilityModel,
-          [column.field]: visibleColumns.includes(column.field),
-        }),
-        {} as GridColumnVisibilityModel,
-      )
-    : defaultColumnVisibilityModel;
+  defaultColumn: string[],
+  visibileColumnsLocalStorage: string[] | undefined,
+): string[] {
+  const paramsColumns = params.getAll(COLUMNS_PARAM_KEY);
+  if (paramsColumns.length !== 0) return paramsColumns;
+
+  if (visibileColumnsLocalStorage && visibileColumnsLocalStorage.length > 0)
+    return visibileColumnsLocalStorage;
+
+  return defaultColumn;
+}
+
+export function getVisibilityModel(
+  allColumns: string[],
+  visibileColums: string[],
+): GridColumnVisibilityModel {
+  return allColumns.reduce(
+    (acc, val) => ({
+      ...acc,
+      [val]: visibileColums.includes(val),
+    }),
+    {},
+  );
 }
 
 export function visibleColumnsUpdater(
   newColumnVisibilityModel: GridColumnVisibilityModel,
-  defaultColumnVisibilityModel: GridColumnVisibilityModel,
+  defaultColumns: string[],
 ) {
   return (params: URLSearchParams) => {
     const searchParams = new URLSearchParams(params);
-    if (
-      areVisibilityModelsEqual(
-        newColumnVisibilityModel,
-        defaultColumnVisibilityModel,
-      )
-    ) {
+    if (areVisibilityModelsEqual(newColumnVisibilityModel, defaultColumns)) {
       searchParams.delete(COLUMNS_PARAM_KEY);
     } else {
       Object.entries(newColumnVisibilityModel).forEach(

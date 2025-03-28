@@ -12,4 +12,4 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export const COLUMNS_PARAM_KEY = 'c';
+export const COLUMNS_PARAM_KEY = 'fleet-console-columns';
