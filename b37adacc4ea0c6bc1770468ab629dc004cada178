@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce2c581_152dc551",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-03-28T01:01:53Z",
+      "side": 1,
+      "message": "Want to land this before rolling out new auth fully to minimize the set of people that would be affected by needing to re-do OAuth (currently it should be the people who opted in to new auth dogfood and use OAuth/not SSO).\n\n(This should be the last client change that\u0027s needed since the WIP CL can successfully ReAuth, hopefully this doesn\u0027t jinx it.)",
+      "revId": "b37adacc4ea0c6bc1770468ab629dc004cada178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
