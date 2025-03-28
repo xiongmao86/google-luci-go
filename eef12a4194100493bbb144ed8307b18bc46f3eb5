@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21651c02_b604b881",
+        "filename": "milo/ui/src/fleet/components/options_dropdown/options_dropdown.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-28T17:48:58Z",
+      "side": 1,
+      "message": "Wondering if we should make this reset button similar to other buttons like Export or Run Autorepair.",
+      "range": {
+        "startLine": 269,
+        "startChar": 14,
+        "endLine": 269,
+        "endChar": 21
+      },
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c748855_b9f03a8d",
+        "filename": "milo/ui/src/fleet/components/options_dropdown/options_dropdown.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-03-28T17:48:58Z",
+      "side": 1,
+      "message": "Nit: As commented we can get rid of that?",
+      "range": {
+        "startLine": 271,
+        "startChar": 18,
+        "endLine": 271,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f099f0bd_56157de1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/options_dropdown/options_dropdown.tsx",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
