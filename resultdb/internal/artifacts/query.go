@@ -22,6 +22,7 @@ import (
 
 	"cloud.google.com/go/spanner"
 
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/pagination"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
@@ -216,6 +217,14 @@ func (q *Query) run(ctx context.Context, f func(*Artifact) error) (err error) {
 			a.Name = pbutil.InvocationArtifactName(string(invID), a.ArtifactId)
 		default:
 			a.Name = pbutil.TestResultArtifactName(string(invID), testID, resultID, a.ArtifactId)
+			a.TestId = testID
+			a.ResultId = resultID
+			baseTestID, err := pbutil.ParseAndValidateTestID(testID)
+			if err != nil {
+				// Should never happen, testID is validated at upload time.
+				return errors.Annotate(err, "parse test ID %q", testID).Err()
+			}
+			a.TestIdStructured = pbutil.TestIDStructuredBaseProto(baseTestID)
 		}
 
 		a.ContentType = contentType.StringVal

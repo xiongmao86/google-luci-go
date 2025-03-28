@@ -95,6 +95,16 @@ func Read(ctx context.Context, name string) (*Artifact, error) {
 			ArtifactId: artifactID,
 		},
 	}
+	if testID != "" {
+		ret.Artifact.TestId = testID
+		ret.Artifact.ResultId = resultID
+		baseTestID, err := pbutil.ParseAndValidateTestID(testID)
+		if err != nil {
+			// Should never happen, testID is validated at upload time.
+			return nil, errors.Annotate(err, "parse test ID %q", testID).Err()
+		}
+		ret.Artifact.TestIdStructured = pbutil.TestIDStructuredBaseProto(baseTestID)
+	}
 
 	var contentType spanner.NullString
 	var size spanner.NullInt64
