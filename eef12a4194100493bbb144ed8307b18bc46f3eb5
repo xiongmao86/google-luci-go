@@ -3,6 +3,216 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d76ef45_630eaad1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-28T18:00:56Z",
+      "side": 1,
+      "message": "Thank you for implementing this so quickly, and for adding tests!! I\u0027m able to verify that this works. \n\nI left a few comments on the CL. \n\nOne high level comment: \n\nThis doesn\u0027t need to be in this CL, but we may want to later add a \"Reset columns to default\" button in the column dropdown somewhere, so users can recover the default columns if they need.",
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193eff8c_ed218d34",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-28T18:00:56Z",
+      "side": 1,
+      "message": "Some possible feedback for consideration - I can\u0027t immediately think of a better way to improve this myself, so feel free to disregard this, but I wanted to share thoughts in case it sparked any ideas on your end: \n\nThis is a pretty meaty function that\u0027s doing a lot of different things. Scanning it, I see a few different concerns being handled by this function: \n\n1. We\u0027re reading the search param data and updated search params.\n2. We\u0027re handling logic to determine when search param data should override localStorage data, etc\n3. We\u0027re reading and syncing to localStorage. \n\nI think since so much is happening at once, this code is a bit hard to follow and might be a bit tricky to test. \n\nI\u0027m wondering if there might be ways for us to split up some of this logic, so that it\u0027s easier to folow which parts of this code is handling localSotrage updates, search param updates, and column-specific logic.",
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48719630_7ab81e02",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-28T18:00:56Z",
+      "side": 1,
+      "message": "Nit: This should probably be using searchParamsKey?",
+      "range": {
+        "startLine": 141,
+        "startChar": 31,
+        "endLine": 141,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "99f4d889_533161e9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "        newSearchParams.append(searchParamsKey, el);\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+              "range": {
+                "startLine": 159,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": "        newSearchParams.append(searchParamsKey, el);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2b0befc_13168068",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-28T18:00:56Z",
+      "side": 1,
+      "message": "I\u0027m finding this API where the setter can take in either a new value or a function to use the new value to feel unintuitive and a bit unexpected. \n\nLooking at the code, I\u0027m also not imemdiately seeing a case where a function is passed into the setter (though I might be missing this) - can this part of the code be deleted?",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 71
+      },
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f792210_e418466d",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-28T18:00:56Z",
+      "side": 1,
+      "message": "Nit: setSynchedState -\u003e setSyncedState",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "57c27ab3_f00ba55e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "  const [syncedState, setSyncedState] \u003d useState(() \u003d\u003e {\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "    if (typeof newList \u003d\u003d\u003d \u0027function\u0027) newList \u003d newList(syncedState);\n    setSyncedState(newList);\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": "  return [syncedState, setter];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7431510e_feedbcac",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-28T18:00:56Z",
+      "side": 1,
+      "message": "Nit: It took a me a little bit to understand what was happening here - maybe add a comment like \"Clear localStorage and searchParams if we\u0027re using the default columns\".",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 156,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b838140c_3b8aba40",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "      // If the new list is the same as the default value, clear local storage\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21651c02_b604b881",
         "filename": "milo/ui/src/fleet/components/options_dropdown/options_dropdown.tsx",
         "patchSetId": 5
@@ -57,6 +267,93 @@
                 "endChar": 0
               },
               "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b686fd28_167232c3",
+        "filename": "milo/ui/src/fleet/constants/local_storage_keys.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-28T18:00:56Z",
+      "side": 1,
+      "message": "FYI, @vaghinak recently also added localStorage support in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6381033/4/milo/ui/src/fleet/pages/device_list_page/use_device_dimensions.ts\n\nWe may want to look into whether we can unify our various localStorage access systems - this can be a TODO, but something to think about.",
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56eea159_7794bf71",
+        "filename": "milo/ui/src/fleet/constants/local_storage_keys.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-28T18:00:56Z",
+      "side": 1,
+      "message": "Especially since localStorage is shared with all of LUCI UI, I think we definitely need our keys to be more namespaced than this. \n\nie: Maybe something like \"fleet_console_device_columns\" \n\nNote that in the future we may also want to save default columns for eg. the resource request table.",
+      "fixSuggestions": [
+        {
+          "fixId": "9c6074f4_1825242c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/constants/local_storage_keys.ts",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "export const FLEET_CONSOLE_DEVICE_COLUMNS_LOCAL_STORAGE_KEY \u003d \u0027fleet_console_device_columns\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d254b12_c428526d",
+        "filename": "milo/ui/src/fleet/constants/param_keys.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-28T18:00:56Z",
+      "side": 1,
+      "message": "Why are we changing the key for existing column search params? This will break URLs users have created to link to specific columns, so I think we should be careful making such a change.",
+      "fixSuggestions": [
+        {
+          "fixId": "3adab6dc_8255d7cc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/constants/param_keys.ts",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "export const COLUMNS_PARAM_KEY \u003d \u0027columns\u0027;\n"
             }
           ]
         }
