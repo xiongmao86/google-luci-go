@@ -263,7 +263,7 @@ func Generate(ctx context.Context, in Inputs) (*State, error) {
 	// Discover what main package modules we actually executed.
 	for _, key := range intr.Visited() {
 		if key.Package == mainPkg {
-			state.Visited = append(state.Visited, key.Path)
+			state.visited = append(state.visited, key.Path)
 		}
 	}
 
