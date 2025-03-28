@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1218a958_a2972b0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-28T18:08:15Z",
+      "side": 1,
+      "message": "Ahh wait, I just saw the reset button. \n\nI think the location is not bad, but some thoughts: \n\n1. I think it\u0027s not intuitive what \"Reset\" means without more context. I think we should probably consider calling it something like \"Reset to default\" \n2. Putting the button next to the searchbar seems to imply that clicking it is part of the seach operation, which feels unintuitive to me. I think we have enough space that we can probably put this button in its own role.\n3. Similar to Piotr\u0027s feedback, the style of the button feels a bit heavyweight when nested in the menu. I think we can probably drop the border, as long as there\u0027s enough whitespace around it to make it look distinct from other items.",
+      "parentUuid": "8d76ef45_630eaad1",
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "193eff8c_ed218d34",
         "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
         "patchSetId": 5
