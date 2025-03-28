@@ -18,9 +18,12 @@ import {
   useGridApiContext,
 } from '@mui/x-data-grid';
 
+import { DEFAULT_DEVICE_COLUMNS } from '@/fleet/config/device_config';
 import { OptionCategory, SelectedOptions } from '@/fleet/types';
 
 import { OptionsDropdown } from '../options_dropdown';
+
+import { getVisibilityModel } from './search_param_utils';
 
 interface ColumnsButtonProps {
   isLoading?: boolean;
@@ -83,6 +86,14 @@ export function ColumnsManageDropDown({
       onFlipOption={toggleColumn}
       maxHeight={500}
       isLoading={isLoading}
+      onReset={() =>
+        apiRef.current?.setColumnVisibilityModel(
+          getVisibilityModel(
+            columns.options.map((c) => c.value),
+            DEFAULT_DEVICE_COLUMNS,
+          ),
+        )
+      }
     />
   );
 }
