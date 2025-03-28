@@ -96,7 +96,14 @@ func TestRead(t *testing.T) {
 			a, err := Read(ctx, name)
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, a.Artifact, should.Match(&pb.Artifact{
-				Name:        name,
+				Name: name,
+				TestIdStructured: &pb.TestIdentifierBase{
+					ModuleName:   "legacy",
+					ModuleScheme: "legacy",
+					CaseName:     "t",
+				},
+				TestId:      "t",
+				ResultId:    "r",
 				ArtifactId:  "a",
 				ContentType: "text/plain",
 				SizeBytes:   54,
@@ -113,7 +120,14 @@ func TestRead(t *testing.T) {
 			a, err := Read(ctx, name)
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, a.Artifact, should.Match(&pb.Artifact{
-				Name:        name,
+				Name: name,
+				TestIdStructured: &pb.TestIdentifierBase{
+					ModuleName:   "legacy",
+					ModuleScheme: "legacy",
+					CaseName:     "t",
+				},
+				TestId:      "t",
+				ResultId:    "r",
 				ArtifactId:  "b",
 				ContentType: "text/plain",
 				SizeBytes:   54,

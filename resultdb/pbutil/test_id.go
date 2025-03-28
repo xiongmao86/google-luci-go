@@ -789,3 +789,13 @@ func writeEscapedCaseNameComponent(builder *strings.Builder, s string) {
 	}
 	builder.WriteString(s[startIndex:])
 }
+
+func TestIDStructuredBaseProto(base BaseTestIdentifier) *pb.TestIdentifierBase {
+	return &pb.TestIdentifierBase{
+		ModuleName:   base.ModuleName,
+		ModuleScheme: base.ModuleScheme,
+		CoarseName:   base.CoarseName,
+		FineName:     base.FineName,
+		CaseName:     base.CaseName,
+	}
+}

@@ -539,18 +539,12 @@ func (s *recorderServer) BatchCreateArtifacts(ctx context.Context, in *pb.BatchC
 	for i, a := range arts {
 		var structuredTestIDProto *pb.TestIdentifierBase
 		if a.testID != "" {
-			structuredTestID, err := pbutil.ParseAndValidateTestID(a.testID)
+			baseTestID, err := pbutil.ParseAndValidateTestID(a.testID)
 			if err != nil {
 				// Should never happen.
 				return nil, errors.Annotate(err, "parse test id").Err()
 			}
-			structuredTestIDProto = &pb.TestIdentifierBase{
-				ModuleName:   structuredTestID.ModuleName,
-				ModuleScheme: structuredTestID.ModuleScheme,
-				CoarseName:   structuredTestID.CoarseName,
-				FineName:     structuredTestID.FineName,
-				CaseName:     structuredTestID.CaseName,
-			}
+			structuredTestIDProto = pbutil.TestIDStructuredBaseProto(baseTestID)
 		}
 		ret.Artifacts[i] = &pb.Artifact{
 			Name:             a.name(invID),
