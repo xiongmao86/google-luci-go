@@ -16,6 +16,24 @@
       "message": "We are not a Google branded product so we should not be using google sans.  Feel free to report any usages of this font as a bug.\n\nPlease remove Google Sans from here, otherwise LGTM.",
       "revId": "65d01e04f14ad4fcf780c3fccd360debe133107d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1cae91c_756fcaa2",
+        "filename": "milo/ui/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-28T08:44:35Z",
+      "side": 1,
+      "message": "We are using it in `/fleet` pages https://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/src/fleet/theme/theme.tsx#56\n\nThere we are following a different design that the rest of luci, the Android Tools \u0026 Data\u0027s design system",
+      "parentUuid": "1f11e79b_da44b066",
+      "revId": "65d01e04f14ad4fcf780c3fccd360debe133107d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
