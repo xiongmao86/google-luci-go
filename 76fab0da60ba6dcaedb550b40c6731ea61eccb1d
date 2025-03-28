@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7273c97d_4b4e669f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-03-28T16:06:02Z",
+      "side": 1,
+      "message": "Sure I am doing that. Will resolve this after adding.",
+      "parentUuid": "eb51ed49_7a15e475",
+      "revId": "76fab0da60ba6dcaedb550b40c6731ea61eccb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ffd7b2f_a5ebbb9a",
         "filename": "milo/ui/src/fleet/components/device_table/export_button.tsx",
         "patchSetId": 5
@@ -65,6 +83,30 @@
           ]
         }
       ],
+      "revId": "76fab0da60ba6dcaedb550b40c6731ea61eccb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e626d05_ea66fd34",
+        "filename": "milo/ui/src/fleet/components/device_table/export_button.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-03-28T16:06:02Z",
+      "side": 1,
+      "message": "Here the thing is that I am using `GridToolbarExportContainer`, so the hideMenu is available due to prop injection in it\u0027s child. So in order to have full control on that I need to implement the container component from scratch. Not sure if there is way to do it other then that.",
+      "parentUuid": "0ffd7b2f_a5ebbb9a",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 29
+      },
       "revId": "76fab0da60ba6dcaedb550b40c6731ea61eccb1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
