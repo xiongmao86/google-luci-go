@@ -21,6 +21,7 @@ import {
 } from '@mui/x-data-grid';
 import _ from 'lodash';
 import { useState, useMemo } from 'react';
+import { useLocalStorage } from 'react-use';
 
 import {
   getPageSize,
@@ -30,7 +31,6 @@ import {
 } from '@/common/components/params_pager';
 import { StyledGrid } from '@/fleet/components/styled_data_grid';
 import { DEFAULT_DEVICE_COLUMNS } from '@/fleet/config/device_config';
-import { COLUMNS_PARAM_KEY } from '@/fleet/constants/param_keys';
 import { useOrderByParam } from '@/fleet/hooks/order_by';
 import { getErrorMessage } from '@/fleet/utils/errors';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
@@ -45,7 +45,11 @@ import {
 } from './dimensions';
 import { FleetToolbar, FleetToolbarProps } from './fleet_toolbar';
 import { Pagination } from './pagination';
-import { getVisibleColumns, visibleColumnsUpdater } from './search_param_utils';
+import {
+  getVisibilityModel,
+  getVisibleColumns,
+  visibleColumnsUpdater,
+} from './search_param_utils';
 
 const UNKNOWN_ROW_COUNT = -1;
 
@@ -77,11 +81,6 @@ const getRow = (device: Device) =>
       ],
     ),
   ]);
-
-function getVisibleColumnIds(params: URLSearchParams) {
-  const visibleColumns = params.getAll(COLUMNS_PARAM_KEY);
-  return visibleColumns.length === 0 ? DEFAULT_DEVICE_COLUMNS : visibleColumns;
-}
 
 const getOrderByFromSortModel = (sortModel: GridSortModel): string => {
   if (sortModel.length !== 1) {
@@ -121,6 +120,8 @@ export function DeviceTable({
   const [searchParams, setSearchParams] = useSyncedSearchParams();
   const [sortModel, setSortModel] = useState<GridSortModel>([]);
   const [, setOrderByParam] = useOrderByParam();
+  const [visibileColumnsLocalStorage, setVisibileColumnsLocalStorage] =
+    useLocalStorage('fleet-console-columns', DEFAULT_DEVICE_COLUMNS);
 
   // See: https://mui.com/x/react-data-grid/row-selection/#controlled-row-selection
   const [rowSelectionModel, setRowSelectionModel] =
@@ -138,26 +139,24 @@ export function DeviceTable({
   const columns = useMemo(() => {
     return orderColumns(
       getColumns(columnIds),
-      getVisibleColumnIds(searchParams),
+      getVisibleColumns(
+        searchParams,
+        DEFAULT_DEVICE_COLUMNS,
+        visibileColumnsLocalStorage,
+      ),
     );
-  }, [columnIds, searchParams]);
-
-  const defaultColumnVisibilityModel = columns.reduce(
-    (visibilityModel, column) => ({
-      ...visibilityModel,
-      [column.field]: DEFAULT_DEVICE_COLUMNS.includes(column.field),
-    }),
-    {} as GridColumnVisibilityModel,
-  );
+  }, [columnIds, searchParams, visibileColumnsLocalStorage]);
 
   const onColumnVisibilityModelChange = (
     newColumnVisibilityModel: GridColumnVisibilityModel,
   ) => {
     setSearchParams(
-      visibleColumnsUpdater(
-        newColumnVisibilityModel,
-        defaultColumnVisibilityModel,
-      ),
+      visibleColumnsUpdater(newColumnVisibilityModel, DEFAULT_DEVICE_COLUMNS),
+    );
+    setVisibileColumnsLocalStorage(
+      Object.entries(newColumnVisibilityModel)
+        .filter(([_key, val]) => val)
+        .map(([key, _val]) => key),
     );
   };
 
@@ -202,10 +201,13 @@ export function DeviceTable({
         page: getCurrentPageIndex(pagerCtx),
         pageSize: getPageSize(pagerCtx, searchParams),
       }}
-      columnVisibilityModel={getVisibleColumns(
-        searchParams,
-        defaultColumnVisibilityModel,
-        columns,
+      columnVisibilityModel={getVisibilityModel(
+        columnIds,
+        getVisibleColumns(
+          searchParams,
+          DEFAULT_DEVICE_COLUMNS,
+          visibileColumnsLocalStorage,
+        ),
       )}
       onColumnVisibilityModelChange={onColumnVisibilityModelChange}
       rows={rows}
