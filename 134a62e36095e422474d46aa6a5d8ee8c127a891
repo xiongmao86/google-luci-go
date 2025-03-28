@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e109e553_2fbf5bf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-03-28T12:54:18Z",
+      "side": 1,
+      "message": "Thanks a lot for this feedback. Totally agree with both points.",
+      "parentUuid": "fe79471c_e12b71ee",
+      "revId": "134a62e36095e422474d46aa6a5d8ee8c127a891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38b81bd5_6cb91812",
         "filename": "milo/ui/src/fleet/components/device_table/export_button.tsx",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-27T21:36:31Z",
       "side": 1,
       "message": "Design nits on hideMenu: \n\n1. I think this should be explicitly listed as a prop that\u0027s defined explciitly in PropTypes, etc since this is a pretty important bit of functionality for this component. \n2. A best practice for event handlers is to name them after the event that\u0027s being triggered, not the functionality that triggering that event does. ie: In this case, we might want to name this function something like `handleExportComplete`, then the calling component can close the menu based on this. By writing the code this way we\u0027re not having this component make as many assumptions about what it\u0027s callers are doing.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "134a62e36095e422474d46aa6a5d8ee8c127a891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc10397_a3f70184",
+        "filename": "milo/ui/src/fleet/components/device_table/export_button.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-03-28T12:54:18Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "38b81bd5_6cb91812",
       "range": {
         "startLine": 46,
         "startChar": 0,
@@ -102,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc407a16_047758b2",
+        "filename": "milo/ui/src/fleet/components/device_table/use_export_data.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-03-28T12:54:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18bea8b2_b3d8688b",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 3
+      },
+      "revId": "134a62e36095e422474d46aa6a5d8ee8c127a891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e8b4977_cf17016c",
@@ -169,6 +235,30 @@
           ]
         }
       ],
+      "revId": "134a62e36095e422474d46aa6a5d8ee8c127a891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3194ae8_56f862f7",
+        "filename": "milo/ui/src/fleet/components/device_table/use_export_data.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-03-28T12:54:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e8b4977_cf17016c",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 62,
+        "endChar": 12
+      },
       "revId": "134a62e36095e422474d46aa6a5d8ee8c127a891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
