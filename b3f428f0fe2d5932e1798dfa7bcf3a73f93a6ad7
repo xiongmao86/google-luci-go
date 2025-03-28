@@ -85,6 +85,30 @@
       },
       "revId": "b3f428f0fe2d5932e1798dfa7bcf3a73f93a6ad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3908ac2_127c4917",
+        "filename": "swarming/server/botapi/task_update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-28T00:30:00Z",
+      "side": 1,
+      "message": "It\u0027s fine to drop it.",
+      "parentUuid": "6e439b7f_d4f08409",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 2
+      },
+      "revId": "b3f428f0fe2d5932e1798dfa7bcf3a73f93a6ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
