@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9fddbbc_ed894c42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-28T00:11:52Z",
+      "side": 1,
+      "message": "A simple package will look like this https://chromium-review.googlesource.com/c/infra/infra/+/6406393\n\nAlso I realized that for library-like packages we\u0027ll need separate \"lock\" command or something (or maybe it can be side effect of \"test\" subcommand, because surely will be running some tests for our library-like packages, right? right?..).",
+      "revId": "dc66dc68bad9bf6e68d4801281373abe78dcc6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
