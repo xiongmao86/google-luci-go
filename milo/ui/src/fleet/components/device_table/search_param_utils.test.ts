@@ -12,61 +12,53 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { GridColDef, GridColumnVisibilityModel } from '@mui/x-data-grid';
+import { GridColumnVisibilityModel } from '@mui/x-data-grid';
 
-import { getVisibleColumns, visibleColumnsUpdater } from './search_param_utils';
+import {
+  getVisibilityModel,
+  getVisibleColumns,
+  visibleColumnsUpdater,
+} from './search_param_utils';
 
-const DEFAULT_COLUMN_VISIBILITY_MODEL: GridColumnVisibilityModel = {
-  column1: true,
-  column2: true,
-  column3: false,
-};
-
-const ALL_COLUMNS: GridColDef[] = [
-  { field: 'column1' },
-  { field: 'column2' },
-  { field: 'column3' },
-];
+const DEFAULT_COLUMNS = ['column1', 'column2', 'column3'];
 
 describe('data_table_search_param_utils', () => {
   describe('getVisibleColumns', () => {
-    it('should return default model when no columns are specified in URL', () => {
+    it('should return default model when no columns are specified in URL and none are saved in local storage', () => {
       expect(
-        getVisibleColumns(
-          new URLSearchParams(''),
-          DEFAULT_COLUMN_VISIBILITY_MODEL,
-          ALL_COLUMNS,
-        ),
-      ).toEqual(DEFAULT_COLUMN_VISIBILITY_MODEL);
+        getVisibleColumns(new URLSearchParams(''), DEFAULT_COLUMNS, undefined),
+      ).toEqual(DEFAULT_COLUMNS);
     });
 
     it('should return visibility model based on URL params', () => {
-      const expectedVisibilityModel: GridColumnVisibilityModel = {
-        column1: true,
-        column2: false,
-        column3: true,
-      };
+      const expectedVisibilityModel = ['column1', 'column3'];
       expect(
         getVisibleColumns(
           new URLSearchParams('c=column1&c=column3'),
-          DEFAULT_COLUMN_VISIBILITY_MODEL,
-          ALL_COLUMNS,
+          DEFAULT_COLUMNS,
+          undefined,
         ),
       ).toEqual(expectedVisibilityModel);
     });
 
-    it('should handle URL params with non-existent columns', () => {
-      const expectedVisibilityModel: GridColumnVisibilityModel = {
-        column1: true,
-        column2: false,
-        column3: false,
-      };
+    it('should priorities URL params over local storage', () => {
+      const expectedVisibilityModel = ['column1', 'column3'];
       expect(
         getVisibleColumns(
-          new URLSearchParams('c=column1&c=nonexistent'),
-          DEFAULT_COLUMN_VISIBILITY_MODEL,
-          ALL_COLUMNS,
+          new URLSearchParams('c=column1&c=column3'),
+          DEFAULT_COLUMNS,
+          ['column1', 'column69'],
         ),
+      ).toEqual(expectedVisibilityModel);
+    });
+
+    it('should use local storage when URL params are missing', () => {
+      const expectedVisibilityModel = ['column1', 'column3'];
+      expect(
+        getVisibleColumns(new URLSearchParams(''), DEFAULT_COLUMNS, [
+          'column1',
+          'column3',
+        ]),
       ).toEqual(expectedVisibilityModel);
     });
   });
@@ -76,13 +68,29 @@ describe('data_table_search_param_utils', () => {
       const newColumnVisibilityModel: GridColumnVisibilityModel = {
         column1: true,
         column2: true,
-        column3: false,
       };
       const updatedParams = visibleColumnsUpdater(
         newColumnVisibilityModel,
-        DEFAULT_COLUMN_VISIBILITY_MODEL,
+        DEFAULT_COLUMNS,
       )(new URLSearchParams('c=column1&c=column2'));
       expect(updatedParams.toString()).toBe('');
+    });
+  });
+
+  describe('getVisibilityModel', () => {
+    it('should ignore columns set to visible that dont really exists', () => {
+      const newColumnVisibilityModel: GridColumnVisibilityModel = {
+        column1: true,
+        column2: false,
+        column3: false,
+      };
+
+      expect(
+        getVisibilityModel(
+          ['column1', 'column2', 'column3'],
+          ['column1', 'potato'],
+        ),
+      ).toEqual(newColumnVisibilityModel);
     });
   });
 });
