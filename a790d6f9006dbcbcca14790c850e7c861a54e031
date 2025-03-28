@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90fd9831_355c3240",
+        "filename": "swarming/server/botapi/task_update.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-28T01:51:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eff01cef_6046c1ac",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 14
+      },
+      "revId": "a790d6f9006dbcbcca14790c850e7c861a54e031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "147a4914_337a2752",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-28T00:30:00Z",
       "side": 1,
       "message": "are you sure this is necessary? `[]byte` Go fields are serialized to/from base64 in JSON already",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 2
+      },
+      "revId": "a790d6f9006dbcbcca14790c850e7c861a54e031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1784ebca_d115cb6a",
+        "filename": "swarming/server/botapi/task_update.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-28T01:51:20Z",
+      "side": 1,
+      "message": "Oh TIL!  Removed.",
+      "parentUuid": "147a4914_337a2752",
       "range": {
         "startLine": 240,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ed39a8_4e3d010e",
+        "filename": "swarming/server/tasks/update.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-28T01:51:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a87106c5_8495acdd",
+      "range": {
+        "startLine": 23,
+        "startChar": 45,
+        "endLine": 23,
+        "endChar": 51
+      },
+      "revId": "a790d6f9006dbcbcca14790c850e7c861a54e031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6548963_584c4e2e",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-03-28T00:30:00Z",
       "side": 1,
       "message": "Note that /task_update is hottest RPC by far. And most of calls are either reporting stdout of the task or just ping that the bot is still alive.\n\n1. We should run a transaction spanning the task entity and bot entities only when finishing the task, because there it is important to do the switch transactionally.\n2. If the bot just reports stdout or sends a hearbeat, it should be two separate changes:\n  a. Attach stdout to the task.\n  b. Update bots\u0027 LastSeenTs.\n\nAnd I also think we should throttle 2b) to be once in a few minutes, there\u0027s no reason to update it very often (which happens if the bot has too much stdout).\n\nSee also https://b.corp.google.com/issues/355013593#comment4",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "a790d6f9006dbcbcca14790c850e7c861a54e031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95a137c9_9b222ef7",
+        "filename": "swarming/server/tasks/update.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-28T01:51:20Z",
+      "side": 1,
+      "message": "Oh got it. \n\nI have only thought about skipping update TaskResultSummary for updating a running task, but overlooked the bot part. I\u0027ll make this change to my next CL.",
+      "parentUuid": "c6548963_584c4e2e",
       "range": {
         "startLine": 25,
         "startChar": 0,

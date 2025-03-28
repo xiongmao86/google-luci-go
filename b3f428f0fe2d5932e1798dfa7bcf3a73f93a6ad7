@@ -109,6 +109,30 @@
       },
       "revId": "b3f428f0fe2d5932e1798dfa7bcf3a73f93a6ad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e348268_6b71bfe9",
+        "filename": "swarming/server/botapi/task_update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-03-28T01:51:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3908ac2_127c4917",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 2
+      },
+      "revId": "b3f428f0fe2d5932e1798dfa7bcf3a73f93a6ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
