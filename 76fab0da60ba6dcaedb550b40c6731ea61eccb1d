@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb51ed49_7a15e475",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-28T15:54:52Z",
+      "side": 1,
+      "message": "Thank you for addressing my initial feedback! LGTM with one nit + a reminder to please add tests before submitting.",
+      "revId": "76fab0da60ba6dcaedb550b40c6731ea61eccb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ffd7b2f_a5ebbb9a",
+        "filename": "milo/ui/src/fleet/components/device_table/export_button.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-28T15:54:52Z",
+      "side": 1,
+      "message": "Two nits here:\n\n1. I think there\u0027s no need to alias this to hideMenu - we can just call it onExportComplete\n2. It would be good to add a type definition for this propery to CSVExportMenuItemProps",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a699c094_854dbe8c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/device_table/export_button.tsx",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "  onExportComplete?: () \u003d\u003e void;\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/device_table/export_button.tsx",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "  onExportComplete,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "76fab0da60ba6dcaedb550b40c6731ea61eccb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
