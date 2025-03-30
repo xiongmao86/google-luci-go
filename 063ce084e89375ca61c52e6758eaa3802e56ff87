@@ -16,6 +16,23 @@
       "message": "Thanks for addressing my comments!! LGTM with one last comment to consider how to address.",
       "revId": "063ce084e89375ca61c52e6758eaa3802e56ff87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b59532_7abcb9ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3980036
+      },
+      "writtenOn": "2025-03-30T17:20:12Z",
+      "side": 1,
+      "message": "Comment removed by: Joey Scarr; Reason: spam",
+      "revId": "063ce084e89375ca61c52e6758eaa3802e56ff87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
