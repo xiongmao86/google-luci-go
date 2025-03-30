@@ -175,6 +175,30 @@
       },
       "revId": "76fab0da60ba6dcaedb550b40c6731ea61eccb1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c7b1690_b1e2db92",
+        "filename": "milo/ui/src/fleet/components/device_table/export_button.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-03-30T17:09:31Z",
+      "side": 1,
+      "message": "Thanks, actually you are right. I looked at that component after commenting. It indeed doesn\u0027t do anything more. So I guess I will just remove it and add simple Menu component instead.",
+      "parentUuid": "0f38a9c6_b353bc8a",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "76fab0da60ba6dcaedb550b40c6731ea61eccb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
