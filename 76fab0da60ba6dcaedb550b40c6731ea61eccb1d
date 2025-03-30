@@ -151,6 +151,30 @@
       },
       "revId": "76fab0da60ba6dcaedb550b40c6731ea61eccb1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f38a9c6_b353bc8a",
+        "filename": "milo/ui/src/fleet/components/device_table/export_button.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-30T16:47:58Z",
+      "side": 1,
+      "message": "Thanks for the context! \n\nTwo thoughts here:\n\n1. Do we need \u003cGridToolbarExportContainer /\u003e for this use case? Since we\u0027re doing all CSV export logic on the backend now, it seems like we\u0027re not really using MUI\u0027s libraries for CSV export anymore. What value is \u003cGridToolbarExportContainer /\u003e providing in practice here beyond being a button with a dropdown menu? It may be worth considering if we want to drop the depency on this component now, so that we don\u0027t have to write our code to work around its limitations. \n2. If we consider the above and decide there\u0027s still good reasons to use \u003cGridToolbarExportContainer /\u003e, then I think it might be worht writing a comment about why the code is the way it is because I think it\u0027s a little bit unexpected on first read.",
+      "parentUuid": "fa5fdfd2_35629baf",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "76fab0da60ba6dcaedb550b40c6731ea61eccb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
