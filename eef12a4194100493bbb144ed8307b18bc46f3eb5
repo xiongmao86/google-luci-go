@@ -312,6 +312,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3819ced0_613093a7",
+        "filename": "milo/ui/src/fleet/constants/local_storage_keys.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-03-31T10:21:12Z",
+      "side": 1,
+      "message": "Caching a query is handled in the `@tanstack/react-query` lib. I simply use it. So I think there is no much to unify with in this context. But agree, should be checked, in case I missed something.",
+      "parentUuid": "b686fd28_167232c3",
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56eea159_7794bf71",
         "filename": "milo/ui/src/fleet/constants/local_storage_keys.ts",
         "patchSetId": 5
