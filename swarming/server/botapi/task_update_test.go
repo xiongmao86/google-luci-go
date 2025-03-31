@@ -18,14 +18,95 @@ import (
 	"context"
 	"testing"
 
+	"go.chromium.org/luci/common/clock/testclock"
+	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/authtest"
+	"go.chromium.org/luci/server/secrets"
 
+	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 	internalspb "go.chromium.org/luci/swarming/proto/internals"
 	"go.chromium.org/luci/swarming/server/botsrv"
+	"go.chromium.org/luci/swarming/server/hmactoken"
 	"go.chromium.org/luci/swarming/server/model"
+	"go.chromium.org/luci/swarming/server/tasks"
 )
+
+func TestTaskUpdate(t *testing.T) {
+	t.Parallel()
+
+	ftt.Run("with_mock", t, func(t *ftt.Test) {
+		ctx := memory.Use(context.Background())
+		ctx, _ = testclock.UseTime(ctx, testclock.TestRecentTimeUTC)
+
+		taskID := "65aba3a3e6b99201"
+		secret := hmactoken.NewStaticSecret(secrets.Secret{
+			Active: []byte("secret"),
+		})
+
+		call := func(state apipb.TaskState, killing, mustStop bool, botEventType model.BotEventType) *TaskUpdateResponse {
+			ctx := auth.WithState(ctx, &authtest.FakeState{
+				Identity: "bot:some-bot",
+			})
+
+			srv := BotAPIServer{
+				hmacSecret: secret,
+				submitUpdate: func(ctx context.Context, u *model.BotInfoUpdate) error {
+					return datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+						proceed, err := u.Prepare(ctx, nil)
+						assert.NoErr(t, err)
+						assert.That(t, proceed, should.BeTrue)
+						u.EventType, err = u.CalculateEventType(ctx)
+						assert.NoErr(t, err)
+						assert.That(t, u.EventType, should.Equal(botEventType))
+						return nil
+					}, nil)
+				},
+				taskWriteOp: &tasks.TaskWriteOpForTests{
+					MockedUpdateTxn: func(ctx context.Context, op *tasks.UpdateOp) (*tasks.UpdateTxnOutcome, error) {
+						return &tasks.UpdateTxnOutcome{
+							State:    state,
+							Killing:  killing,
+							MustStop: mustStop}, nil
+					},
+				},
+			}
+
+			r := &botsrv.Request{
+				CurrentTaskID: taskID,
+				Session: &internalspb.Session{
+					BotId:     "some-bot",
+					SessionId: "session-id",
+				},
+			}
+			resp, err := srv.TaskUpdate(ctx, &TaskUpdateRequest{TaskID: taskID}, r)
+			assert.NoErr(t, err)
+			return resp.(*TaskUpdateResponse)
+		}
+
+		t.Run("completed task", func(t *ftt.Test) {
+			resp := call(apipb.TaskState_COMPLETED, false, true, model.BotEventTaskCompleted)
+			assert.That(t, resp.MustStop, should.BeTrue)
+			assert.That(t, resp.OK, should.BeTrue)
+		})
+
+		t.Run("task being canceled", func(t *ftt.Test) {
+			resp := call(apipb.TaskState_RUNNING, true, true, model.BotEventTaskKilled)
+			assert.That(t, resp.MustStop, should.BeTrue)
+			assert.That(t, resp.OK, should.BeTrue)
+		})
+
+		t.Run("task bot_died", func(t *ftt.Test) {
+			resp := call(apipb.TaskState_BOT_DIED, false, true, model.BotEventTaskUpdate)
+			assert.That(t, resp.MustStop, should.BeTrue)
+			assert.That(t, resp.OK, should.BeTrue)
+		})
+	})
+}
 
 func TestProcessTaskUpdate(t *testing.T) {
 	t.Parallel()

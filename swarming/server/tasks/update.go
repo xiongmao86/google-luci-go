@@ -15,8 +15,12 @@
 package tasks
 
 import (
+	"context"
+
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
 
+	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 	"go.chromium.org/luci/swarming/server/model"
 )
 
@@ -60,4 +64,29 @@ type UpdateOp struct {
 	LifecycleTasks LifecycleTasks
 	// ServerVersion is the current Swarming server version.
 	ServerVersion string
+}
+
+type UpdateTxnOutcome struct {
+	// true if updated, false the task cannot be performed, e.g. the task has
+	// completed.
+	Updated bool
+
+	// Task state after the update.
+	State apipb.TaskState
+	// True if the task is during cancellation.
+	Killing  bool
+	MustStop bool
+}
+
+// UpdateTxn is called inside a transaction to update task result entities.
+//
+// Below entities may be created/updated:
+// - TaskResultSummary
+// - TaskRunResult
+// - TaskOutputChunk
+// - PerformanceStats
+//
+// May be retried a bunch of times in case the transaction is retried.
+func (op *UpdateOp) UpdateTxn(ctx context.Context) (*UpdateTxnOutcome, error) {
+	return nil, errors.New("Not impplemented yet")
 }

@@ -122,6 +122,7 @@ func MockTQTasks() *LifecycleTasksForTests {
 type TaskWriteOpForTests struct {
 	MockedClaimTxn      func(ctx context.Context, op *ClaimOp, bot *BotDetails) (*ClaimTxnOutcome, error)
 	MockedFinishClaimOp func(ctx context.Context, op *ClaimOp, outcome *ClaimTxnOutcome)
+	MockedUpdateTxn     func(ctx context.Context, op *UpdateOp) (*UpdateTxnOutcome, error)
 }
 
 func (t *TaskWriteOpForTests) ClaimTxn(ctx context.Context, op *ClaimOp, bot *BotDetails) (*ClaimTxnOutcome, error) {
@@ -130,4 +131,8 @@ func (t *TaskWriteOpForTests) ClaimTxn(ctx context.Context, op *ClaimOp, bot *Bo
 
 func (t *TaskWriteOpForTests) FinishClaimOp(ctx context.Context, op *ClaimOp, outcome *ClaimTxnOutcome) {
 	t.MockedFinishClaimOp(ctx, op, outcome)
+}
+
+func (t *TaskWriteOpForTests) UpdateTxn(ctx context.Context, op *UpdateOp) (*UpdateTxnOutcome, error) {
+	return t.MockedUpdateTxn(ctx, op)
 }
