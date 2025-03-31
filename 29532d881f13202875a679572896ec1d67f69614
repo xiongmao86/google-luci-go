@@ -1,0 +1,201 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70af0a52_96c99c99",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-31T22:57:14Z",
+      "side": 1,
+      "message": "Before overwriting, we should check that the testID was not set via the parent field.",
+      "fixSuggestions": [
+        {
+          "fixId": "b6aca237_c89f196d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "\t\tif testID !\u003d \"\" {\n\t\t\treturn \"\", nil, errors.Reason(\"test_id_structured and parent cannot be used together\").Err()\n\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "29532d881f13202875a679572896ec1d67f69614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "000331e0_76116221",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-31T22:57:14Z",
+      "side": 1,
+      "message": "test case where test_id_structured is specified and test_id is specified as part of the parent?",
+      "fixSuggestions": [
+        {
+          "fixId": "3f4d059e_45e5c534",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/recorder/batch_create_artifacts_test.go",
+              "range": {
+                "startLine": 205,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "\t\tt.Run(\"test_id specified with test_id_structured specified\", func(t *ftt.Test) {\n\t\t\tr :\u003d newTestArtReq(\"art1\")\n\t\t\tr.Artifact.TestId \u003d \"test_id\"\n\t\t\tbReq.Requests \u003d append(bReq.Requests, r)\n\n\t\t\t_, _, err :\u003d parseBatchCreateArtifactsRequest(bReq, cfg)\n\t\t\tassert.Loosely(t, err, should.ErrLike(\"test_id must be empty if test_id_structured is specified\"))\n\t\t})\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "29532d881f13202875a679572896ec1d67f69614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42671cbb_a55efe72",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-31T22:57:14Z",
+      "side": 1,
+      "message": "Maybe move to common.proto below the other one? I think we\u0027ll want to re-use this.",
+      "fixSuggestions": [
+        {
+          "fixId": "534da454_d52d9b13",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/artifact.proto",
+              "range": {
+                "startLine": 146,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "29532d881f13202875a679572896ec1d67f69614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc46537c_45da3618",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-31T22:57:14Z",
+      "side": 1,
+      "message": "Update (if following suggestion below)",
+      "range": {
+        "startLine": 303,
+        "startChar": 5,
+        "endLine": 303,
+        "endChar": 106
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9ac12bd3_651acf58",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/recorder.proto",
+              "range": {
+                "startLine": 303,
+                "startChar": 0,
+                "endLine": 304,
+                "endChar": 0
+              },
+              "replacement": "  // If parent is specified, invocation, artifact.structured_test_id and artifact.result_id MUST be empty.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "29532d881f13202875a679572896ec1d67f69614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e39d2f9d_05e96d4c",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-31T22:57:14Z",
+      "side": 1,
+      "message": "While this increases consistency with the other BatchCreate RPCs, it takes us further from https://google.aip.dev/233 (which prescribes use of a parent field).\n\nAs we are considering changing invocations -\u003e work units, I think sticking with the existing structure (`string parent`) gives more optionality to evolve the API cleanly going forward.\nFor example, it would allow either `invocations/{invocation_id}` or `rootinvocations/{root_inv_id}/workunits/{work_unit_id}`.\n\nTherefore, suggest dropping the new `invocation` fields and using the existing `parent` field on CreateArtifactRequest.",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 328,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b7ec086e_5d941b12",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/recorder.proto",
+              "range": {
+                "startLine": 325,
+                "startChar": 0,
+                "endLine": 326,
+                "endChar": 0
+              },
+              "replacement": "  // Name of the parent invocation, see Invocation.name.\n"
+            },
+            {
+              "path": "resultdb/proto/v1/recorder.proto",
+              "range": {
+                "startLine": 327,
+                "startChar": 0,
+                "endLine": 328,
+                "endChar": 0
+              },
+              "replacement": "  string invocation \u003d 3;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "29532d881f13202875a679572896ec1d67f69614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
