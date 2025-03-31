@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa089634_49e3b2a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-31T13:26:17Z",
+      "side": 1,
+      "message": "I\u0027ve moved the button the footer and now it looks like the \"Cancel\" button. It also now says \"Reset to default\"",
+      "parentUuid": "1218a958_a2972b0c",
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "193eff8c_ed218d34",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-03-28T18:00:56Z",
       "side": 1,
       "message": "Some possible feedback for consideration - I can\u0027t immediately think of a better way to improve this myself, so feel free to disregard this, but I wanted to share thoughts in case it sparked any ideas on your end: \n\nThis is a pretty meaty function that\u0027s doing a lot of different things. Scanning it, I see a few different concerns being handled by this function: \n\n1. We\u0027re reading the search param data and updated search params.\n2. We\u0027re handling logic to determine when search param data should override localStorage data, etc\n3. We\u0027re reading and syncing to localStorage. \n\nI think since so much is happening at once, this code is a bit hard to follow and might be a bit tricky to test. \n\nI\u0027m wondering if there might be ways for us to split up some of this logic, so that it\u0027s easier to folow which parts of this code is handling localSotrage updates, search param updates, and column-specific logic.",
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af025f18_74440ea5",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-31T13:26:17Z",
+      "side": 1,
+      "message": "I\u0027ve split the logic in some smaller functions and added test for those. I can\u0027t really think of a way to actually split the functionality for real but hopefully this makes it more readable",
+      "parentUuid": "193eff8c_ed218d34",
       "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d03be9_6ab46138",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-31T13:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48719630_7ab81e02",
+      "range": {
+        "startLine": 141,
+        "startChar": 31,
+        "endLine": 141,
+        "endChar": 48
+      },
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2b0befc_13168068",
@@ -117,6 +177,30 @@
       "writtenOn": "2025-03-28T18:00:56Z",
       "side": 1,
       "message": "I\u0027m finding this API where the setter can take in either a new value or a function to use the new value to feel unintuitive and a bit unexpected. \n\nLooking at the code, I\u0027m also not imemdiately seeing a case where a function is passed into the setter (though I might be missing this) - can this part of the code be deleted?",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 71
+      },
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8846b011_7b0c14b0",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-31T13:26:17Z",
+      "side": 1,
+      "message": "I did it this to be the same as a regular react `useState` setter but it is true that it is not necessary at the moment.",
+      "parentUuid": "c2b0befc_13168068",
       "range": {
         "startLine": 148,
         "startChar": 4,
@@ -188,6 +272,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c672a6d_f9a49811",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-31T13:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f792210_e418466d",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 19
+      },
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7431510e_feedbcac",
@@ -229,6 +337,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ffb828c_25222870",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-31T13:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7431510e_feedbcac",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 156,
+        "endChar": 39
+      },
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21651c02_b604b881",
@@ -242,6 +374,30 @@
       "writtenOn": "2025-03-28T17:48:58Z",
       "side": 1,
       "message": "Wondering if we should make this reset button similar to other buttons like Export or Run Autorepair.",
+      "range": {
+        "startLine": 269,
+        "startChar": 14,
+        "endLine": 269,
+        "endChar": 21
+      },
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad0002da_894b377f",
+        "filename": "milo/ui/src/fleet/components/options_dropdown/options_dropdown.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-31T13:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21651c02_b604b881",
       "range": {
         "startLine": 269,
         "startChar": 14,
@@ -293,6 +449,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24029fba_06926f87",
+        "filename": "milo/ui/src/fleet/components/options_dropdown/options_dropdown.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-31T13:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c748855_b9f03a8d",
+      "range": {
+        "startLine": 271,
+        "startChar": 18,
+        "endLine": 271,
+        "endChar": 32
+      },
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b686fd28_167232c3",
@@ -323,6 +503,24 @@
       "writtenOn": "2025-03-31T10:21:12Z",
       "side": 1,
       "message": "Caching a query is handled in the `@tanstack/react-query` lib. I simply use it. So I think there is no much to unify with in this context. But agree, should be checked, in case I missed something.",
+      "parentUuid": "b686fd28_167232c3",
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd3d930_4ee5a198",
+        "filename": "milo/ui/src/fleet/constants/local_storage_keys.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-31T13:26:17Z",
+      "side": 1,
+      "message": "From what I can see @vaghinak@google.com is only using it with `useQuery` and `tanstack/query-sync-storage-persister` so I don\u0027t really see any opportunity to unify the two at the moment but we should definitely keep an eye out for any convergence. Ack.",
       "parentUuid": "b686fd28_167232c3",
       "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -363,6 +561,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec5e4c51_62da10e9",
+        "filename": "milo/ui/src/fleet/constants/local_storage_keys.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-31T13:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56eea159_7794bf71",
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d254b12_c428526d",
@@ -394,6 +610,24 @@
           ]
         }
       ],
+      "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df3208a_5bb60678",
+        "filename": "milo/ui/src/fleet/constants/param_keys.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-31T13:26:17Z",
+      "side": 1,
+      "message": "You are totally right, this was meant to be the local_storage key but I modified the wrong file, thanks for catching this.",
+      "parentUuid": "8d254b12_c428526d",
       "revId": "eef12a4194100493bbb144ed8307b18bc46f3eb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
