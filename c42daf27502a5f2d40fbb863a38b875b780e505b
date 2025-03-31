@@ -16,6 +16,97 @@
       "message": "I also updated the demo but you might have to force a refresh, otherwise you get the previous cached version",
       "revId": "c42daf27502a5f2d40fbb863a38b875b780e505b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "503ece08_0f2c15c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-31T16:12:00Z",
+      "side": 1,
+      "message": "Thank you for addressing my feedback! The UX and code both look great to me now with some tiny nits.\n\nOne UX nit is that I think the Reset button could look a bit better if the whitespace on the top and bottom were more balanced: https://screenshot.googleplex.com/9ovKf7V87MajFbF",
+      "revId": "c42daf27502a5f2d40fbb863a38b875b780e505b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b7cd30_75825c68",
+        "filename": "milo/ui/src/fleet/components/device_table/useParamsAndLocalStorage.test.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-31T16:12:00Z",
+      "side": 1,
+      "message": "Nit: While I really like the change to move this to a separate file, one naming nit is that I think this file name should be snake_case since it\u0027s the naming convention we use in the rest of the codebase.",
+      "revId": "c42daf27502a5f2d40fbb863a38b875b780e505b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e34432_41eaa258",
+        "filename": "milo/ui/src/fleet/components/device_table/useParamsAndLocalStorage.test.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-31T16:12:00Z",
+      "side": 1,
+      "message": "Thanks for adding tests!!",
+      "revId": "c42daf27502a5f2d40fbb863a38b875b780e505b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7798d77_bc543310",
+        "filename": "milo/ui/src/fleet/components/device_table/useParamsAndLocalStorage.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-31T16:12:00Z",
+      "side": 1,
+      "message": "Thank you for refactoring this hook! It feels much easier to read / follow to me now.",
+      "revId": "c42daf27502a5f2d40fbb863a38b875b780e505b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f354b29a_d6ee95ee",
+        "filename": "milo/ui/src/fleet/components/device_table/useParamsAndLocalStorage.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-31T16:12:00Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"paramers\" is a possible misspelling of \"parameters\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"paramers\" is a possible misspelling of \"parameters\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 43,
+        "startChar": 20,
+        "endLine": 43,
+        "endChar": 28
+      },
+      "revId": "c42daf27502a5f2d40fbb863a38b875b780e505b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
