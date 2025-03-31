@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "362475c6_c12b3e88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-31T19:45:39Z",
+      "side": 1,
+      "message": "Got some quick user feedback to confirm if we want to do this - I\u0027d say let\u0027s go for it for now. \n\nWe can continue to optimize the UX long-term by putting more focused data (ie: commonly used labels, latest running task, etc) above the fold",
+      "revId": "fcdd2535950e0fb1a2458213f455c126e3047bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
