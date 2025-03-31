@@ -34,6 +34,24 @@
       "parentUuid": "1f11e79b_da44b066",
       "revId": "65d01e04f14ad4fcf780c3fccd360debe133107d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0393a9c3_62789330",
+        "filename": "milo/ui/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-03-31T01:18:42Z",
+      "side": 1,
+      "message": "We are working with the authors of the tools \u0026 data design, and the decision is not to use Google Sans font.  Feel free to check with them, but I expect that you should remove it from the fleet pages.",
+      "parentUuid": "a1cae91c_756fcaa2",
+      "revId": "65d01e04f14ad4fcf780c3fccd360debe133107d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
