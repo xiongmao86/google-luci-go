@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8570d33_f9d3f853",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch_blob.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-01T22:08:27Z",
+      "side": 1,
+      "message": "does it need to be in its own file?",
+      "revId": "0c459f88204876451ae39c659bd05617255fbab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
