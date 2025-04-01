@@ -16,6 +16,24 @@
       "message": "Thank you! \n\nFYI, before submitting this CL, keep in mind that this CL will be pushed on green, and the backend is not. So we will need to make sure the backend dependencies for this CL are deployed before we land this CL.",
       "revId": "d5369032e110102464586ddc91ad14b8ff381994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b911160f_6378052d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-04-01T08:32:51Z",
+      "side": 1,
+      "message": "Sure, thanks for mentioning that. I already deployed the backend and respective generated contracts (pg\u0027s). So we are good to go.",
+      "parentUuid": "2cd910e2_bdda9f36",
+      "revId": "d5369032e110102464586ddc91ad14b8ff381994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
