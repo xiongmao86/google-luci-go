@@ -19,6 +19,7 @@ import { OptionCategory, SelectedOptions } from '@/fleet/types';
 import { SelectedChip } from '../filter_dropdown/selected_chip';
 
 import { DeviceListFilterButton } from './device_list_filter_button';
+import { DeviceListSearchBar } from './search_bar';
 
 function elevateSelectedFiltersToTheTop(
   filterOptions: OptionCategory[],
@@ -59,7 +60,14 @@ export const DeviceListFilterBar = ({
   );
 
   return (
-    <div css={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+    <div
+      css={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}
+    >
+      <DeviceListSearchBar
+        options={sortedFilterOptions}
+        onSelectedOptionsChange={onSelectedOptionsChange}
+        isLoading={isLoading}
+      />
       {sortedFilterOptions.map(
         (option, idx) =>
           option.options?.some((o2) =>
