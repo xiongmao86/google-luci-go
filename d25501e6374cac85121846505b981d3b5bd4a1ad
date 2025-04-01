@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00a706cb_bdc6ec55",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-01T05:34:37Z",
+      "side": 1,
+      "message": "Done. Thanks! makes a lot sense.",
+      "parentUuid": "a89eba7a_0afe808d",
+      "range": {
+        "startLine": 110,
+        "startChar": 9,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "d25501e6374cac85121846505b981d3b5bd4a1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf1b8122_995cfa2d",
@@ -83,6 +107,24 @@
           ]
         }
       ],
+      "revId": "d25501e6374cac85121846505b981d3b5bd4a1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db75561a_5fe63b2d",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-01T05:34:37Z",
+      "side": 1,
+      "message": "Done, thanks for writing it up. I just changed may -\u003e MUST (be left blank on the Artifact)",
+      "parentUuid": "bf1b8122_995cfa2d",
       "revId": "d25501e6374cac85121846505b981d3b5bd4a1ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
