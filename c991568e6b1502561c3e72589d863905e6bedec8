@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be4843b7_96ad305d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-04-01T17:02:07Z",
+      "side": 1,
+      "message": "Thanks for adding this - one nit is that I think this change might benefit from a screenshot or demo, but it looks fine as is.",
+      "revId": "c991568e6b1502561c3e72589d863905e6bedec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "520669e2_976746ab",
+        "filename": "milo/ui/src/fleet/components/device_table/device_list_filter_button.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-04-01T17:02:07Z",
+      "side": 1,
+      "message": "Nit: We should this list into a shared configuration location somewhere, so that it\u0027s easier for people to edit in the future. \n\nI had previously coded a constant for this here but not yet used it yet: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/config/device_config.ts;l\u003d37\n\nThe idea is that, eventually, we might even have users directly write CLs to update these configs. Also, we\u0027ll eventually probably have separate configs for this functionality for ChromeOS, Android, Browser, etc. So building out these common configs might be helpful in the long-run.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 8
+      },
+      "revId": "c991568e6b1502561c3e72589d863905e6bedec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
