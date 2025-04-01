@@ -16,6 +16,24 @@
       "message": "Looks great, thanks!",
       "revId": "ab0964912b5da5b67f4c53d1126379a3f8a35406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdecfec8_2223c3f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2025-04-01T16:18:44Z",
+      "side": 1,
+      "message": "Thanks Patrick. Can you help me understand the landing strategy?\n\nIIUC, both the server-side and client-side need to be updated.How to make sure one won\u0027t break the other due to the different params for Read \u0026 ReadBatch?",
+      "parentUuid": "3f9af314_6140a512",
+      "revId": "ab0964912b5da5b67f4c53d1126379a3f8a35406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
