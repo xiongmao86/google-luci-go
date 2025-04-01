@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a89eba7a_0afe808d",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-01T05:02:20Z",
+      "side": 1,
+      "message": "pre-existing: It irks me slightly that we are assigning to these variables and that they are left assigned if we go down the error path. In the current implementation of ParseTestResult name it\u0027s not an issue, but relying on the values of the other return values when an error is returned seems risky.\n\nSuggest flipping the order of parsing to do ParseInvocationName first which will fix the issue without adding extra lines of code.",
+      "range": {
+        "startLine": 110,
+        "startChar": 9,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "010fb8b9_7c2d5ac5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "\t\tvar testResultInvID, testResultTestID, testResultResultID string\n\t\ttestResultInvID, testResultTestID, testResultResultID, err \u003d pbutil.ParseTestResultName(req.Parent)\n"
+            },
+            {
+              "path": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "\t\t} else {\n\t\t\tinvID \u003d testResultInvID\n\t\t\ttestID \u003d testResultTestID\n\t\t\tresultID \u003d testResultResultID\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d25501e6374cac85121846505b981d3b5bd4a1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf1b8122_995cfa2d",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-01T05:02:20Z",
+      "side": 1,
+      "message": "The wording here seems a bit unclear about how to deal with test result artifacts when not a legacy client.\n\nWhat about:\n\n// Name of the parent invocation, see Invocation.name.\n// \n// To create test result-level artifacts, set test_id_structured and result_id on\n// the Artifact. Otherwise, to create invocation-level artifacts, leave\n// test_id_structured and result_id blank.\n//\n// Legacy uploaders can also use the name format:\n// invocations/{INVOCATION_ID}/tests/{URL_ENCODED_TEST_ID}/results/{RESULT_ID}\n// to create test result-level artifacts (in this case, test_id_structured and\n// result_id may be left blank on the Artifact).",
+      "fixSuggestions": [
+        {
+          "fixId": "adeec757_9e13a71c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/recorder.proto",
+              "range": {
+                "startLine": 302,
+                "startChar": 0,
+                "endLine": 302,
+                "endChar": 0
+              },
+              "replacement": "  // To create an invocation-level artifact, set this field to the invocation name.\n  // To create a test-result-level artifact, set this field to the test result name.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d25501e6374cac85121846505b981d3b5bd4a1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3901eba7_ca6b54cb",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-01T05:02:20Z",
+      "side": 1,
+      "message": "N.B. AIP-233 allows either-or (not a legacy behaviour), but I don\u0027t mind if you want to be a bit more directed than that as I don\u0027t expect anyone to have update tokens for two invocations at once.",
+      "range": {
+        "startLine": 319,
+        "startChar": 76,
+        "endLine": 319,
+        "endChar": 77
+      },
+      "revId": "d25501e6374cac85121846505b981d3b5bd4a1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
