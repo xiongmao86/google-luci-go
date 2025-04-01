@@ -16,6 +16,40 @@
       "message": "I spent some time looking at virtualization (https://mui.com/material-ui/react-autocomplete/#virtualization) since the device list is quite big. Let me know if we should go ahead with it or leave it for later.",
       "revId": "c679d1383acb2f39b7a74e53905fc98cf1b657f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0b40f84_4a0d52bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-04-01T19:53:22Z",
+      "side": 1,
+      "message": "Thank you for working on this! This is great progress -\n\nI tried out the demo, and I have a few high level UX thoughts: \n\n1. I think it would be better to avoid showing the autocomplete options until after the user has started typing.\n2. Highlighting the letters that match in device names will improve the UX a lot here - right now, when I type, it\u0027s not clear to me why certain devices might be matching. If possible, it would be great to try to share code with the letter highlighting from our main filter widget, so that we can make it easier to have consistent behavior for this functionality across use cases.\n3. I\u0027m finding the component to feel laggy when I try to press backspace to change my search. This is not something that happens when searching across dut_names in the main filter widget, so this component may need some code adjustments to ensure it can be more responsive to user input. CCing @pietroscutta@google.com who implemented the original filtering logic in case he has thoughts\n\nAdditionally: \n\nA. This is out of scope for this CL, but as a future improvement, it\u0027d be nice to add this autocomplete functionality into our device name search on the device detail page: https://screenshot.googleplex.com/KaFf49EGEo8gqMv - Knowing this is something we want to do in the future might help inform the design of this code right now.",
+      "revId": "c679d1383acb2f39b7a74e53905fc98cf1b657f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b65a5e2_a49853f2",
+        "filename": "milo/ui/src/fleet/components/device_table/search_bar.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-04-01T19:53:22Z",
+      "side": 1,
+      "message": "You may want to experiment with a few different approaches to improving the responsiveness for this menu, but in my prior experience implementing similar frontend code in the past, a common a pattern for improving the responsiveness of autocomplete widgets to user inputs was to add a debounce when the user typed, so that code responding to the autocomplete didn\u0027t end up getting more change events than it was able to keep up with.",
+      "revId": "c679d1383acb2f39b7a74e53905fc98cf1b657f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
