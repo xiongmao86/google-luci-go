@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29c0a14_6e251cff",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-01T04:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70af0a52_96c99c99",
+      "revId": "29532d881f13202875a679572896ec1d67f69614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "000331e0_76116221",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bea7259_b79d5afb",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-01T04:34:33Z",
+      "side": 1,
+      "message": "Added test case \u0027Use legacy parent format and test_id_structured are specified\"\n(this test case doesn\u0027t apply to the old version, as it prohibit parent and test_id_structured exist at the same time. )",
+      "parentUuid": "000331e0_76116221",
+      "revId": "29532d881f13202875a679572896ec1d67f69614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42671cbb_a55efe72",
@@ -102,6 +138,24 @@
           ]
         }
       ],
+      "revId": "29532d881f13202875a679572896ec1d67f69614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6fc9b8d_0a150c01",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-01T04:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42671cbb_a55efe72",
       "revId": "29532d881f13202875a679572896ec1d67f69614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +197,30 @@
           ]
         }
       ],
+      "revId": "29532d881f13202875a679572896ec1d67f69614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8279ede8_319a6b5e",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-01T04:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc46537c_45da3618",
+      "range": {
+        "startLine": 303,
+        "startChar": 5,
+        "endLine": 303,
+        "endChar": 106
+      },
       "revId": "29532d881f13202875a679572896ec1d67f69614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -194,6 +272,30 @@
           ]
         }
       ],
+      "revId": "29532d881f13202875a679572896ec1d67f69614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df384f79_21367915",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-01T04:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e39d2f9d_05e96d4c",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 328,
+        "endChar": 0
+      },
       "revId": "29532d881f13202875a679572896ec1d67f69614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
