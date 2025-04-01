@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "898f341f_c8ce6620",
+        "filename": "lucicfg/depsource/gitsource/repo_cache.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-01T01:32:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaf7ffbe_5816099c",
+      "range": {
+        "startLine": 33,
+        "startChar": 46,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "revId": "d2ec5133d0b85f7a35f7b3a845c8344ecfb1435a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "765fbc04_b57e411c",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fb610da_a2aad411",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-01T01:32:00Z",
+      "side": 1,
+      "message": "🤦",
+      "parentUuid": "765fbc04_b57e411c",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 5
+      },
+      "revId": "d2ec5133d0b85f7a35f7b3a845c8344ecfb1435a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19844934_358d00ea",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-03-28T17:37:17Z",
       "side": 1,
       "message": "strictly speaking this is racy and may shutdown stuff unnecessarily, and outside of lock. E.g. consider this scenario:\n\n1. `catFile` exits successfully and signals readDone. This is asynchronious signal, the waiting goroutine may still be sleeping.\n2. Soon after (but before the waiting goroutine wakes up) the context gets canceled.\n3. The goroutine wakes up and with 50% chance proceeds to `b.shutdownLocked()` path.\n\nI think some extra synchonization is needed to make sure this goroutine is fully finished before the lock is released.",
+      "range": {
+        "startLine": 176,
+        "startChar": 3,
+        "endLine": 180,
+        "endChar": 4
+      },
+      "revId": "d2ec5133d0b85f7a35f7b3a845c8344ecfb1435a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "723618c8_424521ad",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-01T01:32:00Z",
+      "side": 1,
+      "message": "Oh, shoot, you\u0027re absolutely right. Fixed.",
+      "parentUuid": "19844934_358d00ea",
       "range": {
         "startLine": 176,
         "startChar": 3,
