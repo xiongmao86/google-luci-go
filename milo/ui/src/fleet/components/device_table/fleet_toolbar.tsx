@@ -16,6 +16,7 @@ import { Box } from '@mui/material';
 import {
   GridRowModel,
   GridToolbarContainer,
+  GridToolbarDensitySelector,
   GridToolbarExport,
 } from '@mui/x-data-grid';
 
@@ -49,6 +50,7 @@ export function FleetToolbar({
       )}
       <GridToolbarExport printOptions={{ disableToolbarButton: true }} />
       <Box sx={{ flexGrow: 1 }} />
+      <GridToolbarDensitySelector />
       <ColumnsButton isLoading={isLoadingColumns} />
     </GridToolbarContainer>
   );
