@@ -13,3 +13,4 @@
 // limitations under the License.
 
 export const COLUMNS_LOCAL_STORAGE_KEY = 'fleet-console-devices-columns';
+export const SETTINGS_LOCAL_STORAGE_KEY = 'fleet-console-settings';
