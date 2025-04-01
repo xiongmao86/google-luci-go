@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf54f7c_e77ca471",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch_commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-01T23:36:43Z",
+      "side": 1,
+      "message": "Yeah.",
+      "parentUuid": "f6631009_b4ce731c",
+      "range": {
+        "startLine": 56,
+        "startChar": 26,
+        "endLine": 56,
+        "endChar": 31
+      },
+      "revId": "ff9d2b6c2ea1779e5c04a95711355e34dbb8c6df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2662696b_07b78794",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f969d03f_7b87e833",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch_commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-01T23:36:43Z",
+      "side": 1,
+      "message": "not sure how this one happened... Done",
+      "parentUuid": "2662696b_07b78794",
+      "range": {
+        "startLine": 67,
+        "startChar": 30,
+        "endLine": 67,
+        "endChar": 49
+      },
+      "revId": "ff9d2b6c2ea1779e5c04a95711355e34dbb8c6df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2798f81d_4a05a2cb",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-04-01T22:23:39Z",
       "side": 1,
       "message": "This looks heavy. Do we really care about trailers? Are they so complicated to parse that we need to shell out to git?",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 73
+      },
+      "revId": "ff9d2b6c2ea1779e5c04a95711355e34dbb8c6df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c91540b_fd26981c",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch_commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-01T23:36:43Z",
+      "side": 1,
+      "message": "It\u0027s really quite fast - I didn\u0027t want to reimplement this parser (it\u0027s non trivial to do correctly... I looked at this).",
+      "parentUuid": "2798f81d_4a05a2cb",
       "range": {
         "startLine": 123,
         "startChar": 2,
