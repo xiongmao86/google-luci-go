@@ -16,6 +16,24 @@
       "message": "does it need to be in its own file?",
       "revId": "0c459f88204876451ae39c659bd05617255fbab2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59099cde_0f8489c0",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch_blob.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-01T23:31:38Z",
+      "side": 1,
+      "message": "No, it\u0027s just a consequence of splitting up the mega-cl and to make it very clear that everything lands with corresponding tests.\n\nCan be refactored after the stack lands.",
+      "parentUuid": "d8570d33_f9d3f853",
+      "revId": "0c459f88204876451ae39c659bd05617255fbab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
