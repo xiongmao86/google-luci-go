@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15056a4c_2ac53b19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-01T22:53:26Z",
+      "side": 1,
+      "message": "Well the one I found is actually our SwarmingDeadBotsSignificantRateSurgeAlert.\n\nSo I\u0027m not entirely sure if it\u0027s necessary to maintain the same status strings. But I don\u0027t expect us adding any TaskState either, so maybe it\u0027s fine to keep this static mapping.",
+      "range": {
+        "startLine": 9,
+        "startChar": 96,
+        "endLine": 9,
+        "endChar": 141
+      },
+      "revId": "cf0266340fa37b2e2b31b790370e750d56b67ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

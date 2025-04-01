@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "173fe8b9_135b5194",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-01T22:53:26Z",
+      "side": 1,
+      "message": "PTAL\n\nAdding the task completion metrics was missed when implementing task cancellation (it was buried deep in task_result._post_put_hook...). But \"luckily\" only the canceled tasks are missed.",
+      "revId": "23be6315824ed2a26012cdd05cdcde2e144c58ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
