@@ -34,6 +34,24 @@
       "parentUuid": "3f9af314_6140a512",
       "revId": "ab0964912b5da5b67f4c53d1126379a3f8a35406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46482a5a_0d19efe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-01T23:35:12Z",
+      "side": 1,
+      "message": "All of the changes are in the backend and do not appear to change the luci.resultdb.v1.Recorder / luci.resultdb.v1.ResultDB APIs. We\u0027re not even expanding the limits for extended properties yet unless I missed something.\n\n(Invocation.Read/ReadBatch don\u0027t get routed over RPCs, it is a local library.)\nSo I think we are good to just land this CL.",
+      "parentUuid": "fdecfec8_2223c3f2",
+      "revId": "ab0964912b5da5b67f4c53d1126379a3f8a35406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
