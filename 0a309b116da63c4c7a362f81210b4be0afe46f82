@@ -16,6 +16,24 @@
       "message": "Seems fine, though I think it would be nicer if shutdownLocked was be the only thing that kills the process to have consistent cleanup and avoiding sending signals to already dead process.\n\nSpeaking of dead processes, do we need to wait for its exit code somewhere? I don\u0027t remember how Go deals with zombies.",
       "revId": "0a309b116da63c4c7a362f81210b4be0afe46f82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02d814ca_a7a97da1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-01T16:08:31Z",
+      "side": 1,
+      "message": "Oops, too late now. Didn\u0027t notice CQ+2.",
+      "parentUuid": "1d12b4c8_f6f21b9d",
+      "revId": "0a309b116da63c4c7a362f81210b4be0afe46f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
