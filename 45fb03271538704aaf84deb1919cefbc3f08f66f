@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39dfff33_1f25c91a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-04-01T13:57:28Z",
+      "side": 1,
+      "message": "For some reason when selecting \"comfortable\" density a useless scroll bar appears, can you try fixing it? https://screenshot.googleplex.com/48PndDUvrb9DHo9.png",
+      "revId": "45fb03271538704aaf84deb1919cefbc3f08f66f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
