@@ -23,6 +23,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
@@ -38,6 +39,7 @@ import (
 	"go.chromium.org/luci/resultdb/internal/invocations/invocationspb"
 	"go.chromium.org/luci/resultdb/internal/services/exportnotifier"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
+	"go.chromium.org/luci/resultdb/internal/tasks"
 	"go.chromium.org/luci/resultdb/internal/tasks/taskspb"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
@@ -138,6 +140,14 @@ func validateUpdateInvocationRequest(req *pb.UpdateInvocationRequest, now time.T
 		case "tags":
 			if err := pbutil.ValidateStringPairs(req.Invocation.GetTags()); err != nil {
 				return errors.Annotate(err, "invocation: tags").Err()
+			}
+
+		case "state":
+			// If "state" is set, we only allow "FINALIZING" state, which will
+			// trigger the finalization process.
+			// All other states are not valid.
+			if req.Invocation.State != pb.Invocation_FINALIZING {
+				return errors.Reason("invocation: state: must be FINALIZING").Err()
 			}
 
 		default:
@@ -262,9 +272,10 @@ func (s *recorderServer) UpdateInvocation(ctx context.Context, in *pb.UpdateInvo
 	}
 
 	invID := invocations.MustParseName(in.Invocation.Name)
+	var shouldFinalizeInvocation = false
 
 	var ret *pb.Invocation
-	err := mutateInvocation(ctx, invID, func(ctx context.Context) error {
+	commitTimestamp, err := mutateInvocation(ctx, invID, func(ctx context.Context) error {
 		var err error
 		if ret, err = invocations.Read(ctx, invID, invocations.AllFields); err != nil {
 			return err
@@ -404,6 +415,14 @@ func (s *recorderServer) UpdateInvocation(ctx context.Context, in *pb.UpdateInvo
 					ExtendedProperties: ret.ExtendedProperties,
 				}
 				values["ExtendedProperties"] = spanutil.Compressed(pbutil.MustMarshal(internalExtendedProperties))
+			case "state":
+				if in.Invocation.State != pb.Invocation_FINALIZING {
+					panic("state should be set to FINALIZING")
+				}
+				shouldFinalizeInvocation = true
+				values["State"] = pb.Invocation_FINALIZING
+				ret.State = pb.Invocation_FINALIZING
+				values["FinalizeStartTime"] = spanner.CommitTimestamp
 
 			default:
 				panic("impossible")
@@ -411,10 +430,17 @@ func (s *recorderServer) UpdateInvocation(ctx context.Context, in *pb.UpdateInvo
 		}
 
 		span.BufferWrite(ctx, spanutil.UpdateMap("Invocations", values))
+		if shouldFinalizeInvocation {
+			tasks.StartInvocationFinalization(ctx, invID, false)
+		}
+
 		return nil
 	})
 	if err != nil {
 		return nil, err
+	}
+	if shouldFinalizeInvocation {
+		ret.FinalizeStartTime = timestamppb.New(commitTimestamp)
 	}
 	return ret, nil
 }
