@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11bfe7d1_f3a7d1d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T23:06:05Z",
+      "side": 1,
+      "message": "A separate question about symlinks. We don\u0027t support them I guess? Because I believe currently lucicfg doesn\u0027t care (i.e. it follows symlinks). We might need to change it to error out when it reads a symlink (or change this git fetching machinery to prefetch their targets and resolve them in Fetch).",
+      "revId": "ad384b6b0ec638ddcd48a1923e8f26eebbabfa5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe75a181_5246091b",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_fetcher.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T23:06:05Z",
+      "side": 1,
+      "message": "nit: sort, since who know what prefetch callback does and it likely will be better if it is called in a deterministic order\n\nActually it may be less pain overall just to use a slice with key-value pairs instead of `tree` map (and either sort if alphabetically or just use whatever ordering git stores it in)",
+      "range": {
+        "startLine": 93,
+        "startChar": 28,
+        "endLine": 93,
+        "endChar": 38
+      },
+      "revId": "ad384b6b0ec638ddcd48a1923e8f26eebbabfa5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
