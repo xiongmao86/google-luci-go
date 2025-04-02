@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea683c3_5bfaa272",
+        "filename": "swarming/server/model/botinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-02T18:07:34Z",
+      "side": 1,
+      "message": "From https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6423712/3/swarming/server/model/botinfoupdate.go#336 this event should be in the same category as BotEventMissing and BotEventDeleted?",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 74
+      },
+      "revId": "8e2720437180a69f860915d75db366ec45599cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35efa17e_2e418d3a",
+        "filename": "swarming/server/model/botinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-02T18:07:34Z",
+      "side": 1,
+      "message": "Why does `BotEventRestart` reset the task while \"BotEventRebooting\" doesn\u0027t?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 81
+      },
+      "revId": "8e2720437180a69f860915d75db366ec45599cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
