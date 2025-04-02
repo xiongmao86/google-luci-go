@@ -59,3 +59,21 @@ func ReAuthFromPluginBase64(s string) (string, error) {
 	}
 	return s2, nil
 }
+
+// u2fFromReAuthBase64 converts ReAuth base64 to [u2fhost].
+func u2fFromReAuthBase64(s string) (string, error) {
+	s2, err := transcodeBase64(u2fEncoding, reauthEncoding, s)
+	if err != nil {
+		return "", errors.Fmt("u2fFromReAuthBase64: %w", err)
+	}
+	return s2, nil
+}
+
+// reAuthFromU2FBase64 converts a [u2fhost] base64 string to ReAuth.
+func reAuthFromU2FBase64(s string) (string, error) {
+	s2, err := transcodeBase64(reauthEncoding, u2fEncoding, s)
+	if err != nil {
+		return "", errors.Fmt("reAuthFromU2fBase64: %w", err)
+	}
+	return s2, nil
+}
