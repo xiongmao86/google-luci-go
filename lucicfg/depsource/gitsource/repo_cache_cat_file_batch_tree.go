@@ -93,37 +93,37 @@ func (b *batchProc) catFileTree(ctx context.Context, commit, path string) (tree,
 	return ret, nil
 }
 
-func (b *batchProc) catFileTreeRecursive(ctx context.Context, commit, repoRelPath string) (tree, error) {
-	ret := make(tree)
+func (b *batchProc) catFileTreeWalk(ctx context.Context, commit, repoRelPath string, loopCheck stringset.Set, cb func(repoRelPath string, dirContent tree) error) error {
+	if loopCheck == nil {
+		loopCheck = stringset.New(10)
+	}
 
-	treeHashes := stringset.New(10)
-	toProcess := []string{repoRelPath}
-	for len(toProcess) > 0 {
-		item := toProcess[0]
-		toProcess = toProcess[1:]
+	tree, err := b.catFileTree(ctx, commit, repoRelPath)
+	if err != nil {
+		return fmt.Errorf("catFileTreeWalk: %s:%s: catFileTree returned error: %w", commit, repoRelPath, err)
+	}
 
-		tree, err := b.catFileTree(ctx, commit, item)
-		if err != nil {
-			return nil, err
-		}
+	err = cb(repoRelPath, tree)
+	if err != nil {
+		return fmt.Errorf("catFileTreeWalk: %s:%s: callback returned error: %w", commit, repoRelPath, err)
+	}
 
-		for _, name := range slices.Sorted(maps.Keys(tree)) {
-			key := path.Join(item, name)
+	for _, name := range slices.Sorted(maps.Keys(tree)) {
+		entry := tree[name]
+		if entry.kind == TreeKind {
 			if strings.Contains(name, "/") {
-				return nil, fmt.Errorf("git tree %s:%s - entry %q contains /", commit, item, name)
+				return fmt.Errorf("catFileTreeWalk: %s:%s: entry %q contains /", commit, repoRelPath, name)
 			}
+			if loopCheck.Has(entry.hash) {
+				return fmt.Errorf("catFileTreeWalk: %s:%s: entry %q is recursive on %q", commit, repoRelPath, name, entry.hash)
+			}
+			loopCheck.Add(entry.hash)
 
-			entry := tree[name]
-			ret[key] = entry
-			if entry.kind == TreeKind {
-				if treeHashes.Has(entry.hash) {
-					return nil, fmt.Errorf("git tree %s:%s - entry %q is recursive on %q", commit, item, name, entry.hash)
-				}
-				treeHashes.Add(entry.hash)
-				toProcess = append(toProcess, key)
+			if err := b.catFileTreeWalk(ctx, commit, path.Join(repoRelPath, name), loopCheck, cb); err != nil {
+				return err
 			}
 		}
 	}
 
-	return ret, nil
+	return nil
 }
