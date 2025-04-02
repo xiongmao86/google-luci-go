@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e63ad915_798431bf",
+        "filename": "lucicfg/depsource/gitsource/fetcher_prefetch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T18:11:29Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 83,
+        "startChar": 30,
+        "endLine": 83,
+        "endChar": 42
+      },
+      "revId": "538aea8408b3816ddf80435476c3b606914b383a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "babf4fef_604df44e",
+        "filename": "lucicfg/depsource/gitsource/fetcher_prefetch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T18:11:29Z",
+      "side": 1,
+      "message": "ToSortedSlice for determinism in case order affects performance",
+      "range": {
+        "startLine": 102,
+        "startChar": 36,
+        "endLine": 102,
+        "endChar": 43
+      },
+      "revId": "538aea8408b3816ddf80435476c3b606914b383a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7cc965c_db69054d",
+        "filename": "lucicfg/depsource/gitsource/fetcher_prefetch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T18:11:29Z",
+      "side": 1,
+      "message": "del or replace with logging.Debug",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 36
+      },
+      "revId": "538aea8408b3816ddf80435476c3b606914b383a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3c64b38_5a76857f",
+        "filename": "lucicfg/depsource/gitsource/fetcher_prefetch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T18:11:29Z",
+      "side": 1,
+      "message": "lucicfg won\u0027t need that, it will need only the one with the callback",
+      "range": {
+        "startLine": 118,
+        "startChar": 21,
+        "endLine": 118,
+        "endChar": 29
+      },
+      "revId": "538aea8408b3816ddf80435476c3b606914b383a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ea363bf_d380f842",
+        "filename": "lucicfg/depsource/gitsource/fetcher_read.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T18:11:29Z",
+      "side": 1,
+      "message": "what does it return if there\u0027s no such file?",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "538aea8408b3816ddf80435476c3b606914b383a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81c8da25_5b5affe8",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_fetcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T18:11:29Z",
+      "side": 1,
+      "message": "can we fail more gracefully in this case? People will be copy-pasting git hashes into PACKAGE.star files, mistakes can happen.",
+      "range": {
+        "startLine": 32,
+        "startChar": 67,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "538aea8408b3816ddf80435476c3b606914b383a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16e2ff4c_96ebf0dd",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_fetcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T18:11:29Z",
+      "side": 1,
+      "message": "can this be a dedicated function instead (or in addition)?\n\nI\u0027m also not a fan that this callback is called at some future random moment (and doesn\u0027t event accept `ctx` valid for that random moment). And that it doesnt\u0027 report any errors.\n\nI think it will be cleaner if this laziness is removed.",
+      "range": {
+        "startLine": 45,
+        "startChar": 20,
+        "endLine": 45,
+        "endChar": 66
+      },
+      "revId": "538aea8408b3816ddf80435476c3b606914b383a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeffdf1d_a5d92509",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_fetcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T18:11:29Z",
+      "side": 1,
+      "message": "Looks like this will potentially fetch/interpret stuff that prefetch(...) callback will skip (especially for giant repos like chromium/src, when \"pkgRoot\" is \".\"). Is that super fast in practice?\n\nThough in lucicfg case it is probably OK.",
+      "range": {
+        "startLine": 83,
+        "startChar": 28,
+        "endLine": 83,
+        "endChar": 48
+      },
+      "revId": "538aea8408b3816ddf80435476c3b606914b383a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac9b78f_f1772179",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_fetcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T18:11:29Z",
+      "side": 1,
+      "message": "just silently ignoring errors?",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 10
+      },
+      "revId": "538aea8408b3816ddf80435476c3b606914b383a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
