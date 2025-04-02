@@ -16,6 +16,23 @@
       "message": "🎉",
       "revId": "e41feceb02ac63ab789fd624b9fbfa7fb6b2b23f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9050a6c0_50a3aad2",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-02T22:44:10Z",
+      "side": 1,
+      "message": "Can we also update the proto documentation?\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/proto/v1/invocation.proto;l\u003d268",
+      "revId": "e41feceb02ac63ab789fd624b9fbfa7fb6b2b23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
