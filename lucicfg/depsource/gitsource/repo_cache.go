@@ -94,6 +94,13 @@ func (c *RepoCache) gitOutput(ctx context.Context, args ...string) ([]byte, erro
 	return out, c.fixCmdErr(cmd, err)
 }
 
+// gitCombinedOutput returns the stdout from this git command
+func (c *RepoCache) gitCombinedOutput(ctx context.Context, args ...string) ([]byte, error) {
+	cmd := c.mkGitCmd(ctx, args)
+	out, err := cmd.CombinedOutput()
+	return out, c.fixCmdErr(cmd, err)
+}
+
 // gitTest returns:
 //
 //   - (true, nil) if the command succeeded
