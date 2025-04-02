@@ -50,6 +50,30 @@
       ],
       "revId": "5eda9423281ffa2e01b6791ea9b6ee17027a7345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7857f5fb_e02ce6f1",
+        "filename": "resultdb/internal/ensureviews/ensure_views.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2025-04-02T20:33:52Z",
+      "side": 1,
+      "message": "Sorry, I missed this comment when landing the CL.\n@meiring@google.com, is it still needed to bump this? The BQ table appears to have `chromium` and `chrome` projects now.",
+      "parentUuid": "27172411_ab078998",
+      "range": {
+        "startLine": 49,
+        "startChar": 56,
+        "endLine": 49,
+        "endChar": 57
+      },
+      "revId": "5eda9423281ffa2e01b6791ea9b6ee17027a7345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
