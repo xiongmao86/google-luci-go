@@ -34,6 +34,24 @@
       ],
       "revId": "b4263944bfb15ccf4349c3478138261c4c3e31d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74669b83_1ab18c5d",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_order.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-02T21:40:27Z",
+      "side": 1,
+      "message": "I ended up refactoring this all, should be good now.",
+      "parentUuid": "482943b7_69fe3aed",
+      "revId": "b4263944bfb15ccf4349c3478138261c4c3e31d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
