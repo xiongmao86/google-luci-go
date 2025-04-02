@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a456e42_ff6582b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-02T05:56:39Z",
+      "side": 1,
+      "message": "Looks great, only a few nits",
+      "revId": "c317f36f032c4fd9c37043a48ee6574efb5943d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a3786dd_1cb0b0dd",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-02T05:56:39Z",
+      "side": 1,
+      "message": "See below, I think setting \u0027Active\u0027 is also fine, as it is a no-op.",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "55e3afe5_b6c71b73",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/recorder/update_invocation.go",
+              "range": {
+                "startLine": 146,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// If \"state\" is set, we only allow \"FINALIZING\" or \"ACTIVE\" state.\n\t\t\t// Setting to \"FINALIZING\" will trigger the finalization process.\n\t\t\t// Setting to \"ACTIVE\" is a no-op.\n\t\t\tif req.Invocation.State !\u003d pb.Invocation_FINALIZING \u0026\u0026 req.Invocation.State !\u003d pb.Invocation_ACTIVE {\n\t\t\t\treturn errors.Reason(\"invocation: state: must be FINALIZING or ACTIVE\").Err()\n"
+            },
+            {
+              "path": "resultdb/internal/services/recorder/update_invocation.go",
+              "range": {
+                "startLine": 419,
+                "startChar": 0,
+                "endLine": 421,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tif in.Invocation.State \u003d\u003d pb.Invocation_FINALIZING {\n\t\t\t\t\tshouldFinalizeInvocation \u003d true\n\t\t\t\t\tvalues[\"State\"] \u003d pb.Invocation_FINALIZING\n\t\t\t\t\tret.State \u003d pb.Invocation_FINALIZING\n\t\t\t\t\tvalues[\"FinalizeStartTime\"] \u003d spanner.CommitTimestamp\n\t\t\t\t} else if in.Invocation.State \u003d\u003d pb.Invocation_ACTIVE {\n\t\t\t\t\t// Setting to ACTIVE is a no-op.\n\t\t\t\t\tret.State \u003d pb.Invocation_ACTIVE\n\t\t\t\t} else {\n\t\t\t\t\tpanic(\"state should be set to FINALIZING or ACTIVE\")\n"
+            },
+            {
+              "path": "resultdb/internal/services/recorder/update_invocation.go",
+              "range": {
+                "startLine": 422,
+                "startChar": 0,
+                "endLine": 426,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "c317f36f032c4fd9c37043a48ee6574efb5943d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05012d0b_c1593a80",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-02T05:56:39Z",
+      "side": 1,
+      "message": "small nit:\nThis is a retriable Spanner context. That means it may run multiple times if there is contention (between reading invocation and committing).\n\nWe extract from this context `shouldFinalizeInvocation`. Generally we require that the value is cleared at the start of each iteration, so that values read in earlier (aborted) attempts do not leak out (Spanner does not guarantee the validity of the reads that did not lead to a commit). See AI suggested fix.\n\n(I don\u0027t think there is an actual bug here currently as this value is set deterministically...)",
+      "revId": "c317f36f032c4fd9c37043a48ee6574efb5943d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c985739_385516d5",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-02T05:56:39Z",
+      "side": 1,
+      "message": "It is not necessary to add this validation here, as it is already validated above.\n\nThe validation that you see taking place here (for some other fields) is because that validation is conditional on the current state of the invocation.",
+      "range": {
+        "startLine": 419,
+        "startChar": 4,
+        "endLine": 419,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "86a1f2f1_1485536e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/recorder/update_invocation.go",
+              "range": {
+                "startLine": 419,
+                "startChar": 0,
+                "endLine": 422,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "c317f36f032c4fd9c37043a48ee6574efb5943d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "997546d3_56518b6a",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-02T05:56:39Z",
+      "side": 1,
+      "message": "I think we should allow the caller to set the state to Active (provided the invocation is already Active), but treat this as a no-op.\n\n(Copying the Invocation obtained from GetInvocation invocation, and passing it to an UpdateInvocation request, with selected fields modified is a standard implementation pattern...)",
+      "range": {
+        "startLine": 419,
+        "startChar": 4,
+        "endLine": 421,
+        "endChar": 5
+      },
+      "revId": "c317f36f032c4fd9c37043a48ee6574efb5943d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
