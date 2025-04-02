@@ -16,6 +16,24 @@
       "message": "I spent some time looking at virtualization (https://mui.com/material-ui/react-autocomplete/#virtualization) since the device list is quite big. Let me know if we should go ahead with it or leave it for later.",
       "revId": "2298fc9f0a63f199a244033a7e9a65a8702765d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d4bdae7_8b0ef82a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-04-02T09:55:56Z",
+      "side": 1,
+      "message": "I didn\u0027t quite get why do we need virtualization here. If you mean for the `ids`, there is no any new component added. You just tick the checkboxes from the table. Let me now if I am missing something.",
+      "parentUuid": "a1c8ac4a_e91839d8",
+      "revId": "2298fc9f0a63f199a244033a7e9a65a8702765d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
