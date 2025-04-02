@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecaab2f2_c80d1eeb",
+        "filename": "resultdb/sink/shortening.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-02T04:19:45Z",
+      "side": 1,
+      "message": "IMO the code will look simpler without this check, but the tradeoff is the possibility of costing a nother byte (i.e. \":\"). I don\u0027t mind either way. Some comments (like what you explained here) will be nice if you decided to keep it.",
+      "parentUuid": "bf65d182_26011dda",
+      "revId": "049d4b97fca652582cf6f8ccc34eb1eabaae538f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b154179c_56535794",
