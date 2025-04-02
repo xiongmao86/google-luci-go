@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49f3154e_6c55d2f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T03:23:57Z",
+      "side": 1,
+      "message": "I hope this is comprehensible... This is unfortunately now looks as convoluted as the original Python code, but at least it is concentrated in a single place where all invariants can be enforced (in Python there are a couple of sneaky places where BotInfo was updated bypassing BotEvent machinery).\n\nThough some of this complexity is here specifically to retain all observed behaviors of existing code (https://www.hyrumslaw.com/)",
+      "revId": "e36da045def098d713d2e36394208014970221b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
