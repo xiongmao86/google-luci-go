@@ -39,6 +39,30 @@
       },
       "revId": "568adb0775946438d153155d6350a98d4e528961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ad88b8_afec0d91",
+        "filename": "common/api/gerrit/rest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-02T20:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8cf6221_bece10a1",
+      "range": {
+        "startLine": 519,
+        "startChar": 36,
+        "endLine": 519,
+        "endChar": 51
+      },
+      "revId": "568adb0775946438d153155d6350a98d4e528961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
