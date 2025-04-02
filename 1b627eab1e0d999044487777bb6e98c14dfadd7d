@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc0bc9b_4534c2c4",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch_tree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T00:51:30Z",
+      "side": 1,
+      "message": "wrap err (at least with %w)?",
+      "range": {
+        "startLine": 54,
+        "startChar": 15,
+        "endLine": 54,
+        "endChar": 54
+      },
+      "revId": "1b627eab1e0d999044487777bb6e98c14dfadd7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bbe01a6_fe48def6",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch_tree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T00:51:30Z",
+      "side": 1,
+      "message": "is this sha1 digest size? maybe use `sha1.Size` to hint about that\nwill be useful 20 years from now when git finally adopts non-SHA1 hashes",
+      "range": {
+        "startLine": 56,
+        "startChar": 23,
+        "endLine": 56,
+        "endChar": 25
+      },
+      "revId": "1b627eab1e0d999044487777bb6e98c14dfadd7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2353589_9e980845",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch_tree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T00:51:30Z",
+      "side": 1,
+      "message": "%w here too",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 48
+      },
+      "revId": "1b627eab1e0d999044487777bb6e98c14dfadd7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9aac655_458848b0",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch_tree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T00:51:30Z",
+      "side": 1,
+      "message": "what a weird protocol\nbinary hash, octal mode",
+      "range": {
+        "startLine": 70,
+        "startChar": 15,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "1b627eab1e0d999044487777bb6e98c14dfadd7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c573f52b_59f41ead",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch_tree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T00:51:30Z",
+      "side": 1,
+      "message": "where?",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 33
+      },
+      "revId": "1b627eab1e0d999044487777bb6e98c14dfadd7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a64bc2b3_15d04e11",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch_tree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T00:51:30Z",
+      "side": 1,
+      "message": "do we care about traversal determinism here to have deterministic errors (in case the tree is broken somehow)?",
+      "range": {
+        "startLine": 104,
+        "startChar": 21,
+        "endLine": 104,
+        "endChar": 31
+      },
+      "revId": "1b627eab1e0d999044487777bb6e98c14dfadd7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa21c430_2e327845",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch_tree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T00:51:30Z",
+      "side": 1,
+      "message": "I wonder it we should be slightly more paranoid:\n1. Validate `name` is doesn\u0027t contain \"/\" etc.\n2. Validate there are no loops.\n\nOr we assume these git backends are 100%? Or does Git validate this stuff already itself?",
+      "range": {
+        "startLine": 105,
+        "startChar": 3,
+        "endLine": 109,
+        "endChar": 4
+      },
+      "revId": "1b627eab1e0d999044487777bb6e98c14dfadd7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
