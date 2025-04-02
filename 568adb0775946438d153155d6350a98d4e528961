@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3003c713_4fe0f0e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3982727
+      },
+      "writtenOn": "2025-04-02T04:02:34Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/infra/luci/luci-go",
+      "revId": "568adb0775946438d153155d6350a98d4e528961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
