@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0534df1e_ee03b623",
+        "filename": "auth/reauth/challenges.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-02T22:48:36Z",
+      "side": 1,
+      "message": "Intentionally not implemented now, due to the U2F dep issue.",
+      "revId": "65b7d8a4852f2bc70583a94d08fc2cc6a9981228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
