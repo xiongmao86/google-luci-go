@@ -16,6 +16,24 @@
       "message": "Perhaps it should be in https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/common/system/filesystem/",
       "revId": "af8599896b29eda504b6246ec6dea5693ec24036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75fae8a9_98e92df3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-02T01:19:52Z",
+      "side": 1,
+      "message": "I dunno if all/future OS compatibility needs will be strictly filesystem related; thus I\u0027ll move it to common/system?",
+      "parentUuid": "9a8724ee_af366b2d",
+      "revId": "af8599896b29eda504b6246ec6dea5693ec24036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
