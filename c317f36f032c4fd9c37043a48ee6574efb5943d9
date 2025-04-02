@@ -98,6 +98,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18fda31d_4e0cc4ee",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-02T05:59:18Z",
+      "side": 1,
+      "message": "Hmmm, AI fix decides not to show 😊, so I\u0027ll write it out:\n\n```\nvar shouldFinalizeInvocation bool\n```\n\n\n```\n... :\u003d mutateInvocation(ctx, invID, func(ctx context.Context) error {\n      shouldFinalizeInvocation \u003d false\n```",
+      "parentUuid": "05012d0b_c1593a80",
+      "revId": "c317f36f032c4fd9c37043a48ee6574efb5943d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c985739_385516d5",
         "filename": "resultdb/internal/services/recorder/update_invocation.go",
         "patchSetId": 2
