@@ -159,8 +159,8 @@ func TestCatFileBatchLazy(t *testing.T) {
 		assert.That(t, kind, should.Equal(BlobKind))
 		assert.Loosely(t, dat, should.HaveLength(123))
 		assert.Loosely(t, repo.batchProcLazy.cmd, should.NotBeNil)
-
 		_, _, err = repo.batchProcLazy.catFile(
+
 			ctx, "73bd1be998e9effd633fd2fc4428f8081b231fb6:subdir/PACKAGE.star")
 		assert.ErrIsLike(t, err, io.EOF)
 		assert.Loosely(t, repo.batchProcLazy.cmd, should.BeNil)
