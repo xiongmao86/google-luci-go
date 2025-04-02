@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f28f02_be827275",
+        "filename": "resultdb/sink/shortening.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-02T02:55:54Z",
+      "side": 1,
+      "message": "I am wondering if we can get rid of this check? And make the invariant (maxLengthBytes - currentLengthBytes) \u003e\u003d 17. If we don\u0027t have enough bytes for any character in the i+1 component, can we just make that component a (~hashstring) ?",
+      "revId": "049d4b97fca652582cf6f8ccc34eb1eabaae538f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b154179c_56535794",
+        "filename": "resultdb/sink/shortening.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-02T02:55:54Z",
+      "side": 1,
+      "message": "Can you explain more about why 100 bytes here leaves 24 bytes for the case name? Where are the other 86 bytes?",
+      "revId": "049d4b97fca652582cf6f8ccc34eb1eabaae538f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af44931e_5c55879a",
+        "filename": "resultdb/sink/shortening_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-02T02:55:54Z",
+      "side": 1,
+      "message": "add unit test for `shortenTestID`?",
+      "revId": "049d4b97fca652582cf6f8ccc34eb1eabaae538f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
