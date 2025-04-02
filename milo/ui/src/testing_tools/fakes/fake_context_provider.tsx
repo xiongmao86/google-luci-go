@@ -91,13 +91,13 @@ export function FakeContextProvider({
           // N.B. keep the provider declaration order and placement in sync with
           // App.tsx so it's easier to test the effect of missing contexts.
           // e.g. `errorElement` shall not rely on `<AuthStateProvider />`.
-          <SyncedSearchParamsProvider>
+          (<SyncedSearchParamsProvider>
             <FakeAuthStateProvider>
               <FeatureFlagsProvider>
                 <Outlet />
               </FeatureFlagsProvider>
             </FakeAuthStateProvider>
-          </SyncedSearchParamsProvider>
+          </SyncedSearchParamsProvider>)
         ),
         children: [
           {

@@ -59,7 +59,7 @@ const getPathnameWithParams = () => {
 function renderCellWithLink(
   linkGenerator: (value: string) => string,
   newTab: boolean = true,
-): (props: GridRenderCellParams) => React.ReactElement {
+): (props: GridRenderCellParams) => React.ReactElement<any> {
   const CellWithLink = (props: GridRenderCellParams) => {
     const { value = '' } = props;
     const links: string[] = value.split(DIMENSION_SEPARATOR);

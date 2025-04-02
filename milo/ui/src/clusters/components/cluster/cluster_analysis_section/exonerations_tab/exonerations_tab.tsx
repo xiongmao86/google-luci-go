@@ -74,9 +74,10 @@ const ExonerationsTab = ({ value }: Props) => {
     isSuccess,
     data: unsortedTestVariants,
     error,
-  } = useQuery(
-    ['exoneratedTestVariants', project, clusterAlgorithm, clusterId],
-    async () => {
+  } = useQuery({
+    queryKey: ['exoneratedTestVariants', project, clusterAlgorithm, clusterId],
+
+    queryFn: async () => {
       const clusterResponse = await service.QueryExoneratedTestVariants({
         parent: `projects/${project}/clusters/${clusterAlgorithm}/${clusterId}/exoneratedTestVariants`,
       });
@@ -103,10 +104,9 @@ const ExonerationsTab = ({ value }: Props) => {
         }) || []
       );
     },
-    {
-      retry: prpcRetrier,
-    },
-  );
+
+    retry: prpcRetrier
+  });
 
   useEffect(() => {
     if (unsortedTestVariants) {

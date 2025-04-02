@@ -41,8 +41,8 @@ export interface ReactLitBridgeProps {
  */
 export function ReactLitBridge({ children }: ReactLitBridgeProps) {
   const [_, setState] = useState({});
-  const elementsRef = useRef<Map<ReactLitElement, number>>();
-  const trackerRef = useRef<ReactLitElementTrackerElement>();
+  const elementsRef = useRef<Map<ReactLitElement, number>>(undefined);
+  const trackerRef = useRef<ReactLitElementTrackerElement>(undefined);
   useEffect(() => {
     const tracker = trackerRef.current!;
 

@@ -217,7 +217,7 @@ type SingleMetricProps = {
   name: string;
   value?: number;
   total?: number;
-  Icon?: ReactElement;
+  Icon?: ReactElement<any>;
   filterUrl?: string;
   loading?: boolean;
 };
