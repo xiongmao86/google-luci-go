@@ -207,8 +207,9 @@ func (c *Creation) Run(ctx context.Context) (*CreatedTask, error) {
 
 			tr.ResultDBUpdateToken = rdbUpdateToken
 			trs.ResultDBInfo = model.ResultDBInfo{
-				Hostname:   resultdbHost,
-				Invocation: invName,
+				Hostname:    resultdbHost,
+				Invocation:  invName,
+				UpdateToken: rdbUpdateToken,
 			}
 		}
 	}

@@ -451,6 +451,7 @@ func TestCreation(t *testing.T) {
 					assert.Loosely(t, trs, should.NotBeNil)
 					assert.That(t, trs.ResultDBInfo.Hostname, should.Equal("https://rdbhost.example.com"))
 					assert.That(t, trs.ResultDBInfo.Invocation, should.Equal(inv.Name))
+					assert.That(t, trs.ResultDBInfo.UpdateToken, should.Equal(token))
 				})
 			})
 		})

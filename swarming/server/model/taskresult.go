@@ -237,6 +237,10 @@ type ResultDBInfo struct {
 	Hostname string `gae:"hostname"`
 	// Invocation is the ResultDB invocation name for the task, if any.
 	Invocation string `gae:"invocation"`
+
+	// UpdateToken is the the ResultDB invocation's update token for the task
+	// run that was created for this request.
+	UpdateToken string `gae:"update_token"`
 }
 
 // ToProto converts ResultDBInfo to an apipb.ResultDBInfo.
