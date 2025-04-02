@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f69b36c_d9a46c25",
+        "filename": "swarming/server/model/botinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T18:52:56Z",
+      "side": 1,
+      "message": "BotEventMissing is special and needs to keep the current task ID set, the next CL tries to explain why.\n\nBut I changed BotEventShutdown and BotEventDeleted to TaskChangeReset, I think it is more correct and consistent now.",
+      "parentUuid": "aea683c3_5bfaa272",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 74
+      },
+      "revId": "8e2720437180a69f860915d75db366ec45599cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35efa17e_2e418d3a",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-02T18:07:34Z",
       "side": 1,
       "message": "Why does `BotEventRestart` reset the task while \"BotEventRebooting\" doesn\u0027t?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 81
+      },
+      "revId": "8e2720437180a69f860915d75db366ec45599cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7028e818_a0dc657b",
+        "filename": "swarming/server/model/botinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T18:52:56Z",
+      "side": 1,
+      "message": "There\u0027s unfortunate conflation of what \"bot event\" means. Some \"events\" are actually commands issued by the server from /bot/poll (BotEventRestart is one of them). There we know the exact state of the bot and can confidently say that \"the bot is not running any tasks\".\n\nSome events are just notifications reported by the bot, without any strict control of when they actually happen (because fsking unmanagable hooks). BotEventRebooting and BotEventShutdown are two of them. This is what I meant by \"this is just a form of logging\".\n\nIn practice bots should not be rebooting or shutting down in a middle of a task, so this will likely don\u0027t matter. Changed it to TaskChangeReset to reduce confusion.",
+      "parentUuid": "35efa17e_2e418d3a",
       "range": {
         "startLine": 90,
         "startChar": 0,
