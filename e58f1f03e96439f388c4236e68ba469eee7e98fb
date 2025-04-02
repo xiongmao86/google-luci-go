@@ -16,6 +16,24 @@
       "message": "I\u0027m thinking there is no real difference between prefetchMultiple and fetchMultiple here (also GitFetcher.Prefetch and GitFetcher.Fetch). We don\u0027t realy have a \"pre\" phase, right?",
       "revId": "e58f1f03e96439f388c4236e68ba469eee7e98fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "493a3192_16dcb597",
+        "filename": "lucicfg/depsource/gitsource/fetcher_prefetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-02T17:47:10Z",
+      "side": 1,
+      "message": "I wanted to imply that the fetching won\u0027t go to the network if the objects are already local (\u0027fetch\u0027 implies to me that there will always be network access)",
+      "parentUuid": "fce5246b_faa075a5",
+      "revId": "e58f1f03e96439f388c4236e68ba469eee7e98fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
