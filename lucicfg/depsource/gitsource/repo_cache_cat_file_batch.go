@@ -17,7 +17,6 @@ package gitsource
 import (
 	"bufio"
 	"context"
-	"errors"
 	"fmt"
 	"io"
 	"strconv"
@@ -27,8 +26,6 @@ import (
 	"go.chromium.org/luci/common/exec"
 	"go.chromium.org/luci/common/logging"
 )
-
-var errMissingObject = errors.New("object is missing")
 
 type batchProc struct {
 	// mkCmd is kind of a weird circular dependency with RepoCache - this is the
@@ -77,7 +74,7 @@ func parseCatFileResponse(stdout *bufio.Reader) (kind ObjectKind, data []byte, e
 	// next, check the end of the status line. This will tell us if we are in an
 	// error condition of some kind.
 	if strings.HasSuffix(status, " missing") {
-		err = errMissingObject
+		err = ErrMissingObject
 		return
 	}
 	if strings.HasSuffix(status, " ambiguous") {

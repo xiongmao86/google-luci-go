@@ -16,6 +16,7 @@ package gitsource
 
 import (
 	"context"
+	"path"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -48,9 +49,16 @@ func TestCatFileTreeRecursive(t *testing.T) {
 
 	r := mkRepo(t)
 
-	got, err := r.batchProcLazy.catFileTreeRecursive(context.Background(), "9c350ff8eeacef414a4baa5d68098e61b2d51a51", "")
+	wholeTree := tree{}
+
+	err := r.batchProcLazy.catFileTreeWalk(context.Background(), "9c350ff8eeacef414a4baa5d68098e61b2d51a51", "", nil, func(repoRelPath string, dirContent tree) error {
+		for name, entry := range dirContent {
+			wholeTree[path.Join(repoRelPath, name)] = entry
+		}
+		return nil
+	})
 	assert.NoErr(t, err)
-	assert.That(t, got, should.Match(tree{
+	assert.That(t, wholeTree, should.Match(tree{
 		"collision1":                          {mode: 0o100644, kind: BlobKind, hash: "6371c00ed96239f955ecdb11c96fcd578eff821d"},
 		"collision2":                          {mode: 0o100644, kind: BlobKind, hash: "637172bb3ec0d2d76c7e5b2b5f21b9e5bf3aae96"},
 		"subdir":                              {mode: 0o40000, kind: TreeKind, hash: "af90ae6e2e62fde20aeefdec4c045682f00ef551"},
