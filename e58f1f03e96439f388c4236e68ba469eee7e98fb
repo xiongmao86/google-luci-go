@@ -34,6 +34,24 @@
       "parentUuid": "fce5246b_faa075a5",
       "revId": "e58f1f03e96439f388c4236e68ba469eee7e98fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b2402f0_4a6955dd",
+        "filename": "lucicfg/depsource/gitsource/fetcher_prefetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-02T18:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "493a3192_16dcb597",
+      "revId": "e58f1f03e96439f388c4236e68ba469eee7e98fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
