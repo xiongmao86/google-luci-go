@@ -66,15 +66,15 @@ func newRepoCache(repoRoot string) (*RepoCache, error) {
 	return ret, nil
 }
 
-func (c *RepoCache) mkGitCmd(ctx context.Context, args []string) *exec.Cmd {
-	fullArgs := append([]string{"--git-dir"}, c.repoRoot)
+func (r *RepoCache) mkGitCmd(ctx context.Context, args []string) *exec.Cmd {
+	fullArgs := append([]string{"--git-dir"}, r.repoRoot)
 	fullArgs = append(fullArgs, args...)
 	ret := exec.CommandContext(ctx, "git", fullArgs...)
 	logging.Infof(ctx, "running: %s", ret)
 	return ret
 }
 
-func (c *RepoCache) fixCmdErr(cmd *exec.Cmd, err error) error {
+func (r *RepoCache) fixCmdErr(cmd *exec.Cmd, err error) error {
 	if err == nil {
 		return nil
 	}
@@ -82,16 +82,23 @@ func (c *RepoCache) fixCmdErr(cmd *exec.Cmd, err error) error {
 }
 
 // git runs the command, returning an error unless the command succeeded.
-func (c *RepoCache) git(ctx context.Context, args ...string) error {
-	cmd := c.mkGitCmd(ctx, args)
-	return c.fixCmdErr(cmd, cmd.Run())
+func (r *RepoCache) git(ctx context.Context, args ...string) error {
+	cmd := r.mkGitCmd(ctx, args)
+	return r.fixCmdErr(cmd, cmd.Run())
 }
 
 // gitOutput returns the stdout from this git command
-func (c *RepoCache) gitOutput(ctx context.Context, args ...string) ([]byte, error) {
-	cmd := c.mkGitCmd(ctx, args)
+func (r *RepoCache) gitOutput(ctx context.Context, args ...string) ([]byte, error) {
+	cmd := r.mkGitCmd(ctx, args)
 	out, err := cmd.Output()
-	return out, c.fixCmdErr(cmd, err)
+	return out, r.fixCmdErr(cmd, err)
+}
+
+// gitCombinedOutput returns the stdout from this git command
+func (r *RepoCache) gitCombinedOutput(ctx context.Context, args ...string) ([]byte, error) {
+	cmd := r.mkGitCmd(ctx, args)
+	out, err := cmd.CombinedOutput()
+	return out, r.fixCmdErr(cmd, err)
 }
 
 // gitTest returns:
@@ -99,8 +106,8 @@ func (c *RepoCache) gitOutput(ctx context.Context, args ...string) ([]byte, erro
 //   - (true, nil) if the command succeeded
 //   - (false, nil) if the command ran but returned a non-zero exit code.
 //   - (false, err) if the command failed to run or ran abnormally.
-func (c *RepoCache) gitTest(ctx context.Context, args ...string) (bool, error) {
-	cmd := c.mkGitCmd(ctx, args)
+func (r *RepoCache) gitTest(ctx context.Context, args ...string) (bool, error) {
+	cmd := r.mkGitCmd(ctx, args)
 	err := cmd.Run()
 	if err == nil {
 		return true, nil
@@ -110,21 +117,21 @@ func (c *RepoCache) gitTest(ctx context.Context, args ...string) (bool, error) {
 	if errors.As(err, &exitErr) {
 		err = nil
 	}
-	return false, c.fixCmdErr(cmd, err)
+	return false, r.fixCmdErr(cmd, err)
 }
 
-func (c *RepoCache) setConfigBlock(ctx context.Context, cb configBlock) error {
+func (r *RepoCache) setConfigBlock(ctx context.Context, cb configBlock) error {
 	versionKey := fmt.Sprintf("%s.gitsourceVersion", cb.section)
 	versionStr := cb.hash()
 
-	val, err := c.gitOutput(ctx, "config", versionKey)
+	val, err := r.gitOutput(ctx, "config", versionKey)
 	if err == nil {
 		if string(val[:len(val)-1]) == versionStr {
 			return nil // present and correct version
 		}
 		// need to reset
 		if len(val) > 0 {
-			if err := c.git(ctx, "config", "--remove-section", cb.section); err != nil {
+			if err := r.git(ctx, "config", "--remove-section", cb.section); err != nil {
 				return err
 			}
 		}
@@ -135,11 +142,11 @@ func (c *RepoCache) setConfigBlock(ctx context.Context, cb configBlock) error {
 	}
 
 	for key, value := range cb.config {
-		if err := c.git(ctx, "config", fmt.Sprintf("%s.%s", cb.section, key), value); err != nil {
+		if err := r.git(ctx, "config", fmt.Sprintf("%s.%s", cb.section, key), value); err != nil {
 			return err
 		}
 	}
-	return c.git(ctx, "config", versionKey, versionStr)
+	return r.git(ctx, "config", versionKey, versionStr)
 }
 
 type configBlock struct {
@@ -147,14 +154,14 @@ type configBlock struct {
 	config  map[string]string
 }
 
-func (c configBlock) hash() string {
+func (r configBlock) hash() string {
 	h := sha1.New()
-	_, err := fmt.Fprintf(h, "section %q\n", c.section)
+	_, err := fmt.Fprintf(h, "section %q\n", r.section)
 	if err != nil {
 		panic(err)
 	}
-	for _, key := range slices.Sorted(maps.Keys(c.config)) {
-		_, err := fmt.Fprintf(h, "%q %q\n", key, c.config[key])
+	for _, key := range slices.Sorted(maps.Keys(r.config)) {
+		_, err := fmt.Fprintf(h, "%q %q\n", key, r.config[key])
 		if err != nil {
 			panic(err)
 		}
