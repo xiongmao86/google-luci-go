@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5d1175_bee320a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T02:41:34Z",
+      "side": 1,
+      "message": "I hope this is comprehensible :-/",
+      "revId": "c34c166bff4e13c33fa40494e4011350ca5547b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "980c9742_4ba1b068",
+        "filename": "swarming/server/model/botinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T02:41:34Z",
+      "side": 1,
+      "message": "will be explained in the next CL",
+      "range": {
+        "startLine": 84,
+        "startChar": 48,
+        "endLine": 84,
+        "endChar": 52
+      },
+      "revId": "c34c166bff4e13c33fa40494e4011350ca5547b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "690661ce_ad10308a",
+        "filename": "swarming/server/model/botinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T02:41:34Z",
+      "side": 1,
+      "message": "Python code also does that, except it is more veiled there (bot_management.bot_event receives task_id, but this partially ignores it).",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 78
+      },
+      "revId": "c34c166bff4e13c33fa40494e4011350ca5547b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
