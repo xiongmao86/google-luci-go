@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e93e9f5c_9f5f3d10",
+        "filename": "lucicfg/depsource/gitsource/fetcher_prefetch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-02T18:35:29Z",
+      "side": 1,
+      "message": "yeah I caught this one too 😄",
+      "parentUuid": "e63ad915_798431bf",
+      "range": {
+        "startLine": 83,
+        "startChar": 30,
+        "endLine": 83,
+        "endChar": 42
+      },
+      "revId": "538aea8408b3816ddf80435476c3b606914b383a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "babf4fef_604df44e",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-02T18:11:29Z",
       "side": 1,
       "message": "ToSortedSlice for determinism in case order affects performance",
+      "range": {
+        "startLine": 102,
+        "startChar": 36,
+        "endLine": 102,
+        "endChar": 43
+      },
+      "revId": "538aea8408b3816ddf80435476c3b606914b383a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93f1ad09_789aa3ce",
+        "filename": "lucicfg/depsource/gitsource/fetcher_prefetch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-02T18:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "babf4fef_604df44e",
       "range": {
         "startLine": 102,
         "startChar": 36,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ecd0df_fbdf8f79",
+        "filename": "lucicfg/depsource/gitsource/fetcher_prefetch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-02T18:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7cc965c_db69054d",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 36
+      },
+      "revId": "538aea8408b3816ddf80435476c3b606914b383a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3c64b38_5a76857f",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-04-02T18:11:29Z",
       "side": 1,
       "message": "lucicfg won\u0027t need that, it will need only the one with the callback",
+      "range": {
+        "startLine": 118,
+        "startChar": 21,
+        "endLine": 118,
+        "endChar": 29
+      },
+      "revId": "538aea8408b3816ddf80435476c3b606914b383a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f43e2f73_b1d5d65d",
+        "filename": "lucicfg/depsource/gitsource/fetcher_prefetch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-02T18:35:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d3c64b38_5a76857f",
       "range": {
         "startLine": 118,
         "startChar": 21,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7481e0_67132110",
+        "filename": "lucicfg/depsource/gitsource/fetcher_read.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-02T18:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ea363bf_d380f842",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "538aea8408b3816ddf80435476c3b606914b383a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81c8da25_5b5affe8",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-04-02T18:11:29Z",
       "side": 1,
       "message": "can we fail more gracefully in this case? People will be copy-pasting git hashes into PACKAGE.star files, mistakes can happen.",
+      "range": {
+        "startLine": 32,
+        "startChar": 67,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "538aea8408b3816ddf80435476c3b606914b383a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "879b179d_ee6e6621",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_fetcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-02T18:35:29Z",
+      "side": 1,
+      "message": "Yeah, fixed.",
+      "parentUuid": "81c8da25_5b5affe8",
       "range": {
         "startLine": 32,
         "startChar": 67,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27c9899d_8baa3bea",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_fetcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-02T18:35:29Z",
+      "side": 1,
+      "message": "laziness is gone",
+      "parentUuid": "16e2ff4c_96ebf0dd",
+      "range": {
+        "startLine": 45,
+        "startChar": 20,
+        "endLine": 45,
+        "endChar": 66
+      },
+      "revId": "538aea8408b3816ddf80435476c3b606914b383a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eeffdf1d_a5d92509",
@@ -185,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "100e485f_8877d5ea",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_fetcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-02T18:35:29Z",
+      "side": 1,
+      "message": "we fetch with blob:none - this still fetches all tree objects, so this should be very fast.",
+      "parentUuid": "eeffdf1d_a5d92509",
+      "range": {
+        "startLine": 83,
+        "startChar": 28,
+        "endLine": 83,
+        "endChar": 48
+      },
+      "revId": "538aea8408b3816ddf80435476c3b606914b383a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eac9b78f_f1772179",
@@ -198,6 +390,30 @@
       "writtenOn": "2025-04-02T18:11:29Z",
       "side": 1,
       "message": "just silently ignoring errors?",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 10
+      },
+      "revId": "538aea8408b3816ddf80435476c3b606914b383a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f9a9b21_a6318637",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_fetcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-02T18:35:29Z",
+      "side": 1,
+      "message": "changed now - the thought was that Read should fail, but since it\u0027s no longer lazy, this returns the error directly.",
+      "parentUuid": "eac9b78f_f1772179",
       "range": {
         "startLine": 85,
         "startChar": 4,
