@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "6b425760822f0b88e0e80c60a8f654c81c3b0aed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b6b8d8c_1e12e0cb",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch_tree.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-02T21:51:33Z",
+      "side": 1,
+      "message": "this is not quite right - lots of trees can be shared when walking. Needs to be more like a stack instead.",
+      "range": {
+        "startLine": 96,
+        "startChar": 85,
+        "endLine": 96,
+        "endChar": 94
+      },
+      "revId": "6b425760822f0b88e0e80c60a8f654c81c3b0aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
