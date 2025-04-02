@@ -22,6 +22,30 @@
       },
       "revId": "bdab4f041c0bbf1938e8671e33650bf59764e51d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43979aee_8a973243",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-02T00:53:17Z",
+      "side": 1,
+      "message": "I see to recall that obcserving Err without observing Done() was a race, but willing to give it a try. Could be cargo-culting myself 😄",
+      "parentUuid": "6cf844cc_4e7231c9",
+      "range": {
+        "startLine": 195,
+        "startChar": 3,
+        "endLine": 200,
+        "endChar": 4
+      },
+      "revId": "bdab4f041c0bbf1938e8671e33650bf59764e51d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
