@@ -16,6 +16,29 @@
       "message": "https://chromium.googlesource.com/infra/luci/luci-go",
       "revId": "568adb0775946438d153155d6350a98d4e528961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8cf6221_bece10a1",
+        "filename": "common/api/gerrit/rest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T17:03:11Z",
+      "side": 1,
+      "message": "is this correct?",
+      "range": {
+        "startLine": 519,
+        "startChar": 36,
+        "endLine": 519,
+        "endChar": 51
+      },
+      "revId": "568adb0775946438d153155d6350a98d4e528961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
