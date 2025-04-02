@@ -16,6 +16,24 @@
       "message": "Could this be causing the luci-go -\u003e infra roller to fail?\n\n# go.chromium.org/infra/tools/pkgbuild/pkg/spec/source [go.chromium.org/infra/tools/pkgbuild/pkg/spec/source.test]\ntools/pkgbuild/pkg/spec/source/main_test.go:15:2: not enough arguments in call to execmock.Intercept\n\thave ()\n\twant (bool)\n# go.chromium.org/infra/tools/pkgbuild/pkg/stdenv [go.chromium.org/infra/tools/pkgbuild/pkg/stdenv.test]\ntools/pkgbuild/pkg/stdenv/main_test.go:14:2: not enough arguments in call to execmock.Intercept\n\thave ()\n\twant (bool)",
       "revId": "c8d1fb4f45f3e04f83210662dbe416f5d38d9f89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b226c2c_5ce96341",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-02T01:11:38Z",
+      "side": 1,
+      "message": "Yes, chan has a CL to roll out, which is also blocked on 3pp stuff currently... I think we should chump the roll though. Will CC you.",
+      "parentUuid": "fa0b1207_e76e93e0",
+      "revId": "c8d1fb4f45f3e04f83210662dbe416f5d38d9f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
