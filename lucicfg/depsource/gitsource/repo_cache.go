@@ -84,8 +84,6 @@ func (r *RepoCache) fixCmdErr(cmd *exec.Cmd, err error) error {
 // git runs the command, returning an error unless the command succeeded.
 func (r *RepoCache) git(ctx context.Context, args ...string) error {
 	cmd := r.mkGitCmd(ctx, args)
-	cmd.Stdout = os.Stdout
-	cmd.Stderr = os.Stderr
 	return r.fixCmdErr(cmd, cmd.Run())
 }
 
