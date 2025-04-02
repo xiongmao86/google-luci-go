@@ -82,7 +82,7 @@ describe('Lexer', () => {
       '"valid unicode \\u12ab"',
       '\\', // Invalid escape sequence
       '"unclosed string with incomplete escape sequence \\',
-    ])('input: %s', (input) => {
+    ])('case %#', (input) => {
       const lexer = new Lexer(input);
       const tokens = lexer.getAllTokens();
       expect(tokens).toMatchSnapshot();
@@ -101,7 +101,7 @@ describe('Lexer', () => {
       [' value < |21  '],
       [' value < 21 | '],
       [' value < 21  |'],
-    ])('inputWithCursor: %s', (inputWithCursor) => {
+    ])('inputWithCursor case %#', (inputWithCursor) => {
       const input = inputWithCursor.replace('|', '');
       const cursorPos = inputWithCursor.indexOf('|');
       const lexer = new Lexer(input);
@@ -129,15 +129,12 @@ describe('Lexer', () => {
       [' a AND b>c ', 7, true, TokenKind.Comparator, '>'],
       [' a AND b>c ', 100, false, TokenKind.QualifiedFieldOrValue, 'c'],
       [' a AND b>c ', 100, true, TokenKind.Whitespace, ' '],
-    ])(
-      'input: %s, index: %i, allowWS: %s',
-      (input, index, allowWS, expectedKind, expectedValue) => {
-        const lexer = new Lexer(input);
-        const token = lexer.getBeforeIndex(index, allowWS);
-        expect(token?.kind).toBe(expectedKind);
-        expect(token?.text).toBe(expectedValue);
-      },
-    );
+    ])('case %#', (input, index, allowWS, expectedKind, expectedValue) => {
+      const lexer = new Lexer(input);
+      const token = lexer.getBeforeIndex(index, allowWS);
+      expect(token?.kind).toBe(expectedKind);
+      expect(token?.text).toBe(expectedValue);
+    });
   });
 
   describe('getAfterIndex', () => {
@@ -150,15 +147,12 @@ describe('Lexer', () => {
       [' a AND b>c ', 7, true, TokenKind.Whitespace, ' '],
       [' a AND b>c ', 100, false, undefined, undefined],
       [' a AND b>c ', 100, true, undefined, undefined],
-    ])(
-      'input: %s, index: %i, allowWS: %s',
-      (input, index, allowWS, expectedKind, expectedValue) => {
-        const lexer = new Lexer(input);
-        const token = lexer.getAfterIndex(index, allowWS);
-        expect(token?.kind).toBe(expectedKind);
-        expect(token?.text).toBe(expectedValue);
-      },
-    );
+    ])('case %#', (input, index, allowWS, expectedKind, expectedValue) => {
+      const lexer = new Lexer(input);
+      const token = lexer.getAfterIndex(index, allowWS);
+      expect(token?.kind).toBe(expectedKind);
+      expect(token?.text).toBe(expectedValue);
+    });
   });
 });
 
@@ -206,7 +200,7 @@ describe('tryUnquoteStr', () => {
       "'unclosed quote with invalid escape \\",
       "'unclosed quote with invalid escape \\",
     ],
-  ])('input: %s', (input, expected) => {
+  ])('case %#', (input, expected) => {
     expect(tryUnquoteStr(input)).toEqual(expected);
   });
 });
