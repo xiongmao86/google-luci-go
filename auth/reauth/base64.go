@@ -39,6 +39,9 @@ func transcodeBase64(to, from base64Encoding, s string) (string, error) {
 // base64 encoding used by ReAuth.
 var reauthEncoding = base64.StdEncoding
 
+// u2fEncoding is the encoding used by [u2fhost].
+var u2fEncoding = base64.RawURLEncoding
+
 // PluginFromReAuthBase64 converts a ReAuth base64 string to a plugin base64 string.
 func PluginFromReAuthBase64(s string) (string, error) {
 	s2, err := transcodeBase64(webauthn.Base64Encoding, reauthEncoding, s)
@@ -53,6 +56,24 @@ func ReAuthFromPluginBase64(s string) (string, error) {
 	s2, err := transcodeBase64(reauthEncoding, webauthn.Base64Encoding, s)
 	if err != nil {
 		return "", errors.Fmt("ReAuthFromPluginBase64: %w", err)
+	}
+	return s2, nil
+}
+
+// u2fFromReAuthBase64 converts ReAuth base64 to [u2fhost].
+func u2fFromReAuthBase64(s string) (string, error) {
+	s2, err := transcodeBase64(u2fEncoding, reauthEncoding, s)
+	if err != nil {
+		return "", errors.Fmt("u2fFromReAuthBase64: %w", err)
+	}
+	return s2, nil
+}
+
+// reAuthFromU2FBase64 converts a [u2fhost] base64 string to ReAuth.
+func reAuthFromU2FBase64(s string) (string, error) {
+	s2, err := transcodeBase64(reauthEncoding, u2fEncoding, s)
+	if err != nil {
+		return "", errors.Fmt("reAuthFromU2fBase64: %w", err)
 	}
 	return s2, nil
 }
