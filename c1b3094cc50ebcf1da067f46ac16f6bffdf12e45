@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "c1b3094cc50ebcf1da067f46ac16f6bffdf12e45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba475ca7_ac68e0a2",
+        "filename": "lucicfg/depsource/gitsource/repo_cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T22:39:31Z",
+      "side": 1,
+      "message": "we\u0027d need to eventually do something about this, since these fetches will be happening concurrently on lucicfg level and all this logging will be scrambled mess",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 23
+      },
+      "revId": "c1b3094cc50ebcf1da067f46ac16f6bffdf12e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eb57ffe_d5cbb336",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_order.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T22:39:31Z",
+      "side": 1,
+      "message": "perhaps we should treat context cancelation errors in a special way\n\nin other words, would it be hard to fish out \"not ancestor\" error specifically and treat anything else as a fatal error that aborts the whole thing?",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 14
+      },
+      "revId": "c1b3094cc50ebcf1da067f46ac16f6bffdf12e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9218988e_bc81de0f",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_order.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-02T22:39:31Z",
+      "side": 1,
+      "message": "nit: maybe give a hint this might have been caused by f****ed up timestamps in commits (e.g. by including the timestamp passed to \"--shallow-since\")",
+      "range": {
+        "startLine": 82,
+        "startChar": 67,
+        "endLine": 82,
+        "endChar": 72
+      },
+      "revId": "c1b3094cc50ebcf1da067f46ac16f6bffdf12e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
