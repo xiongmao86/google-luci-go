@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf65d182_26011dda",
+        "filename": "resultdb/sink/shortening.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-02T03:29:33Z",
+      "side": 1,
+      "message": "Once we decide to add a new component, we incur the cost of a separator (\u0027:\u0027) in the final encoding. \nI.E. we incur a cost of one byte to move the ~hashstring from this component to the next.",
+      "parentUuid": "20f28f02_be827275",
+      "revId": "049d4b97fca652582cf6f8ccc34eb1eabaae538f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b154179c_56535794",
         "filename": "resultdb/sink/shortening.go",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-02T02:55:54Z",
       "side": 1,
       "message": "Can you explain more about why 100 bytes here leaves 24 bytes for the case name? Where are the other 86 bytes?",
+      "revId": "049d4b97fca652582cf6f8ccc34eb1eabaae538f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e09ae51_69ce3186",
+        "filename": "resultdb/sink/shortening.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-02T03:29:33Z",
+      "side": 1,
+      "message": "2 go to seperators \u0027:\u0027 and \u0027#\u0027\nup to 49 (\u003d(100-2)/2) go to the coarse name.\nup to 24 (\u003d(100-2)*3/4 -49) go to the fine name (it\u0027s 24.5 but gets rounded down).\n\nThis leaves at least 25. I\u0027ll update the comment.",
+      "parentUuid": "b154179c_56535794",
       "revId": "049d4b97fca652582cf6f8ccc34eb1eabaae538f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2025-04-02T02:55:54Z",
       "side": 1,
       "message": "add unit test for `shortenTestID`?",
+      "revId": "049d4b97fca652582cf6f8ccc34eb1eabaae538f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "585e8e3a_bc59fa45",
+        "filename": "resultdb/sink/shortening_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-02T03:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af44931e_5c55879a",
       "revId": "049d4b97fca652582cf6f8ccc34eb1eabaae538f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
