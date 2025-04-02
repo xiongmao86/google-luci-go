@@ -79,6 +79,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0efe6479_b05c94b6",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-04-02T10:10:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a3786dd_1cb0b0dd",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 56
+      },
+      "revId": "c317f36f032c4fd9c37043a48ee6574efb5943d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05012d0b_c1593a80",
@@ -110,6 +134,24 @@
       "side": 1,
       "message": "Hmmm, AI fix decides not to show 😊, so I\u0027ll write it out:\n\n```\nvar shouldFinalizeInvocation bool\n```\n\n\n```\n... :\u003d mutateInvocation(ctx, invID, func(ctx context.Context) error {\n      shouldFinalizeInvocation \u003d false\n```",
       "parentUuid": "05012d0b_c1593a80",
+      "revId": "c317f36f032c4fd9c37043a48ee6574efb5943d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba85c216_bfa01ab6",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-04-02T10:10:29Z",
+      "side": 1,
+      "message": "Thanks. Done.",
+      "parentUuid": "18fda31d_4e0cc4ee",
       "revId": "c317f36f032c4fd9c37043a48ee6574efb5943d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +197,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b476bbc7_6c0a5ef6",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-04-02T10:10:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c985739_385516d5",
+      "range": {
+        "startLine": 419,
+        "startChar": 4,
+        "endLine": 419,
+        "endChar": 56
+      },
+      "revId": "c317f36f032c4fd9c37043a48ee6574efb5943d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "997546d3_56518b6a",
@@ -168,6 +234,30 @@
       "writtenOn": "2025-04-02T05:56:39Z",
       "side": 1,
       "message": "I think we should allow the caller to set the state to Active (provided the invocation is already Active), but treat this as a no-op.\n\n(Copying the Invocation obtained from GetInvocation invocation, and passing it to an UpdateInvocation request, with selected fields modified is a standard implementation pattern...)",
+      "range": {
+        "startLine": 419,
+        "startChar": 4,
+        "endLine": 421,
+        "endChar": 5
+      },
+      "revId": "c317f36f032c4fd9c37043a48ee6574efb5943d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "427af992_15fe87e1",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-04-02T10:10:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "997546d3_56518b6a",
       "range": {
         "startLine": 419,
         "startChar": 4,
