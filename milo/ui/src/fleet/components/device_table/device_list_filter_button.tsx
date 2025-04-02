@@ -87,6 +87,13 @@ export function DeviceListFilterButton({
       onApply={() => {
         onSelectedOptionsChange(tempSelectedOptions);
       }}
+      commonOptions={[
+        'labels.dut_state',
+        'labels.label-board',
+        'labels.label-model',
+        'labels.label-pool',
+        'labels.label-phase',
+      ]}
     />
   );
 }
