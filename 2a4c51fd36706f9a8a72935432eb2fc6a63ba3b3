@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc90d968_24a865ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-04-03T07:21:02Z",
+      "side": 1,
+      "message": "Thank you for adding this tip! One small nit but other than that good to go!",
+      "revId": "2a4c51fd36706f9a8a72935432eb2fc6a63ba3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ae25dc8_74da2e9b",
+        "filename": "milo/ui/src/fleet/components/actions/ssh/ssh_tip.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-04-03T07:21:02Z",
+      "side": 1,
+      "message": "NIT: We can remove that period as after the like we have one.",
+      "range": {
+        "startLine": 61,
+        "startChar": 38,
+        "endLine": 61,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b68ce41f_79f36c28",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/actions/ssh/ssh_tip.tsx",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "              these setup instructions\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2a4c51fd36706f9a8a72935432eb2fc6a63ba3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
