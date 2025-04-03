@@ -17,7 +17,6 @@ package tasks
 import (
 	"context"
 	"encoding/hex"
-	"sort"
 	"time"
 
 	"github.com/google/uuid"
@@ -25,7 +24,6 @@ import (
 	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -403,10 +401,7 @@ func (c *Creation) copyDuplicateTask(ctx context.Context, new, dup *model.TaskRe
 	// Other updates derived from dup.
 	new.DedupedFrom = dup.TaskRunID()
 	new.CostSavedUSD = dup.CostUSD
-	serverVersions := stringset.NewFromSlice(dup.ServerVersions...)
-	serverVersions.Add(c.ServerVersion)
-	new.ServerVersions = serverVersions.ToSlice()
-	sort.Strings(new.ServerVersions)
+	new.ServerVersions = addServerVersion(dup.ServerVersions, c.ServerVersion)
 
 	new.CurrentTaskSlice = int64(curSlice)
 	new.TryNumber = datastore.NewIndexedNullable(int64(0))

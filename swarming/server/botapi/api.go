@@ -28,6 +28,7 @@ import (
 	"go.chromium.org/luci/swarming/server/cfg"
 	"go.chromium.org/luci/swarming/server/hmactoken"
 	"go.chromium.org/luci/swarming/server/model"
+	"go.chromium.org/luci/swarming/server/resultdb"
 	"go.chromium.org/luci/swarming/server/tasks"
 )
 
@@ -56,10 +57,11 @@ type BotAPIServer struct {
 	taskWriteOp tasks.TaskWriteOp
 	// tokenServerClient produces a Token Server client, can be mocked in tests.
 	tokenServerClient func(ctx context.Context, realm string) (minterpb.TokenMinterClient, error)
+	rdbClientFactory  resultdb.RecorderFactory
 }
 
 // NewBotAPIServer constructs a new BotAPIServer.
-func NewBotAPIServer(cfg *cfg.Provider, lifecycleTasks tasks.LifecycleTasks, secret *hmactoken.Secret, project, version string) *BotAPIServer {
+func NewBotAPIServer(cfg *cfg.Provider, lifecycleTasks tasks.LifecycleTasks, secret *hmactoken.Secret, project, version string, rdbClientFactory resultdb.RecorderFactory) *BotAPIServer {
 	return &BotAPIServer{
 		cfg:            cfg,
 		lifecycleTasks: lifecycleTasks,
@@ -74,6 +76,7 @@ func NewBotAPIServer(cfg *cfg.Provider, lifecycleTasks tasks.LifecycleTasks, sec
 		},
 		taskWriteOp:       &tasks.TaskWriteOpProd{},
 		tokenServerClient: tokenServerClient, // see tokens.go
+		rdbClientFactory:  rdbClientFactory,
 	}
 }
 
