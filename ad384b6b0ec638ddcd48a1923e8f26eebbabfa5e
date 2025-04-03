@@ -39,6 +39,30 @@
       },
       "revId": "ad384b6b0ec638ddcd48a1923e8f26eebbabfa5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca9a3e6_413c33a4",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_fetcher.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-03T23:32:25Z",
+      "side": 1,
+      "message": "yep, replaced tree with simple slice, just passing through git tree order which is deterministic (but unfortunately not alphabetic)",
+      "parentUuid": "fe75a181_5246091b",
+      "range": {
+        "startLine": 93,
+        "startChar": 28,
+        "endLine": 93,
+        "endChar": 38
+      },
+      "revId": "ad384b6b0ec638ddcd48a1923e8f26eebbabfa5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

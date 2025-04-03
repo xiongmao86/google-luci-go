@@ -63,6 +63,30 @@
       },
       "revId": "6b425760822f0b88e0e80c60a8f654c81c3b0aed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dec037f_448dc8de",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch_tree.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-03T23:32:25Z",
+      "side": 1,
+      "message": "Fixed, added test",
+      "parentUuid": "c3d0e676_d87e15c8",
+      "range": {
+        "startLine": 96,
+        "startChar": 85,
+        "endLine": 96,
+        "endChar": 94
+      },
+      "revId": "6b425760822f0b88e0e80c60a8f654c81c3b0aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
