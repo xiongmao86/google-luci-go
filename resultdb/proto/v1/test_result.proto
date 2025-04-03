@@ -28,318 +28,540 @@ option go_package = "go.chromium.org/luci/resultdb/proto/v1;resultpb";
 option java_package = "com.google.luci.resultdb.v1";
 option java_multiple_files = true;
 
-// A result of a functional test case.
-// Often a single test case is executed multiple times and has multiple results,
-// a single test suite has multiple test cases,
-// and the same test suite can be executed in different variants
-// (OS, GPU, compile flags, etc).
+// A result of a functional test case, representing a single execution attempt.
+// Often a single test case is executed multiple times (attempts or runs) and
+// has multiple results. Test results are associated with an Invocation and
+// typically a WorkUnit that represents the execution context (like a swarming task
+// or build step).
 //
-// This message does not specify the test id.
-// It should be available in the message that embeds this message.
+// This message includes details about the test identity, its execution status/result,
+// timing, links to artifacts (via summary_html or tags), and potentially failure details.
 //
-// Next id: 17.
+// Next id: 26.
 message TestResult {
   reserved 11;  // test_location
 
-  // Can be used to refer to this test result, e.g. in ResultDB.GetTestResult
-  // RPC.
-  // Format:
+  // This is the resource name of the test result. You can use it to refer
+  // to this test result in RPCs like ResultDB.GetTestResult.
+  // The format is:
   // "invocations/{INVOCATION_ID}/tests/{URL_ESCAPED_TEST_ID}/results/{RESULT_ID}".
-  // where URL_ESCAPED_TEST_ID is test_id escaped with
-  // https://golang.org/pkg/net/url/#PathEscape See also https://aip.dev/122.
+  // Note that URL_ESCAPED_TEST_ID uses the legacy flat test ID format.
+  // See also https://aip.dev/122 for resource name conventions.
   //
-  // Output only.
+  // This field is output only, meaning it's assigned by the server.
   string name = 1 [
     (google.api.field_behavior) = OUTPUT_ONLY,
     (google.api.field_behavior) = IMMUTABLE
   ];
 
-  // The structured test identifier.
-  //
-  // Uniquely identifies the test that was run, including the specific way of running that
-  // test, e.g. build configuration, CPU architecture, OS.
-  //
-  // When uploading results, this should be specified in preference
-  // to test_id and variant. (Uploading test_id and variant is supported only for
-  // legacy uploaders).
+  // This is the preferred way to identify the test. It's a structured identifier
+  // that includes the test's hierarchy (like module, package, class, method)
+  // and any variant information (like OS, architecture, or specific test parameters)
+  // necessary to uniquely identify the exact test that was run.
+  // New uploaders should use this field instead of the separate legacy `test_id`
+  // and `variant` fields.
   TestIdentifier test_id_structured = 19 [(google.api.field_behavior) = IMMUTABLE];
 
-  // A unique identifier of the test in a LUCI project, excluding variant.
-  // Regex: ^[[::print::]]{1,512}$
+  // DEPRECATED (for input): This is the legacy flat identifier for the test
+  // within the LUCI project. It excludes variant information, which was
+  // historically provided in the separate `variant` field.
+  // See the TestIdentifier message documentation for how the structured ID
+  // relates to this flat ID.
+  // The format follows the regex: ^[[::print::]]{1,512}$
   //
-  // This is the flat-form encoding of the structured test variant ID above,
-  // excluding information about the specific way of running test (e.g. build configuration,
-  // CPU architecture). Such information is captured separately in the `variant` field below.
-  //
-  // See TestIdentifier for details how a structured test identifier is converted
-  // to flat test ID.
-  //
-  // Output only. (Except for legacy uploaders.)
+  // This field is output only except for legacy uploaders. New uploaders should
+  // provide the test identity via `test_id_structured`.
   string test_id = 2 [(google.api.field_behavior) = OUTPUT_ONLY, (google.api.field_behavior) = IMMUTABLE];
 
-  // Identifies a test result in a given invocation and test id.
-  // Regex: ^[a-z0-9\-_.]{1,32}$
+  // This identifies the specific test result within a given invocation and test ID.
+  // It's needed because a single test might run multiple times (e.g., retries).
+  // This ID should be unique for a given test within the invocation.
+  // Test runners or result uploaders typically generate this ID.
+  // The format follows the regex: ^[a-z0-9\-_.]{1,32}$
   string result_id = 3 [
     (google.api.field_behavior) = IMMUTABLE,
-    (google.api.field_behavior) = REQUIRED
+    (google.api.field_behavior) = REQUIRED // Uploaders must provide this ID.
   ];
 
-  // Description of one specific way of running the test,
-  // e.g. build configuration, CPU architecture, OS.
-  //
-  // Output only. (Except for legacy uploaders.)
+  // DEPRECATED: Describes the specific configuration or environment
+  // intentionally chosen for this test run, like the operating system, CPU
+  // architecture, or key feature flags. Think of the variant as part of the
+  // test's fundamental *identity* – changing a variant key/value pair typically
+  // means you've defined a distinct type of test run. Consequently, differences
+  // in variants usually lead to separate test histories. For example, results
+  // where the variant includes "os:Windows" are analyzed separately from those
+  // with "os:Linux". This ensures analysis compares like-for-like configurations.
+  // While output only for backward compatibility, new uploaders should incorporate
+  // this identity-defining information within the `test_id_structured` field.
   Variant variant = 4 [(google.api.field_behavior) = OUTPUT_ONLY, (google.api.field_behavior) = IMMUTABLE];
 
-  // Whether the result of test case execution is expected.
-  // In a typical Chromium CL, 99%+ of test results are expected.
-  // Users are typically interested only in the unexpected results.
+  // DEPRECATED: This field indicates whether the result of the test case
+  // execution was expected according to the test framework's expectations
+  // (e.g., based on expectation files in Chromium).
+  // For example, some tests are expected to fail or crash, and this field
+  // captured that expectation.
   //
-  // An unexpected result != test case failure. There are test cases that are
-  // expected to fail/skip/crash. The test harness compares the actual status
-  // with the expected one(s) and this field is the result of the comparison.
-  bool expected = 5 [(google.api.field_behavior) = IMMUTABLE];
+  // This concept is now superseded by the Status V2 model, specifically the
+  // `status_v2` and `status_v2_detail` fields. This field is retained for
+  // backward compatibility in query results and is derived based on the
+  // `status_v2_detail`. See go/resultdb-test-status-evolution for the mapping.
+  // Uploaders must not set this field directly (exception currently in place
+  // for legacy uploaders).
+  bool expected = 5 [
+    deprecated = true
+  ];
 
-  // Machine-readable status of the test case.
-  // MUST NOT be STATUS_UNSPECIFIED.
-  TestStatus status = 6 [(google.api.field_behavior) = IMMUTABLE];
+  // DEPRECATED: This field represents the original machine-readable status
+  // of the test case (e.g., PASS, FAIL, CRASH, ABORT, SKIP).
+  //
+  // This has been replaced by the more granular Status V2 model using the
+  // `status_v2` and `status_v2_detail` fields. This field is retained for
+  // backward compatibility in query results and is derived based on the
+  // `status_v2_detail`. See go/resultdb-test-status-evolution for the mapping.
+  // Uploaders must not set this field directly (exception currently in place
+  // for legacy uploaders). It must not be STATUS_UNSPECIFIED in legacy results.
+  TestStatus status = 6 [
+      (google.api.field_behavior) = OUTPUT_ONLY,
+      deprecated = true
+  ];
 
-  // Human-readable explanation of the result, in HTML.
-  // MUST be sanitized before rendering in the browser.
+  // This provides a human-readable explanation of the test result, often
+  // generated by the test framework or harness. It's formatted as HTML.
+  // Important: This HTML is NOT sanitized by ResultDB and MUST be sanitized
+  // by clients before rendering in a browser to prevent XSS vulnerabilities.
   //
-  // The size of the summary must be equal to or smaller than 4096 bytes in
-  // UTF-8.
+  // The size of the summary should generally be kept small, with a hard limit
+  // of 4096 bytes when encoded in UTF-8.
   //
-  // Supports artifact embedding using custom tags:
-  // * <text-artifact> renders contents of an artifact as text.
-  //   Usage:
-  //   * To embed result level artifact: <text-artifact
-  //   artifact-id="<artifact_id>">
-  //   * To embed invocation level artifact: <text-artifact
-  //   artifact-id="<artifact_id>" inv-level>
+  // You can embed links to test artifacts within the summary using custom tags:
+  // * <text-artifact artifact-id="artifact_id"> embeds a test-result level artifact.
+  // * <text-artifact artifact-id="artifact_id" inv-level> embeds an invocation-level artifact.
   string summary_html = 7 [(google.api.field_behavior) = IMMUTABLE];
 
-  // The point in time when the test case started to execute.
+  // This timestamp marks the point in time when the test case started its execution.
   google.protobuf.Timestamp start_time = 8
       [(google.api.field_behavior) = IMMUTABLE];
 
-  // Duration of the test case execution.
-  // MUST be equal to or greater than 0.
+  // This represents the duration of the test case execution, from start to finish.
+  // It must always be zero or positive.
   google.protobuf.Duration duration = 9
       [(google.api.field_behavior) = IMMUTABLE];
 
-  // Metadata for this test result.
-  // It might describe this particular execution or the test case.
-  // A key can be repeated.
+  // These are arbitrary key-value pairs providing extra metadata about this
+  // specific test result execution. Unlike `variant` keys, `tags` describe details
+  // about the execution circumstances *without* changing the fundamental identity
+  // of the test configuration being run. Variations in tags between runs generally
+  // *do not* cause results to be split into different test histories. Tags are
+  // suitable for recording information like the specific machine hostname
+  // (`hostname:foo- GCE_INSTANCE_ID_345`), a temporary experiment group, or other
+  // dynamic details of the execution environment. Results with the same core test
+  // identity but differing tags are still considered part of the same history.
+  // Keys can be repeated if multiple values are relevant.
   repeated StringPair tags = 10 [(google.api.field_behavior) = IMMUTABLE];
 
-  // Hash of the variant.
-  // hex(sha256(sorted(''.join('%s:%s\n' for k, v in variant.items())))).
+  // This is a SHA256 hash of the legacy `variant` key-value pairs, encoded as hex.
+  // It provides a consistent way to identify unique variants for grouping and
+  // analysis in legacy systems or queries that rely on the old variant structure.
   //
-  // Output only.
+  // This field is output only.
   string variant_hash = 12 [
     (google.api.field_behavior) = OUTPUT_ONLY,
     (google.api.field_behavior) = IMMUTABLE
   ];
 
-  // Information about the test at the time of its execution.
+  // This holds metadata about the test code itself, like its source code location,
+  // captured at the time the test was executed.
   TestMetadata test_metadata = 13;
 
-  // Information about the test failure. Only present if the test failed.
+  // This provides structured information about why a test failed. It's typically
+  // populated only if the test result's `status_v2` is FAIL or INFRA_ERROR.
+  // See the `FailureReason` message definition in `failure_reason.proto` for details.
   FailureReason failure_reason = 14;
 
-  // Arbitrary JSON object that contains structured, domain-specific properties
-  // of the test result.
+  // This field allows storing arbitrary structured data as a JSON object.
+  // It's useful for domain-specific properties that don't fit well into
+  // other fields like tags.
   //
-  // The serialized size must be <= 8 KB.
+  // The serialized size of the JSON object must be less than or equal to 8 KB.
   google.protobuf.Struct properties = 15;
 
   // Whether the test result has been masked so that it includes only metadata.
   // The metadata fields for a TestResult are:
   // * name
-  // * test_id
+  // * test_id_structured / test_id / variant
   // * result_id
-  // * expected
-  // * status
+  // * expected (deprecated) / status (deprecated) / status_v2 / status_v2_detail
   // * start_time
   // * duration
   // * variant_hash
   // * failure_reason.primary_error_message (truncated to 140 characters)
-  // * skip_reason
+  // * skip_reason (deprecated) / skipped_reason message
   //
-  // Output only.
+  // This field is output only.
   bool is_masked = 16 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Reasoning behind a test skip, in machine-readable form.
-  // Used to assist downstream analyses, such as automatic bug-filing.
-  // MUST not be set unless status is SKIP.
-  SkipReason skip_reason = 18;
+  // DEPRECATED: This field provided a machine-readable reason for why a test
+  // execution was skipped in the original status model.
+  //
+  // It has been replaced by the more structured `skipped_reason` message field
+  // (field 25). This enum is retained for backward compatibility in query results.
+  // The value AUTOMATICALLY_DISABLED_FOR_FLAKINESS corresponds to the
+  // `status_v2_detail` value `SKIP_DEMOTED_UNSTABLE`.
+  // Uploaders must not set this field directly (exception currently in place
+  // for legacy uploaders).
+  SkipReason skip_reason = 18 [
+    deprecated = true,
+    (google.api.field_behavior) = OUTPUT_ONLY
+  ];
+
+  // This is the ID of the WorkUnit that this TestResult belongs to. It links
+  // the result to the specific execution step (like a shard, retry attempt,
+  // or specific task) within the overall invocation. This replaces the older
+  // concept where results could belong to child invocations.
+  // The ID format is simply {WORK_UNIT_ID} and is relative to the invocation.
+  // While optional for legacy uploaders during transition, this will become
+  // required for all uploaders.
+  string work_unit_id = 20 [
+    (google.api.field_behavior) = IMMUTABLE,
+  ];
+
+  // This field represents the primary status category according to the Status V2 model.
+  // It provides a high-level classification (Pass, Fail, Skip, Infra Error).
+  // Analysis systems should primarily rely on this field to determine the overall
+  // outcome. For more specific details, use this field in conjunction with
+  // the `status_v2_detail` field.
+  // This value must not be STATUS_V2_UNSPECIFIED.
+  TestStatusV2 status_v2 = 21 [
+      (google.api.field_behavior) = IMMUTABLE,
+  ];
+
+  // This provides a detailed status that complements `status_v2`. It captures
+  // finer granularity and information about the source system's interpretation,
+  // such as distinguishing between an expected failure (which maps to status_v2=PASS)
+  // and an unexpected failure (status_v2=FAIL), or indicating the specific reason
+  // for a skip (like a JUnit assumption failure).
+  // Each value maps implicitly to one of the primary `status_v2` categories
+  // (see go/resultdb-test-status-evolution for the mapping).
+  // This enum defines the initial set of standard values. Adding new values
+  // if no current value suits the use case is encouraged, please reach out
+  // to the ResultDB team. New values should ideally use a namespaced prefix
+  // (like `WEBTEST_`, `JUNIT_`, `GTEST_`).
+  DetailedStatus status_v2_detail = 22 [
+      (google.api.field_behavior) = IMMUTABLE,
+  ];
+
+  // This number indicates the attempt count if a test case was automatically
+  // retried by the test harness, for example, after a failure. It helps
+  // distinguish between the first attempt and subsequent retries within the
+  // same logical test execution.
+  // This is 0-indexed (0 for the first attempt, 1 for the first retry, etc.).
+  int32 attempt_number = 23 [
+      (google.api.field_behavior) = IMMUTABLE,
+  ];
+
+  // This number is used when a test case was intentionally requested to run
+  // multiple times (e.g., setting framework options to repeat tests or running
+  // multiple test iterations). This helps distinguish between these separate, requested runs.
+  // It differs from `attempt_number`, which tracks automatic retries due to issues.
+  // A common use case is reproducing flaky failures or verifying fixes across multiple runs.
+  // This is 0-indexed (0 for the first run, 1 for the second run, etc.).
+  int32 run_number = 24 [
+      (google.api.field_behavior) = IMMUTABLE,
+  ];
+
+  // This field provides a structured explanation for why a test was skipped.
+  // It replaces the deprecated `skip_reason` enum field.
+  // This message MUST be populated if and only if `status_v2` is SKIP.
+  // See the `SkippedReason` message definition below for details on its structure.
+  SkippedReason skipped_reason = 25 [
+      (google.api.field_behavior) = IMMUTABLE,
+  ];
 }
 
-// Machine-readable status of a test result.
+// DEPRECATED: Original machine-readable status of a test result.
+// This enum defined the possible outcomes in the legacy status model.
+// Use TestStatusV2 and the status_v2_detail enum instead for new code.
+// Retained for mapping and query backward compatibility. See go/resultdb-test-status-evolution
+// for detailed mapping rules to the Status V2 model.
 enum TestStatus {
-  // Status was not specified.
-  // Not to be used in actual test results; serves as a default value for an
-  // unset field.
+  option deprecated = true; // Mark the whole enum as deprecated
+
+  // Status was not specified. Should not appear in stored results.
   STATUS_UNSPECIFIED = 0;
 
-  // The test case has passed.
+  // The test case passed successfully.
+  // Typically maps to status_v2=PASS and status_v2_detail=BASE_PASS.
   PASS = 1;
 
-  // The test case has failed.
-  // Suggests that the code under test is incorrect, but it is also possible
-  // that the test is incorrect or it is a flake.
+  // The test case failed.
+  // Typically maps to status_v2=FAIL and status_v2_detail=BASE_FAIL.
   FAIL = 2;
 
-  // The test case has crashed during execution.
-  // The outcome is inconclusive: the code under test might or might not be
-  // correct, but the test+code is incorrect.
+  // The test case crashed during execution.
+  // Typically maps to status_v2=FAIL and status_v2_detail=BASE_CRASH.
   CRASH = 3;
 
-  // The test case has started, but was aborted before finishing.
-  // A common reason: timeout.
+  // The test case started but was aborted before finishing (e.g., timeout).
+  // Typically maps to status_v2=FAIL and status_v2_detail=BASE_ABORT.
   ABORT = 4;
 
   // The test case did not execute.
-  // Examples:
-  // - The execution of the collection of test cases, such as a test
-  //   binary, was aborted prematurely and execution of some test cases was
-  //   skipped.
-  // - The test harness configuration specified that the test case MUST be
-  //   skipped.
+  // If this skip was expected (expected=true), it maps to status_v2=SKIP
+  // and status_v2_detail=BASE_SKIP.
+  // If this skip was unexpected (expected=false), it maps to status_v2=INFRA_ERROR
+  // and status_v2_detail=BASE_INFRA_ERROR.
   SKIP = 5;
 }
 
-// Machine-readable reason that a test execution was skipped.
-// Only reasons actually used are listed here, if you need a new reason
-// please add it here and send a CL to the OWNERS.
+// Defines the primary status categories in the Status V2 model. This provides
+// a simplified, high-level view of the test result outcome, intended for
+// core analysis and aggregation logic.
+enum TestStatusV2 {
+  // Status was not specified. This value must not be used in stored results.
+  STATUS_V2_UNSPECIFIED = 0;
+
+  // Represents a passing outcome from the test framework's perspective.
+  // This includes tests that passed and were expected to pass, but also tests
+  // that failed/crashed/aborted but were expected to do so (e.g., via Web Test
+  // expectation files). Check status_v2_detail for specifics like BASE_PASS,
+  // WEBTEST_EXPECTED_FAIL.
+  PASS = 1;
+
+  // Represents an unexpected failing outcome from the test framework.
+  // This includes tests that failed, crashed, or aborted when they were
+  // expected to pass. Check status_v2_detail for specifics like BASE_FAIL,
+  // BASE_CRASH, BASE_ABORT.
+  FAIL = 2;
+
+  // Represents a case where the test execution was deliberately skipped or
+  // inhibited from running to completion. This could be due to test filtering,
+  // explicit disabling in code (`@Disabled`, `GTEST_SKIP`), unmet preconditions
+  // (`Assume.assumeThat`), or other framework-specific skip mechanisms.
+  // Check status_v2_detail for specifics like BASE_SKIP, JUNIT_DISABLED,
+  // JUNIT_ASSUMPTION_FAILURE, SKIP_DEMOTED_UNSTABLE.
+  SKIP = 3;
+
+  // Represents a situation where an infrastructure problem prevented the test
+  // from running or completing properly. Examples include losing connection
+  // to the device, errors parsing result files, or issues setting up the test
+  // environment. This status should be used when the failure is likely external
+  // to the code under test. If the problem (like a crash) is known to be within
+  // the software being tested, use FAIL instead. Check status_v2_detail for
+  // specifics like BASE_INFRA_ERROR.
+  INFRA_ERROR = 4;
+}
+
+// Detailed status complementing status_v2, providing finer granularity.
+// Each value implies a specific status_v2 category. Adding new values requires
+// updating this enum and associated mapping logic. See go/resultdb-test-status-evolution.
+enum DetailedStatus {
+  // Must not be used.
+  DETAILED_STATUS_UNSPECIFIED = 0;
+
+  // == Status V2: PASS ==
+  // Standard pass: test ran and passed as expected.
+  // Maps from legacy: expected=true, status=PASS.
+  BASE_PASS = 1;
+  // Web Test specific: test ran and passed, but was expected to fail/crash/abort.
+  // Maps from legacy: expected=false, status=PASS.
+  WEBTEST_UNEXPECTED_PASS = 2;
+  // Web Test specific: test ran and failed, but was expected to fail.
+  // Maps from legacy: expected=true, status=FAIL.
+  WEBTEST_EXPECTED_FAIL = 3;
+  // Web Test specific: test ran and crashed, but was expected to crash.
+  // Maps from legacy: expected=true, status=CRASH.
+  WEBTEST_EXPECTED_CRASH = 4;
+  // Web Test specific: test ran and aborted, but was expected to abort.
+  // Maps from legacy: expected=true, status=ABORT.
+  WEBTEST_EXPECTED_ABORT = 5;
+
+  // == Status V2: FAIL ==
+  // Standard fail: test ran and failed unexpectedly.
+  // Maps from legacy: expected=false, status=FAIL.
+  BASE_FAIL = 6;
+  // Standard crash: test ran and crashed unexpectedly.
+  // Maps from legacy: expected=false, status=CRASH.
+  BASE_CRASH = 7;
+  // Standard abort: test ran and aborted unexpectedly (e.g., timeout).
+  // Maps from legacy: expected=false, status=ABORT.
+  BASE_ABORT = 8;
+
+  // == Status V2: SKIP ==
+  // Standard skip: test was skipped as expected (e.g., disabled via expectation file).
+  // Maps from legacy: expected=true, status=SKIP.
+  BASE_SKIP = 9;
+  // JUnit specific: Test was marked @Disabled or @Ignored.
+  JUNIT_DISABLED = 10;
+  // JUnit specific: Test was skipped due to an assumption failure.
+  JUNIT_ASSUMPTION_FAILURE = 11;
+  // GTest specific: Test was skipped via GTEST_SKIP macro.
+  GTEST_SKIP = 12;
+  // Infrastructure skip: Test was skipped by infra policy (e.g., too flaky/failing).
+  // Maps from legacy: skip_reason=AUTOMATICALLY_DISABLED_FOR_FLAKINESS.
+  SKIP_DEMOTED_UNSTABLE = 13;
+
+  // == Status V2: INFRA_ERROR ==
+  // Standard infra error: Test did not run due to an unexpected infrastructure issue.
+  // Maps from legacy: expected=false, status=SKIP.
+  BASE_INFRA_ERROR = 14;
+}
+
+// DEPRECATED: Original machine-readable reason for a test skip.
+// This provided limited categorization for skips in the legacy model.
+// Use the structured SkippedReason message instead for new code.
+// Retained for query backward compatibility.
 enum SkipReason {
-  // Skip reason was not specified.
-  // This represents an unset field which should be used for non-skip test
-  // result statuses.  It can also be used if none of the other statuses
-  // apply.
+  option deprecated = true; // Mark the whole enum as deprecated
+
+  // Skip reason was not specified or not applicable.
   SKIP_REASON_UNSPECIFIED = 0;
 
-  // Disabled automatically in response to a test skipping policy that skips
-  // flaky tests.
-  // Used for ChromeOS CQ test filtering.
+  // The test was skipped by infrastructure (e.g., a presubmit test filter)
+  // because it was identified as being too flaky or consistently failing.
+  // Maps to status_v2_detail=SKIP_DEMOTED_UNSTABLE in the Status V2 model.
   AUTOMATICALLY_DISABLED_FOR_FLAKINESS = 1;
 }
 
-// Indicates the test subject (e.g. a CL) is absolved from blame
-// for an unexpected result of a test variant.
-// For example, the test variant fails both with and without CL, so it is not
-// CL's fault.
+// Provides a structured explanation for why a test was skipped (i.e., when
+// status_v2 is SKIP).
+// It MUST be populated if and only if status_v2 == SKIP.
+message SkippedReason {
+  // Provides a general category for the skip reason.
+  SkippedReasonType reason_type = 1;
+
+  // Describes the specific condition or rule that triggered the skip.
+  SkipTrigger trigger = 2;
+
+  // A human-readable message providing more context or details about why the
+  // test was skipped. This can supplement the `trigger`.
+  // Max size: 4096 bytes recommended.
+  // TODO: Evaluate if this field significantly overlaps with FailureReason
+  // messages in practice for certain skip types.
+  string reason_message = 3;
+
+  // If the skip is related to a known issue tracked in Buganizer, this field
+  // can hold the bug number (as a string, e.g., "123456789").
+  string bug_id = 4;
+}
+
+// Defines general categories for skip reasons.
+// This helps in classifying different types of skips.
+enum SkippedReasonType {
+  // The reason type was not specified.
+  REASON_UNSPECIFIED = 0;
+
+  // Indicates the test was skipped due to presubmit demotion rules, often
+  // related to the test being flaky or failing on unrelated changes.
+  REASON_DEMOTION = 1;
+  // Additional reason types might be added in the future as needed.
+}
+
+// Defines specific conditions or rules that triggered a test skip.
+enum SkipTrigger {
+  // The specific trigger was not specified.
+  SKIP_TRIGGER_UNSPECIFIED = 0;
+
+  // The test was skipped due to an error in the test instrumentation or harness setup.
+  INSTRUMENTATION_ERROR = 1;
+
+  // The test was skipped due to detected flakiness (distinct from infrastructure demotion).
+  FLAKINESS = 2;
+
+  // The test was skipped because it exceeded a timeout managed by the Bazel test runner.
+  BAZEL_TIMEOUT = 3;
+  // Additional trigger reasons might be added in the future.
+}
+
+
+// Indicates that the test subject (e.g., a ChangeList in Gerrit) should not
+// be considered "at fault" for an unexpected result (status_v2=FAIL or INFRA_ERROR)
+// of a particular test variant. This is often used in presubmit checks (like CQ)
+// to prevent blaming a CL for pre-existing or unrelated issues.
+// Note: Under the Status V2 verdict model, exonerations do not apply to FLAKY verdicts.
 // Next ID: 10.
 message TestExoneration {
-  // Can be used to refer to this test exoneration, e.g. in
-  // ResultDB.GetTestExoneration RPC.
+  // This is the resource name of the test exoneration.
   // Format:
   // invocations/{INVOCATION_ID}/tests/{URL_ESCAPED_TEST_ID}/exonerations/{EXONERATION_ID}.
-  // URL_ESCAPED_TEST_ID is test_variant.test_id escaped with
-  // https://golang.org/pkg/net/url/#PathEscape See also https://aip.dev/122.
+  // URL_ESCAPED_TEST_ID uses the legacy flat test ID format.
   //
-  // Output only.
+  // This field is output only, assigned by the server.
   string name = 1 [
     (google.api.field_behavior) = OUTPUT_ONLY,
     (google.api.field_behavior) = IMMUTABLE
   ];
 
-  // The structured test identifier.
-  //
-  // Uniquely identifies the test that was run, including the specific way of running that
-  // test, e.g. build configuration, CPU architecture, OS.
-  //
-  // When uploading results, this should be specified in preference
-  // to test_id and variant. (Uploading test_id and variant is supported only for
-  // legacy uploaders).
+  // The structured identifier of the specific test variant that is being exonerated.
   TestIdentifier test_id_structured = 9 [(google.api.field_behavior) = IMMUTABLE];
 
-  // A unique identifier of the test in a LUCI project, excluding variant.
-  // Regex: ^[[::print::]]{1,512}$
-  //
-  // This is the flat-form encoding of the structured test variant ID above,
-  // excluding information about the specific way of running test (e.g. build configuration,
-  // CPU architecture). Such information is captured separately in the `variant` field below.
-  //
-  // See TestIdentifier for details how a structured test identifier is converted
-  // to flat test ID.
-  //
-  // Output only. (Except for legacy uploaders.)
+  // DEPRECATED (for input): Legacy flat unique identifier of the exonerated test.
+  // Output only for backward compatibility.
   string test_id = 2 [(google.api.field_behavior) = OUTPUT_ONLY, (google.api.field_behavior) = IMMUTABLE];
 
-  // Description of one specific way of running the test,
-  // e.g. build configuration, CPU architecture, OS.
-  //
-  // Output only. (Except for legacy uploaders.)
+  // DEPRECATED (for input): Legacy description of the exonerated test variant.
+  // Output only for backward compatibility.
   Variant variant = 3 [(google.api.field_behavior) = OUTPUT_ONLY, (google.api.field_behavior) = IMMUTABLE];
 
-  // Identifies an exoneration in a given invocation and test id.
-  // It is server-generated.
+  // A unique ID for this specific exoneration, generated by the server. It's
+  // unique within the scope of the invocation and the test ID.
   string exoneration_id = 4 [
     (google.api.field_behavior) = OUTPUT_ONLY,
     (google.api.field_behavior) = IMMUTABLE
   ];
 
-  // Reasoning behind the exoneration, in HTML.
-  // MUST be sanitized before rendering in the browser.
+  // A human-readable explanation providing the reasoning behind this exoneration.
+  // It's formatted as HTML and MUST be sanitized before rendering.
   string explanation_html = 5 [(google.api.field_behavior) = IMMUTABLE];
 
-  // Hash of the variant.
-  // hex(sha256(sorted(''.join('%s:%s\n' for k, v in variant.items())))).
+  // SHA256 hash of the legacy variant key-value pairs, hex-encoded.
+  // Output only, used for backward compatibility.
   string variant_hash = 6 [(google.api.field_behavior) = IMMUTABLE];
 
-  // Reasoning behind the exoneration, in machine-readable form.
-  // Used to assist downstream analyses, such as automatic bug-filing.
-  // This allow detection of e.g. critical tests failing in presubmit,
-  // even if they are being exonerated because they fail on other CLs.
+  // A machine-readable category summarizing the reason for the exoneration.
+  // This helps downstream analyses, like automatically filing bugs or assessing
+  // the criticality of failures even when exonerated.
   ExonerationReason reason = 7 [(google.api.field_behavior) = IMMUTABLE];
 
   // Whether the test exoneration has been masked so that it includes only
   // metadata. The metadata fields for a TestExoneration are:
   // * name
-  // * test_id
+  // * test_id_structured / test_id / variant
   // * exoneration_id
   // * variant_hash
   // * explanation_html
   // * reason
   //
-  // Output only.
+  // This field is output only.
   bool is_masked = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
 }
 
-// Reason why a test variant was exonerated.
+// Provides machine-readable categories for why a test variant was exonerated.
 enum ExonerationReason {
-  // Reason was not specified.
-  // Not to be used in actual test exonerations; serves as a default value for
-  // an unset field.
+  // The reason was not specified. This value should not be used in stored data.
   EXONERATION_REASON_UNSPECIFIED = 0;
 
-  // Similar unexpected results were observed on a mainline branch
-  // (i.e. against a build without unsubmitted changes applied).
-  // (For avoidance of doubt, this includes both flakily and
-  // deterministically occurring unexpected results.)
-  // Applies to unexpected results in presubmit/CQ runs only.
+  // The unexpected result (failure or infra error) was also observed on the
+  // main development branch (e.g., a build without the CL's changes).
+  // This implies the issue is pre-existing and not caused by the CL.
+  // This reason typically applies only to presubmit/CQ runs.
   OCCURS_ON_MAINLINE = 1;
 
-  // Similar unexpected results were observed in presubmit run(s) for other,
-  // unrelated CL(s). (This is suggestive of the issue being present
-  // on mainline but is not confirmed as there are possible confounding
-  // factors, like how tests are run on CLs vs how tests are run on
-  // mainline branches.)
-  // Applies to unexpected results in presubmit/CQ runs only.
+  // Similar unexpected results were also observed in presubmit runs for other,
+  // unrelated CLs. This suggests the issue might be present on the main branch
+  // or be related to how tests are run in presubmit, but isn't necessarily
+  // confirmed as a mainline issue.
+  // This reason typically applies only to presubmit/CQ runs.
   OCCURS_ON_OTHER_CLS = 2;
 
-  // The tests are not critical to the test subject (e.g. CL) passing.
-  // This could be because more data is being collected to determine if
-  // the tests are stable enough to be made critical (as is often the
-  // case for experimental test suites).
-  // If information exists indicating the tests are producing unexpected
-  // results, and the tests are not critical for that reason,
-  // prefer more specific reasons OCCURS_ON_MAINLINE or OCCURS_ON_OTHER_CLS.
+  // The test variant is not considered critical for determining the success
+  // or failure of the subject (e.g., the CL). This might be because the test
+  // suite is experimental, informational only, or under stabilization.
+  // If the non-criticality is due to known instability, prefer using
+  // OCCURS_ON_MAINLINE or OCCURS_ON_OTHER_CLS if evidence exists.
   NOT_CRITICAL = 3;
 
-  // The test result was an unexpected pass. (Note that such an exoneration is
-  // not automatically created for unexpected passes, unless the option is
-  // specified to ResultSink or the project manually creates one).
+  // The test result was an unexpected pass (e.g., a test marked as 'expected
+  // fail' started passing). Exoneration for this case is not automatic and
+  // usually needs to be explicitly configured or requested.
   UNEXPECTED_PASS = 4;
 }
