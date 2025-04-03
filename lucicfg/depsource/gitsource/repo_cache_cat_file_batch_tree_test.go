@@ -16,6 +16,8 @@ package gitsource
 
 import (
 	"context"
+	"fmt"
+	"path"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -31,9 +33,11 @@ func init() {
 func TestCatFileTree(t *testing.T) {
 	t.Parallel()
 
-	r := mkRepo(t)
+	commit := "9c350ff8eeacef414a4baa5d68098e61b2d51a51"
 
-	got, err := r.batchProcLazy.catFileTree(context.Background(), "9c350ff8eeacef414a4baa5d68098e61b2d51a51", "")
+	r := mkRepo(t, commit+":") // ":" gets the tree
+
+	got, err := r.batchProc.catFileTree(context.Background(), commit, "")
 	assert.NoErr(t, err)
 	assert.That(t, got, should.Match(tree{
 		"collision1":     {mode: 0o100644, kind: BlobKind, hash: "6371c00ed96239f955ecdb11c96fcd578eff821d"},
@@ -43,14 +47,23 @@ func TestCatFileTree(t *testing.T) {
 	}))
 }
 
-func TestCatFileTreeRecursive(t *testing.T) {
+func TestCatFileTreeWalk(t *testing.T) {
 	t.Parallel()
 
-	r := mkRepo(t)
+	commit := "9c350ff8eeacef414a4baa5d68098e61b2d51a51"
 
-	got, err := r.batchProcLazy.catFileTreeRecursive(context.Background(), "9c350ff8eeacef414a4baa5d68098e61b2d51a51", "")
+	r := mkRepo(t, commit+":")
+
+	wholeTree := tree{}
+
+	err := r.batchProc.catFileTreeWalk(context.Background(), commit, "", nil, func(repoRelPath string, dirContent tree) error {
+		for name, entry := range dirContent {
+			wholeTree[path.Join(repoRelPath, name)] = entry
+		}
+		return nil
+	})
 	assert.NoErr(t, err)
-	assert.That(t, got, should.Match(tree{
+	assert.That(t, wholeTree, should.Match(tree{
 		"collision1":                          {mode: 0o100644, kind: BlobKind, hash: "6371c00ed96239f955ecdb11c96fcd578eff821d"},
 		"collision2":                          {mode: 0o100644, kind: BlobKind, hash: "637172bb3ec0d2d76c7e5b2b5f21b9e5bf3aae96"},
 		"subdir":                              {mode: 0o40000, kind: TreeKind, hash: "af90ae6e2e62fde20aeefdec4c045682f00ef551"},
@@ -63,5 +76,32 @@ func TestCatFileTreeRecursive(t *testing.T) {
 		"subdir/generated/realms.cfg":         {mode: 0o100644, kind: BlobKind, hash: "b423929a035c9209e85661588be48f304585b0bb"},
 		"subdir/main.star":                    {mode: 0o100755, kind: BlobKind, hash: "37f1199eb96be259092fb9906d4d412ea7357f2d"},
 		"unrelated_file":                      {mode: 0o100644, kind: BlobKind, hash: "366cd2cbff6025c2ace384a7e43a5b81f29ebc75"},
+	}))
+}
+
+func TestCatFileTreeWalkSameTree(t *testing.T) {
+	t.Parallel()
+
+	commit := "a03999f1cc369f7cbbea98a4027eee27f642098d"
+	subdir := "similardirs"
+
+	r := mkRepo(t, fmt.Sprintf("%s:%s", commit, subdir))
+
+	wholeTree := tree{}
+
+	err := r.batchProc.catFileTreeWalk(context.Background(), commit, subdir, nil, func(repoRelPath string, dirContent tree) error {
+		for name, entry := range dirContent {
+			wholeTree[path.Join(repoRelPath, name)] = entry
+		}
+		return nil
+	})
+	assert.NoErr(t, err)
+
+	// note that `a` and `b` have the same tree hash deb57a1a256b3fb1e0725fbf42fee8d047f72293
+	assert.That(t, wholeTree, should.Match(tree{
+		"similardirs/a":          {mode: 0o40000, kind: TreeKind, hash: "deb57a1a256b3fb1e0725fbf42fee8d047f72293"},
+		"similardirs/a/foo.json": {mode: 0o100644, kind: BlobKind, hash: "35e752b3afcf6391fdbd17f25285d9963f349b50"},
+		"similardirs/b":          {mode: 0o40000, kind: TreeKind, hash: "deb57a1a256b3fb1e0725fbf42fee8d047f72293"},
+		"similardirs/b/foo.json": {mode: 0o100644, kind: BlobKind, hash: "35e752b3afcf6391fdbd17f25285d9963f349b50"},
 	}))
 }
