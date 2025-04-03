@@ -18,6 +18,13 @@ import (
 	"context"
 )
 
+const (
+	// reauthAppID is the canonical AppID for ReAuth.  Reject other values as it may be MITM.
+	reauthAppID = "https://www.gstatic.com/securitykey/a/google.com/origins.json"
+
+	reauthOrigin = "https://accounts.google.com"
+)
+
 func challengeHandlers(facetID string) map[string]challengeHandler {
 	return map[string]challengeHandler{}
 }
@@ -25,5 +32,5 @@ func challengeHandlers(facetID string) map[string]challengeHandler {
 // A challengeHandler handles a Reauth challenge.
 type challengeHandler interface {
 	IsAvailable() bool
-	Handle(context.Context, challenge) (proposalReply, error)
+	Handle(context.Context, challenge) (*proposalReply, error)
 }
