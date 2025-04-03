@@ -57,6 +57,30 @@
       ],
       "revId": "2a4c51fd36706f9a8a72935432eb2fc6a63ba3b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f212cc34_31de36ea",
+        "filename": "milo/ui/src/fleet/components/actions/ssh/ssh_tip.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-04-03T15:28:44Z",
+      "side": 1,
+      "message": "Good catch! Thank you 😊",
+      "parentUuid": "5ae25dc8_74da2e9b",
+      "range": {
+        "startLine": 61,
+        "startChar": 38,
+        "endLine": 61,
+        "endChar": 39
+      },
+      "revId": "2a4c51fd36706f9a8a72935432eb2fc6a63ba3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
