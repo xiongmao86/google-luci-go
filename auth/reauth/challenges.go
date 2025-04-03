@@ -18,7 +18,6 @@ import (
 	"context"
 	"encoding/base64"
 	"fmt"
-	"os"
 	"sync"
 	"time"
 
@@ -229,64 +228,4 @@ func authWithDevices(ctx context.Context, d []u2fhost.Device, req *u2fhost.Authe
 	}
 	return nil, errs.AsError()
 
-}
-
-// A customSKHandler supports U2F challenge via an external tool.
-//
-// The signing plugin should implement the following interface:
-//
-// Communication occurs over stdin/stdout, and messages are both sent and
-// received in the form:
-//
-//	[4 bytes - payload size (little-endian)][variable bytes - json payload]
-//
-// Signing Request JSON
-//
-//	{
-//	  "type": "sign_helper_request",
-//	  "signData": [{
-//	      "keyHandle": <url-safe base64-encoded key handle>,
-//	      "appIdHash": <url-safe base64-encoded SHA-256 hash of application ID>,
-//	      "challengeHash": <url-safe base64-encoded SHA-256 hash of ClientData>,
-//	      "version": U2F protocol version (usually "U2F_V2")
-//	      },...],
-//	  "timeoutSeconds": <security key touch timeout>
-//	}
-//
-// Signing Response JSON
-//
-//	{
-//	  "type": "sign_helper_reply",
-//	  "code": <result code>.
-//	  "errorDetail": <text description of error>,
-//	  "responseData": {
-//	    "appIdHash": <url-safe base64-encoded SHA-256 hash of application ID>,
-//	    "challengeHash": <url-safe base64-encoded SHA-256 hash of ClientData>,
-//	    "keyHandle": <url-safe base64-encoded key handle>,
-//	    "version": <U2F protocol version>,
-//	    "signatureData": <url-safe base64-encoded signature>
-//	  }
-//	}
-//
-// Possible response error codes are:
-//
-//	NoError            = 0
-//	UnknownError       = -127
-//	TouchRequired      = 0x6985
-//	WrongData          = 0x6a80
-type customSKHandler struct {
-	facetID string
-}
-
-func (customSKHandler) pluginCmd() string {
-	return os.Getenv("SK_SIGNING_PLUGIN")
-}
-
-func (h customSKHandler) IsAvailable() bool {
-	return h.pluginCmd() != ""
-}
-
-func (h customSKHandler) Handle(ctx context.Context, c challenge) (proposalReply, error) {
-	logging.Debugf(ctx, "Starting customSKHandler.Handle")
-	panic("Not implemented yet")
 }
