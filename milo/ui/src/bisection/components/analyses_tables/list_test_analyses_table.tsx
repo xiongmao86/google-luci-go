@@ -22,7 +22,7 @@ import TablePagination, {
   LabelDisplayedRowsArgs,
 } from '@mui/material/TablePagination';
 import Typography from '@mui/material/Typography';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 
@@ -79,7 +79,7 @@ export function ListTestAnalysesTable() {
     data: response,
     error,
     isFetching,
-    isPreviousData,
+    isPlaceholderData,
   } = useQuery({
     ...client.ListTestAnalyses.query(
       ListTestAnalysesRequest.fromPartial({
@@ -89,7 +89,7 @@ export function ListTestAnalysesTable() {
         fields: MASK,
       }),
     ),
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
     onSuccess: (response) => {
       // Record the page token for the next page of analyses
       if (response.nextPageToken) {
@@ -151,7 +151,7 @@ export function ListTestAnalysesTable() {
     <Box data-testid="list-analyses-table">
       <TestAnalysesTable analyses={analyses} />
       <>
-        {!isFetching || !isPreviousData ? (
+        {!isFetching || !isPlaceholderData ? (
           <TablePagination
             component="div"
             count={-1}

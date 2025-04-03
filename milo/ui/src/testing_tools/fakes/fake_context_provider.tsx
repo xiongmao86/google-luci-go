@@ -57,27 +57,12 @@ export function FakeContextProvider({
     const errorMock = jest
       .spyOn(console, 'error')
       .mockImplementationOnce(() => {
-        // Prevent react query from complaining about the custom logger.
-        //
-        // Custom logger is deprecated and will be removed in
-        // `@tanstack/react-query@5`. However, we still need to use it here to
-        // disable unnecessary network call error logs in unit tests.
-        //
-        // In the next react-query release, this will no longer be necessary
-        // since network call errors will no longer be logged anyway. See the
-        // `remove custom logger` section on
-        // https://github.com/TanStack/query/discussions/4252
       });
     const c = new QueryClient({
       defaultOptions: {
         queries: {
           retry: false,
         },
-      },
-      logger: {
-        log: () => {},
-        warn: () => {},
-        error: () => {},
       },
     });
     errorMock.mockRestore();
@@ -91,13 +76,13 @@ export function FakeContextProvider({
           // N.B. keep the provider declaration order and placement in sync with
           // App.tsx so it's easier to test the effect of missing contexts.
           // e.g. `errorElement` shall not rely on `<AuthStateProvider />`.
-          <SyncedSearchParamsProvider>
+          (<SyncedSearchParamsProvider>
             <FakeAuthStateProvider>
               <FeatureFlagsProvider>
                 <Outlet />
               </FeatureFlagsProvider>
             </FakeAuthStateProvider>
-          </SyncedSearchParamsProvider>
+          </SyncedSearchParamsProvider>)
         ),
         children: [
           {

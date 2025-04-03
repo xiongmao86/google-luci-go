@@ -76,7 +76,7 @@ export function RetryBuildDialog({
         <LoadingButton
           onClick={() => retryBuildMutation.mutate()}
           variant="contained"
-          loading={retryBuildMutation.isLoading}
+          loading={retryBuildMutation.isPending}
         >
           Confirm
         </LoadingButton>

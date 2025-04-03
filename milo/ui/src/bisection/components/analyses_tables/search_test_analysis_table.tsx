@@ -81,7 +81,7 @@ export function SearchTestAnalysisTable({
 
   return (
     <Box data-testid="search-analysis-table">
-      <TestAnalysesTable analyses={[analysis]} />
+      <TestAnalysesTable analyses={analysis ? [analysis] : []} />
     </Box>
   );
 }

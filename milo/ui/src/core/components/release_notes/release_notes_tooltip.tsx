@@ -20,7 +20,7 @@ import {
   styled,
   tooltipClasses,
 } from '@mui/material';
-import { forwardRef, useMemo, useRef } from 'react';
+import { forwardRef, useMemo, useRef, type JSX } from 'react';
 import { Link } from 'react-router-dom';
 import { useClickAway, useTimeout } from 'react-use';
 
