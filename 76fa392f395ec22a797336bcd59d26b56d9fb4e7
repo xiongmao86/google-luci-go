@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14a2fbdb_ab92a715",
+        "filename": "common/git/creds/creds.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-03T00:55:49Z",
+      "side": 1,
+      "message": "nit: \n\n```\nk, v, ok :\u003d strings.Cut(scanner.Text(), \"\u003d\")\nif !ok {\n  return nil, errors ...\n}\n```\n\nAlso do we need to strip spaces around `k` and `v` or they are guaranteed to be absent?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 49
+      },
+      "revId": "76fa392f395ec22a797336bcd59d26b56d9fb4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec28272_eb041dfd",
+        "filename": "common/git/creds/creds.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-03T00:55:49Z",
+      "side": 1,
+      "message": "nit: this logic is not tested",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 14
+      },
+      "revId": "76fa392f395ec22a797336bcd59d26b56d9fb4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b34c0a2_5f1187ed",
+        "filename": "common/git/creds/creds_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-03T00:55:49Z",
+      "side": 1,
+      "message": "`assert.That(t, got, should.Match(want))` would do the same",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "76fa392f395ec22a797336bcd59d26b56d9fb4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
