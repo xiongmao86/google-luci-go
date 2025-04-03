@@ -1,0 +1,183 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6edab272_4a1cf693",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-04-03T05:55:14Z",
+      "side": 1,
+      "message": "From the comment, it is not clear how the name will look like with test_id_structured.",
+      "range": {
+        "startLine": 48,
+        "startChar": 40,
+        "endLine": 48,
+        "endChar": 63
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3577b826_eda60351",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-04-03T05:55:14Z",
+      "side": 1,
+      "message": "Perhaps mentioned that (invocation_id, test_id_structured, result_id) uniquely identify a test result?",
+      "fixSuggestions": [
+        {
+          "fixId": "61da4938_28b7b57d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/test_result.proto",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "  // Together with the invocation ID and test ID, it uniquely identifies the test result.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec5ec6f2_7081bc81",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-04-03T05:55:14Z",
+      "side": 1,
+      "message": "Perhaps more specific: test identifier?\n\nBecause we did not explicitly mention about \"test identity\" before.",
+      "range": {
+        "startLine": 157,
+        "startChar": 78,
+        "endLine": 158,
+        "endChar": 13
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40848cf7_1e15df91",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-04-03T05:55:14Z",
+      "side": 1,
+      "message": "Should we mention the limit for tag value here (it should be the limit of StringPair, but it\u0027s easy to overlook)\n\nDo we have the limit on total tag size?",
+      "range": {
+        "startLine": 160,
+        "startChar": 11,
+        "endLine": 160,
+        "endChar": 21
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ad21fdc_eb7cceb0",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-04-03T05:55:14Z",
+      "side": 1,
+      "message": "Should this be deprecated?",
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d7e216f_b656c07d",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-04-03T05:55:14Z",
+      "side": 1,
+      "message": "Nits: attempt",
+      "range": {
+        "startLine": 257,
+        "startChar": 65,
+        "endLine": 257,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a66f3bc2_d80cf4f3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/test_result.proto",
+              "range": {
+                "startLine": 257,
+                "startChar": 0,
+                "endLine": 258,
+                "endChar": 0
+              },
+              "replacement": "  // This is 0-indexed (0 for the first attempt, 1 for the first attempt, etc.).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d615e796_b805cac1",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-04-03T05:55:14Z",
+      "side": 1,
+      "message": "nits: should we move run_number above attempt_number, because a run may have more than 1 attempt?",
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
