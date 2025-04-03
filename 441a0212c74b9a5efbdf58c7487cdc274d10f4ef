@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "957f3767_55c88b12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-03T23:33:52Z",
+      "side": 1,
+      "message": "Still going through it, trying to focus on the big picture stuff first.",
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6edab272_4a1cf693",
@@ -19,6 +36,29 @@
         "startChar": 40,
         "endLine": 48,
         "endChar": 63
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d99f318_228f36b5",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-03T23:33:52Z",
+      "side": 1,
+      "message": "Discussion: do we want to deprecate this field?\n\nIt seems with this CL we changing direction to actively deprecate test_id and variant.\n\nPros:\n- we simplify in that we standardize on one representation in the long-run. This reduces need for clients to convert between ID formats and clients struggling with APIs where only one or the other form of ID can be used.\n\nCons:\n- a flat-form (or flatter-form) ID is convenient for scenarios that just care about grouping by Test and don\u0027t care about the test substructure, e.g.\n\nE.G. \nGROUP BY test_id, variant_hash becomes\nGROUP BY test_id_structured.module_name, test_id_structured.module_variant_hash, test_id_structured.coarse_name, test_id_structured.fine_name, test_id_structured.case_name.\n\nWhat other factors do we see here?\n\n\u003d\u003d\u003d\u003d\n\nAs an aside, test_id is convenient as a clustering key in BigQuery as we are limited in how many clustering keys we have, and because BigQuery maintains column level metadata in each chunk for pruning, clustering by test_id still helps with queries on test_id_structured. I confirmed this by observing that:\n\nSELECT COUNT(1) FROM internal.test_results\nWHERE partition_time \u003e TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)\nAND STARTS_WITH(test_id_structured.case_name, \u0027a\u0027)\n\nand\n\nSELECT COUNT(1) FROM internal.test_results\nWHERE partition_time \u003e TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)\nAND STARTS_WITH(test_id, \u0027a\u0027)\n\nboth have same amount of data scanned.\n\n(Notably, having a test_id_structured_hash wouldn\u0027t have such a benefit as it doesn\u0027t share lexicographical ordering with the underlying test ID structure.)\n\nI say this is an aside, as we could use such a key for clustering even if we don\u0027t use test_id in protos or expose it in our views.",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 16
       },
       "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -118,6 +158,29 @@
       "writtenOn": "2025-04-03T05:55:14Z",
       "side": 1,
       "message": "Should this be deprecated?",
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97367c4d_017e1659",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-03T23:33:52Z",
+      "side": 1,
+      "message": "In my thinking, invocations are currently closest to work units, so it would make more sense to:\n\nput current invocation id in work_unit_id field.\nif we are querying from a root invocation, put it in the root_invocation_id field.\n\nThe field values themselves would not be stored under test results, they would come from the invocation inclusion graph aka root invocation -\u003e work unit inclusions.",
+      "range": {
+        "startLine": 224,
+        "startChar": 9,
+        "endLine": 224,
+        "endChar": 21
+      },
       "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
