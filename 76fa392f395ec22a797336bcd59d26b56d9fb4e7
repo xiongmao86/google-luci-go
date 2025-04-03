@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b4e7fe5_cf5d63c5",
+        "filename": "common/git/creds/creds.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-03T22:10:03Z",
+      "side": 1,
+      "message": "per the protocol, spaces are preserved, in practice they should be absent.",
+      "parentUuid": "14a2fbdb_ab92a715",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 49
+      },
+      "revId": "76fa392f395ec22a797336bcd59d26b56d9fb4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eec28272_eb041dfd",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a886ac13_c0e982d9",
+        "filename": "common/git/creds/creds.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-03T22:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eec28272_eb041dfd",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 14
+      },
+      "revId": "76fa392f395ec22a797336bcd59d26b56d9fb4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b34c0a2_5f1187ed",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-04-03T00:55:49Z",
       "side": 1,
       "message": "`assert.That(t, got, should.Match(want))` would do the same",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "76fa392f395ec22a797336bcd59d26b56d9fb4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf04f42_01af7a2e",
+        "filename": "common/git/creds/creds_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-03T22:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b34c0a2_5f1187ed",
       "range": {
         "startLine": 42,
         "startChar": 1,
