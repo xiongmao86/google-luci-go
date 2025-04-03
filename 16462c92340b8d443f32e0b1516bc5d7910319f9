@@ -16,6 +16,92 @@
       "message": "I\u0027ll try to get tests in later, landing this chunk first to ease review burden and also simplify my stack.",
       "revId": "16462c92340b8d443f32e0b1516bc5d7910319f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6c43790_e12beb73",
+        "filename": "auth/reauth/api.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-03T00:51:49Z",
+      "side": 1,
+      "message": "`defer resp.Body.Close()`\n\nall response bodies need to be closed explicitly",
+      "revId": "16462c92340b8d443f32e0b1516bc5d7910319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01a02805_7a4f9639",
+        "filename": "auth/reauth/reauth.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-03T00:51:49Z",
+      "side": 1,
+      "message": "nit: `logging.Debugf(ctx, ...)` to be consistent with 99% of logging in luci-go\n\nexplicitly getting a logger is for cases where ctx is not available of the logger needs to be wrapped into something",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "16462c92340b8d443f32e0b1516bc5d7910319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21d13176_bf4a5a08",
+        "filename": "auth/reauth/reauth.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-03T00:51:49Z",
+      "side": 1,
+      "message": "nit: subtract a minute or so to make sure that we start refreshing (or whatever) this token before it actually physically expires.",
+      "range": {
+        "startLine": 61,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 46
+      },
+      "revId": "16462c92340b8d443f32e0b1516bc5d7910319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab5b95ee_2a3e1e20",
+        "filename": "auth/reauth/reauth.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-03T00:51:49Z",
+      "side": 1,
+      "message": "do we want to debug-log this?",
+      "range": {
+        "startLine": 72,
+        "startChar": 46,
+        "endLine": 72,
+        "endChar": 59
+      },
+      "revId": "16462c92340b8d443f32e0b1516bc5d7910319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
