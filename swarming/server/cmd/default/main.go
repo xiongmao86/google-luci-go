@@ -116,6 +116,7 @@ func main() {
 			Dispatcher: &tq.Default,
 		}
 		taskLifeCycle.RegisterTQTasks()
+		rdbClientFactory := resultdb.NewRecorderFactory(srv.Options.CloudProject)
 
 		// A reverse proxy that sends a portion of requests to the Python server.
 		// Proxied requests have "/python/..." prepended in the URL to make them
@@ -140,7 +141,7 @@ func main() {
 		// A server that can authenticate bot API calls and route them to Python.
 		botSrv := botsrv.New(srv.Context, cfg, srv.Routes, proxy, knownBotProvider, srv.Options.CloudProject, tokenSecret)
 		// A server that actually handles core Bot API calls.
-		botAPI := botapi.NewBotAPIServer(cfg, taskLifeCycle, tokenSecret, srv.Options.CloudProject, srv.Options.ImageVersion())
+		botAPI := botapi.NewBotAPIServer(cfg, taskLifeCycle, tokenSecret, srv.Options.CloudProject, srv.Options.ImageVersion(), rdbClientFactory)
 
 		// A minimal handler used by bots to test network connectivity. Install it
 		// directly into the root router because we purposefully do not want to do
@@ -256,7 +257,7 @@ func main() {
 			TaskLifecycleTasks:    taskLifeCycle,
 			ServerVersion:         srv.Options.ImageVersion(),
 			SwarmingProject:       srv.Options.CloudProject,
-			ResultDBClientFactory: resultdb.NewRecorderFactory(srv.Options.CloudProject),
+			ResultDBClientFactory: rdbClientFactory,
 		}
 		apipb.RegisterTasksServer(srv, tasksServer)
 		apipb.RegisterSwarmingServer(srv, &rpcs.SwarmingServer{

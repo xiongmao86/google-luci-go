@@ -20,7 +20,6 @@ import (
 	"time"
 
 	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -121,8 +120,7 @@ func (op *ClaimOp) ClaimTxn(ctx context.Context, bot *BotDetails) (*ClaimTxnOutc
 		idleSince = now
 	}
 
-	trsServerVers := stringset.NewFromSlice(trs.ServerVersions...)
-	trsServerVers.Add(op.ServerVersion)
+	trsServerVers := addServerVersion(trs.ServerVersions, op.ServerVersion)
 
 	// Create TaskRunResult representing a running task assigned to a bot.
 	run := &model.TaskRunResult{
@@ -155,7 +153,7 @@ func (op *ClaimOp) ClaimTxn(ctx context.Context, bot *BotDetails) (*ClaimTxnOutc
 	// Repopulate ServerVersions which was clobbered in TaskResultCommon
 	// assignment above. Note that TaskRunResult was touched only by one server
 	// version (we just created it), but TaskResultSummary can be touched by many.
-	trs.ServerVersions = trsServerVers.ToSortedSlice()
+	trs.ServerVersions = trsServerVers
 
 	// Mark TaskToRun as claimed.
 	ttr.Consume(op.ClaimID)

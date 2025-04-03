@@ -19,7 +19,13 @@ import (
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/errors"
+
+	apipb "go.chromium.org/luci/swarming/proto/api_v2"
+	"go.chromium.org/luci/swarming/server/botsession"
 	"go.chromium.org/luci/swarming/server/botsrv"
 	"go.chromium.org/luci/swarming/server/model"
 	"go.chromium.org/luci/swarming/server/tasks"
@@ -140,8 +146,27 @@ func (srv *BotAPIServer) TaskUpdate(ctx context.Context, body *TaskUpdateRequest
 		return nil, err
 	}
 
-	_ = updateOp
-	return nil, status.Errorf(codes.Unimplemented, "not implemented yet")
+	var outcome *tasks.UpdateTxnOutcome
+	if updateOp.ToEndTask() {
+		outcome, err = srv.completeTask(ctx, body, r, updateOp)
+		if err != nil {
+			return nil, err
+		}
+	}
+	// TODO: handle heartbeat/ output updates
+
+	// Bump the session expiry.
+	r.Session.DebugInfo = botsession.DebugInfo(ctx, srv.version)
+	r.Session.Expiry = timestamppb.New(clock.Now(ctx).Add(botsession.Expiry))
+	session, err := botsession.Marshal(r.Session, srv.hmacSecret)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "fail to marshal session proto: %s", err)
+	}
+
+	return &TaskUpdateResponse{
+		MustStop: outcome.MustStop,
+		OK:       true,
+		Session:  session}, nil
 }
 
 // processTaskUpdate validates body and prepares the parameters to perform the task update.
@@ -195,20 +220,64 @@ func (srv *BotAPIServer) processTaskUpdate(ctx context.Context, body *TaskUpdate
 	}
 
 	return &tasks.UpdateOp{
-		RequestKey:       reqKey,
-		BotID:            r.Session.BotId,
-		PerformanceStats: perfStats,
-		Canceled:         body.Canceled,
-		CASOutputRoot:    body.CASOutputRoot,
-		CIPDPins:         body.CIPDPins,
-		CostUSD:          body.CostUSD,
-		Duration:         body.Duration,
-		ExitCode:         body.ExitCode,
-		HardTimeout:      body.HardTimeout,
-		IOTimeout:        body.IOTimeout,
-		Output:           body.Output,
-		OutputChunkStart: body.OutputChunkStart,
-		LifecycleTasks:   srv.lifecycleTasks,
-		ServerVersion:    srv.version,
+		RequestKey:            reqKey,
+		BotID:                 r.Session.BotId,
+		PerformanceStats:      perfStats,
+		Canceled:              body.Canceled,
+		CASOutputRoot:         body.CASOutputRoot,
+		CIPDPins:              body.CIPDPins,
+		CostUSD:               body.CostUSD,
+		Duration:              body.Duration,
+		ExitCode:              body.ExitCode,
+		HardTimeout:           body.HardTimeout,
+		IOTimeout:             body.IOTimeout,
+		Output:                body.Output,
+		OutputChunkStart:      body.OutputChunkStart,
+		LifecycleTasks:        srv.lifecycleTasks,
+		ServerVersion:         srv.version,
+		ResultDBClientFactory: srv.rdbClientFactory,
 	}, nil
+}
+
+func (srv *BotAPIServer) completeTask(ctx context.Context, body *TaskUpdateRequest, r *botsrv.Request, taskUpdate *tasks.UpdateOp) (*tasks.UpdateTxnOutcome, error) {
+	var outcome *tasks.UpdateTxnOutcome
+	update := &model.BotInfoUpdate{
+		BotID:         r.Session.BotId,
+		EventDedupKey: body.RequestUUID,
+		Prepare: func(ctx context.Context, _ *model.BotInfo) (proceed bool, err error) {
+			outcome, err = srv.taskWriteOp.CompleteTxn(ctx, taskUpdate)
+			proceed = err == nil && outcome.Updated
+			return
+		},
+		CallInfo: botCallInfo(ctx, &model.BotEventCallInfo{
+			SessionID: r.Session.SessionId,
+		}),
+		CalculateEventType: func(ctx context.Context) (model.BotEventType, error) {
+			if outcome.Killing {
+				return model.BotEventTaskKilled, nil
+			}
+			switch outcome.TaskState {
+			case apipb.TaskState_COMPLETED,
+				apipb.TaskState_TIMED_OUT,
+				apipb.TaskState_CANCELED:
+				return model.BotEventTaskCompleted, nil
+			case apipb.TaskState_KILLED:
+				return model.BotEventTaskKilled, nil
+			case apipb.TaskState_BOT_DIED:
+				return model.BotEventTaskUpdate, nil
+			default:
+				return "", errors.Reason("unexpected task state %s", outcome.TaskState.String()).Err()
+			}
+		},
+	}
+
+	if err := srv.submitUpdate(ctx, update); err != nil {
+		if status.Code(err) != codes.Unknown {
+			return nil, err
+		}
+		return nil, status.Errorf(codes.Internal, "failed to update the task: %s", err)
+	}
+
+	srv.taskWriteOp.FinishCompleteOp(ctx, taskUpdate, outcome)
+	return outcome, nil
 }
