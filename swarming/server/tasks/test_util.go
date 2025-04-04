@@ -21,6 +21,7 @@ import (
 	"sync"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/swarming/server/cfg"
 	"go.chromium.org/luci/swarming/server/model"
@@ -79,6 +80,17 @@ func (lt *LifecycleTasksForTests) sendOnTaskUpdate(ctx context.Context, tr *mode
 	}
 	if tr.HasBuildTask {
 		lt.fakeTaskQueue["buildbucket-notify-go"] = append(lt.fakeTaskQueue["buildbucket-notify-go"], taskID)
+
+		bt := &model.BuildTask{
+			Key: model.BuildTaskKey(ctx, tr.Key),
+		}
+		if err := datastore.Get(ctx, bt); err != nil {
+			return err
+		}
+		bt.LatestTaskStatus = trs.State
+		if err := datastore.Put(ctx, bt); err != nil {
+			return err
+		}
 	}
 
 	return nil

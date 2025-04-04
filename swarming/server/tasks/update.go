@@ -15,7 +15,11 @@
 package tasks
 
 import (
+	"context"
+
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/swarming/server/model"
 )
 
 // UpdateOp represents an operation of a bot updating the task it's running.
@@ -39,4 +43,13 @@ type UpdateOp struct {
 
 	// ServerVersion is the current Swarming server version.
 	ServerVersion string
+}
+
+func updateOutput(ctx context.Context, trr *model.TaskRunResult, output []byte, outputChunkStart int64) ([]*model.TaskOutputChunk, int64, error) {
+	if len(output) == 0 {
+		return nil, 0, nil
+	}
+
+	return nil, 0, errors.New("not implemented yet")
+
 }
