@@ -16,6 +16,121 @@
       "message": "PTAL",
       "revId": "5a75ef247a2393db94739426bc0c9f171cb05707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "473195fd_23a88fdb",
+        "filename": "swarming/server/botapi/task_update.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-04T22:51:39Z",
+      "side": 1,
+      "message": "this implicit dependency on order of execution of callback is spooky and why I think it should be a single callback",
+      "range": {
+        "startLine": 197,
+        "startChar": 10,
+        "endLine": 197,
+        "endChar": 17
+      },
+      "revId": "5a75ef247a2393db94739426bc0c9f171cb05707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d96f43a_1e93a187",
+        "filename": "swarming/server/botinfo/update.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-04T22:51:39Z",
+      "side": 1,
+      "message": "I think it will be cleaner if Prepare returns model.BotEventType instead.",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 73
+      },
+      "revId": "5a75ef247a2393db94739426bc0c9f171cb05707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c75873_04287299",
+        "filename": "swarming/server/botinfo/update.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-04T22:51:39Z",
+      "side": 1,
+      "message": "this will need to be redone once we learn the event type, since it depends on event type\n\nAlso I think it would panic right now if u.EventType is \"\".",
+      "range": {
+        "startLine": 447,
+        "startChar": 3,
+        "endLine": 447,
+        "endChar": 17
+      },
+      "revId": "5a75ef247a2393db94739426bc0c9f171cb05707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15bc662a_5a1a6ee4",
+        "filename": "swarming/server/botinfo/update.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-04T22:51:39Z",
+      "side": 1,
+      "message": "this should not be mutated directly, it will not work correctly if the transaction callback is retried\n\nbetter to keep a local variable for this (and use it instead of u.EventType), and then place it into SubmittedUpdate{...} (because it is sort of an output now too) and use it in reportBotInfoTxn when reporting metrics.\n\nBasically, botinfo.Update should stay immutable, since otherwise transaction retries can easily get buggy.",
+      "range": {
+        "startLine": 473,
+        "startChar": 2,
+        "endLine": 473,
+        "endChar": 13
+      },
+      "revId": "5a75ef247a2393db94739426bc0c9f171cb05707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d1153df_97af8295",
+        "filename": "swarming/server/tasks/complete.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-04T22:51:39Z",
+      "side": 1,
+      "message": "I used \"abandon\" verb for \"the bot has disappeared while working on a task\". This is different from cancelation. \n\nIs it the same usage? Should AbandonOp be removed in favor of CompleteOp then?",
+      "range": {
+        "startLine": 31,
+        "startChar": 64,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "5a75ef247a2393db94739426bc0c9f171cb05707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
