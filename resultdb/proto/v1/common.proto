@@ -392,3 +392,18 @@ message GitilesRef {
   // Not the branch name, use "refs/heads/branch"
   string ref = 3;
 }
+
+// AggregationLevel defines the levels that test verdicts can be
+// aggregated to.
+enum AggregationLevel {
+  // Aggregation level not specified. Do not use.
+  AGGREGATION_LEVEL_UNSPECIFIED = 0;
+  // Aggregate to the invocation level.
+  INVOCATION = 1;
+  // Aggregate to the module level.
+  MODULE = 2;
+  // Aggregate to the coarse name level.
+  COARSE = 3;
+  // Aggregate to the fine name level.
+  FINE = 4;
+}
