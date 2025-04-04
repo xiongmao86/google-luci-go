@@ -21,6 +21,7 @@ import (
 	"sync"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/swarming/server/cfg"
 	"go.chromium.org/luci/swarming/server/model"
@@ -75,6 +76,17 @@ func (lt *LifecycleTasksForTests) sendOnTaskUpdate(ctx context.Context, tr *mode
 	}
 	if tr.HasBuildTask {
 		lt.fakeTaskQueue["buildbucket-notify-go"] = append(lt.fakeTaskQueue["buildbucket-notify-go"], taskID)
+
+		bt := &model.BuildTask{
+			Key: model.BuildTaskKey(ctx, tr.Key),
+		}
+		if err := datastore.Get(ctx, bt); err != nil {
+			return err
+		}
+		bt.LatestTaskStatus = trs.State
+		if err := datastore.Put(ctx, bt); err != nil {
+			return err
+		}
 	}
 
 	return nil
@@ -120,8 +132,10 @@ func MockTQTasks() *LifecycleTasksForTests {
 
 // TaskWriteOpForTests mocks TaskWriteOp, only used for tests.
 type TaskWriteOpForTests struct {
-	MockedClaimTxn      func(ctx context.Context, op *ClaimOp, bot *BotDetails) (*ClaimTxnOutcome, error)
-	MockedFinishClaimOp func(ctx context.Context, op *ClaimOp, outcome *ClaimTxnOutcome)
+	MockedClaimTxn         func(ctx context.Context, op *ClaimOp, bot *BotDetails) (*ClaimTxnOutcome, error)
+	MockedFinishClaimOp    func(ctx context.Context, op *ClaimOp, outcome *ClaimTxnOutcome)
+	MockedCompleteTxn      func(ctx context.Context, op *CompleteOp) (*CompleteTxnOutcome, error)
+	MockedFinishCompleteOp func(ctx context.Context, op *CompleteOp, outcome *CompleteTxnOutcome)
 }
 
 func (t *TaskWriteOpForTests) ClaimTxn(ctx context.Context, op *ClaimOp, bot *BotDetails) (*ClaimTxnOutcome, error) {
@@ -130,4 +144,15 @@ func (t *TaskWriteOpForTests) ClaimTxn(ctx context.Context, op *ClaimOp, bot *Bo
 
 func (t *TaskWriteOpForTests) FinishClaimOp(ctx context.Context, op *ClaimOp, outcome *ClaimTxnOutcome) {
 	t.MockedFinishClaimOp(ctx, op, outcome)
+}
+
+func (t *TaskWriteOpForTests) CompleteTxn(ctx context.Context, op *CompleteOp) (*CompleteTxnOutcome, error) {
+	return t.MockedCompleteTxn(ctx, op)
+}
+
+func (t *TaskWriteOpForTests) FinishCompleteOp(ctx context.Context, op *CompleteOp, outcome *CompleteTxnOutcome) {
+	if t.MockedFinishCompleteOp == nil {
+		return
+	}
+	t.MockedFinishCompleteOp(ctx, op, outcome)
 }

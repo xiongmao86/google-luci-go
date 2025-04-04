@@ -1,0 +1,270 @@
+// Copyright 2025 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package tasks
+
+import (
+	"context"
+	"time"
+
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/auth/realms"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+
+	apipb "go.chromium.org/luci/swarming/proto/api_v2"
+	"go.chromium.org/luci/swarming/server/model"
+	"go.chromium.org/luci/swarming/server/resultdb"
+)
+
+// CompleteOp represents an operation to complete a running task.
+//
+// Usually it's part of bot's task_update, but can also be used to abandon
+// a task.
+//
+// The actual transaction happens as part of the BotInfo update, see
+// botapi/task_update.go.
+type CompleteOp struct {
+	// TaskRequest entity key.
+	RequestKey *datastore.Key
+
+	// ID of the bot completing the task.
+	BotID string
+
+	// Performance stats reported by the bot.
+	PerformanceStats *model.PerformanceStats
+
+	// Updates of the ask.
+	// Canceled is a bool on whether the task has been canceled at set up stage.
+	Canceled bool
+	// TODO: add fields to handle other type of task completion, e.g. abandon a task.
+
+	// CASOutputRoot is the digest of the output root uploaded to RBE-CAS.
+	CASOutputRoot model.CASReference
+	// CIPDPins is resolved versions of all the CIPD packages used in the task.
+	CIPDPins model.CIPDInput
+	// CostUSD is an approximate bot time cost spent executing this task.
+	CostUSD float64
+	// Duration is the time spent in seconds for this task, excluding overheads.
+	Duration *float64
+	// ExitCode is the task process exit code for tasks in COMPLETED state.
+	ExitCode *int64
+	// HardTimeout is a bool on whether a hard timeout occurred.
+	HardTimeout bool
+	// IOTimeout is a bool on whether an I/O timeout occurred.
+	IOTimeout bool
+	// Output is the data to append to the stdout content for the task.
+	Output []byte
+	// OutputChunkStart is the index of output in the stdout stream.
+	OutputChunkStart int64
+
+	// LifecycleTasks is used to emit TQ tasks related to Swarming task lifecycle.
+	LifecycleTasks LifecycleTasks
+	// ServerVersion is the current Swarming server version.
+	ServerVersion string
+	// ResultDBClientFactory can create a client to interact with ResultDB Recorder.
+	ResultDBClientFactory resultdb.RecorderFactory
+}
+
+type CompleteTxnOutcome struct {
+	// True if updated, false if the task cannot be performed, e.g. the task has
+	// been completed.
+	Updated bool
+
+	// Task State after the update.
+	TaskState apipb.TaskState
+
+	trs *model.TaskResultSummary
+}
+
+// CompleteTxn updates the task and marks it as completed.
+func (op *CompleteOp) CompleteTxn(ctx context.Context) (*CompleteTxnOutcome, error) {
+	taskID := model.RequestKeyToTaskID(op.RequestKey, model.AsRunResult)
+	tr := &model.TaskRequest{Key: op.RequestKey}
+	trs := &model.TaskResultSummary{Key: model.TaskResultSummaryKey(ctx, op.RequestKey)}
+	trr := &model.TaskRunResult{Key: model.TaskRunResultKey(ctx, op.RequestKey)}
+	toGet := []any{tr, trs, trr}
+	var bt *model.BuildTask
+	if tr.HasBuildTask {
+		bt = &model.BuildTask{Key: model.BuildTaskKey(ctx, op.RequestKey)}
+		toGet = append(toGet, bt)
+	}
+	switch err := datastore.Get(ctx, toGet); {
+	case errors.Is(err, datastore.ErrNoSuchEntity):
+		return nil, status.Errorf(codes.NotFound, "task %q not found", taskID)
+	case err != nil:
+		return nil, status.Errorf(codes.Internal, "failed to get task %q: %s", taskID, err)
+	}
+
+	if trr.BotID != op.BotID {
+		return nil, status.Errorf(codes.InvalidArgument, "task %q is not running by bot %q", taskID, op.BotID)
+	}
+
+	newState := op.calculateState(trr)
+	if !trs.IsActive() {
+		if newState != trs.State {
+			return nil, status.Errorf(codes.FailedPrecondition, "task %q is already completed", taskID)
+		}
+		if op.ExitCode != nil {
+			if trs.ExitCode.IsSet() && trs.ExitCode.Get() != *op.ExitCode {
+				return nil, status.Errorf(codes.FailedPrecondition, "task %q is already completed", taskID)
+			}
+			if trs.DurationSecs.IsSet() && op.Duration != nil && trs.DurationSecs.Get() != *op.Duration {
+				return nil, status.Errorf(codes.FailedPrecondition, "task %q is already completed", taskID)
+			}
+			// State, exit_code and duration all match, this is a retry.
+			return &CompleteTxnOutcome{Updated: false}, nil
+		}
+		// Should be a retry of an abnormal task completion, e.g. timed_out.
+		return &CompleteTxnOutcome{Updated: false}, nil
+	}
+
+	toPut := []any{trs, trr}
+
+	now := clock.Now(ctx).UTC()
+	trr.Modified = now
+	trr.Completed.Set(now)
+
+	trr.State = newState
+	trr.Killing = false
+	if op.Duration != nil {
+		trr.DurationSecs.Set(*op.Duration)
+	}
+	if op.ExitCode != nil {
+		trr.ExitCode.Set(*op.ExitCode)
+		trr.Failure = *op.ExitCode != 0
+	}
+	if newState == apipb.TaskState_TIMED_OUT {
+		setExitCodeAndDurationFallbacks(trr, now)
+		trr.Failure = true
+	}
+	if newState == apipb.TaskState_CANCELED {
+		// Reset duration, exit_code since the task doesn't actually run.
+		trr.ExitCode.Unset()
+		trr.DurationSecs.Unset()
+	}
+
+	trr.CASOutputRoot = op.CASOutputRoot
+	trr.CIPDPins = op.CIPDPins
+	trr.CostUSD = max(trr.CostUSD, op.CostUSD)
+	trr.ServerVersions = addServerVersion(trr.ServerVersions, op.ServerVersion)
+	trr.DeadAfter.Unset()
+
+	outputChunks, stdoutChunks, err := op.updateTaskOutput(trr)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to save output for task %q", taskID)
+	}
+	if len(outputChunks) > 0 {
+		toPut = append(toPut, outputChunks...)
+		trr.StdoutChunks = stdoutChunks
+	}
+
+	if op.PerformanceStats != nil {
+		perfStatsV := *op.PerformanceStats
+		perfStats := &perfStatsV
+		perfStats.Key = model.PerformanceStatsKey(ctx, op.RequestKey)
+		toPut = append(toPut, perfStats)
+	}
+
+	// Copy the common fields from trr to trs, and update other fields.
+	trsServerVers := addServerVersion(trs.ServerVersions, op.ServerVersion)
+	trs.TaskResultCommon = trr.TaskResultCommon
+	// Do not copy trr.ServerVersions, these entities may be touched by
+	// different versions.
+	trs.ServerVersions = trsServerVers
+	trs.CostUSD = trr.CostUSD
+
+	if err := datastore.Put(ctx, toPut...); err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to save task %q: %s", taskID, err)
+	}
+
+	// finalize resultdb invocation
+	if trs.ResultDBInfo.Hostname != "" {
+		project, _ := realms.Split(trs.RequestRealm)
+		client, err := op.ResultDBClientFactory.MakeClient(ctx, trs.ResultDBInfo.Hostname, project)
+		if err != nil {
+			logging.Errorf(ctx, "failed to create resultdb client to finalize invocation for task %q: %s", taskID, err)
+			return nil, status.Errorf(codes.Internal, "failed to create resultdb client")
+		}
+		err = client.FinalizeInvocation(ctx, trs.ResultDBInfo.Invocation, tr.ResultDBUpdateToken)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	// pubsub notification and update BuildTask
+	if err := op.LifecycleTasks.sendOnTaskUpdate(ctx, tr, trs); err != nil {
+		logging.Errorf(ctx, "failed to enqueue pubsub notification tasks for completing %q: %s", taskID, err)
+		return nil, status.Errorf(codes.Internal, "failed to create resultdb client")
+	}
+
+	// Cancel Child tasks
+	if err := op.LifecycleTasks.enqueueChildCancellation(ctx, taskID); err != nil {
+		logging.Errorf(ctx, "failed to enqueue child cancellation task for completing %q: %s", taskID, err)
+		return nil, status.Errorf(codes.Internal, "failed to enqueue child cancellation task for completing %q", taskID)
+	}
+
+	return &CompleteTxnOutcome{Updated: true, TaskState: trs.State, trs: trs}, nil
+}
+
+// FinishCompleteOp is called after CompleteTxn transaction lands.
+func (op *CompleteOp) FinishCompleteOp(ctx context.Context, outcome *CompleteTxnOutcome) {
+	if !outcome.Updated {
+		return
+	}
+	onTaskCompleted(ctx, outcome.trs)
+}
+
+func (op *CompleteOp) calculateState(trr *model.TaskRunResult) apipb.TaskState {
+	switch {
+	case op.Canceled:
+		return apipb.TaskState_CANCELED
+	case trr.Killing && op.ExitCode != nil:
+		return apipb.TaskState_KILLED
+	case op.HardTimeout || op.IOTimeout:
+		return apipb.TaskState_TIMED_OUT
+	case op.ExitCode != nil:
+		return apipb.TaskState_COMPLETED
+	default:
+		return apipb.TaskState_RUNNING
+	}
+}
+
+func (op *CompleteOp) updateTaskOutput(trr *model.TaskRunResult) ([]any, int64, error) {
+	if len(op.Output) == 0 {
+		return nil, 0, nil
+	}
+
+	return nil, 0, errors.New("not implemented yet")
+
+}
+
+func setExitCodeAndDurationFallbacks(trr *model.TaskRunResult, now time.Time) {
+	if !trr.ExitCode.IsSet() {
+		trr.ExitCode.Set(-1)
+	}
+	if !trr.DurationSecs.IsSet() {
+		trr.DurationSecs.Set(now.Sub(trr.Started.Get()).Seconds())
+	}
+}
+
+func addServerVersion(versions []string, newVersion string) []string {
+	versionSet := stringset.NewFromSlice(versions...)
+	versionSet.Add(newVersion)
+	return versionSet.ToSortedSlice()
+}

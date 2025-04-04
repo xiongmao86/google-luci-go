@@ -1,0 +1,430 @@
+// Copyright 2025 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package tasks
+
+import (
+	"context"
+	"testing"
+	"time"
+
+	"go.chromium.org/luci/common/clock/testclock"
+	"go.chromium.org/luci/common/testing/ftt"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
+	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/grpc/grpcutil/testing/grpccode"
+	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
+	"google.golang.org/grpc/codes"
+
+	apipb "go.chromium.org/luci/swarming/proto/api_v2"
+	"go.chromium.org/luci/swarming/server/model"
+	"go.chromium.org/luci/swarming/server/resultdb"
+)
+
+func TestCompleteOp(t *testing.T) {
+	t.Parallel()
+
+	ftt.Run("With mocks", t, func(t *ftt.Test) {
+		ctx := memory.Use(context.Background())
+		now := time.Date(2044, time.February, 3, 4, 5, 0, 0, time.UTC)
+		ctx, _ = testclock.UseTime(ctx, now)
+
+		taskID := "65aba3a3e6b99200"
+		runID := "65aba3a3e6b99201"
+		reqKey, err := model.TaskIDToRequestKey(ctx, taskID)
+		assert.NoErr(t, err)
+
+		type entities struct {
+			tr  *model.TaskRequest
+			trs *model.TaskResultSummary
+			trr *model.TaskRunResult
+		}
+		createTaskEntities := func(state apipb.TaskState) entities {
+			tr := &model.TaskRequest{
+				Key:                 reqKey,
+				PubSubTopic:         "pubsub-topic",
+				ResultDBUpdateToken: "token",
+				Realm:               "project:realm",
+			}
+			trc := model.TaskResultCommon{
+				State: state,
+				ResultDBInfo: model.ResultDBInfo{
+					Hostname:   "resultdb.example.com",
+					Invocation: "invocations/task-65aba3a3e6b99201",
+				},
+				ServerVersions: []string{"v1"},
+				Started:        datastore.NewIndexedNullable(now.Add(-time.Hour)),
+			}
+
+			trs := &model.TaskResultSummary{
+				Key:              model.TaskResultSummaryKey(ctx, reqKey),
+				TaskResultCommon: trc,
+				RequestRealm:     "project:realm",
+			}
+			trs.ServerVersions = addServerVersion(trs.ServerVersions, "v2")
+
+			trr := &model.TaskRunResult{
+				Key:              model.TaskRunResultKey(ctx, reqKey),
+				TaskResultCommon: trc,
+				BotID:            "bot1",
+				DeadAfter:        datastore.NewUnindexedOptional(now.Add(time.Hour)),
+			}
+			assert.NoErr(t, datastore.Put(ctx, tr, trs, trr))
+			return entities{
+				tr:  tr,
+				trs: trs,
+				trr: trr,
+			}
+		}
+
+		t.Run("task_missing", func(t *ftt.Test) {
+			op := &CompleteOp{
+				RequestKey: reqKey,
+			}
+			_, err := op.CompleteTxn(ctx)
+			assert.That(t, err, should.ErrLike(`task "65aba3a3e6b99201" not found`))
+			assert.That(t, err, grpccode.ShouldBe(codes.NotFound))
+		})
+		t.Run("task_get_update_from_wrong_bot", func(t *ftt.Test) {
+			createTaskEntities(apipb.TaskState_RUNNING)
+			op := &CompleteOp{
+				RequestKey: reqKey,
+				BotID:      "bot2",
+			}
+			_, err := op.CompleteTxn(ctx)
+			assert.That(t, err, should.ErrLike(`task "65aba3a3e6b99201" is not running by bot "bot2"`))
+			assert.That(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+		})
+		t.Run("task_already_complete", func(t *ftt.Test) {
+			t.Run("retry_on_normal_completion", func(t *ftt.Test) {
+				ents := createTaskEntities(apipb.TaskState_COMPLETED)
+				var exitcode int64 = 1
+				var duration float64 = 3600
+				ents.trs.ExitCode.Set(exitcode)
+				ents.trs.DurationSecs.Set(duration)
+				assert.NoErr(t, datastore.Put(ctx, ents.trs))
+				op := &CompleteOp{
+					RequestKey: reqKey,
+					BotID:      "bot1",
+					ExitCode:   &exitcode,
+					Duration:   &duration,
+				}
+				outcome, err := op.CompleteTxn(ctx)
+				assert.NoErr(t, err)
+				assert.That(t, outcome.Updated, should.BeFalse)
+			})
+			t.Run("retry_on_abnormal_completion", func(t *ftt.Test) {
+				ents := createTaskEntities(apipb.TaskState_TIMED_OUT)
+				var exitcode int64 = -1
+				var duration float64 = 3600
+				ents.trs.ExitCode.Set(exitcode)
+				ents.trs.DurationSecs.Set(duration)
+				assert.NoErr(t, datastore.Put(ctx, ents.trs))
+				op := &CompleteOp{
+					RequestKey:  reqKey,
+					BotID:       "bot1",
+					HardTimeout: true,
+				}
+				outcome, err := op.CompleteTxn(ctx)
+				assert.NoErr(t, err)
+				assert.That(t, outcome.Updated, should.BeFalse)
+			})
+			t.Run("different_exit_code", func(t *ftt.Test) {
+				ents := createTaskEntities(apipb.TaskState_COMPLETED)
+				var exitcode int64 = 1
+				var duration float64 = 3600
+				var anotherExitCode int64 = -1
+				ents.trs.ExitCode.Set(exitcode)
+				ents.trs.DurationSecs.Set(duration)
+				assert.NoErr(t, datastore.Put(ctx, ents.trs))
+				op := &CompleteOp{
+					RequestKey: reqKey,
+					BotID:      "bot1",
+					ExitCode:   &anotherExitCode,
+					Duration:   &duration,
+				}
+				_, err := op.CompleteTxn(ctx)
+				assert.That(t, err, should.ErrLike(`task "65aba3a3e6b99201" is already completed`))
+				assert.That(t, err, grpccode.ShouldBe(codes.FailedPrecondition))
+			})
+
+			t.Run("different_end_state", func(t *ftt.Test) {
+				ents := createTaskEntities(apipb.TaskState_COMPLETED)
+				var exitcode int64 = 1
+				var duration float64 = 3600
+				ents.trs.ExitCode.Set(exitcode)
+				ents.trs.DurationSecs.Set(duration)
+				assert.NoErr(t, datastore.Put(ctx, ents.trs))
+				op := &CompleteOp{
+					RequestKey:  reqKey,
+					BotID:       "bot1",
+					HardTimeout: true,
+				}
+				_, err := op.CompleteTxn(ctx)
+				assert.That(t, err, should.ErrLike(`task "65aba3a3e6b99201" is already completed`))
+				assert.That(t, err, grpccode.ShouldBe(codes.FailedPrecondition))
+			})
+		})
+
+		lcTasks := MockTQTasks()
+		inv := &rdbpb.Invocation{
+			Name: "invocations/task-example.appspot.com-65aba3a3e6b99201",
+		}
+		mcf := resultdb.NewMockRecorderClientFactory(nil, inv, nil, "token")
+		run := func(op *CompleteOp) (*CompleteTxnOutcome, error) {
+			op.ServerVersion = "cur-version"
+			op.LifecycleTasks = lcTasks
+			op.ResultDBClientFactory = mcf
+			var outcome *CompleteTxnOutcome
+			err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+				var err error
+				outcome, err = op.CompleteTxn(ctx)
+				return err
+			}, nil)
+			return outcome, err
+		}
+
+		t.Run("OK-complete", func(t *ftt.Test) {
+			createTaskEntities(apipb.TaskState_RUNNING)
+			var exitcode int64 = 1
+			var duration float64 = 3600
+			perfStats := &model.PerformanceStats{
+				BotOverheadSecs: 100,
+				CacheTrim: model.OperationStats{
+					DurationSecs: 10,
+				},
+				PackageInstallation: model.OperationStats{
+					DurationSecs: 20,
+				},
+				NamedCachesInstall: model.OperationStats{
+					DurationSecs: 30,
+				},
+				NamedCachesUninstall: model.OperationStats{
+					DurationSecs: 40,
+				},
+				Cleanup: model.OperationStats{
+					DurationSecs: 50,
+				},
+			}
+			casOutput := model.CASReference{
+				CASInstance: "instance",
+				Digest: model.CASDigest{
+					Hash:      "hash",
+					SizeBytes: 3,
+				},
+			}
+			cipdPins := model.CIPDInput{
+				ClientPackage: model.CIPDPackage{
+					PackageName: "name",
+					Version:     "version",
+				},
+				Packages: []model.CIPDPackage{{
+					PackageName: "name",
+					Version:     "version",
+					Path:        "path",
+				}},
+			}
+			op := &CompleteOp{
+				RequestKey:       reqKey,
+				BotID:            "bot1",
+				ExitCode:         &exitcode,
+				Duration:         &duration,
+				PerformanceStats: perfStats,
+				CostUSD:          0.35,
+				CASOutputRoot:    casOutput,
+				CIPDPins:         cipdPins,
+			}
+			outcome, err := run(op)
+			assert.NoErr(t, err)
+			assert.That(t, outcome.Updated, should.BeTrue)
+			assert.That(t, outcome.TaskState, should.Equal(apipb.TaskState_COMPLETED))
+
+			trs := outcome.trs
+			assert.That(t, trs.ExitCode.Get(), should.Equal(exitcode))
+			assert.That(t, trs.DurationSecs.Get(), should.Equal(duration))
+			assert.That(t, trs.State, should.Equal(apipb.TaskState_COMPLETED))
+			assert.That(t, trs.Failure, should.BeTrue)
+			assert.That(t, trs.Modified, should.Match(now))
+			assert.That(t, trs.Completed.Get(), should.Match(now))
+			assert.That(t, trs.CASOutputRoot, should.Match(casOutput))
+			assert.That(t, trs.CIPDPins, should.Match(cipdPins))
+			assert.That(t, trs.CostUSD, should.Equal(0.35))
+			assert.That(t, trs.ServerVersions, should.Match(
+				[]string{"cur-version", "v1", "v2"}))
+
+			trr := &model.TaskRunResult{
+				Key: model.TaskRunResultKey(ctx, reqKey),
+			}
+			savedPerfStats := &model.PerformanceStats{
+				Key: model.PerformanceStatsKey(ctx, op.RequestKey),
+			}
+			assert.NoErr(t, datastore.Get(ctx, trr, savedPerfStats))
+
+			assert.That(t, trr.ServerVersions, should.Match(
+				[]string{"cur-version", "v1"}))
+			assert.That(t, trr.DeadAfter.IsSet(), should.BeFalse)
+
+			saved, err := savedPerfStats.ToProto()
+			assert.NoErr(t, err)
+			expected, err := perfStats.ToProto()
+			assert.NoErr(t, err)
+			assert.That(t, saved, should.Match(expected))
+
+			assert.Loosely(t, lcTasks.PopTask("cancel-children-tasks-go"), should.Equal(runID))
+			assert.Loosely(t, lcTasks.PopTask("pubsub-go"), should.Equal(taskID))
+		})
+
+		t.Run("OK-complete-build-task", func(t *ftt.Test) {
+			ents := createTaskEntities(apipb.TaskState_RUNNING)
+			ents.tr.HasBuildTask = true
+			bt := &model.BuildTask{
+				Key:              model.BuildTaskKey(ctx, reqKey),
+				LatestTaskStatus: apipb.TaskState_RUNNING,
+			}
+			assert.NoErr(t, datastore.Put(ctx, ents.tr, bt))
+
+			var exitcode int64 = 0
+			var duration float64 = 3600
+
+			op := &CompleteOp{
+				RequestKey: reqKey,
+				BotID:      "bot1",
+				ExitCode:   &exitcode,
+				Duration:   &duration,
+			}
+			outcome, err := run(op)
+			assert.NoErr(t, err)
+			assert.That(t, outcome.Updated, should.BeTrue)
+			assert.That(t, outcome.TaskState, should.Equal(apipb.TaskState_COMPLETED))
+
+			trs := outcome.trs
+			assert.That(t, trs.ExitCode.Get(), should.Equal(exitcode))
+			assert.That(t, trs.DurationSecs.Get(), should.Equal(duration))
+			assert.That(t, trs.State, should.Equal(apipb.TaskState_COMPLETED))
+			assert.That(t, trs.Failure, should.BeFalse)
+			assert.That(t, trs.Modified, should.Match(now))
+			assert.That(t, trs.Completed.Get(), should.Match(now))
+
+			assert.Loosely(t, lcTasks.PopTask("cancel-children-tasks-go"), should.Equal(runID))
+			assert.Loosely(t, lcTasks.PopTask("pubsub-go"), should.Equal(taskID))
+			assert.Loosely(t, lcTasks.PopTask("buildbucket-notify-go"), should.Equal(taskID))
+
+			assert.NoErr(t, datastore.Get(ctx, bt))
+			assert.That(t, bt.LatestTaskStatus, should.Equal(apipb.TaskState_COMPLETED))
+		})
+
+		t.Run("OK-timeout", func(t *ftt.Test) {
+			ents := createTaskEntities(apipb.TaskState_RUNNING)
+
+			op := &CompleteOp{
+				RequestKey:  reqKey,
+				BotID:       "bot1",
+				HardTimeout: true,
+			}
+			outcome, err := run(op)
+			assert.NoErr(t, err)
+			assert.That(t, outcome.Updated, should.BeTrue)
+			assert.That(t, outcome.TaskState, should.Equal(apipb.TaskState_TIMED_OUT))
+
+			trs := outcome.trs
+			assert.That(t, trs.ExitCode.Get(), should.Equal(int64(-1)))
+			assert.That(t, trs.DurationSecs.Get(), should.Equal(now.Sub(ents.trr.Started.Get()).Seconds()))
+			assert.That(t, trs.State, should.Equal(apipb.TaskState_TIMED_OUT))
+			assert.That(t, trs.Failure, should.BeTrue)
+		})
+
+		t.Run("OK-killing", func(t *ftt.Test) {
+			t.Run("Canceled", func(t *ftt.Test) {
+				ents := createTaskEntities(apipb.TaskState_RUNNING)
+				ents.trr.Killing = true
+				assert.NoErr(t, datastore.Put(ctx, ents.trr))
+				op := &CompleteOp{
+					RequestKey: reqKey,
+					BotID:      "bot1",
+					Canceled:   true,
+				}
+				outcome, err := run(op)
+				assert.NoErr(t, err)
+				assert.That(t, outcome.Updated, should.BeTrue)
+				assert.That(t, outcome.TaskState, should.Equal(apipb.TaskState_CANCELED))
+
+				trs := outcome.trs
+				assert.That(t, trs.ExitCode.IsSet(), should.BeFalse)
+				assert.That(t, trs.DurationSecs.IsSet(), should.BeFalse)
+				assert.That(t, trs.State, should.Equal(apipb.TaskState_CANCELED))
+
+				trr := ents.trr
+				assert.NoErr(t, datastore.Get(ctx, trr))
+				assert.That(t, trr.Killing, should.BeFalse)
+
+			})
+
+			t.Run("killed", func(t *ftt.Test) {
+				ents := createTaskEntities(apipb.TaskState_RUNNING)
+				ents.trr.Killing = true
+				assert.NoErr(t, datastore.Put(ctx, ents.trr))
+				var exitcode int64 = -9
+				var duration float64 = 3600
+				op := &CompleteOp{
+					RequestKey: reqKey,
+					BotID:      "bot1",
+					ExitCode:   &exitcode,
+					Duration:   &duration,
+				}
+				outcome, err := run(op)
+				assert.NoErr(t, err)
+				assert.That(t, outcome.Updated, should.BeTrue)
+				assert.That(t, outcome.TaskState, should.Equal(apipb.TaskState_KILLED))
+
+				trs := outcome.trs
+				assert.That(t, trs.ExitCode.Get(), should.Equal(exitcode))
+				assert.That(t, trs.DurationSecs.Get(), should.Equal(duration))
+				assert.That(t, trs.State, should.Equal(apipb.TaskState_KILLED))
+				assert.That(t, trs.Failure, should.BeTrue)
+
+				trr := ents.trr
+				assert.NoErr(t, datastore.Get(ctx, trr))
+				assert.That(t, trr.Killing, should.BeFalse)
+			})
+
+			t.Run("timedout_during_cancellation", func(t *ftt.Test) {
+				ents := createTaskEntities(apipb.TaskState_RUNNING)
+				ents.trr.Killing = true
+				assert.NoErr(t, datastore.Put(ctx, ents.trr))
+				op := &CompleteOp{
+					RequestKey: reqKey,
+					BotID:      "bot1",
+					IOTimeout:  true,
+				}
+				outcome, err := run(op)
+				assert.NoErr(t, err)
+				assert.That(t, outcome.Updated, should.BeTrue)
+				assert.That(t, outcome.TaskState, should.Equal(apipb.TaskState_TIMED_OUT))
+
+				trs := outcome.trs
+				assert.That(t, trs.ExitCode.Get(), should.Equal(int64(-1)))
+				assert.That(t, trs.DurationSecs.Get(), should.Equal(now.Sub(ents.trr.Started.Get()).Seconds()))
+				assert.That(t, trs.State, should.Equal(apipb.TaskState_TIMED_OUT))
+				assert.That(t, trs.Failure, should.BeTrue)
+
+				trr := ents.trr
+				assert.NoErr(t, datastore.Get(ctx, trr))
+				assert.That(t, trr.Killing, should.BeFalse)
+			})
+		})
+
+	})
+}
