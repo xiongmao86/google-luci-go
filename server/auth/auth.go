@@ -40,27 +40,27 @@ var (
 
 	// ErrNotConfigured is returned by Authenticate and other functions if the
 	// context wasn't previously initialized via 'Initialize'.
-	ErrNotConfigured = errors.New("auth: the library is not properly configured", grpcutil.InternalTag)
+	ErrNotConfigured = grpcutil.InternalTag.Apply(errors.New("auth: the library is not properly configured"))
 
 	// ErrBadClientID is returned by Authenticate if caller is using an OAuth2
 	// client ID not in the list of allowed IDs. More info is in the log.
-	ErrBadClientID = errors.New("auth: OAuth client_id is not in the allowlist", grpcutil.PermissionDeniedTag)
+	ErrBadClientID = grpcutil.PermissionDeniedTag.Apply(errors.New("auth: OAuth client_id is not in the allowlist"))
 
 	// ErrBadAudience is returned by Authenticate if token's audience is unknown.
-	ErrBadAudience = errors.New("auth: bad token audience", grpcutil.PermissionDeniedTag)
+	ErrBadAudience = grpcutil.PermissionDeniedTag.Apply(errors.New("auth: bad token audience"))
 
 	// ErrBadRemoteAddr is returned by Authenticate if request's remote_addr can't
 	// be parsed.
-	ErrBadRemoteAddr = errors.New("auth: bad remote addr", grpcutil.InternalTag)
+	ErrBadRemoteAddr = grpcutil.InternalTag.Apply(errors.New("auth: bad remote addr"))
 
 	// ErrForbiddenIP is returned when an account is restricted by an IP allowlist
 	// and request's remote_addr is not in it.
-	ErrForbiddenIP = errors.New("auth: IP is not in the allowlist", grpcutil.PermissionDeniedTag)
+	ErrForbiddenIP = grpcutil.PermissionDeniedTag.Apply(errors.New("auth: IP is not in the allowlist"))
 
 	// ErrProjectHeaderForbidden is returned by Authenticate if an unknown caller
 	// tries to use X-Luci-Project header. Only a preapproved set of callers are
 	// allowed to use this header, see InternalServicesGroup.
-	ErrProjectHeaderForbidden = errors.New("auth: the caller is not allowed to use X-Luci-Project", grpcutil.PermissionDeniedTag)
+	ErrProjectHeaderForbidden = grpcutil.PermissionDeniedTag.Apply(errors.New("auth: the caller is not allowed to use X-Luci-Project"))
 
 	// Other errors.
 

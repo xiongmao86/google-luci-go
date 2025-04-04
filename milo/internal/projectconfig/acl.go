@@ -16,6 +16,7 @@ package projectconfig
 
 import (
 	"context"
+	"slices"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -41,7 +42,7 @@ func IsAllowed(c context.Context, project string) (bool, error) {
 		return false, nil
 	case err != nil:
 		logging.Errorf(c, "datastore error when fetching project %q: %s", project, err)
-		return false, errors.New("internal server error", grpcutil.InternalTag)
+		return false, grpcutil.InternalTag.Apply(errors.New("internal server error"))
 	default:
 		return CheckACL(c, project, proj.ACL)
 	}
@@ -57,18 +58,16 @@ func CheckACL(c context.Context, project string, acl ACL) (bool, error) {
 	switch yes, err := auth.HasPermission(c, permProjectsGet, realm, nil); {
 	case err != nil:
 		logging.Errorf(c, "error when checking realms ACL: %s", err)
-		return false, errors.New("internal server error", grpcutil.InternalTag)
+		return false, grpcutil.InternalTag.Apply(errors.New("internal server error"))
 	case yes:
 		return true, nil
 	}
 
 	// Try to find a direct hit first, it is cheaper.
 	caller := auth.CurrentIdentity(c)
-	for _, ident := range acl.Identities {
-		if caller == ident {
-			logging.Infof(c, "Fallback on legacy ACLs for project %s", project)
-			return true, nil
-		}
+	if slices.Contains(acl.Identities, caller) {
+		logging.Infof(c, "Fallback on legacy ACLs for project %s", project)
+		return true, nil
 	}
 
 	// More expensive groups check comes second. Note that admins implicitly have
@@ -77,7 +76,7 @@ func CheckACL(c context.Context, project string, acl ACL) (bool, error) {
 	yes, err := auth.IsMember(c, append(acl.Groups, "administrators")...)
 	if err != nil {
 		logging.Errorf(c, "error when checking group ACL: %s", err)
-		return false, errors.New("internal server error", grpcutil.InternalTag)
+		return false, grpcutil.InternalTag.Apply(errors.New("internal server error"))
 	}
 	if yes {
 		logging.Infof(c, "Fallback on legacy ACLs for project %s", project)

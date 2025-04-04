@@ -87,11 +87,11 @@ func (e *Instance) FromProto(ctx context.Context, p *api.Instance) *Instance {
 func (e *Instance) CheckReady() error {
 	switch {
 	case len(e.ProcessorsFailure) != 0:
-		return errors.Reason("some processors failed to process this instance: %s",
-			strings.Join(e.ProcessorsFailure, ", ")).Tag(grpcutil.AbortedTag).Err()
+		return grpcutil.AbortedTag.Apply(errors.Fmt(
+			"some processors failed to process this instance: %s", strings.Join(e.ProcessorsFailure, ", ")))
 	case len(e.ProcessorsPending) != 0:
-		return errors.Reason("the instance is not ready yet, pending processors: %s",
-			strings.Join(e.ProcessorsPending, ", ")).Tag(grpcutil.FailedPreconditionTag).Err()
+		return grpcutil.FailedPreconditionTag.Apply(errors.Fmt(
+			"the instance is not ready yet, pending processors: %s", strings.Join(e.ProcessorsPending, ", ")))
 	default:
 		return nil
 	}

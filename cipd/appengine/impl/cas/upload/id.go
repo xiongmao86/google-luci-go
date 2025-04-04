@@ -43,8 +43,7 @@ func NewOpID(ctx context.Context) (int64, error) {
 		datastore.NewKey(ctx, "cas.UploadOperation", "", 0, nil),
 	}
 	if err := datastore.AllocateIDs(ctx, keys); err != nil {
-		return 0, errors.Annotate(err, "failed to generate upload operation ID").
-			Tag(transient.Tag).Err()
+		return 0, transient.Tag.Apply(errors.Fmt("failed to generate upload operation ID: %w", err))
 	}
 	return keys[0].IntID(), nil
 }

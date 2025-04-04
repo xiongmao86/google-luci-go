@@ -181,7 +181,7 @@ func TestLongOps(t *testing.T) {
 				manager.testDoLongOperationWithDeadline = func(ctx context.Context, _ *longops.Base) (*eventpb.LongOpCompleted, error) {
 					called++
 					if called == 1 {
-						return nil, errors.New("troops", transient.Tag)
+						return nil, transient.Tag.Apply(errors.New("troops"))
 					}
 					return &eventpb.LongOpCompleted{Status: eventpb.LongOpCompleted_SUCCEEDED}, nil
 				}

@@ -311,8 +311,8 @@ func fetchTags(ctx context.Context, tagEnts []*Tag, expectedTag func(idx int) *a
 			ent.Tag = kv // so the caller knows what tag this is
 			miss = append(miss, ent)
 		default: // ent.Tag != kv
-			return nil, nil, errors.Reason("tag %q collides with tag %q, refusing to touch it", kv, ent.Tag).
-				Tag(grpcutil.InternalTag).Err()
+			return nil, nil, grpcutil.InternalTag.Apply(
+				errors.Fmt("tag %q collides with tag %q, refusing to touch it", kv, ent.Tag))
 		}
 	}
 

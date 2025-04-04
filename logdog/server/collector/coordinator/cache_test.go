@@ -256,7 +256,7 @@ func TestStreamStateCache(t *testing.T) {
 			t.Run(`RegisterStream`, func(t *ftt.Test) {
 				t.Run(`A transient registration error will result in a RegisterStream error.`, func(t *ftt.Test) {
 					tcc.errC = make(chan error, 1)
-					tcc.errC <- errors.New("test error", transient.Tag)
+					tcc.errC <- transient.Tag.Apply(errors.New("test error"))
 
 					_, err := ssc.RegisterStream(c, &st, nil)
 					assert.Loosely(t, err, should.NotBeNil)
@@ -298,7 +298,7 @@ func TestStreamStateCache(t *testing.T) {
 
 				t.Run(`The termination endpoint returns a transient error, it will propagate.`, func(t *ftt.Test) {
 					tcc.errC = make(chan error, 1)
-					tcc.errC <- errors.New("test error", transient.Tag)
+					tcc.errC <- transient.Tag.Apply(errors.New("test error"))
 
 					err := ssc.TerminateStream(c, &tr)
 					assert.Loosely(t, transient.Tag.In(err), should.BeTrue)

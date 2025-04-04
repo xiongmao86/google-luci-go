@@ -551,9 +551,9 @@ func buildProjectACLMiddleware(optional bool) router.Middleware {
 			next(c)
 		default:
 			if auth.CurrentIdentity(c.Request.Context()) == identity.AnonymousIdentity {
-				ErrorHandler(c, errors.New("not logged in", grpcutil.UnauthenticatedTag))
+				ErrorHandler(c, grpcutil.UnauthenticatedTag.Apply(errors.New("not logged in")))
 			} else {
-				ErrorHandler(c, errors.New("no access to project", grpcutil.PermissionDeniedTag))
+				ErrorHandler(c, grpcutil.PermissionDeniedTag.Apply(errors.New("no access to project")))
 			}
 		}
 	}

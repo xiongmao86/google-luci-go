@@ -73,7 +73,7 @@ func testCollectorImpl(t *testing.T, caching bool) {
 		})
 
 		t.Run(`Will return a transient error if a transient error happened while registering.`, func(t *ftt.Test) {
-			tcc.registerCallback = func(cc.LogStreamState) error { return errors.New("test error", transient.Tag) }
+			tcc.registerCallback = func(cc.LogStreamState) error { return transient.Tag.Apply(errors.New("test error")) }
 
 			bb.addFullStream("foo/+/bar", 128)
 			err := coll.Process(c, bb.bundle())
@@ -110,7 +110,7 @@ func testCollectorImpl(t *testing.T, caching bool) {
 		})
 
 		t.Run(`Will return a transient error if a transient error happened while terminating.`, func(t *ftt.Test) {
-			tcc.terminateCallback = func(cc.TerminateRequest) error { return errors.New("test error", transient.Tag) }
+			tcc.terminateCallback = func(cc.TerminateRequest) error { return transient.Tag.Apply(errors.New("test error")) }
 
 			// Register independently from terminate so we don't bundle RPC.
 			bb.addStreamEntries("foo/+/bar", -1, 0, 1, 2, 3, 4)
@@ -142,7 +142,7 @@ func testCollectorImpl(t *testing.T, caching bool) {
 			count := int32(0)
 			st.err = func() error {
 				if atomic.AddInt32(&count, 1) == 1 {
-					return errors.New("test error", transient.Tag)
+					return transient.Tag.Apply(errors.New("test error"))
 				}
 				return nil
 			}

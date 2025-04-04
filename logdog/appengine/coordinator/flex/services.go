@@ -113,11 +113,11 @@ func (gsvc *GlobalServices) StorageForStream(ctx context.Context, lst *coordinat
 	// have no archive or index URLs.
 	if lst.ArchiveStreamURL == "" {
 		logging.Warningf(ctx, "Log has no archive URL")
-		return nil, errors.New("log has no archive URL", grpcutil.NotFoundTag)
+		return nil, grpcutil.NotFoundTag.Apply(errors.New("log has no archive URL"))
 	}
 	if lst.ArchiveIndexURL == "" {
 		logging.Warningf(ctx, "Log has no index URL")
-		return nil, errors.New("log has no index URL", grpcutil.NotFoundTag)
+		return nil, grpcutil.NotFoundTag.Apply(errors.New("log has no index URL"))
 	}
 
 	gsClient, err := gsvc.gsClientFactory(ctx, project)

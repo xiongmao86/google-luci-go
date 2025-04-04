@@ -529,9 +529,9 @@ func (c *commandRun) cmdCreate(ctx context.Context) error {
 		case err == iterator.Done:
 			logging.Infof(ctx, "The secret already exists and has no versions, proceeding...")
 		case err == nil:
-			return errors.New(
-				"This secret already exists and has versions. "+
-					"If you want to rotate it use rotation-begin and rotation-end subcommands.", userError)
+			return userError.Apply(errors.New(
+				"This secret already exists and has versions. " +
+					"If you want to rotate it use rotation-begin and rotation-end subcommands."))
 		default:
 			return errors.Annotate(err, "failed to check if the secret has any versions").Err()
 		}
@@ -636,7 +636,7 @@ func (c *commandRun) cmdRotationBegin(ctx context.Context) error {
 	existingType := secret.Labels[secretTypeLabel]
 	if existingType == "" {
 		if c.secretGen.name == "" {
-			return errors.New("This secret is not annotated with a type, pass -secret-type explicitly.", userError)
+			return userError.Apply(errors.New("This secret is not annotated with a type, pass -secret-type explicitly."))
 		}
 		existingType = c.secretGen.name
 	}
@@ -684,7 +684,7 @@ func (c *commandRun) cmdRotationBegin(ctx context.Context) error {
 	// Abort if already rotating.
 	if next := secret.VersionAliases["next"]; next != 0 && next != current {
 		c.printAliasMap(ctx, "Current aliases", secret, false)
-		return errors.New("Looks like a rotation is already in progress.", userError)
+		return userError.Apply(errors.New("Looks like a rotation is already in progress."))
 	}
 
 	c.printAliasMap(ctx, "Aliases prior to the starting rotation", secret, true)
@@ -724,7 +724,7 @@ func (c *commandRun) cmdRotationEnd(ctx context.Context) error {
 	current := secret.VersionAliases["current"]
 	next := secret.VersionAliases["next"]
 	if current == 0 || next == 0 || current == next {
-		return errors.New("There's no rotation in progress.", userError)
+		return userError.Apply(errors.New("There's no rotation in progress."))
 	}
 
 	if secret.VersionAliases == nil {

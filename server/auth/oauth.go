@@ -43,11 +43,11 @@ import (
 var (
 	// ErrBadOAuthToken is returned by GoogleOAuth2Method if the access token it
 	// checks either totally invalid, expired or has a wrong list of scopes.
-	ErrBadOAuthToken = errors.New("oauth: bad access token", grpcutil.UnauthenticatedTag)
+	ErrBadOAuthToken = grpcutil.UnauthenticatedTag.Apply(errors.New("oauth: bad access token"))
 
 	// ErrBadAuthorizationHeader is returned by GoogleOAuth2Method if it doesn't
 	// recognize the format of Authorization header.
-	ErrBadAuthorizationHeader = errors.New("oauth: bad Authorization header", grpcutil.UnauthenticatedTag)
+	ErrBadAuthorizationHeader = grpcutil.UnauthenticatedTag.Apply(errors.New("oauth: bad Authorization header"))
 )
 
 // tokenValidationOutcome is returned by validateAccessToken and cached in

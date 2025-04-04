@@ -647,7 +647,7 @@ func TestProcessPubSubPush(t *testing.T) {
 				assert.Loosely(t, msg.Data, should.Equal("blah"))
 				calls++
 				if calls == 1 {
-					return errors.New("should be retried", tq.Retry)
+					return tq.Retry.Apply(errors.New("should be retried"))
 				}
 				return nil
 			}

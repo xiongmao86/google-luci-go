@@ -187,7 +187,7 @@ func initInstallationSite(rootDir, defaultServiceURL string, force bool) (*insta
 	if existing != "" {
 		msg := fmt.Sprintf("directory %s is already inside a site root (%s)", rootDir, existing)
 		if !force {
-			return nil, errors.New(msg, cipderr.BadArgument)
+			return nil, cipderr.BadArgument.Apply(errors.New(msg))
 		}
 		fmt.Fprintf(os.Stderr, "Warning: %s.\n", msg)
 	}
@@ -200,7 +200,7 @@ func initInstallationSite(rootDir, defaultServiceURL string, force bool) (*insta
 	if len(entries) != 0 {
 		msg := fmt.Sprintf("directory %s is not empty", rootDir)
 		if !force {
-			return nil, errors.New(msg, cipderr.BadArgument)
+			return nil, cipderr.BadArgument.Apply(errors.New(msg))
 		}
 		fmt.Fprintf(os.Stderr, "Warning: %s.\n", msg)
 	}
@@ -222,7 +222,7 @@ func initInstallationSite(rootDir, defaultServiceURL string, force bool) (*insta
 // Can be called only once. Use it directly via site.client.
 func (site *installationSite) initClient(ctx context.Context, authFlags authcli.Flags) (err error) {
 	if site.client != nil {
-		return errors.New("client is already initialized", cipderr.BadArgument)
+		return cipderr.BadArgument.Apply(errors.New("client is already initialized"))
 	}
 	clientOpts := clientOptions{
 		authFlags:  authFlags,
@@ -283,7 +283,7 @@ func (site *installationSite) installedPackages(ctx context.Context) (map[string
 // installPackage installs (or updates) a package.
 func (site *installationSite) installPackage(ctx context.Context, pkgName, version string, paranoid cipd.ParanoidMode) (*pinInfo, error) {
 	if site.client == nil {
-		return nil, errors.New("client is not initialized", cipderr.BadArgument)
+		return nil, cipderr.BadArgument.Apply(errors.New("client is not initialized"))
 	}
 
 	// Figure out what exactly (what instance ID) to install.

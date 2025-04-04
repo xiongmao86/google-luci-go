@@ -39,7 +39,7 @@ import (
 )
 
 // errInvocationIDConflict is returned by generateInvocationID.
-var errInvocationIDConflict = errors.New("could not find available invocationID", transient.Tag)
+var errInvocationIDConflict = transient.Tag.Apply(errors.New("could not find available invocationID"))
 
 const (
 	// debugLogSizeLimit is how many bytes the invocation debug log can be before

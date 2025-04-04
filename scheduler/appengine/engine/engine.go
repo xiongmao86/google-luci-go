@@ -1227,7 +1227,7 @@ const (
 var (
 	// errRetryingLaunch is returned by launchTask if the task failed to start and
 	// the launch attempt should be tried again.
-	errRetryingLaunch = errors.New("task failed to start, retrying", transient.Tag)
+	errRetryingLaunch = transient.Tag.Apply(errors.New("task failed to start, retrying"))
 )
 
 // withController fetches the invocation, instantiates the task controller,

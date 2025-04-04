@@ -834,7 +834,7 @@ func (p *fakeTokenProvider) RefreshToken(ctx context.Context, prev, base *intern
 	p.baseTokenInRefresh = base
 	if p.transientRefreshErrors != 0 {
 		p.transientRefreshErrors--
-		return nil, errors.New("transient error", transient.Tag)
+		return nil, transient.Tag.Apply(errors.New("transient error"))
 	}
 	if p.revokedCreds {
 		return nil, internal.ErrBadCredentials

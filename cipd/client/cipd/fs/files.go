@@ -168,7 +168,7 @@ func (f *fileSystemFile) SymlinkTarget() (string, error) {
 	if f.symlinkTarget != "" {
 		return f.symlinkTarget, nil
 	}
-	return "", errors.Reason("%q: not a symlink", f.Name()).Tag(cipderr.IO).Err()
+	return "", cipderr.IO.Apply(errors.Fmt("%q: not a symlink", f.Name()))
 }
 
 func (f *fileSystemFile) Open() (io.ReadCloser, error) {

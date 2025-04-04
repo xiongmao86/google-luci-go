@@ -78,9 +78,8 @@ func (v VersionsFile) AddVersion(pkg, ver, iid string) error {
 
 	if common.ValidateInstanceID(ver, common.AnyHash) == nil {
 		if ver != iid {
-			return errors.Reason(
-				"version given as instance ID (%q) should resolve into that ID, not into %q",
-				ver, iid).Tag(cipderr.BadArgument).Err()
+			return cipderr.BadArgument.Apply(errors.Fmt(
+				"version given as instance ID (%q) should resolve into that ID, not into %q", ver, iid))
 		}
 		return nil
 	}
@@ -100,11 +99,10 @@ func (v VersionsFile) ResolveVersion(pkg, ver string) (common.Pin, error) {
 	if iid, ok := v[unresolvedVer{pkg, ver}]; ok {
 		return common.Pin{PackageName: pkg, InstanceID: iid}, nil
 	}
-	return common.Pin{}, errors.Reason("not in the versions file").
-		Tag(cipderr.InvalidVersion.WithDetails(cipderr.Details{
-			Package: pkg,
-			Version: ver,
-		})).Err()
+	return common.Pin{}, cipderr.InvalidVersion.WithDetails(cipderr.Details{
+		Package: pkg,
+		Version: ver,
+	}).Apply(errors.New("not in the versions file"))
 }
 
 // Equal returns true if version files have same entries.

@@ -219,7 +219,7 @@ func TestAuthServer(t *testing.T) {
 		})
 
 		t.Run("Transient error", func(t *ftt.Test) {
-			mockAuthError(errors.New("boom", transient.Tag))
+			mockAuthError(transient.Tag.Apply(errors.New("boom")))
 			_, err := call()
 			assert.Loosely(t, err, grpccode.ShouldBe(codes.Internal))
 			assert.Loosely(t, err, should.ErrLike("boom"))

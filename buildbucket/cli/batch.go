@@ -148,7 +148,7 @@ func sendBatchReq(ctx context.Context, req *pb.BatchRequest, buildsClient pb.Bui
 			req = &pb.BatchRequest{
 				Requests: toRetry,
 			}
-			return errors.Reason("%d/%d batch subrequests failed", len(toRetry), len(res.Responses)).Tag(transient.Tag).Err()
+			return transient.Tag.Apply(errors.Fmt("%d/%d batch subrequests failed", len(toRetry), len(res.Responses)))
 		}
 		return nil
 	}, func(err error, d time.Duration) {

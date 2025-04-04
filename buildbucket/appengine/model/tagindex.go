@@ -111,7 +111,7 @@ func SearchTagIndex(ctx context.Context, key, val string) ([]*TagIndexEntry, err
 	var ents []*TagIndexEntry
 	for _, s := range shds {
 		if s.Incomplete {
-			return nil, errors.Reason("tag index incomplete for %q", fmt.Sprintf("%s:%s", key, val)).Tag(TagIndexIncomplete).Err()
+			return nil, TagIndexIncomplete.Apply(errors.Fmt("tag index incomplete for %q", fmt.Sprintf("%s:%s", key, val)))
 		}
 		for i := range s.Entries {
 			// check in case the tagIndexEntry is corrupted.

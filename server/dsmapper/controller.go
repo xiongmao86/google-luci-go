@@ -326,7 +326,10 @@ func (ctl *Controller) AbortJob(ctx context.Context, id JobID) (job *Job, err er
 			job.State = dsmapperpb.State_ABORTING
 		}
 		job.Updated = clock.Now(ctx).UTC()
-		return errors.Annotate(datastore.Put(ctx, job), "failed to store Job entity").Tag(transient.Tag).Err()
+		if err := datastore.Put(ctx, job); err != nil {
+			return transient.Tag.Apply(errors.Fmt("failed to store Job entity: %w", err))
+		}
+		return nil
 	})
 	if err != nil {
 		job = nil // don't return bogus data in case txn failed to land
@@ -443,9 +446,8 @@ func (ctl *Controller) splitAndLaunchHandler(ctx context.Context, payload proto.
 		job.State = dsmapperpb.State_RUNNING
 		job.Updated = now
 		if err := datastore.Put(ctx, job, &shardsEnt); err != nil {
-			return errors.Annotate(err,
-				"when storing Job %d and ShardList with %d shards", job.ID, len(shards),
-			).Tag(transient.Tag).Err()
+			return transient.Tag.Apply(errors.Fmt(
+				"when storing Job %d and ShardList with %d shards: %w", job.ID, len(shards), err))
 		}
 
 		return ctl.tq().AddTask(ctx, &tq.Task{

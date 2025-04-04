@@ -82,19 +82,6 @@ func TestErrTag(t *testing.T) {
 			assert.That(t, btag.ValueOrDefault(err), should.BeTrue)
 		})
 
-		t.Run(`apply with luci errors library Annotate`, func(t *testing.T) {
-			stag2 := stag.WithDefault("newDefault")
-
-			err := luci_errors.Annotate(errors.New("bare"), "extra").Tag(stag2).Err()
-			assert.That(t, stag.ValueOrDefault(err), should.Equal("newDefault"))
-		})
-
-		t.Run(`apply with luci errors library Reason`, func(t *testing.T) {
-			err := luci_errors.Reason("bare").Tag(btag).Err()
-			assert.That(t, btag.In(err), should.BeTrue)
-			assert.That(t, btag.ValueOrDefault(err), should.BeTrue)
-		})
-
 		t.Run(`can find through other wrapper`, func(t *testing.T) {
 			err := luci_errors.Annotate(stag.ApplyValue(errors.New("bare"), "someval"), "extra").Err()
 			assert.That(t, err.Error(), should.Equal("extra: bare"))

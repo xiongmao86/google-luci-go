@@ -416,17 +416,17 @@ func TestPushHandler(t *testing.T) {
 		})
 
 		t.Run("Handler fatal error", func(t *ftt.Test) {
-			handlerErr = errors.New("boo", Fatal)
+			handlerErr = Fatal.Apply(errors.New("boo"))
 			assert.Loosely(t, call(`{"class": "test-1", "body": {}}`, nil), should.Equal(202))
 		})
 
 		t.Run("Handler ignore error", func(t *ftt.Test) {
-			handlerErr = errors.New("boo", Ignore)
+			handlerErr = Ignore.Apply(errors.New("boo"))
 			assert.Loosely(t, call(`{"class": "test-1", "body": {}}`, nil), should.Equal(204))
 		})
 
 		t.Run("Handler transient error", func(t *ftt.Test) {
-			handlerErr = errors.New("boo", transient.Tag)
+			handlerErr = transient.Tag.Apply(errors.New("boo"))
 			assert.Loosely(t, call(`{"class": "test-1", "body": {}}`, nil), should.Equal(500))
 		})
 

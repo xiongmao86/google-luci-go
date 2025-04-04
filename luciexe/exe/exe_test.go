@@ -125,7 +125,7 @@ func TestExe(t *testing.T) {
 
 			t.Run(`infra failure`, func(t *ftt.Test) {
 				exitCode := runCtx(ctx, args, nil, func(ctx context.Context, build *bbpb.Build, userArgs []string, bs BuildSender) error {
-					return errors.New("bad stuff", InfraErrorTag)
+					return InfraErrorTag.Apply(errors.New("bad stuff"))
 				})
 				assert.Loosely(t, exitCode, should.Equal(1))
 				assert.Loosely(t, lastBuild(), should.Match(&bbpb.Build{

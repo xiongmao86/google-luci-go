@@ -41,6 +41,7 @@ import (
 
 	"go.chromium.org/luci/milo/internal/utils"
 	projectconfigpb "go.chromium.org/luci/milo/proto/projectconfig"
+	"slices"
 )
 
 // Project is a datastore entity representing a single project.
@@ -75,12 +76,7 @@ type Project struct {
 // BuilderIsIgnored checks if the builder is marked as ignored in this project.
 func (p *Project) BuilderIsIgnored(builderID *buildbucketpb.BuilderID) bool {
 	builderIDStr := fmt.Sprintf("%s/%s", builderID.Bucket, builderID.Builder)
-	for _, bid := range p.IgnoredBuilderIDs {
-		if bid == builderIDStr {
-			return true
-		}
-	}
-	return false
+	return slices.Contains(p.IgnoredBuilderIDs, builderIDStr)
 }
 
 // ACL lists groups and identities that are allowed to see consoles in
@@ -233,7 +229,7 @@ var ErrConsoleNotFound = errors.New("console not found")
 
 func init() {
 	// We need to wait until error codes have generated tags before initializing this error
-	ErrConsoleNotFound = errors.New("console not found", grpcutil.NotFoundTag)
+	ErrConsoleNotFound = grpcutil.NotFoundTag.Apply(errors.New("console not found"))
 }
 
 // configURL returns a user friendly URL that specifies where to view
@@ -524,7 +520,7 @@ func UpdateProjects(c context.Context) error {
 	knownProjects := map[string]map[string]*projectconfigpb.Console{}
 	merr := errors.MultiError{}
 	resultsList := make([]result, 0, len(cfgs))
-	for i := 0; i < len(cfgs); i++ {
+	for range cfgs {
 		res := <-results
 		if res.err == nil {
 			knownProjects[res.projectID] = getConsolesFromMiloCfg(res.miloCfg)

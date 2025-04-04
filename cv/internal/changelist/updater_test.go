@@ -849,7 +849,7 @@ func TestUpdaterAvoidsFetchWhenPossible(t *testing.T) {
 		})
 
 		t.Run("aborts before the Fetch because LookupApplicableConfig failed", func(t *ftt.Test) {
-			b.lookupACfgError = errors.New("boo", transient.Tag)
+			b.lookupACfgError = transient.Tag.Apply(errors.New("boo"))
 			err := u.handleCL(ctx, task)
 			assert.ErrIsLike(t, err, b.lookupACfgError)
 			assert.Loosely(t, b.wasFetchCalled(), should.BeFalse)

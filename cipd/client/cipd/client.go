@@ -1344,11 +1344,11 @@ func (c *clientImpl) maybeUpdateClient(ctx context.Context, fs fs.FileSystem,
 		case pinnedRef == nil:
 			return common.Pin{}, errors.Reason("there's no supported hash for %q in CIPD *.digests file", plat).Tag(cipderr.InvalidVersion).Err()
 		case !digests.Contains(plat, clientRef):
-			return common.Pin{}, errors.Reason(
+			return common.Pin{}, cipderr.Stale.Apply(errors.Fmt(
 				"the CIPD client hash reported by the backend (%s) is not in *.digests file, "+
 					"if you changed CIPD client version recently most likely the *.digests "+
 					"file is just stale and needs to be regenerated via 'cipd selfupdate-roll ...'",
-				clientRef.HexDigest).Tag(cipderr.Stale).Err()
+				clientRef.HexDigest))
 		default:
 			clientRef = pinnedRef // pick the best supported hash algo from *.digests
 		}
@@ -1482,7 +1482,8 @@ func (c *clientImpl) finalizeUpload(ctx context.Context, opID string, timeout ti
 	for {
 		select {
 		case <-ctx.Done():
-			return errors.Reason("timeout while waiting for CIPD service to finalize the upload").Tag(transient.Tag, cipderr.Timeout).Err()
+			return cipderr.Timeout.Apply(transient.Tag.Apply(
+				errors.New("timeout while waiting for CIPD service to finalize the upload")))
 		default:
 		}
 
@@ -2167,10 +2168,10 @@ func (c *clientImpl) EnsurePackages(ctx context.Context, allPins common.PinSlice
 			admErr := c.pluginAdmission.CheckAdmission(state.pin).Wait(checkCtx)
 			if admErr != nil {
 				if status, ok := status.FromError(admErr); ok && status.Code() == codes.FailedPrecondition {
-					deployErr = errors.Reason("not admitted: %s", status.Message()).Tag(cipderr.NotAdmitted).Err()
+					deployErr = cipderr.NotAdmitted.Apply(errors.Fmt("not admitted: %s", status.Message()))
 					logging.Errorf(checkCtx, "Not admitted: %s", status.Message())
 				} else {
-					deployErr = errors.Annotate(admErr, "admission check failed unexpectedly").Err()
+					deployErr = errors.Fmt("admission check failed unexpectedly: %w", admErr)
 					logging.Errorf(checkCtx, "Admission check failed unexpectedly: %s", admErr)
 				}
 			} else {
@@ -2370,8 +2371,8 @@ func (c *clientImpl) rpcErr(err error, specialCodes map[codes.Code]cipderr.Code)
 	}
 
 	if tag == cipderr.Auth && c.LoginInstructions != "" {
-		return errors.Reason("%s, %s", status.Message(), c.LoginInstructions).Tag(tag).Err()
+		return tag.Apply(errors.Fmt("%s, %s", status.Message(), c.LoginInstructions))
 	}
 
-	return errors.New(status.Message(), tag)
+	return tag.Apply(errors.New(status.Message()))
 }

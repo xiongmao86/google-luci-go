@@ -188,7 +188,7 @@ func Reset(ctx context.Context, in ResetInput) error {
 		return err
 	}
 	if in.CL.AccessKindFromCodeReviewSite(ctx, in.LUCIProject) != changelist.AccessGranted {
-		return errors.New("failed to reset trigger because CV lost access to this CL", ErrResetPreconditionFailedTag)
+		return ErrResetPreconditionFailedTag.Apply(errors.New("failed to reset trigger because CV lost access to this CL"))
 	}
 	if len(in.AddToAttentionSet) > 0 && in.AttentionReason == "" {
 		logging.Warningf(ctx, "FIXME reset was given empty in AttentionReason.")

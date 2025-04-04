@@ -97,7 +97,7 @@ func (p *Poller) Poke(ctx context.Context, luciProject string) error {
 	return p.schedule(ctx, luciProject, time.Time{})
 }
 
-var errConcurrentStateUpdate = errors.New("concurrent change to poller state", transient.Tag)
+var errConcurrentStateUpdate = transient.Tag.Apply(errors.New("concurrent change to poller state"))
 
 // poll executes the next poll with the latest known to poller config.
 //

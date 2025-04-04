@@ -278,7 +278,7 @@ func TestMiddleware(t *testing.T) {
 
 	ftt.Run("Transient error", t, func(t *ftt.Test) {
 		rr := call(&Authenticator{
-			Methods: []Method{fakeAuthMethod{err: errors.New("boo", transient.Tag)}},
+			Methods: []Method{fakeAuthMethod{err: transient.Tag.Apply(errors.New("boo"))}},
 		})
 		assert.Loosely(t, rr.Code, should.Equal(500))
 		assert.Loosely(t, rr.Body.String(), should.Equal("Internal Server Error\n"))

@@ -41,7 +41,7 @@ import (
 // TODO(vadimsh): Surface triage status in Monitoring.
 
 // errTriagePrepareFail is returned by 'prepare' on errors.
-var errTriagePrepareFail = errors.New("error while fetching sets, see logs", transient.Tag)
+var errTriagePrepareFail = transient.Tag.Apply(errors.New("error while fetching sets, see logs"))
 
 // triageOp is a short lived struct that represents in-flight triage operation.
 //

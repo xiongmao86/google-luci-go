@@ -153,8 +153,7 @@ func (gs *impl) init() error {
 		if tr == nil {
 			tr, err = auth.GetRPCTransport(gs.ctx, auth.AsSelf, auth.WithScopes(storage.CloudPlatformScope))
 			if err != nil {
-				gs.err = errors.Annotate(err, "failed to get authenticating transport").
-					Tag(transient.Tag).Err()
+				gs.err = transient.Tag.Apply(errors.Fmt("failed to get authenticating transport: %w", err))
 				return
 			}
 		}

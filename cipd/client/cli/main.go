@@ -347,7 +347,8 @@ var cliErrorTag = errtag.Make("CIPD CLI error", true)
 
 // makeCLIError returns a new error tagged with cliErrorTag and BadArgument.
 func makeCLIError(msg string, args ...any) error {
-	return errors.Reason(msg, args...).Tag(cliErrorTag, cipderr.BadArgument).Err()
+	return cliErrorTag.Apply(cipderr.BadArgument.Apply(
+		errors.Fmt(msg, args...)))
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1054,10 +1055,9 @@ func expandPkgDir(ctx context.Context, c cipd.Client, packagePrefix string) ([]s
 		}
 	}
 	if len(out) == 0 {
-		return nil, errors.Reason("no packages under %s", packagePrefix).
-			Tag(cipderr.RPC.WithDetails(cipderr.Details{
-				Package: packagePrefix,
-			})).Err()
+		return nil, cipderr.RPC.WithDetails(cipderr.Details{
+			Package: packagePrefix,
+		}).Apply(errors.Fmt("no packages under %s", packagePrefix))
 	}
 	return out, nil
 }
@@ -1233,8 +1233,8 @@ func resolvedFilesToPinMap(res map[template.Platform]*ensure.ResolvedFile) map[s
 func loadVersionsFile(path, ensureFile string) (ensure.VersionsFile, error) {
 	switch f, err := os.Open(path); {
 	case os.IsNotExist(err):
-		return nil, errors.Reason("the resolved versions file doesn't exist, "+
-			"use 'cipd ensure-file-resolve -ensure-file %q' to generate it", ensureFile).Tag(cipderr.BadArgument).Err()
+		return nil, cipderr.BadArgument.Apply(errors.Fmt("the resolved versions file doesn't exist, "+
+			"use 'cipd ensure-file-resolve -ensure-file %q' to generate it", ensureFile))
 	case err != nil:
 		return nil, errors.Annotate(err, "reading resolved versions file").Tag(cipderr.IO).Err()
 	default:
@@ -1542,9 +1542,9 @@ func (c *ensureFileVerifyRun) Run(a subcommands.Application, args []string, env 
 	case err != nil:
 		return c.done(nil, err)
 	case !existing.Equal(versions):
-		return c.done(nil, errors.Reason("the resolved versions file %s is stale, "+
+		return c.done(nil, cipderr.Stale.Apply(errors.Fmt("the resolved versions file %s is stale, "+
 			"use 'cipd ensure-file-resolve -ensure-file %q' to update it",
-			filepath.Base(ef.ResolvedVersions), c.ensureFile).Tag(cipderr.Stale).Err())
+			filepath.Base(ef.ResolvedVersions), c.ensureFile)))
 	default:
 		return c.doneWithPinMap(pinMap, err)
 	}
@@ -2136,10 +2136,9 @@ func visitPins(ctx context.Context, args *visitPinsArgs) ([]pinInfo, error) {
 	}
 	if hasErrors(pins) {
 		printPinsAndError(map[string][]pinInfo{"": pins})
-		return nil, errors.Reason("can't find %q version in all packages, aborting", args.version).
-			Tag(cipderr.InvalidVersion.WithDetails(cipderr.Details{
-				Version: args.version,
-			})).Err()
+		return nil, cipderr.InvalidVersion.WithDetails(cipderr.Details{
+			Version: args.version,
+		}).Apply(errors.Fmt("can't find %q version in all packages, aborting", args.version))
 	}
 
 	// Prepare for the next batch call.
@@ -3298,8 +3297,8 @@ func (c *selfupdateRollRun) Run(a subcommands.Application, args []string, env su
 	// maybe users are using refs and do not move them by convention.
 	switch {
 	case common.ValidateInstanceID(version, common.AnyHash) == nil:
-		return c.done(nil, errors.Reason("expecting a version identifier that can be "+
-			"resolved for all per-platform CIPD client packages, not a concrete instance ID").Tag(cipderr.BadArgument).Err())
+		return c.done(nil, cipderr.BadArgument.Apply(errors.Fmt("expecting a version identifier that can be "+
+			"resolved for all per-platform CIPD client packages, not a concrete instance ID")))
 	case common.ValidateInstanceTag(version) != nil:
 		fmt.Printf(
 			"WARNING! Version %q is not a tag. The hash pinning in *.digests file is "+
@@ -3357,9 +3356,9 @@ func checkClientDigests(ctx context.Context, client cipd.Client, path, version s
 	}
 	if !digests.Equal(existing) {
 		base := filepath.Base(path)
-		return nil, errors.Reason("the file with pinned client hashes (%s) is stale, "+
+		return nil, cipderr.Stale.Apply(errors.Fmt("the file with pinned client hashes (%s) is stale, "+
 			"use 'cipd selfupdate-roll -version-file %s' to update it",
-			base, strings.TrimSuffix(base, digestsSfx)).Tag(cipderr.Stale).Err()
+			base, strings.TrimSuffix(base, digestsSfx)))
 	}
 	fmt.Printf("The file with pinned client hashes (%s) is up-to-date.\n\n", filepath.Base(path))
 	return pins, nil
@@ -3383,9 +3382,9 @@ func loadClientDigests(path string) (*digests.ClientDigestsFile, error) {
 	switch f, err := os.Open(path); {
 	case os.IsNotExist(err):
 		base := filepath.Base(path)
-		return nil, errors.Reason("the file with pinned client hashes (%s) doesn't exist, "+
+		return nil, cipderr.Stale.Apply(errors.Fmt("the file with pinned client hashes (%s) doesn't exist, "+
 			"use 'cipd selfupdate-roll -version-file %s' to generate it",
-			base, strings.TrimSuffix(base, digestsSfx)).Tag(cipderr.Stale).Err()
+			base, strings.TrimSuffix(base, digestsSfx)))
 	case err != nil:
 		return nil, errors.Annotate(err, "error reading client digests file").Tag(cipderr.IO).Err()
 	default:

@@ -198,11 +198,10 @@ func (p *listChangesPager) fetch(ctx context.Context) ([]*gerritpb.ChangeInfo, b
 		// p.opts.UpdatedAfter == newest.GetUpdated().AsTime().
 		// However, this is still not guaranteed to catch up with rate of changes,
 		// and in practice shouldn't be necessary.
-		return changes, true, errors.New(
-			"PagingListChanges can't keep up with the rate of updates to changes. "+
-				"Try increasing PagingListChangesOptions.PageSize or "+
-				"restricting PagingListChangesOptions.UpdatedBefore to past timestamp",
-			transient.Tag)
+		return changes, true, transient.Tag.Apply(errors.New(
+			"PagingListChanges can't keep up with the rate of updates to changes. " +
+				"Try increasing PagingListChangesOptions.PageSize or " +
+				"restricting PagingListChangesOptions.UpdatedBefore to past timestamp"))
 	}
 	changes = deduper.mergeSorted(newerChanges, changes)
 	if len(changes) > p.opts.Limit {

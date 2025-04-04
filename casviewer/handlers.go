@@ -79,7 +79,7 @@ func checkPermission(c *router.Context, next router.Handler) {
 	case err != nil:
 		renderErrorPage(c.Request.Context(), c.Writer, err)
 	case !ok:
-		err = errors.New("permission denied", grpcutil.PermissionDeniedTag)
+		err = grpcutil.PermissionDeniedTag.Apply(errors.New("permission denied"))
 		renderErrorPage(c.Request.Context(), c.Writer, err)
 	default:
 		next(c)

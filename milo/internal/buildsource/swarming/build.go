@@ -62,7 +62,7 @@ type swarmingService interface {
 
 // ErrNotMiloJob is returned if a Swarming task is fetched that does not self-
 // identify as a Milo job.
-var ErrNotMiloJob = errors.New("Not a Milo Job or access denied", grpcutil.PermissionDeniedTag)
+var ErrNotMiloJob = grpcutil.PermissionDeniedTag.Apply(errors.New("Not a Milo Job or access denied"))
 
 func getSwarmingClient(c context.Context, host string) (swarmingpb.TasksClient, error) {
 	t, err := auth.GetRPCTransport(c, auth.AsSelf)
@@ -815,13 +815,13 @@ func getSwarmingHost(c context.Context, host string) (string, error) {
 			return host, nil
 		}
 	}
-	return "", errors.New("unknown swarming host", grpcutil.InvalidArgumentTag)
+	return "", grpcutil.InvalidArgumentTag.Apply(errors.New("unknown swarming host"))
 }
 
 // GetBuild returns a milo build from a swarming task id.
 func GetBuild(c context.Context, host, taskID string) (*ui.MiloBuildLegacy, error) {
 	if taskID == "" {
-		return nil, errors.New("no swarming task id", grpcutil.InvalidArgumentTag)
+		return nil, grpcutil.InvalidArgumentTag.Apply(errors.New("no swarming task id"))
 	}
 
 	sf, err := newProdService(c, host)

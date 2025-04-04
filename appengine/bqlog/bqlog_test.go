@@ -304,7 +304,7 @@ func TestFlush(t *testing.T) {
 			}
 
 			testingLog.insertMock = func(_ context.Context, r *bqapi.TableDataInsertAllRequest) (*bqapi.TableDataInsertAllResponse, error) {
-				return nil, errors.New("omg, transient error", transient.Tag)
+				return nil, transient.Tag.Apply(errors.New("omg, transient error"))
 			}
 
 			tc.SetTimerCallback(func(d time.Duration, t clock.Timer) {

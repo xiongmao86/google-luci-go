@@ -48,9 +48,9 @@ func (b BuilderID) Split() (backend, backendGroup, builderName string, err error
 		err = errors.Reason("bad BuilderID: unknown backend %q", backend).
 			Tag(grpcutil.InvalidArgumentTag).Err()
 	case backendGroup == "":
-		err = errors.New("bad BuilderID: empty backendGroup", grpcutil.InvalidArgumentTag)
+		err = grpcutil.InvalidArgumentTag.Apply(errors.New("bad BuilderID: empty backendGroup"))
 	case builderName == "":
-		err = errors.New("bad BuilderID: empty builderName", grpcutil.InvalidArgumentTag)
+		err = grpcutil.InvalidArgumentTag.Apply(errors.New("bad BuilderID: empty builderName"))
 	}
 	return
 }

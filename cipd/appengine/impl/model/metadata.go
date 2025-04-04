@@ -129,12 +129,12 @@ func AttachMetadata(ctx context.Context, inst *Instance, md []*api.InstanceMetad
 		// since we fetched the entity already.
 		checkExisting := func(ent *InstanceMetadata, msg *api.InstanceMetadata) error {
 			if ent.Key != msg.Key {
-				return errors.Reason("fingerprint %q matches two metadata keys %q and %q, aborting", ent.Fingerprint, ent.Key, msg.Key).
-					Tag(grpcutil.InternalTag).Err()
+				return grpcutil.InternalTag.Apply(errors.Fmt(
+					"fingerprint %q matches two metadata keys %q and %q, aborting", ent.Fingerprint, ent.Key, msg.Key))
 			}
 			if !bytes.Equal(ent.Value, msg.Value) {
-				return errors.Reason("fingerprint %q matches metadata key %q with two different values, aborting", ent.Fingerprint, ent.Key).
-					Tag(grpcutil.InternalTag).Err()
+				return grpcutil.InternalTag.Apply(errors.Fmt(
+					"fingerprint %q matches metadata key %q with two different values, aborting", ent.Fingerprint, ent.Key))
 			}
 			return nil
 		}

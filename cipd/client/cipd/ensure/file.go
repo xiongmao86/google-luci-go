@@ -297,9 +297,9 @@ func (f *File) Resolve(rslv VersionResolver, expander template.Expander) (*Resol
 		}
 
 		if origLineNo, ok := resolvedPkgDupList[p.subdir][p.pkg]; ok {
-			merr = append(merr, errors.
-				Reason("duplicate package in subdir %q: %q: defined on line %d and %d",
-					p.subdir, p.pkg, origLineNo, p.def.LineNo).Tag(cipderr.BadArgument).Err())
+			merr = append(merr, cipderr.BadArgument.Apply(errors.Fmt(
+				"duplicate package in subdir %q: %q: defined on line %d and %d",
+				p.subdir, p.pkg, origLineNo, p.def.LineNo)))
 			continue
 		}
 

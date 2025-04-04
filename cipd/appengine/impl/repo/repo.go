@@ -680,7 +680,7 @@ func (impl *repoImpl) onInstanceRegistration(ctx context.Context, inst *model.In
 	for _, p := range impl.procs {
 		switch yes, err := p.Applicable(ctx, inst); {
 		case err != nil:
-			return errors.Annotate(err, "failed to check applicability of processor %q", p.ID()).Tag(transient.Tag).Err()
+			return transient.Tag.Apply(errors.Fmt("failed to check applicability of processor %q: %w", p.ID(), err))
 		case yes:
 			procs = append(procs, p.ID())
 		}

@@ -193,8 +193,8 @@ func TestMostSevereError(t *testing.T) {
 		// fatal means non-transient here.
 		fatal1 := errors.New("fatal1")
 		fatal2 := errors.New("fatal2")
-		trans1 := errors.New("trans1", transient.Tag)
-		trans2 := errors.New("trans2", transient.Tag)
+		trans1 := transient.Tag.Apply(errors.New("trans1"))
+		trans2 := transient.Tag.Apply(errors.New("trans2"))
 		multFatal := errors.NewMultiError(trans1, nil, fatal1, fatal2)
 		multTrans := errors.NewMultiError(nil, trans1, nil, trans2, nil)
 		tensor := errors.NewMultiError(nil, errors.NewMultiError(nil, multTrans, multFatal))

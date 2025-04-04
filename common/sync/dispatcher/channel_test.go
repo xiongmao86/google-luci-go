@@ -122,7 +122,7 @@ func TestSerialSenderWithoutDrops(t *testing.T) {
 			str := batch.Data[0].Item
 			if enableThisError && str == "This" {
 				enableThisError = false
-				return errors.New("narp", transient.Tag)
+				return transient.Tag.Apply(errors.New("narp"))
 			}
 			sentBatches = append(sentBatches, str)
 			if str == "test." {

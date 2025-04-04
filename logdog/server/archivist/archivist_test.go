@@ -473,7 +473,7 @@ func TestHandleArchive(t *testing.T) {
 
 			t.Run(`When a transient archival error occurs, will not consume the task.`, func(t *ftt.Test) {
 				addTestEntry(project, 0, 1, 2, 3, 4)
-				gsc.newWriterErr = func(*testGSWriter) error { return errors.New("test error", transient.Tag) }
+				gsc.newWriterErr = func(*testGSWriter) error { return transient.Tag.Apply(errors.New("test error")) }
 
 				assert.Loosely(t, st.Count(project, desc.Path()), should.Equal(5))
 				assert.Loosely(t, ar.archiveTaskImpl(c, task), should.ErrLike("test error"))
@@ -486,7 +486,7 @@ func TestHandleArchive(t *testing.T) {
 				gsc.newWriterErr = func(*testGSWriter) error { return archiveErr }
 
 				t.Run(`If remote report returns an error, do not consume the task.`, func(t *ftt.Test) {
-					archiveStreamErr = errors.New("test error", transient.Tag)
+					archiveStreamErr = transient.Tag.Apply(errors.New("test error"))
 
 					assert.Loosely(t, st.Count(project, desc.Path()), should.Equal(5))
 					assert.Loosely(t, ar.archiveTaskImpl(c, task), should.ErrLike("test error"))
@@ -635,7 +635,7 @@ func TestHandleArchive(t *testing.T) {
 					{"writer create failure", func() {
 						gsc.newWriterErr = func(w *testGSWriter) error {
 							if strings.HasSuffix(string(w.path), failName) {
-								return errors.New("test error", transient.Tag)
+								return transient.Tag.Apply(errors.New("test error"))
 							}
 							return nil
 						}
@@ -644,7 +644,7 @@ func TestHandleArchive(t *testing.T) {
 					{"write failure", func() {
 						gsc.newWriterErr = func(w *testGSWriter) error {
 							if strings.HasSuffix(string(w.path), failName) {
-								w.writeErr = errors.New("test error", transient.Tag)
+								w.writeErr = transient.Tag.Apply(errors.New("test error"))
 							}
 							return nil
 						}
@@ -653,7 +653,7 @@ func TestHandleArchive(t *testing.T) {
 					{"rename failure", func() {
 						gsc.renameErr = func(src, dst gs.Path) error {
 							if strings.HasSuffix(string(src), failName) {
-								return errors.New("test error", transient.Tag)
+								return transient.Tag.Apply(errors.New("test error"))
 							}
 							return nil
 						}
@@ -662,7 +662,7 @@ func TestHandleArchive(t *testing.T) {
 					{"close failure", func() {
 						gsc.newWriterErr = func(w *testGSWriter) error {
 							if strings.HasSuffix(string(w.path), failName) {
-								w.closeErr = errors.New("test error", transient.Tag)
+								w.closeErr = transient.Tag.Apply(errors.New("test error"))
 							}
 							return nil
 						}
@@ -673,7 +673,7 @@ func TestHandleArchive(t *testing.T) {
 						// be returned.
 						gsc.newWriterErr = func(w *testGSWriter) error {
 							if strings.HasSuffix(string(w.path), failName) {
-								w.writeErr = errors.New("test error", transient.Tag)
+								w.writeErr = transient.Tag.Apply(errors.New("test error"))
 							}
 							return nil
 						}

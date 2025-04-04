@@ -32,7 +32,7 @@ import (
 )
 
 // ErrNoSuchJob is returned by GetJob if there's no Job with requested ID.
-var ErrNoSuchJob = errors.New("no such mapping job", tq.Fatal)
+var ErrNoSuchJob = tq.Fatal.Apply(errors.New("no such mapping job"))
 
 // Query is a representation of datastore queries supported by the
 // mapper.

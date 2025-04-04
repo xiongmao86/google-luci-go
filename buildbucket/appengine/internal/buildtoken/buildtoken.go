@@ -76,7 +76,7 @@ func generateEncryptedToken(ctx context.Context, buildID int64, purpose pb.Token
 // ErrBadToken is the only error returned by ParseToTokenBody.
 //
 // This includes a codes.Unauthenticated tag.
-var ErrBadToken = errors.New("invalid token", grpcutil.UnauthenticatedTag)
+var ErrBadToken = grpcutil.UnauthenticatedTag.Apply(errors.New("invalid token"))
 
 // ParseToTokenBody deserializes the build token and returns the token body.
 //

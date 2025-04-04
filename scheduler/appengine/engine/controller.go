@@ -53,12 +53,10 @@ import (
 // Finally, we do want to retry the entire two-part transaction. To indicate
 // this, the error is tagged with tq.Retry. It signals to the task queue layer
 // (and to the pubsub) that the task should be redelivered later.
-var errUpdateConflict = errors.New(
-	"concurrent modifications of an Invocation",
-	transient.Tag,
-	abortTransaction,
-	tq.Retry,
-)
+var errUpdateConflict = tq.Retry.Apply(
+	abortTransaction.Apply(
+		transient.Tag.Apply(
+			errors.New("concurrent modifications of an Invocation"))))
 
 // taskController manages execution of single invocation.
 //

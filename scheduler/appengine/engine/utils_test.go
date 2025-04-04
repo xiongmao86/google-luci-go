@@ -56,7 +56,7 @@ func TestRunTxn(t *testing.T) {
 
 		t.Run("Transient error", func(t *ftt.Test) {
 			calls := 0
-			transient := errors.New("transient error", transient.Tag)
+			transient := transient.Tag.Apply(errors.New("transient error"))
 			err := runTxn(c, func(ctx context.Context) error {
 				calls++
 				job := Job{JobID: "123", Revision: "abc"}
@@ -92,7 +92,7 @@ func TestRunTxn(t *testing.T) {
 
 		t.Run("Transient error, but marked as abortTransaction", func(t *ftt.Test) {
 			calls := 0
-			transient := errors.New("transient error", transient.Tag, abortTransaction)
+			transient := abortTransaction.Apply(transient.Tag.Apply(errors.New("transient error")))
 			err := runTxn(c, func(ctx context.Context) error {
 				calls++
 				job := Job{JobID: "123", Revision: "abc"}

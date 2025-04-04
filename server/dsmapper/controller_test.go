@@ -367,7 +367,7 @@ func TestController(t *testing.T) {
 				mapperFunc = func(_ []byte, shardIdx int, keys []*datastore.Key) error {
 					pages++
 					if pages == 2 {
-						return errors.New("boom", transient.Tag)
+						return transient.Tag.Apply(errors.New("boom"))
 					}
 					return nil
 				}

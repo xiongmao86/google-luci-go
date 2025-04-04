@@ -633,7 +633,7 @@ func filterUnauthorizedBuildersFromConsoles(c context.Context, cons []*projectco
 func ConsoleHandler(c *router.Context) error {
 	project := c.Params.ByName("project")
 	if project == "" {
-		return errors.New("missing project", grpcutil.InvalidArgumentTag)
+		return grpcutil.InvalidArgumentTag.Apply(errors.New("missing project"))
 	}
 	group := c.Params.ByName("group")
 

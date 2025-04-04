@@ -603,7 +603,7 @@ func (d *deployerImpl) RepairDeployed(ctx context.Context, subdir string, pin co
 	case len(params.ToRedeploy) != 0 && params.Instance == nil:
 		return errors.Reason("if ToRedeploy is not empty, Instance must be given too").Tag(cipderr.BadArgument).Err()
 	case params.Instance != nil && params.Instance.Pin() != pin:
-		return errors.Reason("expecting instance with pin %s, got %s", pin, params.Instance.Pin()).Tag(cipderr.BadArgument).Err()
+		return cipderr.BadArgument.Apply(errors.Fmt("expecting instance with pin %s, got %s", pin, params.Instance.Pin()))
 	}
 
 	// Note that we can slightly optimize the repairs of packages in 'copy'

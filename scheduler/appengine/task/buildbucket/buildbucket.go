@@ -478,7 +478,7 @@ func (m TaskManager) checkBuildStatus(c context.Context, ctl task.Controller) er
 	// still running LaunchTask when saving the invocation, it will only make the
 	// matters worse.
 	case status == task.StatusStarting:
-		return errors.New("invocation is still starting, try again later", transient.Tag, tq.Retry)
+		return tq.Retry.Apply(transient.Tag.Apply(errors.New("invocation is still starting, try again later")))
 	case status != task.StatusRunning:
 		return fmt.Errorf("unexpected invocation status %q, expecting %q", status, task.StatusRunning)
 	}

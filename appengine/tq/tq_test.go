@@ -248,13 +248,13 @@ func TestDispatcher(t *testing.T) {
 			assert.Loosely(t, rw.Body.String(), should.Equal("Fatal error: fatal err\n"))
 
 			// 500 for retry on transient errors.
-			returnErr = errors.New("transient err", transient.Tag)
+			returnErr = transient.Tag.Apply(errors.New("transient err"))
 			rw = execute(goodBody)
 			assert.Loosely(t, rw.Code, should.Equal(500))
 			assert.Loosely(t, rw.Body.String(), should.Equal("Transient error: transient err\n"))
 
 			// 409 for retry on Retry-tagged errors. Retry tag trumps transient.Tag.
-			returnErr = errors.New("retry me", transient.Tag, Retry)
+			returnErr = Retry.Apply(transient.Tag.Apply(errors.New("retry me")))
 			rw = execute(goodBody)
 			assert.Loosely(t, rw.Code, should.Equal(409))
 			assert.Loosely(t, rw.Body.String(), should.Equal("The handler asked for retry: retry me\n"))

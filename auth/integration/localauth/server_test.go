@@ -273,7 +273,7 @@ func TestProtocol(t *testing.T) {
 		})
 
 		c.Run("Token generator returns transient error", func(c *ftt.Test) {
-			responses <- errors.New("transient", transient.Tag)
+			responses <- transient.Tag.Apply(errors.New("transient"))
 			assert.Loosely(c, call(goodOAuthRequest()), should.Equal(`HTTP 500: Transient error - transient`))
 		})
 	})
