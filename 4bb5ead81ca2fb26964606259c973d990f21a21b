@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b8a278d_98d428fb",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-04T19:40:15Z",
+      "side": 1,
+      "message": "This is kind of weird... But I can\u0027t think of a better way to do it, so ok.",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 26
+      },
+      "revId": "4bb5ead81ca2fb26964606259c973d990f21a21b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
