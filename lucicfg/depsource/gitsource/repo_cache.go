@@ -78,6 +78,8 @@ func (r *RepoCache) fixCmdErr(cmd *exec.Cmd, err error) error {
 // git runs the command, returning an error unless the command succeeded.
 func (r *RepoCache) git(ctx context.Context, args ...string) error {
 	cmd := r.mkGitCmd(ctx, args)
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
 	return r.fixCmdErr(cmd, cmd.Run())
 }
 
@@ -96,6 +98,25 @@ func (r *RepoCache) gitCombinedOutput(ctx context.Context, args ...string) ([]by
 	cmd.Stderr = nil
 	out, err := cmd.CombinedOutput()
 	return out, r.fixCmdErr(cmd, err)
+}
+
+// gitTest returns:
+//
+//   - (true, nil) if the command succeeded
+//   - (false, nil) if the command ran but returned a non-zero exit code.
+//   - (false, err) if the command failed to run or ran abnormally.
+func (c *RepoCache) gitTest(ctx context.Context, args ...string) (bool, error) {
+	cmd := c.mkGitCmd(ctx, args)
+	err := cmd.Run()
+	if err == nil {
+		return true, nil
+	}
+
+	var exitErr *exec.ExitError
+	if errors.As(err, &exitErr) {
+		err = nil
+	}
+	return false, c.fixCmdErr(cmd, err)
 }
 
 func (r *RepoCache) setConfigBlock(ctx context.Context, cb configBlock) error {
