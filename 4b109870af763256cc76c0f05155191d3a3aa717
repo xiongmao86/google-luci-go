@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c850fc4_e6bb8a42",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-04T05:56:28Z",
+      "side": 1,
+      "message": "My current take:\n- I like AIP-160 filters for user-controlled filter boxes we will stick on the UI\n- I worry about forcing ordinary clients to use AIP-160 filters. Clients will need to encode possibly untrusted data (e.g. test_ids, variants...) into a filter string and combine it with ANDs to get the semantics they want. In some languages I worry this will be difficult and open us up to SQL-injection type attacks. E.g. in python the temptation is probably to %s it between some quotes.\n\nWe should discuss this more at stand-up, maybe we can some to some principled position.",
+      "parentUuid": "5ed78c71_cc662fad",
+      "revId": "4b109870af763256cc76c0f05155191d3a3aa717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c936eeb9_c0ebac52",
         "filename": "resultdb/proto/v1/test_aggregation.proto",
         "patchSetId": 6
