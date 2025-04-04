@@ -1,0 +1,144 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c4eed22_54cd7018",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-04-04T06:09:51Z",
+      "side": 1,
+      "message": "Thank you for adding this change! Looks great! \nAdded few minor comments.",
+      "revId": "5c7f3be1dcd067fd9ce44b249f5a7c32104b13fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb9723c0_97debb71",
+        "filename": "milo/ui/src/fleet/hooks/prpc_clients.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-04-04T06:09:51Z",
+      "side": 1,
+      "message": "Once crrev/c/6431385 is merged we should use `SETTINGS` variable.",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8a850a81_c0f41ec9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/hooks/prpc_clients.ts",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "    host: SETTINGS.ufs.host,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5c7f3be1dcd067fd9ce44b249f5a7c32104b13fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2cf788c_3b69c9ba",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/inventory_data.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-04-04T06:09:51Z",
+      "side": 1,
+      "message": "Do we need `swarmingHost`? Seems to be unused.",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b7eaafcd_1fcd289d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/pages/device_details_page/inventory_data.tsx",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5c7f3be1dcd067fd9ce44b249f5a7c32104b13fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bcd8656_877b49dd",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/inventory_data.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-04-04T06:09:51Z",
+      "side": 1,
+      "message": "Looks like `CodeSnippet` needs a bit of additional styling as on large screen copy icon is misaligned.\nhttps://screenshot.googleplex.com/BeZAQ2WYDE4FEv4",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "01bcb214_15bd03ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/pages/device_details_page/inventory_data.tsx",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "        \u003cCodeSnippet\n          displayText\u003d{\u0027$ \u0027 + command}\n          copyText\u003d{command}\n          css\u003d{{ alignSelf: \u0027flex-start\u0027 }}\n        /\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5c7f3be1dcd067fd9ce44b249f5a7c32104b13fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
