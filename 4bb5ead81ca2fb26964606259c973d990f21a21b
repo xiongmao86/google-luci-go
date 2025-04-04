@@ -22,6 +22,30 @@
       },
       "revId": "4bb5ead81ca2fb26964606259c973d990f21a21b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdf723f9_19c13bc7",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-04T19:43:46Z",
+      "side": 1,
+      "message": "tqtesting stuff has no way to inject errors into AddTask(...) calls.\nI also tried https://pkg.go.dev/go.chromium.org/luci/gae/filter/featureBreaker but it is too coarse (it can \"break\" all datastore ops of specific type, but not only ones that relate to a particular entity).",
+      "parentUuid": "9b8a278d_98d428fb",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 26
+      },
+      "revId": "4bb5ead81ca2fb26964606259c973d990f21a21b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
