@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "315b098a_0ce73a8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2025-04-04T18:23:52Z",
+      "side": 1,
+      "message": "Lost the stamp after updating the proto comment. Can you stamp again, @meiring@google.com?",
+      "revId": "68ed815072c838bf505623720f37473664fdd3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

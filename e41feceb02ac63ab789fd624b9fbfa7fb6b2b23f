@@ -50,6 +50,24 @@
       "message": "Can we also update the proto documentation?\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/proto/v1/invocation.proto;l\u003d268",
       "revId": "e41feceb02ac63ab789fd624b9fbfa7fb6b2b23f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f5706da_75cafd87",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2025-04-04T18:23:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9050a6c0_50a3aad2",
+      "revId": "e41feceb02ac63ab789fd624b9fbfa7fb6b2b23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
