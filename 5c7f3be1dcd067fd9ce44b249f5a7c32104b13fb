@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebcc8e52_35a54001",
+        "filename": "milo/ui/src/fleet/hooks/prpc_clients.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-04-04T18:50:57Z",
+      "side": 1,
+      "message": "Great callout. I added a TODO for now since using prod for both is fine for now, and crrev/c/6431385 will need to be deployed first. So I think we don\u0027t need to delay this change on that, but I will update it as soon as ready~",
+      "parentUuid": "bb9723c0_97debb71",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "5c7f3be1dcd067fd9ce44b249f5a7c32104b13fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2cf788c_3b69c9ba",
@@ -100,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bbda1f3_0b34d414",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/inventory_data.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-04-04T18:50:57Z",
+      "side": 1,
+      "message": "Great catch! Removed.",
+      "parentUuid": "b2cf788c_3b69c9ba",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "5c7f3be1dcd067fd9ce44b249f5a7c32104b13fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bcd8656_877b49dd",
@@ -137,6 +185,30 @@
           ]
         }
       ],
+      "revId": "5c7f3be1dcd067fd9ce44b249f5a7c32104b13fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0287e32_76fdd1e6",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/inventory_data.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-04-04T18:50:57Z",
+      "side": 1,
+      "message": "Great catch! I ended up adjusting \u003cCodeSnippet\u003e to use a more simple flexbox based JSX structure, because I think it was simpler to get the look we want with that. \n\nScreenshot: https://screenshot.googleplex.com/7siJg7ERsUy36vP\n\nI also tested our other usages of the component.",
+      "parentUuid": "2bcd8656_877b49dd",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 71
+      },
       "revId": "5c7f3be1dcd067fd9ce44b249f5a7c32104b13fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
