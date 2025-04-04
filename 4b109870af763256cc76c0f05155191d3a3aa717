@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cc27b6f_e56ef669",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-04T06:04:01Z",
+      "side": 1,
+      "message": "There is no plan for this RPC to return anything, but if you query the invocation and it has a status of finalized, then you can take the aggregations to be complete.\n\nUntil that point, they are in progress and the returned aggregations will be partial. (Intent is for them to update in near real-time as included invocations/work units finalize.)",
+      "parentUuid": "fb35a980_fc787183",
+      "revId": "4b109870af763256cc76c0f05155191d3a3aa717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7edb6384_41325b0e",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-24T05:38:22Z",
       "side": 1,
       "message": "nits: add a comment here: filter by module_variant is not supported yet.",
+      "revId": "4b109870af763256cc76c0f05155191d3a3aa717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "519a04a1_a581c3a8",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-04T06:04:01Z",
+      "side": 1,
+      "message": "Not sure what suggests we don\u0027t support it. module_variant is part of the module identifier, we require it to be set for module-level aggregations.",
+      "parentUuid": "7edb6384_41325b0e",
       "revId": "4b109870af763256cc76c0f05155191d3a3aa717",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -101,6 +137,24 @@
       "writtenOn": "2025-02-24T05:38:22Z",
       "side": 1,
       "message": "nits: do we want return the module_variant here? I guess yes except invocation level aggregation?",
+      "revId": "4b109870af763256cc76c0f05155191d3a3aa717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e16b5ab5_62051014",
+        "filename": "resultdb/proto/v1/test_aggregation.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-04T06:04:01Z",
+      "side": 1,
+      "message": "It is part of the test_id_prefix.",
+      "parentUuid": "c936eeb9_c0ebac52",
       "revId": "4b109870af763256cc76c0f05155191d3a3aa717",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
