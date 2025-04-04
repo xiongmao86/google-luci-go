@@ -124,8 +124,10 @@ func MockTQTasks() *LifecycleTasksForTests {
 
 // TaskWriteOpForTests mocks TaskWriteOp, only used for tests.
 type TaskWriteOpForTests struct {
-	MockedClaimTxn      func(ctx context.Context, op *ClaimOp, bot *BotDetails) (*ClaimTxnOutcome, error)
-	MockedFinishClaimOp func(ctx context.Context, op *ClaimOp, outcome *ClaimTxnOutcome)
+	MockedClaimTxn         func(ctx context.Context, op *ClaimOp, bot *BotDetails) (*ClaimTxnOutcome, error)
+	MockedFinishClaimOp    func(ctx context.Context, op *ClaimOp, outcome *ClaimTxnOutcome)
+	MockedCompleteTxn      func(ctx context.Context, op *CompleteOp) (*CompleteTxnOutcome, error)
+	MockedFinishCompleteOp func(ctx context.Context, op *CompleteOp, outcome *CompleteTxnOutcome)
 }
 
 func (t *TaskWriteOpForTests) ClaimTxn(ctx context.Context, op *ClaimOp, bot *BotDetails) (*ClaimTxnOutcome, error) {
@@ -134,4 +136,15 @@ func (t *TaskWriteOpForTests) ClaimTxn(ctx context.Context, op *ClaimOp, bot *Bo
 
 func (t *TaskWriteOpForTests) FinishClaimOp(ctx context.Context, op *ClaimOp, outcome *ClaimTxnOutcome) {
 	t.MockedFinishClaimOp(ctx, op, outcome)
+}
+
+func (t *TaskWriteOpForTests) CompleteTxn(ctx context.Context, op *CompleteOp) (*CompleteTxnOutcome, error) {
+	return t.MockedCompleteTxn(ctx, op)
+}
+
+func (t *TaskWriteOpForTests) FinishCompleteOp(ctx context.Context, op *CompleteOp, outcome *CompleteTxnOutcome) {
+	if t.MockedFinishCompleteOp == nil {
+		return
+	}
+	t.MockedFinishCompleteOp(ctx, op, outcome)
 }
