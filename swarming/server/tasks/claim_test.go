@@ -102,7 +102,11 @@ func TestClaimOp(t *testing.T) {
 				},
 			},
 		}
-		assert.NoErr(t, datastore.Put(ctx, req, trs))
+		bt := &model.BuildTask{
+			Key:              model.BuildTaskKey(ctx, reqKey),
+			LatestTaskStatus: apipb.TaskState_PENDING,
+		}
+		assert.NoErr(t, datastore.Put(ctx, req, trs, bt))
 
 		createTTR := func(claimID *string) *datastore.Key {
 			var exp datastore.Optional[time.Time, datastore.Indexed]
