@@ -18,6 +18,105 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7727d2b_fce8acaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-04T06:20:56Z",
+      "side": 1,
+      "message": "Starting to get into more granular stuff so I\u0027ll hold off on more comments beyond this batch until we\u0027ve had a chance to discuss the high-level stuff.",
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c217bb58_561a33da",
+        "filename": "resultdb/proto/v1/failure_reason.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-04T06:20:56Z",
+      "side": 1,
+      "message": "Temptation is to have some repeated stack frame structure or compressed proto with that structure if anything is to analyse this.",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0a376dd2_8f331c31",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/failure_reason.proto",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "    //\n    // The stack trace may be truncated if it exceeds the maximum size.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fca089c_4488e833",
+        "filename": "resultdb/proto/v1/failure_reason.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-04T06:20:56Z",
+      "side": 1,
+      "message": "must ... this is required for backwards compatibility",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "de82f555_8b14efc0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/failure_reason.proto",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "  // must match the `primary_error_message` field above.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6edab272_4a1cf693",
@@ -239,6 +338,190 @@
       "writtenOn": "2025-04-03T05:55:14Z",
       "side": 1,
       "message": "nits: should we move run_number above attempt_number, because a run may have more than 1 attempt?",
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f68bbdb3_b3c94196",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-04T06:20:56Z",
+      "side": 1,
+      "message": "nit: I\u0027m fairly sure this proto is not going to generate because the names collide with TestStatus above.\n\nFor TestVerdictStatus I decided the neatest thing is to nest inside TestVerdict message as TestVerdict.Status. Maybe we should do the same thing here.",
+      "range": {
+        "startLine": 319,
+        "startChar": 5,
+        "endLine": 319,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2c0947ef_94f72b12",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/test_result.proto",
+              "range": {
+                "startLine": 234,
+                "startChar": 0,
+                "endLine": 235,
+                "endChar": 0
+              },
+              "replacement": "  TestVerdictStatus status_v2 \u003d 21 [\n"
+            },
+            {
+              "path": "resultdb/proto/v1/test_result.proto",
+              "range": {
+                "startLine": 283,
+                "startChar": 0,
+                "endLine": 284,
+                "endChar": 0
+              },
+              "replacement": "// Use TestVerdictStatus and the status_v2_detail enum instead for new code.\n"
+            },
+            {
+              "path": "resultdb/proto/v1/test_result.proto",
+              "range": {
+                "startLine": 319,
+                "startChar": 0,
+                "endLine": 320,
+                "endChar": 0
+              },
+              "replacement": "enum TestVerdictStatus {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c823083_5a5e06a1",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-04T06:20:56Z",
+      "side": 1,
+      "message": "nit: SKIPPED_REASON_ ...",
+      "range": {
+        "startLine": 451,
+        "startChar": 2,
+        "endLine": 451,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6f2bdfcd_edc480cd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/test_result.proto",
+              "range": {
+                "startLine": 451,
+                "startChar": 0,
+                "endLine": 452,
+                "endChar": 0
+              },
+              "replacement": "  SKIPPED_REASON_TYPE_UNSPECIFIED \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b96342a5_ba893f21",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-04T06:20:56Z",
+      "side": 1,
+      "message": "delete prefix?\n\nIf collision is the concern, maybe nest inside SkippedReason message.",
+      "range": {
+        "startLine": 455,
+        "startChar": 2,
+        "endLine": 455,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0be38a36_ae12e5c2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/test_result.proto",
+              "range": {
+                "startLine": 455,
+                "startChar": 0,
+                "endLine": 456,
+                "endChar": 0
+              },
+              "replacement": "  DEMOTION \u003d 1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b420a7a_92181918",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-04T06:20:56Z",
+      "side": 1,
+      "message": "Is this from AnTS or where does this come from?",
+      "range": {
+        "startLine": 460,
+        "startChar": 5,
+        "endLine": 460,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "08033f09_203b5eef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/test_result.proto",
+              "range": {
+                "startLine": 467,
+                "startChar": 0,
+                "endLine": 468,
+                "endChar": 0
+              },
+              "replacement": "  // The test was skipped due to detected flakiness (distinct from infrastructure\n  // demotion). This is typically used when a test is skipped because it has\n  // been observed to fail intermittently, but not due to a known issue.\n"
+            }
+          ]
+        }
+      ],
       "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
