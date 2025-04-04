@@ -405,6 +405,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d365240a_aad64041",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-04T07:06:16Z",
+      "side": 1,
+      "message": "How is this different from the `DetailedStatus` for skip. The `SKIP_DEMOTED_UNSTABLE` in `DetailedStatus` and `REASON_DEMOTION` feel quite similar. Is `DetailedStatus` enough to categorize different type of skips?\n\nNote that AnTS re-use the SkippedReason type in work unit, it might be a reason to keep the reaon_type here since work unit won\u0027t have the `DetailedStatus` field, however, they are not setting any value in the reason_type field for work-unit in tradefed.",
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c823083_5a5e06a1",
         "filename": "resultdb/proto/v1/test_result.proto",
         "patchSetId": 1
