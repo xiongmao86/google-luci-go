@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae0d745_d977ce83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-04T06:46:48Z",
+      "side": 1,
+      "message": "I\u0027m so sorry, it is big and most changes are in tests and it would be hard to break this into smaller CLs.\n\nAlso I had to add one layer of ftt.Run(...) in some tests to avoid spooky interference between different subtests and it made Gerrit diff unreadable :-/ \n\nBut tests are mostly intact, the primary change in them is how objects/mocks are setup and that tasks.LifecycleTasksForTests is replaced with tqtasks.TestingState (that has similar methods, but is built on top of tqtesting.Scheduler).\n\nUsing tqtesting.Scheduler will actually enable us to test some workflows end-to-end (since it knows how to dispatch tasks to corresponding handlers). But it\u0027s not present in this CL yet.\n\nI suspect some RPC tests can be simplified to use tasks.MockedManager instead of using the real implementation and then looking at what TQ tasks were submitted, but I didn\u0027t do that change either.\n\nI don\u0027t know how UpdateOp will fit into this. I suspect we may need UpdateOp and CompletionOp to represent a regular update and the task completion. But I\u0027m not sure. I hope it can fit in naturally...",
+      "revId": "a76b735b08bf345282bbafb9519e187e54671a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
