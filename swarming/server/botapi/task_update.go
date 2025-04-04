@@ -19,7 +19,14 @@ import (
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/errors"
+
+	apipb "go.chromium.org/luci/swarming/proto/api_v2"
+	internalspb "go.chromium.org/luci/swarming/proto/internals"
+	"go.chromium.org/luci/swarming/server/botsession"
 	"go.chromium.org/luci/swarming/server/botsrv"
 	"go.chromium.org/luci/swarming/server/model"
 	"go.chromium.org/luci/swarming/server/tasks"
@@ -135,49 +142,71 @@ type TaskUpdateResponse struct {
 //
 // Called by bots to report the tasks they are running to server.
 func (srv *BotAPIServer) TaskUpdate(ctx context.Context, body *TaskUpdateRequest, r *botsrv.Request) (botsrv.Response, error) {
-	updateOp, err := srv.processTaskUpdate(ctx, body, r)
+	_, completeOp, err := srv.processTaskUpdate(ctx, body, r)
 	if err != nil {
 		return nil, err
 	}
 
-	_ = updateOp
+	if completeOp != nil {
+		_, err := srv.completeTask(ctx, body, r, completeOp)
+		if err != nil {
+			return nil, err
+		}
+		session, err := srv.updateBotSession(ctx, r.Session)
+		if err != nil {
+			return nil, err
+		}
+		return &TaskUpdateResponse{OK: true, Session: session}, nil
+	}
+
 	return nil, status.Errorf(codes.Unimplemented, "not implemented yet")
 }
 
 // processTaskUpdate validates body and prepares the parameters to perform the task update.
 //
-// When success, returns the prepared tasks.UpdateOp. Otherwise return a grpc error.
-func (srv *BotAPIServer) processTaskUpdate(ctx context.Context, body *TaskUpdateRequest, r *botsrv.Request) (*tasks.UpdateOp, error) {
+// When success, returns the prepared tasks.UpdateOp (for output updates) or
+// tasks.CompleteOp (for task completion). Otherwise return a grpc error.
+func (srv *BotAPIServer) processTaskUpdate(ctx context.Context, body *TaskUpdateRequest, r *botsrv.Request) (*tasks.UpdateOp, *tasks.CompleteOp, error) {
 	if body.TaskID == "" {
-		return nil, status.Errorf(codes.InvalidArgument, "task ID is required")
+		return nil, nil, status.Errorf(codes.InvalidArgument, "task ID is required")
 	}
 	if r.CurrentTaskID != body.TaskID {
-		return nil, status.Errorf(codes.InvalidArgument, "wrong task ID %q: the bot is not executing this task", body.TaskID)
+		return nil, nil, status.Errorf(codes.InvalidArgument, "wrong task ID %q: the bot is not executing this task", body.TaskID)
 	}
 	reqKey, err := model.TaskIDToRequestKey(ctx, body.TaskID)
 	if err != nil {
 		// This should never happen, the task ID is the same as the one from
 		// datastore, which should have been validated.
-		return nil, status.Errorf(codes.FailedPrecondition, "invalid task ID %q", body.TaskID)
+		return nil, nil, status.Errorf(codes.FailedPrecondition, "invalid task ID %q", body.TaskID)
 	}
 	if body.CostUSD < 0 {
-		return nil, status.Errorf(codes.InvalidArgument, "negative cost %f", body.CostUSD)
+		return nil, nil, status.Errorf(codes.InvalidArgument, "negative cost %f", body.CostUSD)
 	}
 	if body.Duration != nil && *body.Duration < 0 {
-		return nil, status.Errorf(codes.InvalidArgument, "negative duration %f", *body.Duration)
+		return nil, nil, status.Errorf(codes.InvalidArgument, "negative duration %f", *body.Duration)
 	}
 	if (body.Duration == nil) != (body.ExitCode == nil) {
-		return nil, status.Errorf(
+		return nil, nil, status.Errorf(
 			codes.InvalidArgument,
 			"expected to have both duration and exit code or neither, got duration %v, exit code %v",
 			body.Duration, body.ExitCode)
 	}
 
 	if (body.Duration == nil) != (body.BotOverhead == nil) {
-		return nil, status.Errorf(
+		return nil, nil, status.Errorf(
 			codes.InvalidArgument,
 			"expected to have both duration and bot overhead or neither, got duration %v, bot overhead %v",
 			body.Duration, body.BotOverhead)
+	}
+
+	if !toCompleteTask(body) {
+		return &tasks.UpdateOp{
+			RequestKey:       reqKey,
+			BotID:            r.Session.BotId,
+			Output:           body.Output,
+			OutputChunkStart: body.OutputChunkStart,
+			ServerVersion:    srv.version,
+		}, nil, nil
 	}
 
 	var perfStats *model.PerformanceStats
@@ -194,7 +223,7 @@ func (srv *BotAPIServer) processTaskUpdate(ctx context.Context, body *TaskUpdate
 		}
 	}
 
-	return &tasks.UpdateOp{
+	return nil, &tasks.CompleteOp{
 		RequestKey:       reqKey,
 		BotID:            r.Session.BotId,
 		PerformanceStats: perfStats,
@@ -211,4 +240,57 @@ func (srv *BotAPIServer) processTaskUpdate(ctx context.Context, body *TaskUpdate
 		LifecycleTasks:   srv.lifecycleTasks,
 		ServerVersion:    srv.version,
 	}, nil
+}
+
+func (srv *BotAPIServer) completeTask(ctx context.Context, body *TaskUpdateRequest, r *botsrv.Request, taskCompletion *tasks.CompleteOp) (*tasks.CompleteTxnOutcome, error) {
+	var outcome *tasks.CompleteTxnOutcome
+	update := &model.BotInfoUpdate{
+		BotID:         r.Session.BotId,
+		EventDedupKey: body.RequestUUID,
+		Prepare: func(ctx context.Context, _ *model.BotInfo) (proceed bool, err error) {
+			outcome, err = srv.taskWriteOp.CompleteTxn(ctx, taskCompletion)
+			proceed = err == nil && outcome.Updated
+			return
+		},
+		CallInfo: botCallInfo(ctx, &model.BotEventCallInfo{
+			SessionID: r.Session.SessionId,
+		}),
+		CalculateEventType: func(ctx context.Context) (model.BotEventType, error) {
+			switch outcome.TaskState {
+			case apipb.TaskState_COMPLETED,
+				apipb.TaskState_TIMED_OUT,
+				apipb.TaskState_CANCELED:
+				return model.BotEventTaskCompleted, nil
+			case apipb.TaskState_KILLED:
+				return model.BotEventTaskKilled, nil
+			default:
+				return "", errors.Reason("unexpected task state %s", outcome.TaskState.String()).Err()
+			}
+		},
+	}
+
+	if err := srv.submitUpdate(ctx, update); err != nil {
+		if status.Code(err) != codes.Unknown {
+			return nil, err
+		}
+		return nil, status.Errorf(codes.Internal, "failed to update the task: %s", err)
+	}
+
+	srv.taskWriteOp.FinishCompleteOp(ctx, taskCompletion, outcome)
+	return outcome, nil
+}
+
+func toCompleteTask(body *TaskUpdateRequest) bool {
+	return body.ExitCode != nil || body.Canceled || body.HardTimeout || body.IOTimeout
+}
+
+// Bump the session expiry.
+func (srv *BotAPIServer) updateBotSession(ctx context.Context, session *internalspb.Session) ([]byte, error) {
+	session.DebugInfo = botsession.DebugInfo(ctx, srv.version)
+	session.Expiry = timestamppb.New(clock.Now(ctx).Add(botsession.Expiry))
+	newSession, err := botsession.Marshal(session, srv.hmacSecret)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "fail to marshal session proto: %s", err)
+	}
+	return newSession, nil
 }
