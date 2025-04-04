@@ -54,6 +54,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1ffd415_4340af52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-04-04T09:00:58Z",
+      "side": 1,
+      "message": "Hey Tiffany, thanks for your comments.\n\n1. Agreed, done.\n2. Agreed, I\u0027ve reused the letter highlighting component we already have (although it could be adapted for prefix matches)\n3. I think the main issue here is the number of devices that were being rendered. It should feel smoother now.\n\nA. I\u0027ve taken that into account while refactoring. I agree twe can definitely re-use it there.",
+      "parentUuid": "e0b40f84_4a0d52bb",
+      "revId": "c679d1383acb2f39b7a74e53905fc98cf1b657f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cbd5950_7ffa6ef0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-04-04T09:00:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6306e612_8f1c174e",
+      "revId": "c679d1383acb2f39b7a74e53905fc98cf1b657f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b65a5e2_a49853f2",
         "filename": "milo/ui/src/fleet/components/device_table/search_bar.tsx",
         "patchSetId": 7
@@ -83,6 +119,24 @@
       "side": 1,
       "message": "This onChange is only called when an option is selected, not as you type in the search box. I think the problem is that we are just rendering too many divs and we should be virtualizing them https://mui.com/material-ui/react-autocomplete/?srsltid\u003dAfmBOoqpwvANmozyY2cozrC59VUlQkbRzpG6T35xY-qB-UF0wFjjGGjt#virtualization",
       "parentUuid": "9b65a5e2_a49853f2",
+      "revId": "c679d1383acb2f39b7a74e53905fc98cf1b657f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf9b3ae_b6473419",
+        "filename": "milo/ui/src/fleet/components/device_table/search_bar.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-04-04T09:00:58Z",
+      "side": 1,
+      "message": "I think virtualization would help a lot here since we render thousands of items. I\u0027ve tried both tanstack-reactand react-virtuoso but they wouldn\u0027t work well with the MUI Autocomplete component. I found out we have a built in text autocomplete component which works well. The component allows to fetch \u0027suggestions\u0027 on demand so I\u0027ve adapted to display a fixed number of devices with prefix match. This helps a lot with performance. However, we don\u0027t have scrolling behaviour now. I feel, we can omit it in this first version, and if it\u0027s something users really want add it in the future?",
+      "parentUuid": "96712466_4aab86fc",
       "revId": "c679d1383acb2f39b7a74e53905fc98cf1b657f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
