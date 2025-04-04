@@ -46,6 +46,30 @@
       },
       "revId": "dc8cb24e44da0e15bf7b4320dd7387ef85e8f356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec609fd3_aa8f0abe",
+        "filename": "milo/ui/src/fleet/components/device_table/device_search_bar.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-04-04T18:28:39Z",
+      "side": 1,
+      "message": "Looking at the demo I think I agree with Pietro\u0027s feedback here - I think we should try to make the shadows a bit less harsh.\n\nThe only other page that the TextAutocomplete component is used in is https://ci.chromium.org/ui/tests/p/chrome/clusters - \n\nSo as long as the owners of that page (LUCI UI) are okay with our style changes, I think we can propose changing the root component styles. \n\nNote that LUCI UI is in the process of transitioning to the same design spec that we are using ( http://go/at\u0026d-spec ), so if we can adjust this style in a way that\u0027s more consistent with that spec, it\u0027s potentially beneficial to both of our teams. \n\n@mdraz@google.com as an FYI",
+      "parentUuid": "204e2285_3c386e17",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 21
+      },
+      "revId": "dc8cb24e44da0e15bf7b4320dd7387ef85e8f356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

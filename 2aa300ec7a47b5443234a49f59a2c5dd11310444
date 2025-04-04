@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f046755_b04d32f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-04-04T18:28:39Z",
+      "side": 1,
+      "message": "Thank you for addressing feedback! I tried out the new demo, and it feels a lot smoother now with fewer matches.\n\nSome high level feeback:\n\n- I think it would be good to have tests for this change, even if they\u0027re potentially relatively simple ones. ie: Checking that the component renders or potentially testing the matching logic. We don\u0027t need to test \u003cTextAutocomplete /\u003e\u0027s logic thoroughly ourselves because that\u0027s separate code - but for the pieces we\u0027re adding ourselves, it would be good to test it. \n\n\nI also have some more high level UX feedback: https://screenshot.googleplex.com/3T4ZHttVNMdk5Ro\n\n1. I agree with Pietro that the drop shadow being harsher than on other elements in our UI stands out - From the comments I see that the CSS was a bit tricky to figure out - but I think we should still try to make this look more consistent with the feel of the rest of the app. \n2. The \"x\" icon that shows up stands out visually because the red color is very striking. I think this is more than it needs to stand out because clearing this field will probably not be a super common action. It would be nice to style this to be grey, so that it feels more subtle. \n3. When typing, I see that a blue back arrow button pops up, but it disappears before I can click it or do anything with it. I find this arrow to be confusing because I don\u0027t know what it does, and it also stands out - I think it might be better to disable this functionality, so that it\u0027s just the \"x\" even when users are typing.",
+      "revId": "2aa300ec7a47b5443234a49f59a2c5dd11310444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
