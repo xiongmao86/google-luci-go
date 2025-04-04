@@ -22,6 +22,30 @@
       },
       "revId": "dc8cb24e44da0e15bf7b4320dd7387ef85e8f356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "204e2285_3c386e17",
+        "filename": "milo/ui/src/fleet/components/device_table/device_search_bar.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-04-04T15:02:39Z",
+      "side": 1,
+      "message": "That makes sense. However, I have tried a few css selectors combination but couldn\u0027t make it work well. The Autocomplete component has some internal state on when the input is focused or whether the dropdown is displayed which makes it a bit tricky.",
+      "parentUuid": "84c4fd0d_39538c8b",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 21
+      },
+      "revId": "dc8cb24e44da0e15bf7b4320dd7387ef85e8f356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
