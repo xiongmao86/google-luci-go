@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b7c1663_1b35fa5e",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_order.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-04T22:41:56Z",
+      "side": 1,
+      "message": "Ah, true, I should pass back err from isAncestor. Fixed.",
+      "parentUuid": "7eb57ffe_d5cbb336",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 14
+      },
+      "revId": "c1b3094cc50ebcf1da067f46ac16f6bffdf12e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9218988e_bc81de0f",
@@ -77,6 +101,30 @@
       "writtenOn": "2025-04-02T22:39:31Z",
       "side": 1,
       "message": "nit: maybe give a hint this might have been caused by f****ed up timestamps in commits (e.g. by including the timestamp passed to \"--shallow-since\")",
+      "range": {
+        "startLine": 82,
+        "startChar": 67,
+        "endLine": 82,
+        "endChar": 72
+      },
+      "revId": "c1b3094cc50ebcf1da067f46ac16f6bffdf12e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ee0a94_e08dca30",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_order.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-04T22:41:56Z",
+      "side": 1,
+      "message": "I just realized that I still need to loop for these fetches because merge commits exist anyway. Fixed.",
+      "parentUuid": "9218988e_bc81de0f",
       "range": {
         "startLine": 82,
         "startChar": 67,
