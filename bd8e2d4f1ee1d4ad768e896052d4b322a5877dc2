@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f32f2e_60557aa9",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/rri_summary_header.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-04-04T12:55:55Z",
+      "side": 1,
+      "message": "Any reasons why is this declared as a `styled.div` instead of using the usual css prop?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "bd8e2d4f1ee1d4ad768e896052d4b322a5877dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73395ebf_ac3d9bd0",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/rri_summary_header.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-04-04T12:55:55Z",
+      "side": 1,
+      "message": "Can be simplified with the same result \n\nscreen after the edit: https://screenshot.googleplex.com/A4hFkbbVRJ74936.png\n\n```suggestion\n  return (\n   \u003cContainer\u003e\n      \u003cTypography variant\u003d\"h4\"\u003eMy Requests\u003c/Typography\u003e\n      \u003cdiv css\u003d{{ marginTop: 24 }}\u003e\n        \u003cTypography variant\u003d\"subhead1\"\u003eTask status\u003c/Typography\u003e\n        \u003cdiv\n          css\u003d{{\n            display: \u0027flex\u0027,\n            justifyContent: \u0027space-around\u0027,\n            marginTop: 5,\n          }}\n        \u003e\n          \u003cSingleMetric name\u003d\"In Progress\" value\u003d{7} total\u003d{9} /\u003e\n          \u003cSingleMetric name\u003d\"Completed\" value\u003d{2} total\u003d{9} /\u003e\n          \u003cSingleMetric name\u003d\"Material Sourcing\" value\u003d{2} total\u003d{9} /\u003e\n          \u003cSingleMetric name\u003d\"Build\" value\u003d{2} total\u003d{9} /\u003e\n          \u003cSingleMetric name\u003d\"QA\" value\u003d{1} total\u003d{9} /\u003e\n          \u003cSingleMetric name\u003d\"Config\" value\u003d{1} total\u003d{9} /\u003e\n        \u003c/div\u003e\n      \u003c/div\u003e\n    \u003c/Container\u003e\n  );\n```",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 0
+      },
+      "revId": "bd8e2d4f1ee1d4ad768e896052d4b322a5877dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
