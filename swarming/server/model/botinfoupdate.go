@@ -154,7 +154,7 @@ type BotInfoUpdate struct {
 
 	// EventType is what event is causing this BotInfo update to be recorded.
 	//
-	// Required.
+	// Required, unless CalculateEventType is provided.
 	EventType BotEventType
 
 	// EventDedupKey is an optional string used to skip duplicate events.
@@ -246,6 +246,14 @@ type BotInfoUpdate struct {
 	// but the actual ID is empty, the RBE session will just use BotID as its
 	// bot ID.
 	EffectiveBotIDInfo *RBEEffectiveBotIDInfo
+
+	// CalculateEventType is an optional callback called in the transaction
+	// after Prepare, but before applying the update.
+	//
+	// It is used to calculate the event type based on Prepare outcome.
+	//
+	// Will be called only if EventType is not provided.
+	CalculateEventType func(ctx context.Context) (BotEventType, error)
 }
 
 // BotEventCallInfo is information describing the bot API call.
@@ -459,6 +467,18 @@ func (u *BotInfoUpdate) execute(ctx context.Context) (*SubmittedBotInfoUpdate, e
 		case !proceed:
 			return nil, errSkippedUpdate
 		}
+	}
+
+	if u.EventType == "" && u.CalculateEventType != nil {
+		var err error
+		u.EventType, err = u.CalculateEventType(ctx)
+		if err != nil {
+			return nil, errors.Annotate(err, "in CalculateEventType callback").Err()
+		}
+	}
+
+	if u.EventType == "" {
+		return nil, errors.New("missing event type")
 	}
 
 	// Do nothing if deleting an already absent BotInfo.
