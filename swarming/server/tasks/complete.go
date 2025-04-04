@@ -168,7 +168,7 @@ func (m *managerImpl) CompleteTxn(ctx context.Context, op *CompleteOp) (*Complet
 		trs:              trs,
 		now:              now,
 	}
-	outputChunks, err := m.updateTxn(ctx, commonUpdates)
+	outputChunks, err := m.runUpdateTxn(ctx, commonUpdates)
 	if err != nil {
 		return nil, status.Errorf(codes.Internal, "failed to save output for task %q", taskID)
 	}
@@ -176,7 +176,6 @@ func (m *managerImpl) CompleteTxn(ctx context.Context, op *CompleteOp) (*Complet
 		for _, oc := range outputChunks {
 			toPut = append(toPut, oc)
 		}
-
 	}
 
 	if op.PerformanceStats != nil {

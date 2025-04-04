@@ -18,9 +18,15 @@ import (
 	"context"
 	"time"
 
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
+
+	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 	"go.chromium.org/luci/swarming/server/model"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 // UpdateOp represents an operation of a bot updating the task it's running.
@@ -47,6 +53,70 @@ type UpdateOp struct {
 	now time.Time
 }
 
+type UpdateTxnOutcome struct {
+	// True if updated, false if the task cannot be performed, e.g. the task has
+	// been completed.
+	Updated bool
+
+	// Task State after the update. Usually it should still be RUNNING. But it's
+	// possible that the task has been completed with "BOT_DIED" state.
+	// In fact those two states  lead to the same bot event BotTaskUpdate,
+	// so maybe it's not needed.
+	TaskState apipb.TaskState
+
+	// Whether the bot should stop running the task.
+	MustStop bool
+}
+
+func (m *managerImpl) UpdateTxn(ctx context.Context, op *UpdateOp) (*UpdateTxnOutcome, error) {
+	taskID := model.RequestKeyToTaskID(op.RequestKey, model.AsRunResult)
+	trr := &model.TaskRunResult{Key: model.TaskRunResultKey(ctx, op.RequestKey)}
+	trs := &model.TaskResultSummary{Key: model.TaskResultSummaryKey(ctx, op.RequestKey)}
+	switch err := datastore.Get(ctx, trr, trs); {
+	case errors.Is(err, datastore.ErrNoSuchEntity):
+		return nil, status.Errorf(codes.NotFound, "task %q not found", taskID)
+	case err != nil:
+		return nil, status.Errorf(codes.Internal, "failed to get task %q: %s", taskID, err)
+	}
+
+	if trr.BotID != op.BotID {
+		return nil, status.Errorf(codes.InvalidArgument, "task %q is not running by bot %q", taskID, op.BotID)
+	}
+
+	if !trs.IsActive() {
+		if trs.State == apipb.TaskState_BOT_DIED {
+			return &UpdateTxnOutcome{Updated: false, TaskState: trs.State, MustStop: true}, nil
+		}
+		return nil, status.Errorf(codes.FailedPrecondition, "task %q is already completed", taskID)
+	}
+
+	toPut := []any{trr, trs}
+	op.trr = trr
+	op.trs = trs
+	op.now = clock.Now(ctx).UTC()
+
+	trr.CostUSD = max(trr.CostUSD, op.CostUSD)
+	trr.ServerVersions = addServerVersion(trr.ServerVersions, m.serverVersion)
+	trs.CostUSD = trr.CostUSD
+	trs.ServerVersions = addServerVersion(trs.ServerVersions, m.serverVersion)
+
+	outputChunks, err := m.runUpdateTxn(ctx, op)
+	if err != nil {
+		logging.Errorf(ctx, "failed to update task %q: %s", taskID, err)
+		return nil, status.Errorf(codes.Internal, "failed to update task %q", taskID)
+	}
+	if len(outputChunks) > 0 {
+		for _, oc := range outputChunks {
+			toPut = append(toPut, oc)
+		}
+	}
+	if err := datastore.Put(ctx, toPut...); err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to update task %q: %s", taskID, err)
+	}
+
+	return &UpdateTxnOutcome{Updated: true, TaskState: trs.State, MustStop: trr.Killing}, nil
+}
+
 // updateTxn performs the shared updates on task result entities for both
 // task update and completion.
 //
@@ -55,7 +125,7 @@ type UpdateOp struct {
 // task update and completion.
 //
 // Updates op.trr and op.trs in place, and return the new/updated TaskOutputChunk.
-func (m *managerImpl) updateTxn(ctx context.Context, op *UpdateOp) ([]*model.TaskOutputChunk, error) {
+func (m *managerImpl) runUpdateTxn(ctx context.Context, op *UpdateOp) ([]*model.TaskOutputChunk, error) {
 	trr := op.trr
 	trs := op.trs
 

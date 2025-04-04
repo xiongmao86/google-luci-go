@@ -257,9 +257,13 @@ func TestCompleteOp(t *testing.T) {
 			assert.That(t, trs.DurationSecs.Get(), should.Equal(duration))
 			assert.That(t, trs.State, should.Equal(apipb.TaskState_COMPLETED))
 			assert.That(t, trs.Failure, should.BeTrue)
+			assert.That(t, trs.Modified, should.Match(now))
 			assert.That(t, trs.Completed.Get(), should.Match(now))
 			assert.That(t, trs.CASOutputRoot, should.Match(casOutput))
 			assert.That(t, trs.CIPDPins, should.Match(cipdPins))
+			assert.That(t, trs.CostUSD, should.Equal(0.35))
+			assert.That(t, trs.ServerVersions, should.Match(
+				[]string{"cur-version", "v1", "v2"}))
 
 			trr := &model.TaskRunResult{
 				Key: model.TaskRunResultKey(ctx, reqKey),
@@ -269,6 +273,8 @@ func TestCompleteOp(t *testing.T) {
 			}
 			assert.NoErr(t, datastore.Get(ctx, trr, savedPerfStats))
 
+			assert.That(t, trr.ServerVersions, should.Match(
+				[]string{"cur-version", "v1"}))
 			assert.That(t, trr.DeadAfter.IsSet(), should.BeFalse)
 
 			saved, err := savedPerfStats.ToProto()
@@ -309,6 +315,7 @@ func TestCompleteOp(t *testing.T) {
 			assert.That(t, trs.DurationSecs.Get(), should.Equal(duration))
 			assert.That(t, trs.State, should.Equal(apipb.TaskState_COMPLETED))
 			assert.That(t, trs.Failure, should.BeFalse)
+			assert.That(t, trs.Modified, should.Match(now))
 			assert.That(t, trs.Completed.Get(), should.Match(now))
 
 			assert.That(t, tqt.Pending(tqt.CancelChildren), should.Match([]string{runID}))
