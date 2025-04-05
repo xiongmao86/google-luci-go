@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87976f9e_98c90636",
+        "filename": "common/git/testrepo/testrepo.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-05T00:50:56Z",
+      "side": 1,
+      "message": "turns out the default changed from master to main in git 2.49 which I just happened to have in PATH, but bots have 2.48 🙃",
+      "revId": "22321de36089a3156e1d1fd0ac977de637f4fd10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
