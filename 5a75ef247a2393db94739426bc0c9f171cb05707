@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d60b27_03e9cfda",
+        "filename": "swarming/server/botapi/task_update.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-05T00:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "473195fd_23a88fdb",
+      "range": {
+        "startLine": 197,
+        "startChar": 10,
+        "endLine": 197,
+        "endChar": 17
+      },
+      "revId": "5a75ef247a2393db94739426bc0c9f171cb05707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d96f43a_1e93a187",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-04-04T22:51:39Z",
       "side": 1,
       "message": "I think it will be cleaner if Prepare returns model.BotEventType instead.",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 73
+      },
+      "revId": "5a75ef247a2393db94739426bc0c9f171cb05707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc34c3f7_fe413cb8",
+        "filename": "swarming/server/botinfo/update.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-05T00:12:16Z",
+      "side": 1,
+      "message": "Done\n\nThat was what I did before, I changed it because it seems to leak Bot related logic to task operations.",
+      "parentUuid": "7d96f43a_1e93a187",
       "range": {
         "startLine": 256,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef034af6_564c5a97",
+        "filename": "swarming/server/botinfo/update.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-05T00:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44c75873_04287299",
+      "range": {
+        "startLine": 447,
+        "startChar": 3,
+        "endLine": 447,
+        "endChar": 17
+      },
+      "revId": "5a75ef247a2393db94739426bc0c9f171cb05707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15bc662a_5a1a6ee4",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff658fed_326a8261",
+        "filename": "swarming/server/botinfo/update.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-05T00:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15bc662a_5a1a6ee4",
+      "range": {
+        "startLine": 473,
+        "startChar": 2,
+        "endLine": 473,
+        "endChar": 13
+      },
+      "revId": "5a75ef247a2393db94739426bc0c9f171cb05707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d1153df_97af8295",
@@ -123,6 +219,30 @@
       "writtenOn": "2025-04-04T22:51:39Z",
       "side": 1,
       "message": "I used \"abandon\" verb for \"the bot has disappeared while working on a task\". This is different from cancelation. \n\nIs it the same usage? Should AbandonOp be removed in favor of CompleteOp then?",
+      "range": {
+        "startLine": 31,
+        "startChar": 64,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "5a75ef247a2393db94739426bc0c9f171cb05707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32694a0c_99d184ce",
+        "filename": "swarming/server/tasks/complete.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-05T00:12:16Z",
+      "side": 1,
+      "message": "I think \"completion\" as making the task immutable, so we could just use CompleteOp for abandon. But I didn\u0027t look into the logic of abandoning a task too deeply. I\u0027ll remove this comment for now and revisit later.",
+      "parentUuid": "8d1153df_97af8295",
       "range": {
         "startLine": 31,
         "startChar": 64,
