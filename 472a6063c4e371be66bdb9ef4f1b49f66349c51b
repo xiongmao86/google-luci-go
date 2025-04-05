@@ -22,6 +22,30 @@
       },
       "revId": "472a6063c4e371be66bdb9ef4f1b49f66349c51b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c980b8dd_c765cc39",
+        "filename": "lucicfg/depsource/gitsource/cmd/starwalk/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-05T05:27:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f529f512_5d414c22",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "472a6063c4e371be66bdb9ef4f1b49f66349c51b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
