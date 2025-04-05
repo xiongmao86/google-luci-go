@@ -354,10 +354,14 @@ func (srv *BotAPIServer) Claim(ctx context.Context, body *ClaimRequest, r *botsr
 		EventType:     eventType,
 		EventDedupKey: body.ClaimID,
 		TasksManager:  srv.tasksManager,
-		Prepare: func(ctx context.Context, bot *model.BotInfo) (proceed bool, err error) {
+		Prepare: func(ctx context.Context, bot *model.BotInfo) *botinfo.PrepareOutcome {
 			if bot == nil {
-				return false, errors.Reason("unexpectedly missing BotInfo entity").Err()
+				return &botinfo.PrepareOutcome{
+					Proceed: true,
+					Err:     errors.Reason("unexpectedly missing BotInfo entity").Err(),
+				}
 			}
+			var err error
 			outcome, err = srv.tasksManager.ClaimTxn(ctx, &tasks.ClaimOp{
 				Request:             details.req,
 				TaskToRunKey:        ttr.Key,
@@ -367,8 +371,11 @@ func (srv *BotAPIServer) Claim(ctx context.Context, body *ClaimRequest, r *botsr
 				BotLogsCloudProject: r.Session.BotConfig.LogsCloudProject,
 				BotIdleSince:        bot.IdleSince.Get(),
 			})
-			proceed = err == nil && outcome.Claimed
-			return
+
+			return &botinfo.PrepareOutcome{
+				Proceed: err == nil && outcome.Claimed,
+				Err:     err,
+			}
 		},
 		State: state,
 		CallInfo: botCallInfo(ctx, &botinfo.CallInfo{
