@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d070b659_c7835972",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-07T22:49:46Z",
+      "side": 1,
+      "message": "Still need to figure out how to use your fancy local git repo test framework to add a test for this. But I tested it for real and it mostly works (except it gets somewhat confused when given non-existing commits, or paths, or files).",
+      "revId": "2231d101cadccb6cd0643ecbe338e8fe51c19164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db0e5d60_c69170f1",
+        "filename": "lucicfg/pkg/remote.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-07T22:49:46Z",
+      "side": 1,
+      "message": "I\u0027m cheap. I don\u0027t want to create empty directories in `~` unless they are really needed.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 70
+      },
+      "revId": "2231d101cadccb6cd0643ecbe338e8fe51c19164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
