@@ -278,7 +278,7 @@ func (s *recorderServer) UpdateInvocation(ctx context.Context, in *pb.UpdateInvo
 	commitTimestamp, err := mutateInvocation(ctx, invID, func(ctx context.Context) error {
 		shouldFinalizeInvocation = false
 		var err error
-		if ret, err = invocations.Read(ctx, invID, invocations.AllFields); err != nil {
+		if ret, err = invocations.Read(ctx, invID); err != nil {
 			return err
 		}
 		// Perform validation and permission checks in the same transaction

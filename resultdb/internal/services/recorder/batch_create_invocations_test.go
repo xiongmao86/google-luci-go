@@ -343,11 +343,11 @@ func TestBatchCreateInvocations(t *testing.T) {
 			ctx, cancel := span.ReadOnlyTransaction(ctx)
 			defer cancel()
 
-			inv, err := invocations.Read(ctx, "u-batch-inv", invocations.AllFields)
+			inv, err := invocations.Read(ctx, "u-batch-inv")
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, inv, should.Match(expected))
 
-			inv2, err := invocations.Read(ctx, "u-batch-inv2", invocations.AllFields)
+			inv2, err := invocations.Read(ctx, "u-batch-inv2")
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, inv2, should.Match(expected2))
 
