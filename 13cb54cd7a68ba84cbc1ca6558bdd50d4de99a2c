@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c603a4b_0baeddde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T08:41:47Z",
+      "side": 1,
+      "message": "Also added a migration guide (which will go in g3doc instead, but useful for discussion)",
+      "revId": "13cb54cd7a68ba84cbc1ca6558bdd50d4de99a2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9635c854_6abf2fef",
+        "filename": "resultdb/proto/v1/failure_reason.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T08:41:47Z",
+      "side": 1,
+      "message": "I worry that this will be a lot of work to fill in. It will also be annoying to users if we format the stack trace in a different way to what they are used to seeing from their langauage. Maybe we can make an optional structured field for analysis?  But then I don\u0027t know what the incentive to fill this in would be if we aren\u0027t using it yet.  Perhaps this should be something we introduce later when we are actually going to do some analysis with it.",
+      "parentUuid": "c217bb58_561a33da",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fca089c_4488e833",
         "filename": "resultdb/proto/v1/failure_reason.proto",
         "patchSetId": 1
@@ -117,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c6f66e2_f5c8cfb0",
+        "filename": "resultdb/proto/v1/failure_reason.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T08:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fca089c_4488e833",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ecf1792_3ccf643b",
@@ -136,6 +184,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc19ae8b_5766a9f4",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T08:41:47Z",
+      "side": 1,
+      "message": "This is tricky.  At least for legacy systems we will require associating test results with an invocation with no work unit.  Do we want to redefine this as \"a legacy invocation can be used as a work unit\"?",
+      "parentUuid": "8ecf1792_3ccf643b",
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a37c5097_a761655f",
         "filename": "resultdb/proto/v1/test_result.proto",
         "patchSetId": 1
@@ -147,6 +213,24 @@
       "writtenOn": "2025-04-07T06:34:49Z",
       "side": 1,
       "message": "Is the name going to become workunits/{WORK_UNIT_ID}/tests/{URL_ESCAPED_TEST_ID}/results/{RESULT_ID}?",
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c587f849_a873cc61",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T08:41:47Z",
+      "side": 1,
+      "message": "Does this force any use cases to issue extra RPCs to discover the work unit when they already have the invocation?  I also guess this depends on the legacy invocation as work unit decision as well.",
+      "parentUuid": "a37c5097_a761655f",
       "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -176,6 +260,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13db5abc_87ffbc37",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T08:41:47Z",
+      "side": 1,
+      "message": "How would you suggest making it clear?",
+      "parentUuid": "6edab272_4a1cf693",
+      "range": {
+        "startLine": 48,
+        "startChar": 40,
+        "endLine": 48,
+        "endChar": 63
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d99f318_228f36b5",
         "filename": "resultdb/proto/v1/test_result.proto",
         "patchSetId": 1
@@ -187,6 +295,30 @@
       "writtenOn": "2025-04-03T23:33:52Z",
       "side": 1,
       "message": "Discussion: do we want to deprecate this field?\n\nIt seems with this CL we changing direction to actively deprecate test_id and variant.\n\nPros:\n- we simplify in that we standardize on one representation in the long-run. This reduces need for clients to convert between ID formats and clients struggling with APIs where only one or the other form of ID can be used.\n\nCons:\n- a flat-form (or flatter-form) ID is convenient for scenarios that just care about grouping by Test and don\u0027t care about the test substructure, e.g.\n\nE.G. \nGROUP BY test_id, variant_hash becomes\nGROUP BY test_id_structured.module_name, test_id_structured.module_variant_hash, test_id_structured.coarse_name, test_id_structured.fine_name, test_id_structured.case_name.\n\nWhat other factors do we see here?\n\n\u003d\u003d\u003d\u003d\n\nAs an aside, test_id is convenient as a clustering key in BigQuery as we are limited in how many clustering keys we have, and because BigQuery maintains column level metadata in each chunk for pruning, clustering by test_id still helps with queries on test_id_structured. I confirmed this by observing that:\n\nSELECT COUNT(1) FROM internal.test_results\nWHERE partition_time \u003e TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)\nAND STARTS_WITH(test_id_structured.case_name, \u0027a\u0027)\n\nand\n\nSELECT COUNT(1) FROM internal.test_results\nWHERE partition_time \u003e TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)\nAND STARTS_WITH(test_id, \u0027a\u0027)\n\nboth have same amount of data scanned.\n\n(Notably, having a test_id_structured_hash wouldn\u0027t have such a benefit as it doesn\u0027t share lexicographical ordering with the underlying test ID structure.)\n\nI say this is an aside, as we could use such a key for clustering even if we don\u0027t use test_id in protos or expose it in our views.",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f474abf_1dd04c62",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T08:41:47Z",
+      "side": 1,
+      "message": "Note that this is deprecated for input (i.e. upload).  I think it is valid to have structured be the only supported upload (eventually), but still provide both representations to readers. That was the approach I was trying to take here (let me know if it is not consistent). What do you think?",
+      "parentUuid": "3d99f318_228f36b5",
       "range": {
         "startLine": 65,
         "startChar": 5,
@@ -232,6 +364,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d896577_8e00b240",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T08:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3577b826_eda60351",
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db59bd19_6b6b194c",
@@ -249,6 +399,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3a1c3bc_95c9438e",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T08:41:47Z",
+      "side": 1,
+      "message": "It is not OUTPUT_ONLY until we migrate all existing LUCI uploaders.",
+      "parentUuid": "db59bd19_6b6b194c",
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec5ec6f2_7081bc81",
@@ -262,6 +430,30 @@
       "writtenOn": "2025-04-03T05:55:14Z",
       "side": 1,
       "message": "Perhaps more specific: test identifier?\n\nBecause we did not explicitly mention about \"test identity\" before.",
+      "range": {
+        "startLine": 157,
+        "startChar": 78,
+        "endLine": 158,
+        "endChar": 13
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "832274fe_3dd711f9",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T08:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec5ec6f2_7081bc81",
       "range": {
         "startLine": 157,
         "startChar": 78,
@@ -297,6 +489,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c4e2427_75fc7cb4",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T08:41:47Z",
+      "side": 1,
+      "message": "We don\u0027t have a limit at present, this has been discussed a few times.  We need to check existing usage and come up with a limit.",
+      "parentUuid": "40848cf7_1e15df91",
+      "range": {
+        "startLine": 160,
+        "startChar": 11,
+        "endLine": 160,
+        "endChar": 21
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ad21fdc_eb7cceb0",
         "filename": "resultdb/proto/v1/test_result.proto",
         "patchSetId": 1
@@ -314,6 +530,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07911054_8c4071b5",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T08:41:47Z",
+      "side": 1,
+      "message": "I\u0027m not sure.  If the description is correct then it should be marked deprecated.  But if it holds the hash of the module variant as well then it is not deprecated.  Patrick, can you clarify?",
+      "parentUuid": "4ad21fdc_eb7cceb0",
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97367c4d_017e1659",
         "filename": "resultdb/proto/v1/test_result.proto",
         "patchSetId": 1
@@ -325,6 +559,30 @@
       "writtenOn": "2025-04-03T23:33:52Z",
       "side": 1,
       "message": "In my thinking, invocations are currently closest to work units, so it would make more sense to:\n\nput current invocation id in work_unit_id field.\nif we are querying from a root invocation, put it in the root_invocation_id field.\n\nThe field values themselves would not be stored under test results, they would come from the invocation inclusion graph aka root invocation -\u003e work unit inclusions.",
+      "range": {
+        "startLine": 224,
+        "startChar": 9,
+        "endLine": 224,
+        "endChar": 21
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c6c473c_484dc6c6",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T08:41:47Z",
+      "side": 1,
+      "message": "Lets discuss in person",
+      "parentUuid": "97367c4d_017e1659",
       "range": {
         "startLine": 224,
         "startChar": 9,
@@ -376,6 +634,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee5ae8d_cee4a3f0",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T08:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d7e216f_b656c07d",
+      "range": {
+        "startLine": 257,
+        "startChar": 65,
+        "endLine": 257,
+        "endChar": 70
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d615e796_b805cac1",
@@ -389,6 +671,24 @@
       "writtenOn": "2025-04-03T05:55:14Z",
       "side": 1,
       "message": "nits: should we move run_number above attempt_number, because a run may have more than 1 attempt?",
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3193c11_01a1a0cc",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T08:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d615e796_b805cac1",
       "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -467,6 +767,24 @@
       "writtenOn": "2025-04-04T07:06:16Z",
       "side": 1,
       "message": "How is this different from the `DetailedStatus` for skip. The `SKIP_DEMOTED_UNSTABLE` in `DetailedStatus` and `REASON_DEMOTION` feel quite similar. Is `DetailedStatus` enough to categorize different type of skips?\n\nNote that AnTS re-use the SkippedReason type in work unit, it might be a reason to keep the reaon_type here since work unit won\u0027t have the `DetailedStatus` field, however, they are not setting any value in the reason_type field for work-unit in tradefed.",
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e46035d2_25119d40",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T08:41:47Z",
+      "side": 1,
+      "message": "Interesting thought, I am inclined to agree. What do others think?",
+      "parentUuid": "d365240a_aad64041",
       "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -590,6 +908,30 @@
           ]
         }
       ],
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03dc356_ec426712",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T08:41:47Z",
+      "side": 1,
+      "message": "Yes, this is a string field in AnTS, but these are the only values used in the existing data, so an enum seemed more appropriate.",
+      "parentUuid": "6b420a7a_92181918",
+      "range": {
+        "startLine": 460,
+        "startChar": 5,
+        "endLine": 460,
+        "endChar": 16
+      },
       "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
