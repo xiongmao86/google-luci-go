@@ -115,13 +115,13 @@ export function LookupResults({ name }: LookupResultsProps) {
     );
   }
 
-  const summary = interpretLookupResults(response);
-  const directIncluders = summary.directIncluders;
-  const indirectIncluders = summary.indirectIncluders;
+  const summary = response ? interpretLookupResults(response) : null;
+  const directIncluders = summary ? summary.directIncluders : [];
+  const indirectIncluders = summary ? summary.indirectIncluders : [];
 
   const getIncluderTooltip = (group: string) => {
     const includers: string[][] =
-      summary.includers.get(group)!.includesIndirectly;
+      summary?.includers.get(group)!.includesIndirectly || [];
     const content: string[] = [];
     includers.forEach((groupNames: string[]) => {
       // Replace blank groups with an ellipsis.

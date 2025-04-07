@@ -91,9 +91,6 @@ export function GroupForm({ name, refetchList }: GroupFormProps) {
     refetch,
   } = useQuery({
     ...client.GetGroup.query({ name: name }),
-    onSuccess: (response) => {
-      setIsExternal(isExternalGroupName(response?.name));
-    },
     refetchOnWindowFocus: false,
   });
 
@@ -292,6 +289,9 @@ export function GroupForm({ name, refetchList }: GroupFormProps) {
   const callerCanModify: boolean = response?.callerCanModify || false;
   const callerCanViewMembers: boolean = response?.callerCanViewMembers || false;
   const numRedacted: number = response?.numRedacted || 0;
+  if (isExternal === undefined) {
+    setIsExternal(isExternalGroupName(response?.name || ''));
+  }
 
   return (
     <>

@@ -105,7 +105,7 @@ export function TestAnalysisDetailsPage() {
       </Box>
     );
   }
-  const suspect = analysis.nthSectionResult?.suspect
+  const suspect = analysis?.nthSectionResult?.suspect
     ? [analysis.nthSectionResult.suspect]
     : [];
   return (
@@ -114,9 +114,9 @@ export function TestAnalysisDetailsPage() {
         <Typography variant="h5" gutterBottom>
           Analysis Details
         </Typography>
-        <TestAnalysisOverview analysis={analysis} />
+        {analysis && <TestAnalysisOverview analysis={analysis} />}
       </div>
-      {analysis.culprit && (
+      {analysis && analysis.culprit && (
         <div className="section">
           <Typography variant="h5" gutterBottom>
             Culprit Details
@@ -150,7 +150,7 @@ export function TestAnalysisDetailsPage() {
         <TabPanel value={currentTab} name={AnalysisComponentTabs.NTH_SECTION}>
           <NthSectionAnalysisTable
             result={
-              analysis.nthSectionResult &&
+              analysis && analysis.nthSectionResult &&
               GenericNthSectionAnalysisResult.fromTest(
                 analysis.nthSectionResult,
               )
@@ -171,7 +171,7 @@ export function TestAnalysisDetailsPage() {
         <Typography variant="h5" gutterBottom>
           Test Failures
         </Typography>
-        <TestFailuresTable testFailures={analysis.testFailures} />
+        <TestFailuresTable testFailures={analysis?.testFailures} />
       </div>
     </>
   );

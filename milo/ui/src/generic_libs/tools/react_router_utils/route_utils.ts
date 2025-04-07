@@ -128,9 +128,8 @@ function regexpsForRoutesImpl(
 
       return (
         // The prefix matches the route path.
-        composableRegexpForPattern(routePath) +
-        // The suffix is empty, is '/', or matches a child route.
-        `(|/|${regexpsForRoutesImpl(route.children, childPrefix)})`
+        (composableRegexpForPattern(routePath) + // The suffix is empty, is '/', or matches a child route.
+        `(|/|${regexpsForRoutesImpl(route.children, childPrefix)})`)
       );
     })
     .filter((routeRegexp) => routeRegexp !== null);

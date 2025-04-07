@@ -48,9 +48,10 @@ export const BugPage = () => {
 
   const bugSystem = 'buganizer';
 
-  const { isLoading, error, isSuccess, data } = useQuery(
-    ['bug', bugSystem, id],
-    async () => {
+  const { isLoading, error, isSuccess, data } = useQuery({
+    queryKey: ['bug', bugSystem, id],
+
+    queryFn: async () => {
       const request: LookupBugRequest = {
         system: bugSystem,
         // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
@@ -58,11 +59,10 @@ export const BugPage = () => {
       };
       return await service.LookupBug(request);
     },
-    {
-      enabled: !!(bugSystem && id),
-      retry: prpcRetrier,
-    },
-  );
+
+    enabled: !!(bugSystem && id),
+    retry: prpcRetrier
+  });
 
   useEffect(() => {
     if (isSuccess && data?.rules?.length === 1) {
@@ -121,8 +121,7 @@ export const BugPage = () => {
                     // Because of the design of the RPC, it cannot tell us if there are
                     // rules we do not have access to. If the user is not logged in,
                     // assume a rule exists and prompt the user to log in.
-                    <>
-                      Please{' '}
+                    (<>Please{' '}
                       <Link
                         data-testid="error_login_link"
                         href={getLoginUrl(
@@ -130,9 +129,8 @@ export const BugPage = () => {
                         )}
                       >
                         log in
-                      </Link>{' '}
-                      to view this information.
-                    </>
+                      </Link>{' '}to view this information.
+                                          </>)
                   ) : (
                     <>
                       <strong>

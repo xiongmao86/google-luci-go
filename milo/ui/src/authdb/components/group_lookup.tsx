@@ -69,9 +69,9 @@ export function GroupLookup({ name }: GroupLookupProps) {
     );
   }
 
-  const summary = interpretLookupResults(response);
-  const directIncluders = summary.directIncluders;
-  const indirectIncluders = summary.indirectIncluders;
+  const summary = interpretLookupResults(response || null);
+  const directIncluders = summary?.directIncluders || [];
+  const indirectIncluders = summary?.indirectIncluders || [];
 
   return (
     <>

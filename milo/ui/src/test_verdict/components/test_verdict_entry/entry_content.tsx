@@ -23,10 +23,13 @@ import { RESULT_LIMIT } from './constants';
 
 export interface EntryContentProps {
   readonly project: string;
-  readonly verdict: OutputTestVerdict;
+  readonly verdict?: OutputTestVerdict;
 }
 
 export function EntryContent({ project, verdict }: EntryContentProps) {
+  if (!verdict) {
+    return <></>
+  }
   const expandResultId = getSuggestedResultId(verdict.results);
 
   return (
