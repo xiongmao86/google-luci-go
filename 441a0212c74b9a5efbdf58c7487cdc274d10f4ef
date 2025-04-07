@@ -119,6 +119,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ecf1792_3ccf643b",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-07T06:34:49Z",
+      "side": 1,
+      "message": "\u003e  Test results are associated with an Invocation and typically a WorkUnit. \n\nLet me know if I am wrong, I am under the impression that test results will be only associated with a work unit. The root invocations for test result is computed with the invocation/workunit inclusion group.",
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37c5097_a761655f",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-07T06:34:49Z",
+      "side": 1,
+      "message": "Is the name going to become workunits/{WORK_UNIT_ID}/tests/{URL_ESCAPED_TEST_ID}/results/{RESULT_ID}?",
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6edab272_4a1cf693",
         "filename": "resultdb/proto/v1/test_result.proto",
         "patchSetId": 1
@@ -194,6 +228,23 @@
           ]
         }
       ],
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db59bd19_6b6b194c",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-07T06:34:49Z",
+      "side": 1,
+      "message": "nits: add ` (google.api.field_behavior) \u003d OUTPUT_ONLY`",
       "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
