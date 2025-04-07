@@ -1861,7 +1861,7 @@ func (f *fakeAnalysisClient) ReadClusterFailures(ctx context.Context, options an
 	if !ok {
 		return nil, nil
 	}
-	if f.expectedMetricFilter != nil && (options.MetricFilter == nil || *options.MetricFilter != *f.expectedMetricFilter) ||
+	if f.expectedMetricFilter != nil && (options.MetricFilter == nil || (*options.MetricFilter).Equals(*f.expectedMetricFilter)) ||
 		f.expectedMetricFilter == nil && options.MetricFilter != nil {
 		panic("filter metric passed to ReadClusterFailures does not match expected")
 	}
