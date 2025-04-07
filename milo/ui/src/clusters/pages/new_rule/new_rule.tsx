@@ -69,9 +69,10 @@ export const NewRulePage = () => {
   const service = useRulesService();
 
   const { setSnack } = useContext(SnackbarContext);
-  const createRule = useMutation((request: CreateRuleRequest) =>
-    service.Create(request),
-  );
+  const createRule = useMutation({
+    mutationFn: (request: CreateRuleRequest) =>
+      service.Create(request)
+  });
   const [validationError, setValidationError] = useState<GrpcError | null>(
     null,
   );

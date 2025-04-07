@@ -35,6 +35,7 @@ export function TestList({ project, searchQuery }: Props) {
       }),
     ),
     enabled: searchQuery !== '',
+    initialPageParam: '',
   });
 
   const insensitive = useInfiniteQuery({
@@ -46,6 +47,7 @@ export function TestList({ project, searchQuery }: Props) {
       }),
     ),
     enabled: searchQuery !== '' && !sensitive.hasNextPage,
+    initialPageParam: '',
   });
 
   const testIds = useMemo(() => {

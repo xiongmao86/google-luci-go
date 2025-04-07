@@ -29,13 +29,14 @@ interface BuilderListProps {
 export function BuilderList({ searchQuery }: BuilderListProps) {
   const client = useMiloInternalClient();
   const { data, isError, error, isLoading, fetchNextPage, hasNextPage } =
-    useInfiniteQuery(
-      client.ListBuilders.queryPaged(
+    useInfiniteQuery({
+      ...client.ListBuilders.queryPaged(
         ListBuildersRequest.fromPartial({
           pageSize: 10000,
         }),
       ),
-    );
+      initialPageParam: '',
+    });
 
   if (isError) {
     throw error;

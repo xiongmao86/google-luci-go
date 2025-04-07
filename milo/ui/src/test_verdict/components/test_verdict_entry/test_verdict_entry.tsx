@@ -134,7 +134,7 @@ export function TestVerdictEntry({
         {isLoading ? (
           <DotSpinner />
         ) : (
-          <EntryContent project={project} verdict={data.testVariants[0]} />
+          <EntryContent project={project} verdict={data?.testVariants[0]} />
         )}
       </ExpandableEntryBody>
     </ExpandableEntry>

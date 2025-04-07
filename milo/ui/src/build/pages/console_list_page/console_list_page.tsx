@@ -50,6 +50,7 @@ export function ConsoleListPage() {
       ),
       select: (data) =>
         data as InfiniteData<OutputQueryConsoleSnapshotsResponse>,
+      initialPageParam: '',
     });
 
   if (isError) {
