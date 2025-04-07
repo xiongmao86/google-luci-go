@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d954f55f_dfd1bbf5",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/rri_summary_header.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-04-07T11:37:19Z",
+      "side": 1,
+      "message": "IMO if we are not actually re using the div we should stick with the css prop to be consistent with the rest of the code plus I think it\u0027s a bit easier to read and modify if the html and css are in the same place. \nThis is a pretty minor nit tho so if you feel strongly towards the other way I\u0027m ok with it",
+      "parentUuid": "a44e8a60_2109a0fd",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "bd8e2d4f1ee1d4ad768e896052d4b322a5877dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73395ebf_ac3d9bd0",
         "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/rri_summary_header.tsx",
         "patchSetId": 2
