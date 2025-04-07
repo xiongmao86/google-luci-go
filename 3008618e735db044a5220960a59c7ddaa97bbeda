@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03fe0283_b04f816d",
+        "filename": "swarming/server/botapi/claim.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-07T23:09:42Z",
+      "side": 1,
+      "message": "nit: `outcome, err :\u003d ...`",
+      "range": {
+        "startLine": 361,
+        "startChar": 3,
+        "endLine": 362,
+        "endChar": 17
+      },
+      "revId": "3008618e735db044a5220960a59c7ddaa97bbeda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6100e267_c77c2d0b",
+        "filename": "swarming/server/botapi/task_update.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-07T23:09:42Z",
+      "side": 1,
+      "message": "nit: isTaskCompletion \n\n(I initially though \"toCompleteTask\" transforms this request into CompleOp, because of \"to\").",
+      "range": {
+        "startLine": 264,
+        "startChar": 5,
+        "endLine": 264,
+        "endChar": 19
+      },
+      "revId": "3008618e735db044a5220960a59c7ddaa97bbeda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "097fdfa8_23916cdf",
+        "filename": "swarming/server/botapi/task_update_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-07T23:09:42Z",
+      "side": 1,
+      "message": "what does this mean? It will always pass",
+      "range": {
+        "startLine": 312,
+        "startChar": 7,
+        "endLine": 312,
+        "endChar": 47
+      },
+      "revId": "3008618e735db044a5220960a59c7ddaa97bbeda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf595f5d_acc1d2e5",
+        "filename": "swarming/server/tasks/complete.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-07T23:09:42Z",
+      "side": 1,
+      "message": "nit: \"BotID is ...\" and same for all other fields here and in CompleteTxnOutcome",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "3008618e735db044a5220960a59c7ddaa97bbeda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
