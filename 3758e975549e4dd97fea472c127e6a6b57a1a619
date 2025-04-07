@@ -22,6 +22,30 @@
       },
       "revId": "3758e975549e4dd97fea472c127e6a6b57a1a619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6cba258_aebf152d",
+        "filename": "lucicfg/internal/relpath.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-07T23:11:31Z",
+      "side": 1,
+      "message": "path.Clean(\"\") is \".\" so that\u0027s the reason I use \".\"",
+      "parentUuid": "5f787f1d_37832851",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 52
+      },
+      "revId": "3758e975549e4dd97fea472c127e6a6b57a1a619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
