@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ec59a1_f3323d53",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-07T06:01:54Z",
+      "side": 1,
+      "message": "proto3 has optional. But I changed approach mid-way through writing this proto and neglected to update the comment. Fixed.",
+      "parentUuid": "f435d348_d44d7f74",
+      "range": {
+        "startLine": 279,
+        "startChar": 21,
+        "endLine": 279,
+        "endChar": 35
+      },
+      "revId": "91cd0512fadf977ffc2fa5a504a67b2d48beb4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "177fa47a_bda6d76a",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9a7354_81bb1813",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-07T06:01:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "177fa47a_bda6d76a",
+      "revId": "91cd0512fadf977ffc2fa5a504a67b2d48beb4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f00890f_bc16bf9f",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-04-07T04:58:02Z",
       "side": 1,
       "message": "may not be complete? is eventually consistent?\n\nStale is not a great word here, it may cause unnecessary avoidance of using this API.",
+      "range": {
+        "startLine": 140,
+        "startChar": 19,
+        "endLine": 140,
+        "endChar": 40
+      },
+      "revId": "91cd0512fadf977ffc2fa5a504a67b2d48beb4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c90cd2_bfa297a1",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-07T06:01:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f00890f_bc16bf9f",
       "range": {
         "startLine": 140,
         "startChar": 19,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3043240_38ab1576",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-07T06:01:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c01208ac_95c3da09",
+      "range": {
+        "startLine": 145,
+        "startChar": 26,
+        "endLine": 145,
+        "endChar": 40
+      },
+      "revId": "91cd0512fadf977ffc2fa5a504a67b2d48beb4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faf0045d_a085c12a",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-04-07T04:58:02Z",
       "side": 1,
       "message": "It seems strange at first glance that you will have to specify aggregation_level twice for this call - once in aggregation_level and one in test_prefix_filter.level\n\nSince this is intentional, please give an example where they would be set to different values (e.g. \"all coarse level aggregates in a module\").",
+      "range": {
+        "startLine": 1203,
+        "startChar": 23,
+        "endLine": 1203,
+        "endChar": 41
+      },
+      "revId": "91cd0512fadf977ffc2fa5a504a67b2d48beb4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f52205b_4952be81",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-07T06:01:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faf0045d_a085c12a",
       "range": {
         "startLine": 1203,
         "startChar": 23,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38d63f19_1e3c3830",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-07T06:01:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e157ed8_5e05ee15",
+      "range": {
+        "startLine": 1226,
+        "startChar": 34,
+        "endLine": 1226,
+        "endChar": 44
+      },
+      "revId": "91cd0512fadf977ffc2fa5a504a67b2d48beb4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b4dc8f1_61b5d5be",
@@ -146,6 +284,30 @@
       "writtenOn": "2025-04-07T04:58:02Z",
       "side": 1,
       "message": "remove stale wording?",
+      "range": {
+        "startLine": 1228,
+        "startChar": 27,
+        "endLine": 1228,
+        "endChar": 43
+      },
+      "revId": "91cd0512fadf977ffc2fa5a504a67b2d48beb4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe250101_6b9fabbc",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-07T06:01:54Z",
+      "side": 1,
+      "message": "Reworded.",
+      "parentUuid": "8b4dc8f1_61b5d5be",
       "range": {
         "startLine": 1228,
         "startChar": 27,
@@ -173,6 +335,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eeb75d8_574f995a",
+        "filename": "resultdb/proto/v1/test_aggregation.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-07T06:01:54Z",
+      "side": 1,
+      "message": "Design is currently not covering the AnTS/F1 compatibility fields (legacy status aggregations). Would be great if you can track down what we need for other clients.",
+      "parentUuid": "7bba6ed4_0a694b80",
+      "revId": "91cd0512fadf977ffc2fa5a504a67b2d48beb4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "226a6fbd_de0c02ea",
@@ -186,6 +366,24 @@
       "writtenOn": "2025-04-07T04:58:02Z",
       "side": 1,
       "message": "This is superseded by the test_id_structured module variant isn\u0027t it?  Maybe make a note of that here?",
+      "revId": "91cd0512fadf977ffc2fa5a504a67b2d48beb4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81afecbe_c9d12e9e",
+        "filename": "resultdb/proto/v1/test_verdict.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-07T06:01:54Z",
+      "side": 1,
+      "message": "Deleted the fields for now and just reserved the field numbers.",
+      "parentUuid": "226a6fbd_de0c02ea",
       "revId": "91cd0512fadf977ffc2fa5a504a67b2d48beb4a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
