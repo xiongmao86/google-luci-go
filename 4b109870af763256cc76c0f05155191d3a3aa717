@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad037dab_b6bf1f6e",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T04:58:02Z",
+      "side": 1,
+      "message": "What would be the concerns about filter injection?  From a client perspective it is just a string, so string concatentation itself can\u0027t do any harm.  The server treats it as unsafe data and parses it, so we shouldn\u0027t be able to produce any unsafe server behaviour (we can verify this with fuzz testing?).\n\nThe only impacts I can see would be:\n1. Causing a query expected to work to throw an error (e.g. syntax error) - clients should be checking for errors from the server anyway, this is not the only source of possible errors.\n2. Narrowing a query to hide specific information - I\u0027m not sure if this is really a concern?\n3. Widening a query - why though?  DoS? Overwhelm user with irrelevant info?",
+      "parentUuid": "4c850fc4_e6bb8a42",
+      "revId": "4b109870af763256cc76c0f05155191d3a3aa717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c936eeb9_c0ebac52",
         "filename": "resultdb/proto/v1/test_aggregation.proto",
         "patchSetId": 6
