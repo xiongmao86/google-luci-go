@@ -62,9 +62,9 @@ export function StartedBuildsSection({ builderId }: StartedBuildsSectionProps) {
           <>
             {' '}
             (
-            {data.nextPageToken
+            {data && data.nextPageToken
               ? `most recent ${PAGE_SIZE} builds`
-              : data.builds?.length || 0}
+              : data?.builds?.length || 0}
             )
           </>
         )}
@@ -73,7 +73,7 @@ export function StartedBuildsSection({ builderId }: StartedBuildsSectionProps) {
         <CircularProgress />
       ) : (
         <ul css={{ maxHeight: '400px', overflow: 'auto' }}>
-          {data.builds?.map((b) => {
+          {data && data.builds?.map((b) => {
             return (
               <li key={b.id}>
                 <Link href={getBuildURLPathFromBuildId(b.id)}>

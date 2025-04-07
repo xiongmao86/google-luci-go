@@ -121,7 +121,7 @@ const RuleInfo = ({ project, rule }: Props) => {
             </Box>
             <LoadingButton
               data-testid="rule-archived-toggle"
-              loading={mutateRule.isLoading}
+              loading={mutateRule.isPending}
               variant="outlined"
               startIcon={rule.isActive ? <Archive /> : <Unarchive />}
               onClick={() => setConfirmDialogOpen(true)}

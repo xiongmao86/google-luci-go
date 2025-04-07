@@ -73,7 +73,7 @@ export function GroupPermissions({ name }: GroupPermissionsProps) {
   }
 
   const realmPermissions =
-    (response.realmPermissions as RealmPermissions[]) || [];
+    (response?.realmPermissions as RealmPermissions[]) || [];
 
   return (
     <>
