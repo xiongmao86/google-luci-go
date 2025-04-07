@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e712911_92da4632",
+        "filename": "swarming/server/botinfo/update.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-07T21:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "554a04bd_1198bd90",
+      "range": {
+        "startLine": 187,
+        "startChar": 28,
+        "endLine": 187,
+        "endChar": 33
+      },
+      "revId": "dcd9b4313e5c716422638a62c1ac00c79e36ab8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b7a638e_b433ef95",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-07T20:41:18Z",
       "side": 1,
       "message": "I think this should not be here, because if it is here one has to think about a situation \"what if Err is set, but Proceed is also set\". Separating results and errors into two distinct return values signals that standard rules apply (i.e. if `err` is set, then the result can be ignored).",
+      "range": {
+        "startLine": 261,
+        "startChar": 1,
+        "endLine": 262,
+        "endChar": 10
+      },
+      "revId": "dcd9b4313e5c716422638a62c1ac00c79e36ab8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c685ec_981e7115",
+        "filename": "swarming/server/botinfo/update.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-07T21:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b7a638e_b433ef95",
       "range": {
         "startLine": 261,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "222cdd15_874333a8",
+        "filename": "swarming/server/botinfo/update.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-07T21:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "966845f1_4dcb8c99",
+      "range": {
+        "startLine": 439,
+        "startChar": 25,
+        "endLine": 439,
+        "endChar": 34
+      },
+      "revId": "dcd9b4313e5c716422638a62c1ac00c79e36ab8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "182cf533_f48c2bc5",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-04-07T20:41:18Z",
       "side": 1,
       "message": "please add eventType to SubmittedUpdate instead",
+      "range": {
+        "startLine": 490,
+        "startChar": 5,
+        "endLine": 490,
+        "endChar": 14
+      },
+      "revId": "dcd9b4313e5c716422638a62c1ac00c79e36ab8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98836afb_4bd9f3b3",
+        "filename": "swarming/server/botinfo/update.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-07T21:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "182cf533_f48c2bc5",
       "range": {
         "startLine": 490,
         "startChar": 5,
