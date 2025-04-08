@@ -81,6 +81,30 @@
       },
       "revId": "807e36e769041ca9d467e611d91375493560ca41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "019fa255_52d187ff",
+        "filename": "analysis/proto/bq/ants_test_result_row.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-08T07:28:26Z",
+      "side": 1,
+      "message": "Yes, it will. Just wanted to make sure you were happy with that string values that it was going to generate. Closing",
+      "parentUuid": "5e4ed3cb_a3dcdef6",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 14
+      },
+      "revId": "807e36e769041ca9d467e611d91375493560ca41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
