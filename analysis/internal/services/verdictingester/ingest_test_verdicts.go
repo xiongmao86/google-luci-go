@@ -42,6 +42,7 @@ import (
 
 	"go.chromium.org/luci/analysis/internal/analysis"
 	"go.chromium.org/luci/analysis/internal/analysis/clusteredfailures"
+	antsexporter "go.chromium.org/luci/analysis/internal/ants/testresults/exporter"
 	"go.chromium.org/luci/analysis/internal/changepoints"
 	tvbexporter "go.chromium.org/luci/analysis/internal/changepoints/bqexporter"
 	"go.chromium.org/luci/analysis/internal/checkpoints"
@@ -132,6 +133,8 @@ type verdictIngester struct {
 	verdictExporter *testverdicts.Exporter
 	// testVariantBranchExporter is use to export change point analysis results.
 	testVariantBranchExporter *tvbexporter.Exporter
+
+	antsExporter *antsexporter.Exporter
 }
 
 var verdictIngestion = tq.RegisterTaskClass(tq.TaskClass{
@@ -194,6 +197,7 @@ func RegisterTaskHandler(srv *server.Server) error {
 		clustering:                ingestion.New(chunkStore, analysis),
 		verdictExporter:           testverdicts.NewExporter(verdictClient),
 		testVariantBranchExporter: tvbexporter.NewExporter(tvbBQClient),
+		antsExporter:              antsexporter.NewExporter(nil),
 	}
 	verdictHandler := func(ctx context.Context, payload proto.Message) error {
 		task := payload.(*taskspb.IngestTestVerdicts)
