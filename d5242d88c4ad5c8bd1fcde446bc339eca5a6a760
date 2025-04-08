@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c453c0c_73546205",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-08T23:17:19Z",
+      "side": 1,
+      "message": "FWIW, I plan on using this to tell off people who are logged in with the wrong email in `git cl creds-check`",
+      "revId": "d5242d88c4ad5c8bd1fcde446bc339eca5a6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
