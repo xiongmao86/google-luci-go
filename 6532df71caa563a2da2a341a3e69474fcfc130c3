@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a395685_3b7f72bb",
+        "filename": "lucicfg/pkg/remote.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-08T19:07:05Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 24
+      },
+      "revId": "6532df71caa563a2da2a341a3e69474fcfc130c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "300d2c04_d217592d",
+        "filename": "lucicfg/pkg/remote.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-08T19:07:05Z",
+      "side": 1,
+      "message": "This is not really correct. Either there\u0027s no such commit at all, or there\u0027s no such file in the commit\u0027s tree. These are two different errors.\n\nPreviously these errors were (kind of) distinguishable (ErrMissingObject vs ErrObjectNotPrefetched).",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 78
+      },
+      "revId": "6532df71caa563a2da2a341a3e69474fcfc130c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
