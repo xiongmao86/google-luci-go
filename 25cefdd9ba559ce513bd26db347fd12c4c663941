@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3af81ff9_7f39ef49",
+        "filename": "swarming/server/botapi/task_update_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-08T00:25:08Z",
+      "side": 1,
+      "message": "I still don\u0027t understand what is the point of this assertion. It compares `err` to itself, which will always pass.",
+      "range": {
+        "startLine": 310,
+        "startChar": 6,
+        "endLine": 310,
+        "endChar": 46
+      },
+      "revId": "25cefdd9ba559ce513bd26db347fd12c4c663941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
