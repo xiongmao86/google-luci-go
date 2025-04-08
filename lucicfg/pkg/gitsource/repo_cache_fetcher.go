@@ -23,8 +23,6 @@ import (
 
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
-
-	"go.chromium.org/luci/lucicfg/depsource"
 )
 
 // Fetcher returns a new GitFetcher pinned to the given ref, commit, and
@@ -147,5 +145,3 @@ type GitFetcher struct {
 	pkgRoot          string
 	allowedBlobPaths stringset.Set
 }
-
-var _ depsource.Fetcher = (*GitFetcher)(nil)

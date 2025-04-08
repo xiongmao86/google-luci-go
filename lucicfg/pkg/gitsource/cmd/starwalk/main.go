@@ -24,7 +24,6 @@ import (
 	"context"
 	"flag"
 	"fmt"
-	"io"
 	"os"
 	"path"
 	"path/filepath"
@@ -37,7 +36,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
 
-	"go.chromium.org/luci/lucicfg/depsource/gitsource"
+	"go.chromium.org/luci/lucicfg/pkg/gitsource"
 )
 
 func must[T any](value T, err error) T {
@@ -189,7 +188,7 @@ func main() {
 	ctx = gologger.StdConfig.Use(ctx)
 	ctx = logging.SetLevel(ctx, logging.Debug)
 
-	cache := must(gitsource.New(must(filepath.Abs(*cacheRoot))))
+	cache := must(gitsource.New(must(filepath.Abs(*cacheRoot)), true))
 	repo := must(cache.ForRepo(ctx, *remoteUrl))
 
 	if len(orderCommits) > 0 {
@@ -226,7 +225,7 @@ func main() {
 		processed.Add(item)
 		logging.Debugf(ctx, "processing: %q", item)
 
-		data := must(io.ReadAll(must(fetcher.Read(ctx, item))))
+		data := must(fetcher.Read(ctx, item))
 		outPath := filepath.Join(*output, item)
 		if err := os.MkdirAll(filepath.Dir(outPath), 0777); err != nil {
 			panic(err)
