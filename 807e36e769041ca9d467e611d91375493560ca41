@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "262648b3_b11637e2",
+        "filename": "analysis/proto/bq/ants_test_result_row.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-08T07:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49b64fae_cd92d7ed",
+      "revId": "807e36e769041ca9d467e611d91375493560ca41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28abcd1b_8b2c3ad9",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-04-08T05:25:39Z",
       "side": 1,
       "message": "I assume you want the standard string representation of the enum to appear in the table?",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 14
+      },
+      "revId": "807e36e769041ca9d467e611d91375493560ca41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4ed3cb_a3dcdef6",
+        "filename": "analysis/proto/bq/ants_test_result_row.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-08T07:14:11Z",
+      "side": 1,
+      "message": "yes, I think this will output string representation to the table?",
+      "parentUuid": "28abcd1b_8b2c3ad9",
       "range": {
         "startLine": 232,
         "startChar": 4,
