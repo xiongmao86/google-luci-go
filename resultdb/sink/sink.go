@@ -389,6 +389,9 @@ func (s *Server) Start(ctx context.Context) error {
 		return err
 	}
 	prpc := &prpc.Server{
+		// TODO(crbug.com/40130921): Remove this workaround once non-standard field
+		// masks are no longer used in the API.
+		EnableNonStandardFieldMasks: true,
 		// Increase the limit to 1 GiB, since the default 64 MiB is too small.
 		MaxRequestSize: 1024 * 1024 * 1024,
 	}
