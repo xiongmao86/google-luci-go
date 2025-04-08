@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "194ce52d_138f61d5",
+        "filename": "milo/internal/git/gitacls/acls_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-08T21:29:57Z",
+      "side": 1,
+      "message": "please sort, third party imports are in separate group before luci imports",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "2ae5337980a8b2ac5ccf8589ed432dd4455dc88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
