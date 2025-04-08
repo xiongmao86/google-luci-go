@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d6062b_896dc66d",
+        "filename": "lucicfg/cli/cmds/generate/generate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-08T07:33:27Z",
+      "side": 1,
+      "message": "nit: maybe this should be renamed to sources?",
+      "revId": "17b190abc03d3acb51d5f68629d7ca443d7f08be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
