@@ -46,8 +46,9 @@ type Tasks struct {
 	CancelRBE  tq.TaskClassRef
 
 	// Tasks implemented by tasks.Manager.
-	CancelChildren tq.TaskClassRef
-	BatchCancel    tq.TaskClassRef
+	CancelChildren             tq.TaskClassRef
+	BatchCancel                tq.TaskClassRef
+	FinalizeResultDBInvocation tq.TaskClassRef
 }
 
 // Register registers all task classes in the dispatcher.
@@ -98,6 +99,13 @@ func Register(disp *tq.Dispatcher) *Tasks {
 			Kind:      tq.NonTransactional,
 			Prototype: (*taskspb.BatchCancelTask)(nil),
 			Queue:     "cancel-tasks-go", // to replace "cancel-tasks" taskqueue in Py.
+		}),
+
+		FinalizeResultDBInvocation: disp.RegisterTaskClass(tq.TaskClass{
+			ID:        "finalize-resultdb-invocation",
+			Kind:      tq.Transactional,
+			Prototype: (*taskspb.FinalizeResultDBInvocation)(nil),
+			Queue:     "finalize-resultdb-invocation",
 		}),
 	}
 }
