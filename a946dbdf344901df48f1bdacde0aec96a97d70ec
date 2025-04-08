@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c7cd0bd_1b85e30c",
+        "filename": "lucicfg/depsource/gitsource/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-08T19:10:19Z",
+      "side": 1,
+      "message": "I\u0027m still not sure it is a good idea, since it still breaks `-emit-to-stdout` functionality. Can we redirect both to stderr instead?",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 9
+      },
+      "revId": "a946dbdf344901df48f1bdacde0aec96a97d70ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f52a58_cbea2c3e",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-08T19:10:19Z",
+      "side": 1,
+      "message": "is this indirection actually used? i.e. why not always logging.Debugf, like the rest of the CL does.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 6
+      },
+      "revId": "a946dbdf344901df48f1bdacde0aec96a97d70ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
