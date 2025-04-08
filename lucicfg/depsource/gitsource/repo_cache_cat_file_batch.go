@@ -24,7 +24,6 @@ import (
 	"sync"
 
 	"go.chromium.org/luci/common/exec"
-	"go.chromium.org/luci/common/logging"
 )
 
 type batchProc struct {
@@ -32,6 +31,8 @@ type batchProc struct {
 	// case because currently batchProc can (theoretically) recover from a crash
 	// of `git cat-file --batch` and recreate the command.
 	mkCmd func(ctx context.Context, args []string) *exec.Cmd
+
+	logFn func(ctx context.Context, format string, args ...any)
 
 	mu     sync.Mutex
 	cmd    *exec.Cmd
@@ -216,7 +217,9 @@ func (b *batchProc) catFile(ctx context.Context, request string) (kind ObjectKin
 		//   * close readDone (no effect)
 		//   * wait for shutdownerDone (already done)
 		//   * release b.mu
-		logging.Debugf(ctx, "catFile %s", request)
+		if b.logFn != nil {
+			b.logFn(ctx, "catFile %s", request)
+		}
 		_, err = fmt.Fprintf(stdin, "%s\x00", request)
 		if err != nil {
 			if ctx.Err() != nil {
