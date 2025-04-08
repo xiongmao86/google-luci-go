@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c1c7f1_acf3a854",
+        "filename": "lucicfg/pkg/repo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-08T07:22:01Z",
+      "side": 1,
+      "message": "fwiw, I would love if missing ref was an error.",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 7
+      },
+      "revId": "79fdb106e3ef508c3bbd7c72ff14b7bd5aee2e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
