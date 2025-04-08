@@ -80,7 +80,7 @@ export function RecentBuilds({ builder }: RecentBuildsProps) {
   const numOfBuilds = useNumOfBuilds();
   const maxBatchSize = useMaxBatchSize();
   const client = useBatchedBuildsClient(maxBatchSize);
-  const { data, isLoading, error, isError } = useQuery(
+  const { data, isPending, error, isError } = useQuery(
     client.SearchBuilds.query(
       SearchBuildsRequest.fromPartial({
         predicate: {
@@ -99,7 +99,7 @@ export function RecentBuilds({ builder }: RecentBuildsProps) {
     throw error;
   }
 
-  if (isLoading) {
+  if (isPending) {
     return <CircularProgress size={20} />;
   }
 
@@ -112,20 +112,21 @@ export function RecentBuilds({ builder }: RecentBuildsProps) {
         }, 1fr)`,
       }}
     >
-      {data.builds.map((build) => {
-        const statusClass =
-          BUILD_STATUS_CLASS_MAP[build.status as SpecifiedStatus];
-        return (
-          <Link
-            component={RouterLink}
-            key={build.id}
-            className={`cell build ${statusClass}-cell`}
-            to={getBuildURLPathFromBuildId(build.id)}
-            target="_blank"
-            rel="noreferrer"
-          />
-        );
-      })}
+      {data &&
+        data.builds.map((build) => {
+          const statusClass =
+            BUILD_STATUS_CLASS_MAP[build.status as SpecifiedStatus];
+          return (
+            <Link
+              component={RouterLink}
+              key={build.id}
+              className={`cell build ${statusClass}-cell`}
+              to={getBuildURLPathFromBuildId(build.id)}
+              target="_blank"
+              rel="noreferrer"
+            />
+          );
+        })}
     </Container>
   );
 }
