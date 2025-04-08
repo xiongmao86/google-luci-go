@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c78806_418b15f5",
+        "filename": "swarming/server/botapi/claim.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-08T00:20:03Z",
+      "side": 1,
+      "message": "I think you meant `outcome, err \u003d ...`?\n\nOtherwise outcome will be redeclared in this block.",
+      "parentUuid": "03fe0283_b04f816d",
+      "range": {
+        "startLine": 361,
+        "startChar": 3,
+        "endLine": 362,
+        "endChar": 17
+      },
+      "revId": "3008618e735db044a5220960a59c7ddaa97bbeda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6100e267_c77c2d0b",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-07T23:09:42Z",
       "side": 1,
       "message": "nit: isTaskCompletion \n\n(I initially though \"toCompleteTask\" transforms this request into CompleOp, because of \"to\").",
+      "range": {
+        "startLine": 264,
+        "startChar": 5,
+        "endLine": 264,
+        "endChar": 19
+      },
+      "revId": "3008618e735db044a5220960a59c7ddaa97bbeda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d16523_9d3f8355",
+        "filename": "swarming/server/botapi/task_update.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-08T00:20:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6100e267_c77c2d0b",
       "range": {
         "startLine": 264,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9b11490_ea3c3a9f",
+        "filename": "swarming/server/botapi/task_update_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-08T00:20:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "097fdfa8_23916cdf",
+      "range": {
+        "startLine": 312,
+        "startChar": 7,
+        "endLine": 312,
+        "endChar": 47
+      },
+      "revId": "3008618e735db044a5220960a59c7ddaa97bbeda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf595f5d_acc1d2e5",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-04-07T23:09:42Z",
       "side": 1,
       "message": "nit: \"BotID is ...\" and same for all other fields here and in CompleteTxnOutcome",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "3008618e735db044a5220960a59c7ddaa97bbeda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "310fcdde_ea973ade",
+        "filename": "swarming/server/tasks/complete.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-08T00:20:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf595f5d_acc1d2e5",
       "range": {
         "startLine": 36,
         "startChar": 4,
