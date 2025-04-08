@@ -22,6 +22,30 @@
       },
       "revId": "25cefdd9ba559ce513bd26db347fd12c4c663941",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "897c2f2b_92d675e2",
+        "filename": "swarming/server/botapi/task_update_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-08T00:39:37Z",
+      "side": 1,
+      "message": "I meant to compare it with the `err` passed to submit. But now I see no added value from this comparison, let me remove it.",
+      "parentUuid": "3af81ff9_7f39ef49",
+      "range": {
+        "startLine": 310,
+        "startChar": 6,
+        "endLine": 310,
+        "endChar": 46
+      },
+      "revId": "25cefdd9ba559ce513bd26db347fd12c4c663941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
