@@ -107,7 +107,7 @@ export function GroupsPage() {
             {groupName === 'new!' ? (
               // The list of groups must be the latest, to ensure the group that
               // was just created is included.
-              <GroupsFormNew onCreate={() => refetchGroups(true)} />
+              (<GroupsFormNew onCreate={() => refetchGroups(true)} />)
             ) : (
               <>
                 <GroupDetails

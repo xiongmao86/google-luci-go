@@ -51,14 +51,15 @@ export interface VerdictCountIndicatorProps {
 
 export function VerdictCountIndicator({ invName }: VerdictCountIndicatorProps) {
   const client = useResultDbClient();
-  const { data, error, isError, isLoading, hasNextPage } = useInfiniteQuery(
-    client.QueryTestVariants.queryPaged(
+  const { data, error, isError, isLoading, hasNextPage } = useInfiniteQuery({
+    ...client.QueryTestVariants.queryPaged(
       QueryTestVariantsRequest.fromPartial({
         invocations: [invName],
         pageSize: QUERY_TEST_VERDICT_PAGE_SIZE,
       }),
     ),
-  );
+    initialPageParam: '',
+  });
 
   if (isError) {
     throw error;

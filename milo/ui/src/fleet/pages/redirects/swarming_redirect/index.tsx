@@ -61,7 +61,7 @@ export function SwarmingRedirect() {
       </Alert>
     );
 
-  return <Navigate to={q.data} />;
+  return <>{q.data && <Navigate to={q.data} />}</>;
 }
 
 export function Component() {

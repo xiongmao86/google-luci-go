@@ -117,7 +117,8 @@ export function RecentRegressions({ project }: RecentRegressionsProps) {
         <>
           <RegressionTable
             regressions={
-              data.groupSummaries as readonly OutputChangepointGroupSummary[]
+              (data?.groupSummaries as readonly OutputChangepointGroupSummary[]) ||
+              []
             }
             getDetailsUrlPath={getDetailsUrlPath}
           />

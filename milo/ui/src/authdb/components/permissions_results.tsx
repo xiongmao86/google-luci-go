@@ -74,7 +74,7 @@ export function PermissionsResults({ principal }: PermissionsResultsProps) {
   }
 
   const realmPermissions =
-    (response.realmPermissions as RealmPermissions[]) || [];
+    (response?.realmPermissions as RealmPermissions[]) || [];
 
   return (
     <>

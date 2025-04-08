@@ -46,7 +46,7 @@ export function TimeSpan({ invName, xScale }: TimeSpanProps) {
   }
 
   const createTime = DateTime.fromISO(invocation.createTime!);
-  const finalizeTime = invocation.finalizeTime
+  const finalizeTime = invocation?.finalizeTime
     ? DateTime.fromISO(invocation.finalizeTime)
     : null;
   const start = xScale(createTime);

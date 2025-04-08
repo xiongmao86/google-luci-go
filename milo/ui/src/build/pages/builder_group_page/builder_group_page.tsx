@@ -40,14 +40,15 @@ export function BuilderGroupPage() {
 
   const client = useMiloInternalClient();
   const { data, isLoading, error, isError, fetchNextPage, hasNextPage } =
-    useInfiniteQuery(
-      client.ListBuilders.queryPaged(
+    useInfiniteQuery({
+      ...client.ListBuilders.queryPaged(
         ListBuildersRequest.fromPartial({
           project,
           group,
         }),
       ),
-    );
+      initialPageParam: '',
+    });
 
   if (isError) {
     throw error;

@@ -122,7 +122,7 @@ const BugEditDialog = ({ open, setOpen }: Props) => {
             variant="contained"
             data-testid="bug-edit-dialog-save"
             onClick={handleSave}
-            loading={mutateRule.isLoading}
+            loading={mutateRule.isPending}
           >
             Save
           </LoadingButton>

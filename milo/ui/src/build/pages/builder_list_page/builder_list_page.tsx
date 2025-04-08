@@ -40,13 +40,14 @@ export function BuilderListPage() {
 
   const client = useBuildersClient();
   const { data, isLoading, error, isError, fetchNextPage, hasNextPage } =
-    useInfiniteQuery(
-      client.ListBuilders.queryPaged(
+    useInfiniteQuery({
+      ...client.ListBuilders.queryPaged(
         ListBuildersRequest.fromPartial({
           project,
         }),
       ),
-    );
+      initialPageParam: '',
+    });
 
   if (isError) {
     throw error;

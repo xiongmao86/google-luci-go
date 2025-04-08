@@ -37,7 +37,7 @@ export interface PendingBuildsSectionProps {
 export function PendingBuildsSection({ builderId }: PendingBuildsSectionProps) {
   const client = useBuildsClient();
   const { data, error, isError, isLoading } = useQuery(
-    client.SearchBuilds.query(
+      client.SearchBuilds.query(
       SearchBuildsRequest.fromPartial({
         predicate: {
           builder: builderId,
@@ -47,7 +47,7 @@ export function PendingBuildsSection({ builderId }: PendingBuildsSectionProps) {
         pageSize: PAGE_SIZE,
         fields: FIELD_MASK,
       }),
-    ),
+    )
   );
 
   if (isError) {
@@ -62,9 +62,9 @@ export function PendingBuildsSection({ builderId }: PendingBuildsSectionProps) {
           <>
             {' '}
             (
-            {data.nextPageToken
+            {data && (data.nextPageToken
               ? `most recent ${PAGE_SIZE} builds`
-              : data.builds?.length || 0}
+              : data.builds?.length || 0)}
             )
           </>
         )}
@@ -73,7 +73,7 @@ export function PendingBuildsSection({ builderId }: PendingBuildsSectionProps) {
         <CircularProgress />
       ) : (
         <ul css={{ maxHeight: '400px', overflow: 'auto' }}>
-          {data.builds?.map((b) => {
+          {data && data.builds?.map((b) => {
             return (
               <li key={b.id}>
                 <Link href={getBuildURLPathFromBuildId(b.id)}>

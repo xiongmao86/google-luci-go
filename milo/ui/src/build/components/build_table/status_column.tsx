@@ -21,9 +21,8 @@ import { useBuild } from './context';
 export function StatusHeadCell() {
   return (
     // Use a shorthand with a tooltip to make the column narrower.
-    <TableCell width="1px" title="Status" sx={{ textAlign: 'center' }}>
-      S
-    </TableCell>
+    <TableCell width="1px" title="Status" sx={{ textAlign: 'center' }}>S
+          </TableCell>
   );
 }
 

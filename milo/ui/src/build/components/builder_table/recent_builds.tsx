@@ -112,7 +112,7 @@ export function RecentBuilds({ builder }: RecentBuildsProps) {
         }, 1fr)`,
       }}
     >
-      {data.builds.map((build) => {
+      {data && data.builds.map((build) => {
         const statusClass =
           BUILD_STATUS_CLASS_MAP[build.status as SpecifiedStatus];
         return (
