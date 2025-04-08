@@ -17,6 +17,7 @@ package metrics
 
 import (
 	"fmt"
+	"reflect"
 	"regexp"
 	"strings"
 
@@ -153,7 +154,7 @@ var (
 	BuildsWithFlakesInPresubmit = metricBuilder{
 		ID:                "builds-with-flakes-in-presubmit",
 		HumanReadableName: "Builds with Flakes in Presubmit",
-		Description: "The total number of builds with at least one flaky test verdict in presubmit, due to this cluster.",
+		Description:       "The total number of builds with at least one flaky test verdict in presubmit, due to this cluster.",
 		DefaultConfig: Configuration{
 			SortPriority: 250,
 		},
@@ -162,6 +163,7 @@ var (
 		FilterSQL: `not f.is_ingested_invocation_blocked AND f.presubmit_run_id.id is not null`,
 		// Count distinct builds.
 		CountSQL: `f.ingested_invocation_id`,
+		Projects: []string{"fuchsia", "turquoise"},
 	}.Build()
 
 	// ComputedMetrics is the set of metrics computed for each cluster and
@@ -227,6 +229,9 @@ type metricBuilder struct {
 	// An expression that defines the distinct items to count.
 	// See Definition.CountSQL for more details.
 	CountSQL string
+
+	// A list of projects to add this metric to. An empty list will add this metric to all projects.
+	Projects []string
 }
 
 func (m metricBuilder) Build() BaseDefinition {
@@ -252,6 +257,7 @@ func (m metricBuilder) Build() BaseDefinition {
 		RequireAttrs:      m.RequireAttrs,
 		FilterSQL:         m.FilterSQL,
 		CountSQL:          m.CountSQL,
+		Projects:          m.Projects,
 	}
 }
 
@@ -329,8 +335,44 @@ type BaseDefinition struct {
 	// If failures are to be counted instead of distinct items, this is left blank.
 	CountSQL string
 
+	// A list of projects to add this metric to. An empty list will add this metric to all projects.
+	Projects []string
+
 	// DefaultConfig represents the default configuration for the metric.
 	DefaultConfig Configuration
+}
+
+// Equals, a comparison method, is required because the BaseDefinition struct
+// contains a []string field.
+func (a BaseDefinition) Equals(b BaseDefinition) bool {
+	if a.ID != b.ID {
+		return false
+	}
+	if a.HumanReadableName != b.HumanReadableName {
+		return false
+	}
+	if a.Description != b.Description {
+		return false
+	}
+	if a.BaseColumnName != b.BaseColumnName {
+		return false
+	}
+	if a.RequireAttrs != b.RequireAttrs {
+		return false
+	}
+	if a.FilterSQL != b.FilterSQL {
+		return false
+	}
+	if a.CountSQL != b.CountSQL {
+		return false
+	}
+	if !reflect.DeepEqual(a.Projects, b.Projects) {
+		return false
+	}
+	if a.DefaultConfig != b.DefaultConfig {
+		return false
+	}
+	return true
 }
 
 // ColumnName returns a column name to use for the metric in queries, with
@@ -378,4 +420,19 @@ type Definition struct {
 
 	// Config represents the configuration of the metric for the LUCI Project.
 	Config Configuration
+}
+
+// Equals, a comparison method, is required because the Definition struct
+// contains a Field (BaseDefinition) with a []string field.
+func (a Definition) Equals(b Definition) bool {
+	if !a.BaseDefinition.Equals(b.BaseDefinition) {
+		return false
+	}
+	if a.Name != b.Name {
+		return false
+	}
+	if a.Config != b.Config {
+		return false
+	}
+	return true
 }

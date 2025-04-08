@@ -16,6 +16,8 @@ package rpc
 
 import (
 	"context"
+	"slices"
+	"strings"
 
 	"go.chromium.org/luci/analysis/internal/analysis/metrics"
 	"go.chromium.org/luci/analysis/internal/perms"
@@ -48,8 +50,10 @@ func (*metricsServer) ListForProject(ctx context.Context, req *pb.ListProjectMet
 	}
 	result := &pb.ListProjectMetricsResponse{}
 	for _, m := range metrics.ComputedMetrics {
-		projectMetric := m.AdaptToProject(project, cfg.Config.Metrics)
-		result.Metrics = append(result.Metrics, toProjectMetricPB(projectMetric))
+		if len(m.Projects) == 0 || slices.Contains(m.Projects, strings.TrimPrefix(project, "projects/")) {
+			projectMetric := m.AdaptToProject(project, cfg.Config.Metrics)
+			result.Metrics = append(result.Metrics, toProjectMetricPB(projectMetric))
+		}
 	}
 	return result, nil
 }
