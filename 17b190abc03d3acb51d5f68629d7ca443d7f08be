@@ -16,6 +16,24 @@
       "message": "nit: maybe this should be renamed to sources?",
       "revId": "17b190abc03d3acb51d5f68629d7ca443d7f08be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af27e6f_2aefd19f",
+        "filename": "lucicfg/cli/cmds/generate/generate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-08T18:56:16Z",
+      "side": 1,
+      "message": "Doesn\u0027t matter. Don\u0027t want to loose CR+1, so no.",
+      "parentUuid": "88d6062b_896dc66d",
+      "revId": "17b190abc03d3acb51d5f68629d7ca443d7f08be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
