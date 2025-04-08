@@ -140,6 +140,22 @@ func TestMetrics(t *testing.T) {
 				assert.Loosely(t, clsFailedPresubmitMetric.IsDefault, should.BeFalse)
 				assert.Loosely(t, clsFailedPresubmitMetric.SortPriority, should.Equal(1000))
 			})
+
+			t.Run("Metrics are scoped to the correct projects", func(t *ftt.Test) {
+				response, err := server.ListForProject(ctx, request)
+				assert.Loosely(t, err, should.BeNil)
+				validateResponse(response)
+
+				if len(response.Metrics) != 6 {
+					t.Errorf("There should be 6 metrics associated with the testproject")
+				}
+				for _, metric := range response.Metrics {
+					if metric.MetricId == metrics.BuildsWithFlakesInPresubmit.ID.String() {
+						t.Errorf("This metric %s should only be available to the fuchsia and turquoise projects", metrics.BuildsWithFlakesInPresubmit.ID.String())
+					}
+				}
+			})
+
 			t.Run("No project config", func(t *ftt.Test) {
 				configs := make(map[string]*configpb.ProjectConfig)
 				err := config.SetTestProjectConfig(ctx, configs)
