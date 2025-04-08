@@ -62,6 +62,30 @@
       },
       "revId": "2231d101cadccb6cd0643ecbe338e8fe51c19164",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60d13607_18f3afa7",
+        "filename": "lucicfg/pkg/remote.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-08T18:59:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ec80f369_af2f165b",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 3
+      },
+      "revId": "2231d101cadccb6cd0643ecbe338e8fe51c19164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
