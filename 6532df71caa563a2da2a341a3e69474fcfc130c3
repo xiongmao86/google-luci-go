@@ -45,6 +45,30 @@
       },
       "revId": "6532df71caa563a2da2a341a3e69474fcfc130c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de64e70b_995e9ebd",
+        "filename": "lucicfg/pkg/remote.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-08T19:09:54Z",
+      "side": 1,
+      "message": "I can add another error type for this... ErrObjectNotPrefetched is not really right either.",
+      "parentUuid": "300d2c04_d217592d",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 78
+      },
+      "revId": "6532df71caa563a2da2a341a3e69474fcfc130c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
