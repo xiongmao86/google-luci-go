@@ -24,8 +24,10 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/auth/realms"
 	"go.chromium.org/luci/server/tq"
 
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
@@ -222,7 +224,15 @@ func (m *managerImpl) CompleteTxn(ctx context.Context, op *CompleteOp) (*Complet
 	}
 
 	// Finalize ResultDB invocation
-	// TODO: enqueue a tq task for this.
+	err = m.disp.AddTask(ctx, &tq.Task{
+		Payload: &taskspb.FinalizeResultDBInvocation{
+			TaskId: taskID,
+		},
+	})
+	if err != nil {
+		logging.Errorf(ctx, "failed to enqueue invocation finalization task for completing %q: %s", taskID, err)
+		return nil, status.Errorf(codes.Internal, "failed to enqueue invocation finalization task for completing %q", taskID)
+	}
 
 	// Report metrics in case the transaction actually lands.
 	txndefer.Defer(ctx, func(ctx context.Context) {
@@ -267,4 +277,30 @@ func calculateBotEventType(taskState apipb.TaskState) (model.BotEventType, error
 	default:
 		return "", errors.Reason("unexpected task state %s", taskState.String()).Err()
 	}
+}
+
+func (m *managerImpl) finalizeResultDBInvocation(ctx context.Context, finalization *taskspb.FinalizeResultDBInvocation) error {
+	taskID := finalization.TaskId
+	reqKey, err := model.TaskIDToRequestKey(ctx, taskID)
+	if err != nil {
+		return err
+	}
+	tr := &model.TaskRequest{Key: reqKey}
+	trs := &model.TaskResultSummary{Key: model.TaskResultSummaryKey(ctx, reqKey)}
+	switch err := datastore.Get(ctx, tr, trs); {
+	case errors.Is(err, datastore.ErrNoSuchEntity):
+		return errors.Annotate(err, "task %q not found", taskID).Tag(tq.Fatal).Err()
+	case err != nil:
+		return errors.Annotate(err, "failed to get task %q", taskID).Tag(transient.Tag).Err()
+	}
+
+	if trs.ResultDBInfo.Hostname == "" {
+		return nil
+	}
+	project, _ := realms.Split(trs.RequestRealm)
+	client, err := m.rdb.MakeClient(ctx, trs.ResultDBInfo.Hostname, project)
+	if err != nil {
+		return errors.Annotate(err, "failed to create resultdb client").Tag(transient.Tag).Err()
+	}
+	return client.FinalizeInvocation(ctx, trs.ResultDBInfo.Invocation, tr.ResultDBUpdateToken)
 }

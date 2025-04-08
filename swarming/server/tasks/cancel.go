@@ -171,6 +171,16 @@ func (m *managerImpl) runCancelTxn(ctx context.Context, op *CancelOp, trs *model
 		toRun.Consume("")
 		toPut = append(toPut, toRun)
 
+		// Finalize ResultDB invocation
+		err = m.disp.AddTask(ctx, &tq.Task{
+			Payload: &taskspb.FinalizeResultDBInvocation{
+				TaskId: op.taskID(),
+			},
+		})
+		if err != nil {
+			return errors.Annotate(err, "failed to enqueue invocation finalization task for cancelling %s", op.taskID()).Err()
+		}
+
 		return rbe.EnqueueCancel(ctx, m.disp, tr, toRun)
 	}
 

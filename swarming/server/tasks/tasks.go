@@ -86,5 +86,8 @@ func NewManager(tasks *tqtasks.Tasks, serverProject, serverVersion string, rdb r
 	tasks.BatchCancel.AttachHandler(func(ctx context.Context, payload proto.Message) error {
 		return m.runBatchCancellation(ctx, 64, payload.(*taskspb.BatchCancelTask))
 	})
+	tasks.FinalizeResultDBInvocation.AttachHandler(func(ctx context.Context, payload proto.Message) error {
+		return m.finalizeResultDBInvocation(ctx, payload.(*taskspb.FinalizeResultDBInvocation))
+	})
 	return m
 }
