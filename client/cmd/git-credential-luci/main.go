@@ -17,8 +17,8 @@
 // The protocol used for communication between Git and the credential helper
 // is documented in:
 //
-// https://www.kernel.org/pub/software/scm/git/docs/technical/api-credentials.html#_credential_helpers
-// https://www.kernel.org/pub/software/scm/git/docs/git-credential.html
+// https://git-scm.com/docs/gitcredentials
+// https://git-scm.com/docs/git-credential
 package main
 
 import (
@@ -32,6 +32,7 @@ import (
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/api/gitiles"
+	"go.chromium.org/luci/common/gcloud/googleoauth"
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 )
@@ -123,6 +124,33 @@ func main() {
 			fmt.Fprintf(os.Stderr, "login failed: %v\n", err)
 			os.Exit(1)
 		}
+	case "info":
+		// This is not part of the Git credential helper
+		// specification, but it is provided for convenience.
+		//
+		// This prints some info about the active credentials,
+		// using a format similar to the Git credential
+		// protocol, but with custom keys.
+		//
+		// This is intended for consumption by tools to
+		// report more useful errors.
+		//
+		// Output keys:
+		//
+		//  - email
+		t, err := a.GetAccessToken(lifetime)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "cannot get access token: %v\n", err)
+			os.Exit(1)
+		}
+		info, err := googleoauth.GetTokenInfo(ctx, googleoauth.TokenInfoParams{
+			AccessToken: t.AccessToken,
+		})
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "failed to call token info endpoint: %v\n", err)
+			os.Exit(1)
+		}
+		fmt.Printf("email=%s\n", info.Email)
 	default:
 		// The specification for Git credential helper says: "If a helper
 		// receives any other operation, it should silently ignore the
