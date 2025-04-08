@@ -25,11 +25,13 @@ import (
 	"github.com/maruel/subcommands"
 
 	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/common/logging"
 
 	"go.chromium.org/luci/lucicfg"
 	"go.chromium.org/luci/lucicfg/buildifier"
 	"go.chromium.org/luci/lucicfg/cli/base"
 	"go.chromium.org/luci/lucicfg/fileset"
+	"go.chromium.org/luci/lucicfg/pkg"
 )
 
 // Cmd is 'validate' subcommand.
@@ -97,6 +99,13 @@ type validateResult struct {
 	// When non-empty, means invocation of "lucicfg generate ..." will either
 	// update or delete all these files.
 	Stale []string `json:"stale,omitempty"`
+
+	// LockfileState is what state the PACKAGE.lock is in.
+	//
+	// "CHANGED", "UNCHANGED" or "" (if the lockfile was completely ignored e.g.
+	// because "-repo-override" was used or this is a legacy package without
+	// a lockfile).
+	LockfileState string `json:"lockfile_state,omitempty"`
 }
 
 func (vr *validateRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -164,13 +173,22 @@ func (vr *validateRun) validateGenerated(ctx context.Context, path string) (*val
 	}
 
 	meta := vr.DefaultMeta()
-	state, err := base.GenerateConfigs(ctx, path, &meta, &vr.Meta, vr.Vars, vr.RepoOverrides)
+	gen, err := base.GenerateConfigs(ctx, path, &meta, &vr.Meta, vr.Vars, vr.RepoOverrides)
 	if err != nil {
 		return nil, err
 	}
+
+	state := gen.State
 	output := state.Output
 
 	result := &validateResult{Meta: &meta}
+
+	var regenCmdHint string
+	if vr.strict {
+		regenCmdHint = fmt.Sprintf("lucicfg generate -force %q", path)
+	} else {
+		regenCmdHint = fmt.Sprintf("lucicfg generate %q", path)
+	}
 
 	if meta.ConfigDir != "-" {
 		// Find files that are present on disk, but no longer in the output.
@@ -205,8 +223,8 @@ func (vr *validateRun) validateGenerated(ctx context.Context, path string) (*val
 		if len(result.Stale) != 0 {
 			return result, fmt.Errorf(
 				"the following files need to be regenerated: %s.\n"+
-					"  Run `lucicfg generate %q` to update them.",
-				strings.Join(result.Stale, ", "), path)
+					"  Run `%s` to update them.",
+				strings.Join(result.Stale, ", "), regenCmdHint)
 		}
 
 		// We want to make sure the *exact* files we have on disk pass the server
@@ -218,11 +236,37 @@ func (vr *validateRun) validateGenerated(ctx context.Context, path string) (*val
 		}
 	}
 
+	// Make sure the lockfile on disk is up-to-date.
+	switch {
+	case pkg.IsLockfileOverridden(gen.Lockfile):
+		logging.Warningf(ctx, "Leaving %s untouched since this run uses -repo-override", pkg.LockfileName)
+	case gen.Package.Definition.Name == pkg.LegacyPackageNamePlaceholder:
+		// This is a legacy package without PACKAGE.star. Silently do nothing.
+	default:
+		fresh, err := pkg.CheckLockfileStaleness(gen.Package.DiskPath, gen.Lockfile, !vr.strict)
+		switch {
+		case err != nil:
+			return result, err
+		case fresh:
+			result.LockfileState = "UNCHANGED"
+		default:
+			result.LockfileState = "CHANGED"
+			return result, fmt.Errorf(
+				"the PACKAGE.lock file on disk is stale.\n"+
+					"  Run `%s` to update it.", regenCmdHint)
+		}
+	}
+
 	// Apply local linters and validate outputs via LUCI Config RPC. This silently
 	// skips configs not belonging to any config sets.
+	var source []string
+	source, err = state.SourcesToLint()
+	if err != nil {
+		return result, err
+	}
 	result.LinterFindings, result.Validation, err = base.Validate(ctx, base.ValidateParams{
 		Loader:        state.Inputs.Entry.Main,
-		Source:        state.Visited,
+		Source:        source,
 		Output:        output,
 		Meta:          meta,
 		Root:          state.Inputs.Entry.Local.DiskPath,

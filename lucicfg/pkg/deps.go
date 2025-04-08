@@ -155,39 +155,19 @@ func (d *DepContext) PrefetchDep(ctx context.Context) (*Dep, error) {
 	if err != nil {
 		return nil, err
 	}
-
-	var basePath string
-	if d.Path != "." {
-		basePath = d.Path + "/"
-	}
-
-	err = d.Repo.Prefetch(ctx, d.Version, func(p string) bool {
-		rel, ok := strings.CutPrefix(p, basePath)
-		if !ok || rel == "" {
-			return false // outside of the package directory
-		}
-		if strings.HasSuffix(rel, ".star") {
-			return true // want all Starlark files unconditionally
-		}
-		// Ignore errors here. They will be rediscovered and bubble up more
-		// naturally when these files are fetched for real (if this ever happens,
-		// if not - even better).
-		yes, _ := def.ResourcesSet.Contains(rel)
-		return yes
-	})
-	if err != nil {
-		return nil, err
-	}
-
 	code, err := d.Repo.Loader(ctx, d.Version, d.Path, d.Package, def.ResourcesSet)
 	if err != nil {
 		return nil, err
 	}
 	return &Dep{
 		Package:    d.Package,
+		Version:    d.Version,
+		Repo:       d.Repo,
+		Path:       d.Path,
 		Min:        def.MinLucicfgVersion,
 		Code:       code,
 		DirectDeps: def.DirectDeps(),
+		Resources:  slices.Sorted(slices.Values(def.Resources)),
 	}, nil
 }
 
@@ -195,12 +175,20 @@ func (d *DepContext) PrefetchDep(ctx context.Context) (*Dep, error) {
 type Dep struct {
 	// Package is the package name as a "@name" string.
 	Package string
+	// Version is the package version string (or "@pinned" or "@overridden").
+	Version string
+	// Repo is the repository the package resides in.
+	Repo Repo
+	// Path is a slash-separated path to the package within the repository.
+	Path string
 	// Min is the minimum required lucicfg version.
 	Min LucicfgVersion
 	// Code is the loader with the package code.
 	Code interpreter.Loader
 	// DirectDeps are direct dependencies of this package as "@name" strings.
 	DirectDeps []string
+	// Resources is a sorted list of resource file patterns.
+	Resources []string
 }
 
 // pkgVer is a package version together with the repository it is relative to.
@@ -371,7 +359,7 @@ func discoverDeps(ctx context.Context, root *DepContext) ([]*Dep, error) {
 	}
 
 	// Chop off the root (it is always first). Sort the rest by the package name
-	// (the order doesn't really matter, just makes the result deterministic).
+	// (this eventually defines how packages are ordered in the lockfile).
 	depsList = depsList[1:]
 	slices.SortFunc(depsList, func(a, b mvs.Package[pkgVer]) int {
 		return cmp.Compare(a.Package, b.Package)
