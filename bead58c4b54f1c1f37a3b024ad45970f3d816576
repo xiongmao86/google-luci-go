@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b7c5809_287cfeb8",
+        "filename": "lucicfg/cli/cmds/generate/generate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-08T07:29:29Z",
+      "side": 1,
+      "message": "nit: this thing probably should be a proto and this field should probably be an enum...",
+      "revId": "bead58c4b54f1c1f37a3b024ad45970f3d816576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
