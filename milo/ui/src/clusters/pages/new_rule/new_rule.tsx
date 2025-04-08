@@ -69,9 +69,9 @@ export const NewRulePage = () => {
   const service = useRulesService();
 
   const { setSnack } = useContext(SnackbarContext);
-  const createRule = useMutation((request: CreateRuleRequest) =>
-    service.Create(request),
-  );
+  const createRule = useMutation({
+    mutationFn: (request: CreateRuleRequest) => service.Create(request),
+  });
   const [validationError, setValidationError] = useState<GrpcError | null>(
     null,
   );
@@ -183,7 +183,7 @@ export const NewRulePage = () => {
               variant="contained"
               data-testid="create-rule-save"
               onClick={handleSave}
-              loading={createRule.isLoading}
+              loading={createRule.isPending}
             >
               Save
             </LoadingButton>

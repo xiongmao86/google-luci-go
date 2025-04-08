@@ -86,7 +86,7 @@ export const TreeStatusCard = ({ tree }: AlertGroupProps) => {
             borderColor: statusColor(latest?.generalState),
           }}
           label={
-            statusQuery.isLoading ? 'Loading' : statusText(latest?.generalState)
+            statusQuery.isPending ? 'Loading' : statusText(latest?.generalState)
           }
           variant="outlined"
         />

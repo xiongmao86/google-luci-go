@@ -54,7 +54,7 @@ export const GroupsList = forwardRef<GroupsListElement, GroupsListProps>(
 
     const client = useAuthServiceGroupsClient();
     const {
-      isLoading,
+      isPending,
       isError,
       data: response,
       error,
@@ -122,7 +122,7 @@ export const GroupsList = forwardRef<GroupsListElement, GroupsListProps>(
       }
     };
 
-    if (isLoading) {
+    if (isPending) {
       return (
         <Box display="flex" justifyContent="center" alignItems="center">
           <CircularProgress />

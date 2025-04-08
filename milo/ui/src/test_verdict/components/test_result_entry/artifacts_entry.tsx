@@ -52,7 +52,7 @@ export function ArtifactsEntry({ testResultName }: ArtifactsEntryProps) {
   );
 
   const isLoading =
-    resultArtifactsQuery.isLoading || invArtifactsQuery.isLoading;
+    resultArtifactsQuery.isPending || invArtifactsQuery.isPending;
   const artifactsCount =
     (resultArtifactsQuery.data?.artifacts.length || 0) +
     (invArtifactsQuery.data?.artifacts.length || 0);

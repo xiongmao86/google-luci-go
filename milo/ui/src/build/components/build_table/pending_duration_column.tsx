@@ -22,9 +22,8 @@ import { useBuild } from './context';
 export function PendingDurationHeadCell() {
   return (
     // Use a shorthand with a tooltip to make the column narrower.
-    <TableCell width="1px" title="Pending Duration">
-      Pending
-    </TableCell>
+    <TableCell width="1px" title="Pending Duration">Pending
+          </TableCell>
   );
 }
 

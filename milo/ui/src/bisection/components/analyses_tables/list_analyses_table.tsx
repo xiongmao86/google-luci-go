@@ -27,7 +27,7 @@ import TableHead from '@mui/material/TableHead';
 import TablePagination from '@mui/material/TablePagination';
 import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import { useAnalysesClient } from '@/bisection/hooks/prpc_clients';
@@ -61,12 +61,12 @@ export function ListAnalysesTable() {
 
   const client = useAnalysesClient();
   const {
-    isLoading,
+    isPending,
     isError,
     data: response,
     error,
     isFetching,
-    isPreviousData,
+    isPlaceholderData,
   } = useQuery({
     ...client.ListAnalyses.query(
       ListAnalysesRequest.fromPartial({
@@ -74,7 +74,7 @@ export function ListAnalysesTable() {
         pageToken: pageTokens.get(page * pageSize) || '',
       }),
     ),
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
     onSuccess: (response) => {
       // Record the page token for the next page of analyses
       if (response.nextPageToken !== null) {
@@ -107,7 +107,7 @@ export function ListAnalysesTable() {
     return '';
   };
 
-  if (isLoading) {
+  if (isPending) {
     return (
       <Box display="flex" justifyContent="center" alignItems="center">
         <CircularProgress />
@@ -162,7 +162,7 @@ export function ListAnalysesTable() {
         </Table>
       </TableContainer>
       <>
-        {!isFetching || !isPreviousData ? (
+        {!isFetching || !isPlaceholderData ? (
           <TablePagination
             component="div"
             count={-1}
