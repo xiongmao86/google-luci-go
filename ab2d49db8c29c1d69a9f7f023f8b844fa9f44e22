@@ -16,6 +16,98 @@
       "message": "PTAL",
       "revId": "ab2d49db8c29c1d69a9f7f023f8b844fa9f44e22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41bb0cb6_8305720b",
+        "filename": "swarming/server/tasks/complete.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-08T20:53:12Z",
+      "side": 1,
+      "message": "nit: not necessary, \"%s\" already does that",
+      "range": {
+        "startLine": 115,
+        "startChar": 20,
+        "endLine": 115,
+        "endChar": 29
+      },
+      "revId": "ab2d49db8c29c1d69a9f7f023f8b844fa9f44e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11694f21_0c108ead",
+        "filename": "swarming/server/tasks/complete.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-08T20:53:12Z",
+      "side": 1,
+      "message": "nit: unnecessary",
+      "range": {
+        "startLine": 157,
+        "startChar": 1,
+        "endLine": 157,
+        "endChar": 27
+      },
+      "revId": "ab2d49db8c29c1d69a9f7f023f8b844fa9f44e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43113391_b15beba1",
+        "filename": "swarming/server/tasks/complete.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-08T20:53:12Z",
+      "side": 1,
+      "message": "didn\u0027t",
+      "range": {
+        "startLine": 177,
+        "startChar": 46,
+        "endLine": 177,
+        "endChar": 53
+      },
+      "revId": "ab2d49db8c29c1d69a9f7f023f8b844fa9f44e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d6b80e0_4185b96b",
+        "filename": "swarming/server/tasks/complete.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-08T20:53:12Z",
+      "side": 1,
+      "message": "This is not transactional. If the transaction fails, this will not be rolled back, leading to inconsistencies. I think it would be better to do it outside of the transaction (either via a TQ task or just directly after the transaction, assuming the caller will retry the whole thing is the finalization fails, and retrying the completion tx is noop, so it will be skipped).\n\nThat way we still may have inconsistencies, but they will be limited: we can have a completed task, with invocation not finalized yet.",
+      "range": {
+        "startLine": 227,
+        "startChar": 1,
+        "endLine": 239,
+        "endChar": 2
+      },
+      "revId": "ab2d49db8c29c1d69a9f7f023f8b844fa9f44e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
