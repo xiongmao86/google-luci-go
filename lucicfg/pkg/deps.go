@@ -29,6 +29,7 @@ import (
 	"go.chromium.org/luci/starlark/interpreter"
 
 	"go.chromium.org/luci/lucicfg/internal"
+	"go.chromium.org/luci/lucicfg/internal/ui"
 	"go.chromium.org/luci/lucicfg/pkg/mvs"
 )
 
@@ -61,35 +62,40 @@ type DepContext struct {
 // Can do network calls and be slow on the first call. Subsequent calls are
 // fast (they just return the cached value).
 func (d *DepContext) Definition(ctx context.Context) (*Definition, error) {
-	var def *Definition
 	if d.Known != nil {
-		def = d.Known
-	} else {
-		d.once.Do(func() {
-			d.def, d.err = func() (*Definition, error) {
-				blob, err := d.Repo.Fetch(ctx, d.Version, path.Join(d.Path, PackageScript))
-				if err != nil {
-					return nil, err
-				}
-				validator, err := d.Repo.LoaderValidator(ctx, d.Version, d.Path)
-				if err != nil {
-					return nil, err
-				}
-				if validator == nil {
-					validator = NoopLoaderValidator{}
-				}
-				return LoadDefinition(ctx, blob, validator)
-			}()
-		})
-		if d.err != nil {
-			return nil, d.err
+		if d.Known.Name != d.Package {
+			return nil, errors.Reason("expected to find package %q, but found %q instead", d.Package, d.Known.Name).Err()
 		}
-		def = d.def
+		return d.Known, nil
 	}
-	if def.Name != d.Package {
-		return nil, errors.Reason("expected to find package %q, but found %q instead", d.Package, def.Name).Err()
-	}
-	return def, nil
+
+	d.once.Do(func() {
+		d.def, d.err = func() (def *Definition, err error) {
+			activity, ctx := ui.NewActivity(ctx, d.Package, "loading PACKAGE.star")
+			defer func() { activity.Done(err) }()
+			blob, err := d.Repo.Fetch(ctx, d.Version, path.Join(d.Path, PackageScript))
+			if err != nil {
+				return nil, err
+			}
+			validator, err := d.Repo.LoaderValidator(ctx, d.Version, d.Path)
+			if err != nil {
+				return nil, err
+			}
+			if validator == nil {
+				validator = NoopLoaderValidator{}
+			}
+			def, err = LoadDefinition(ctx, blob, validator)
+			if err != nil {
+				return nil, err
+			}
+			if def.Name != d.Package {
+				return nil, errors.Reason("expected to find package %q, but found %q instead", d.Package, def.Name).Err()
+			}
+			return def, nil
+		}()
+	})
+
+	return d.def, d.err
 }
 
 // Follow builds a *DepContext representing a direct dependency.
@@ -155,7 +161,9 @@ func (d *DepContext) PrefetchDep(ctx context.Context) (*Dep, error) {
 	if err != nil {
 		return nil, err
 	}
+	activity, ctx := ui.NewActivity(ctx, d.Package, fmt.Sprintf("prefetching %s", d.Version))
 	code, err := d.Repo.Loader(ctx, d.Version, d.Path, d.Package, def.ResourcesSet)
+	activity.Done(err)
 	if err != nil {
 		return nil, err
 	}
@@ -310,6 +318,17 @@ func discoverDeps(ctx context.Context, root *DepContext) ([]*Dep, error) {
 				).Err()
 			}
 
+			// Don't bother hitting PickMostRecent if there's only one version.
+			if len(strVers) == 1 {
+				selected.Put(pkg, pkgVer{
+					ver:  strVers[0],
+					repo: repoKey,
+				})
+				return nil
+			}
+
+			activity, ctx := ui.NewActivity(ctx, pkg, "picking the version")
+
 			// Note that all string versions will be different, since mvs.Graph
 			// deduplicates completely identical pkgVer values and we already verified
 			// all pkgVer have identical pkgVer.repo field, so all version strings
@@ -318,14 +337,17 @@ func discoverDeps(ctx context.Context, root *DepContext) ([]*Dep, error) {
 			slices.Sort(strVers)
 
 			// Ask the repository to find the most recent version.
-			repo, err := root.RepoManager.Repo(ectx, repoKey)
+			repo, err := root.RepoManager.Repo(ctx, repoKey)
 			if err != nil {
+				activity.Done(err) // use a more concise error
 				return errors.Annotate(err, "examining %q", pkg).Err()
 			}
-			mostRecent, err := repo.PickMostRecent(ectx, strVers)
+			mostRecent, err := repo.PickMostRecent(ctx, strVers)
 			if err != nil {
+				activity.Done(err) // use a more concise error
 				return errors.Annotate(err, "determining the most recent version of %q", pkg).Err()
 			}
+			activity.Done(nil)
 			selected.Put(pkg, pkgVer{
 				ver:  mostRecent,
 				repo: repoKey,

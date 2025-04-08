@@ -25,8 +25,10 @@ import (
 	"slices"
 
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/system/terminal"
 
 	"go.chromium.org/luci/lucicfg"
+	"go.chromium.org/luci/lucicfg/internal/ui"
 	"go.chromium.org/luci/lucicfg/lockfilepb"
 	"go.chromium.org/luci/lucicfg/pkg"
 )
@@ -120,8 +122,15 @@ You may also optionally set +x flag on it, but this is not required.
 	}
 	defer remote.Shutdown()
 
-	// Load the main package with dependencies from disk.
-	entry, lockfile, err := pkg.EntryOnDisk(ctx, abs, remote, overrides)
+	// Load the main package with dependencies from disk. Use a special UI
+	// to display parallel activities.
+	ag := &ui.ActivityGroup{
+		Fancy: logging.GetLevel(ctx) == logging.Info && terminal.IsTerminal(int(os.Stderr.Fd())),
+		Term:  os.Stderr,
+	}
+	ag.Start()
+	entry, lockfile, err := pkg.EntryOnDisk(ui.WithActivityGroup(ctx, ag), abs, remote, overrides)
+	ag.Stop()
 	if err != nil {
 		return nil, err
 	}
