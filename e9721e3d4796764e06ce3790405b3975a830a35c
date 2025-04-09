@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70daaeeb_7a215715",
+        "filename": "lucicfg/pkg/deps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-09T21:15:22Z",
+      "side": 0,
+      "message": "this change just moves this error check into d.once.Do block: that way this error can be reported into the UI activity executed by that block",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 91,
+        "endChar": 2
+      },
+      "revId": "e9721e3d4796764e06ce3790405b3975a830a35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
