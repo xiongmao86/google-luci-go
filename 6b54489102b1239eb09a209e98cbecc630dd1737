@@ -147,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11157621_a8c0cdb6",
+        "filename": "auth/auth.go",
+        "patchSetId": 44
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-09T22:27:18Z",
+      "side": 1,
+      "message": "I think this is irrelevant for the latest patchests",
+      "parentUuid": "0d93a91f_872ee5a2",
+      "range": {
+        "startLine": 748,
+        "startChar": 35,
+        "endLine": 748,
+        "endChar": 63
+      },
+      "revId": "6b54489102b1239eb09a209e98cbecc630dd1737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b25532c_d14fbb42",
@@ -454,6 +478,30 @@
       "side": 1,
       "message": "It\u0027s bound to the refresh token.",
       "parentUuid": "89f23920_4eee2ced",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 92
+      },
+      "revId": "6b54489102b1239eb09a209e98cbecc630dd1737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17804d2c_57a5fd58",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 44
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-09T22:27:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54a205eb_60d6722b",
       "range": {
         "startLine": 48,
         "startChar": 1,
