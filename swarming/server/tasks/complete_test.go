@@ -291,7 +291,7 @@ func TestCompleteOp(t *testing.T) {
 			assert.That(t, saved, should.Match(expected))
 
 			assert.That(t, tqt.Pending(tqt.PubSubNotify), should.Match([]string{taskID}))
-			assert.That(t, tqt.Pending(tqt.CancelChildren), should.Match([]string{runID}))
+			assert.That(t, tqt.Pending(tqt.FinalizeTask), should.Match([]string{runID}))
 		})
 
 		t.Run("OK-complete-build-task", func(t *ftt.Test) {
@@ -322,9 +322,9 @@ func TestCompleteOp(t *testing.T) {
 			assert.That(t, trs.Modified, should.Match(now))
 			assert.That(t, trs.Completed.Get(), should.Match(now))
 
-			assert.That(t, tqt.Pending(tqt.CancelChildren), should.Match([]string{runID}))
 			assert.That(t, tqt.Pending(tqt.PubSubNotify), should.Match([]string{taskID}))
 			assert.That(t, tqt.Pending(tqt.BuildbucketNotify), should.Match([]string{taskID}))
+			assert.That(t, tqt.Pending(tqt.FinalizeTask), should.Match([]string{runID}))
 		})
 
 		t.Run("OK-timeout", func(t *ftt.Test) {
