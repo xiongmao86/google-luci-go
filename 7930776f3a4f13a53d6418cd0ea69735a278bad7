@@ -22,6 +22,30 @@
       },
       "revId": "7930776f3a4f13a53d6418cd0ea69735a278bad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f75d472_70c2ec49",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-09T22:59:05Z",
+      "side": 1,
+      "message": "It is.  Do you care if I keep the ticker to micro-optimize out allocating dozens of timers?",
+      "parentUuid": "27be5e0a_cad5a41e",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 218,
+        "endChar": 6
+      },
+      "revId": "7930776f3a4f13a53d6418cd0ea69735a278bad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
