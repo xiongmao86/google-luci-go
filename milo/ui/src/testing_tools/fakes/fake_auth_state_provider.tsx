@@ -7,7 +7,7 @@ import { createMockAuthState } from '@/testing_tools/mocks/authstate_mock';
 
 interface props {
   value?: AuthState;
-  children: React.ReactElement;
+  children: React.ReactElement<any>;
 }
 
 export const FakeAuthStateProvider = ({ value, children }: props) => {

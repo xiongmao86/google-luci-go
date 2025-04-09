@@ -52,7 +52,7 @@ export function TestVerdictPage() {
     data: results,
     error,
     isError,
-    isLoading,
+    isPending,
   } = useQuery(
     client.BatchGetTestVariants.query(
       BatchGetTestVariantsRequest.fromPartial({
@@ -71,7 +71,7 @@ export function TestVerdictPage() {
     throw error;
   }
 
-  if (isLoading) {
+  if (isPending) {
     return <LinearProgress />;
   }
 

@@ -48,9 +48,10 @@ export const BugPage = () => {
 
   const bugSystem = 'buganizer';
 
-  const { isLoading, error, isSuccess, data } = useQuery(
-    ['bug', bugSystem, id],
-    async () => {
+  const { isPending, error, isSuccess, data } = useQuery({
+    queryKey: ['bug', bugSystem, id],
+
+    queryFn: async () => {
       const request: LookupBugRequest = {
         system: bugSystem,
         // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
@@ -58,11 +59,10 @@ export const BugPage = () => {
       };
       return await service.LookupBug(request);
     },
-    {
-      enabled: !!(bugSystem && id),
-      retry: prpcRetrier,
-    },
-  );
+
+    enabled: !!(bugSystem && id),
+    retry: prpcRetrier,
+  });
 
   useEffect(() => {
     if (isSuccess && data?.rules?.length === 1) {
@@ -100,7 +100,7 @@ export const BugPage = () => {
           mx: 2,
         }}
       >
-        {isLoading && <LinearProgress />}
+        {isPending && <LinearProgress />}
         {error && <LoadErrorAlert entityName="rule" error={error} />}
         {isSuccess && data && (
           <Grid container>
