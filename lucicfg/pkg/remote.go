@@ -20,8 +20,10 @@ import (
 	"path"
 	"strings"
 	"sync"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/starlark/interpreter"
 
 	"go.chromium.org/luci/lucicfg/depsource/gitsource"
@@ -115,6 +117,9 @@ type remoteRepoImpl struct {
 
 // Fetch implements Repo.
 func (r *remoteRepoImpl) Fetch(ctx context.Context, rev string, repoPath string) ([]byte, error) {
+	logging.Infof(ctx, "doing fetch")
+	time.Sleep(2 * time.Second)
+
 	dir, file := path.Split(repoPath)
 	dir = path.Clean(dir)
 	file = path.Clean(file)
@@ -147,6 +152,9 @@ func (r *remoteRepoImpl) IsOverride() bool {
 
 // Loader implements Repo.
 func (r *remoteRepoImpl) Loader(ctx context.Context, rev string, pkgDir string, pkgName string, resources *fileset.Set) (interpreter.Loader, error) {
+	logging.Infof(ctx, "doing prefetch")
+	time.Sleep(2 * time.Second)
+
 	fetcher, err := r.repoCache.Fetcher(ctx, r.repoKey.Ref, rev, pkgDir, func(kind gitsource.ObjectKind, pkgRelPath string) bool {
 		if kind == gitsource.TreeKind {
 			return true
@@ -192,6 +200,9 @@ func (r *remoteRepoImpl) LoaderValidator(ctx context.Context, rev string, pkgDir
 
 // PickMostRecent implements Repo.
 func (r *remoteRepoImpl) PickMostRecent(ctx context.Context, vers []string) (string, error) {
+	logging.Infof(ctx, "doing pick")
+	time.Sleep(2 * time.Second)
+
 	if len(vers) == 1 {
 		return vers[0], nil
 	}
