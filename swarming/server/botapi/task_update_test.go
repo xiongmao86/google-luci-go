@@ -400,6 +400,81 @@ func TestProcessTaskUpdate(t *testing.T) {
 				assert.That(t, resp.MustStop, should.BeFalse)
 			})
 		})
+
+		t.Run("updateTask", func(t *ftt.Test) {
+			updateTask := func(outcome *tasks.UpdateTxnOutcome, err error) {
+				srv.tasksManager = &tasks.MockedManager{
+					UpdateTxnMock: func(ctx context.Context, op *tasks.UpdateOp) (*tasks.UpdateTxnOutcome, error) {
+						return outcome, err
+					},
+				}
+			}
+
+			t.Run("fail_to_update_task", func(t *ftt.Test) {
+				updateTask(nil, status.Errorf(codes.FailedPrecondition, "task %q is already completed", runID))
+				req := &TaskUpdateRequest{
+					TaskID: taskID,
+				}
+				_, err := call(req)
+				assert.That(t, err, should.ErrLike(`task "65aba3a3e6b99201" is already completed`))
+				assert.That(t, err, grpccode.ShouldBe(codes.FailedPrecondition))
+			})
+			t.Run("OK_update_bot_last_seen", func(t *ftt.Test) {
+				updateTask(&tasks.UpdateTxnOutcome{MustStop: false}, nil)
+				srv.submitUpdate = func(ctx context.Context, u *botinfo.Update) error {
+					return datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+						botInfo := &model.BotInfo{
+							Key: model.BotInfoKey(ctx, u.BotID),
+						}
+						assert.NoErr(t, datastore.Get(ctx, botInfo))
+						botInfo.LastSeen.Set(now)
+						assert.NoErr(t, datastore.Put(ctx, botInfo))
+						return nil
+					}, nil)
+
+				}
+
+				botInfo := &model.BotInfo{
+					Key: model.BotInfoKey(ctx, botID),
+					BotCommon: model.BotCommon{
+						LastSeen: datastore.NewUnindexedOptional(now.Add(-time.Minute)),
+					},
+				}
+				assert.NoErr(t, datastore.Put(ctx, botInfo))
+				req := &TaskUpdateRequest{
+					TaskID: taskID,
+				}
+				resp, err := call(req)
+				assert.NoErr(t, err)
+				assert.That(t, resp.OK, should.BeTrue)
+				assert.That(t, resp.MustStop, should.BeFalse)
+
+				assert.NoErr(t, datastore.Get(ctx, botInfo))
+				assert.That(t, botInfo.LastSeen.Get(), should.Match(now))
+			})
+
+			t.Run("OK_skip_update_bot_last_seen", func(t *ftt.Test) {
+				updateTask(&tasks.UpdateTxnOutcome{MustStop: true}, nil)
+				// srv.submitUpdate is not called.
+				botInfo := &model.BotInfo{
+					Key: model.BotInfoKey(ctx, botID),
+					BotCommon: model.BotCommon{
+						LastSeen: datastore.NewUnindexedOptional(now.Add(-10 * time.Second)),
+					},
+				}
+				assert.NoErr(t, datastore.Put(ctx, botInfo))
+				req := &TaskUpdateRequest{
+					TaskID: taskID,
+				}
+				resp, err := call(req)
+				assert.NoErr(t, err)
+				assert.That(t, resp.OK, should.BeTrue)
+				assert.That(t, resp.MustStop, should.BeTrue)
+
+				assert.NoErr(t, datastore.Get(ctx, botInfo))
+				assert.That(t, botInfo.LastSeen.Get(), should.Match(now.Add(-10*time.Second)))
+			})
+		})
 	})
 }
 
