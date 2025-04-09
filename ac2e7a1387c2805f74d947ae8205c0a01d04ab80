@@ -16,6 +16,24 @@
       "message": "Manually tested.  I don\u0027t currently plan to integration test this, but I will unit test the codec stuff.\n\nI suspect this will be sensitive to implementation dependent quirks, despite the protocol theoretically being specified, as the impl I was testing against had some such quirks.",
       "revId": "ac2e7a1387c2805f74d947ae8205c0a01d04ab80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b52c3970_8f5dd6b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-09T01:17:33Z",
+      "side": 1,
+      "message": "I lied, I\u0027ll test this a bit (logic will be the same, shifted around slightly to allow an easy hook point)",
+      "parentUuid": "0973d652_8f5d49d7",
+      "revId": "ac2e7a1387c2805f74d947ae8205c0a01d04ab80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
