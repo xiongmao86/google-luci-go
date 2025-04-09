@@ -46,6 +46,30 @@
       },
       "revId": "7930776f3a4f13a53d6418cd0ea69735a278bad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c25faa90_eae8e51d",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-09T23:25:28Z",
+      "side": 1,
+      "message": "The code will be simpler and more predictable using `time.After` instead of time.NewTicker (both here and in the defer above).\n\nIn particular, `case \u003c-interval.C` below will sleep some undeterministic amount of time, depending on how fast `sendRequest` ran, which seems odd.\n\nBut whatever. As long as it doesn\u0027t wait 250ms needlessly before the first attempt I don\u0027t care.",
+      "parentUuid": "5f75d472_70c2ec49",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 218,
+        "endChar": 6
+      },
+      "revId": "7930776f3a4f13a53d6418cd0ea69735a278bad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
