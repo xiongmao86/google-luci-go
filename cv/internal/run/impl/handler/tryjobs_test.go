@@ -245,6 +245,11 @@ func TestOnCompletedExecuteTryjobs(t *testing.T) {
 									gerrit.Whom_OWNER,
 									gerrit.Whom_CQ_VOTERS,
 								},
+								AddToAttention: gerrit.Whoms{
+									gerrit.Whom_OWNER,
+									gerrit.Whom_CQ_VOTERS,
+								},
+								AddToAttentionReason: "Tryjobs succeeded",
 							},
 						}))
 						assert.Loosely(t, op.GetResetTriggers().GetRunStatusIfSucceeded(), should.Equal(run.Status_SUCCEEDED))

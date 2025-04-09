@@ -146,8 +146,10 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 				meta = reviewInputMeta{} // silent
 			case runStatus == run.Status_SUCCEEDED:
 				meta = reviewInputMeta{
-					message: "This CL has passed the run",
-					notify:  rs.Mode.GerritNotifyTargets(),
+					notify:         rs.Mode.GerritNotifyTargets(),
+					addToAttention: rs.Mode.GerritNotifyTargets(),
+					reason:         "Tryjobs succeeded",
+					message:        "This CL has passed the run",
 				}
 			case runStatus == run.Status_FAILED && executionFailures != nil:
 				meta = reviewInputMeta{
