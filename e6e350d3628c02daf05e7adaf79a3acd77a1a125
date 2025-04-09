@@ -1,0 +1,74 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf21699_cdd026e6",
+        "filename": "milo/ui/src/fleet/components/device_table/device_search_bar.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-04-09T15:26:58Z",
+      "side": 1,
+      "message": "Potential improvement: Display an alert/help text when the search query isn\u0027t empty and we have no suggestions to display.",
+      "fixSuggestions": [
+        {
+          "fixId": "93ecc3d5_6ece8c1d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/device_table/device_search_bar.tsx",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(b/328337978): Display an alert/help text when the search query\n  // isn\u0027t empty and we have no suggestions to display.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e6e350d3628c02daf05e7adaf79a3acd77a1a125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5ca7953_76ce17e2",
+        "filename": "milo/ui/src/fleet/components/device_table/device_search_bar.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-04-09T15:26:58Z",
+      "side": 1,
+      "message": "Potential improvement: When we enter the full name of a device then click enter nothing happens because `option` is null here. It would be nice to display a message in those cases or even better, look up the value in the current suggestions and automatically select it if it matches.",
+      "fixSuggestions": [
+        {
+          "fixId": "47c839cc_680fd951",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/device_table/device_search_bar.tsx",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "      // TODO(b/328337978): Handle the case when the user enters a full device\n      // ID and clicks enter.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e6e350d3628c02daf05e7adaf79a3acd77a1a125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
