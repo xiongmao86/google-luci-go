@@ -9,3 +9,144 @@ renewitt@google.com
 rop@google.com
 
 vadimsh@google.com
+
+Domov
+Stav systému
+Stav systému
+Google Cloud
+Služba dostupná - bez problémů
+Google Workspace
+Služba dostupná - bez problémů
+Platforma Google Maps
+Služba dostupná - bez problémů
+Google Cloud
+Google Workspace
+Platforma Google Maps
+Filtrujte známé problémy a přerušení služby
+Postavení	Dotčené produkty	
+
+
+
+
+
+
+
+
+
+
+Postavení:
+Potvrzeno
+Skupina produktů:
+Google Maps
+Dotčené produkty:
+Maps JavaScript API, Maps SDK pro Android, Maps SDK pro iOS, Navigation SDK
+Čas zahájení:
+25. února 2025 v 0:33:39 GMT+1
+Popis:
+Problém vykreslování vratkých dálnic v mapových dlaždicích
+Kroky k reprodukci:
+Podmnožina dálnic je vykreslena nesprávně (vlékavé nebo klikaté vzory)
+ 
+Řešení:
+Používejte verze SDK a API, které nezobrazují podrobnosti o úrovni silnice na mapových dlaždicích.
+Aktualizace:
+25. února 2025 v 0:33:39 GMT+1:
+
+Počínaje čtvrtkem 20. 2. 2025 07:28 v USA/Tichomoří dochází k problému se sadou Maps SDK pro iOS, kdy se podmnožina silnic vykresluje nesprávně a jeví se jako vratké nebo klikaté. Náš technický tým pokračuje ve vyšetřování problému s vykreslováním. Do pondělí 24. 2. 2025 16:45 USA/Tichomoří poskytneme aktualizaci s aktuálními podrobnostmi. {IF FIRST UPDATE AFTER CONFIRMATION, Omlouváme se všem, kterých se přerušení týká.}
+
+25. února 2025 v 1:16:30 GMT+1:
+
+Potvrdili jsme, že problém s nesprávně vykreslenými (např. vratkými, klikatými) silnicemi může ovlivnit implementace pomocí Maps SDK a Nav SDK pro iOS (verze 9.3+), Maps SDK a Nav SDK pro Android (verze 19.1.0+). Chování se může projevovat jako kolísání na rovných silnicích, kolísání na rampách nebo zalomení v bodech sloučení ramp a ovlivní podmnožinu silnic, kam byste obvykle vjížděli přes rampu (např. dálnice). Náš technický tým problém nadále vyšetřuje. Vzhledem k rozšířené povaze problému bude trvat značnou dobu, než se problémy systémově vyřeší. Dostali jsme odhadovaný čas na zmírnění 2 týdnů na vyřešení nejzávažnějších problémů, po nichž budou následovat další 2 týdny na dokončení zmírnění. Aktualizaci s aktuálními podrobnostmi poskytneme do pondělí 24. 2. 2025 17:45 USA/Pacifik. Omlouváme se všem, kterých se rušení týká.
+
+25. února 2025 v 2:47:17 GMT+1:
+
+Potvrdili jsme, že problém s nesprávně vykreslenými (např. kolísavými, klikatými) dálnicemi má dopad pouze na dlaždice mapy zobrazující podrobnosti na úrovni silnice. V současné době je tento druh mapových dlaždic obsluhován nejnovějšími verzemi našich SDK a API: Maps SDK a Navigation SDK pro iOS verze 9.3+, Maps SDK pro Android klientská knihovna 19.1.0, Navigační SDK pro Android verze 6.1.0 a Maps JavaScript API beta verze. Toto chování má dopad na podmnožinu dálnic, kam byste obvykle vjížděli přes rampu. Může se projevovat jako kolísání na rovných silnicích, kolísání na rampách nebo zalomení v bodech sloučení ramp. Náš technický tým pracuje na několika zmírňujících opatřeních. Vzhledem k rozšířenosti problému bude jeho systematické řešení trvat dlouho. Současný odhad je 4 týdny na vyřešení nejzávažnějších problémů. Do středy 26. 2. 2025 17:00 USA/Tichomoří poskytneme aktualizaci s aktuálními podrobnostmi.
+
+27. února 2025 v 2:25:37 GMT+1:
+
+Potvrdili jsme, že problém s nesprávně vykreslenými (např. kolísavými, klikatými) dálnicemi má dopad pouze na dlaždice mapy zobrazující podrobnosti na úrovni silnice. V současné době je tento druh mapových dlaždic obsluhován nejnovějšími verzemi našich SDK a API: Maps SDK a Navigation SDK pro iOS verze 9.3+, Maps SDK pro Android klientská knihovna 19.1.0, Navigační SDK pro Android verze 6.1.0 a Maps JavaScript API beta verze. Toto chování má dopad na podmnožinu dálnic, kam byste obvykle vjížděli přes rampu. Může se projevovat jako kolísání na rovných silnicích, kolísání na rampách nebo zalomení v bodech sloučení ramp. Náš technický tým pokračuje v práci na zmírnění. Vzhledem k rozšířenosti problému bude jeho systematické řešení trvat dlouho. Současný odhad je ~4 týdny na řešení nejzávažnějších problémů. V tuto chvíli přecházíme na týdenní aktualizace a další aktualizaci poskytneme do středy 2025-03-05 17:00 USA/Tichomoří.
+
+6. března 2025 v 2:30:06 GMT+1:
+
+Potvrdili jsme, že problém s nesprávně vykreslenými (např. kolísavými, klikatými) dálnicemi má dopad pouze na dlaždice mapy zobrazující podrobnosti na úrovni silnice. V současné době je tento druh mapových dlaždic obsluhován nejnovějšími verzemi našich SDK a API: Maps SDK a Navigation SDK pro iOS verze 9.3+, Maps SDK pro Android klientská knihovna 19.1.0, Navigační SDK pro Android verze 6.1.0 a Maps JavaScript API beta verze. Toto chování má dopad na podmnožinu dálnic, kam byste obvykle vjížděli přes rampu. Může se projevovat jako kolísání na rovných silnicích, kolísání na rampách nebo zalomení v bodech sloučení ramp. Náš technický tým pokračuje v úsilí o zmírnění. Očekává se, že změny vykreslování provedené během minulého týdne opraví ~ 80 % zlomů rampy do konce tohoto týdne. Vzhledem k rozšířenosti problému bude jeho systematické řešení trvat dlouho. Současný odhad je ~ 3 týdny na řešení nejzávažnějších problémů. Další aktualizaci poskytneme do středy 12.03.2025 17:00 USA/Tichomoří.
+
+13. března 2025 v 0:55:28 GMT+1:
+
+Náš inženýrský tým pokračuje v úsilí o zmírnění: 80 % zalomení ramp opraveno, 15 % snížení vratkých silnic na přímých silnicích (32 % snížení křiklavého kolísání). Vzhledem k rozšířenosti problému bude jeho systematické řešení trvat dlouho. Současný odhad je ~2 týdny na řešení nejzávažnějších problémů. Další aktualizaci poskytneme do středy 19.03.2025 17:00 USA/Tichomoří.
+
+13. března 2025 v 18:53:21 GMT+1:
+
+Náš technický tým pokračuje v úsilí o zmírnění dopadů – k 12. 3. 2025 opraveno: 80 % zalomení ramp, 91 % kolísavých segmentů na přímých silnicích. Vzhledem k rozšířenosti problému bude jeho systematické řešení trvat dlouho. Současný odhad je ~2 týdny na řešení nejzávažnějších problémů. Další aktualizaci poskytneme do středy 19.03.2025 17:00 USA/Tichomoří.
+
+20. března 2025 v 1:12:13 GMT+1:
+
+Náš technický tým pokračuje v úsilí o zmírnění. Další sada vylepšení generování úprav se zatím zavádí. Po dokončení zavedení budeme sdílet aktualizované statistiky o pevných prvcích. Současný odhad je ~1 týden na řešení nejzávažnějších problémů. Další aktualizaci poskytneme do středy, 26. 3. 2025, 17:00 USA/Tichomoří.
+
+27. března 2025 v 1:36:22 GMT+1:
+
+Náš inženýrský tým pokračuje v úsilí o zmírnění – od 26. 3. 2024: 60% snížení vratkých silnic na přímých silnicích (59,8% snížení křiklavých viklání). Náš současný odhad je ~2 týdny na řešení nejzávažnějších problémů. Další aktualizaci poskytneme do středy 2025-04-02 17:00 USA/Tichomoří.
+
+3. dubna 2025 v 2:11:12 GMT+2:
+
+Náš technický tým pokračuje v úsilí o zmírnění dopadů – od 2. dubna 2024: 72,3% snížení vratkých silnic na přímých silnicích (81,4% snížení křiklavých kolísání). Inženýrský tým během minulého týdne výrazně pokročil v opravě těch nejkřiklavějších kolísání. Náš současný odhad je ~1-2 týdny na řešení nejzávažnějších problémů. Další aktualizaci poskytneme do středy 09.04.2025 17:00 USA/Tichomoří.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Položky na stránku:
+20
+0 z 0
+Filtr stavu odstraněn
