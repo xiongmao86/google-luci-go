@@ -33,6 +33,24 @@
       "message": "I feel like it might be more cost-efficient and, eventually, simpler to merge CancelChildrenTasks and FinalizeInvocation into a single TQ task \"FinalizeSwarmingTask\" (or something), with an assumption that everything it does can be done idempotently (i.e. if any of its parts fail, it is OK to retry the whole thing). ResultDB finalization and children task cancelations can be done idempotently.\n\nWdyt?",
       "revId": "69f7819defe405867f52753a75bd5249bacfbc16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c0c7b2_630a1aac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-09T21:07:41Z",
+      "side": 1,
+      "message": "In general I think that\u0027s a good idea.\n\nOne caveat: right now we enqueue a CancelChildrenTasks task as soon as cancelling a running task, and at that time we should not finalize the task\u0027s invocation yet.\n\nI think that\u0027s still OK though: we could keep the `CancelChildrenTasks` and keep using that in this case; when the task being killed eventually completes, we can then enqueue a normal \"FinalizeSwarmingTask\" where children cancellation would just be no-op.\n\nI think it\u0027s better than some other approaches. For example it\u0027s more clear than using the merged `FinalizeSwarmingTask` with invocation finalization skipped (since that that time the task has not been finalized yet). And better than push CancelChildrenTasks to when the task completes (it\u0027s better to cancel children as soon as we know they are not needed).\n\n(I think it\u0027ll also make the merge simpler, since the old code doesn\u0027t need to change)",
+      "parentUuid": "e7d6487b_2999c11c",
+      "revId": "69f7819defe405867f52753a75bd5249bacfbc16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
