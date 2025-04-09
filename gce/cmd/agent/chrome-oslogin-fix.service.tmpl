@@ -1,0 +1,13 @@
+# Delete instance of oslogin from groups in etc/nsswitch.conf
+
+[Unit]
+Description=Delete oslogin from group line in etc/nsswitch.conf
+After=cloud-final.service
+After=google-startup-scripts.service
+
+[Service]
+User={{.User}}
+ExecStart= sh -c 'sed -i \'/^group:/ s/ oslogin//\' /etc/nsswitch.conf'
+
+[Install]
+WantedBy=cloud-init.target
