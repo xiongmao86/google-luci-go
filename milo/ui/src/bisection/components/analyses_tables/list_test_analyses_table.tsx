@@ -22,8 +22,8 @@ import TablePagination, {
   LabelDisplayedRowsArgs,
 } from '@mui/material/TablePagination';
 import Typography from '@mui/material/Typography';
-import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useQuery, keepPreviousData } from '@tanstack/react-query';
+import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 
 import { useAnalysesClient } from '@/bisection/hooks/prpc_clients';
@@ -74,12 +74,12 @@ export function ListTestAnalysesTable() {
 
   const client = useAnalysesClient();
   const {
-    isLoading,
+    isPending,
     isError,
     data: response,
     error,
     isFetching,
-    isPreviousData,
+    isPlaceholderData,
   } = useQuery({
     ...client.ListTestAnalyses.query(
       ListTestAnalysesRequest.fromPartial({
@@ -89,17 +89,18 @@ export function ListTestAnalysesTable() {
         fields: MASK,
       }),
     ),
-    keepPreviousData: true,
-    onSuccess: (response) => {
-      // Record the page token for the next page of analyses
-      if (response.nextPageToken) {
-        const nextPageStartIndex = (page + 1) * pageSize;
-        setPageTokens(
-          new Map(pageTokens.set(nextPageStartIndex, response.nextPageToken)),
-        );
-      }
-    },
+    placeholderData: keepPreviousData,
   });
+
+  useEffect(() => {
+    // Record the page token for the next page of analyses
+    if (response && response.nextPageToken) {
+      const nextPageStartIndex = (page + 1) * pageSize;
+      setPageTokens(
+        new Map(pageTokens.set(nextPageStartIndex, response.nextPageToken)),
+      );
+    }
+  }, [page, pageSize, pageTokens, response]);
 
   const analyses: readonly TestAnalysis[] = response?.analyses || [];
 
@@ -115,7 +116,7 @@ export function ListTestAnalysesTable() {
     setPage(0);
   };
 
-  if (isLoading) {
+  if (isPending) {
     return (
       <Box display="flex" justifyContent="center" alignItems="center">
         <CircularProgress />
@@ -151,7 +152,7 @@ export function ListTestAnalysesTable() {
     <Box data-testid="list-analyses-table">
       <TestAnalysesTable analyses={analyses} />
       <>
-        {!isFetching || !isPreviousData ? (
+        {!isFetching || !isPlaceholderData ? (
           <TablePagination
             component="div"
             count={-1}

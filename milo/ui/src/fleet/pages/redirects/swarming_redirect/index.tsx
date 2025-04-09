@@ -37,7 +37,7 @@ export function SwarmingRedirect() {
     queryFn: () => getRedirectAddress(params['*'], searchParams, client),
   });
 
-  if (q.isLoading) return 'Redirecting...';
+  if (q.isPending) return 'Redirecting...';
 
   if (q.isError)
     return (
@@ -61,7 +61,7 @@ export function SwarmingRedirect() {
       </Alert>
     );
 
-  return <Navigate to={q.data} />;
+  return <>{q.data && <Navigate to={q.data} />}</>;
 }
 
 export function Component() {

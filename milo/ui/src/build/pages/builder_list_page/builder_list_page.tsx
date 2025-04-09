@@ -39,14 +39,15 @@ export function BuilderListPage() {
   useEstablishProjectCtx(project);
 
   const client = useBuildersClient();
-  const { data, isLoading, error, isError, fetchNextPage, hasNextPage } =
-    useInfiniteQuery(
-      client.ListBuilders.queryPaged(
+  const { data, isPending, error, isError, fetchNextPage, hasNextPage } =
+    useInfiniteQuery({
+      ...client.ListBuilders.queryPaged(
         ListBuildersRequest.fromPartial({
           project,
         }),
       ),
-    );
+      initialPageParam: '',
+    });
 
   if (isError) {
     throw error;
@@ -54,11 +55,11 @@ export function BuilderListPage() {
 
   // Keep loading until all pages have been loaded.
   useEffect(() => {
-    if (isLoading || !hasNextPage) {
+    if (isPending || !hasNextPage) {
       return;
     }
     fetchNextPage();
-  }, [isLoading, hasNextPage, data?.pages.length, fetchNextPage]);
+  }, [isPending, hasNextPage, data?.pages.length, fetchNextPage]);
 
   const builders = useMemo(
     () => data?.pages.flatMap((p) => p.builders.map((b) => b.id!)) || [],
@@ -73,7 +74,7 @@ export function BuilderListPage() {
       <BuilderListIdBar project={project} />
       <LinearProgress
         value={100}
-        variant={isLoading ? 'indeterminate' : 'determinate'}
+        variant={isPending ? 'indeterminate' : 'determinate'}
         color="primary"
       />
       <FilterableBuilderTable
