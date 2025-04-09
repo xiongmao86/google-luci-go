@@ -38,7 +38,7 @@ const BugEditDialog = ({ open, setOpen }: Props) => {
   const { project, id: ruleId } = useParams();
 
   const {
-    isLoading,
+    isPending,
     data: rule,
     error,
   } = useFetchRule(project || '', ruleId || '');
@@ -72,7 +72,7 @@ const BugEditDialog = ({ open, setOpen }: Props) => {
     return <LoadErrorAlert entityName="rule" error={error} />;
   }
 
-  if (isLoading || !rule) {
+  if (isPending || !rule) {
     return <LinearProgress />;
   }
 
@@ -122,7 +122,7 @@ const BugEditDialog = ({ open, setOpen }: Props) => {
             variant="contained"
             data-testid="bug-edit-dialog-save"
             onClick={handleSave}
-            loading={mutateRule.isLoading}
+            loading={mutateRule.isPending}
           >
             Save
           </LoadingButton>

@@ -90,7 +90,7 @@ export function AnalysisDetailsPage() {
   };
 
   const client = useAnalysesClient();
-  const { isLoading, isError, data, error } = useQuery(
+  const { isPending, isError, data, error } = useQuery(
     client.QueryAnalysis.query(
       QueryAnalysisRequest.fromPartial({
         buildFailure: {
@@ -120,7 +120,7 @@ export function AnalysisDetailsPage() {
     );
   }
 
-  if (isLoading) {
+  if (isPending) {
     return (
       <Box
         display="flex"
