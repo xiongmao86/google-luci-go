@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "69f7819defe405867f52753a75bd5249bacfbc16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7d6487b_2999c11c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-09T18:33:41Z",
+      "side": 1,
+      "message": "I feel like it might be more cost-efficient and, eventually, simpler to merge CancelChildrenTasks and FinalizeInvocation into a single TQ task \"FinalizeSwarmingTask\" (or something), with an assumption that everything it does can be done idempotently (i.e. if any of its parts fail, it is OK to retry the whole thing). ResultDB finalization and children task cancelations can be done idempotently.\n\nWdyt?",
+      "revId": "69f7819defe405867f52753a75bd5249bacfbc16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
