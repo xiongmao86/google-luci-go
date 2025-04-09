@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "736ca32f_291fad91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-04-09T14:43:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1ffd415_4340af52",
+      "revId": "c679d1383acb2f39b7a74e53905fc98cf1b657f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b65a5e2_a49853f2",
@@ -173,6 +191,24 @@
       "side": 1,
       "message": "Sounds good, thanks Pietro. I have updated the max-height rule.",
       "parentUuid": "858a9655_7089d32d",
+      "revId": "c679d1383acb2f39b7a74e53905fc98cf1b657f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de9d197a_98d5eb2c",
+        "filename": "milo/ui/src/fleet/components/device_table/search_bar.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-04-09T14:43:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "372d62aa_96a2bcc3",
       "revId": "c679d1383acb2f39b7a74e53905fc98cf1b657f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
