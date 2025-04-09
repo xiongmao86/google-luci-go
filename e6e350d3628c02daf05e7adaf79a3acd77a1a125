@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2728872_c940a39c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-04-09T18:04:52Z",
+      "side": 1,
+      "message": "Thank you for addressing my feedback! \n\nThis LGTM though we will still need review from mdraz@ for the style change. @mdraz, FYI, here is what the drop shadow change looks like for he rest of LUCI UI: https://18079-8da3da1-tainted-tidianedia-search-bar-dot-luci-milo-dev.appspot.com/ui/tests/p/chrome/clusters?interval\u003d24h\n\nWe think this adjustment brings the overall look and feel closer to the AT\u0026D spec.",
+      "revId": "e6e350d3628c02daf05e7adaf79a3acd77a1a125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abf21699_cdd026e6",
@@ -32,6 +49,24 @@
           ]
         }
       ],
+      "revId": "e6e350d3628c02daf05e7adaf79a3acd77a1a125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df0fb71_7490621d",
+        "filename": "milo/ui/src/fleet/components/device_table/device_search_bar.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-04-09T18:04:52Z",
+      "side": 1,
+      "message": "Thank you for commenting this - I had the same suggestion after testing this - I think some kind of \"no matches\" UI would be helpful to avoid confusion. \n\nIf it\u0027s easy, feel free to add it in this CL - otherwise, a good practice is to add a TODO to the cosebase and file a bug that the TODO is linked to.",
+      "parentUuid": "abf21699_cdd026e6",
       "revId": "e6e350d3628c02daf05e7adaf79a3acd77a1a125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
