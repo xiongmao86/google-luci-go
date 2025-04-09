@@ -57,7 +57,8 @@ var (
 		// Distinct CLs. Note that indexing with SAFE_OFFSET returns
 		// NULL if there is no such element, and CONCAT returns NULL
 		// if any argument is NULL.
-		CountSQL: `CONCAT(f.sources.changelists[SAFE_OFFSET(0)].host, '/', f.sources.changelists[SAFE_OFFSET(0)].change)`,
+		CountSQL:              `CONCAT(f.sources.changelists[SAFE_OFFSET(0)].host, '/', f.sources.changelists[SAFE_OFFSET(0)].change)`,
+		ShowInMetricsSelector: true,
 	}.Build()
 
 	// The number of verdicts on test variants which were configured to be
@@ -82,7 +83,8 @@ var (
 		FilterSQL: `f.build_critical AND (EXISTS (SELECT TRUE FROM UNNEST(f.exonerations) e WHERE e.Reason = 'OCCURS_ON_OTHER_CLS'))`,
 
 		// Distinct test verdicts.
-		CountSQL: `CONCAT(f.ingested_invocation_id, '/', f.test_id, '/', f.variant_hash)`,
+		CountSQL:              `CONCAT(f.ingested_invocation_id, '/', f.test_id, '/', f.variant_hash)`,
+		ShowInMetricsSelector: true,
 	}.Build()
 
 	// The number of test runs that failed. Test runs are generally
@@ -94,8 +96,9 @@ var (
 		DefaultConfig: Configuration{
 			SortPriority: 200,
 		},
-		FilterSQL: `f.is_test_run_blocked`,
-		CountSQL:  `f.test_run_id`,
+		FilterSQL:             `f.is_test_run_blocked`,
+		CountSQL:              `f.test_run_id`,
+		ShowInMetricsSelector: true,
 	}.Build()
 
 	// The total number of test results in this cluster. LUCI Analysis only
@@ -110,6 +113,7 @@ var (
 			SortPriority: 100,
 			IsDefault:    true,
 		},
+		ShowInMetricsSelector: true,
 	}.Build()
 
 	BuildsWithTestRunsFailedDueToFlakyTests = metricBuilder{
@@ -134,7 +138,8 @@ var (
 			"(f.exonerations IS NULL OR ARRAY_LENGTH(f.exonerations) = 0) AND " +
 			"f.test_variant_branch.flaky_verdicts_24h > 0",
 		// Count distinct builds.
-		CountSQL: "f.ingested_invocation_id",
+		CountSQL:              "f.ingested_invocation_id",
+		ShowInMetricsSelector: true,
 	}.Build()
 
 	FailuresWithAttributedFilteredTestRuns = metricBuilder{
@@ -145,15 +150,16 @@ var (
 		DefaultConfig: Configuration{
 			SortPriority: 350,
 		},
-		RequireAttrs: true,
-		FilterSQL:    "attrs.attributed_filtered_run_count > 0",
+		RequireAttrs:          true,
+		FilterSQL:             "attrs.attributed_filtered_run_count > 0",
+		ShowInMetricsSelector: true,
 	}.Build()
 
 	// The number of builds that had flakes in presubmit in this cluster.
 	BuildsWithFlakesInPresubmit = metricBuilder{
 		ID:                "builds-with-flakes-in-presubmit",
 		HumanReadableName: "Builds with Flakes in Presubmit",
-		Description: "The total number of builds with at least one flaky test verdict in presubmit, due to this cluster.",
+		Description:       "The total number of builds with at least one flaky test verdict in presubmit, due to this cluster.",
 		DefaultConfig: Configuration{
 			SortPriority: 250,
 		},
@@ -161,7 +167,8 @@ var (
 		// - A test fails and then passes upon retry in the same invocation
 		FilterSQL: `not f.is_ingested_invocation_blocked AND f.presubmit_run_id.id is not null`,
 		// Count distinct builds.
-		CountSQL: `f.ingested_invocation_id`,
+		CountSQL:              `f.ingested_invocation_id`,
+		ShowInMetricsSelector: false,
 	}.Build()
 
 	// ComputedMetrics is the set of metrics computed for each cluster and
@@ -227,6 +234,9 @@ type metricBuilder struct {
 	// An expression that defines the distinct items to count.
 	// See Definition.CountSQL for more details.
 	CountSQL string
+
+	// ShowInMetricsSelector indicates whether this metric will be shown in the metrics selector in the LUCI milo UI.
+	ShowInMetricsSelector bool
 }
 
 func (m metricBuilder) Build() BaseDefinition {
@@ -244,14 +254,15 @@ func (m metricBuilder) Build() BaseDefinition {
 		panic("sort priority must be set to a positive integer")
 	}
 	return BaseDefinition{
-		ID:                ID(m.ID),
-		HumanReadableName: m.HumanReadableName,
-		Description:       m.Description,
-		DefaultConfig:     m.DefaultConfig,
-		BaseColumnName:    strings.ReplaceAll(m.ID, "-", "_"),
-		RequireAttrs:      m.RequireAttrs,
-		FilterSQL:         m.FilterSQL,
-		CountSQL:          m.CountSQL,
+		ID:                    ID(m.ID),
+		HumanReadableName:     m.HumanReadableName,
+		Description:           m.Description,
+		DefaultConfig:         m.DefaultConfig,
+		BaseColumnName:        strings.ReplaceAll(m.ID, "-", "_"),
+		RequireAttrs:          m.RequireAttrs,
+		FilterSQL:             m.FilterSQL,
+		CountSQL:              m.CountSQL,
+		ShowInMetricsSelector: m.ShowInMetricsSelector,
 	}
 }
 
@@ -328,6 +339,9 @@ type BaseDefinition struct {
 	//
 	// If failures are to be counted instead of distinct items, this is left blank.
 	CountSQL string
+
+	// ShowInMetricsSelector indicates whether this metric will be shown in the metrics selector in the LUCI milo UI.
+	ShowInMetricsSelector bool
 
 	// DefaultConfig represents the default configuration for the metric.
 	DefaultConfig Configuration
