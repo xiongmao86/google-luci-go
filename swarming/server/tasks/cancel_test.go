@@ -134,6 +134,7 @@ func TestCancel(t *testing.T) {
 			assert.Loosely(t, ttr.IsReapable(), should.BeFalse)
 			assert.Loosely(t, tqt.Pending(tqt.CancelRBE), should.Match([]string{"rbe-instance/reservation"}))
 			assert.Loosely(t, tqt.Pending(tqt.PubSubNotify), should.Match([]string{"65aba3a3e6b99310"}))
+			assert.Loosely(t, tqt.Pending(tqt.FinalizeTask), should.Match([]string{"65aba3a3e6b99310"}))
 			val := globalStore.Get(ctx, metrics.TaskStatusChangeSchedulerLatency, []any{"test_pool", "spec_name", "User canceled", "wobblyeye"})
 			assert.Loosely(t, val.(*distribution.Distribution).Sum(), should.Equal(float64(2*time.Hour.Milliseconds())))
 			val = globalStore.Get(ctx, metrics.JobsCompleted, []any{"spec_name", "", "", "test_pool", "none", "success", "User canceled"})
@@ -237,9 +238,7 @@ func TestCancelChildren(t *testing.T) {
 		assert.NoErr(t, err)
 
 		t.Run("task has no children", func(t *ftt.Test) {
-			assert.NoErr(t, mgr.queryToCancel(ctx, 300, &taskspb.CancelChildrenTask{
-				TaskId: pID,
-			}))
+			assert.NoErr(t, mgr.queryToCancel(ctx, 300, pID))
 			assert.Loosely(t, tqt.Pending(tqt.BatchCancel), should.HaveLength(0))
 		})
 
@@ -258,9 +257,7 @@ func TestCancelChildren(t *testing.T) {
 				},
 			}
 			assert.NoErr(t, datastore.Put(ctx, childReq, childRes))
-			assert.NoErr(t, mgr.queryToCancel(ctx, 300, &taskspb.CancelChildrenTask{
-				TaskId: pID,
-			}))
+			assert.NoErr(t, mgr.queryToCancel(ctx, 300, pID))
 			assert.Loosely(t, tqt.Pending(tqt.BatchCancel), should.HaveLength(0))
 		})
 
@@ -285,18 +282,14 @@ func TestCancelChildren(t *testing.T) {
 			}
 
 			t.Run("one task for all children", func(t *ftt.Test) {
-				assert.NoErr(t, mgr.queryToCancel(ctx, 300, &taskspb.CancelChildrenTask{
-					TaskId: pID,
-				}))
+				assert.NoErr(t, mgr.queryToCancel(ctx, 300, pID))
 				assert.Loosely(t, tqt.Pending(tqt.BatchCancel), should.Match([]string{
 					`["65aba3a3e6b99100" "65aba3a3e6b99300" "65aba3a3e6b99400"], purpose: cancel children for 65aba3a3e6b99310 batch 0, retry # 0`,
 				}))
 			})
 
 			t.Run("multiple tasks", func(t *ftt.Test) {
-				assert.NoErr(t, mgr.queryToCancel(ctx, 2, &taskspb.CancelChildrenTask{
-					TaskId: pID,
-				}))
+				assert.NoErr(t, mgr.queryToCancel(ctx, 2, pID))
 				assert.Loosely(t, tqt.Pending(tqt.BatchCancel), should.Match([]string{
 					`["65aba3a3e6b99300" "65aba3a3e6b99400"], purpose: cancel children for 65aba3a3e6b99310 batch 0, retry # 0`,
 					`["65aba3a3e6b99100"], purpose: cancel children for 65aba3a3e6b99310 batch 1, retry # 0`,
