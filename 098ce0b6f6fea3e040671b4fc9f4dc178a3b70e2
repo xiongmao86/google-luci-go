@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f66a54c_cd81749d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-04-09T06:15:04Z",
+      "side": 1,
+      "message": "Hmm, didn\u0027t know that each project needs to have .golangci.yaml...",
+      "revId": "098ce0b6f6fea3e040671b4fc9f4dc178a3b70e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
