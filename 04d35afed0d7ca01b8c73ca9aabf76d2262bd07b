@@ -34,6 +34,24 @@
       "parentUuid": "c7d6daa1_b18b6f64",
       "revId": "04d35afed0d7ca01b8c73ca9aabf76d2262bd07b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d7ebd0_4dfe566b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-10T20:31:39Z",
+      "side": 1,
+      "message": "It sets it on startup based on cgroups configuration for the process.",
+      "parentUuid": "c9359c5c_a2c2b429",
+      "revId": "04d35afed0d7ca01b8c73ca9aabf76d2262bd07b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
