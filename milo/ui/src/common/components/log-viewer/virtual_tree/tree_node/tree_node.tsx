@@ -97,7 +97,7 @@ export function TreeNode<T extends TreeNodeData>({
         </Typography>
       ) : (
         // indicates folder/directory to render the expand and collapse icons.
-        <Stack
+        (<Stack
           spacing={0.5}
           direction={'row'}
           style={{ display: 'flex', alignItems: 'center' }}
@@ -127,7 +127,7 @@ export function TreeNode<T extends TreeNodeData>({
               {treeNodeData.data.name}
             </div>
           </Typography>
-        </Stack>
+        </Stack>)
       )}
     </div>
   );

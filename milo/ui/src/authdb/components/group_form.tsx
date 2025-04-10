@@ -84,16 +84,13 @@ export function GroupForm({ name, refetchList }: GroupFormProps) {
   const globsRef = createRef<FormListElement>();
   const client = useAuthServiceGroupsClient();
   const {
-    isLoading,
+    isPending,
     isError,
     data: response,
     error,
     refetch,
   } = useQuery({
     ...client.GetGroup.query({ name: name }),
-    onSuccess: (response) => {
-      setIsExternal(isExternalGroupName(response?.name));
-    },
     refetchOnWindowFocus: false,
   });
 
@@ -253,7 +250,7 @@ export function GroupForm({ name, refetchList }: GroupFormProps) {
     setOpenDeleteDialog(false);
   };
 
-  if (isLoading) {
+  if (isPending) {
     return (
       <Box display="flex" justifyContent="center" alignItems="center">
         <CircularProgress />
@@ -292,6 +289,9 @@ export function GroupForm({ name, refetchList }: GroupFormProps) {
   const callerCanModify: boolean = response?.callerCanModify || false;
   const callerCanViewMembers: boolean = response?.callerCanViewMembers || false;
   const numRedacted: number = response?.numRedacted || 0;
+  if (isExternal === undefined) {
+    setIsExternal(isExternalGroupName(response?.name || ''));
+  }
 
   return (
     <>

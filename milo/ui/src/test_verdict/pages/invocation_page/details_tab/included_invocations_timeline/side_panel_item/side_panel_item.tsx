@@ -45,7 +45,7 @@ export function SidePanelItem({
   const client = useResultDbClient();
   const {
     data: invocation,
-    isLoading,
+    isPending,
     isError,
     error,
   } = useQuery(client.GetInvocation.query({ name: invName }));
@@ -104,7 +104,7 @@ export function SidePanelItem({
                 {invId}
               </Link>
             </Box>
-            {isLoading && <CircularProgress size={TEXT_FONT_SIZE} />}
+            {isPending && <CircularProgress size={TEXT_FONT_SIZE} />}
           </Box>
         </HtmlTooltip>
       </foreignObject>

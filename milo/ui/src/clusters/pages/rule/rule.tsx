@@ -38,7 +38,7 @@ export const RulePage = () => {
   }
 
   const {
-    isLoading,
+    isPending,
     data: rule,
     error,
     isSuccess,
@@ -50,7 +50,7 @@ export const RulePage = () => {
         <title>Rule | {id}</title>
       </Helmet>
       <Grid sx={{ mt: 1 }} container spacing={2}>
-        {isLoading && <LinearProgress />}
+        {isPending && <LinearProgress />}
         {error && <LoadErrorAlert entityName="rule" error={error} />}
         {isSuccess && rule && (
           <>
