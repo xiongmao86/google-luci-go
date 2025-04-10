@@ -101,6 +101,9 @@ func (c *Cache) ForRepo(ctx context.Context, url string) (*RepoCache, error) {
 		return nil, err
 	}
 
+	ret.lock(ctx)
+	defer ret.unlock()
+
 	if err := ret.git(ctx, "init", "-b", "main", "--bare"); err != nil {
 		return nil, fmt.Errorf("failed to init repoRoot %q: %w", ret.repoRoot, err)
 	}

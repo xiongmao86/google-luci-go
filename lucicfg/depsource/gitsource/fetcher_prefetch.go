@@ -133,6 +133,9 @@ func (r *RepoCache) prefetchMultiple(ctx context.Context, objectNames []string, 
 	}
 
 	if len(toFetch) > 0 {
+		r.lock(ctx)
+		defer r.unlock()
+
 		// now fire off a single fetch to pull all of these hashes in.
 		logging.Debugf(ctx, "bulk fetching %d objects\n", fetchCount)
 		args := []string{

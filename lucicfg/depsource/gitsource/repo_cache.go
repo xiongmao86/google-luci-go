@@ -22,7 +22,12 @@ import (
 	"fmt"
 	"maps"
 	"os"
+	"path/filepath"
 	"slices"
+	"sync"
+	"time"
+
+	"github.com/danjacques/gofslock/fslock"
 
 	"go.chromium.org/luci/common/exec"
 	"go.chromium.org/luci/common/logging"
@@ -34,6 +39,10 @@ type RepoCache struct {
 
 	// batchProc will reject missing blobs
 	batchProc batchProc
+
+	fetchLock sync.Mutex
+	fslock    fslock.L
+	curLock   fslock.Handle
 }
 
 // Shutdown terminates long-running processes which may be associated with this
@@ -46,7 +55,16 @@ func (r *RepoCache) Shutdown() {
 }
 
 func newRepoCache(repoRoot string) (*RepoCache, error) {
-	ret := &RepoCache{repoRoot: repoRoot}
+	ret := &RepoCache{
+		repoRoot: repoRoot,
+		fslock: fslock.L{
+			Path: filepath.Join(repoRoot, ".lucicfglock"),
+			Block: func() error {
+				time.Sleep(50 * time.Millisecond)
+				return nil
+			},
+		},
+	}
 
 	if err := os.MkdirAll(ret.repoRoot, 0777); err != nil {
 		return nil, fmt.Errorf("making root dir: %w", err)
@@ -54,6 +72,26 @@ func newRepoCache(repoRoot string) (*RepoCache, error) {
 
 	ret.batchProc.mkCmd = ret.mkGitCmd
 	return ret, nil
+}
+
+func (r *RepoCache) lock(ctx context.Context) {
+	r.fetchLock.Lock()
+	if r.curLock != nil {
+		panic("impossible")
+	}
+	var err error
+	r.curLock, err = r.fslock.Lock()
+	if err != nil {
+		logging.Warningf(ctx, "Failed to get fslock: %s", err)
+	}
+}
+
+func (r *RepoCache) unlock() {
+	if r.curLock != nil {
+		_ = r.curLock.Unlock()
+	}
+	r.curLock = nil
+	r.fetchLock.Unlock()
 }
 
 func (r *RepoCache) mkGitCmd(ctx context.Context, args []string) *exec.Cmd {

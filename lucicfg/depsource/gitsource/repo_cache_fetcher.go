@@ -64,7 +64,9 @@ func (r *RepoCache) Fetcher(ctx context.Context, ref, commit, pkgRoot string, pr
 			return nil, err
 		}
 		// Fetch it
+		r.lock(ctx)
 		output, err := r.gitCombinedOutput(ctx, "fetch", "--depth", "1", "origin", commit)
+		r.unlock()
 		if err != nil {
 			// If the remote doesn't understand what we want to fetch, return
 			// ErrMissingObject immediately.
