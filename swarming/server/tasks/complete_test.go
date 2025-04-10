@@ -28,9 +28,11 @@ import (
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/grpcutil/testing/grpccode"
+	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 	"go.chromium.org/luci/swarming/server/model"
+	"go.chromium.org/luci/swarming/server/resultdb"
 	"go.chromium.org/luci/swarming/server/tqtasks"
 )
 
@@ -291,7 +293,7 @@ func TestCompleteOp(t *testing.T) {
 			assert.That(t, saved, should.Match(expected))
 
 			assert.That(t, tqt.Pending(tqt.PubSubNotify), should.Match([]string{taskID}))
-			assert.That(t, tqt.Pending(tqt.CancelChildren), should.Match([]string{runID}))
+			assert.That(t, tqt.Pending(tqt.FinalizeTask), should.Match([]string{runID}))
 		})
 
 		t.Run("OK-complete-build-task", func(t *ftt.Test) {
@@ -322,9 +324,9 @@ func TestCompleteOp(t *testing.T) {
 			assert.That(t, trs.Modified, should.Match(now))
 			assert.That(t, trs.Completed.Get(), should.Match(now))
 
-			assert.That(t, tqt.Pending(tqt.CancelChildren), should.Match([]string{runID}))
 			assert.That(t, tqt.Pending(tqt.PubSubNotify), should.Match([]string{taskID}))
 			assert.That(t, tqt.Pending(tqt.BuildbucketNotify), should.Match([]string{taskID}))
+			assert.That(t, tqt.Pending(tqt.FinalizeTask), should.Match([]string{runID}))
 		})
 
 		t.Run("OK-timeout", func(t *ftt.Test) {
@@ -431,5 +433,69 @@ func TestCompleteOp(t *testing.T) {
 			})
 		})
 
+	})
+}
+
+func TestFinalizeInvocation(t *testing.T) {
+	t.Parallel()
+
+	ftt.Run("With mocks", t, func(t *ftt.Test) {
+		ctx := memory.Use(context.Background())
+		ctx, tqt := tqtasks.TestingContext(ctx)
+
+		taskID := "65aba3a3e6b99200"
+		reqKey, err := model.TaskIDToRequestKey(ctx, taskID)
+		assert.NoErr(t, err)
+
+		token := "token for 65aba3a3e6b99201"
+
+		mgr := NewManager(tqt.Tasks, "swarming-proj", "cur-version", nil, false).(*managerImpl)
+
+		t.Run("task_not_have_invocation", func(t *ftt.Test) {
+			tr := &model.TaskRequest{
+				Key: reqKey,
+			}
+			assert.NoErr(t, datastore.Put(ctx, tr))
+			assert.NoErr(t, mgr.finalizeResultDBInvocation(ctx, taskID))
+		})
+
+		t.Run("request_and_result_mismatch", func(t *ftt.Test) {
+			tr := &model.TaskRequest{
+				Key:                 reqKey,
+				ResultDBUpdateToken: token,
+			}
+			trs := &model.TaskResultSummary{
+				Key: model.TaskResultSummaryKey(ctx, reqKey),
+			}
+			assert.NoErr(t, datastore.Put(ctx, tr, trs))
+			assert.That(t, mgr.finalizeResultDBInvocation(ctx, taskID), should.ErrLike(`task result "65aba3a3e6b99200" misses resultdb info`))
+		})
+
+		t.Run("OK", func(t *ftt.Test) {
+			tr := &model.TaskRequest{
+				Key:                 reqKey,
+				ResultDBUpdateToken: token,
+			}
+			invName := "invocations/task-example.appspot.com-65aba3a3e6b99201"
+
+			trs := &model.TaskResultSummary{
+				Key: model.TaskResultSummaryKey(ctx, reqKey),
+				TaskResultCommon: model.TaskResultCommon{
+					ResultDBInfo: model.ResultDBInfo{
+						Hostname:   "host",
+						Invocation: invName,
+					},
+				},
+				RequestRealm: "project:realm",
+			}
+			assert.NoErr(t, datastore.Put(ctx, tr, trs))
+
+			inv := &rdbpb.Invocation{
+				Name: invName,
+			}
+			rdb := resultdb.NewMockRecorderClientFactory(nil, inv, nil, token)
+			mgr.rdb = rdb
+			assert.NoErr(t, mgr.finalizeResultDBInvocation(ctx, taskID))
+		})
 	})
 }
