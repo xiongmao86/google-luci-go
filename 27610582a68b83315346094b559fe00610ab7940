@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15fc7f62_6c8fe571",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-10T00:23:19Z",
+      "side": 1,
+      "message": "Does this mean we are not finalizing invocations of canceled pending tasks right now?..",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 73
+      },
+      "revId": "27610582a68b83315346094b559fe00610ab7940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb2434f_744b2897",
+        "filename": "swarming/server/tasks/complete.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-10T00:23:19Z",
+      "side": 1,
+      "message": "sorry, didn\u0027t notice that before: please use model.FetchTaskRequest to fetch TaskRequest, even inside transactions. It will most likely hit the cache and will not cost anything.\n\nIdeally, TaskRequest should be fetched before the transaction (i.e. be an argument in CompleteOp). Because even though fetching it from cache is \"free\", we still wouldn\u0027t want to keep the transaction open while it happens.",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 3
+      },
+      "revId": "27610582a68b83315346094b559fe00610ab7940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a50f1bd_445ad7b3",
+        "filename": "swarming/server/tasks/complete.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-10T00:23:19Z",
+      "side": 1,
+      "message": "I wonder if we should check trs.ResultDBInfo when submitting the TQ task to completely skip these datastore fetches if the task doesn\u0027t have an invocation. This will require adding more fields to tasks.FinalizeTask and probably abstracting its enqueueing behind a function like\n\n```\nfunc (m *managerImpl) enqueueFinalizeTask(ctx, trs *model.TaskResultSummary) {\n ...\n}\n```\n\nAlternatively, I\u0027ll also be OK with keeping tasks.FinalizeTask as is, but changing this handler to fetch TaskRequest first (using model.FetchTaskRequest, to make it use the cache) and then proceeding to fetch TaskResultSummary only if ResultDBUpdateToken is set. This will also essentially make this a free call.",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 2
+      },
+      "revId": "27610582a68b83315346094b559fe00610ab7940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17a75641_d6594061",
+        "filename": "swarming/server/tasks/tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-10T00:23:19Z",
+      "side": 1,
+      "message": "nit: I think it would be better to either swap them or run them in parallel: queryToCancel can potentially be slow, and we\u0027d want to finalize the invocation as soon as possible.",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 52
+      },
+      "revId": "27610582a68b83315346094b559fe00610ab7940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
