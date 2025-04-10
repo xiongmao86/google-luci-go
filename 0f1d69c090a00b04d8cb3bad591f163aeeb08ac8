@@ -1,0 +1,103 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88efb2e4_2930fe0f",
+        "filename": "analysis/internal/ants/testresults/exporter/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-10T03:08:46Z",
+      "side": 1,
+      "message": "hides a constant defined at the package level with the same name, maybe rename?",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 10
+      },
+      "revId": "0f1d69c090a00b04d8cb3bad591f163aeeb08ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af98f169_a781c1a0",
+        "filename": "analysis/internal/ants/testresults/exporter/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-10T03:08:46Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "91068a85_df079b58",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/ants/testresults/exporter/client.go",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "\tfullTableName :\u003d fmt.Sprintf(\"projects/%s/datasets/%s/tables/%s\", c.projectID, bqutil.InternalDatasetID, tableName)\n\twriter :\u003d bq.NewWriter(c.mwClient, fullTableName, tableSchemaDescriptor)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0f1d69c090a00b04d8cb3bad591f163aeeb08ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cec229d_52efc104",
+        "filename": "analysis/internal/ants/testresults/exporter/schema.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-10T03:08:46Z",
+      "side": 1,
+      "message": "If we are planning going to keep this around, maybe add a clustering key here (on the flat ResultDB test ID). This will help speed up queries, even if they are on the structured test ID.",
+      "fixSuggestions": [
+        {
+          "fixId": "8ec0f49c_95c44117",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/ants/testresults/exporter/schema.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "\t\tClustering: \u0026bigquery.Clustering{\n\t\t\tFields: []string{\"test_id\"},\n\t\t},\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0f1d69c090a00b04d8cb3bad591f163aeeb08ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
