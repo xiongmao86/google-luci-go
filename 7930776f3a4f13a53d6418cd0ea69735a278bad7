@@ -70,6 +70,30 @@
       },
       "revId": "7930776f3a4f13a53d6418cd0ea69735a278bad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f06ae48d_bed392d0",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-10T00:47:18Z",
+      "side": 1,
+      "message": "For the sake of argument, I\u0027m not sure if waiting between requests is better vs rate throttling requests per interval.\n\nBut ack whatever",
+      "parentUuid": "c25faa90_eae8e51d",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 218,
+        "endChar": 6
+      },
+      "revId": "7930776f3a4f13a53d6418cd0ea69735a278bad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
