@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0e1db88_0d83f65f",
+        "filename": "milo/ui/src/fleet/components/device_table/device_search_bar.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-04-10T15:30:52Z",
+      "side": 1,
+      "message": "The logic is easy to add but the UI isn\u0027t so obvious. I couldn\u0027t find a way to display the error message without elements in the page (device table and add filter button) moving around and the layout shift isn\u0027t really pleasant. I\u0027ve added a ticket for it.",
+      "parentUuid": "6df0fb71_7490621d",
+      "revId": "e6e350d3628c02daf05e7adaf79a3acd77a1a125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5ca7953_76ce17e2",
         "filename": "milo/ui/src/fleet/components/device_table/device_search_bar.tsx",
         "patchSetId": 13
