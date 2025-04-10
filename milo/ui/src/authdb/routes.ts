@@ -20,8 +20,8 @@ import { RouteObject } from 'react-router-dom';
 // GA4 tracking. See http://go/ooga-config#scrub-urls.
 export const authRoutes: RouteObject[] = [
   {
-    path: 'groups/*',
-    lazy: () => import('@/authdb/pages/groups_page'),
+    path: 'groups',
+    children: [{ path: '*', lazy: () => import('@/authdb/pages/groups_page') }],
   },
   {
     path: 'lookup',

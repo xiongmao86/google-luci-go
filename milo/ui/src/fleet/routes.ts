@@ -33,8 +33,13 @@ export const fleetRoutes: RouteObject[] = [
               import('@/fleet/pages/redirects/single_device_redirect'),
           },
           {
-            path: 'swarming/*',
-            lazy: () => import('@/fleet/pages/redirects/swarming_redirect'),
+            path: 'swarming',
+            children: [
+              {
+                path: '*',
+                lazy: () => import('@/fleet/pages/redirects/swarming_redirect'),
+              },
+            ],
           },
         ],
       },

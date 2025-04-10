@@ -159,7 +159,7 @@ export function CommitCell({ position }: CommitCellProps) {
           {commit ? (
             // Do not use a <Timestamp /> here. If we display a tooltip, it's
             // better to display more commit metadata on the tooltip.
-            DateTime.fromISO(commit.committer.time).toFormat('MMM dd HH:mm')
+            (DateTime.fromISO(commit.committer.time).toFormat('MMM dd HH:mm'))
           ) : (
             <></>
           )}

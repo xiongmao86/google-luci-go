@@ -81,8 +81,13 @@ export const routes: RouteObject[] = [
     lazy: () => import('@/build/pages/builder_page'),
   },
   {
-    path: 'b/:buildId/*?',
-    lazy: () => import('@/build/legacy/build_page/build_page_short_link'),
+    path: 'b/:buildId',
+    children: [
+      {
+        path: '*?',
+        lazy: () => import('@/build/legacy/build_page/build_page_short_link'),
+      },
+    ],
   },
   {
     path: 'p/:project/builders/:bucket/:builder/:buildNumOrId',
@@ -178,8 +183,13 @@ export const routes: RouteObject[] = [
     lazy: () => import('@/test_verdict/legacy/test_history_page'),
   },
   {
-    path: 'bisection/*',
-    lazy: () => import('@/bisection/pages/redirection_loader'),
+    path: 'bisection',
+    children: [
+      {
+        path: '*',
+        lazy: () => import('@/build/legacy/build_page/build_page_short_link'),
+      },
+    ],
   },
   {
     path: 'p/:project/bisection',
