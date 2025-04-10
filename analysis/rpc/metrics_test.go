@@ -63,6 +63,18 @@ func TestMetrics(t *testing.T) {
 		configs := make(map[string]*configpb.ProjectConfig)
 		configs["testproject"] = projectCfg
 
+		projectCfgWithAdditionalMetric := config.CreateConfigWithBothBuganizerAndMonorail(configpb.BugSystem_MONORAIL)
+		projectCfgWithAdditionalMetric.LastUpdated = timestamppb.New(configVersion)
+		projectCfgWithAdditionalMetric.Metrics = &configpb.Metrics{
+			Overrides: []*configpb.Metrics_MetricOverride{
+				{
+					MetricId:              metrics.BuildsWithFlakesInPresubmit.ID.String(),
+					ShowInMetricsSelector: proto.Bool(true),
+				},
+			},
+		}
+		configs["testproject2"] = projectCfgWithAdditionalMetric
+
 		// Provides datastore implementation needed for project config.
 		ctx = memory.Use(ctx)
 		err := config.SetTestProjectConfig(ctx, configs)
@@ -70,6 +82,9 @@ func TestMetrics(t *testing.T) {
 
 		request := &pb.ListProjectMetricsRequest{
 			Parent: "projects/testproject",
+		}
+		requestForTestProjectWithAdditionalMetric := &pb.ListProjectMetricsRequest{
+			Parent: "projects/testproject2",
 		}
 
 		server := NewMetricsServer()
@@ -99,14 +114,23 @@ func TestMetrics(t *testing.T) {
 					Realm:      "testproject:@project",
 					Permission: perms.PermGetConfig,
 				},
+				{
+					Realm:      "testproject2:@project",
+					Permission: perms.PermGetConfig,
+				},
 			}
 
-			validateResponse := func(response *pb.ListProjectMetricsResponse) {
+			validateResponse := func(response *pb.ListProjectMetricsResponse, request *pb.ListProjectMetricsRequest) {
 				assert.Loosely(t, len(response.Metrics), should.BeGreaterThanOrEqual(1))
 				hasDefaultMetric := false
 				for _, metric := range response.Metrics {
 					assert.Loosely(t, metric.MetricId, should.NotBeEmpty)
-					assert.Loosely(t, metric.Name, should.Equal("projects/testproject/metrics/"+metric.MetricId))
+					if request.Parent == "projects/testproject" {
+						assert.Loosely(t, metric.Name, should.Equal("projects/testproject/metrics/"+metric.MetricId))
+					}
+					if request.Parent == "projects/testproject2" {
+						assert.Loosely(t, metric.Name, should.Equal("projects/testproject2/metrics/"+metric.MetricId))
+					}
 					assert.Loosely(t, metric.HumanReadableName, should.NotBeEmpty)
 					assert.Loosely(t, metric.Description, should.NotBeEmpty)
 					if metric.IsDefault {
@@ -126,7 +150,7 @@ func TestMetrics(t *testing.T) {
 			t.Run("Baseline", func(t *ftt.Test) {
 				response, err := server.ListForProject(ctx, request)
 				assert.Loosely(t, err, should.BeNil)
-				validateResponse(response)
+				validateResponse(response, request)
 
 				var clsFailedPresubmitMetric *pb.ProjectMetric
 				for _, metric := range response.Metrics {
@@ -140,6 +164,41 @@ func TestMetrics(t *testing.T) {
 				assert.Loosely(t, clsFailedPresubmitMetric.IsDefault, should.BeFalse)
 				assert.Loosely(t, clsFailedPresubmitMetric.SortPriority, should.Equal(1000))
 			})
+
+			t.Run("Do not return metrics that should not be shown in the metrics selectors", func(t *ftt.Test) {
+				response, err := server.ListForProject(ctx, request)
+				assert.Loosely(t, err, should.BeNil)
+				validateResponse(response, request)
+
+				if len(response.Metrics) != 6 {
+					t.Errorf("There should be 6 metrics associated with the testproject")
+				}
+				for _, metric := range response.Metrics {
+					if metric.MetricId == metrics.BuildsWithFlakesInPresubmit.ID.String() {
+						t.Errorf("This metric %s should only be available to the testproject_with_addtional_metric", metrics.BuildsWithFlakesInPresubmit.ID.String())
+					}
+				}
+			})
+
+			t.Run("Return additional metrics that are overriddden to be shown in the metrics selectors", func(t *ftt.Test) {
+				request := requestForTestProjectWithAdditionalMetric
+				response, err := server.ListForProject(ctx, request)
+				assert.Loosely(t, err, should.BeNil)
+				validateResponse(response, requestForTestProjectWithAdditionalMetric)
+
+				if len(response.Metrics) != 7 {
+					t.Errorf("There should be 7 metrics associated with the testproject_with_addtional_metric")
+				}
+
+				var buildsWithFlakesInPresubmit *pb.ProjectMetric
+				for _, metric := range response.Metrics {
+					if metric.MetricId == metrics.BuildsWithFlakesInPresubmit.ID.String() {
+						buildsWithFlakesInPresubmit = metric
+					}
+				}
+				assert.Loosely(t, buildsWithFlakesInPresubmit, should.NotBeNil)
+			})
+
 			t.Run("No project config", func(t *ftt.Test) {
 				configs := make(map[string]*configpb.ProjectConfig)
 				err := config.SetTestProjectConfig(ctx, configs)
@@ -148,7 +207,7 @@ func TestMetrics(t *testing.T) {
 				response, err := server.ListForProject(ctx, request)
 				assert.Loosely(t, err, should.BeNil)
 
-				validateResponse(response)
+				validateResponse(response, request)
 
 				var clsFailedPresubmitMetric *pb.ProjectMetric
 				for _, metric := range response.Metrics {
