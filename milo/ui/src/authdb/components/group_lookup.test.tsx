@@ -51,8 +51,8 @@ describe('<GroupLookup />', () => {
       },
     ];
     expect(interpretedGraph).not.toBeNull();
-    expect(interpretedGraph.directIncluders).toEqual(expectedDirectIncluders);
-    expect(interpretedGraph.indirectIncluders).toEqual(
+    expect(interpretedGraph?.directIncluders).toEqual(expectedDirectIncluders);
+    expect(interpretedGraph?.indirectIncluders).toEqual(
       expectedIndirectIncluders,
     );
   });

@@ -38,20 +38,21 @@ export const BugCard = ({
 }: BugCardProps & { clusterId?: { id: string } }) => {
   const {
     data: bug,
-    isLoading,
+    isPending,
     error,
-  } = useGetIssueQuery({ issueId: bugId }, {});
+  } = useGetIssueQuery({ issueId: bugId }, { queryKey: [] });
   const {
     data: component,
-    isLoading: isLoadingComponent,
+    isPending: isLoadingComponent,
     error: errorComponent,
   } = useGetComponentQuery(
     { componentId: bug?.issueState.componentId || '' },
     {
       enabled: !!bug?.issueState.componentId,
+      queryKey: [],
     },
   );
-  if (isLoading) {
+  if (isPending) {
     return <CircularProgress />;
   }
   if (error) {
