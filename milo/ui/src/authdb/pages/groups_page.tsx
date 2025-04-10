@@ -21,7 +21,7 @@ import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
 import { createRef, useEffect } from 'react';
 import { Helmet } from 'react-helmet';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 import { GroupDetails } from '@/authdb/components/group_details';
 import { GroupsFormNew } from '@/authdb/components/groups_form_new';

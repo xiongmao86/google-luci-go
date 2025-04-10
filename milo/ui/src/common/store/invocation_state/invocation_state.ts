@@ -76,7 +76,7 @@ export const InvocationState = types
     // Use getters instead of plain values so the values can be derived from
     // the parent node (or whoever set the dependencies).
     invocationIdGetter: () => null as string | null,
-    presentationConfigGetter: () => ({}) as TestPresentationConfig,
+    presentationConfigGetter: () => (({}) as TestPresentationConfig),
     warningGetter: () => '' as string,
 
     searchFilter: ((_v: TestVariant) => true) as TestVariantFilter,
