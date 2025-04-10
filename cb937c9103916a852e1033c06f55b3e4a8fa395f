@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b76103c2_75359e32",
+        "filename": "swarming/server/botapi/task_update.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-10T23:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72450637_a827de79",
+      "range": {
+        "startLine": 183,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 48
+      },
+      "revId": "cb937c9103916a852e1033c06f55b3e4a8fa395f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de592cbc_42416ee6",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-04-10T23:07:19Z",
       "side": 1,
       "message": "I think we should return `\u0026UpdateTxnOutcome{MustStop: true}` in both cases (and perhaps log the task state). I believe a laggy bot can discover a KILLED task here (because IIRC, we mark the task as KILLED instead of BOT_DIED if it has \"pending kill\" flag set and it the bot stopped sending pings).",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 93
+      },
+      "revId": "cb937c9103916a852e1033c06f55b3e4a8fa395f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f22d3293_f3746920",
+        "filename": "swarming/server/tasks/update.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-10T23:42:21Z",
+      "side": 1,
+      "message": "Ah right... \n\nDone",
+      "parentUuid": "de592cbc_42416ee6",
       "range": {
         "startLine": 81,
         "startChar": 0,
