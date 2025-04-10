@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd66f778_0cc6eed4",
+        "filename": "analysis/internal/ants/testresults/exporter/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-10T04:05:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88efb2e4_2930fe0f",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 10
+      },
+      "revId": "0f1d69c090a00b04d8cb3bad591f163aeeb08ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af98f169_a781c1a0",
@@ -65,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e163289d_331e9656",
+        "filename": "analysis/internal/ants/testresults/exporter/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-10T04:05:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af98f169_a781c1a0",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 10
+      },
+      "revId": "0f1d69c090a00b04d8cb3bad591f163aeeb08ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cec229d_52efc104",
@@ -96,6 +144,24 @@
           ]
         }
       ],
+      "revId": "0f1d69c090a00b04d8cb3bad591f163aeeb08ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e79d5e3_8e1f04e7",
+        "filename": "analysis/internal/ants/testresults/exporter/schema.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-10T04:05:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cec229d_52efc104",
       "revId": "0f1d69c090a00b04d8cb3bad591f163aeeb08ac8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
