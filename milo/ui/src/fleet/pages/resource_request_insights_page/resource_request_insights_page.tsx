@@ -13,16 +13,10 @@
 // limitations under the License.
 
 import styled from '@emotion/styled';
-import {
-  Alert,
-  Checkbox,
-  CircularProgress,
-  MenuItem,
-  MenuList,
-} from '@mui/material';
+import { Alert, CircularProgress, TextField, Button, Box } from '@mui/material';
 import { GridColDef, GridSortItem, GridSortModel } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import {
@@ -40,7 +34,7 @@ import {
 import {
   filtersUpdater,
   getFilters,
-  GetFiltersResult,
+  stringifyFilters,
 } from '@/fleet/components/filter_dropdown/search_param_utils/search_param_utils';
 import { LoggedInBoundary } from '@/fleet/components/logged_in_boundary';
 import { StyledGrid } from '@/fleet/components/styled_data_grid';
@@ -58,6 +52,7 @@ import {
 } from '@/proto/go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/service.pb';
 
 import { RriSummaryHeader } from './rri_summary_header';
+import { RriTextFilter } from './rri_text_filter';
 
 const DEFAULT_PAGE_SIZE_OPTIONS = [10, 25, 50];
 const DEFAULT_PAGE_SIZE = 25;
@@ -217,7 +212,9 @@ const getOrderByDto = (sortModel: GridSortModel) => {
 
 interface ResourceRequestInsightsOptionComponentProps {
   onSelectedOptionsChange: (x: SelectedOptions) => void;
+  handleTextFilterChange: (filterName: string, value: string) => void;
 }
+
 interface RriFilterOption {
   label: string;
   value: string;
@@ -225,6 +222,8 @@ interface RriFilterOption {
 }
 
 export const ResourceRequestListPage = () => {
+  const client = useFleetConsoleClient();
+
   const [searchParams, setSearchParams] = useSyncedSearchParams();
   const [orderByParam, updateOrderByParam] = useOrderByParam();
   const pagerCtx = usePagerContext({
@@ -234,10 +233,24 @@ export const ResourceRequestListPage = () => {
 
   const sortModel = getSortModelFromOrderByParam(orderByParam);
 
-  // Hardcoding filter options
-  const [selectedOptions, setSelectedOptions] = useState<GetFiltersResult>(
-    getFilters(searchParams),
+  const handleSortModelChange = (newSortModel: GridSortModel) => {
+    updateOrderByParam(getOrderByParamFromSortModel(newSortModel));
+    setSearchParams(emptyPageTokenUpdater(pagerCtx));
+  };
+
+  const selectedOptions = useMemo(
+    () => getFilters(searchParams),
+    [searchParams],
   );
+
+  const onSelectedOptionsChange = (newSelectedOptions: SelectedOptions) => {
+    setSearchParams(filtersUpdater(newSelectedOptions));
+
+    // Clear out all the page tokens when the filter changes.
+    // An AIP-158 page token is only valid for the filter
+    // option that generated it.
+    setSearchParams(emptyPageTokenUpdater(pagerCtx));
+  };
 
   const isSelected = (category: string, value: string) => {
     if (!selectedOptions.filters) return false;
@@ -266,34 +279,26 @@ export const ResourceRequestListPage = () => {
     onSelectedOptionsChange(newSelectedOptions);
   };
 
+  const handleTextFilterChange = (filterName: string, value: string) => {
+    const currentFilters = selectedOptions.filters || {};
+    const newFilters = { ...currentFilters };
+    if (value) {
+      newFilters[filterName] = [value];
+    } else {
+      delete newFilters[filterName];
+    }
+    onSelectedOptionsChange(newFilters);
+  };
+
   const filterOpts: RriFilterOption[] = [
     {
       label: 'RR ID',
       value: 'rr_id',
-      optionsComponent: () => (
-        <>
-          <MenuList>
-            {['filter 1', 'filter 2', 'filter 3'].map((filterName) => (
-              <MenuItem
-                key={filterName}
-                selected={isSelected('rr_id', filterName)}
-                onClick={() => flipOption('rr_id', filterName)}
-              >
-                <Checkbox
-                  sx={{
-                    padding: 0,
-                    marginRight: '13px',
-                  }}
-                  size="small"
-                  checked={isSelected('rr_id', filterName)}
-                  tabIndex={-1}
-                />
-                {filterName}
-              </MenuItem>
-            ))}
-          </MenuList>
-        </>
-      ),
+      optionsComponent: () => {
+        return (
+          <RriTextFilter handleTextFilterChange={handleTextFilterChange} />
+        );
+      },
     },
     {
       label: 'Resource Details',
@@ -315,31 +320,19 @@ export const ResourceRequestListPage = () => {
           optionsComponent: option.optionsComponent,
           optionsComponentProps: {
             onSelectedOptionsChange: onSelectedOptionsChange,
+            handleTextFilterChange: handleTextFilterChange,
           },
         };
       });
     };
 
-  const onSelectedOptionsChange = (newSelectedOptions: SelectedOptions) => {
-    setSelectedOptions({ filters: newSelectedOptions, error: undefined });
-    setSearchParams(filtersUpdater(newSelectedOptions));
-
-    // Clear out all the page tokens when the filter changes.
-    // An AIP-158 page token is only valid for the filter
-    // option that generated it.
-    setSearchParams(emptyPageTokenUpdater(pagerCtx));
-  };
-
-  const handleSortModelChange = (newSortModel: GridSortModel) => {
-    updateOrderByParam(getOrderByParamFromSortModel(newSortModel));
-    setSearchParams(emptyPageTokenUpdater(pagerCtx));
-  };
-
-  const client = useFleetConsoleClient();
+  const stringifiedSelectedOptions = selectedOptions.error
+    ? ''
+    : stringifyFilters(selectedOptions.filters);
 
   const query = useQuery(
     client.ListResourceRequests.query({
-      filter: '', // TODO: b/396079336 add filtering
+      filter: stringifiedSelectedOptions,
       orderBy: getOrderByDto(sortModel),
       pageSize: pagerCtx.options.defaultPageSize,
       pageToken: getPageToken(pagerCtx, searchParams),
@@ -378,8 +371,7 @@ export const ResourceRequestListPage = () => {
           marginTop: 24,
           width: '100%',
           display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
+          alignItems: 'flex-start',
           gap: 28,
           borderRadius: 4,
         }}
