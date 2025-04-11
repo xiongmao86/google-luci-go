@@ -1126,6 +1126,30 @@
       },
       "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c549788a_2fd9afa1",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-11T07:29:16Z",
+      "side": 1,
+      "message": "I did some digging, and I can\u0027t find a trigger \u003d FLAKINESS that is not a demotion:\n```\nSELECT skipped_reason\nFROM android_build.testresults.`20250408` AS t\nWHERE skipped_reason IS NOT NULL\n AND skipped_reason.trigger \u003d \u0027FLAKINESS\u0027\n AND skipped_reason.reason_type \u003c\u003e \u0027REASON_DEMOTION\u0027\nLIMIT 10\n```\n\nSo I think we can delete this field in this message. In the F1 export, if we see DEMOTED then we can assume the trigger was FLAKINESS.\n\nFor the INSTRUMENTATION_ERROR and BAZEL_TIMEOUT, maybe we need another enum somewhere in an infra_fail_reason.",
+      "parentUuid": "60a2a9ce_35a8d851",
+      "range": {
+        "startLine": 460,
+        "startChar": 5,
+        "endLine": 460,
+        "endChar": 16
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
