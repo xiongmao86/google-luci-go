@@ -15,7 +15,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render } from '@testing-library/react';
 
-export const renderWithClient = (ui: React.ReactElement) => {
+export const renderWithClient = (ui: React.ReactElement<any>) => {
   const client = new QueryClient();
 
   return render(

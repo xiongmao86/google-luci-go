@@ -18,7 +18,7 @@ import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 
 import { useActivePageId, useProjectCtx } from '@/common/components/page_meta';
 import { getProjectURLPath } from '@/common/tools/url_utils';

@@ -28,7 +28,7 @@ export interface ViewsSectionProps {
 
 export function ViewsSection({ builderId }: ViewsSectionProps) {
   const client = useMiloInternalClient();
-  const { data, error, isError, isLoading } = useQuery(
+  const { data, error, isError, isPending } = useQuery(
     client.QueryConsoles.query(
       QueryConsolesRequest.fromPartial({
         predicate: {
@@ -46,21 +46,22 @@ export function ViewsSection({ builderId }: ViewsSectionProps) {
   return (
     <>
       <h3>Views</h3>
-      {isLoading ? (
+      {isPending ? (
         <CircularProgress />
       ) : (
         <>
           <ul>
-            {data.consoles?.map((c) => {
-              const project = extractProject(c.realm);
-              const consoleLabel =
-                project === builderId.project ? c.id : `${project}/${c.id}`;
-              return (
-                <li key={consoleLabel}>
-                  <Link href={`/p/${project}/g/${c.id}`}>{consoleLabel}</Link>
-                </li>
-              );
-            })}
+            {data &&
+              data.consoles?.map((c) => {
+                const project = extractProject(c.realm);
+                const consoleLabel =
+                  project === builderId.project ? c.id : `${project}/${c.id}`;
+                return (
+                  <li key={consoleLabel}>
+                    <Link href={`/p/${project}/g/${c.id}`}>{consoleLabel}</Link>
+                  </li>
+                );
+              })}
           </ul>
         </>
       )}
