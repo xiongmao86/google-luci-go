@@ -369,3 +369,13 @@ func (q *FinalizedQuery) Valid(kc KeyContext) error {
 	}
 	return nil
 }
+
+// FixQueryOffset ensures that the offset in finalized query is the same as the original query.
+// the finalize implementation in query.go clears the offset if start cursor is set. So this can
+// be used temporarily to ensure that offset is correctly used.
+// TODO(anushruth): remove this function if the logic to clear the offset is removed.
+func (q *FinalizedQuery) FixQueryOffset() {
+	if q.start != nil && q.original.offset != nil {
+		q.offset = q.original.offset
+	}
+}
