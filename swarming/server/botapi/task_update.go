@@ -321,17 +321,9 @@ func isTaskCompletion(body *TaskUpdateRequest) bool {
 }
 
 func validateTaskUpdateRequest(ctx context.Context, body *TaskUpdateRequest, r *botsrv.Request) (*datastore.Key, error) {
-	if body.TaskID == "" {
-		return nil, status.Errorf(codes.InvalidArgument, "task ID is required")
-	}
-	if r.CurrentTaskID != body.TaskID {
-		return nil, status.Errorf(codes.InvalidArgument, "wrong task ID %q: the bot is not executing this task", body.TaskID)
-	}
-	reqKey, err := model.TaskIDToRequestKey(ctx, body.TaskID)
+	reqKey, err := validateTaskID(ctx, body.TaskID, r.CurrentTaskID)
 	if err != nil {
-		// This should never happen, the task ID is the same as the one from
-		// datastore, which should have been validated.
-		return nil, status.Errorf(codes.FailedPrecondition, "invalid task ID %q", body.TaskID)
+		return nil, err
 	}
 	if body.CostUSD < 0 {
 		return nil, status.Errorf(codes.InvalidArgument, "negative cost %f", body.CostUSD)
@@ -351,6 +343,22 @@ func validateTaskUpdateRequest(ctx context.Context, body *TaskUpdateRequest, r *
 			codes.InvalidArgument,
 			"expected to have both duration and bot overhead or neither, got duration %v, bot overhead %v",
 			body.Duration, body.BotOverhead)
+	}
+	return reqKey, nil
+}
+
+func validateTaskID(ctx context.Context, taskID, botTaskID string) (*datastore.Key, error) {
+	if taskID == "" {
+		return nil, status.Errorf(codes.InvalidArgument, "task ID is required")
+	}
+	if botTaskID != taskID {
+		return nil, status.Errorf(codes.InvalidArgument, "wrong task ID %q: the bot is not executing this task", taskID)
+	}
+	reqKey, err := model.TaskIDToRequestKey(ctx, taskID)
+	if err != nil {
+		// This should never happen, the task ID is the same as the one from
+		// datastore, which should have been validated.
+		return nil, status.Errorf(codes.FailedPrecondition, "invalid task ID %q", taskID)
 	}
 	return reqKey, nil
 }
