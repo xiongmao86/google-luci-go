@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "532a7417_6d10d64c",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-11T06:53:21Z",
+      "side": 1,
+      "message": "How does this stuff work with results being uploaded from multiple work units?\nThe numbering is within a work unit?",
+      "fixSuggestions": [
+        {
+          "fixId": "745ee97d_60e54935",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/test_result.proto",
+              "range": {
+                "startLine": 273,
+                "startChar": 0,
+                "endLine": 273,
+                "endChar": 0
+              },
+              "replacement": "  // This number is scoped to the test case within the current work unit.\n"
+            },
+            {
+              "path": "resultdb/proto/v1/test_result.proto",
+              "range": {
+                "startLine": 282,
+                "startChar": 0,
+                "endLine": 282,
+                "endChar": 0
+              },
+              "replacement": "  // This number is scoped to the test case within the current work unit.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0a5764539a548208186b8d614fd3e34dec321f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4f1c001_3663ab2e",
+        "filename": "resultdb/proto/v1/failure_reason.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-11T06:53:21Z",
+      "side": 1,
+      "message": "Yeah, SGTM.",
+      "parentUuid": "9635c854_6abf2fef",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fca089c_4488e833",
         "filename": "resultdb/proto/v1/failure_reason.proto",
         "patchSetId": 1
@@ -858,6 +882,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93a8e9ec_53f9dec7",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-11T06:53:21Z",
+      "side": 1,
+      "message": "To be replaced with https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6446855",
+      "parentUuid": "f68bbdb3_b3c94196",
+      "range": {
+        "startLine": 319,
+        "startChar": 5,
+        "endLine": 319,
+        "endChar": 17
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d365240a_aad64041",
         "filename": "resultdb/proto/v1/test_result.proto",
         "patchSetId": 1
@@ -1046,6 +1094,30 @@
       "side": 1,
       "message": "Yes, this is a string field in AnTS, but these are the only values used in the existing data, so an enum seemed more appropriate.",
       "parentUuid": "6b420a7a_92181918",
+      "range": {
+        "startLine": 460,
+        "startChar": 5,
+        "endLine": 460,
+        "endChar": 16
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60a2a9ce_35a8d851",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-11T06:53:21Z",
+      "side": 1,
+      "message": "- INSTRUMENTATION_ERROR -\u003e I believe this should be reported as an INFRA_ERROR not as a SKIP in ResultDB because it is not an intentional skip; it is an error-induced not run. A skip is not blocking, but this should be.\n- FLAKINESS -\u003e It says this is distinct from Infrastructure Demotion. But in the AnTS skip reason I see Demotion as the only option. A bit confusing, see suggestion below.\n- BAZEL_TIMEOUT -\u003e Sounds like another INFRA_ERROR case.\n\nSuggestions:\n- The first and last option should be removed, and moved wherever we capture reasons for infra errors.\n- Maybe we can track down what is setting the second option (flakiness) to understand what it represents, and define a new skip reason that captures what it means.",
+      "parentUuid": "d03dc356_ec426712",
       "range": {
         "startLine": 460,
         "startChar": 5,
