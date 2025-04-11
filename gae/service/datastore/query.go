@@ -108,6 +108,53 @@ func NewQuery(kind string) *Query {
 	}
 }
 
+// Clone returns a new query object with all the values copied over
+func (q *Query) Clone() *Query {
+	var order []IndexColumn
+	for _, ord := range q.order {
+		order = append(order, IndexColumn{
+			Property:   ord.Property,
+			Descending: ord.Descending,
+		})
+	}
+	eqFilts := make(map[string]PropertySlice)
+	for k, v := range q.eqFilts {
+		eqFilts[k] = v.Clone().Slice()
+	}
+	inFilts := make(map[string][]PropertySlice)
+	for k, v := range q.inFilts {
+		var filts []PropertySlice
+		for _, p := range v {
+			filts = append(filts, p.Clone().Slice())
+		}
+		inFilts[k] = filts
+	}
+	return &Query{
+		queryFields: queryFields{
+			kind:                q.kind,
+			firestoreMode:       q.firestoreMode,
+			eventualConsistency: q.eventualConsistency,
+			keysOnly:            q.keysOnly,
+			distinct:            q.distinct,
+			limit:               q.limit,
+			offset:              q.offset,
+			order:               order,
+			project:             q.project.Dup(),
+			eqFilts:             eqFilts,
+			inFilts:             inFilts,
+			ineqFiltProp:        q.ineqFiltProp,
+			ineqFiltLow:         q.ineqFiltLow.Clone().(Property),
+			ineqFiltLowIncl:     q.ineqFiltLowIncl,
+			ineqFiltLowSet:      q.ineqFiltLowSet,
+			ineqFiltHigh:        q.ineqFiltHigh.Clone().(Property),
+			ineqFiltHighIncl:    q.ineqFiltHighIncl,
+			ineqFiltHighSet:     q.ineqFiltHighSet,
+			start:               q.start,
+			end:                 q.end,
+		},
+	}
+}
+
 func (q *Query) mod(cb func(*Query)) *Query {
 	if q.err != nil {
 		return q
