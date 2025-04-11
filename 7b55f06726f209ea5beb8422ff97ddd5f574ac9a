@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2280a735_9430527b",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-11T06:24:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de505884_d59f7f5b",
+      "range": {
+        "startLine": 159,
+        "startChar": 24,
+        "endLine": 159,
+        "endChar": 27
+      },
+      "revId": "7b55f06726f209ea5beb8422ff97ddd5f574ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8e1f043_6cdb1b59",
@@ -59,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a2366e1_b45374d9",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-11T06:24:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e1f043_6cdb1b59",
+      "revId": "7b55f06726f209ea5beb8422ff97ddd5f574ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a454b41c_c7c7ea13",
@@ -72,6 +114,24 @@
       "writtenOn": "2025-04-11T02:29:25Z",
       "side": 1,
       "message": "Prefer to keep AnTS references out of the protos - these will not age well.  We can have a supplemental migration guide.",
+      "revId": "7b55f06726f209ea5beb8422ff97ddd5f574ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6678074_52d9bcb9",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-11T06:24:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a454b41c_c7c7ea13",
       "revId": "7b55f06726f209ea5beb8422ff97ddd5f574ac9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
