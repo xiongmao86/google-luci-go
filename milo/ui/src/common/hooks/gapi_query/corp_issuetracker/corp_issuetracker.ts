@@ -81,7 +81,7 @@ export const useIssueListQuery = (
  */
 export function useInfiniteIssueListQuery(
   params: IssueListParams,
-  queryOptions: UseInfiniteQueryOptions<IssueListResponse>,
+  queryOptions: Partial<UseInfiniteQueryOptions<IssueListResponse>>,
 ) {
   return useInfiniteGapiQuery<IssueListResponse>(
     {
@@ -89,7 +89,12 @@ export function useInfiniteIssueListQuery(
       path: API_BASE_PATH + 'v1/issues',
       params,
     },
-    queryOptions,
+    {
+      ...queryOptions,
+      queryKey: [''],
+      getNextPageParam: () => {},
+      initialPageParam: '0',
+    },
   );
 }
 

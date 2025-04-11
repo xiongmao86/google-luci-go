@@ -134,7 +134,10 @@ type Includer = {
   includesIndirectly: string[][];
 };
 
-export const interpretLookupResults = (subgraph: Subgraph) => {
+export const interpretLookupResults = (subgraph: Subgraph | null) => {
+  if (!subgraph) {
+    return null;
+  }
   // Note: the principal is always represented by nodes[0] per API guarantee.
   const nodes = subgraph.nodes;
   const principalNode = nodes[0];
