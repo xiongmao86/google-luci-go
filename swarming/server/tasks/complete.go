@@ -53,8 +53,8 @@ type CompleteOp struct {
 	// Updates of the ask.
 	// Canceled is a bool on whether the task has been canceled at set up stage.
 	Canceled bool
-	// TODO: add fields to handle other type of task completion, e.g. abandon a task.
-
+	// Abandoned is a bool on whether the task has been abandoned.
+	Abandoned bool
 	// CASOutputRoot is the digest of the output root uploaded to RBE-CAS.
 	CASOutputRoot model.CASReference
 	// CIPDPins is resolved versions of all the CIPD packages used in the task.
@@ -88,6 +88,10 @@ type CompleteTxnOutcome struct {
 
 // CompleteTxn updates the task and marks it as completed.
 func (m *managerImpl) CompleteTxn(ctx context.Context, op *CompleteOp) (*CompleteTxnOutcome, error) {
+	if op.Abandoned && !m.allowAbandoningTasks {
+		return nil, nil
+	}
+
 	tr := op.Request
 	taskID := model.RequestKeyToTaskID(tr.Key, model.AsRunResult)
 
@@ -178,6 +182,16 @@ func (m *managerImpl) CompleteTxn(ctx context.Context, op *CompleteOp) (*Complet
 		trr.ExitCode.Unset()
 		trr.DurationSecs.Unset()
 	}
+	if op.Abandoned {
+		setExitCodeAndDurationFallbacks(trr, now)
+		trr.InternalFailure = true
+		// Set Abandoned timestamp only if the task ends with "BOT_DIED".
+		// If the task is abandoned during cancellation, its Abandoned timestamp
+		// has been set when cancellation happened.
+		if newState == apipb.TaskState_BOT_DIED {
+			trr.Abandoned = datastore.NewIndexedNullable(now)
+		}
+	}
 
 	trr.CASOutputRoot = op.CASOutputRoot
 	trr.CIPDPins = op.CIPDPins
@@ -236,6 +250,10 @@ func (op *CompleteOp) calculateState(trr *model.TaskRunResult) apipb.TaskState {
 	switch {
 	case op.Canceled:
 		return apipb.TaskState_CANCELED
+	case trr.Killing && op.Abandoned:
+		return apipb.TaskState_KILLED
+	case op.Abandoned:
+		return apipb.TaskState_BOT_DIED
 	case trr.Killing && op.ExitCode != nil:
 		return apipb.TaskState_KILLED
 	case op.HardTimeout || op.IOTimeout:
@@ -264,6 +282,8 @@ func calculateBotEventType(taskState apipb.TaskState) (model.BotEventType, error
 		return model.BotEventTaskCompleted, nil
 	case apipb.TaskState_KILLED:
 		return model.BotEventTaskKilled, nil
+	case apipb.TaskState_BOT_DIED:
+		return model.BotEventTaskUpdate, nil
 	default:
 		return "", errors.Reason("unexpected task state %s", taskState.String()).Err()
 	}
