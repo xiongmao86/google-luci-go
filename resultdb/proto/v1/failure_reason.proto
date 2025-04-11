@@ -25,6 +25,28 @@ option java_multiple_files = true;
 // similar failures together.
 // For example, this will contain assertion failure messages and stack traces.
 message FailureReason {
+  // Kind defines the general category of the failure.
+  // Open to extension.
+  enum Kind {
+    FAILURE_REASON_KIND_UNSPECIFIED = 0;
+    // The test failed in an ordinary way (not captured by another status).
+    // Includes:
+    // - GoogleTest and JUnit assertion failures.
+    // - Golang *testing.T .Fail(), .Fatal(...) calls.
+    // - Web platform tests that did not produce the expected result,
+    //   for example, an unexpected pass or fail.
+    ORDINARY = 1;
+
+    // The test process crashed.
+    CRASH = 2;
+
+    // The test timed out.
+    TIMEOUT = 3;
+  }
+
+  // The general category of the failure.
+  Kind kind = 4;
+
   // The error message that ultimately caused the test to fail. This should
   // only be the error message and should not include any stack traces.
   // An example would be the message from an Exception in a Java test.
@@ -56,7 +78,7 @@ message FailureReason {
   //
   // If there is more than one error (e.g. due to multiple expectation failures),
   // a stable sorting should be used. A recommended form of stable sorting is:
-  // - Fatal errors (errors that cause the test to terminate immediately first,
+  // - Fatal errors (errors that cause the test to terminate immediately first),
   //   then
   // - Within fatal/non-fatal errors, sort by chronological order
   //   (earliest error first).
