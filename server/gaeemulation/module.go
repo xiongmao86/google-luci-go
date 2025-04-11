@@ -68,6 +68,7 @@ type ModuleOptions struct {
 	DSCache                  string // currently either "disable" (default) or "redis"
 	RandomSecretsInDatastore bool   // true to replace the random secrets store with the GAEv1-one
 	DSConnectionPoolSize     int    // passed to WithGRPCConnectionPool, if > 0.
+	experimentalCursorFn     int    // [0-100) determines the experimental percentage to use
 }
 
 // Register registers the command line flags.
@@ -90,6 +91,12 @@ func (o *ModuleOptions) Register(f *flag.FlagSet) {
 		"ds-connection-pool-size",
 		o.DSConnectionPoolSize,
 		"If set, DS client is constructed with WithGRPCConnectionPool() and this value. ",
+	)
+	f.IntVar(
+		&o.experimentalCursorFn,
+		"experimental-cursor-fn",
+		o.experimentalCursorFn,
+		"If set, number is used as a probability that the experimental cursor function is used",
 	)
 }
 
@@ -171,9 +178,10 @@ func (m *gaeModule) Initialize(ctx context.Context, host module.Host, opts modul
 		}
 	}
 	cfg := &cloud.ConfigLite{
-		IsDev:     !opts.Prod,
-		ProjectID: opts.CloudProject,
-		DS:        client, // if nil, datastore calls will fail gracefully(-ish)
+		IsDev:                !opts.Prod,
+		ProjectID:            opts.CloudProject,
+		DS:                   client, // if nil, datastore calls will fail gracefully(-ish)
+		ExperimentalCursorFn: uint32(m.opts.experimentalCursorFn),
 	}
 
 	ctx = cfg.Use(ctx)

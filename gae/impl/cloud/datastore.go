@@ -17,6 +17,7 @@ package cloud
 import (
 	"context"
 	"fmt"
+	"math/rand/v2"
 	"sort"
 	"strings"
 	"sync"
@@ -33,7 +34,8 @@ import (
 )
 
 type cloudDatastore struct {
-	client *datastore.Client
+	client              *datastore.Client
+	newCursorExperiment uint32 // [0-100] determines the new cursor call back experimental percentage
 }
 
 func (cds *cloudDatastore) use(c context.Context) context.Context {
@@ -99,11 +101,50 @@ func (bds *boundDatastore) DecodeCursor(s string) (ds.Cursor, error) {
 
 func (bds *boundDatastore) Run(q *ds.FinalizedQuery, cb ds.RawRunCB) error {
 	it := bds.client.Run(bds, bds.prepareNativeQuery(q))
-	cursorFn := func() (ds.Cursor, error) {
-		return it.Cursor()
+	expActive := bds.cursorExperiment()
+	limit, set := q.Limit()
+	ogOffset, oset := q.Offset()
+	cursorGen := func(offset int32) func() (ds.Cursor, error) {
+		if !expActive || (set && (offset+1) == limit) {
+			// If the offset is at the end, then return the cursor
+			return func() (ds.Cursor, error) {
+				return it.Cursor()
+			}
+		}
+		return func() (ds.Cursor, error) {
+			// Re-run the query and get the cursor
+			oq := q.Original().Clone()
+			// Cannot use the appengine trick to do a zero length
+			// query here. This is because it has been intentionally
+			// short-circuited. So, query for 1 entity.
+			// https://code-review.git.corp.google.com/c/gocloud/+/4911
+			oq = oq.Limit(1)
+			newOffset := offset
+			if oset {
+				// If the query already had an offset
+				newOffset = ogOffset + newOffset
+			}
+			oq = oq.Offset(newOffset)
+			fnq, err := oq.Finalize()
+			if err != nil {
+				return nil, err
+			}
+			fnq.FixQueryOffset()
+			nit := bds.client.Run(bds, bds.prepareNativeQuery(fnq))
+			// Read the complete query to get the end trigger.
+			for err != iterator.Done {
+				if err != nil {
+					return nil, err
+				}
+				_, err = nit.Next(nil)
+			}
+			// return the correct cursor
+			return nit.Cursor()
+		}
 	}
 
-	for {
+	// Will there be overflow?, only time will tell
+	for i := 0; true; i++ {
 		var npl *nativePropertyLoader
 		if !q.KeysOnly() {
 			npl = &nativePropertyLoader{kc: bds.kc}
@@ -120,13 +161,14 @@ func (bds *boundDatastore) Run(q *ds.FinalizedQuery, cb ds.RawRunCB) error {
 		if npl != nil {
 			pmap = npl.pmap
 		}
-		if err := cb(nativeKeyToGAE(bds.kc, nativeKey), pmap, cursorFn); err != nil {
+		if err := cb(nativeKeyToGAE(bds.kc, nativeKey), pmap, cursorGen(int32(i))); err != nil {
 			if err == ds.Stop {
 				return nil
 			}
 			return normalizeError(err)
 		}
 	}
+	return nil
 }
 
 func (bds *boundDatastore) Count(q *ds.FinalizedQuery) (int64, error) {
@@ -396,6 +438,14 @@ func (bds *boundDatastore) prepareNativeQuery(fq *ds.FinalizedQuery) *datastore.
 	}
 
 	return nq
+}
+
+// cursorExperiment returns true if the query is currently under experiment
+func (bds *boundDatastore) cursorExperiment() bool {
+	if rand.Uint32N(100) <= bds.newCursorExperiment && bds.newCursorExperiment < 100 {
+		return true
+	}
+	return false
 }
 
 func gaePropertyToNative(kc ds.KeyContext, name string, pdata ds.PropertyData) (nativeProp datastore.Property, err error) {
