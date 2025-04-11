@@ -44,6 +44,47 @@
       ],
       "revId": "0a5764539a548208186b8d614fd3e34dec321f67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d742e0c_f3625905",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-11T07:10:52Z",
+      "side": 1,
+      "message": "Some obvious cases here are:\n- For JUnit you get a Java Throwable (inclusive stack trace) for an ASSUMPTION_FAILURE, similar to a test failure.\n- For GTest, for GTEST_SKIP() runtime skip macro (as opposed to DISABLE_ static prefix), you get the file, line and message provided by the code.\n- For go, user can provide a message to t.Skip(...) albeit the plumbing is not yet in place in Golang to provide it to us. https://github.com/golang/go/issues/62728 covers doing this for failure reasons.\n- For tast, I believe the framework provides us a reason message explaining the skip.\n- For test demotions, construct some message that explains (or links to) what criteria was applied and how how user can get the test un-demoted.\n\nIncluding specific guidance for some of these cases might be useful here, in particular the JUnit case - should the stack trace be included or not?\n\nIn the longer run, truncating the JUnit stack trace and/or moving it to another field (like what is done in failure reason) might be cleaner.",
+      "range": {
+        "startLine": 450,
+        "startChar": 4,
+        "endLine": 451,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0206b51a_ef0df4c0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/test_result.proto",
+              "range": {
+                "startLine": 450,
+                "startChar": 0,
+                "endLine": 452,
+                "endChar": 0
+              },
+              "replacement": "  //\n  // Some examples of how this field might be used:\n  // - For JUnit, you might include the Java Throwable (including stack trace)\n  //   for an assumption failure.\n  // - For GTest, for GTEST_SKIP() runtime skip macro, you might include the\n  //   skip reason message.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0a5764539a548208186b8d614fd3e34dec321f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
