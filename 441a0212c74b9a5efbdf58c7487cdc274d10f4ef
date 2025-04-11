@@ -200,6 +200,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "719f61f3_9bf025b8",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-11T02:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc19ae8b_5766a9f4",
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a37c5097_a761655f",
@@ -231,6 +249,24 @@
       "side": 1,
       "message": "Does this force any use cases to issue extra RPCs to discover the work unit when they already have the invocation?  I also guess this depends on the legacy invocation as work unit decision as well.",
       "parentUuid": "a37c5097_a761655f",
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3854fd_0724abfa",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-11T02:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c587f849_a873cc61",
       "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -319,6 +355,30 @@
       "side": 1,
       "message": "Note that this is deprecated for input (i.e. upload).  I think it is valid to have structured be the only supported upload (eventually), but still provide both representations to readers. That was the approach I was trying to take here (let me know if it is not consistent). What do you think?",
       "parentUuid": "3d99f318_228f36b5",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b98b16ec_0f5126b8",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-11T02:18:09Z",
+      "side": 1,
+      "message": "changed to DEPRECATED FOR INPUT as discussed offline",
+      "parentUuid": "4f474abf_1dd04c62",
       "range": {
         "startLine": 65,
         "startChar": 5,
@@ -546,6 +606,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e64bb4_6d3bf264",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-11T02:18:09Z",
+      "side": 1,
+      "message": "Updated per offline discussion.",
+      "parentUuid": "07911054_8c4071b5",
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97367c4d_017e1659",
@@ -583,6 +661,30 @@
       "side": 1,
       "message": "Lets discuss in person",
       "parentUuid": "97367c4d_017e1659",
+      "range": {
+        "startLine": 224,
+        "startChar": 9,
+        "endLine": 224,
+        "endChar": 21
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "375f50d2_2e4c086a",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-11T02:18:09Z",
+      "side": 1,
+      "message": "updated per offline discussion.",
+      "parentUuid": "5c6c473c_484dc6c6",
       "range": {
         "startLine": 224,
         "startChar": 9,
@@ -785,6 +887,24 @@
       "side": 1,
       "message": "Interesting thought, I am inclined to agree. What do others think?",
       "parentUuid": "d365240a_aad64041",
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b895a0af_5af1b73c",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-11T02:18:09Z",
+      "side": 1,
+      "message": "Removed as per offline discussion.",
+      "parentUuid": "e46035d2_25119d40",
       "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
