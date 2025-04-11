@@ -84,6 +84,8 @@ type ConfigLite struct {
 	//
 	// If populated, the datastore service will be installed.
 	DS *datastore.Client
+
+	ExperimentalCursorFn uint32
 }
 
 // Use configures the context with implementation of Cloud Services.
@@ -109,7 +111,7 @@ func (cfg *ConfigLite) Use(c context.Context) context.Context {
 	})
 
 	if cfg.DS != nil {
-		cds := cloudDatastore{client: cfg.DS}
+		cds := cloudDatastore{client: cfg.DS, expCursorFunction: cfg.ExperimentalCursorFn}
 		c = cds.use(c)
 	} else {
 		c = ds.SetRaw(c, dummy.Datastore())
