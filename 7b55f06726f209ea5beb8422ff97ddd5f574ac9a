@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de505884_d59f7f5b",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-11T02:29:25Z",
+      "side": 1,
+      "message": "nit: to",
+      "range": {
+        "startLine": 159,
+        "startChar": 24,
+        "endLine": 159,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "51e47231_7bda6001",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/test_result.proto",
+              "range": {
+                "startLine": 159,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": "    // - The connection to the device was lost during the test.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7b55f06726f209ea5beb8422ff97ddd5f574ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8e1f043_6cdb1b59",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-11T02:29:25Z",
+      "side": 1,
+      "message": "Maybe add a paragraph about how this status is excluded from test flakiness analysis.",
+      "revId": "7b55f06726f209ea5beb8422ff97ddd5f574ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a454b41c_c7c7ea13",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-11T02:29:25Z",
+      "side": 1,
+      "message": "Prefer to keep AnTS references out of the protos - these will not age well.  We can have a supplemental migration guide.",
+      "revId": "7b55f06726f209ea5beb8422ff97ddd5f574ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
