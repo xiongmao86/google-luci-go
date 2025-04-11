@@ -29,7 +29,7 @@ export function FilterButton<T>({
 }: {
   filterOptions: FilterCategoryData<T>[];
   isLoading?: boolean;
-  onApply: () => void;
+  onApply: (filterName: string) => void;
   commonOptions?: string[];
 }) {
   const [anchorEl, setAnchorEL] = useState<HTMLElement | null>(null);

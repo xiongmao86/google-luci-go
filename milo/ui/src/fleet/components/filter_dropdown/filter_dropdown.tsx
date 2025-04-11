@@ -54,7 +54,7 @@ export type FilterCategoryData<T> = {
 
 interface FilterDropdownProps<T> {
   filterOptions: FilterCategoryData<T>[];
-  onApply: () => void;
+  onApply: (filterName: string) => void;
   anchorEl: HTMLElement | null;
   setAnchorEL: React.Dispatch<React.SetStateAction<HTMLElement | null>>;
   isLoading?: boolean;
@@ -95,9 +95,9 @@ export function FilterDropdown<T>({
     setAnchorEL(null);
   };
 
-  const applyOptions = () => {
+  const applyOptions = (filterName: string) => {
     closeMenu();
-    onApply();
+    onApply(filterName);
   };
 
   const filterResults = filterOptions
@@ -152,7 +152,7 @@ export function FilterDropdown<T>({
               closeInnerMenu();
             }
             if (e.key === 'Enter' && e.ctrlKey) {
-              applyOptions();
+              applyOptions(openCategoryData.value);
             }
             if (
               e.key === 'Delete' ||
@@ -174,7 +174,7 @@ export function FilterDropdown<T>({
           <Footer
             onCancelClick={closeMenu}
             onApplyClick={() => {
-              applyOptions();
+              applyOptions(openCategoryData.value);
             }}
           />
         </div>
