@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07c8cb78_d056a140",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-11T06:30:36Z",
+      "side": 1,
+      "message": "Jonathan - this is one difference versus the current enum you are using. WPT seems to use \"Timeout\" internally, so I aligned the status.",
+      "range": {
+        "startLine": 347,
+        "startChar": 4,
+        "endLine": 347,
+        "endChar": 11
+      },
+      "revId": "c214582be9eb01be4d7a0831b182d2c2e5667d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
