@@ -1,0 +1,323 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7efe6f_57483cba",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-11T00:07:20Z",
+      "side": 1,
+      "message": "tiny nit: MILO",
+      "range": {
+        "startLine": 107,
+        "startChar": 28,
+        "endLine": 107,
+        "endChar": 32
+      },
+      "revId": "576b1096ef2b6cfee78c0b72efd1e86c81443526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b67b2cb4_3e4662f7",
+        "filename": "analysis/rpc/metrics_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-11T00:07:20Z",
+      "side": 1,
+      "message": "See suggestion below",
+      "fixSuggestions": [
+        {
+          "fixId": "5367e776_9f67f0c8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/rpc/metrics_test.go",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tOverrides: []*configpb.Metrics_MetricOverride{{\n\t\t\t\tMetricId:              metrics.BuildsWithFlakesInPresubmit.ID.String(),\n\t\t\t\tShowInMetricsSelector: proto.Bool(true),\n\t\t\t}},\n"
+            },
+            {
+              "path": "analysis/rpc/metrics_test.go",
+              "range": {
+                "startLine": 189,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tassert.Loosely(t, len(response.Metrics), should.Equal(7))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "576b1096ef2b6cfee78c0b72efd1e86c81443526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "353fa73a_b127b438",
+        "filename": "analysis/rpc/metrics_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-11T00:07:20Z",
+      "side": 1,
+      "message": "See suggestion below, I think we can simplify the test down to one project again and in so doing keep this more understandable.",
+      "range": {
+        "startLine": 128,
+        "startChar": 5,
+        "endLine": 133,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4ceb5be3_d5ee6de4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/rpc/metrics_test.go",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "analysis/rpc/metrics_test.go",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "analysis/rpc/metrics_test.go",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "analysis/rpc/metrics_test.go",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 134,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\tassert.Loosely(t, metric.Name, should.Equal(\"projects/testproject/metrics/\"+metric.MetricId))\n"
+            },
+            {
+              "path": "analysis/rpc/metrics_test.go",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tt.Run(\"No project config\", func(t *ftt.Test) {\n\t\t\t\tconfigs :\u003d make(map[string]*configpb.ProjectConfig)\n\t\t\t\terr :\u003d config.SetTestProjectConfig(ctx, configs)\n\t\t\t\tassert.Loosely(t, err, should.BeNil)\n\n\t\t\t\tresponse, err :\u003d server.ListForProject(ctx, request)\n\t\t\t\tassert.Loosely(t, err, should.BeNil)\n\n\t\t\t\tvalidateResponse(response, request)\n\n\t\t\t\tvar clsFailedPresubmitMetric *pb.ProjectMetric\n\t\t\t\tfor _, metric :\u003d range response.Metrics {\n\t\t\t\t\tif metric.MetricId \u003d\u003d metrics.HumanClsFailedPresubmit.ID.String() {\n\t\t\t\t\t\tclsFailedPresubmitMetric \u003d metric\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tassert.Loosely(t, clsFailedPresubmitMetric, should.NotBeNil)\n\n\t\t\t\t// Verify default values are used for the metric.\n\t\t\t\tassert.Loosely(t, clsFailedPresubmitMetric.IsDefault, should.Equal(metrics.HumanClsFailedPresubmit.DefaultConfig.IsDefault))\n\t\t\t\tassert.Loosely(t, clsFailedPresubmitMetric.SortPriority, should.Equal(metrics.HumanClsFailedPresubmit.DefaultConfig.SortPriority))\n\t\t\t})\n"
+            },
+            {
+              "path": "analysis/rpc/metrics_test.go",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tprojectCfg :\u003d config.CreateConfigWithBothBuganizerAndMonorail(configpb.BugSystem_MONORAIL)\n\t\t\t\tprojectCfg.LastUpdated \u003d timestamppb.New(configVersion)\n\t\t\t\tprojectCfg.Metrics \u003d \u0026configpb.Metrics{\n\t\t\t\t\tOverrides: []*configpb.Metrics_MetricOverride{\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\tMetricId:     metrics.HumanClsFailedPresubmit.ID.String(),\n\t\t\t\t\t\t\tIsDefault:    proto.Bool(false),\n\t\t\t\t\t\t\tSortPriority: proto.Int32(1000),\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t}\n\t\t\t\tconfigs :\u003d make(map[string]*configpb.ProjectConfig)\n\t\t\t\tconfigs[\"testproject\"] \u003d projectCfg\n\t\t\t\terr :\u003d config.SetTestProjectConfig(ctx, configs)\n\t\t\t\tassert.Loosely(t, err, should.BeNil)\n\n"
+            },
+            {
+              "path": "analysis/rpc/metrics_test.go",
+              "range": {
+                "startLine": 169,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tprojectCfg :\u003d config.CreateConfigWithBothBuganizerAndMonorail(configpb.BugSystem_MONORAIL)\n\t\t\t\tprojectCfg.LastUpdated \u003d timestamppb.New(configVersion)\n\t\t\t\tconfigs :\u003d make(map[string]*configpb.ProjectConfig)\n\t\t\t\tconfigs[\"testproject\"] \u003d projectCfg\n\t\t\t\terr :\u003d config.SetTestProjectConfig(ctx, configs)\n\t\t\t\tassert.Loosely(t, err, should.BeNil)\n\n"
+            },
+            {
+              "path": "analysis/rpc/metrics_test.go",
+              "range": {
+                "startLine": 182,
+                "startChar": 0,
+                "endLine": 182,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tt.Run(\"Return additional metrics that are overriddden to be shown in the metrics selectors\", func(t *ftt.Test) {\n\t\t\t\tprojectCfg :\u003d config.CreateConfigWithBothBuganizerAndMonorail(configpb.BugSystem_MONORAIL)\n\t\t\t\tprojectCfg.LastUpdated \u003d timestamppb.New(configVersion)\n\t\t\t\tprojectCfg.Metrics \u003d \u0026configpb.Metrics{\n\t\t\t\t\tOverrides: []*configpb.Metrics_MetricOverride{\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\tMetricId:              metrics.BuildsWithFlakesInPresubmit.ID.String(),\n\t\t\t\t\t\t\tShowInMetricsSelector: proto.Bool(true),\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t}\n\t\t\t\tconfigs :\u003d make(map[string]*configpb.ProjectConfig)\n\t\t\t\tconfigs[\"testproject\"] \u003d projectCfg\n\t\t\t\terr :\u003d config.SetTestProjectConfig(ctx, configs)\n\t\t\t\tassert.Loosely(t, err, should.BeNil)\n"
+            },
+            {
+              "path": "analysis/rpc/metrics_test.go",
+              "range": {
+                "startLine": 183,
+                "startChar": 0,
+                "endLine": 185,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "analysis/rpc/metrics_test.go",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 188,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tvalidateResponse(response, request)\n"
+            },
+            {
+              "path": "analysis/rpc/metrics_test.go",
+              "range": {
+                "startLine": 201,
+                "startChar": 0,
+                "endLine": 224,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "576b1096ef2b6cfee78c0b72efd1e86c81443526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e44271bc_20950693",
+        "filename": "analysis/rpc/metrics_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-11T00:07:20Z",
+      "side": 1,
+      "message": "The cause and effect is not super clear in this test.\nMaybe assert that metrics.BuildsWithFlakesInPresubmit.ShowInMetricsSelector is false by default?",
+      "fixSuggestions": [
+        {
+          "fixId": "a6b572d2_10befc3d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/rpc/metrics_test.go",
+              "range": {
+                "startLine": 169,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t// Ensure that the metric is not shown in the metrics selector by default.\n\t\t\t\tassert.Loosely(t, metrics.BuildsWithFlakesInPresubmit.DefaultConfig.ShowInMetricsSelector, should.BeFalse)\n\n"
+            },
+            {
+              "path": "analysis/rpc/metrics_test.go",
+              "range": {
+                "startLine": 184,
+                "startChar": 0,
+                "endLine": 184,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t// Ensure that the metric is shown in the metrics selector by default.\n\t\t\t\tassert.Loosely(t, metrics.BuildsWithFlakesInPresubmit.DefaultConfig.ShowInMetricsSelector, should.BeFalse)\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "576b1096ef2b6cfee78c0b72efd1e86c81443526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e80c54_d4e7156f",
+        "filename": "analysis/rpc/metrics_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-11T00:07:20Z",
+      "side": 1,
+      "message": "Tests are more understandable if we can keep cause and effects closer together.\nRather than define projectCfgWithAdditionalMetric at the top and use it just for this test, you could define it here.\n\nBetter yet, we could keep using the same project as the other tests, but modify its to add one override, and then assert the desired effect occurs. E.g.\n\n```\nt.Run(\"Configuration can be used to hide a metric\", func(t *ftt.Test) {  \n  // Pick some metric that is shown by default and hide it.\n  assert.Loosely(t, metrics.HumanClsFailedPresubmit.ShowInMetricsSelector, should.BeTrue)\n  projectCfg.Metrics.Overrides \u003d append(projectCfg.Metrics.Overrides, \u0026configpb.Metrics_MetricOverride{\n\t\t\t\t{\n\t\t\t\t\tMetricId:     metrics.HumanClsFailedPresubmit.ID.String(),\n\t\t\t\t\tShownInMetricsSelector:    proto.Bool(false),\n\t\t\t\t})\n\n// Save the config.\nerr :\u003d config.SetTestProjectConfig(ctx, configs)\nassert.Loosely(t, err, should.BeNil)\n\n\n\t\t\t\tresponse, err :\u003d server.ListForProject(ctx, request)\n\t\t\t\tassert.Loosely(t, err, should.BeNil)\n\t\t\t\tvalidateResponse(response, request)\n\n// Assert the metric HumanClsFailedPresubmit is no longer present.\n\n})\nt.Run(\"Configuration can be used to show a metric\", func(t *ftt.Test) {\n// Same as above, but for a metric hidden by default.\n\n})\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "601ddd3f_a69b7280",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/rpc/metrics_test.go",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "analysis/rpc/metrics_test.go",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "analysis/rpc/metrics_test.go",
+              "range": {
+                "startLine": 184,
+                "startChar": 0,
+                "endLine": 185,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tprojectCfgWithAdditionalMetric :\u003d config.CreateConfigWithBothBuganizerAndMonorail(configpb.BugSystem_MONORAIL)\n\t\t\t\tprojectCfgWithAdditionalMetric.LastUpdated \u003d timestamppb.New(configVersion)\n\t\t\t\tprojectCfgWithAdditionalMetric.Metrics \u003d \u0026configpb.Metrics{\n\t\t\t\t\tOverrides: []*configpb.Metrics_MetricOverride{\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\tMetricId:              metrics.BuildsWithFlakesInPresubmit.ID.String(),\n\t\t\t\t\t\t\tShowInMetricsSelector: proto.Bool(true),\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t}\n\t\t\t\tconfigs :\u003d make(map[string]*configpb.ProjectConfig)\n\t\t\t\tconfigs[\"testproject2\"] \u003d projectCfgWithAdditionalMetric\n\t\t\t\terr :\u003d config.SetTestProjectConfig(ctx, configs)\n\t\t\t\tassert.Loosely(t, err, should.BeNil)\n\n\t\t\t\trequest :\u003d \u0026pb.ListProjectMetricsRequest{\n\t\t\t\t\tParent: \"projects/testproject2\",\n\t\t\t\t}\n"
+            },
+            {
+              "path": "analysis/rpc/metrics_test.go",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 188,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tvalidateResponse(response, request)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "576b1096ef2b6cfee78c0b72efd1e86c81443526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
