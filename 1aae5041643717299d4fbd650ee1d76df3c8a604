@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c15db29_cac8a75a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-04-11T18:49:34Z",
+      "side": 1,
+      "message": "This is an attempted fix for the datastore cursor issue. The FixQueryOffset in finalized query is needed because of https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/gae/service/datastore/query.go;l\u003d695 I can remove that optimization if deemed unnecessary.",
+      "revId": "1aae5041643717299d4fbd650ee1d76df3c8a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
