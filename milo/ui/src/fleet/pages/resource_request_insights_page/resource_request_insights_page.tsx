@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import styled from '@emotion/styled';
-import { Alert, CircularProgress } from '@mui/material';
+import { Alert, CircularProgress, Typography } from '@mui/material';
 import { GridColDef, GridSortItem, GridSortModel } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState, useCallback } from 'react';
@@ -36,6 +36,7 @@ import {
   getFilters,
   stringifyFilters,
 } from '@/fleet/components/filter_dropdown/search_param_utils/search_param_utils';
+import { SelectedChip } from '@/fleet/components/filter_dropdown/selected_chip';
 import { LoggedInBoundary } from '@/fleet/components/logged_in_boundary';
 import { StyledGrid } from '@/fleet/components/styled_data_grid';
 import { useOrderByParam } from '@/fleet/hooks/order_by';
@@ -53,6 +54,7 @@ import {
 
 import { RriSummaryHeader } from './rri_summary_header';
 import { RriTextFilter } from './rri_text_filter';
+import {filter} from 'lodash-es';
 
 const DEFAULT_PAGE_SIZE_OPTIONS = [10, 25, 50];
 const DEFAULT_PAGE_SIZE = 25;
@@ -242,6 +244,12 @@ export const ResourceRequestListPage = () => {
     [searchParams],
   );
 
+  // Store the filters in a separate variable for easier access
+  const currentFilters = useMemo(
+    () => (selectedOptions.error ? {} : selectedOptions.filters),
+    [selectedOptions],
+  );
+
   const onSelectedOptionsChange = (newSelectedOptions: SelectedOptions) => {
     setSearchParams(filtersUpdater(newSelectedOptions));
 
@@ -259,8 +267,12 @@ export const ResourceRequestListPage = () => {
       const newFilters = { ...currentFilters };
       const trimmedValue = tempTextInput.trim();
 
+      if (newFilters[filterName] === undefined) {
+        newFilters[filterName] = [];
+      }
+
       if (trimmedValue) {
-        newFilters[filterName] = [trimmedValue];
+        newFilters[filterName].push(trimmedValue);
       } else {
         delete newFilters[filterName];
       }
@@ -358,6 +370,12 @@ export const ResourceRequestListPage = () => {
     },
   );
 
+  const getFilterLabel = (filterValue: string): string => {
+    return (
+      filterOpts.find((opt) => opt.value === filterValue)?.label || filterValue
+    );
+  };
+
   return (
     <Container>
       <RriSummaryHeader />
@@ -376,6 +394,26 @@ export const ResourceRequestListPage = () => {
           onApply={(filterName: string) => applyFilters(filterName)}
           isLoading={query.isLoading}
         />
+        {Object.entries(currentFilters).map(
+          ([filterKey, filterValues]) =>
+            filterValues &&
+            filterValues.length > 0 && (
+              <SelectedChip
+                key={filterKey}
+                option={{
+                  label: getFilterLabel(filterKey),
+                  value: filterKey,
+                  options: filterValues.map((filterValue) => ({
+                    label: filterValue,
+                    value: filterValue,
+                  })), // Text filters don't have predefined options like dropdowns
+                }}
+                selectedOptions={currentFilters}
+                onSelectedOptionsChange={onSelectedOptionsChange}
+                isLoading={query.isLoading}
+              />
+            ),
+        )}
       </div>
 
       {/* TODO: this piece of code is similar to data_table.tsx and could probably be separated to a shared component */}
