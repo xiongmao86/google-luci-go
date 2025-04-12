@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1a2fd5_e242f54e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2025-04-12T00:33:02Z",
+      "side": 1,
+      "message": "Sorry for the delay. Took me a while to figure it out. This looks better now though. I put the SelectedChip in another CL for easier review.",
+      "revId": "44aa0991d1eff780a7273c04f51bbc74ae09967c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
