@@ -36,6 +36,7 @@ import {
   getFilters,
   stringifyFilters,
 } from '@/fleet/components/filter_dropdown/search_param_utils/search_param_utils';
+import { SelectedChip } from '@/fleet/components/filter_dropdown/selected_chip';
 import { LoggedInBoundary } from '@/fleet/components/logged_in_boundary';
 import { StyledGrid } from '@/fleet/components/styled_data_grid';
 import { useOrderByParam } from '@/fleet/hooks/order_by';
@@ -242,6 +243,12 @@ export const ResourceRequestListPage = () => {
     [searchParams],
   );
 
+  // Store the filters in a separate variable for easier access
+  const currentFilters = useMemo(
+    () => (selectedOptions.error ? {} : selectedOptions.filters),
+    [selectedOptions],
+  );
+
   const onSelectedOptionsChange = (newSelectedOptions: SelectedOptions) => {
     setSearchParams(filtersUpdater(newSelectedOptions));
 
@@ -259,8 +266,12 @@ export const ResourceRequestListPage = () => {
       const newFilters = { ...currentFilters };
       const trimmedValue = tempTextInput.trim();
 
+      if (newFilters[filterName] === undefined) {
+        newFilters[filterName] = [];
+      }
+
       if (trimmedValue) {
-        newFilters[filterName] = [trimmedValue];
+        newFilters[filterName].push(trimmedValue);
       } else {
         delete newFilters[filterName];
       }
@@ -358,6 +369,12 @@ export const ResourceRequestListPage = () => {
     },
   );
 
+  const getFilterLabel = (filterValue: string): string => {
+    return (
+      filterOpts.find((opt) => opt.value === filterValue)?.label || filterValue
+    );
+  };
+
   return (
     <Container>
       <RriSummaryHeader />
@@ -376,6 +393,26 @@ export const ResourceRequestListPage = () => {
           onApply={(filterName: string) => applyFilters(filterName)}
           isLoading={query.isLoading}
         />
+        {Object.entries(currentFilters).map(
+          ([filterKey, filterValues]) =>
+            filterValues &&
+            filterValues.length > 0 && (
+              <SelectedChip
+                key={filterKey}
+                option={{
+                  label: getFilterLabel(filterKey),
+                  value: filterKey,
+                  options: filterValues.map((filterValue) => ({
+                    label: filterValue,
+                    value: filterValue,
+                  })), // Text filters don't have predefined options like dropdowns
+                }}
+                selectedOptions={currentFilters}
+                onSelectedOptionsChange={onSelectedOptionsChange}
+                isLoading={query.isLoading}
+              />
+            ),
+        )}
       </div>
 
       {/* TODO: this piece of code is similar to data_table.tsx and could probably be separated to a shared component */}
