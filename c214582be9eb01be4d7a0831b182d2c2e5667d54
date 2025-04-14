@@ -22,6 +22,30 @@
       },
       "revId": "c214582be9eb01be4d7a0831b182d2c2e5667d54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30797d82_93cde792",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1536918
+      },
+      "writtenOn": "2025-04-14T21:50:55Z",
+      "side": 1,
+      "message": "\"Timeout\" is actually better, since that\u0027s what Blink engineers need to write in `TestExpectations`.",
+      "parentUuid": "07c8cb78_d056a140",
+      "range": {
+        "startLine": 347,
+        "startChar": 4,
+        "endLine": 347,
+        "endChar": 11
+      },
+      "revId": "c214582be9eb01be4d7a0831b182d2c2e5667d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

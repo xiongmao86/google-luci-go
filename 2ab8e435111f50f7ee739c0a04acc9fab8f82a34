@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc0ae307_2b81f8c9",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1536918
+      },
+      "writtenOn": "2025-04-14T21:50:55Z",
+      "side": 1,
+      "message": "Maybe got skimmed over during our conversation offline, but note that the rebaseline tool should be OK without this field because it can distinguish web test passes/failures by the presence of [`{expected,actual}_{text,image}` artifacts][0] (a web test pass won\u0027t upload anything, since there\u0027s no diff). From the rebaseline tool\u0027s perspective, a result without `actual_*` is a no-op, as there\u0027s nothing to download.\n\nI would say the real reason to have these is to record expected timeouts or crashes, which AIUI would otherwise be recorded as just `status_v2\u003dPASS`. Left a follow-up comment on your doc about whether the UI should surface this.\n\n[0]: https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/tools/blinkpy/web_tests/models/test_failures.py;l\u003d374-398;drc\u003d27d5595b742d690ccc409fb30d99d05900f69909;bpv\u003d0;bpt\u003d0",
+      "range": {
+        "startLine": 338,
+        "startChar": 2,
+        "endLine": 339,
+        "endChar": 23
+      },
+      "revId": "2ab8e435111f50f7ee739c0a04acc9fab8f82a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e9c0f10_77456820",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1536918
+      },
+      "writtenOn": "2025-04-14T21:50:55Z",
+      "side": 1,
+      "message": "uber-nit:",
+      "range": {
+        "startLine": 368,
+        "startChar": 45,
+        "endLine": 368,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7af94f7f_cd3471d6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/test_result.proto",
+              "range": {
+                "startLine": 368,
+                "startChar": 0,
+                "endLine": 369,
+                "endChar": 0
+              },
+              "replacement": "  // expected and passed results unexpected, depending on if we expected\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2ab8e435111f50f7ee739c0a04acc9fab8f82a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
