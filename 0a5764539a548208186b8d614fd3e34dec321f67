@@ -84,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "194c3de2_a8a9fada",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-14T01:36:43Z",
+      "side": 1,
+      "message": "*count attempts across task-level retries",
+      "parentUuid": "50ccfb4d_125880a6",
+      "revId": "0a5764539a548208186b8d614fd3e34dec321f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d742e0c_f3625905",
         "filename": "resultdb/proto/v1/test_result.proto",
         "patchSetId": 3
