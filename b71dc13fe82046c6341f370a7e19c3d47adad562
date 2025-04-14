@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0db3fa9_b2d88a26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-04-14T03:22:41Z",
+      "side": 1,
+      "message": "Dismissable alert. Note: does not remember you dismissed it between pages or reloads, as there\u0027s no longstanding state tracking for that.\n\nhttps://screenshot.googleplex.com/94Lg4FbL55Pr3EN",
+      "revId": "b71dc13fe82046c6341f370a7e19c3d47adad562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
