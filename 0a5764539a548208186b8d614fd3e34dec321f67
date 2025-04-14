@@ -102,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c5d0112_a1b302c4",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-14T02:06:19Z",
+      "side": 1,
+      "message": "This is why it is separated from attempt_number below.\n\nrun number is pre-requested by user or framework or something, so it is easy for it to be passed down.  It is kind of like shard number.\n\nAttempt number is the dynamic one for re-running based on a local decision (e.g. failure), so it is not globally coordinated.",
+      "parentUuid": "194c3de2_a8a9fada",
+      "revId": "0a5764539a548208186b8d614fd3e34dec321f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d742e0c_f3625905",
         "filename": "resultdb/proto/v1/test_result.proto",
         "patchSetId": 3
