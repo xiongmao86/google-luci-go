@@ -392,6 +392,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1416fe7_81f1b46b",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-14T01:36:00Z",
+      "side": 1,
+      "message": "SGTM, can we also delete legacy elsewhere in the proto where we talk about the flat identifier?",
+      "parentUuid": "ce302636_cc51807e",
+      "range": {
+        "startLine": 48,
+        "startChar": 40,
+        "endLine": 48,
+        "endChar": 63
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d99f318_228f36b5",
         "filename": "resultdb/proto/v1/test_result.proto",
         "patchSetId": 1

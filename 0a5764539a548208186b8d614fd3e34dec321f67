@@ -66,6 +66,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50ccfb4d_125880a6",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-14T01:36:00Z",
+      "side": 1,
+      "message": "I mean, this API seems like it could be hard to use as it requires folks to count attempts across shards. E.g.\n- swarming task 1 performs two attempts\n- swarming task 2 performs a further two attempts\n\nHow does task 2 know to number them 3 and 4? Not 2 and 3 or 1 and 2? This requires per-test variant attempt numbers to be passed down...",
+      "parentUuid": "2cc5d8de_25403d69",
+      "revId": "0a5764539a548208186b8d614fd3e34dec321f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d742e0c_f3625905",
         "filename": "resultdb/proto/v1/test_result.proto",
         "patchSetId": 3

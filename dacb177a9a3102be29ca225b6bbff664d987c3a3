@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "009f12d5_db5d530b",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-14T01:36:00Z",
+      "side": 1,
+      "message": "ditto here, test_id below, etc.",
+      "range": {
+        "startLine": 471,
+        "startChar": 34,
+        "endLine": 471,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2a7898d5_56c13e70",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/test_result.proto",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "  // Note that URL_ESCAPED_TEST_ID uses the legacy flat test ID format,\n  // which is deprecated.\n"
+            },
+            {
+              "path": "resultdb/proto/v1/test_result.proto",
+              "range": {
+                "startLine": 471,
+                "startChar": 0,
+                "endLine": 472,
+                "endChar": 0
+              },
+              "replacement": "  // URL_ESCAPED_TEST_ID uses the legacy flat test ID format, which is deprecated.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dacb177a9a3102be29ca225b6bbff664d987c3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
