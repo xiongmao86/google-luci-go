@@ -46,6 +46,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cc5d8de_25403d69",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-14T01:14:57Z",
+      "side": 1,
+      "message": "pretty sure this is across work units, as at least in blaze if you request 100 executions they will be run in different machines in parallel.\n\nclarified that it is invocation scoped.",
+      "parentUuid": "532a7417_6d10d64c",
+      "revId": "0a5764539a548208186b8d614fd3e34dec321f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d742e0c_f3625905",
@@ -83,6 +101,30 @@
           ]
         }
       ],
+      "revId": "0a5764539a548208186b8d614fd3e34dec321f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "614411ff_d12cc9c3",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-14T01:14:57Z",
+      "side": 1,
+      "message": "SKIP results shouldn\u0027t have a failure reason right?  In which case this is always the correct place to put this information?  Maybe we should add an explicit trace field here instead?",
+      "parentUuid": "4d742e0c_f3625905",
+      "range": {
+        "startLine": 450,
+        "startChar": 4,
+        "endLine": 451,
+        "endChar": 49
+      },
       "revId": "0a5764539a548208186b8d614fd3e34dec321f67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

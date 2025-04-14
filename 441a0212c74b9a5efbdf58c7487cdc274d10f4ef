@@ -124,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5238e62b_f1084f53",
+        "filename": "resultdb/proto/v1/failure_reason.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-14T01:14:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a4f1c001_3663ab2e",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fca089c_4488e833",
@@ -332,6 +356,30 @@
       "side": 1,
       "message": "How would you suggest making it clear?",
       "parentUuid": "6edab272_4a1cf693",
+      "range": {
+        "startLine": 48,
+        "startChar": 40,
+        "endLine": 48,
+        "endChar": 63
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce302636_cc51807e",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-14T01:14:57Z",
+      "side": 1,
+      "message": "Maybe just remove the word \u0027legacy\u0027 since the flat id is not actually legacy?",
+      "parentUuid": "13db5abc_87ffbc37",
       "range": {
         "startLine": 48,
         "startChar": 40,
@@ -904,6 +952,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99a0420b_63987452",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-14T01:14:57Z",
+      "side": 1,
+      "message": "Yes, I will merge with your CL once it is submitted - not updating for now.",
+      "parentUuid": "93a8e9ec_53f9dec7",
+      "range": {
+        "startLine": 319,
+        "startChar": 5,
+        "endLine": 319,
+        "endChar": 17
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d365240a_aad64041",
@@ -998,6 +1070,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c3c12b4_a053bc54",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-14T01:14:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3c823083_5a5e06a1",
+      "range": {
+        "startLine": 451,
+        "startChar": 2,
+        "endLine": 451,
+        "endChar": 8
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b96342a5_ba893f21",
@@ -1035,6 +1131,30 @@
           ]
         }
       ],
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d9bd470_609d8a9e",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-14T01:14:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b96342a5_ba893f21",
+      "range": {
+        "startLine": 455,
+        "startChar": 2,
+        "endLine": 455,
+        "endChar": 9
+      },
       "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1142,6 +1262,30 @@
       "side": 1,
       "message": "I did some digging, and I can\u0027t find a trigger \u003d FLAKINESS that is not a demotion:\n```\nSELECT skipped_reason\nFROM android_build.testresults.`20250408` AS t\nWHERE skipped_reason IS NOT NULL\n AND skipped_reason.trigger \u003d \u0027FLAKINESS\u0027\n AND skipped_reason.reason_type \u003c\u003e \u0027REASON_DEMOTION\u0027\nLIMIT 10\n```\n\nSo I think we can delete this field in this message. In the F1 export, if we see DEMOTED then we can assume the trigger was FLAKINESS.\n\nFor the INSTRUMENTATION_ERROR and BAZEL_TIMEOUT, maybe we need another enum somewhere in an infra_fail_reason.",
       "parentUuid": "60a2a9ce_35a8d851",
+      "range": {
+        "startLine": 460,
+        "startChar": 5,
+        "endLine": 460,
+        "endChar": 16
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f1c2997_6ccb817e",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-14T01:14:57Z",
+      "side": 1,
+      "message": "Deleted + updated the migration guide.\n\nI will merge with your CL once you submit it.",
+      "parentUuid": "c549788a_2fd9afa1",
       "range": {
         "startLine": 460,
         "startChar": 5,
