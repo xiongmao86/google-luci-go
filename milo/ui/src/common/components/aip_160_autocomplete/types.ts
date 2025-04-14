@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { UseQueryOptions } from '@tanstack/react-query';
+import { DefinedInitialDataOptions } from '@tanstack/react-query';
 import { ReactNode } from 'react';
 
 import { NonNullableProps } from '@/generic_libs/types';
@@ -87,11 +87,11 @@ export type FetchValuesFn<T> = (partial: string) => ValueQueryOptions<T>;
  * A react-query option to be used to retrieve value suggestions.
  */
 export type ValueQueryOptions<T> =
-  | Omit<UseQueryOptions<readonly ValueDef[]>, 'select'>
+  | Omit<DefinedInitialDataOptions<readonly ValueDef[]>, 'select'>
   // We don't care about the shape of the data returned from the `queryFn` when
   // `select` is specified.
   | NonNullableProps<
-      UseQueryOptions<T, unknown, readonly ValueDef[]>,
+      DefinedInitialDataOptions<T, unknown, readonly ValueDef[]>,
       'select'
     >;
 

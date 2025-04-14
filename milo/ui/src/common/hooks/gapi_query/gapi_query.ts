@@ -55,6 +55,7 @@ export function useInfiniteGapiQuery<
 ) {
   const getAccessToken = useGetAuthToken(TokenType.Access);
   const options: UseInfiniteQueryOptions<Response> = {
+    initialPageParam: '0',
     ...queryOptions,
     queryKey: ['gapi', args.method, args.path, args.params, args.body],
     queryFn: async ({ pageParam }): Promise<Response> => {
