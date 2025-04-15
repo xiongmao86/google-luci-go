@@ -33,6 +33,24 @@
       "message": "doesn\u0027t this change break the current usages?\n\nPreviously we had this pattern - the parent holds the temporary state and onApply just triggers it to become the actual state, so no filter name was required. Was there some kind of an obstacle here to do it in a similar fashion?",
       "revId": "44aa0991d1eff780a7273c04f51bbc74ae09967c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8daedb28_863744f7",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2025-04-15T21:16:24Z",
+      "side": 1,
+      "message": "From my (limited) manual testing, I don\u0027t think it broke anything.\n\nI did this because the Apply button is part of the parent component and not part of the filter component itself. This means that we have to propagate the text input state into the parent component so that when we press Apply, the button works.\n\nHowever, for selected options, that works. For text input, it is not so straight forward since we only have the text field itself. We could potentially refactor a larger part of it so the text filters will send the field it is editing and the filter value as well. But that is less straightforward and required a lot more changes. This was a lot easier since I use `useCallback` for this component\u0027s `onApply`. I think we would have to change a lot of data flows in the components otherwise.",
+      "parentUuid": "20dd996d_798e6c9e",
+      "revId": "44aa0991d1eff780a7273c04f51bbc74ae09967c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
