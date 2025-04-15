@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dbbc950_5f5b34cb",
+        "filename": "milo/ui/src/generic_libs/components/text_autocomplete/text_autocomplete.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-04-15T03:03:44Z",
+      "side": 1,
+      "message": "can you attach an example of how it looks like?",
+      "revId": "d88c0718bdd5bb0e73d26722df8b7824f285af16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
