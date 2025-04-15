@@ -26,7 +26,7 @@ import ListSubheader from '@mui/material/ListSubheader';
 import Toolbar from '@mui/material/Toolbar';
 import { useQuery } from '@tanstack/react-query';
 import { Fragment, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 import { useAuthState } from '@/common/components/auth_state_provider';
 import { useActivePageId, useProjectCtx } from '@/common/components/page_meta';

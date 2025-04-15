@@ -37,7 +37,7 @@ export const PENDING_RESULT: Omit<
   isFetched: false,
   isFetchedAfterMount: false,
   isFetching: false,
-  isLoading: true,
+  isPending: true,
   isLoadingError: false,
   isInitialLoading: true,
   isPaused: false,
@@ -138,7 +138,7 @@ export interface UseVirtualizedQueryResult<TDataItem, TError = unknown> {
  */
 export function useVirtualizedQuery<TQueryFnData, TDataItem, TError = unknown>(
   opts: UseVirtualizedQueryOption<TQueryFnData, TDataItem, TError>,
-): UseVirtualizedQueryResult<TDataItem, TError> {
+): UseVirtualizedQueryResult<TDataItem, TError | Error> {
   const [startBound, endBound] = opts.rangeBoundary;
   const { ticks, base, getChunkIndexRange } = useMemo(() => {
     // Splits the boundary into multiple aligned chunks. So
