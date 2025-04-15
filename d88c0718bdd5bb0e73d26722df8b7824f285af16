@@ -16,6 +16,24 @@
       "message": "can you attach an example of how it looks like?",
       "revId": "d88c0718bdd5bb0e73d26722df8b7824f285af16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ca63f0_09894fb5",
+        "filename": "milo/ui/src/generic_libs/components/text_autocomplete/text_autocomplete.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-04-15T14:07:40Z",
+      "side": 1,
+      "message": "You can test it here: https://18090-6ccdbf0-tainted-tidianedia-search-bar-dot-luci-milo-dev.appspot.com/ui/tests/p/chrome/clusters?interval\u003d24h.",
+      "parentUuid": "3dbbc950_5f5b34cb",
+      "revId": "d88c0718bdd5bb0e73d26722df8b7824f285af16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
