@@ -211,6 +211,14 @@ func CheckListingPerm(ctx context.Context, filter model.Filter, perm realms.Perm
 	var res acls.CheckResult
 	if pools := filter.Pools(); len(pools) != 0 {
 		res = State(ctx).ACL.CheckAllPoolsPerm(ctx, pools, perm)
+	} else if !filter.NarrowToKey("id").IsEmpty() {
+		var botID string
+		for kv := range filter.Pairs() {
+			_, v, _ := strings.Cut(kv, ":")
+			botID = v
+			break
+		}
+		res = State(ctx).ACL.CheckBotPerm(ctx, botID, perm)
 	} else {
 		res = State(ctx).ACL.CheckServerPerm(ctx, perm)
 	}
