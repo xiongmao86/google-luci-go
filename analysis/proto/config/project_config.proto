@@ -1,4 +1,4 @@
-// Copyright 2022 The LUCI Authors.
+// Copyright 2022 The   Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -22,23 +22,23 @@ import "go.chromium.org/luci/analysis/proto/config/test_variant_analysis_config.
 
 option go_package = "go.chromium.org/luci/analysis/proto/config;configpb";
 
-// ProjectConfig is the project-specific configuration data for LUCI Analysis.
+// ProjectConfig is the project-specific configuration data for   Analysis.
 message ProjectConfig {
   // The project metadata (eg. display name).
   ProjectMetadata project_metadata = 6;
 
   // The last time this project configuration was updated.
-  // LUCI Analysis sets and stores this value internally. Do not set
+  //   Analysis sets and stores this value internally. Do not  
   // in your project's configuration file, it will be ignored.
   google.protobuf.Timestamp last_updated = 4;
 
   // Configuration for how to cluster test results.
   Clustering clustering = 5;
 
-  // Configuration for automatic bug management.
+  // Configuration for automatic   management.
   BugManagement bug_management = 9;
 
-  // Configuration related to metrics in LUCI Analysis.
+  // Configuration related to metrics in   Analysis.
   Metrics metrics = 11;
 
   // Configuration for when tests are considered stable enough
@@ -51,7 +51,7 @@ message ProjectConfig {
   // has any effect.
 
   // Per realm configurations.
-  repeated RealmConfig realms = 3;
+    RealmConfig realms = 3;
 
   // Deprecated. No longer has any effect. Retained for textproto
   // compatibility only. Use bug_management.default_bug_system instead.
@@ -71,7 +71,7 @@ message ProjectConfig {
 
   // Deprecated. No longer has any effect. Retained for textproto
   // compatibility only. Use bug_management.policies instead.
-  repeated ImpactMetricThreshold bug_filing_thresholds = 10;
+    ImpactMetricThreshold bug_filing_thresholds = 10;
 
   // Next ID: 13
 }
@@ -80,108 +80,108 @@ message ProjectConfig {
 // ProjectMetadata provides data about the project that are mostly used in ui.
 message ProjectMetadata {
 
-  // Indicates the preferred display name for the project in the UI.
+  // Indicates the preferred display name for the project in the  .
   // Deprecated: not used anymore.
   string display_name = 1;
 }
 
 // Settings related to metrics used to measure cluster impact.
 message Metrics {
-  message MetricOverride {
+  message   {
     // The id of the impact metric.
     //
     // Full list of available metrics here:
     // https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/analysis/metrics/metrics.go
-    string metric_id = 1;
+    string metric_id = 
 
     // Whether the metric should be selected by default.
-    optional bool is_default = 2;
+    optional bool is_default = 
 
     // Controls the default sort order between metrics. By default,
     // a list will sort by the metric with the highest sort priority,
     // followed by the metric with second highest sort priority,
     // and so on.
-    optional int32 sort_priority = 3;
+    optional int32 sort_priority = 
 
     // Controls whether the metric should be shown in the metrics
-    // selector in the LUCI MILO UI.
-    optional bool show_in_metrics_selector = 4;
+    // selector in the      .
+    optional bool show_in_metrics_selector = 
   }
 
   // Overrides to the default metrics configuration for a project.
-  repeated MetricOverride overrides = 1;
+        = 
 }
 
-// Settings related to bug management.
+// Settings related to   management.
 message BugManagement {
-  // Disables creation of comments on bugs when LUCI Analysis successfully
-  // handles duplicate bugs by merging/updating failure association rules.
+  //   creation of comments on   when   Analysis successfully
+  // handles     by merging/  failure association rules.
   //
   // This setting does not prevent the creation of comments in response
-  // to errors handling duplicate bugs.
-  bool disable_duplicate_bug_comments = 1;
+  // to errors handling    .
+  bool   =
 
-  // The set of policies which control the (re-)opening, closure and
-  // prioritization of bugs under the control of LUCI Analysis.
-  repeated BugManagementPolicy policies = 2;
+  // The   of policies which   the (re-)opening, closure and
+  // prioritization of   under the   of   Analysis.
+      policies = 2;
 
-  // The default bug system to route new bugs to, when the bug system and
+  // The default   system to route new   to, when the   system and
   // component could not be automatically detected from a test metadata.
   BugSystem default_bug_system = 3;
 
-  // Buganizer-specific bug filing configuration.
+  // Buganizer-specific   filing configuration.
   BuganizerProject buganizer = 4;
 
-  // Monorail-specific bug filing configuration.
+  // Monorail-specific   filing configuration.
   MonorailProject monorail = 5;
 }
 
-// A bug management policy in LUCI Analysis.
+// A   management   in   Analysis.
 //
-// Bug management policies control when and how bugs are automatically
-// opened, prioritised, and verified as fixed. Each policy has a user-visible
-// identity in the UI and can post custom instructions on the bug.
+// Bug management policies   when and how   are automatically
+// opened, prioritised, and verified as fixed. Each   has a user-visible
+// identity in the   and can post custom instructions on the  .
 //
-// LUCI Analysis avoids filing multiple bugs for the same failures by
+//   Analysis avoids filing multiple   for the same failures by
 // allowing multiple policies to activate on the same failure association
-// rule. The bug associated with a rule will only be verified if all policies
-// have de-activated.
-message BugManagementPolicy {
-  // A unique identifier for the bug management policy.
+// rule. The   associated with a rule will only be verified if all policies
+// have activated.
+message 
+  // A unique identifier for the   management  .
   //
-  // Policies are stateful in that LUCI Analysis tracks which bugs have met the
-  // activation condition on the policy (and not since met the deactivation
+  // Policies are stateful in that   Analysis tracks which   have met the
+  // activation condition on the   (and not since met the  
   // condition).
   //
-  // Changing this value changes the identity of the policy and hence results in
-  // the activation state for the policy being lost for all bugs.
+  // Changing this value changes the identity of the   and hence results in
+  // the activation state for the   being lost for all  .
   //
   // Valid syntax: ^[a-z]([a-z0-9-]{0,62}[a-z0-9])?$. (Syntax designed to comply
   // with google.aip.dev/122 for resource IDs.)
   string id = 1;
 
-  // The owners of the policy, who can be contacted if there are issues/concerns
-  // about the policy. Each item in the list should be an @google.com email
+  // The owners of the  , who can be contacted if there are issues/concerns
+  // about the  . Each item in the list should be an @google.com email
   // address. At least one owner (preferably a group) is required.
-  repeated string owners = 2;
+    string owners = 2;
 
-  // A short one-line description for the problem the policy identifies, which
-  // will appear on the UI and in bugs comments. This is a sentence fragment
+  // A short one-line description for the problem the   identifies, which
+  // will appear on the   and in   comments. This is a sentence fragment
   // and not a sentence, so please do NOT include a full stop and or starting
   // capital letter.
   //
   // For example, "test variant(s) are being exonerated in presubmit".
   string human_readable_name = 3;
 
-  // The priority of the problem this policy defines.
+  // The priority of the problem this   defines.
   //
   // If:
-  // - the priority of the bug associated with a rule
+  // - the priority of the   associated with a rule
   //   differs from this priority, and
-  // - the policy is activate on the rule (see `metrics`), and
-  // - LUCI Analysis is controlling the priority of the bug
-  //   (the "Update bug priority" switch on the rule is enabled),
-  // the priority of the bug will be updated to match this priority.
+  // - the   is activate on the rule (see `metrics`), and
+  // -   Analysis is controlling the priority of the  
+  //   (the "Update   priority" switch on the rule is enabled),
+  // the priority of the   will be updated to match this priority.
   //
   // Where are there multiple policies active on the same rule,
   // the highest priority (of all active policies) will be used.
@@ -191,21 +191,21 @@ message BugManagementPolicy {
   // P2 to Pri-2, etc.) until monorail is turned down.
   BuganizerPriority priority = 4;
 
-  // The set of metrics which will control activation of the bug-filing policy.
-  // If a policy activates on a suggested cluster, a new bug will be filed.
-  // If a policy activates on an existing rule cluster, the bug will be
+  // The   of metrics which will   activation of the  -filing  .
+  // If a   activates on a suggested cluster, a new   will be filed.
+  // If a   activates on an existing rule cluster, the   will be
   // updated.
   //
-  // The policy will activate if the activation threshold is met on *ANY*
-  // metric, and will de-activate only if the deactivation threshold is met
+  // The   will activate if the activation threshold is met on *ANY*
+  // metric, and will de-activate only if the   threshold is met
   // on *ALL* metrics.
   //
   // Activation on suggested clusters will be based on the metric values after
-  // excluding failures for which a bug has already been filed. This is to
-  // avoid duplicate bug filing.
-  repeated Metric metrics = 5;
+  // excluding failures for which a   has already been filed. This is to
+  // avoid     filing.
+    Metric metrics = 5;
 
-  // A metric used to control activation of a bug-filing policy.
+  // A metric used to   activation of a  -filing  .
   message Metric {
     // The identifier of the metric.
     //
@@ -213,28 +213,28 @@ message BugManagementPolicy {
     // https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/analysis/metrics/metrics.go
     string metric_id = 1;
 
-    // The level at which the policy activates. Activation occurs if the
+    // The level at which the   activates. Activation occurs if the
     // cluster impact meets or exceeds this threshold.
     // MUST imply deactivation_threshold.
     MetricThreshold activation_threshold = 2;
 
-    // The minimum metric level at which the policy remains active.
+    // The minimum metric level at which the   remains active.
     // Deactivation occcurs if the cluster impact is below the de-activation
-    // threshold. Deactivation_threshold should be set significantly lower
+    // threshold. Deactivation_threshold should be   significantly lower
     // than activation_threshold to prevent policies repeatedly activating
     // and deactivating due to noise in the data, e.g. less tests executed
     // on weekends.
     MetricThreshold deactivation_threshold = 3;
   }
 
-  // Expanatory text of the problem the policy identified, shown on the
+  // Expanatory text of the problem the   identified, shown on the
   // user interface when the user requests more information. Required.
   Explanation explanation = 6;
 
   // Content displayed on the user interface, to explain the problem and
   // guide a developer to fix it.
   message Explanation {
-    // A longer human-readable description of the problem this policy
+    // A longer human-readable description of the problem this  
     // has identified, in HTML.
     //
     // For example, "Test variant(s) in this cluster are being exonerated
@@ -242,7 +242,7 @@ message BugManagementPolicy {
     // means they are no longer effective at preventing the breakage of
     // the functionality the test(s) cover.".
     //
-    // MUST be sanitised by UI before rendering. Sanitisation is only
+    // MUST be sanitised by   before rendering. Sanitisation is only
     // required to support simple uses of the following tags: ul, li, a.
     string problem_html = 1;
 
@@ -254,38 +254,38 @@ message BugManagementPolicy {
     // <li><a href="http://goto.google.com/demote-from-cq">Demote</a> the test from CQ</li>
     // </ul>"
     //
-    // MUST be sanitised by UI before rendering. Sanitisation is only
+    // MUST be sanitised by   before rendering. Sanitisation is only
     // required to support simple uses of the following tags: ul, li, a.
     string action_html = 2;
   }
 
-  // Settings which affect the contents of a bug for a policy has activated.
+  // Settings which affect the contents of a   for a   has activated.
   BugTemplate bug_template = 7;
 
-  // Settings which affect the contents of a bug for a policy has activated.
+  // Settings which affect the contents of a   for a   has activated.
   message BugTemplate {
-    // Text to be included in the bug comment advising of the activation of the
-    // the policy. Leave blank to post no comment.
+    // Text to be included in the   comment advising of the activation of the
+    // the  . Leave blank to post no comment.
     //
     // The text here will be interpreted as a template by the golang
     // template/text library (https://pkg.go.dev/text/template). The following
     // fields are available:
     // - RuleURL (string): The URL of the rule page.
-    // - BugID (BugID): The system-specific bug identifier. This type
+    // - BugID (BugID): The system-specific   identifier. This type
     //   exposes the following methods with no arguments:
-    //   - IsBuganizer returns (bool) indicating if the bug is a buganizer bug.
-    //   - IsMonorail returns (bool) indicating if the bug is a monorail bug.
+    //   - IsBuganizer returns (bool) indicating if the   is a buganizer  .
+    //   - IsMonorail returns (bool) indicating if the   is a monorail  .
     //   - MonorailProject returns (string, error) indicating the monorail
-    //     project, if the bug is a monorail bug, and errors otherwise.
+    //     project, if the   is a monorail  , and errors otherwise.
     //   - MonorailBugID returns (string, error) indicating the monorail
-    //     bug ID, if the bug is a monorail bug, and errors otherwise.
+    //       ID, if the   is a monorail  , and errors otherwise.
     //   - BuganizerBugID returns (string, error) indicating the buganizer
-    //     bug ID, if the bug is a buganizer bug, and errors otherwise.
+    //       ID, if the   is a buganizer  , and errors otherwise.
     //
     // Model usage of BugID in a template:
     // ```
-    // {{if .BugID.IsBuganizer}}Buganizer bug: {{.BugID.BuganizerBugID}}{{end}}
-    // {{if .BugID.IsMonorail}}Monorail bug: {{.BugID.MonorailProject}}/{{.BugID.MonorailBugID}}{{end}}
+    // {{if .BugID.IsBuganizer}}Buganizer  : {{.BugID.BuganizerBugID}}{{end}}
+    // {{if .BugID.IsMonorail}}Monorail  : {{.BugID.MonorailProject}}/{{.BugID.MonorailBugID}}{{end}}
     // ```
     //
     // As for functions, only the standard global functions are available, see:
@@ -303,16 +303,16 @@ message BugManagementPolicy {
     // Policy configuration that is specific to Google issue tracker (Buganizer).
     message Buganizer {
       // The numeric ID of the buganizer hotlist to add the issue to. Optional.
-      // The bug is added to the hostlist when the policy transitions to
-      // activated. The issue is not removed from the hotlist if the policy is
-      // deactivated, to avoid excessive bug updates.
-      repeated int64 hotlists = 1;
+      // The   is added to the hostlist when the   transitions to
+      // activated. The issue is not removed from the hotlist if the   is
+      // deactivated, to avoid excessive   updates.
+        int64 hotlists = 1;
     }
 
     // Policy configuration that is specific to monorail issue tracker.
     message Monorail {
-      // The labels to apply to the bug.
-      repeated string labels = 1;
+      // The labels to apply to the  .
+        string labels = 1;
     }
   }
 }
@@ -355,8 +355,8 @@ message ImpactMetricThreshold {
 
 // MetricThreshold specifies thresholds for a particular metric.
 // The threshold is considered satisfied if any of the individual metric
-// thresholds is met or exceeded (i.e. if multiple thresholds are set, they
-// are combined using an OR-semantic). If no threshold is set, the threshold
+// thresholds is met or exceeded (i.e. if multiple thresholds are  , they
+// are combined using an OR-semantic). If no threshold is  , the threshold
 // as a whole is unsatisfiable.
 message MetricThreshold {
   // The threshold for one day.
@@ -369,56 +369,56 @@ message MetricThreshold {
   optional int64 seven_day = 3;
 }
 
-// MonorailProject describes the configuration to use when filing bugs
+// MonorailProject describes the configuration to use when filing  
 // into a given monorail project.
 message MonorailProject {
   // The monorail project being described.
   // E.g. "chromium".
   string project = 1;
 
-  // The field values to use when creating new bugs.
+  // The field values to use when creating new  .
   // For example, on chromium issue tracker, there is a manadatory
-  // issue type field (field 10), which must be set to "Bug".
-  repeated MonorailFieldValue default_field_values = 2;
+  // issue type field (field 10), which must be   to "Bug".
+    MonorailFieldValue default_field_values = 2;
 
   // The ID of the issue's priority field. You can find this by visiting
   // https://monorail-prod.appspot.com/p/<project>/adminLabels, scrolling
-  // down to Custom fields and finding the ID of the field you wish to set.
+  // down to Custom fields and finding the ID of the field you wish to  .
   //
   // This field must support the values: "Pri-0", "Pri-1", "Pri-2", "Pri-3".
   int64 priority_field_id = 3;
 
   // Deprecated. No longer has any effect. Retained for textproto
   // compatibility only. Use bug_management.policies instead.
-  repeated MonorailPriority priorities = 4;
+    MonorailPriority priorities = 4;
 
   // Deprecated. No longer has any effect. Retained for textproto
   // compatibility only.
   int64 priority_hysteresis_percent = 5;
 
-  // The prefix that should appear when displaying bugs from the
-  // given bug tracking system. E.g. "crbug.com" or "fxbug.dev".
-  // If no prefix is specified, only the bug number will appear.
+  // The prefix that should appear when displaying   from the
+  // given   tracking system. E.g. "crbug.com" or "fxbug.dev".
+  // If no prefix is specified, only the   number will appear.
   // Otherwise, the supplifed prefix will appear, followed by a
-  // forward slash ("/"), followed by the bug number.
+  // forward slash ("/"), followed by the   number.
   // Valid prefixes match `^[a-z0-9\-.]{0,64}$`.
   string display_prefix = 6;
 
   // The preferred hostname to use in links to monorail. For example,
-  // "bugs.chromium.org" or "bugs.fuchsia.dev".
+  // " .chromium.org" or " .fuchsia.dev".
   string monorail_hostname = 7;
 
   // Whether the Restrict-View-Google tag should be omitted on new
-  // auto-filed bugs. This makes those bugs publically visible.
+  // auto-filed  . This makes those   publically visible.
   // If unset, defaults to filing with Restrict-View-Google.
   bool file_without_restrict_view_google = 8;
 }
 
 // MonorailFieldValue describes a monorail field/value pair.
 message MonorailFieldValue {
-  // The ID of the field to set. You can find this by visiting
+  // The ID of the field to  . You can find this by visiting
   // https://monorail-prod.appspot.com/p/<project>/adminLabels, scrolling
-  // down to Custom fields and finding the ID of the field you wish to set.
+  // down to Custom fields and finding the ID of the field you wish to  .
   int64 field_id = 1;
 
   // The field value. Values are encoded according to the field type:
@@ -447,7 +447,7 @@ message MonorailFieldValue {
 message MonorailPriority {
   string priority = 1;
   ImpactThreshold threshold = 2;
-  repeated ImpactMetricThreshold thresholds = 3;
+    ImpactMetricThreshold thresholds = 3;
 }
 
 // Configurations per realm.
@@ -476,7 +476,7 @@ message Clustering {
   //   pattern: "^(?P<testname>.*)$"
   //   like_template: "${testname}"
   // }
-  repeated TestNameClusteringRule test_name_rules = 1;
+    TestNameClusteringRule test_name_rules = 1;
 
   // Regular expressions used to mask out part of a failure reason
   // prior to clustering.
@@ -489,7 +489,7 @@ message Clustering {
   //    one by one to identify parts of the failure reason to mask
   //    out (replace by a SQL LIKE wildcard match).
   // 3. The clustering key is used in the failure association rule
-  //    of a newly field bug, or hashed to generate the clustering
+  //    of a newly field  , or hashed to generate the clustering
   //    key.
   //
   // For regular expression run against the failure reason,
@@ -508,13 +508,13 @@ message Clustering {
   //
   // Masking expressions are applied in the order that they appear
   // in the list.
-  repeated string reason_mask_patterns = 2;
+    string reason_mask_patterns = 2;
 }
 
 // A rule used to cluster a test result by test name.
 message TestNameClusteringRule {
   // A human-readable name for the rule. This should be unique for each rule.
-  // This may be used by LUCI Analysis to explain why it chose to cluster the
+  // This may be used by   Analysis to explain why it chose to cluster the
   // test name in this way.
   string name = 1;
 
@@ -547,7 +547,7 @@ message TestNameClusteringRule {
   //
   // This like expression has two purposes:
   // (1) If the test name cluster is large enough to justify the
-  //     creation of a bug cluster, the like expression is used to
+  //     creation of a   cluster, the like expression is used to
   //     generate a failure association rule of the following form:
   //        test LIKE "<evaluated like_template>"
   // (2) A hash of the expression is used as the clustering key for the
@@ -590,7 +590,7 @@ message TestNameClusteringRule {
   //   to understand value-parameterised google tests.
   //
   // It is known that not all clusters can be precisely matched by
-  // a LIKE expression. Nonetheless, LUCI Analysis prefers LIKE expressions
+  // a LIKE expression. Nonetheless,   Analysis prefers LIKE expressions
   // as they are easier to comprehend and modify by users, and in
   // most cases, the added precision is not required.
   //
@@ -599,22 +599,22 @@ message TestNameClusteringRule {
   // MUST match all test names matched by your regex pattern, and MAY
   // capture additional test names (though this is preferably minimised,
   // to reduce differences between the suggested clusters and eventual
-  // bug clusters).
+  //   clusters).
   //
-  // LUCI Analysis will automatically escape any '%' '_' and '\' in parts of
+  //   Analysis will automatically escape any '%' '_' and '\' in parts of
   // the matched test name before substitution to ensure captured parts
   // of the test name are matched literally and not interpreted.
   string like_template = 3;
 }
 
-// An enum that represents the bug filing system that the project uses.
+// An enum that represents the   filing system that the project uses.
 enum BugSystem {
-  // An unspecified bug system, Do not use, this will
-  // break LUCI Analysis bug filing functionality.
+  // An unspecified   system, Do not use, this will
+  // break   Analysis   filing functionality.
   BUG_SYSTEM_UNSPECIFIED = 0;
-  // Use Monorail to file bugs.
+  // Use Monorail to file  .
   MONORAIL = 1;
-  // Use Buganizer to file bugs.
+  // Use Buganizer to file  .
   BUGANIZER = 2;
 }
 
@@ -633,12 +633,12 @@ enum BuganizerPriority {
 
 // Defines the required details for a Buganizer component.
 message BuganizerComponent {
-  // The id of the component that we will use to file bugs in.
+  // The id of the component that we will use to file   in.
   int64 id = 1;
 }
 
 // The Buganizer configuration, this should only be
-// used when the bug tracking system ins Buganizer.
+// used when the   tracking system ins Buganizer.
 message BuganizerProject {
   // The default Buganizer component.
   // This component will be used if we failed to find
@@ -654,16 +654,16 @@ message BuganizerProject {
   message PriorityMapping {
     BuganizerPriority priority = 1;
     ImpactThreshold threshold = 2;
-    repeated ImpactMetricThreshold thresholds = 3;
+      ImpactMetricThreshold thresholds = 3;
   }
 
   // Deprecated. No longer has any effect. Retained for textproto
   // compatibility only. Use bug_management.policies instead.
-  repeated PriorityMapping priority_mappings = 3;
+    PriorityMapping priority_mappings = 3;
 
   // Whether the LIMIT_VIEW_TRUSTED access level should be omitted
-  // on new auto-filed bugs and LIMIT_NONE access level should be set.
-  // This makes those bugs visible to all those who can see bugs
+  // on new auto-filed   and LIMIT_NONE access level should be  .
+  // This makes those   visible to all those who can see  
   // in a given component.
   bool file_without_limit_view_trusted = 4;
 }
@@ -687,7 +687,7 @@ message TestStabilityCriteria {
   // test's history.
   //
   // The criteria obtains from the last 14 days' of filtered test data
-  // a set of (up to) 20 test runs centered on the queried commit
+  // a   of (up to) 20 test runs centered on the queried commit
   // position (10 prior and 10 after) and applies criteria
   // to this in various ways.
   // The 20 test runs are sorted by commit position and then time.
@@ -756,7 +756,7 @@ message TestStabilityCriteria {
   // - flake_threshold
   // - flake_rate_threshold
   // - flake_threshold_1wd
-  // To ignore criteria, set the threshold to zero.
+  // To ignore criteria,   the threshold to zero.
   message FlakeRateCriteria {
     // Standard analysis window.
 
