@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c325d11c_f91eedbd",
+        "filename": "swarming/server/rbe/internals.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-16T22:18:36Z",
+      "side": 0,
+      "message": "Now that we do slice expiration at go side, I don\u0027t see the point of using the Internals service.",
+      "revId": "06be23af5e81fc5509d81646681aa7aec3bc5b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
