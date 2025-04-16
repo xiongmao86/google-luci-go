@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ae21eb7_5c5265b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-04-16T23:28:40Z",
+      "side": 1,
+      "message": "deprecate",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "72cbec223b7f95c6c6ac379dfd1fffe1d468079c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "867e7c8a_8ff59417",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-04-16T23:28:40Z",
+      "side": 1,
+      "message": "please keep line length \u003d\u003c 72",
+      "range": {
+        "startLine": 9,
+        "startChar": 52,
+        "endLine": 9,
+        "endChar": 110
+      },
+      "revId": "72cbec223b7f95c6c6ac379dfd1fffe1d468079c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "056e4e68_50f3dfc8",
+        "filename": "led/job/jobcreate/create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-04-16T23:28:40Z",
+      "side": 1,
+      "message": "nit; how about \"no longer supports\", as it\u0027s tiny-bit shorter",
+      "range": {
+        "startLine": 91,
+        "startChar": 42,
+        "endLine": 91,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1200e7a7_4655ff63",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "led/job/jobcreate/create.go",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, errors.New(`\"led get-swarm\" no longer supports Buildbucket builds. Use \"led get-builder\" or \"led get-build\" instead.`)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "72cbec223b7f95c6c6ac379dfd1fffe1d468079c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
