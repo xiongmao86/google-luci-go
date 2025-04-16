@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf947eb_006eb04d",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/use_rri_filters.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-04-16T16:13:21Z",
+      "side": 1,
+      "message": "I don\u0027t think this comment is correct `{}` is not the same as `{key: undefined}`, also if I am the consumer of this function and I see that the return type is `Required` I expect all the fields to be defined.",
+      "revId": "fd88b7cbb1a5189ab7b86e4b586514a0b2c09939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

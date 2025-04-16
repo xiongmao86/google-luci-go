@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "482cb896_485e5d05",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/date_filter.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-04-16T16:13:21Z",
+      "side": 1,
+      "message": "Could you upload a demo or a screenshot?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "revId": "f85912d3a3e94aa6b65137989507b62eb4d405e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
