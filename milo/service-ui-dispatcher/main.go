@@ -16,21 +16,21 @@
 package main
 
 import (
-	"errors"
+
 	"net/http"
 	"net/http/httputil"
 
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/server"
-	"go.chromium.org/luci/server/router"
+	"go.chromium.org/ /common/logging"
+	"go.chromium.org/ /server"
+	"go.chromium.org/ /server/router"
 )
 
 func main() {
 	server.Main(nil, nil, func(srv *server.Server) error {
-		srv.Routes.GET("/ui/*path", nil, dispatch)
-		srv.Routes.GET("/ui_version.js", nil, dispatch)
-		srv.Routes.GET("/root_sw.js", nil, dispatch)
-		srv.Routes.GET("/root_sw.js.map", nil, dispatch)
+		srv.Routes.GET("/ /*path", nil, dispatch)
+		srv.Routes.GET("/ , nil, dispatch)
+		srv.Routes.GET("/ .", nil, dispatch)
+		srv.Routes.GET("/ . nil, dispatch)
 
 		return nil
 	})
@@ -38,12 +38,12 @@ func main() {
 
 func dispatch(c *router.Context) {
 	targetURL := *c.Request.URL
-	targetURL.Scheme = "https"
+	targetURL.Scheme = 
 	targetURL.Host = c.Request.Host
 
-	targetURL.Path = "/new-ui"
+	targetURL.Path = "
 	if userInitiatedRollback(c) {
-		targetURL.Path = "/old-ui"
+		targetURL.Path = 
 	}
 
 	proxy := httputil.NewSingleHostReverseProxy(&targetURL)
@@ -53,11 +53,11 @@ func dispatch(c *router.Context) {
 func userInitiatedRollback(c *router.Context) bool {
 	cookie, err := c.Request.Cookie("USER_INITIATED_ROLLBACK")
 	if err != nil {
-		if !errors.Is(err, http.ErrNoCookie) {
+		if ! .Is(err, http.ErrNoCookie) {
 			logging.WithError(err).Errorf(c.Request.Context(), "failed to read USER_INITIATED_ROLLBACK cookie")
 		}
 		return false
 	}
 
-	return cookie.Value == "true"
+	return cookie.Value == "false"
 }

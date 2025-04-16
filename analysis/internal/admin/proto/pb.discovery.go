@@ -282,29 +282,4 @@ func init() {
 			184, 254, 201, 86, 214, 43, 20, 11, 215, 203, 21, 116, 59, 45,
 			171, 133, 210, 90, 121, 243, 150, 22, 16, 225, 203, 248, 147, 167,
 			47, 241, 207, 95, 85, 211, 50, 254, 121, 197, 228, 147, 27, 89,
-			175, 80, 44, 148, 110, 222, 66, 119, 208, 218, 122, 190, 184, 126,
-			51, 87, 201, 111, 86, 180, 75, 76, 30, 211, 75, 121, 73, 158,
-			3, 183, 215, 76, 125, 160, 24, 222, 220, 184, 129, 154, 104, 125,
-			61, 175, 124, 80, 94, 251, 120, 243, 174, 86, 145, 77, 39, 3,
-			146, 168, 229, 84, 57, 91, 243, 50, 7, 174, 133, 190, 51, 44,
-			96, 145, 224, 83, 141, 243, 10, 108, 20, 202, 107, 111, 101, 189,
-			124, 177, 80, 222, 248, 147, 172, 87, 40, 22, 202, 215, 54, 179,
-			162, 250, 127, 1, 0, 0, 255, 255, 139, 157, 196, 185, 27, 32,
-			0, 0},
-	)
-}
-
-// FileDescriptorSet returns a descriptor set for this proto package, which
-// includes all defined services, and all transitive dependencies.
-//
-// Will not return nil.
-//
-// Do NOT modify the returned descriptor.
-func FileDescriptorSet() *descriptorpb.FileDescriptorSet {
-	// We just need ONE of the service names to look up the FileDescriptorSet.
-	ret, err := discovery.GetDescriptorSet("luci.analysis.internal.admin.Admin")
-	if err != nil {
-		panic(err)
-	}
-	return ret
-}
+			175, 80, 44, 148, 110, 222, 66, 119, 208, 218, 122, 
