@@ -71,13 +71,13 @@ func describeBootstrapBundle(t testing.TB, hasBadPkgFile bool) http.HandlerFunc 
 	// no t.Helper or LineContext because it just ends up indicating a function
 	// deep inside of the http stack.
 	return func(w http.ResponseWriter, r *http.Request) {
-		assert.Loosely(t, r.URL.Path, should.Equal("/prpc/cipd.Repository/DescribeBootstrapBundle"))
+		assert.That(t, r.URL.Path, should.Equal("/prpc/cipd.Repository/DescribeBootstrapBundle"))
 		numCipdCalls++
 		reqBody, err := io.ReadAll(r.Body)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		req := &cipdpb.DescribeBootstrapBundleRequest{}
 		err = proto.Unmarshal(reqBody, req)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		variants := []string{
 			"linux-amd64",
 			"mac-amd64",
@@ -115,29 +115,29 @@ func describeBootstrapBundle(t testing.TB, hasBadPkgFile bool) http.HandlerFunc 
 		w.Header().Set(prpc.HeaderGRPCCode, strconv.Itoa(int(code)))
 		w.WriteHeader(status)
 		_, err = w.Write(buf)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	}
 }
 
 func helpTestCipdCall(t testing.TB, ctx context.Context, infra *pb.BuildInfra, expectedNumCalls int) {
 	t.Helper()
 	m, err := extractCipdDetails(ctx, "project", infra)
-	assert.Loosely(t, err, should.BeNil, truth.LineContext())
+	assert.NoErr(t, err, truth.LineContext())
 	detail, ok := m["infra/tools/luci/bbagent/linux-amd64"]
-	assert.Loosely(t, ok, should.BeTrue, truth.LineContext())
-	assert.Loosely(t, detail, should.Match(&pb.RunTaskRequest_AgentExecutable_AgentSource{
+	assert.That(t, ok, should.BeTrue, truth.LineContext())
+	assert.That(t, detail, should.Match(&pb.RunTaskRequest_AgentExecutable_AgentSource{
 		Sha256:    "this_is_a_sha_256_I_swear",
 		SizeBytes: 100,
 		Url:       "https://chrome-infra-packages.appspot.com/bootstrap/infra/tools/luci/bbagent/linux-amd64/+/latest",
 	}), truth.LineContext())
 	detail, ok = m["infra/tools/luci/bbagent/mac-amd64"]
-	assert.Loosely(t, ok, should.BeTrue, truth.LineContext())
-	assert.Loosely(t, detail, should.Match(&pb.RunTaskRequest_AgentExecutable_AgentSource{
+	assert.That(t, ok, should.BeTrue, truth.LineContext())
+	assert.That(t, detail, should.Match(&pb.RunTaskRequest_AgentExecutable_AgentSource{
 		Sha256:    "this_is_a_sha_256_I_swear",
 		SizeBytes: 100,
 		Url:       "https://chrome-infra-packages.appspot.com/bootstrap/infra/tools/luci/bbagent/mac-amd64/+/latest",
 	}), truth.LineContext())
-	assert.Loosely(t, numCipdCalls, should.Equal(expectedNumCalls), truth.LineContext())
+	assert.That(t, numCipdCalls, should.Equal(expectedNumCalls), truth.LineContext())
 }
 
 func TestCipdClient(t *testing.T) {
@@ -372,8 +372,8 @@ func TestCreateBackendTask(t *testing.T) {
 				},
 			}
 			req, err := computeBackendNewTaskReq(ctx, build, infra, "request_id", settingsCfg)
-			assert.Loosely(c, err, should.BeNil)
-			assert.Loosely(c, req.BackendConfig, should.Match(&structpb.Struct{
+			assert.NoErr(c, err)
+			assert.That(c, req.BackendConfig, should.Match(&structpb.Struct{
 				Fields: map[string]*structpb.Value{
 					"priority": {
 						Kind: &structpb.Value_NumberValue{NumberValue: 32},
@@ -397,9 +397,9 @@ func TestCreateBackendTask(t *testing.T) {
 					"task_name": {Kind: &structpb.Value_StringValue{StringValue: "bb-1-project/bucket"}},
 				},
 			}))
-			assert.Loosely(c, req.BuildbucketHost, should.Equal("some unique host name"))
-			assert.Loosely(c, req.BuildId, should.Equal("1"))
-			assert.Loosely(c, req.Caches, should.Match([]*pb.CacheEntry{
+			assert.That(c, req.BuildbucketHost, should.Equal("some unique host name"))
+			assert.That(c, req.BuildId, should.Equal("1"))
+			assert.That(c, req.Caches, should.Match([]*pb.CacheEntry{
 				{
 					Name: "cache_name",
 					Path: "cache_value",
@@ -413,36 +413,36 @@ func TestCreateBackendTask(t *testing.T) {
 					Path: "cipd_cache",
 				},
 			}))
-			assert.Loosely(c, req.ExecutionTimeout, should.Match(&durationpb.Duration{Seconds: 500}))
-			assert.Loosely(c, req.GracePeriod, should.Match(&durationpb.Duration{Seconds: 230}))
-			assert.Loosely(c, req.Agent.Source["infra/tools/luci/bbagent/linux-amd64"], should.Match(&pb.RunTaskRequest_AgentExecutable_AgentSource{
+			assert.That(c, req.ExecutionTimeout, should.Match(&durationpb.Duration{Seconds: 500}))
+			assert.That(c, req.GracePeriod, should.Match(&durationpb.Duration{Seconds: 230}))
+			assert.That(c, req.Agent.Source["infra/tools/luci/bbagent/linux-amd64"], should.Match(&pb.RunTaskRequest_AgentExecutable_AgentSource{
 				Sha256:    "this_is_a_sha_256_I_swear",
 				SizeBytes: 100,
 				Url:       "https://chrome-infra-packages.appspot.com/bootstrap/infra/tools/luci/bbagent/linux-amd64/+/latest",
 			}))
-			assert.Loosely(c, req.Agent.Source["infra/tools/luci/bbagent/mac-amd64"], should.Match(&pb.RunTaskRequest_AgentExecutable_AgentSource{
+			assert.That(c, req.Agent.Source["infra/tools/luci/bbagent/mac-amd64"], should.Match(&pb.RunTaskRequest_AgentExecutable_AgentSource{
 				Sha256:    "this_is_a_sha_256_I_swear",
 				SizeBytes: 100,
 				Url:       "https://chrome-infra-packages.appspot.com/bootstrap/infra/tools/luci/bbagent/mac-amd64/+/latest",
 			}))
-			assert.Loosely(c, req.AgentArgs, should.Match([]string{
+			assert.That(c, req.AgentArgs, should.Match([]string{
 				"-build-id", "1",
 				"-host", "some unique host name",
 				"-cache-base", "cache",
 				"-context-file", "${BUILDBUCKET_AGENT_CONTEXT_FILE}",
 			}))
-			assert.Loosely(c, req.Dimensions, should.Match([]*pb.RequestedDimension{
+			assert.That(c, req.Dimensions, should.Match([]*pb.RequestedDimension{
 				{
 					Key:   "dim_key_1",
 					Value: "dim_val_1",
 				},
 			}))
-			assert.Loosely(c, req.StartDeadline.Seconds, should.Equal(1677511893))
-			assert.Loosely(c, req.Experiments, should.Match([]string{
+			assert.That(c, req.StartDeadline.Seconds, should.Equal(int64(1677511893)))
+			assert.That(c, req.Experiments, should.Match([]string{
 				"cow_eggs_experiment",
 				"are_cow_eggs_real_experiment",
 			}))
-			assert.Loosely(c, req.PubsubTopic, should.Equal("projects/app-id/topics/chromium-swarm-dev-backend"))
+			assert.That(c, req.PubsubTopic, should.Equal("projects/app-id/topics/chromium-swarm-dev-backend"))
 		})
 	})
 
@@ -499,7 +499,7 @@ func TestCreateBackendTask(t *testing.T) {
 		})
 		settingsCfg := &pb.SettingsCfg{Backends: backendSetting}
 		err := config.SetTestSettingsCfg(ctx, settingsCfg)
-		assert.Loosely(c, err, should.BeNil)
+		assert.NoErr(c, err)
 		server := httptest.NewServer(describeBootstrapBundle(c, false))
 		defer server.Close()
 		client := &prpc.Client{
@@ -591,7 +591,7 @@ func TestCreateBackendTask(t *testing.T) {
 			},
 		}
 		bs := &model.BuildStatus{Build: datastore.KeyForObj(ctx, build)}
-		assert.Loosely(c, datastore.Put(ctx, build, infra, bs), should.BeNil)
+		assert.NoErr(c, datastore.Put(ctx, build, infra, bs))
 
 		c.Run("ok", func(c *ftt.Test) {
 			mockTaskCreator.EXPECT().RunTask(gomock.Any(), gomock.Any()).Return(&pb.RunTaskResponse{
@@ -604,24 +604,24 @@ func TestCreateBackendTask(t *testing.T) {
 			now = now.Add(9 * time.Minute)
 			ctx, _ = testclock.UseTime(ctx, now)
 			err = CreateBackendTask(ctx, 1, "request_id", timestamppb.New(now))
-			assert.Loosely(c, err, should.BeNil)
+			assert.NoErr(c, err)
 			eb := &model.Build{ID: build.ID}
 			expectedBuildInfra := &model.BuildInfra{Build: key}
-			assert.Loosely(c, datastore.Get(ctx, eb, expectedBuildInfra), should.BeNil)
+			assert.NoErr(c, datastore.Get(ctx, eb, expectedBuildInfra))
 			updateTime := eb.Proto.UpdateTime.AsTime()
-			assert.Loosely(c, updateTime, should.Match(now))
-			assert.Loosely(c, eb.BackendTarget, should.Equal("swarming://chromium-swarm"))
-			assert.Loosely(c, eb.BackendSyncInterval, should.Equal(time.Duration(300)*time.Second))
+			assert.That(c, updateTime, should.Match(now))
+			assert.That(c, eb.BackendTarget, should.Equal("swarming://chromium-swarm"))
+			assert.That(c, eb.BackendSyncInterval, should.Equal(time.Duration(300)*time.Second))
 			parts := strings.Split(eb.NextBackendSyncTime, "--")
-			assert.Loosely(c, parts, should.HaveLength(4))
-			assert.Loosely(c, parts[0], should.Equal(eb.BackendTarget))
-			assert.Loosely(c, parts[1], should.Equal("project"))
+			assert.That(c, len(parts), should.Equal(4))
+			assert.That(c, parts[0], should.Equal(eb.BackendTarget))
+			assert.That(c, parts[1], should.Equal("project"))
 			shardID, err := strconv.Atoi(parts[2])
-			assert.Loosely(c, err, should.BeNil)
-			assert.Loosely(c, shardID >= 0, should.BeTrue)
-			assert.Loosely(c, shardID < 5, should.BeTrue)
-			assert.Loosely(c, parts[3], should.Equal(fmt.Sprint(updateTime.Round(time.Minute).Add(eb.BackendSyncInterval).Unix())))
-			assert.Loosely(c, expectedBuildInfra.Proto.Backend.Task, should.Match(&pb.Task{
+			assert.NoErr(c, err)
+			assert.That(c, shardID >= 0, should.BeTrue)
+			assert.That(c, shardID < 5, should.BeTrue)
+			assert.That(c, parts[3], should.Equal(fmt.Sprint(updateTime.Round(time.Minute).Add(eb.BackendSyncInterval).Unix())))
+			assert.That(c, expectedBuildInfra.Proto.Backend.Task, should.Match(&pb.Task{
 				Id: &pb.TaskID{
 					Id:     "abc123",
 					Target: "swarming://chromium-swarm",
@@ -629,7 +629,7 @@ func TestCreateBackendTask(t *testing.T) {
 				Link:     "this_is_a_url_link",
 				UpdateId: 1,
 			}))
-			assert.Loosely(c, sch.Tasks(), should.BeEmpty)
+			assert.That(c, len(sch.Tasks()), should.Equal(0))
 		})
 
 		c.Run("fail", func(c *ftt.Test) {
@@ -638,23 +638,23 @@ func TestCreateBackendTask(t *testing.T) {
 				ID:     "builder",
 				Parent: model.BucketKey(ctx, "project", "bucket"),
 			}
-			assert.Loosely(c, datastore.Put(ctx, bldr), should.BeNil)
+			assert.NoErr(c, datastore.Put(ctx, bldr))
 			err = CreateBackendTask(ctx, 1, "request_id", nil)
 			expectedBuild := &model.Build{ID: 1}
-			assert.Loosely(c, datastore.Get(ctx, expectedBuild), should.BeNil)
-			assert.Loosely(c, err, should.ErrLike("failed to create a backend task"))
-			assert.Loosely(c, expectedBuild.Proto.Status, should.Equal(pb.Status_INFRA_FAILURE))
-			assert.Loosely(c, expectedBuild.Proto.SummaryMarkdown, should.ContainSubstring("Backend task creation failure."))
+			assert.NoErr(c, datastore.Get(ctx, expectedBuild))
+			assert.That(c, err, should.ErrLike("failed to create a backend task"))
+			assert.That(c, expectedBuild.Proto.Status, should.Equal(pb.Status_INFRA_FAILURE))
+			assert.That(c, expectedBuild.Proto.SummaryMarkdown, should.ContainSubstring("Backend task creation failure:rpc error: code = InvalidArgument desc = bad request"))
 		})
 
 		c.Run("bail out if the build has a task associated", func(c *ftt.Test) {
 			infra.Proto.Backend.Task.Id.Id = "task"
-			assert.Loosely(c, datastore.Put(ctx, infra), should.BeNil)
+			assert.NoErr(c, datastore.Put(ctx, infra))
 			err = CreateBackendTask(ctx, 1, "request_id", nil)
-			assert.Loosely(c, err, should.BeNil)
+			assert.NoErr(c, err)
 			expectedBuildInfra := &model.BuildInfra{Build: key}
-			assert.Loosely(c, datastore.Get(ctx, expectedBuildInfra), should.BeNil)
-			assert.Loosely(c, expectedBuildInfra.Proto.Backend.Task.Id.Id, should.Equal("task"))
+			assert.NoErr(c, datastore.Get(ctx, expectedBuildInfra))
+			assert.That(c, expectedBuildInfra.Proto.Backend.Task.Id.Id, should.Equal("task"))
 			assert.Loosely(c, logs, convey.Adapt(memlogger.ShouldHaveLog)(
 				logging.Info, "build 1 has associated with task"))
 		})
@@ -664,15 +664,15 @@ func TestCreateBackendTask(t *testing.T) {
 				ID:     "builder",
 				Parent: model.BucketKey(ctx, "project", "bucket"),
 			}
-			assert.Loosely(c, datastore.Put(ctx, bldr), should.BeNil)
+			assert.NoErr(c, datastore.Put(ctx, bldr))
 			now = now.Add(9 * time.Minute)
 			ctx, _ = testclock.UseTime(ctx, now)
 			err = CreateBackendTask(ctx, 1, "request_id", nil)
 			expectedBuild := &model.Build{ID: 1}
-			assert.Loosely(c, datastore.Get(ctx, expectedBuild), should.BeNil)
-			assert.Loosely(c, err, should.ErrLike("creating backend task for build 1 with requestID request_id has expired after 8m0s"))
-			assert.Loosely(c, expectedBuild.Proto.Status, should.Equal(pb.Status_INFRA_FAILURE))
-			assert.Loosely(c, expectedBuild.Proto.SummaryMarkdown, should.ContainSubstring("Backend task creation failure."))
+			assert.NoErr(c, datastore.Get(ctx, expectedBuild))
+			assert.That(c, err, should.ErrLike("creating backend task for build 1 with requestID request_id has expired after 8m0s"))
+			assert.That(c, expectedBuild.Proto.Status, should.Equal(pb.Status_INFRA_FAILURE))
+			assert.That(c, expectedBuild.Proto.SummaryMarkdown, should.ContainSubstring("Backend task creation failure."))
 		})
 
 		c.Run("Lite backend", func(c *ftt.Test) {
@@ -690,7 +690,7 @@ func TestCreateBackendTask(t *testing.T) {
 			}
 			build.Proto.SchedulingTimeout = durationpb.New(1 * time.Minute)
 			infra.Proto.Backend.Task.Id.Target = "lite://foo-lite"
-			assert.Loosely(c, datastore.Put(ctx, build, infra, bkt, bldr), should.BeNil)
+			assert.NoErr(c, datastore.Put(ctx, build, infra, bkt, bldr))
 
 			boilerplate := func() {
 				mockTaskCreator.EXPECT().RunTask(gomock.Any(), gomock.Any()).Return(&pb.RunTaskResponse{
@@ -705,13 +705,13 @@ func TestCreateBackendTask(t *testing.T) {
 			c.Run("ok", func(c *ftt.Test) {
 				boilerplate()
 				err = CreateBackendTask(ctx, 1, "request_id", nil)
-				assert.Loosely(c, err, should.BeNil)
+				assert.NoErr(c, err)
 				eb := &model.Build{ID: build.ID}
 				expectedBuildInfra := &model.BuildInfra{Build: datastore.KeyForObj(ctx, build)}
-				assert.Loosely(c, datastore.Get(ctx, eb, expectedBuildInfra), should.BeNil)
+				assert.NoErr(c, datastore.Get(ctx, eb, expectedBuildInfra))
 				updateTime := eb.Proto.UpdateTime.AsTime()
-				assert.Loosely(c, updateTime, should.Match(now))
-				assert.Loosely(c, expectedBuildInfra.Proto.Backend.Task, should.Match(&pb.Task{
+				assert.That(c, updateTime, should.Match(now))
+				assert.That(c, expectedBuildInfra.Proto.Backend.Task, should.Match(&pb.Task{
 					Id: &pb.TaskID{
 						Id:     "abc123",
 						Target: "lite://foo-lite",
@@ -720,66 +720,66 @@ func TestCreateBackendTask(t *testing.T) {
 					UpdateId: 1,
 				}))
 				tasks := sch.Tasks()
-				assert.Loosely(c, tasks, should.HaveLength(1))
-				assert.Loosely(c, tasks[0].Payload.(*taskdefs.CheckBuildLiveness).GetBuildId(), should.Equal(build.ID))
-				assert.Loosely(c, tasks[0].Payload.(*taskdefs.CheckBuildLiveness).GetHeartbeatTimeout(), should.Equal(5))
-				assert.Loosely(c, tasks[0].ETA, should.Match(now.Add(5*time.Second)))
+				assert.That(c, len(tasks), should.Equal(1))
+				assert.That(c, tasks[0].Payload.(*taskdefs.CheckBuildLiveness).GetBuildId(), should.Equal(build.ID))
+				assert.That(c, tasks[0].Payload.(*taskdefs.CheckBuildLiveness).GetHeartbeatTimeout(), should.Equal(uint32(5)))
+				assert.That(c, tasks[0].ETA, should.Match(now.Add(5*time.Second)))
 			})
 
 			c.Run("SchedulingTimeout shorter than heartbeat timeout", func(c *ftt.Test) {
 				boilerplate()
 				bldr.Config.HeartbeatTimeoutSecs = 60
 				build.Proto.SchedulingTimeout = durationpb.New(10 * time.Second)
-				assert.Loosely(c, datastore.Put(ctx, build, bldr), should.BeNil)
+				assert.NoErr(c, datastore.Put(ctx, build, bldr))
 
 				err = CreateBackendTask(ctx, 1, "request_id", nil)
-				assert.Loosely(c, err, should.BeNil)
+				assert.NoErr(c, err)
 				tasks := sch.Tasks()
-				assert.Loosely(c, tasks, should.HaveLength(1))
-				assert.Loosely(c, tasks[0].Payload.(*taskdefs.CheckBuildLiveness).GetBuildId(), should.Equal(build.ID))
-				assert.Loosely(c, tasks[0].Payload.(*taskdefs.CheckBuildLiveness).GetHeartbeatTimeout(), should.Equal(60))
-				assert.Loosely(c, tasks[0].ETA, should.Match(now.Add(10*time.Second)))
+				assert.That(c, len(tasks), should.Equal(1))
+				assert.That(c, tasks[0].Payload.(*taskdefs.CheckBuildLiveness).GetBuildId(), should.Equal(build.ID))
+				assert.That(c, tasks[0].Payload.(*taskdefs.CheckBuildLiveness).GetHeartbeatTimeout(), should.Equal(uint32(60)))
+				assert.That(c, tasks[0].ETA, should.Match(now.Add(10*time.Second)))
 			})
 
 			c.Run("no heartbeat_timeout_secs field set", func(c *ftt.Test) {
 				boilerplate()
 				bldr.Config.HeartbeatTimeoutSecs = 0
 				build.Proto.SchedulingTimeout = durationpb.New(10 * time.Second)
-				assert.Loosely(c, datastore.Put(ctx, build, bldr), should.BeNil)
+				assert.NoErr(c, datastore.Put(ctx, build, bldr))
 
 				err = CreateBackendTask(ctx, 1, "request_id", nil)
-				assert.Loosely(c, err, should.BeNil)
+				assert.NoErr(c, err)
 				tasks := sch.Tasks()
-				assert.Loosely(c, tasks, should.HaveLength(1))
-				assert.Loosely(c, tasks[0].Payload.(*taskdefs.CheckBuildLiveness).GetBuildId(), should.Equal(build.ID))
-				assert.Loosely(c, tasks[0].Payload.(*taskdefs.CheckBuildLiveness).GetHeartbeatTimeout(), should.BeZero)
-				assert.Loosely(c, tasks[0].ETA, should.Match(now.Add(10*time.Second)))
+				assert.That(c, len(tasks), should.Equal(1))
+				assert.That(c, tasks[0].Payload.(*taskdefs.CheckBuildLiveness).GetBuildId(), should.Equal(build.ID))
+				assert.That(c, tasks[0].Payload.(*taskdefs.CheckBuildLiveness).GetHeartbeatTimeout(), should.Equal(uint32(0)))
+				assert.That(c, tasks[0].ETA, should.Match(now.Add(10*time.Second)))
 			})
 
 			c.Run("builder not found", func(c *ftt.Test) {
 				boilerplate()
-				assert.Loosely(c, datastore.Delete(ctx, bldr), should.BeNil)
+				assert.NoErr(c, datastore.Delete(ctx, bldr))
 				err = CreateBackendTask(ctx, 1, "request_id", nil)
-				assert.Loosely(c, err, should.ErrLike("failed to fetch builder project/bucket/builder: datastore: no such entity"))
+				assert.That(c, err, should.ErrLike("failed to fetch builder project/bucket/builder: datastore: no such entity"))
 			})
 
 			c.Run("in dynamic bucket", func(c *ftt.Test) {
 				boilerplate()
-				assert.Loosely(c, datastore.Delete(ctx, bldr, bkt), should.BeNil)
+				assert.NoErr(c, datastore.Delete(ctx, bldr, bkt))
 				bkt.Proto = &pb.Bucket{
 					Name: "bucket",
 					DynamicBuilderTemplate: &pb.Bucket_DynamicBuilderTemplate{
 						Template: &pb.BuilderConfig{},
 					},
 				}
-				assert.Loosely(c, datastore.Put(ctx, bkt), should.BeNil)
+				assert.NoErr(c, datastore.Put(ctx, bkt))
 				err = CreateBackendTask(ctx, 1, "request_id", nil)
-				assert.Loosely(c, err, should.BeNil)
+				assert.NoErr(c, err)
 				tasks := sch.Tasks()
-				assert.Loosely(c, tasks, should.HaveLength(1))
-				assert.Loosely(c, tasks[0].Payload.(*taskdefs.CheckBuildLiveness).GetBuildId(), should.Equal(build.ID))
-				assert.Loosely(c, tasks[0].Payload.(*taskdefs.CheckBuildLiveness).GetHeartbeatTimeout(), should.BeZero)
-				assert.Loosely(c, tasks[0].ETA, should.Match(now.Add(1*time.Minute)))
+				assert.That(c, len(tasks), should.Equal(1))
+				assert.That(c, tasks[0].Payload.(*taskdefs.CheckBuildLiveness).GetBuildId(), should.Equal(build.ID))
+				assert.That(c, tasks[0].Payload.(*taskdefs.CheckBuildLiveness).GetHeartbeatTimeout(), should.Equal(uint32(0)))
+				assert.That(c, tasks[0].ETA, should.Match(now.Add(1*time.Minute)))
 			})
 		})
 	})
