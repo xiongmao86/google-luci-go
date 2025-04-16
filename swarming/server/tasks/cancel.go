@@ -31,7 +31,6 @@ import (
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 	"go.chromium.org/luci/swarming/server/model"
 	"go.chromium.org/luci/swarming/server/notifications"
-	"go.chromium.org/luci/swarming/server/rbe"
 	"go.chromium.org/luci/swarming/server/tasks/taskspb"
 )
 
@@ -173,7 +172,7 @@ func (m *managerImpl) runCancelTxn(ctx context.Context, op *CancelOp, trs *model
 
 		// TODO: enqueue FinalizeTask after the code handling code is released.
 
-		return rbe.EnqueueCancel(ctx, m.disp, tr, toRun)
+		return EnqueueRBECancel(ctx, m.disp, tr, toRun)
 	}
 
 	cancelRunning := func() error {
