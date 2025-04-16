@@ -76,25 +76,26 @@ var ErrBadReservation = errors.New("the reservation cannot be submitted")
 // ReservationServer is responsible for creating and canceling RBE reservations.
 type ReservationServer struct {
 	rbe           remoteworkers.ReservationsClient
-	internals     internalspb.InternalsClient
 	disp          *tq.Dispatcher // initialized in RegisterTQTasks
 	serverProject string
 	serverVersion string
 	cfg           *cfg.Provider
+	// tasksManager is used to change state of tasks.
+	tasksManager tasks.Manager
 
-	// enqueueNew is usually EnqueueNew, but it can be mocked in tests.
+	// enqueueNew is usually tasks.EnqueueRBENew, but it can be mocked in tests.
 	enqueueNew func(context.Context, *tq.Dispatcher, *model.TaskRequest, *model.TaskToRun, *cfg.Config) error
 }
 
 // NewReservationServer creates a new reservation server given an RBE client
 // connection.
-func NewReservationServer(ctx context.Context, cc grpc.ClientConnInterface, internals internalspb.InternalsClient, serverProject, serverVersion string, cfg *cfg.Provider) *ReservationServer {
+func NewReservationServer(ctx context.Context, cc grpc.ClientConnInterface, serverProject, serverVersion string, cfg *cfg.Provider, tasksManager tasks.Manager) *ReservationServer {
 	return &ReservationServer{
 		rbe:           remoteworkers.NewReservationsClient(cc),
-		internals:     internals,
 		serverProject: serverProject,
 		serverVersion: serverVersion,
 		cfg:           cfg,
+		tasksManager:  tasksManager,
 		enqueueNew:    tasks.EnqueueRBENew,
 	}
 }
@@ -277,26 +278,26 @@ func (s *ReservationServer) reservationDenied(ctx context.Context, task *interna
 	// Convert RBE reply to a slice expiration reason. Note that there's
 	// specifically no generic "UNKNOWN" error: all possible RBE errors should
 	// have known reasons.
-	var reasonCode internalspb.ExpireSliceRequest_Reason
+	var reasonCode tasks.ExpireReason
 	switch grpcutil.Code(reason) {
 	case codes.FailedPrecondition:
 		// There are no bots alive matching the task.
-		reasonCode = internalspb.ExpireSliceRequest_NO_RESOURCE
+		reasonCode = tasks.NoResource
 	case codes.ResourceExhausted:
 		// QueuingTimeout is 0 and there are no non-busy bots matching the task.
-		reasonCode = internalspb.ExpireSliceRequest_EXPIRED
+		reasonCode = tasks.Expired
 	case codes.PermissionDenied:
 		// Likely an RBE instance misconfiguration (i.e. should not happen).
-		reasonCode = internalspb.ExpireSliceRequest_PERMISSION_DENIED
+		reasonCode = tasks.PermissionDenied
 	case codes.InvalidArgument:
 		// RBE doesn't like format of dimensions (i.e. should not happen).
-		reasonCode = internalspb.ExpireSliceRequest_INVALID_ARGUMENT
+		reasonCode = tasks.InvalidArgument
 	default:
 		return errors.Reason("unexpected RBE gRPC status code in %s", reason).Err()
 	}
 
 	// Tell Swarming to switch to the next slice, if necessary.
-	return s.expireSlice(ctx, task, reasonCode, "", reason.Error())
+	return s.expireSlice(ctx, task, nil, reasonCode, "", reason.Error())
 }
 
 // expireSliceBasedOnReservation checks the reservation status by calling
@@ -411,14 +412,14 @@ func (s *ReservationServer) expireSliceBasedOnReservation(ctx context.Context, r
 	}
 
 	// Convert an RBE error condition to a slice expiration status.
-	var reasonCode internalspb.ExpireSliceRequest_Reason
+	var reasonCode tasks.ExpireReason
 	switch status.Code(statusErr) {
 	case codes.FailedPrecondition:
-		reasonCode = internalspb.ExpireSliceRequest_NO_RESOURCE
+		reasonCode = tasks.NoResource
 	case codes.DeadlineExceeded:
-		reasonCode = internalspb.ExpireSliceRequest_EXPIRED
+		reasonCode = tasks.Expired
 	case codes.Internal, codes.Aborted:
-		reasonCode = internalspb.ExpireSliceRequest_BOT_INTERNAL_ERROR
+		reasonCode = tasks.BotInternalError
 	default:
 		// Note that this branch includes codes.Canceled which happens when
 		// a reservation is canceled before it is assigned to a bot. Currently the
@@ -433,7 +434,7 @@ func (s *ReservationServer) expireSliceBasedOnReservation(ctx context.Context, r
 	// If this reservation was picked up by a bot and later dropped before it
 	// was claimed (i.e. before the bot actually started working on it, we already
 	// checked that above), we can resubmit it as a new reservation.
-	if reasonCode == internalspb.ExpireSliceRequest_BOT_INTERNAL_ERROR {
+	if reasonCode == tasks.BotInternalError {
 		if ttr.RetryCount < maxReservationRetryCount {
 			logging.Warningf(ctx, "Resubmitting reservation (retry #%d)", ttr.RetryCount+1)
 			switch err := s.resubmitReservation(ctx, ttr.Key, &payload); {
@@ -441,7 +442,7 @@ func (s *ReservationServer) expireSliceBasedOnReservation(ctx context.Context, r
 				return nil
 			case errors.Is(err, ErrBadReservation):
 				logging.Errorf(ctx, "Giving up: %s", err)
-				reasonCode = internalspb.ExpireSliceRequest_EXPIRED
+				reasonCode = tasks.Expired
 				statusErr = err
 			default:
 				logging.Warningf(ctx, "Transient error resubmitting reservation: %s", err)
@@ -454,27 +455,60 @@ func (s *ReservationServer) expireSliceBasedOnReservation(ctx context.Context, r
 
 	// Tell Swarming to switch to the next slice, if necessary
 	logging.Warningf(ctx, "Expiring slice with %s: %s", reasonCode, statusErr)
-	if err := s.expireSlice(ctx, &payload, reasonCode, reservation.AssignedBotId, statusErr.Error()); err != nil {
-		return errors.Annotate(err, "failed to expire the slice").Tag(transient.Tag).Err()
-	}
-	return nil
+	return s.expireSlice(ctx, &payload, ttr, reasonCode, reservation.AssignedBotId, statusErr.Error())
 }
 
 // expireSlice calls Swarming Python's ExpireSlice RPC.
-func (s *ReservationServer) expireSlice(ctx context.Context, task *internalspb.TaskPayload, code internalspb.ExpireSliceRequest_Reason, culpritRBEBotID, details string) error {
+func (s *ReservationServer) expireSlice(ctx context.Context, task *internalspb.TaskPayload, ttr *model.TaskToRun, reason tasks.ExpireReason, culpritRBEBotID, details string) error {
 	// Do not use effective bot ID in place of the real bot ID.
 	if _, _, _, ok := model.ParseRBEEffectiveBotID(culpritRBEBotID); ok {
 		culpritRBEBotID = ""
 	}
-	_, err := s.internals.ExpireSlice(ctx, &internalspb.ExpireSliceRequest{
-		TaskId:         task.TaskId,
-		TaskToRunShard: task.TaskToRunShard,
-		TaskToRunId:    task.TaskToRunId,
-		Reason:         code,
-		Details:        details,
-		CulpritBotId:   culpritRBEBotID,
-	})
-	return err
+
+	if ttr == nil {
+		var err error
+		ttr, err = newTaskToRunFromPayload(ctx, task)
+		if err != nil {
+			return errors.Annotate(err, "bad EnqueueRBETask payload").Err()
+		}
+		switch err := datastore.Get(ctx, ttr); {
+		case errors.Is(err, datastore.ErrNoSuchEntity):
+			logging.Warningf(ctx, "TaskToRun entity is already gone")
+			return nil
+		case err != nil:
+			return errors.Annotate(err, "failed to fetch TaskToRun").Tag(transient.Tag).Err()
+		case !ttr.IsReapable():
+			return nil
+		}
+	}
+
+	reqKey, err := model.TaskIDToRequestKey(ctx, task.TaskId)
+	if err != nil {
+		return err
+	}
+	tr, err := model.FetchTaskRequest(ctx, reqKey)
+	switch {
+	case errors.Is(err, datastore.ErrNoSuchEntity):
+		return errors.New("TaskRequest not found")
+	case err != nil:
+		return errors.Annotate(err, "failed to fetch TaskRequest").Tag(transient.Tag).Err()
+	}
+	expireOp := &tasks.ExpireSliceOp{
+		Request:      tr,
+		TaskToRunKey: ttr.Key,
+		Reason:       reason,
+		Details:      details,
+		CulpritBotID: culpritRBEBotID,
+		Config:       s.cfg.Cached(ctx),
+	}
+
+	err = datastore.RunInTransaction(ctx, func(ctx context.Context) (err error) {
+		return s.tasksManager.ExpireSliceTxn(ctx, expireOp)
+	}, nil)
+	if err != nil {
+		return errors.Annotate(err, "failed to expire slice").Tag(transient.Tag).Err()
+	}
+	return nil
 }
 
 // resubmitReservation submits a new RBE reservation for the given TaskToRun.
