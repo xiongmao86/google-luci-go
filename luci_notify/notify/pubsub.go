@@ -318,6 +318,26 @@ func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, hist
 			logging.Warningf(c, "retrieve git history timeout, maybe related to b/327294463 %v", err)
 			return nil
 		}
+		if status.Code(err) == codes.NotFound {
+			// Temporary fix for b/397883720: If gitilesHistory returns NotFound, reset the builder's
+			// `revision`. This handles cases where the builder's repository config changed, making
+			// the stored revision invalid for the new repository. This fix can be removed once builders
+			// consistently have revisions valid for their configured repository.
+			logging.Warningf(c, "retrieve git history NotFound, related to b/397883720 %v", err)
+			// Update builder in datastore
+			if err := datastore.RunInTransaction(c, func(c context.Context) error {
+				builder = config.Builder{
+					ProjectKey: datastore.KeyForObj(c, project),
+					ID:         builderID,
+				}
+				updatedBuilder := builder
+				updatedBuilder.Revision = ""
+				return putWithRetry(c, &updatedBuilder)
+			}, nil); err != nil {
+				return errors.Annotate(err, "reset builder revision").Err()
+			}
+			return nil
+		}
 		return errors.Annotate(err, "failed to retrieve git history for input commit").Err()
 	}
 	if len(commits) == 0 {
