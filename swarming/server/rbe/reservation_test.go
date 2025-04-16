@@ -26,7 +26,6 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/anypb"
 	"google.golang.org/protobuf/types/known/durationpb"
-	"google.golang.org/protobuf/types/known/emptypb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock"
@@ -45,6 +44,7 @@ import (
 	"go.chromium.org/luci/swarming/server/cfg"
 	"go.chromium.org/luci/swarming/server/cfg/cfgtest"
 	"go.chromium.org/luci/swarming/server/model"
+	"go.chromium.org/luci/swarming/server/tasks"
 )
 
 func TestReservationServer(t *testing.T) {
@@ -63,10 +63,8 @@ func TestReservationServer(t *testing.T) {
 		rbe := mockedReservationClient{
 			newState: remoteworkers.ReservationState_RESERVATION_PENDING,
 		}
-		internals := mockedInternalsClient{}
 		srv := ReservationServer{
 			rbe:           &rbe,
-			internals:     &internals,
 			serverProject: "cloud-proj",
 			serverVersion: "go-version",
 			cfg:           p,
@@ -100,6 +98,10 @@ func TestReservationServer(t *testing.T) {
 
 		taskReqKey, err := model.TaskIDToRequestKey(ctx, enqueueTask.Payload.TaskId)
 		assert.NoErr(t, err)
+		tr := &model.TaskRequest{
+			Key:         taskReqKey,
+			RBEInstance: rbeInstance,
+		}
 		taskToRun := &model.TaskToRun{
 			Key: model.TaskToRunKey(ctx, taskReqKey,
 				enqueueTask.Payload.TaskToRunShard,
@@ -107,7 +109,7 @@ func TestReservationServer(t *testing.T) {
 			),
 			Expiration: datastore.NewIndexedOptional(expiry),
 		}
-		assert.NoErr(t, datastore.Put(ctx, taskToRun))
+		assert.NoErr(t, datastore.Put(ctx, tr, taskToRun))
 
 		t.Run("handleEnqueueRBETask ok", func(t *ftt.Test) {
 			err := srv.handleEnqueueRBETask(ctx, enqueueTask)
@@ -178,15 +180,13 @@ func TestReservationServer(t *testing.T) {
 		t.Run("handleEnqueueRBETask fatal error", func(t *ftt.Test) {
 			t.Run("expected error, report ok", func(t *ftt.Test) {
 				rbe.errCreate = status.Errorf(codes.FailedPrecondition, "boom")
-				internals.expireSlice = func(req *internalspb.ExpireSliceRequest) error {
-					assert.Loosely(t, req, should.Match(&internalspb.ExpireSliceRequest{
-						TaskId:         enqueueTask.Payload.TaskId,
-						TaskToRunShard: enqueueTask.Payload.TaskToRunShard,
-						TaskToRunId:    enqueueTask.Payload.TaskToRunId,
-						Reason:         internalspb.ExpireSliceRequest_NO_RESOURCE,
-						Details:        "rpc error: code = FailedPrecondition desc = boom",
-					}))
-					return nil
+				srv.tasksManager = &tasks.MockedManager{
+					ExpireSliceTxnMock: func(ctx context.Context, op *tasks.ExpireSliceOp) error {
+						assert.That(t, model.RequestKeyToTaskID(op.Request.Key, model.AsRequest), should.Equal(enqueueTask.Payload.TaskId))
+						assert.That(t, op.Reason, should.Equal(tasks.NoResource))
+						assert.That(t, op.Details, should.Equal("rpc error: code = FailedPrecondition desc = boom"))
+						return nil
+					},
 				}
 				err := srv.handleEnqueueRBETask(ctx, enqueueTask)
 				assert.Loosely(t, tq.Ignore.In(err), should.BeTrue)
@@ -194,15 +194,14 @@ func TestReservationServer(t *testing.T) {
 
 			t.Run("unexpected error, report ok", func(t *ftt.Test) {
 				rbe.errCreate = status.Errorf(codes.PermissionDenied, "boom")
-				internals.expireSlice = func(req *internalspb.ExpireSliceRequest) error {
-					assert.Loosely(t, req, should.Match(&internalspb.ExpireSliceRequest{
-						TaskId:         enqueueTask.Payload.TaskId,
-						TaskToRunShard: enqueueTask.Payload.TaskToRunShard,
-						TaskToRunId:    enqueueTask.Payload.TaskToRunId,
-						Reason:         internalspb.ExpireSliceRequest_PERMISSION_DENIED,
-						Details:        "rpc error: code = PermissionDenied desc = boom",
-					}))
-					return nil
+				srv.tasksManager = &tasks.MockedManager{
+					ExpireSliceTxnMock: func(ctx context.Context, op *tasks.ExpireSliceOp) error {
+						assert.That(t, model.RequestKeyToTaskID(op.Request.Key, model.AsRequest), should.Equal(enqueueTask.Payload.TaskId))
+						assert.That(t, op.TaskToRunKey, should.Match(model.TaskToRunKey(ctx, op.Request.Key, enqueueTask.Payload.TaskToRunShard, enqueueTask.Payload.TaskToRunId)))
+						assert.That(t, op.Reason, should.Equal(tasks.PermissionDenied))
+						assert.That(t, op.Details, should.Equal("rpc error: code = PermissionDenied desc = boom"))
+						return nil
+					},
 				}
 				err := srv.handleEnqueueRBETask(ctx, enqueueTask)
 				assert.Loosely(t, tq.Fatal.In(err), should.BeTrue)
@@ -210,8 +209,10 @@ func TestReservationServer(t *testing.T) {
 
 			t.Run("expected, report failed", func(t *ftt.Test) {
 				rbe.errCreate = status.Errorf(codes.FailedPrecondition, "boom")
-				internals.expireSlice = func(_ *internalspb.ExpireSliceRequest) error {
-					return status.Errorf(codes.InvalidArgument, "boom")
+				srv.tasksManager = &tasks.MockedManager{
+					ExpireSliceTxnMock: func(ctx context.Context, op *tasks.ExpireSliceOp) error {
+						return status.Errorf(codes.InvalidArgument, "boom")
+					},
 				}
 				err := srv.handleEnqueueRBETask(ctx, enqueueTask)
 				assert.Loosely(t, err, should.NotBeNil)
@@ -272,17 +273,18 @@ func TestReservationServer(t *testing.T) {
 			taskToRunShard := (&model.TaskToRun{Key: ttrKey}).MustShardIndex()
 
 			var (
-				expireSliceReason  internalspb.ExpireSliceRequest_Reason
+				expireSliceReason  tasks.ExpireReason
 				expireSliceDetails string
 			)
-			internals.expireSlice = func(r *internalspb.ExpireSliceRequest) error {
-				assert.Loosely(t, r.TaskId, should.Equal(taskID))
-				assert.Loosely(t, r.TaskToRunShard, should.Equal(taskToRunShard))
-				assert.Loosely(t, r.TaskToRunId, should.Equal(taskToRunID))
-				assert.Loosely(t, r.Reason, should.NotEqual(internalspb.ExpireSliceRequest_REASON_UNSPECIFIED))
-				expireSliceReason = r.Reason
-				expireSliceDetails = r.Details
-				return nil
+			srv.tasksManager = &tasks.MockedManager{
+				ExpireSliceTxnMock: func(ctx context.Context, op *tasks.ExpireSliceOp) error {
+					assert.That(t, model.RequestKeyToTaskID(op.Request.Key, model.AsRequest), should.Equal(taskID))
+					assert.That(t, op.TaskToRunKey, should.Match(model.TaskToRunKey(ctx, op.Request.Key, taskToRunShard, taskToRunID)))
+					assert.That(t, op.Reason, should.NotEqual(tasks.ReasonUnspecified))
+					expireSliceReason = op.Reason
+					expireSliceDetails = op.Details
+					return nil
+				},
 			}
 
 			var enqueueNewErr error
@@ -336,20 +338,20 @@ func TestReservationServer(t *testing.T) {
 					rbe.reservation.Result, _ = anypb.New(result)
 				}
 				rbe.reservation.Payload, _ = anypb.New(taskPayload)
-				expireSliceReason = internalspb.ExpireSliceRequest_REASON_UNSPECIFIED
+				expireSliceReason = tasks.ReasonUnspecified
 				expireSliceDetails = ""
 				return srv.expireSliceBasedOnReservation(ctx, reservationName)
 			}
 
 			expectNoExpireSlice := func() {
-				assert.Loosely(t, expireSliceReason, should.Equal(internalspb.ExpireSliceRequest_REASON_UNSPECIFIED))
+				assert.Loosely(t, expireSliceReason, should.Equal(tasks.ReasonUnspecified))
 			}
 
 			expectNoResubmit := func() {
 				assert.Loosely(t, resubmittedTTR, should.HaveLength(0))
 			}
 
-			expectExpireSlice := func(r internalspb.ExpireSliceRequest_Reason, details string) {
+			expectExpireSlice := func(r tasks.ExpireReason, details string) {
 				expectNoResubmit()
 				assert.Loosely(t, expireSliceReason, should.Equal(r))
 				assert.Loosely(t, expireSliceDetails, should.ContainSubstring(details))
@@ -414,7 +416,7 @@ func TestReservationServer(t *testing.T) {
 					status.Errorf(codes.DeadlineExceeded, "deadline"),
 					nil,
 				))
-				expectExpireSlice(internalspb.ExpireSliceRequest_EXPIRED, "deadline")
+				expectExpireSlice(tasks.Expired, "deadline")
 			})
 
 			t.Run("No resources", func(t *ftt.Test) {
@@ -425,7 +427,7 @@ func TestReservationServer(t *testing.T) {
 					status.Errorf(codes.FailedPrecondition, "no bots"),
 					nil,
 				))
-				expectExpireSlice(internalspb.ExpireSliceRequest_NO_RESOURCE, "no bots")
+				expectExpireSlice(tasks.NoResource, "no bots")
 			})
 
 			t.Run("Bot internal error, first attempt", func(t *ftt.Test) {
@@ -449,7 +451,7 @@ func TestReservationServer(t *testing.T) {
 					status.Errorf(codes.DeadlineExceeded, "ignored"),
 					&internalspb.TaskResult{BotInternalError: "boom"},
 				))
-				expectExpireSlice(internalspb.ExpireSliceRequest_BOT_INTERNAL_ERROR, "boom")
+				expectExpireSlice(tasks.BotInternalError, "boom")
 			})
 
 			t.Run("Aborted before claimed, first attempt", func(t *ftt.Test) {
@@ -471,7 +473,7 @@ func TestReservationServer(t *testing.T) {
 					status.Errorf(codes.Aborted, "bot died"),
 					nil,
 				))
-				expectExpireSlice(internalspb.ExpireSliceRequest_BOT_INTERNAL_ERROR, "bot died")
+				expectExpireSlice(tasks.BotInternalError, "bot died")
 			})
 
 			t.Run("Unexpectedly successful reservations, first attempt", func(t *ftt.Test) {
@@ -493,7 +495,7 @@ func TestReservationServer(t *testing.T) {
 					nil,
 					nil,
 				))
-				expectExpireSlice(internalspb.ExpireSliceRequest_BOT_INTERNAL_ERROR, "unexpectedly finished")
+				expectExpireSlice(tasks.BotInternalError, "unexpectedly finished")
 			})
 
 			t.Run("Unexpectedly canceled reservations", func(t *ftt.Test) {
@@ -550,7 +552,7 @@ func TestReservationServer(t *testing.T) {
 						BotInternalError: "boom",
 					},
 				))
-				expectExpireSlice(internalspb.ExpireSliceRequest_EXPIRED, "boom: the reservation cannot be submitted")
+				expectExpireSlice(tasks.Expired, "boom: the reservation cannot be submitted")
 			})
 
 			t.Run("Transient resubmit error", func(t *ftt.Test) {
@@ -622,18 +624,4 @@ func (m *mockedReservationClient) CancelReservation(ctx context.Context, in *rem
 		return nil, m.errCancel
 	}
 	return &remoteworkers.CancelReservationResponse{}, nil
-}
-
-type mockedInternalsClient struct {
-	expireSlice func(*internalspb.ExpireSliceRequest) error
-}
-
-func (m *mockedInternalsClient) ExpireSlice(ctx context.Context, in *internalspb.ExpireSliceRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
-	if m.expireSlice == nil {
-		panic("must not be called")
-	}
-	if err := m.expireSlice(in); err != nil {
-		return nil, err
-	}
-	return &emptypb.Empty{}, nil
 }
