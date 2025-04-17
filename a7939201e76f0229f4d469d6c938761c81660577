@@ -88,6 +88,24 @@
       "parentUuid": "5395cab7_862ebfb9",
       "revId": "a7939201e76f0229f4d469d6c938761c81660577",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8247793_77e6777c",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-04-17T14:47:18Z",
+      "side": 1,
+      "message": "For example something like this works https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6469872",
+      "parentUuid": "e1a4d3ec_80ea257f",
+      "revId": "a7939201e76f0229f4d469d6c938761c81660577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
