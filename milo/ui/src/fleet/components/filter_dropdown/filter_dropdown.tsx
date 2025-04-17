@@ -247,6 +247,17 @@ export function FilterDropdown<T>({
           onClick={(e) => e.stopPropagation()}
           sx={{ position: 'absolute', ...getCardRefPosition(anchorEl) }}
         >
+          <SearchInput
+            searchInput={searchInput}
+            searchQuery={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.currentTarget.value);
+            }}
+            key="search-input"
+            sx={{
+              marginBottom: '10px',
+            }}
+          />
           <MenuList
             sx={{
               minWidth: 200,
@@ -269,17 +280,6 @@ export function FilterDropdown<T>({
               handleRandomTextInput(e);
             }}
           >
-            <SearchInput
-              searchInput={searchInput}
-              searchQuery={searchQuery}
-              onChange={(e) => {
-                setSearchQuery(e.currentTarget.value);
-              }}
-              key="search-input"
-              sx={{
-                marginBottom: '10px',
-              }}
-            />
             {isLoading ? (
               <Box
                 sx={{
