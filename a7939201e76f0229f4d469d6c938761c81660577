@@ -34,6 +34,24 @@
       ],
       "revId": "a7939201e76f0229f4d469d6c938761c81660577",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c84cb8_7cc07b98",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-04-17T14:30:14Z",
+      "side": 1,
+      "message": "IMO we shouldn\u0027t merge this CL as is since it would be a regression for keyboard navigation. b/411095658 can still be handled in a separate cl since its a separate component.",
+      "parentUuid": "f0fad0c8_54a18abd",
+      "revId": "a7939201e76f0229f4d469d6c938761c81660577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
