@@ -70,6 +70,24 @@
       "parentUuid": "60c84cb8_7cc07b98",
       "revId": "a7939201e76f0229f4d469d6c938761c81660577",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1a4d3ec_80ea257f",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-04-17T14:45:46Z",
+      "side": 1,
+      "message": "Maybe I am not understanding your proposed solution but why would you need to modify the `SearchInput` component? I assumed the keyboard navigation was a concern of its parent",
+      "parentUuid": "5395cab7_862ebfb9",
+      "revId": "a7939201e76f0229f4d469d6c938761c81660577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
