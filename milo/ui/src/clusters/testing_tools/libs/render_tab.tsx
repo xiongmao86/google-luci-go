@@ -28,7 +28,7 @@ import { renderWithRouterAndClient } from './mock_router';
  * @return The render result.
  */
 export const renderTabWithRouterAndClient = (
-  ui: React.ReactElement,
+  ui: React.ReactElement<any>,
   value = 'test',
   route = '/',
   routeDefinition = '',
