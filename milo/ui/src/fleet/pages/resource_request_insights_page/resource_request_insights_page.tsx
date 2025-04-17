@@ -47,6 +47,7 @@ import {
 
 import { DateFilter } from './date_filter';
 import { RriSummaryHeader } from './rri_summary_header';
+import { RriTextFilter } from './rri_text_filter';
 import { RriFilterKey, RriFilters, useRriFilters } from './use_rri_filters';
 
 const DEFAULT_PAGE_SIZE_OPTIONS = [10, 25, 50];
@@ -213,7 +214,9 @@ export interface ResourceRequestInsightsOptionComponentProps {
   filters: RriFilters | undefined;
   onFiltersChange: (x: RriFilters) => void;
   onClose: () => void;
+  onApply: () => void;
 }
+
 interface RriFilterOption {
   label: string;
   value: RriFilterKey;
@@ -224,7 +227,7 @@ const filterOpts = [
   {
     label: 'RR ID',
     value: 'rr_id',
-    optionsComponent: () => <h1>RR ID</h1>,
+    optionsComponent: RriTextFilter,
   },
   {
     label: 'Material Sourcing Target Delivery Date',
@@ -270,6 +273,15 @@ export const ResourceRequestListPage = () => {
     setCurrentFilters(filters);
   }, [setCurrentFilters, filters]);
 
+  const onApplyFilters = () => {
+    setFilters(currentFilters);
+
+    // Clear out all the page tokens when the filter changes.
+    // An AIP-158 page token is only valid for the filter
+    // option that generated it.
+    setSearchParams(emptyPageTokenUpdater(pagerCtx));
+  };
+
   const filterCategoryDatas: FilterCategoryData<ResourceRequestInsightsOptionComponentProps>[] =
     filterOpts.map((option) => {
       return {
@@ -282,21 +294,13 @@ export const ResourceRequestListPage = () => {
         optionsComponent: option.optionsComponent,
         optionsComponentProps: {
           option: option,
+          onApply: onApplyFilters,
           filters: currentFilters,
           onFiltersChange: setCurrentFilters,
           onClose: clearSelections,
         },
       } satisfies FilterCategoryData<ResourceRequestInsightsOptionComponentProps>;
     });
-
-  const onApplyFilters = () => {
-    setFilters(currentFilters);
-
-    // Clear out all the page tokens when the filter changes.
-    // An AIP-158 page token is only valid for the filter
-    // option that generated it.
-    setSearchParams(emptyPageTokenUpdater(pagerCtx));
-  };
 
   const handleSortModelChange = (newSortModel: GridSortModel) => {
     updateOrderByParam(getOrderByParamFromSortModel(newSortModel));
