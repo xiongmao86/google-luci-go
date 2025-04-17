@@ -26,6 +26,7 @@ import (
 	"golang.org/x/oauth2"
 
 	"go.chromium.org/luci/auth/internal"
+	"go.chromium.org/luci/auth/reauth"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/data/rand/mathrand"
@@ -408,6 +409,75 @@ func TestRefreshToken(t *testing.T) {
 		// It took reasonable amount of time and number of attempts.
 		assert.Loosely(t, after.Sub(before), should.BeLessThan(4*time.Minute))
 		assert.Loosely(t, 5000-tokenProvider.transientRefreshErrors, should.Equal(15))
+	})
+}
+
+func TestRAPT(t *testing.T) {
+	t.Parallel()
+
+	ftt.Run("Test refresh and get", t, func(t *ftt.Test) {
+		tokenProvider := &fakeTokenProvider{
+			interactive: false,
+		}
+		raptProvider := &stubRAPTProvider{
+			rapt: &reauth.RAPT{
+				Token:  "nahinahi",
+				Expiry: future,
+			},
+		}
+		auth, ctx := newAuth(InteractiveLogin, tokenProvider, nil, "")
+		cacheToken(auth, tokenProvider, &internal.Token{
+			Token: oauth2.Token{
+				AccessToken: "cached",
+				Expiry:      future,
+			},
+		})
+		ra := ReAuthenticator{
+			Authenticator: *auth,
+			provider:      raptProvider.Get,
+		}
+
+		_, err := ra.GetRAPT(ctx)
+		assert.Loosely(t, err, should.NotBeNil)
+
+		err = ra.RenewRAPT(ctx)
+		assert.Loosely(t, err, should.BeNil)
+
+		got, err := ra.GetRAPT(ctx)
+		assert.Loosely(t, err, should.BeNil)
+		assert.That(t, got, should.Equal("nahinahi"))
+	})
+
+	ftt.Run("Test get expired", t, func(t *ftt.Test) {
+		tokenProvider := &fakeTokenProvider{
+			interactive: false,
+		}
+		raptProvider := &stubRAPTProvider{
+			rapt: &reauth.RAPT{
+				Token:  "nahinahi",
+				Expiry: past,
+			},
+		}
+		auth, ctx := newAuth(InteractiveLogin, tokenProvider, nil, "")
+		cacheToken(auth, tokenProvider, &internal.Token{
+			Token: oauth2.Token{
+				AccessToken: "cached",
+				Expiry:      future,
+			},
+		})
+		ra := ReAuthenticator{
+			Authenticator: *auth,
+			provider:      raptProvider.Get,
+		}
+
+		_, err := ra.GetRAPT(ctx)
+		assert.Loosely(t, err, should.NotBeNil)
+
+		err = ra.RenewRAPT(ctx)
+		assert.Loosely(t, err, should.BeNil)
+
+		_, err = ra.GetRAPT(ctx)
+		assert.Loosely(t, err, should.NotBeNil)
 	})
 }
 
@@ -912,4 +982,13 @@ func (p *fakeTokenProvider) RefreshToken(ctx context.Context, prev, base *intern
 		IDToken: idTok,
 		Email:   "some-email-refreshtoken@example.com",
 	}, nil
+}
+
+type stubRAPTProvider struct {
+	rapt *reauth.RAPT
+	err  error
+}
+
+func (p *stubRAPTProvider) Get(ctx context.Context, c *http.Client) (*reauth.RAPT, error) {
+	return p.rapt, p.err
 }
