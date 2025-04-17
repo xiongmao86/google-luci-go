@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed210cc9_550a3a12",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-17T00:31:43Z",
+      "side": 1,
+      "message": "Actually, I\u0027m not so sure anymore... My intention is to make the failure more discoverable if it\u0027s actionable (e.g. PermissionDenied errors). But I can also see it becomes noisy if there\u0027s something wrong in BB\u0027s implementation. I\u0027ll make this CL WIP and think more about it.",
+      "parentUuid": "4a1209f8_6286387c",
+      "range": {
+        "startLine": 416,
+        "startChar": 86,
+        "endLine": 416,
+        "endChar": 89
+      },
+      "revId": "f69c567d69fd468d76a84e515b818a8d9a1f78df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b1bb6bf7_5e4466b8",
