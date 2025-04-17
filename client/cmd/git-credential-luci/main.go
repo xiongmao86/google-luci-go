@@ -145,10 +145,14 @@ func main() {
 					os.Exit(1)
 				}
 			}
-			// TODO(ayatane): This will need to be
-			// replaced with a checker that checks whether
-			// ReAuth is needed.
-			if true {
+			checker := reauth.NewGerritChecker(c, cache)
+			cr, err := checker.Check(ctx, attrs)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "Error checking whether ReAuth is needed: %v\n", err)
+				os.Exit(1)
+			}
+			// XXXXXXXXXXXXX
+			if true || cr.NeedsRAPT {
 				if !attrs.HasAuthtypeCapability() {
 					fmt.Fprintf(os.Stderr, "Git client does not support authtype capability, so cannot continue with ReAuth\n")
 					os.Exit(1)
