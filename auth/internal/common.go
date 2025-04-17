@@ -18,6 +18,7 @@ package internal
 import (
 	"bytes"
 	"context"
+	"net/http"
 	"reflect"
 	"strings"
 	"sync"
@@ -25,6 +26,7 @@ import (
 
 	"golang.org/x/oauth2"
 
+	"go.chromium.org/luci/auth/reauth"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/errors"
@@ -85,6 +87,7 @@ type Token struct {
 	IDToken  string         // an ID token derived directly from the access token or NoIDToken
 	Email    string         // an email or NoEmail or empty string (aka UnknownEmail)
 	Metadata map[string]any // arbitrary metadata associated with the token
+	RAPT     reauth.RAPT    // ReAuth Proof Token
 }
 
 // TokenProvider knows how to mint new tokens or refresh existing ones.
@@ -134,6 +137,13 @@ type TokenProvider interface {
 	// nil otherwise. Used by IAM-based token provider.
 	RefreshToken(ctx context.Context, prev, base *Token) (*Token, error)
 }
+
+// A RAPTProvider provides a RAPT.
+type RAPTProvider func(context.Context, *http.Client) (*reauth.RAPT, error)
+
+// The RAPTProvider schema should match the real implementation;
+// alternate implementations are for testing.
+var _ RAPTProvider = reauth.GetRAPT
 
 // TokenCache stores access and refresh tokens to avoid requesting them all
 // the time.
