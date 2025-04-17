@@ -467,6 +467,8 @@ type Options struct {
 	testingBaseTokenProvider internal.TokenProvider
 	// testingIAMTokenProvider is used in unit tests.
 	testingIAMTokenProvider internal.TokenProvider
+	// testingRAPTProvider is used in unit tests.
+	testingRAPTProvider internal.RAPTProvider
 }
 
 // PopulateDefaults populates empty fields of `opts` with default values.
