@@ -32,6 +32,7 @@ import (
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/api/gitiles"
+	"go.chromium.org/luci/common/gerrit"
 	"go.chromium.org/luci/common/git/creds"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
@@ -131,6 +132,22 @@ func main() {
 			}
 			logging.Debugf(ctx, "Got attributes %+v", attrs)
 			ra := auth.NewReAuthenticator(a)
+
+			c, err := ra.Client()
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "%v\n", err)
+				os.Exit(1)
+			}
+			var cache gerrit.ResultCache
+			cache = &gerrit.MemResultCache{}
+			if dir := opts.SecretsDir; dir != "" {
+				cache, err = gerrit.NewDiskResultCache(ctx, dir)
+				if err != nil {
+					fmt.Fprintf(os.Stderr, "%v\n", err)
+					os.Exit(1)
+				}
+			}
+
 			// TODO(ayatane): This will need to be
 			// replaced with a checker that checks whether
 			// ReAuth is needed.
