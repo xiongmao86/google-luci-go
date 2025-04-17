@@ -26,6 +26,7 @@ import (
 	"golang.org/x/oauth2"
 
 	"go.chromium.org/luci/auth/internal"
+	"go.chromium.org/luci/auth/reauth"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/data/rand/mathrand"
@@ -411,6 +412,67 @@ func TestRefreshToken(t *testing.T) {
 	})
 }
 
+func TestRAPT(t *testing.T) {
+	t.Parallel()
+
+	ftt.Run("Test refresh and get", t, func(t *ftt.Test) {
+		tokenProvider := &fakeTokenProvider{
+			interactive: false,
+		}
+		raptProvider := &stubRAPTProvider{
+			rapt: &reauth.RAPT{
+				Token:  "nahinahi",
+				Expiry: future,
+			},
+		}
+		auth, ctx := newAuthWithReAuth(InteractiveLogin, tokenProvider, raptProvider.Get)
+		cacheToken(auth, tokenProvider, &internal.Token{
+			Token: oauth2.Token{
+				AccessToken: "cached",
+				Expiry:      future,
+			},
+		})
+
+		_, err := auth.GetRAPT(ctx)
+		assert.Loosely(t, err, should.NotBeNil)
+
+		err = auth.RenewRAPT(ctx)
+		assert.Loosely(t, err, should.BeNil)
+
+		got, err := auth.GetRAPT(ctx)
+		assert.Loosely(t, err, should.BeNil)
+		assert.That(t, got, should.Equal("nahinahi"))
+	})
+
+	ftt.Run("Test get expired", t, func(t *ftt.Test) {
+		tokenProvider := &fakeTokenProvider{
+			interactive: false,
+		}
+		raptProvider := &stubRAPTProvider{
+			rapt: &reauth.RAPT{
+				Token:  "nahinahi",
+				Expiry: past,
+			},
+		}
+		auth, ctx := newAuthWithReAuth(SilentLogin, tokenProvider, raptProvider.Get)
+		cacheToken(auth, tokenProvider, &internal.Token{
+			Token: oauth2.Token{
+				AccessToken: "cached",
+				Expiry:      future,
+			},
+		})
+
+		_, err := auth.GetRAPT(ctx)
+		assert.Loosely(t, err, should.NotBeNil)
+
+		err = auth.RenewRAPT(ctx)
+		assert.Loosely(t, err, should.BeNil)
+
+		_, err = auth.GetRAPT(ctx)
+		assert.Loosely(t, err, should.NotBeNil)
+	})
+}
+
 func TestActorMode(t *testing.T) {
 	t.Parallel()
 
@@ -759,6 +821,22 @@ func newAuth(loginMode LoginMode, base, iam internal.TokenProvider, actAs string
 	return a, ctx
 }
 
+func newAuthWithReAuth(loginMode LoginMode, base internal.TokenProvider, rapt internal.RAPTProvider) (*Authenticator, context.Context) {
+	// Use auto-advancing fake time.
+	ctx := mathrand.Set(context.Background(), rand.New(rand.NewSource(123)))
+	ctx, tc := testclock.UseTime(ctx, now)
+	tc.SetTimerCallback(func(d time.Duration, t clock.Timer) {
+		tc.Add(d)
+	})
+	a := NewAuthenticator(ctx, loginMode, Options{
+		testingCache:             &internal.MemoryTokenCache{},
+		testingBaseTokenProvider: base,
+		testingIAMTokenProvider:  nil,
+		testingRAPTProvider:      rapt,
+	})
+	return a, ctx
+}
+
 func cacheToken(a *Authenticator, p internal.TokenProvider, tok *internal.Token) {
 	cacheKey, err := p.CacheKey(a.ctx)
 	if err != nil {
@@ -857,4 +935,13 @@ func (p *fakeTokenProvider) RefreshToken(ctx context.Context, prev, base *intern
 		IDToken: idTok,
 		Email:   "some-email-refreshtoken@example.com",
 	}, nil
+}
+
+type stubRAPTProvider struct {
+	rapt *reauth.RAPT
+	err  error
+}
+
+func (p *stubRAPTProvider) Get(ctx context.Context, c *http.Client) (*reauth.RAPT, error) {
+	return p.rapt, p.err
 }
