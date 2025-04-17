@@ -23,6 +23,7 @@ import (
 
 	"golang.org/x/oauth2"
 
+	"go.chromium.org/luci/auth/reauth"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/testing/ftt"
@@ -100,6 +101,10 @@ func TestDiskTokenCache(t *testing.T) {
       },
       "id_token": "",
       "email": "a@example.com",
+      "rapt": {
+        "token": "",
+        "expiry": "0001-01-01T00:00:00Z"
+      },
       "last_update": "2016-02-03T04:05:06.000000007Z",
       "abc": "def",
       "random_stuff": {
@@ -202,6 +207,10 @@ func TestDiskTokenCache(t *testing.T) {
       },
       "id_token": "",
       "email": "a@example.com",
+      "rapt": {
+        "token": "",
+        "expiry": "0001-01-01T00:00:00Z"
+      },
       "last_update": "2016-02-03T04:05:06.000000007Z",
       "extra": "zzz"
     },
@@ -215,6 +224,10 @@ func TestDiskTokenCache(t *testing.T) {
       },
       "id_token": "",
       "email": "a@example.com",
+      "rapt": {
+        "token": "",
+        "expiry": "0001-01-01T00:00:00Z"
+      },
       "last_update": "2016-02-03T06:00:00Z"
     },
     {
@@ -227,6 +240,10 @@ func TestDiskTokenCache(t *testing.T) {
       },
       "id_token": "",
       "email": "a@example.com",
+      "rapt": {
+        "token": "",
+        "expiry": "0001-01-01T00:00:00Z"
+      },
       "last_update": "2016-02-03T05:00:00Z"
     }
   ],
@@ -248,6 +265,10 @@ func TestDiskTokenCache(t *testing.T) {
       },
       "id_token": "",
       "email": "a@example.com",
+      "rapt": {
+        "token": "",
+        "expiry": "0001-01-01T00:00:00Z"
+      },
       "last_update": "2016-02-03T04:05:06.000000007Z",
       "extra": "zzz"
     },
@@ -261,6 +282,10 @@ func TestDiskTokenCache(t *testing.T) {
       },
       "id_token": "",
       "email": "a@example.com",
+      "rapt": {
+        "token": "",
+        "expiry": "0001-01-01T00:00:00Z"
+      },
       "last_update": "2016-02-03T06:00:00Z"
     },
     {
@@ -273,6 +298,10 @@ func TestDiskTokenCache(t *testing.T) {
       },
       "id_token": "",
       "email": "a@example.com",
+      "rapt": {
+        "token": "",
+        "expiry": "0001-01-01T00:00:00Z"
+      },
       "last_update": "2016-02-03T05:00:00Z"
     }
   ],
@@ -366,5 +395,27 @@ func TestDiskTokenCache(t *testing.T) {
 		assert.Loosely(t, tok.Metadata, should.Match(map[string]any{
 			"nahi": "teri",
 		}))
+	})
+
+	ftt.Run("RAPT round trip", t, func(t *ftt.Test) {
+		cache := &DiskTokenCache{
+			Context:    ctx,
+			SecretsDir: tmp,
+		}
+
+		err := cache.PutToken(&CacheKey{Key: "a"}, &Token{
+			Token: oauth2.Token{
+				AccessToken: "abc",
+				Expiry:      clock.Now(ctx),
+			},
+			RAPT: reauth.RAPT{
+				Token:  "nahinahi",
+				Expiry: clock.Now(ctx),
+			},
+		})
+		assert.Loosely(t, err, should.BeNil)
+		tok, err := cache.GetToken(&CacheKey{Key: "a"})
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, tok.RAPT.Token, should.Equal("nahinahi"))
 	})
 }
