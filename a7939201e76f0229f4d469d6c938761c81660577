@@ -106,6 +106,24 @@
       "parentUuid": "e1a4d3ec_80ea257f",
       "revId": "a7939201e76f0229f4d469d6c938761c81660577",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25d8a65c_217f3bbb",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-04-17T14:53:31Z",
+      "side": 1,
+      "message": "Your approach is much simpler, let\u0027s go with that.",
+      "parentUuid": "d8247793_77e6777c",
+      "revId": "a7939201e76f0229f4d469d6c938761c81660577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
