@@ -69,6 +69,24 @@
       "parentUuid": "86ca63f0_09894fb5",
       "revId": "d88c0718bdd5bb0e73d26722df8b7824f285af16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda85152_9fb65616",
+        "filename": "milo/ui/src/generic_libs/components/text_autocomplete/text_autocomplete.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-04-17T00:54:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4daa64ff_386f8390",
+      "revId": "d88c0718bdd5bb0e73d26722df8b7824f285af16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
