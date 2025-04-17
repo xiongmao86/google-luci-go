@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "35a412c0_7a507464",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-04-17T00:08:20Z",
+      "side": 1,
+      "message": "I\u0027m not sure if it\u0027d be a concern or not, but I\u0027m afraid that this would leak some internal information about the BB or RBE service, if the error contains some security sensitive information. Not sure if it\u0027d any though. WDYT?\n\nAlso, I guess the ACL config for the log accesses doesn\u0027t apply to the summary. In other words, a large group of readers who may not have access to the step logs may be able to access this summary.",
+      "range": {
+        "startLine": 416,
+        "startChar": 86,
+        "endLine": 416,
+        "endChar": 89
+      },
+      "revId": "f69c567d69fd468d76a84e515b818a8d9a1f78df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b1bb6bf7_5e4466b8",
