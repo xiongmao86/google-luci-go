@@ -110,6 +110,7 @@ func main() {
 	}
 
 	ctx := gologger.StdConfig.Use(context.Background())
+	ctx = logging.SetLevel(ctx, logging.Debug) // XXXXXXXXXXXXXXX
 	a := auth.NewAuthenticator(ctx, auth.SilentLogin, opts)
 
 	switch flag.Args()[0] {
