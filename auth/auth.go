@@ -45,6 +45,7 @@ import (
 	"google.golang.org/grpc/credentials"
 
 	"go.chromium.org/luci/auth/internal"
+	"go.chromium.org/luci/auth/reauth"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
@@ -466,6 +467,8 @@ type Options struct {
 	testingBaseTokenProvider internal.TokenProvider
 	// testingIAMTokenProvider is used in unit tests.
 	testingIAMTokenProvider internal.TokenProvider
+	// testingRAPTProvider is used in unit tests.
+	testingRAPTProvider internal.RAPTProvider
 }
 
 // PopulateDefaults populates empty fields of `opts` with default values.
@@ -740,6 +743,63 @@ func (a *Authenticator) GetAccessToken(lifetime time.Duration) (*oauth2.Token, e
 	}
 
 	return &tok.Token, nil
+}
+
+// GetRAPT returns a ReAuth proof token if available and valid.
+//
+// Does not interact with the user. May return ErrLoginRequired.
+func (a *Authenticator) GetRAPT(ctx context.Context) (string, error) {
+	_, err := a.currentToken()
+	if err != nil {
+		return "", errors.Annotate(err, "get RAPT").Err()
+	}
+	a.lock.RLock()
+	r, err := a.authToken.getRAPT(ctx)
+	a.lock.RUnlock()
+	if err != nil {
+		return "", errors.Annotate(err, "get RAPT").Err()
+	}
+	return r, nil
+}
+
+// raptCookie returns a RAPT cookie if a RAPT is available and valid.
+//
+// Does not interact with the user. May return ErrLoginRequired.
+func (a *Authenticator) raptCookie(ctx context.Context) (*http.Cookie, error) {
+	r, err := a.GetRAPT(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "get RAPT cookie").Err()
+	}
+	return &http.Cookie{
+		Name:  "RAPT",
+		Value: r,
+	}, nil
+}
+
+// RenewRAPT renews the RAPT for the current OAuth token.
+//
+// This is always interactive and only works for human users.
+func (a *Authenticator) RenewRAPT(ctx context.Context) error {
+
+	c, err := a.Client()
+	if err != nil {
+		return errors.Annotate(err, "renew RAPT").Err()
+	}
+	f := reauth.GetRAPT
+	if a.opts.testingRAPTProvider != nil {
+		f = a.opts.testingRAPTProvider
+	}
+	r, err := f(ctx, c)
+	if err != nil {
+		return errors.Annotate(err, "renew RAPT").Err()
+	}
+	a.lock.RLock()
+	defer a.lock.RUnlock()
+	a.authToken.setRAPT(r)
+	if err := a.authToken.putToCache(ctx); err != nil {
+		return errors.Annotate(err, "renew RAPT").Err()
+	}
+	return nil
 }
 
 // GetEmail returns an email associated with the credentials.
@@ -1283,8 +1343,17 @@ func (a *Authenticator) authTokenInjector(req *http.Request) error {
 		return err
 	default:
 		tok.SetAuthHeader(req)
+	}
+
+	// Also inject a RAPT if it is available.
+	ctx := req.Context()
+	c, err := a.raptCookie(ctx)
+	if err != nil {
+		logging.Debugf(ctx, "Skipping RAPT injection into HTTP request: %s", err)
 		return nil
 	}
+	req.AddCookie(c)
+	return nil
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1488,6 +1557,34 @@ func (t *tokenWithProvider) refreshTokenWithRetries(ctx context.Context, prev, b
 		return err
 	}, retry.LogCallback(ctx, "token-refresh"))
 	return
+}
+
+// setRAPT sets the RAPT stored in the current token.
+func (t *tokenWithProvider) setRAPT(r *reauth.RAPT) {
+	if r == nil {
+		panic("nil RAPT")
+	}
+	t.token.RAPT = *r
+}
+
+// getRAPT returns the stored RAPT if it is not expired.
+//
+// Returns an error if RAPT is missing or expired.
+func (t *tokenWithProvider) getRAPT(ctx context.Context) (string, error) {
+	if t.token == nil {
+		return "", errors.Reason("missing token").Err()
+	}
+	r := &t.token.RAPT
+	if r.Token == "" {
+		// The expiry check below can also handle zero values,
+		// but we return a different error to aid debugging.
+		return "", errors.Reason("missing RAPT").Err()
+	}
+	// Add some buffer to the expiration so it can be used by the caller.
+	if clock.Now(ctx).After(r.Expiry.Add(-5 * time.Minute)) {
+		return "", errors.Reason("expired RAPT").Err()
+	}
+	return r.Token, nil
 }
 
 ////////////////////////////////////////////////////////////////////////////////
