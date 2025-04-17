@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0fad0c8_54a18abd",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-04-17T14:12:09Z",
+      "side": 1,
+      "message": "This is sufficient to make the search bar sticky. However it raises an issue with a11y since we can no longer navigate out from the search bar. This is similar to https://b.corp.google.com/issues/411095658. Therefore, I\u0027m wondering if I should open another CL to address (both) issues with a11y or should I address them here?\n\nRe approach, I\u0027m thinking about modifying the [`SearchInput` component] to accept a callback that will determine which item to focus on once we move out of the search bar. Native navigation doesn\u0027t work here since we use the `MenuList` component for which we need to set focus programatically. This is detailed [on this note in MUI docs](https://mui.com/material-ui/api/menu-list/#import):\n\u003e  if you use it (MenuList) separately you need to move focus into the component manually. Once the focus is placed inside the component it is fully keyboard accessible.",
+      "fixSuggestions": [
+        {
+          "fixId": "91ce7aa8_0fe076e2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+              "range": {
+                "startLine": 250,
+                "startChar": 0,
+                "endLine": 250,
+                "endChar": 0
+              },
+              "replacement": "          {/* TODO: b/4110 - Make search input accessible */}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a7939201e76f0229f4d469d6c938761c81660577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
