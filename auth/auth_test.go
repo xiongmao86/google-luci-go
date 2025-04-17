@@ -26,6 +26,7 @@ import (
 	"golang.org/x/oauth2"
 
 	"go.chromium.org/luci/auth/internal"
+	"go.chromium.org/luci/auth/reauth"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/data/rand/mathrand"
@@ -912,4 +913,13 @@ func (p *fakeTokenProvider) RefreshToken(ctx context.Context, prev, base *intern
 		IDToken: idTok,
 		Email:   "some-email-refreshtoken@example.com",
 	}, nil
+}
+
+type stubRAPTProvider struct {
+	rapt *reauth.RAPT
+	err  error
+}
+
+func (p *stubRAPTProvider) Get(ctx context.Context, c *http.Client) (*reauth.RAPT, error) {
+	return p.rapt, p.err
 }
