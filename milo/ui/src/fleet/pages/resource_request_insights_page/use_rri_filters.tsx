@@ -92,14 +92,18 @@ const getFiltersFromSearchParam = (
         .trim()
         .split('=')
         .map((v) => v.trim());
-      acc[kv[0]] = kv[1];
+      const typedKey = kv[0] as RriFilterKey;
+      if (!(typedKey in filterDescriptors)) {
+        return acc;
+      }
+      acc[typedKey] = kv[1];
       return acc;
     },
-    {} as Record<string, string>,
+    {} as Record<RriFilterKey, string>,
   );
 
   return {
-    rr_id: undefined, // TODO: apply when rr_id filter is implemented
+    rr_id: rec['rr_id'],
     material_sourcing_target_delivery_date: parseDateOnlyFromUrl(
       rec,
       'material_sourcing_target_delivery_date',
@@ -139,7 +143,7 @@ const filtersToUrlString = (filters: RriFilters): string => {
     if (type === 'string') {
       const filter = filters[key] as string;
       if (filter) {
-        parts.push(`${key} = ${filter}`);
+        parts.push(`${key}=${filter}`);
       }
     }
   }
