@@ -110,7 +110,9 @@ func (r *RepoCache) Fetcher(ctx context.Context, ref, commit, pkgRoot string, pr
 			switch entry.kind {
 			case BlobKind:
 				if ok {
-					logging.Debugf(ctx, "prefetching %s - %s", entryPath, entry.hash)
+					if r.debugLogs {
+						logging.Debugf(ctx, "prefetching %s - %s", entryPath, entry.hash)
+					}
 					ret.allowedBlobPaths.Add(pkgRelPath)
 					hashes = append(hashes, entry.hash)
 				}
