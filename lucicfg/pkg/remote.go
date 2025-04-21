@@ -26,6 +26,7 @@ import (
 
 	"go.chromium.org/luci/lucicfg/depsource/gitsource"
 	"go.chromium.org/luci/lucicfg/fileset"
+	"go.chromium.org/luci/lucicfg/internal/ui"
 )
 
 // RemoteRepoManager implements RepoManager that knows how to work with remote
@@ -126,14 +127,14 @@ func (r *remoteRepoImpl) Fetch(ctx context.Context, rev string, repoPath string)
 	case errors.Is(err, gitsource.ErrMissingObject):
 		return nil, errors.Reason("%s doesn't not contain %q", r.repoKey, rev).Err()
 	case err != nil:
-		return nil, errors.Annotate(err, "fetching %q of %s/%s", rev, r.repoKey, repoPath).Err()
+		return nil, errors.Annotate(ui.RootCauseError{Err: err}, "fetching %q of %s/%s", rev, r.repoKey, repoPath).Err()
 	}
 
 	switch reader, err := fetcher.Read(ctx, file); {
 	case errors.Is(err, gitsource.ErrObjectNotPrefetched):
 		return nil, ErrFileNotInRepo
 	case err != nil:
-		return nil, errors.Annotate(err, "fetching %q of %s/%s", rev, r.repoKey, repoPath).Err()
+		return nil, errors.Annotate(ui.RootCauseError{Err: err}, "fetching %q of %s/%s", rev, r.repoKey, repoPath).Err()
 	default:
 		defer func() { _ = reader.Close() }()
 		return io.ReadAll(reader)
@@ -165,7 +166,7 @@ func (r *remoteRepoImpl) Loader(ctx context.Context, rev string, pkgDir string, 
 	case errors.Is(err, gitsource.ErrMissingObject):
 		return nil, errors.Reason("%s doesn't not contain %q", r.repoKey, rev).Err()
 	case err != nil:
-		return nil, errors.Annotate(err, "prefetching %q of %s/%s", rev, r.repoKey, pkgDir).Err()
+		return nil, errors.Annotate(ui.RootCauseError{Err: err}, "prefetching %q of %s/%s", rev, r.repoKey, pkgDir).Err()
 	}
 
 	return GenericLoader(GenericLoaderParams{
@@ -197,7 +198,7 @@ func (r *remoteRepoImpl) PickMostRecent(ctx context.Context, vers []string) (str
 	}
 	ordered, err := r.repoCache.Order(ctx, r.repoKey.Ref, vers)
 	if err != nil {
-		return "", err
+		return "", ui.RootCauseError{Err: err}
 	}
 	return ordered[len(ordered)-1], nil
 }
