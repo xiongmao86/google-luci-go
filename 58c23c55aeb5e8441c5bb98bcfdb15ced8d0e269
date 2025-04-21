@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474c8e13_e29b6256",
+        "filename": "lucicfg/pkg/repo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-21T21:44:24Z",
+      "side": 1,
+      "message": "actually... this can be further simplified",
+      "range": {
+        "startLine": 383,
+        "startChar": 29,
+        "endLine": 383,
+        "endChar": 39
+      },
+      "revId": "58c23c55aeb5e8441c5bb98bcfdb15ced8d0e269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
