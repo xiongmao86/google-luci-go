@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c574b62d_8a1eae2f",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/custom_selected_chip.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2025-04-21T15:29:39Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "d44a01717e56a1686a452f9313dd67449a202f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40abfb38_d652e34a",
+        "filename": "milo/ui/src/fleet/components/options_dropdown/custom_options_dropdown.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2025-04-21T15:29:39Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "d44a01717e56a1686a452f9313dd67449a202f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
