@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd4df765_b6fca769",
+        "filename": "lucicfg/depsource/gitsource/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-21T21:33:20Z",
+      "side": 1,
+      "message": "sg",
+      "parentUuid": "3c7cd0bd_1b85e30c",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 9
+      },
+      "revId": "a946dbdf344901df48f1bdacde0aec96a97d70ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17f52a58_cbea2c3e",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-08T19:10:19Z",
       "side": 1,
       "message": "is this indirection actually used? i.e. why not always logging.Debugf, like the rest of the CL does.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 6
+      },
+      "revId": "a946dbdf344901df48f1bdacde0aec96a97d70ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e04c2c_d66a9d10",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-21T21:33:20Z",
+      "side": 1,
+      "message": "This allows debug logs here to be controlled via the debugLogs bool - otherwise it will always log at debug level regardless of debugLogs. Added comment.\n\n(sidenote: maybe I should investigate luci logging replacement as my next cleanup target - iiuc most modern logging libraries have ways to turn logs on/off for certain packages in a more configurationey way?)",
+      "parentUuid": "17f52a58_cbea2c3e",
       "range": {
         "startLine": 35,
         "startChar": 1,
