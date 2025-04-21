@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee9f8855_f3d8724b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-21T22:25:36Z",
+      "side": 1,
+      "message": "bonus points, fixed the tests to only do verbose stuff with `go test -v`",
+      "revId": "d7616930ebfa9c191cf6dc989ffe94f75609625f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
