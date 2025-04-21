@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bf3d893_41693724",
+        "filename": "lucicfg/depsource/gitsource/cache.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-21T22:24:07Z",
+      "side": 1,
+      "message": "d\u0027oh. fixed.",
+      "parentUuid": "e6b848cc_29b1086c",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 8
+      },
+      "revId": "0ec773696f82297e493f91eaf31aa9cec205b6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8332e4b_8e26587d",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-21T21:43:20Z",
       "side": 1,
       "message": "I meant this is 100% equivalent to \n\n```\nif b.debugLogs {\n  logging.Debugf(ctx, ...)\n}\n```\n\njust without indirection though a callback (unless I missed a place where this callback is set to anything other than `logging.Debugf`).\n\nAnother alternative would be to add a helper that prepares a context for a git operation. \n\n```\nctx :\u003d b.prepGitCtx(ctx)\n```\n\nand as a part of this preparation it can artifically raise logging level in the context to Info or Error or whatever (and then logging can keep happening using logging.Debugf). This has an advantage is that this change is \"transitive\" and will propagate through subcalls as long as we pass the context.",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 3
+      },
+      "revId": "0ec773696f82297e493f91eaf31aa9cec205b6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c61ee4ad_17e7c30e",
+        "filename": "lucicfg/depsource/gitsource/repo_cache_cat_file_batch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-21T22:24:07Z",
+      "side": 1,
+      "message": "Ah, yeah, got it... I\u0027ll do the context thing.",
+      "parentUuid": "b8332e4b_8e26587d",
       "range": {
         "startLine": 222,
         "startChar": 2,
