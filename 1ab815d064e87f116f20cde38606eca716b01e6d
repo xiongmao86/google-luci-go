@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "be483a86_6a1dd153",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-21T21:45:48Z",
+      "side": 1,
+      "message": "Ah yes with the other `/prpc/` urls,Patchset1 is better.\n\nFrom https://cloud.google.com/appengine/docs/standard/reference/dispatch-yaml?tab\u003dpython#syntax I believe routes are checked sequentially",
+      "parentUuid": "36650205_2c950473",
+      "revId": "1ab815d064e87f116f20cde38606eca716b01e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4587dba4_0fd257e6",
         "filename": "swarming/server/cmd/dispatch.yaml",
         "patchSetId": 3
