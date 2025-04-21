@@ -73,7 +73,7 @@ func New(cacheRoot string, debugLogs bool) (*Cache, error) {
 }
 
 // ForRepo returns a repo-specific cache object which allows you to create new
-// GitFetchers which implement [depsource.Fetcher].
+// GitFetchers which allow you to read blob content from the repo.
 //
 // The state for the RepoCache will be a subdirectory of the Cache's cacheRoot,
 // using Base64URLSafeRaw(SHA256(url)) as the subdirectory name. The

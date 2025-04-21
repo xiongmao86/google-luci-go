@@ -19,14 +19,10 @@ import (
 	"errors"
 	"fmt"
 	"path"
-
-	"go.chromium.org/luci/lucicfg/depsource"
 )
 
 var ErrMissingObject = errors.New("object is missing")
 var ErrObjectNotPrefetched = errors.New("object was not prefeched")
-
-var _ depsource.Fetcher = (*GitFetcher)(nil)
 
 // Read returns the bytes of the blob indicated by pkgRelPath.
 //
