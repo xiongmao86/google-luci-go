@@ -35,13 +35,12 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/openid"
 	"go.chromium.org/luci/server/router"
-	"go.chromium.org/luci/tokenserver/auth/machine"
-
 	internalspb "go.chromium.org/luci/swarming/proto/internals"
 	"go.chromium.org/luci/swarming/server/botsession"
 	"go.chromium.org/luci/swarming/server/cfg"
 	"go.chromium.org/luci/swarming/server/hmactoken"
 	"go.chromium.org/luci/swarming/server/pyproxy"
+	"go.chromium.org/luci/tokenserver/auth/machine"
 )
 
 // RequestBody should be implemented by a JSON-serializable struct representing
