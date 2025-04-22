@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93de2a5f_cad270cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-22T02:56:49Z",
+      "side": 1,
+      "message": "PTAL.\n\nThe test CL https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6477522\n\nThe corresponding build https://ci.chromium.org/ui/p/infra/builders/try/luci-go-lint/b8716924187534144225/overview\n\nIt properly discovered formatting violations (e.g. https://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket/8716924187534144225/+/u/run_golangci-lint_in_swarming/json.output).\n\nBut I\u0027m not sure why they didn\u0027t appear in Gerrit...",
+      "revId": "a9aee5f7662fd1cdb2242b01861d671454113f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
