@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94947712_d503ab60",
+        "filename": "luci_notify/notify/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-22T21:31:23Z",
+      "side": 1,
+      "message": "note you can use https://pkg.go.dev/go.chromium.org/luci/grpc/prpc#ProtocolErrorDetails to do this check in less stringy way",
+      "range": {
+        "startLine": 522,
+        "startChar": 2,
+        "endLine": 524,
+        "endChar": 3
+      },
+      "revId": "8bd9ab3acd5d98e6aca8eb095f208f731b4c706a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
