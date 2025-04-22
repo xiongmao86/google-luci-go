@@ -346,6 +346,30 @@
       },
       "revId": "72aa1c6a6c8bec0568d5192564c515ed66f2c2a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69b2f05b_8dc324c6",
+        "filename": "swarming/server/tasks/update.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-22T18:18:46Z",
+      "side": 1,
+      "message": "Looking at [ndb code](https://github.com/googleapis/python-ndb/blob/main/google/cloud/ndb/model.py#L2646) I think it could recognize the data is compressed and decompress it?",
+      "parentUuid": "1235d532_beece9b4",
+      "range": {
+        "startLine": 256,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 23
+      },
+      "revId": "72aa1c6a6c8bec0568d5192564c515ed66f2c2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
