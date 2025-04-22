@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8362f29_7b3217ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-22T21:56:52Z",
+      "side": 1,
+      "message": "I think we still need to keep updating DeadAfter otherwise the python cron job that detects stuck tasks will be killing tasks update via Go.\n\nGo will use a different mechanism that doesn\u0027t check DeadAfter, but for now these two mechanism are running concurrently (because we need Python one for ChromeOS Swarming).",
+      "revId": "b2557d66f1abae2059b6c0d712813b4d606a37d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "442951f7_175a8498",
+        "filename": "swarming/server/tasks/update.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-22T21:56:52Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\n\nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint run --fix swarming/server/tasks` to fix this.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "b2557d66f1abae2059b6c0d712813b4d606a37d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
