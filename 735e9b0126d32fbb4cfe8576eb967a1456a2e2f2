@@ -120,6 +120,24 @@
       "message": "These things are used in one test only.\n\nWhy are they global vars?",
       "revId": "735e9b0126d32fbb4cfe8576eb967a1456a2e2f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed257a0d_6fd3e70a",
+        "filename": "common/errors/errtag/stacktag/stacktag_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-22T23:39:12Z",
+      "side": 1,
+      "message": "because they are specifically testing the behavior of Capture on init-time errors 😊",
+      "parentUuid": "6d6bb843_907564c8",
+      "revId": "735e9b0126d32fbb4cfe8576eb967a1456a2e2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
