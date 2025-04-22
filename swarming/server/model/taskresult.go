@@ -1045,6 +1045,13 @@ type TaskOutputChunk struct {
 	// invalid. Normally it should be empty. All values are relative to the start
 	// of this chunk offset.
 	Gaps []int32 `gae:"gaps,noindex"`
+
+	// Compressed is a bool on whether the Chunk is zlib-compressed.
+	// It will be set to true if the the chunk is created/updated by the
+	// Go server, so that the Py server knows it need to explicitly decompress
+	// the chunk instead of relying on ndb.
+	// TODO(b/355013226) remove after Swarming python -> go migration.
+	Compressed bool `gae:"compressed,noindex"`
 }
 
 // TaskOutputChunkKey builds a TaskOutputChunk key for the given chunk index.

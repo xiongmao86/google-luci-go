@@ -15,8 +15,12 @@
 package tasks
 
 import (
+	"bytes"
 	"context"
+	"io"
 	"time"
+
+	"github.com/klauspost/compress/zlib"
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
@@ -39,7 +43,7 @@ type UpdateOp struct {
 	// ID of the bot sending the task update.
 	BotID string
 
-	// Updates of the ask.
+	// Updates of the task.
 	// CostUSD is an approximate bot time cost spent executing this task.
 	CostUSD float64
 	// Output is the data to append to the stdout content for the task.
@@ -128,7 +132,7 @@ func (m *managerImpl) runUpdateTxn(ctx context.Context, op *UpdateOp) ([]*model.
 		return nil, nil
 	}
 
-	outputChunks, stdoutChunks, err := op.updateOutput(ctx)
+	chunkEntities, stdoutChunks, err := op.updateOutput(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -136,15 +140,136 @@ func (m *managerImpl) runUpdateTxn(ctx context.Context, op *UpdateOp) ([]*model.
 	trr.StdoutChunks = stdoutChunks
 	trs.StdoutChunks = stdoutChunks
 
-	return outputChunks, nil
+	return chunkEntities, nil
 }
 
 func (op *UpdateOp) updateOutput(ctx context.Context) ([]*model.TaskOutputChunk, int64, error) {
-	return nil, 0, errors.New("not implemented yet")
+	output := op.Output
+
+	type chunk struct {
+		content     []byte
+		outputStart int // output start inside a model.TaskOutputChunk.
+	}
+	var chunks []chunk
+	var chunkEntities []*model.TaskOutputChunk
+	outputChunkStart := op.OutputChunkStart
+	numChunks := op.trr.StdoutChunks
+	for len(output) > 0 {
+		chunkNumber := outputChunkStart / model.ChunkSize
+		if chunkNumber > model.MaxChunks {
+			logging.Warningf(ctx, "Dropping output\n%d bytes were lost", len(op.Output))
+			break
+		}
+		start := int(outputChunkStart % model.ChunkSize)
+		nextStart := min(model.ChunkSize-start, len(output))
+		outputChunk := &model.TaskOutputChunk{
+			Key: model.TaskOutputChunkKey(ctx, op.RequestKey, chunkNumber),
+		}
+		chunks = append(
+			chunks,
+			chunk{content: output[:nextStart], outputStart: start})
+		chunkEntities = append(chunkEntities, outputChunk)
+
+		output = output[nextStart:]
+		numChunks = max(numChunks, chunkNumber+1)
+		outputChunkStart = (chunkNumber + 1) * model.ChunkSize
+	}
+
+	if len(chunkEntities) == 0 {
+		return nil, numChunks, nil
+	}
+
+	merr := make(errors.MultiError, len(chunkEntities))
+	if err := datastore.Get(ctx, chunkEntities); err != nil {
+		var ok bool
+		if merr, ok = err.(errors.MultiError); !ok {
+			return nil, numChunks, err
+		}
+	}
+
+	for i, oc := range chunkEntities {
+		if merr[i] != nil {
+			if errors.Is(merr[i], datastore.ErrNoSuchEntity) {
+				chunkEntities[i] = &model.TaskOutputChunk{
+					Key: oc.Key,
+				}
+				oc = chunkEntities[i]
+			} else {
+				return nil, numChunks, errors.Annotate(merr[i], "failed to get output chunk #%d", i).Err()
+			}
+		}
+
+		chunkContent, err := decompress(oc.Chunk)
+		if err != nil {
+			return nil, numChunks, errors.Annotate(err, "failed to decompress output chunk #%d", i).Err()
+		}
+
+		if len(chunkContent) < chunks[i].outputStart {
+			// There's a gap between the existing content and the new one,
+			// fill up with empty data.
+			chunkContent = append(chunkContent, bytes.Repeat([]byte{0}, chunks[i].outputStart-len(chunkContent))...)
+		}
+
+		// Append/merge new content with the existing.
+		start := int32(chunks[i].outputStart)
+		end := start + int32(len(chunks[i].content))
+		origChunk := chunkContent
+		chunkContent = append(chunkContent[:start], chunks[i].content...)
+		if len(origChunk) > int(end) {
+			chunkContent = append(chunkContent, origChunk[end:]...)
+		}
+
+		compressed, err := compress(chunkContent)
+		if err != nil {
+			return nil, numChunks, errors.Annotate(err, "failed to compress output chunk #%d", i).Err()
+		}
+		oc.Chunk = compressed
+		oc.Compressed = true
+	}
+
+	return chunkEntities, numChunks, nil
 }
 
 func addServerVersion(versions []string, newVersion string) []string {
 	versionSet := stringset.NewFromSlice(versions...)
 	versionSet.Add(newVersion)
 	return versionSet.ToSortedSlice()
+}
+
+func decompress(compressed []byte) ([]byte, error) {
+	if len(compressed) == 0 {
+		return nil, nil
+	}
+	zr, err := zlib.NewReader(bytes.NewReader(compressed))
+	if err != nil {
+		return nil, errors.Annotate(err, "opening zlib reader").Err()
+	}
+	defer func() { _ = zr.Close() }()
+	raw, err := io.ReadAll(zr)
+	if err != nil {
+		return nil, errors.Annotate(err, "decompressing").Err()
+	}
+	if err := zr.Close(); err != nil {
+		return nil, errors.Annotate(err, "closing zlib reader").Err()
+	}
+	return raw, nil
+}
+
+func compress(raw []byte) ([]byte, error) {
+	buf := &bytes.Buffer{}
+	zw := zlib.NewWriter(buf)
+	if _, err := zw.Write(raw); err != nil {
+		return nil, errors.Annotate(err, "compressing").Err()
+	}
+	if err := zw.Close(); err != nil {
+		return nil, errors.Annotate(err, "closing zlib writer").Err()
+	}
+	return buf.Bytes(), nil
+}
+
+func appendGap(gaps []int32, start, end int32) []int32 {
+	if start == end {
+		return gaps
+	}
+	return append(gaps, start, end)
 }
