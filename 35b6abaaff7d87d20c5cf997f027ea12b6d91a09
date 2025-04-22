@@ -16,6 +16,24 @@
       "message": "WIP",
       "revId": "35b6abaaff7d87d20c5cf997f027ea12b6d91a09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c24ad4b_f1644147",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-04-22T13:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "476d4b92_cf6656fa",
+      "revId": "35b6abaaff7d87d20c5cf997f027ea12b6d91a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
