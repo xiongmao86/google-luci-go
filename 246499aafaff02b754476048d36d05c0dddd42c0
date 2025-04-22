@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2f2b436_91e96b8f",
+        "filename": "swarming/server/tasks/update.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-22T22:25:01Z",
+      "side": 1,
+      "message": "It is actually\n\n```\n    run_result.dead_after_ts \u003d now + datetime.timedelta(\n        seconds\u003drequest.bot_ping_tolerance_secs)\n```\n\n:-/\n\nThis bot_ping_tolerance_secs stuff will be removed as well at some point. It makes no sense to make it configurable per-task (and as far as I know, no one uses non-default values).",
+      "range": {
+        "startLine": 108,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 26
+      },
+      "revId": "246499aafaff02b754476048d36d05c0dddd42c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
