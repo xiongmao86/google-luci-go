@@ -16,6 +16,24 @@
       "message": "Here is the proposed final proto for test results and failure reason.\n\nNote that it may be slightly out of sync with the status_v2 CL, in which case the status_v2 CL takes precedence: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6446855\n\nThe goal of this CL is not to be submitted as a whole, but to document the design.  the protos will then be updated piece by piece as we proceed with the implementation.\n\nAll comments, questions and feedback appreciated.",
       "revId": "f40bf7e1ace23baf7be3e834a21904cd0c7993f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ac3b29_539c212e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-22T07:09:26Z",
+      "side": 1,
+      "message": "If it\u0027s not too hard, it might be nice to rebase the CL on top of main so that we can see only the changes?",
+      "parentUuid": "daad85c7_a277bbaa",
+      "revId": "f40bf7e1ace23baf7be3e834a21904cd0c7993f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
