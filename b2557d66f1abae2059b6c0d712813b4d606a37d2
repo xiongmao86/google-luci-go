@@ -39,6 +39,30 @@
       },
       "revId": "b2557d66f1abae2059b6c0d712813b4d606a37d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ef42e6_8f7acdbb",
+        "filename": "swarming/server/tasks/update.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-22T22:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "442951f7_175a8498",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "b2557d66f1abae2059b6c0d712813b4d606a37d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
