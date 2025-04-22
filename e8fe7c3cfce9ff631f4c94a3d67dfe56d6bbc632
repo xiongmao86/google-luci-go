@@ -34,6 +34,24 @@
       "parentUuid": "73cd9461_3af4a387",
       "revId": "e8fe7c3cfce9ff631f4c94a3d67dfe56d6bbc632",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f9e652d_58ed2463",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-22T02:30:26Z",
+      "side": 1,
+      "message": "No, it is v2.\n\nLooks like v2 golangci-lint just silently ignores the current config.\n\nBefore this CL, the config for project.yaml was also ignored, but config for library.yaml was almost (but not entirely) correct, which was causing errors. We \"fixed\" it by making it be ignored as well.\n\nI\u0027ll make a CL to fix both project.yaml and library.yaml.",
+      "parentUuid": "634977ea_b9df7207",
+      "revId": "e8fe7c3cfce9ff631f4c94a3d67dfe56d6bbc632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
