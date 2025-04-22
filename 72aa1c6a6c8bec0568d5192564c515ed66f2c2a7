@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0838daff_8fb3e21b",
+        "filename": "swarming/server/tasks/update.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-22T00:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff036de5_dfe3ca09",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "72aa1c6a6c8bec0568d5192564c515ed66f2c2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d945204b_8f642855",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-04-21T20:47:05Z",
       "side": 1,
       "message": "task",
+      "range": {
+        "startLine": 45,
+        "startChar": 19,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "72aa1c6a6c8bec0568d5192564c515ed66f2c2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7de3a2df_e25ebc29",
+        "filename": "swarming/server/tasks/update.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-22T00:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d945204b_8f642855",
       "range": {
         "startLine": 45,
         "startChar": 19,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c16404_89e81624",
+        "filename": "swarming/server/tasks/update.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-22T00:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e30d7978_5e439a46",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 13
+      },
+      "revId": "72aa1c6a6c8bec0568d5192564c515ed66f2c2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3eb4635_b509b5a1",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-04-21T20:47:05Z",
       "side": 1,
       "message": "I don\u0027t understand this part, in particular in relation to what happens later on lines 250-251. \n\nCan this logic be simplified to make it easier to read?\n\nBasically:\n1. Read existing chunk data.\n2. Extend it with zeroes until its size is `outPutStart + len(chunks[i].content)`.\n3. Copy `chunks[i].content` into the chunk data starting at offset `outPutStart`.\n4. Store the resulting chunk back.\n\nI think this will take care of inserting 0s where necessary and it will be easier to follow.",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 14
+      },
+      "revId": "72aa1c6a6c8bec0568d5192564c515ed66f2c2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baedc56f_e8512210",
+        "filename": "swarming/server/tasks/update.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-22T00:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3eb4635_b509b5a1",
       "range": {
         "startLine": 213,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f518823_b03e22c5",
+        "filename": "swarming/server/tasks/update.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-22T00:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30ff9000_d9a5ec30",
+      "range": {
+        "startLine": 248,
+        "startChar": 2,
+        "endLine": 248,
+        "endChar": 19
+      },
+      "revId": "72aa1c6a6c8bec0568d5192564c515ed66f2c2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7674f06f_16656e28",
@@ -146,6 +266,30 @@
       "writtenOn": "2025-04-21T20:47:05Z",
       "side": 1,
       "message": "I\u0027m not sure the Python side will be able to recognize this is zlib-compressed data. Python side uses some hidden datastore field annotations that are impossible to set from the Go side. As a result, it will read the zlib data and think it is uncompressed one. I\u0027m 80% sure this will happen.\n\nWe may need to add an explicit entity field (like `compressed`) to signal to the Python side it needs to do explicit uncompression (instead of relying on ndb to do it, because it won\u0027t be doing it).",
+      "range": {
+        "startLine": 256,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 23
+      },
+      "revId": "72aa1c6a6c8bec0568d5192564c515ed66f2c2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f31f1f64_824cac59",
+        "filename": "swarming/server/tasks/update.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-22T00:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7674f06f_16656e28",
       "range": {
         "startLine": 256,
         "startChar": 2,
