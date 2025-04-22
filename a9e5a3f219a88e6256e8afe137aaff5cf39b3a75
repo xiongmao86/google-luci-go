@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cbba00d_4967aa2e",
+        "filename": "resultdb/sink/proto/v1/test_result.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-22T05:10:11Z",
+      "side": 1,
+      "message": "maybe get rid of \"new\", it is redundant with deprecated and will not age well.",
+      "range": {
+        "startLine": 45,
+        "startChar": 17,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9a23fde8_dcf91f90",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/sink/proto/v1/test_result.proto",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "  // DEPRECATED: uploaders should set test_id_structured only.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a9e5a3f219a88e6256e8afe137aaff5cf39b3a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
