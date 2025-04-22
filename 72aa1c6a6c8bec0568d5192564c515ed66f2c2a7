@@ -370,6 +370,30 @@
       },
       "revId": "72aa1c6a6c8bec0568d5192564c515ed66f2c2a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7025b378_f12ef6a1",
+        "filename": "swarming/server/tasks/update.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-22T18:24:55Z",
+      "side": 1,
+      "message": "We don\u0027t use this library. We use https://github.com/GoogleCloudPlatform/datastore-ndb-python (since we run super deprecated Py2). It doesn\u0027t do this \"recognition\" https://github.com/GoogleCloudPlatform/datastore-ndb-python/blob/master/ndb/model.py#L1726\n\nIt instead uses \"meaning URI\" annotation on the field: https://github.com/GoogleCloudPlatform/datastore-ndb-python/blob/master/ndb/model.py#L1760\n\nThis annotation is impossible to set from Go side (it doesn\u0027t exist in normal Cloud Datastore API, only in the old GAE-only API). That\u0027s the reason why newer NDB library does zlib header checking (because it likewise can\u0027t set this meaning IIUC).",
+      "parentUuid": "69b2f05b_8dc324c6",
+      "range": {
+        "startLine": 256,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 23
+      },
+      "revId": "72aa1c6a6c8bec0568d5192564c515ed66f2c2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
