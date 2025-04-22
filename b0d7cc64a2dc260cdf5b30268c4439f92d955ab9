@@ -16,6 +16,29 @@
       "message": "LGTM but can you update the demo link?",
       "revId": "b0d7cc64a2dc260cdf5b30268c4439f92d955ab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "382f2ec2_9ca6909a",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/rri_text_filter.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-04-22T08:14:43Z",
+      "side": 1,
+      "message": "Why do we need this?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "b0d7cc64a2dc260cdf5b30268c4439f92d955ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
