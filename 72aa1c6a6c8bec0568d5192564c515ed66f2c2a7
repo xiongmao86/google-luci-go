@@ -394,6 +394,30 @@
       },
       "revId": "72aa1c6a6c8bec0568d5192564c515ed66f2c2a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58c4a9dc_5db13e9b",
+        "filename": "swarming/server/tasks/update.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-22T18:26:12Z",
+      "side": 1,
+      "message": "I guess we can use zlib header checking as well. But it will require changing Py code either way (same as when using separate field).",
+      "parentUuid": "7025b378_f12ef6a1",
+      "range": {
+        "startLine": 256,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 23
+      },
+      "revId": "72aa1c6a6c8bec0568d5192564c515ed66f2c2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
