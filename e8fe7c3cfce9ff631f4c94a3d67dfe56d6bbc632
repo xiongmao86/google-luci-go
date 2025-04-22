@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73cd9461_3af4a387",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-04-22T02:07:17Z",
+      "side": 1,
+      "message": "Hmm, why this config doesn\u0027t match with the document\nhttps://golangci-lint.run/usage/formatters/#gci",
+      "revId": "e8fe7c3cfce9ff631f4c94a3d67dfe56d6bbc632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
