@@ -418,6 +418,30 @@
       },
       "revId": "72aa1c6a6c8bec0568d5192564c515ed66f2c2a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a741d6b_b3f65925",
+        "filename": "swarming/server/tasks/update.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-22T18:33:37Z",
+      "side": 1,
+      "message": "I\u0027ll do zlib header checking.",
+      "parentUuid": "58c4a9dc_5db13e9b",
+      "range": {
+        "startLine": 256,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 23
+      },
+      "revId": "72aa1c6a6c8bec0568d5192564c515ed66f2c2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
