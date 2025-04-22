@@ -16,6 +16,74 @@
       "message": "ptal",
       "revId": "735e9b0126d32fbb4cfe8576eb967a1456a2e2f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10a7ca1b_782b3026",
+        "filename": "common/errors/errtag/stacktag/stacktag.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-22T23:08:02Z",
+      "side": 1,
+      "message": "I would recommend pointing to some good leaf code in the documentation, especially if there\u0027s a particular use case that informed the implementation of this library.",
+      "revId": "735e9b0126d32fbb4cfe8576eb967a1456a2e2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d309fcf_11257090",
+        "filename": "common/errors/errtag/stacktag/stacktag.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-22T23:08:02Z",
+      "side": 1,
+      "message": "Just an idea with no logical home:\n\nWould it be possible to record how *many* stacks were captured and smashed into one stack?\n\nPicking the single longest stack trace is as good an idea as any, but some record of how many stacks total were captured might be useful for debugging purposes later.",
+      "revId": "735e9b0126d32fbb4cfe8576eb967a1456a2e2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1460815b_c23827a1",
+        "filename": "common/errors/errtag/stacktag/stacktag_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-22T23:08:02Z",
+      "side": 1,
+      "message": "I don\u0027t get it. The longest one wins?\n\nAlso I like how the word `short` is longer than the word `long`.",
+      "revId": "735e9b0126d32fbb4cfe8576eb967a1456a2e2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d6bb843_907564c8",
+        "filename": "common/errors/errtag/stacktag/stacktag_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-22T23:08:02Z",
+      "side": 1,
+      "message": "These things are used in one test only.\n\nWhy are they global vars?",
+      "revId": "735e9b0126d32fbb4cfe8576eb967a1456a2e2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
