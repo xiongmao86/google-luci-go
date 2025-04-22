@@ -23,6 +23,7 @@ import (
 	"go.chromium.org/luci/starlark/interpreter"
 
 	"go.chromium.org/luci/lucicfg/fileset"
+	"go.chromium.org/luci/lucicfg/internal/ui"
 	"go.chromium.org/luci/lucicfg/pkg/gitsource"
 )
 
@@ -114,7 +115,10 @@ type remoteRepoImpl struct {
 // Fetch implements Repo.
 func (r *remoteRepoImpl) Fetch(ctx context.Context, rev string, repoPath string) ([]byte, error) {
 	dat, err := r.repoCache.ReadSingleFile(ctx, rev, repoPath)
-	return dat, errors.Annotate(err, "fetching %q of %s/%s", rev, r.repoKey, repoPath).Err()
+	if err != nil {
+		return nil, errors.Annotate(ui.RootCauseError{Err: err}, "fetching %q of %s/%s", rev, r.repoKey, repoPath).Err()
+	}
+	return dat, nil
 }
 
 // IsOverride implements Repo.
@@ -142,7 +146,7 @@ func (r *remoteRepoImpl) Loader(ctx context.Context, rev string, pkgDir string, 
 	case errors.Is(err, gitsource.ErrMissingObject):
 		return nil, errors.Reason("%s doesn't not contain %q", r.repoKey, rev).Err()
 	case err != nil:
-		return nil, errors.Annotate(err, "prefetching %q of %s/%s", rev, r.repoKey, pkgDir).Err()
+		return nil, errors.Annotate(ui.RootCauseError{Err: err}, "prefetching %q of %s/%s", rev, r.repoKey, pkgDir).Err()
 	}
 
 	return GenericLoader(GenericLoaderParams{
@@ -173,7 +177,7 @@ func (r *remoteRepoImpl) PickMostRecent(ctx context.Context, vers []string) (str
 	}
 	ordered, err := r.repoCache.Order(ctx, r.repoKey.Ref, vers)
 	if err != nil {
-		return "", err
+		return "", ui.RootCauseError{Err: err}
 	}
 	return ordered[len(ordered)-1], nil
 }
