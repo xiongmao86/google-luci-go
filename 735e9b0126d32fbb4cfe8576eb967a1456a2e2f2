@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a79df03_e94b2acf",
+        "filename": "common/errors/errtag/stacktag/stacktag.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-22T23:45:59Z",
+      "side": 1,
+      "message": "in theory... maybe... but this CL is strictly better than what we do now (i.e. pick the first stack in the deepest error in the tree and totally ignore the rest) and no one noticed this for the last decade or so 😄.\n\nIf it turns out to be confusing for some reason, the merging logic and/or retained type can be adjusted - for example I could imagine always collecting a trace and storing the longest stack per goroutine. That would get us most of the way back to the existing behavior (but also would likely need munging again to be compatible with e.g. google cloud error reporting which isn\u0027t expecting a panapoly of stacks for a single error)",
+      "parentUuid": "2d309fcf_11257090",
+      "revId": "735e9b0126d32fbb4cfe8576eb967a1456a2e2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1460815b_c23827a1",
