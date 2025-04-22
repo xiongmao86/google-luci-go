@@ -16,6 +16,24 @@
       "message": "Hmm, why this config doesn\u0027t match with the document\nhttps://golangci-lint.run/usage/formatters/#gci",
       "revId": "e8fe7c3cfce9ff631f4c94a3d67dfe56d6bbc632",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "634977ea_b9df7207",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-22T02:15:56Z",
+      "side": 1,
+      "message": "Good question. At least [library.yaml] and [project.yaml] are matching now (and they both look wrong and don\u0027t match infra.git\u0027s [config]).\n\nThis looks like luci-go might be using v1 of golangci-lint somehow.\n\n[library.yaml]: https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/scripts/golangci/library.yaml\n[project.yaml]: https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/scripts/golangci/project.yaml\n[config]: https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/.golangci.yml",
+      "parentUuid": "73cd9461_3af4a387",
+      "revId": "e8fe7c3cfce9ff631f4c94a3d67dfe56d6bbc632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
