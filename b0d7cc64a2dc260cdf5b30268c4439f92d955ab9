@@ -39,6 +39,30 @@
       },
       "revId": "b0d7cc64a2dc260cdf5b30268c4439f92d955ab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92712c87_ddeb4a69",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/rri_text_filter.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-04-22T13:35:00Z",
+      "side": 1,
+      "message": "so that the filter search bar isn\u0027t focused, as it is the default behavior for the container",
+      "parentUuid": "382f2ec2_9ca6909a",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "b0d7cc64a2dc260cdf5b30268c4439f92d955ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
