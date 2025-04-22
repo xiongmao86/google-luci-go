@@ -15,6 +15,7 @@
 package tasks
 
 import (
+	"bytes"
 	"context"
 	"testing"
 	"time"
@@ -89,6 +90,162 @@ func TestUpdateOp(t *testing.T) {
 			outcome, err := mgr.UpdateTxn(ctx, op)
 			assert.NoErr(t, err)
 			assert.That(t, outcome.MustStop, should.BeTrue)
+		})
+
+		t.Run("update_task", func(t *ftt.Test) {
+			createTaskEntities(apipb.TaskState_RUNNING)
+			op := &UpdateOp{
+				RequestKey:       reqKey,
+				BotID:            "bot1",
+				CostUSD:          10,
+				Output:           bytes.Repeat([]byte("a"), 100),
+				OutputChunkStart: 0,
+			}
+			outcome, err := mgr.UpdateTxn(ctx, op)
+			assert.NoErr(t, err)
+			assert.That(t, outcome.MustStop, should.BeFalse)
+
+			trs := &model.TaskResultSummary{Key: model.TaskResultSummaryKey(ctx, reqKey)}
+			assert.NoErr(t, datastore.Get(ctx, trs))
+			assert.That(t, trs.CostUSD, should.Equal(op.CostUSD))
+			assert.That(t, trs.ServerVersions, should.Match([]string{"cur-version", "v1", "v2"}))
+			assert.That(t, trs.StdoutChunks, should.Equal(int64(1)))
+			assert.That(t, trs.Modified, should.Match(now))
+		})
+	})
+}
+
+func TestUpdateOutput(t *testing.T) {
+	t.Parallel()
+
+	ftt.Run("updateOutput", t, func(t *ftt.Test) {
+		ctx := memory.Use(context.Background())
+
+		taskID := "65aba3a3e6b99200"
+		reqKey, err := model.TaskIDToRequestKey(ctx, taskID)
+		assert.NoErr(t, err)
+
+		createTaskEntities := func(stdoutChunks int64, lastChunkLegth int) (*model.TaskRunResult, []*model.TaskOutputChunk) {
+			trr := &model.TaskRunResult{
+				Key: model.TaskRunResultKey(ctx, reqKey),
+				TaskResultCommon: model.TaskResultCommon{
+					StdoutChunks: stdoutChunks,
+				},
+			}
+
+			chunks := make([]*model.TaskOutputChunk, stdoutChunks)
+			for i := int64(0); i < stdoutChunks; i++ {
+				content := bytes.Repeat([]byte("a"), model.ChunkSize)
+				if i == stdoutChunks-1 {
+					content = content[:lastChunkLegth]
+
+				}
+				compressed, err := compress(content)
+				assert.NoErr(t, err)
+				chunks[i] = &model.TaskOutputChunk{
+					Key:   model.TaskOutputChunkKey(ctx, reqKey, i),
+					Chunk: compressed,
+				}
+			}
+			assert.NoErr(t, datastore.Put(ctx, trr, chunks))
+			return trr, chunks
+		}
+
+		call := func(trr *model.TaskRunResult, outputChunkStart int64, outputLength int) ([]*model.TaskOutputChunk, int64) {
+			op := &UpdateOp{
+				RequestKey:       reqKey,
+				BotID:            "bot1",
+				trr:              trr,
+				Output:           bytes.Repeat([]byte("a"), outputLength),
+				OutputChunkStart: outputChunkStart,
+			}
+
+			chunks, stdoutChunks, err := op.updateOutput(ctx)
+			assert.NoErr(t, err)
+			return chunks, stdoutChunks
+		}
+
+		compare := func(chunk *model.TaskOutputChunk, expected []byte) {
+			decompressed, err := decompress(chunk.Chunk)
+			assert.NoErr(t, err)
+			assert.That(t, decompressed, should.Match(expected))
+		}
+
+		t.Run("first_time_update_output_less_than_a_chunk", func(t *ftt.Test) {
+			trr, _ := createTaskEntities(0, 0)
+			chunks, stdoutChunks := call(trr, 0, 100)
+			assert.That(t, stdoutChunks, should.Equal(int64(1)))
+			assert.That(t, len(chunks), should.Equal(1))
+			compare(chunks[0], bytes.Repeat([]byte("a"), 100))
+		})
+
+		t.Run("first_time_update_output_multiple_chunks", func(t *ftt.Test) {
+			trr, _ := createTaskEntities(0, 0)
+			chunks, stdoutChunks := call(trr, 0, model.ChunkSize+100)
+			assert.That(t, stdoutChunks, should.Equal(int64(2)))
+			assert.That(t, len(chunks), should.Equal(2))
+			compare(chunks[0], bytes.Repeat([]byte("a"), model.ChunkSize))
+			compare(chunks[1], bytes.Repeat([]byte("a"), 100))
+		})
+
+		t.Run("new_output_from_a_fresh_chunk_no_gap", func(t *ftt.Test) {
+			trr, _ := createTaskEntities(1, model.ChunkSize)
+			chunks, stdoutChunks := call(trr, model.ChunkSize, model.ChunkSize+100)
+			assert.That(t, stdoutChunks, should.Equal(int64(3)))
+			assert.That(t, len(chunks), should.Equal(2))
+			compare(chunks[0], bytes.Repeat([]byte("a"), model.ChunkSize))
+			compare(chunks[1], bytes.Repeat([]byte("a"), 100))
+
+		})
+
+		t.Run("new_output_from_a_fresh_chunk_with_gap", func(t *ftt.Test) {
+			trr, _ := createTaskEntities(1, model.ChunkSize)
+			chunks, stdoutChunks := call(trr, model.ChunkSize+5, model.ChunkSize+100)
+			assert.That(t, stdoutChunks, should.Equal(int64(3)))
+			assert.That(t, len(chunks), should.Equal(2))
+			expectedChunk := bytes.Repeat([]byte{0}, 5)
+			expectedChunk = append(expectedChunk, bytes.Repeat([]byte("a"), model.ChunkSize-5)...)
+			compare(chunks[0], expectedChunk)
+			compare(chunks[1], bytes.Repeat([]byte("a"), 105))
+		})
+
+		t.Run("new_output_append_to_existing_chunk_no_gap", func(t *ftt.Test) {
+			trr, _ := createTaskEntities(1, 100)
+			chunks, stdoutChunks := call(trr, 100, model.ChunkSize-100)
+			assert.That(t, stdoutChunks, should.Equal(int64(1)))
+			assert.That(t, len(chunks), should.Equal(1))
+			compare(chunks[0], bytes.Repeat([]byte("a"), model.ChunkSize))
+		})
+
+		t.Run("new_output_append_to_existing_chunk_with_gap", func(t *ftt.Test) {
+			trr, _ := createTaskEntities(2, 100)
+			chunks, stdoutChunks := call(trr, model.ChunkSize+110, 500)
+			assert.That(t, stdoutChunks, should.Equal(int64(2)))
+			assert.That(t, len(chunks), should.Equal(1))
+			expectedChunk := bytes.Repeat([]byte("a"), 100)
+			expectedChunk = append(expectedChunk, bytes.Repeat([]byte{0}, 10)...)
+			expectedChunk = append(expectedChunk, bytes.Repeat([]byte("a"), 500)...)
+			compare(chunks[0], expectedChunk)
+		})
+
+		t.Run("new_output_merge_to_existing_chunk_shorter_than_existing", func(t *ftt.Test) {
+			trr, _ := createTaskEntities(2, 100)
+			// The end of new content is before the end of existing content.
+			chunks, stdoutChunks := call(trr, model.ChunkSize+20, 50)
+			assert.That(t, stdoutChunks, should.Equal(int64(2)))
+			assert.That(t, len(chunks), should.Equal(1))
+			expectedChunk := bytes.Repeat([]byte("a"), 100)
+			compare(chunks[0], expectedChunk)
+		})
+
+		t.Run("new_output_merge_to_existing_chunk_longer_than_existing", func(t *ftt.Test) {
+			trr, _ := createTaskEntities(2, 100)
+			// The end of new content is before the end of existing content.
+			chunks, stdoutChunks := call(trr, model.ChunkSize+20, 100)
+			assert.That(t, stdoutChunks, should.Equal(int64(2)))
+			assert.That(t, len(chunks), should.Equal(1))
+			expectedChunk := bytes.Repeat([]byte("a"), 120)
+			compare(chunks[0], expectedChunk)
 		})
 	})
 }
