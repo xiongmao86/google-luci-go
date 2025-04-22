@@ -871,6 +871,9 @@ func TestQueryTestVariants(t *testing.T) {
 							Expected: false,
 							Status:   pb.TestStatus_FAIL,
 							FailureReason: &pb.FailureReason{
+								Errors: []*pb.FailureReason_Error{
+									{Message: "failure reason"},
+								},
 								PrimaryErrorMessage: "failure reason",
 							},
 							Duration:    duration,
