@@ -1,0 +1,92 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "779b49dd_a3b32dff",
+        "filename": "milo/ui/src/common/layouts/app_bar/app_details/app_details.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-22T22:02:02Z",
+      "side": 1,
+      "message": "please remove editing related comments",
+      "range": {
+        "startLine": 23,
+        "startChar": 20,
+        "endLine": 23,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6af0f180_8a9f8e95",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/common/layouts/app_bar/app_details/app_details.tsx",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "  StyledAppBarText,\n  StyledAppBarLink,\n"
+            },
+            {
+              "path": "milo/ui/src/common/layouts/app_bar/app_details/app_details.tsx",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": "              sx\u003d{{ ml: 2, mr: 2 }}\n"
+            },
+            {
+              "path": "milo/ui/src/common/layouts/app_bar/app_details/app_details.tsx",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "milo/ui/src/common/layouts/app_bar/app_details/app_details.tsx",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "              sx\u003d{{ pr: 2 }}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aae8cc0745049ed8c782cfcf512cda62cf976aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d2ede9_2604be1a",
+        "filename": "milo/ui/src/common/layouts/app_bar/feedback.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-22T22:02:02Z",
+      "side": 1,
+      "message": "redundant?",
+      "revId": "aae8cc0745049ed8c782cfcf512cda62cf976aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

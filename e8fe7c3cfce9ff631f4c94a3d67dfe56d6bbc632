@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77308d43_d2ff4e78",
+        "filename": "milo/ui/src/common/layouts/app_bar/app_bar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-22T22:02:02Z",
+      "side": 0,
+      "message": "You probably want to preserve this comment.",
+      "revId": "e8fe7c3cfce9ff631f4c94a3d67dfe56d6bbc632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "859b1a66_a4929bf6",
+        "filename": "milo/ui/src/common/layouts/app_bar/app_bar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-22T22:02:02Z",
+      "side": 0,
+      "message": "likewise",
+      "revId": "e8fe7c3cfce9ff631f4c94a3d67dfe56d6bbc632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc86c750_37614952",
+        "filename": "milo/ui/src/common/layouts/app_bar/app_details/app_details.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-22T22:02:02Z",
+      "side": 0,
+      "message": "Keep comment?",
+      "revId": "e8fe7c3cfce9ff631f4c94a3d67dfe56d6bbc632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
