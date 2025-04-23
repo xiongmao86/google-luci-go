@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7301da_9ebff680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-23T22:13:52Z",
+      "side": 1,
+      "message": "lgtm w/ a comment",
+      "revId": "72496975c1f5fffd4f6b84becac2ecb59bf139ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed94f4ee_c6c5380b",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-23T22:13:52Z",
+      "side": 1,
+      "message": "Looking at the current code, I don\u0027t think we need ResultSummary any more.",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 14
+      },
+      "revId": "72496975c1f5fffd4f6b84becac2ecb59bf139ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
