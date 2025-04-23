@@ -133,7 +133,7 @@ const columns = [
       headerName: 'Material Sourcing Target Delivery Date',
       flex: 1,
     },
-    valueGetter: (rr: ResourceRequest) => toIsoString(rr.procurementEndDate),
+    valueGetter: (rr: ResourceRequest) => toIsoString(rr.procurementActualDeliveryDate),
   },
   {
     id: 'build_target_delivery_date',
@@ -142,7 +142,7 @@ const columns = [
       headerName: 'Build Target Delivery Date',
       flex: 1,
     },
-    valueGetter: (rr: ResourceRequest) => toIsoString(rr.buildEndDate),
+    valueGetter: (rr: ResourceRequest) => toIsoString(rr.buildActualDeliveryDate),
   },
   {
     id: 'qa_target_delivery_date',
@@ -151,7 +151,7 @@ const columns = [
       headerName: 'QA Target Delivery Date',
       flex: 1,
     },
-    valueGetter: (rr: ResourceRequest) => toIsoString(rr.qaEndDate),
+    valueGetter: (rr: ResourceRequest) => toIsoString(rr.qaActualDeliveryDate),
   },
   {
     id: 'config_target_delivery_date',
