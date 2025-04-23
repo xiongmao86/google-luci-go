@@ -53,8 +53,8 @@ type CompleteOp struct {
 	// Updates of the ask.
 	// Canceled is a bool on whether the task has been canceled at set up stage.
 	Canceled bool
-	// TODO: add fields to handle other type of task completion, e.g. abandon a task.
-
+	// Abandoned is a bool on whether the task has been abandoned.
+	Abandoned bool
 	// CASOutputRoot is the digest of the output root uploaded to RBE-CAS.
 	CASOutputRoot model.CASReference
 	// CIPDPins is resolved versions of all the CIPD packages used in the task.
@@ -88,6 +88,10 @@ type CompleteTxnOutcome struct {
 
 // CompleteTxn updates the task and marks it as completed.
 func (m *managerImpl) CompleteTxn(ctx context.Context, op *CompleteOp) (*CompleteTxnOutcome, error) {
+	if op.Abandoned && !m.allowAbandoningTasks {
+		return nil, nil
+	}
+
 	tr := op.Request
 	taskID := model.RequestKeyToTaskID(tr.Key, model.AsRunResult)
 
@@ -178,6 +182,16 @@ func (m *managerImpl) CompleteTxn(ctx context.Context, op *CompleteOp) (*Complet
 		trr.ExitCode.Unset()
 		trr.DurationSecs.Unset()
 	}
+	if op.Abandoned {
+		setExitCodeAndDurationFallbacks(trr, now)
+		trr.InternalFailure = true
+		// Set Abandoned timestamp only if the task ends with "BOT_DIED".
+		// If the task is abandoned during cancellation, its Abandoned timestamp
+		// has been set when cancellation happened.
+		if newState == apipb.TaskState_BOT_DIED {
+			trr.Abandoned = datastore.NewIndexedNullable(now)
+		}
+	}
 
 	trr.CASOutputRoot = op.CASOutputRoot
 	trr.CIPDPins = op.CIPDPins
@@ -201,10 +215,14 @@ func (m *managerImpl) CompleteTxn(ctx context.Context, op *CompleteOp) (*Complet
 		return nil, status.Errorf(codes.Internal, "failed to save task %q: %s", taskID, err)
 	}
 
-	botEventType, err := calculateBotEventType(trs.State)
-	if err != nil {
-		logging.Errorf(ctx, "failed to calculate bot event type for completing %q: %s", taskID, err)
-		return nil, status.Errorf(codes.Internal, "failed to calculate bot event type for completing %q", taskID)
+	var botEventType model.BotEventType
+	if !op.Abandoned {
+		// No need to calculate BotEventType for abandoning a task.
+		botEventType, err = calculateBotEventType(trs.State)
+		if err != nil {
+			logging.Errorf(ctx, "failed to calculate bot event type for completing %q: %s", taskID, err)
+			return nil, status.Errorf(codes.Internal, "failed to calculate bot event type for completing %q", taskID)
+		}
 	}
 
 	// PubSub notification and update BuildTask
@@ -236,6 +254,10 @@ func (op *CompleteOp) calculateState(trr *model.TaskRunResult) apipb.TaskState {
 	switch {
 	case op.Canceled:
 		return apipb.TaskState_CANCELED
+	case trr.Killing && op.Abandoned:
+		return apipb.TaskState_KILLED
+	case op.Abandoned:
+		return apipb.TaskState_BOT_DIED
 	case trr.Killing && op.ExitCode != nil:
 		return apipb.TaskState_KILLED
 	case op.HardTimeout || op.IOTimeout:
