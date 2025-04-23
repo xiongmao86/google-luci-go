@@ -423,15 +423,28 @@ func (u *Update) Submit(ctx context.Context) (*SubmittedUpdate, error) {
 			}
 		}
 		if submitted.AbandonedTaskID != "" {
-			_, err := u.TasksManager.AbandonTxn(ctx, &tasks.AbandonOp{
-				BotID:  u.BotID,
-				TaskID: submitted.AbandonedTaskID,
-			})
+			reqKey, err := model.TaskIDToRequestKey(ctx, submitted.AbandonedTaskID)
 			if err != nil {
-				return err
+				// This should never happen: we take this ID from inside BotInfo entity,
+				// where it was already validated.
+				return errors.Annotate(err, "bad abandoned task ID").Err()
+			}
+			switch tr, err := model.FetchTaskRequest(ctx, reqKey); {
+			case err == nil:
+				_, err := u.TasksManager.AbandonTxn(ctx, &tasks.AbandonOp{
+					Request: tr,
+					BotID:   u.BotID,
+				})
+				if err != nil {
+					return err
+				}
+			case errors.Is(err, datastore.ErrNoSuchEntity):
+				// This is fine, no task => nothing to abandon.
+			default:
+				return errors.Annotate(err, "fetching TaskRequest of abandoned task %q", submitted.AbandonedTaskID).Err()
 			}
 		}
-		return err
+		return nil
 	}, &datastore.TransactionOptions{
 		Attempts:            maxTxnAttempts,
 		AllocateIDsOnCommit: true, // avoid unnecessary call to AllocateIDs RPC
