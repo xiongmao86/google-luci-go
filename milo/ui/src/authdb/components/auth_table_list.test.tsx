@@ -15,20 +15,16 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 
 import { stripPrefix } from '@/authdb/common/helpers';
+import { AuthTableList } from '@/authdb/components/auth_table_list';
 import { createMockGroupIndividual } from '@/authdb/testing_tools/mocks/group_individual_mock';
 import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider';
 
-import { GroupsFormListReadonly } from './groups_form_list_readonly';
-
-describe('<GroupsFormList readonly/>', () => {
+describe('<TableList readonly/>', () => {
   const mockGroup = createMockGroupIndividual('123', false, true);
   beforeEach(async () => {
     render(
       <FakeContextProvider>
-        <GroupsFormListReadonly
-          name="Members"
-          initialItems={mockGroup.members as string[]}
-        />
+        <AuthTableList name="Members" items={mockGroup.members as string[]} />
       </FakeContextProvider>,
     );
     await screen.findByTestId('groups-form-list-readonly');
