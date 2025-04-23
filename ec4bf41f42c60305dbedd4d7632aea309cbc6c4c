@@ -40,6 +40,30 @@
       ],
       "revId": "ec4bf41f42c60305dbedd4d7632aea309cbc6c4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb4b15e5_c0129d46",
+        "filename": "milo/ui/src/authdb/components/auth_table_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-04-23T06:47:56Z",
+      "side": 1,
+      "message": "This is a rename, but Gerrit hasn\u0027t figured that out for the component, only for the test file. Leaving as-is.",
+      "parentUuid": "4530c4ef_66d796c6",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "ec4bf41f42c60305dbedd4d7632aea309cbc6c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
