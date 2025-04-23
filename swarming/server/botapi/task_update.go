@@ -314,25 +314,11 @@ func isTaskCompletion(body *TaskUpdateRequest) bool {
 }
 
 func validateTaskUpdateRequest(ctx context.Context, body *TaskUpdateRequest, r *botsrv.Request) (*model.TaskRequest, error) {
-	if body.TaskID == "" {
-		return nil, status.Errorf(codes.InvalidArgument, "task ID is required")
-	}
-	if r.CurrentTaskID != body.TaskID {
-		return nil, status.Errorf(codes.InvalidArgument, "wrong task ID %q: the bot is not executing this task", body.TaskID)
-	}
-	reqKey, err := model.TaskIDToRequestKey(ctx, body.TaskID)
+	tr, err := validateTaskID(ctx, body.TaskID, r.CurrentTaskID)
 	if err != nil {
-		// This should never happen, the task ID is the same as the one from
-		// datastore, which should have been validated.
-		return nil, status.Errorf(codes.FailedPrecondition, "invalid task ID %q", body.TaskID)
+		return nil, err
 	}
-	tr, err := model.FetchTaskRequest(ctx, reqKey)
-	switch {
-	case errors.Is(err, datastore.ErrNoSuchEntity):
-		return nil, status.Errorf(codes.NotFound, "task %q not found", body.TaskID)
-	case err != nil:
-		return nil, status.Errorf(codes.Internal, "failed to get task %q: %s", body.TaskID, err)
-	}
+
 	if body.CostUSD < 0 {
 		return nil, status.Errorf(codes.InvalidArgument, "negative cost %f", body.CostUSD)
 	}
@@ -351,6 +337,29 @@ func validateTaskUpdateRequest(ctx context.Context, body *TaskUpdateRequest, r *
 			codes.InvalidArgument,
 			"expected to have both duration and bot overhead or neither, got duration %v, bot overhead %v",
 			body.Duration, body.BotOverhead)
+	}
+	return tr, nil
+}
+
+func validateTaskID(ctx context.Context, taskID, botTaskID string) (*model.TaskRequest, error) {
+	if taskID == "" {
+		return nil, status.Errorf(codes.InvalidArgument, "task ID is required")
+	}
+	if botTaskID != taskID {
+		return nil, status.Errorf(codes.InvalidArgument, "wrong task ID %q: the bot is not executing this task", taskID)
+	}
+	reqKey, err := model.TaskIDToRequestKey(ctx, taskID)
+	if err != nil {
+		// This should never happen, the task ID is the same as the one from
+		// datastore, which should have been validated.
+		return nil, status.Errorf(codes.FailedPrecondition, "invalid task ID %q", taskID)
+	}
+	tr, err := model.FetchTaskRequest(ctx, reqKey)
+	switch {
+	case errors.Is(err, datastore.ErrNoSuchEntity):
+		return nil, status.Errorf(codes.NotFound, "task %q not found", taskID)
+	case err != nil:
+		return nil, status.Errorf(codes.Internal, "failed to get task %q: %s", taskID, err)
 	}
 	return tr, nil
 }

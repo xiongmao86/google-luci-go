@@ -48,3 +48,5 @@ dispatch:
     service: default-go
   - url: "*/swarming/api/v1/bot/task_update*"
     service: default-go
+  - url: "*/swarming/api/v1/bot/task_error*"
+    service: default-go
