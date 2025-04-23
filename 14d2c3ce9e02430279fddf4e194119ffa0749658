@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t you check skippedReason.kind here?",
       "revId": "14d2c3ce9e02430279fddf4e194119ffa0749658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f787f7c0_bc27bbc8",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-23T02:09:02Z",
+      "side": 1,
+      "message": "It\u0027s already checked in Skipped reason validation -- this validation just ensures the SkippedReason is not null so that that validation triggers.\n\nI have moved the failure reason kind validation to inside ValidateFailureReason so that the Skip and Failure reason validations are handled similarly.",
+      "parentUuid": "ea9a0258_5475a795",
+      "revId": "14d2c3ce9e02430279fddf4e194119ffa0749658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
