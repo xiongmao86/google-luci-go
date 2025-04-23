@@ -56,6 +56,24 @@ func TestBotInfoUpdate(t *testing.T) {
 
 		tickOneSec := func() { tc.Add(time.Second) }
 
+		counter := int64(0)
+		newTask := func(flags model.TaskFlags) *TaskInfo {
+			counter++
+			reqKey, err := model.TimestampToRequestKey(ctx, testTime, counter)
+			if err != nil {
+				panic(err)
+			}
+			err = datastore.Put(ctx, &model.TaskRequest{Key: reqKey})
+			if err != nil {
+				panic(err)
+			}
+			return &TaskInfo{
+				TaskID:    model.RequestKeyToTaskID(reqKey, model.AsRunResult),
+				TaskName:  fmt.Sprintf("task-%d", counter),
+				TaskFlags: flags,
+			}
+		}
+
 		submit := func(ev model.BotEventType, dedupKey string, dims []string, state *botstate.Dict, diffs ...any) *SubmittedUpdate {
 			var healthInfo *HealthInfo
 			var taskInfo *TaskInfo
@@ -382,9 +400,11 @@ func TestBotInfoUpdate(t *testing.T) {
 		})
 
 		t.Run("Connect => Task => Task update => Idle", func(t *ftt.Test) {
+			taskInfo := newTask(0)
+
 			submit(model.BotEventConnected, "connect", nil, testState1)
 			tickOneSec()
-			submit(model.BotEventTask, "task", nil, testState1, &TaskInfo{TaskID: "task-id", TaskName: "task-name"})
+			submit(model.BotEventTask, "task", nil, testState1, taskInfo)
 			tickOneSec()
 			submit(model.BotEventTaskUpdate, "update-1", nil, testState1)
 			tickOneSec()
@@ -404,9 +424,9 @@ func TestBotInfoUpdate(t *testing.T) {
 				model.BotStateHealthy,
 				model.BotStateBusy,
 			}))
-			assert.That(t, botInfo.TaskID, should.Equal("task-id"))
-			assert.That(t, botInfo.TaskName, should.Equal("task-name"))
-			assert.That(t, events[1].TaskID, should.Equal("task-id"))
+			assert.That(t, botInfo.TaskID, should.Equal(taskInfo.TaskID))
+			assert.That(t, botInfo.TaskName, should.Equal(taskInfo.TaskName))
+			assert.That(t, events[1].TaskID, should.Equal(taskInfo.TaskID))
 
 			// Finishes the task and becomes idle.
 			submit(model.BotEventTaskCompleted, "completed", nil, testState1)
@@ -429,14 +449,16 @@ func TestBotInfoUpdate(t *testing.T) {
 			assert.That(t, botInfo.TaskID, should.Equal(""))
 			assert.That(t, botInfo.TaskName, should.Equal(""))
 
-			assert.That(t, events[2].TaskID, should.Equal("task-id")) // task_completed
-			assert.That(t, events[3].TaskID, should.Equal(""))        // bot_idle
+			assert.That(t, events[2].TaskID, should.Equal(taskInfo.TaskID)) // task_completed
+			assert.That(t, events[3].TaskID, should.Equal(""))              // bot_idle
 		})
 
 		t.Run("Connect => Task => Missing => Connect", func(t *ftt.Test) {
+			taskInfo := newTask(0)
+
 			submit(model.BotEventConnected, "connect", nil, testState1)
 			tickOneSec()
-			submit(model.BotEventTask, "task", nil, testState1, &TaskInfo{TaskID: "task-id", TaskName: "task-name"})
+			submit(model.BotEventTask, "task", nil, testState1, taskInfo)
 			tickOneSec()
 			submit(model.BotEventTaskUpdate, "update-2", nil, testState1)
 			tickOneSec()
@@ -448,11 +470,11 @@ func TestBotInfoUpdate(t *testing.T) {
 			assert.That(t, summary(events), should.Match([]string{
 				"bot_connected",
 				"request_task",
-				"bot_missing Abandoned task-id",
+				"bot_missing Abandoned " + taskInfo.TaskID,
 			}))
 
 			// Actually retained TaskID.
-			assert.That(t, info.TaskID, should.Equal("task-id"))
+			assert.That(t, info.TaskID, should.Equal(taskInfo.TaskID))
 
 			submit(model.BotEventConnected, "connect", nil, testState1)
 			tickOneSec()
@@ -467,9 +489,11 @@ func TestBotInfoUpdate(t *testing.T) {
 		})
 
 		t.Run("Connect => Task => Connect", func(t *ftt.Test) {
+			taskInfo := newTask(0)
+
 			submit(model.BotEventConnected, "connect", nil, testState1)
 			tickOneSec()
-			submit(model.BotEventTask, "task", nil, testState1, &TaskInfo{TaskID: "task-id", TaskName: "task-name"})
+			submit(model.BotEventTask, "task", nil, testState1, taskInfo)
 			tickOneSec()
 			submit(model.BotEventTaskUpdate, "update-2", nil, testState1)
 			tickOneSec()
@@ -481,14 +505,16 @@ func TestBotInfoUpdate(t *testing.T) {
 			assert.That(t, summary(events), should.Match([]string{
 				"bot_connected",
 				"request_task",
-				"bot_connected Abandoned task-id",
+				"bot_connected Abandoned " + taskInfo.TaskID,
 			}))
 		})
 
 		t.Run("Connect => Task => Deleted", func(t *ftt.Test) {
+			taskInfo := newTask(0)
+
 			submit(model.BotEventConnected, "connect", nil, testState1)
 			tickOneSec()
-			submit(model.BotEventTask, "task", nil, testState1, &TaskInfo{TaskID: "task-id", TaskName: "task-name"})
+			submit(model.BotEventTask, "task", nil, testState1, taskInfo)
 			tickOneSec()
 			submit(model.BotEventTaskUpdate, "update-2", nil, testState1)
 			tickOneSec()
@@ -500,18 +526,16 @@ func TestBotInfoUpdate(t *testing.T) {
 			assert.That(t, summary(events), should.Match([]string{
 				"bot_connected",
 				"request_task",
-				"bot_deleted Abandoned task-id",
+				"bot_deleted Abandoned " + taskInfo.TaskID,
 			}))
 		})
 
 		t.Run("Connect => TerminateBot => Connect => Missing", func(t *ftt.Test) {
+			taskInfo := newTask(model.TaskFlagTermination)
+
 			submit(model.BotEventConnected, "connect-1", nil, testState1)
 			tickOneSec()
-			submit(model.BotEventTerminate, "terminate", nil, testState1, &TaskInfo{
-				TaskID:    "task-id",
-				TaskName:  "task-name",
-				TaskFlags: model.TaskFlagTermination,
-			})
+			submit(model.BotEventTerminate, "terminate", nil, testState1, taskInfo)
 			tickOneSec()
 			submit(model.BotEventTaskCompleted, "done", nil, testState1)
 			tickOneSec()
@@ -537,12 +561,12 @@ func TestBotInfoUpdate(t *testing.T) {
 			assert.That(t, botInfo.TaskName, should.Equal(""))
 			assert.That(t, botInfo.TaskFlags, should.Equal(model.TaskFlags(0)))
 			assert.That(t, botInfo.LastFinishedTask, should.Equal(model.LastTaskDetails{
-				TaskID:      "task-id",
-				TaskName:    "task-name",
+				TaskID:      taskInfo.TaskID,
+				TaskName:    taskInfo.TaskName,
 				TaskFlags:   model.TaskFlagTermination,
 				FinishedDue: model.BotEventTaskCompleted,
 			}))
-			assert.That(t, botInfo.TerminationTaskID, should.Equal("task-id"))
+			assert.That(t, botInfo.TerminationTaskID, should.Equal(taskInfo.TaskID))
 
 			// When it connects again, TerminationTaskID gets unset.
 			submit(model.BotEventConnected, "connect-2", nil, testState1)
