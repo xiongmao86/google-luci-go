@@ -126,16 +126,7 @@ func TestProcessTaskUpdate(t *testing.T) {
 					TaskID:      taskID,
 					BotOverhead: &positive,
 				},
-				err: `expected to have both duration and bot overhead or neither`,
-			},
-			{
-				name: "missing_performance_stats_for_duration",
-				req: &TaskUpdateRequest{
-					TaskID:   taskID,
-					Duration: &positive,
-					ExitCode: &zero,
-				},
-				err: `expected to have both duration and bot overhead or neither`,
+				err: `duration must be set when performance_stats is set`,
 			},
 		}
 
