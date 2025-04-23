@@ -114,7 +114,10 @@ type remoteRepoImpl struct {
 // Fetch implements Repo.
 func (r *remoteRepoImpl) Fetch(ctx context.Context, rev string, repoPath string) ([]byte, error) {
 	dat, err := r.repoCache.ReadSingleFile(ctx, rev, repoPath)
-	return dat, errors.Annotate(err, "fetching %q of %s/%s", rev, r.repoKey, repoPath).Err()
+	if err != nil {
+		return nil, errors.Annotate(err, "fetching %q of %s/%s", rev, r.repoKey, repoPath).Err()
+	}
+	return dat, nil
 }
 
 // IsOverride implements Repo.
