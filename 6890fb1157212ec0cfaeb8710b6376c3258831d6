@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "6890fb1157212ec0cfaeb8710b6376c3258831d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a96529de_5fe4b4c0",
+        "filename": "swarming/server/botinfo/update.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-23T23:07:18Z",
+      "side": 1,
+      "message": "\"Abandoned task ...\"",
+      "range": {
+        "startLine": 423,
+        "startChar": 25,
+        "endLine": 423,
+        "endChar": 29
+      },
+      "revId": "6890fb1157212ec0cfaeb8710b6376c3258831d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ae5ad01_4516d891",
+        "filename": "swarming/server/botinfo/update.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-23T23:07:18Z",
+      "side": 1,
+      "message": "\"abandoned task\"\n\n(it may not be clear from logs what task exactly we are referring to otherwise, very theoretically we can have two tasks here: a crashed one we are abandoned, and a new one we are picking up)",
+      "range": {
+        "startLine": 426,
+        "startChar": 47,
+        "endLine": 426,
+        "endChar": 51
+      },
+      "revId": "6890fb1157212ec0cfaeb8710b6376c3258831d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a04f95e_92803a13",
+        "filename": "swarming/server/tasks/complete.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-23T23:07:18Z",
+      "side": 1,
+      "message": "This should not cause abandonment to fail. Same for other checks here.\n\nBasically, if the task is !IsActive anymore, we are done and don\u0027t really care what its state is. Otherwise we have a possibility of a bot being stuck forever since it won\u0027t be able to finish its BotInfo updates.\n\nActually, maybe we need to do the same for regular completion: the bot has no way to handle these FailedPrecondition errors. It can\u0027t \"unfinish\" the task or finish it differently. I believe with current bot code, these errors would result in the bot retrying post_task_update a bunch of times until crashing with internal error.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 3
+      },
+      "revId": "6890fb1157212ec0cfaeb8710b6376c3258831d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
