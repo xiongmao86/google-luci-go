@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce9b37cb_1a8513a7",
+        "filename": "milo/ui/RELEASE_NOTES.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-04-23T06:36:34Z",
+      "side": 1,
+      "message": "nit: towards",
+      "range": {
+        "startLine": 52,
+        "startChar": 23,
+        "endLine": 52,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6b8b2d5f_1958ead8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/RELEASE_NOTES.md",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "This is our first step towards moving all of our styles and design language to GM3.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6d8f4f60b4f1a84117532f64be231fe0749a6944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
