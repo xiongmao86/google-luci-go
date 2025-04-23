@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be9d65a_697af390",
+        "filename": "swarming/server/rpcs/bots_terminate_bot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-23T00:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e280ea1_816ac60c",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "1654444b29e01cd427c68f3c636590dcd55003c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "137ab9f0_0c80f2bd",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-04-22T22:20:11Z",
       "side": 1,
       "message": "I think it will be cleaner to directly use model.NewFilterFromTags, model.FilterTasksByState (asserting it doesn\u0027t do any splitting) and model.FilterTasksByTags (same) here.\n\nWe don\u0027t need flexibility of StartTaskListingRequest. And we already did permission check. And I\u0027m not sure what security implications are of changing CheckListingPerm to check \"id\", better not to touch it.\n\nI think it will be something like\n\n```\nfilter, err :\u003d model.NewFilterFromTags(...)\nif err !\u003d nil {\n  panic(\"already checked bot ID\")\n}\n\nqs, _ :\u003d model.FilterTasksByState(\n  model.TaskResultSummaryQuery(),\n  apipb.StateQuery_QUERY_PENDING,\n  model.SplitOptimally)\nif len(qs) !\u003d 1 {\n  panic(...)\n}\nqs \u003d model.FilterTasksByTags(qs[0], splitMode, model.SplitOptimally)\nif len(qs) !\u003d 1 {\n  panic(...)\n}\nq :\u003d qs[0]\nq \u003d q.Limit(1)\n...\n```",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 21
+      },
+      "revId": "1654444b29e01cd427c68f3c636590dcd55003c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a599997f_a73a1f1c",
+        "filename": "swarming/server/rpcs/bots_terminate_bot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-23T00:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "137ab9f0_0c80f2bd",
       "range": {
         "startLine": 93,
         "startChar": 1,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ad1a35_ebb0df7b",
+        "filename": "swarming/server/rpcs/bots_terminate_bot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-23T00:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05e31d35_796752f5",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 2
+      },
+      "revId": "1654444b29e01cd427c68f3c636590dcd55003c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4bf41ec_9264c262",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-04-22T22:20:11Z",
       "side": 1,
       "message": "Terminate (capital T).",
+      "range": {
+        "startLine": 145,
+        "startChar": 22,
+        "endLine": 145,
+        "endChar": 31
+      },
+      "revId": "1654444b29e01cd427c68f3c636590dcd55003c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af0f1acb_f3c7576f",
+        "filename": "swarming/server/rpcs/bots_terminate_bot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-23T00:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4bf41ec_9264c262",
       "range": {
         "startLine": 145,
         "startChar": 22,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70db6a54_b30f8815",
+        "filename": "swarming/server/rpcs/bots_terminate_bot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-23T00:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c18751e_2a93e1bb",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 10
+      },
+      "revId": "1654444b29e01cd427c68f3c636590dcd55003c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a99ae33_58dc0259",
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "009e3990_c4a6e2e2",
+        "filename": "swarming/server/rpcs/bots_terminate_bot_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-23T00:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a99ae33_58dc0259",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "1654444b29e01cd427c68f3c636590dcd55003c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ed0ec3a_029b49ac",
@@ -169,6 +313,30 @@
       "writtenOn": "2025-04-22T22:20:11Z",
       "side": 1,
       "message": "not sorted properly (and linter broke, but should be fixed now)",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "1654444b29e01cd427c68f3c636590dcd55003c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f247f4af_33e8c69f",
+        "filename": "swarming/server/rpcs/bots_terminate_bot_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-23T00:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ed0ec3a_029b49ac",
       "range": {
         "startLine": 24,
         "startChar": 0,
