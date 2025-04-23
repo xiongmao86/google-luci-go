@@ -204,3 +204,10 @@ func New(msg string, wrappers ...ErrorWrapper) error {
 	}
 	return stacktag.Capture(ret, 1)
 }
+
+// Fmt is an API-compatible version of the standard fmt.Errorf function, except
+// that it captures the stack, but ONLY if this is not used at init()-time. This
+// is to avoid module level errors having a mostly-useless stack attached.
+func Fmt(format string, a ...any) error {
+	return stacktag.Capture(fmt.Errorf(format, a...), 1)
+}
