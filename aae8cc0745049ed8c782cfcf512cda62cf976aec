@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f9fa29_4b06bf65",
+        "filename": "milo/ui/src/common/layouts/app_bar/app_details/app_details.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-04-23T00:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "779b49dd_a3b32dff",
+      "range": {
+        "startLine": 23,
+        "startChar": 20,
+        "endLine": 23,
+        "endChar": 42
+      },
+      "revId": "aae8cc0745049ed8c782cfcf512cda62cf976aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64d2ede9_2604be1a",
@@ -85,6 +109,24 @@
       "writtenOn": "2025-04-22T22:02:02Z",
       "side": 1,
       "message": "redundant?",
+      "revId": "aae8cc0745049ed8c782cfcf512cda62cf976aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34b34396_f6f90a4d",
+        "filename": "milo/ui/src/common/layouts/app_bar/feedback.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-04-23T00:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64d2ede9_2604be1a",
       "revId": "aae8cc0745049ed8c782cfcf512cda62cf976aec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
