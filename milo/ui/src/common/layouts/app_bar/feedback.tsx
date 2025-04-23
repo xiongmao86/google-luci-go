@@ -13,20 +13,19 @@
 // limitations under the License.
 
 import { Feedback } from '@mui/icons-material';
-import { IconButton } from '@mui/material';
 
+import { StyledIconButton } from '@/common/components/gm3_styled_components';
 import { genFeedbackUrl } from '@/common/tools/utils';
 
 export function FeedbackButton() {
   return (
-    <IconButton
-      sx={{ color: 'white' }}
+    <StyledIconButton
       onClick={() => window.open(genFeedbackUrl())}
       role="button"
       aria-label="Send feedback"
       title="Send feedback"
     >
       <Feedback />
-    </IconButton>
+    </StyledIconButton>
   );
 }
