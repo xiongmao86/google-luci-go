@@ -16,16 +16,18 @@ package tasks
 
 import (
 	"context"
+
+	"go.chromium.org/luci/swarming/server/model"
 )
 
 // AbandonOp represents an operation of a bot abandoning a task.
 //
 // This happens if the bot dies midway through task execution.
 type AbandonOp struct {
-	// BotID is the bot that abandons tasks.
+	// Request is the TaskRequest of the task being abandoned.
+	Request *model.TaskRequest
+	// BotID is the bot that abandons the task.
 	BotID string
-	// TaskID is the task that is being abandoned.
-	TaskID string
 }
 
 // AbandonOpOutcome is returned by AbandonTxn.

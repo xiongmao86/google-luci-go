@@ -58,6 +58,13 @@ func TestDeleteBot(t *testing.T) {
 	datastore.GetTestable(ctx).AutoIndex(true)
 	datastore.GetTestable(ctx).Consistent(true)
 
+	runningTask := "65aba3a3e6b99311"
+	reqKey, err := model.TaskIDToRequestKey(ctx, runningTask)
+	assert.NoErr(t, err)
+	assert.NoErr(t, datastore.Put(ctx, &model.TaskRequest{
+		Key: reqKey,
+	}))
+
 	aliveBot := &model.BotInfo{
 		Key:        model.BotInfoKey(ctx, aliveBotID),
 		Dimensions: []string{"a:1", "b:2"},
@@ -76,7 +83,7 @@ func TestDeleteBot(t *testing.T) {
 			Version:         "some-version",
 			Quarantined:     false,
 			Maintenance:     "maintenance msg",
-			TaskID:          "task-id",
+			TaskID:          runningTask,
 			LastSeen:        datastore.NewUnindexedOptional(TestTime.Add(1 * time.Hour)),
 			IdleSince:       datastore.NewUnindexedOptional(TestTime.Add(2 * time.Hour)),
 		},
@@ -88,10 +95,8 @@ func TestDeleteBot(t *testing.T) {
 		srv := &BotsServer{
 			TasksManager: &tasks.MockedManager{
 				AbandonTxnMock: func(_ context.Context, op *tasks.AbandonOp) (*tasks.AbandonOpOutcome, error) {
-					assert.That(t, op, should.Match(&tasks.AbandonOp{
-						BotID:  botID,
-						TaskID: abandonedTaskID,
-					}))
+					assert.That(t, model.RequestKeyToTaskID(op.Request.Key, model.AsRunResult), should.Equal(abandonedTaskID))
+					assert.That(t, op.BotID, should.Equal(botID))
 					return &tasks.AbandonOpOutcome{}, nil
 				},
 			},
@@ -117,7 +122,7 @@ func TestDeleteBot(t *testing.T) {
 	})
 
 	ftt.Run("OK", t, func(t *ftt.Test) {
-		rps, err := call(aliveBotID, "task-id")
+		rps, err := call(aliveBotID, runningTask)
 		assert.NoErr(t, err)
 		assert.Loosely(t, rps, should.Match(&apipb.DeleteResponse{Deleted: true}))
 		err = datastore.Get(ctx, aliveBot)
