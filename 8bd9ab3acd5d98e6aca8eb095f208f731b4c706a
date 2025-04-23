@@ -22,6 +22,30 @@
       },
       "revId": "8bd9ab3acd5d98e6aca8eb095f208f731b4c706a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8a5ec6f_296e3b39",
+        "filename": "luci_notify/notify/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-23T02:01:34Z",
+      "side": 1,
+      "message": "Good call, done.",
+      "parentUuid": "94947712_d503ab60",
+      "range": {
+        "startLine": 522,
+        "startChar": 2,
+        "endLine": 524,
+        "endChar": 3
+      },
+      "revId": "8bd9ab3acd5d98e6aca8eb095f208f731b4c706a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
