@@ -40,6 +40,30 @@
       ],
       "revId": "a9e5a3f219a88e6256e8afe137aaff5cf39b3a75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e800eac2_643f0934",
+        "filename": "resultdb/sink/proto/v1/test_result.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-23T03:14:22Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "5cbba00d_4967aa2e",
+      "range": {
+        "startLine": 45,
+        "startChar": 17,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "a9e5a3f219a88e6256e8afe137aaff5cf39b3a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
