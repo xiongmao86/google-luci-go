@@ -316,4 +316,8 @@ export const routes: RouteObject[] = [
     path: 'auth',
     children: authRoutes,
   },
+  {
+    path: 'test-investigate',
+    children
+  }
 ];
