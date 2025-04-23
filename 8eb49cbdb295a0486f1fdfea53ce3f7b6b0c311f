@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbe70cfd_1e134cac",
+        "filename": "milo/ui/src/authdb/components/group_form.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-04-23T06:45:58Z",
+      "side": 1,
+      "message": "Is this necessary? Same below.",
+      "fixSuggestions": [
+        {
+          "fixId": "72c70828_b3c82ab8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/authdb/components/group_form.tsx",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "milo/ui/src/authdb/components/group_form.tsx",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 141,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8eb49cbdb295a0486f1fdfea53ce3f7b6b0c311f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
