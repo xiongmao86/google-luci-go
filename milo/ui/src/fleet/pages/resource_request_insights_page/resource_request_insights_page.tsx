@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import styled from '@emotion/styled';
+import ErrorIcon from '@mui/icons-material/Error';
 import { Alert, CircularProgress } from '@mui/material';
 import { GridColDef, GridSortItem, GridSortModel } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
@@ -133,7 +134,7 @@ const columns = [
       headerName: 'Material Sourcing Target Delivery Date',
       flex: 1,
     },
-    valueGetter: (rr: ResourceRequest) => toIsoString(rr.procurementEndDate),
+    valueGetter: (rr: ResourceRequest) => toIsoString(rr.procurementActualDeliveryDate),
   },
   {
     id: 'build_target_delivery_date',
@@ -142,7 +143,7 @@ const columns = [
       headerName: 'Build Target Delivery Date',
       flex: 1,
     },
-    valueGetter: (rr: ResourceRequest) => toIsoString(rr.buildEndDate),
+    valueGetter: (rr: ResourceRequest) => toIsoString(rr.buildActualDeliveryDate),
   },
   {
     id: 'qa_target_delivery_date',
@@ -151,7 +152,7 @@ const columns = [
       headerName: 'QA Target Delivery Date',
       flex: 1,
     },
-    valueGetter: (rr: ResourceRequest) => toIsoString(rr.qaEndDate),
+    valueGetter: (rr: ResourceRequest) => toIsoString(rr.qaActualDeliveryDate),
   },
   {
     id: 'config_target_delivery_date',
@@ -340,6 +341,8 @@ export const ResourceRequestListPage = () => {
       </Container>
     );
   }
+
+  console.log(query.data);
 
   const rows: Record<string, string>[] = query.data.resourceRequests.map(
     (resourceRequest) => {
