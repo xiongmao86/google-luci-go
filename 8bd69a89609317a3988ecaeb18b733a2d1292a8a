@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "677f46a9_4d035dab",
+        "filename": "common/errors/annotate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-24T17:26:39Z",
+      "side": 1,
+      "message": "I\u0027d add a comment that the 1 is there to skip the current stack frame because you\u0027re in a helper function.",
+      "revId": "8bd69a89609317a3988ecaeb18b733a2d1292a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
