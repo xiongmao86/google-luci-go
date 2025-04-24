@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee2e10c8_ef346327",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-24T22:54:50Z",
+      "side": 1,
+      "message": "Vadim is saying that this pattern is also used in swarming and will make life worse - I\u0027ll suffer this pattern instead",
+      "revId": "12abea5434828b94af05a801b54de390d8325e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
