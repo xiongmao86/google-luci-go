@@ -34,5 +34,8 @@ func awaitNewline(ctx context.Context) error {
 
 	logging.Infof(ctx, "When finished, press <enter> here to isolate it.")
 	_, err = term.ReadString()
-	return errors.Annotate(err, "reading <enter>").Err()
+	if err != nil {
+		err = errors.Annotate(err, "reading <enter>").Err()
+	}
+	return err
 }
