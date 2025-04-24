@@ -112,7 +112,9 @@ func (si stopInfo) stopEvents(ctx context.Context, c clientInput, fatalUpdateBui
 	for {
 		select {
 		case err := <-si.invokeErr:
-			checkReport(ctx, c, errors.Annotate(err, "could not invoke luciexe").Err())
+			if err != nil {
+				checkReport(ctx, c, errors.Annotate(err, "could not invoke luciexe").Err())
+			}
 		case err := <-si.dispatcherErrCh:
 			if !stopped && grpcutil.Code(err) == codes.InvalidArgument {
 				si.shutdownCh.close()
@@ -181,9 +183,13 @@ func parseBbAgentArgs(ctx context.Context, arg string, bbagentCtx *bbpb.Buildbuc
 	// TODO(crbug/1219018): Remove CLI BBAgentArgs mode in favor of -host + -build-id.
 	logging.Debugf(ctx, "parsing BBAgentArgs")
 	input, err := bbinput.Parse(arg)
-	check(ctx, errors.Annotate(err, "could not unmarshal BBAgentArgs").Err())
+	if err != nil {
+		check(ctx, errors.Annotate(err, "could not unmarshal BBAgentArgs").Err())
+	}
 	bbclient, err := newBuildsClient(ctx, bbagentCtx, input.Build.Infra.Buildbucket.GetHostname(), retry.Default)
-	check(ctx, errors.Annotate(err, "could not connect to Buildbucket").Err())
+	if err != nil {
+		check(ctx, errors.Annotate(err, "could not connect to Buildbucket").Err())
+	}
 	return clientInput{bbclient, input}
 }
 
@@ -216,7 +222,9 @@ func retrieveTaskIDFromContext(ctx context.Context) string {
 func parseHostBuildID(ctx context.Context, hostname *string, buildID *int64, bbagentCtx *bbpb.BuildbucketAgentContext) clientInput {
 	logging.Debugf(ctx, "fetching build %d", *buildID)
 	bbclient, err := newBuildsClient(ctx, bbagentCtx, *hostname, defaultRetryStrategy)
-	check(ctx, errors.Annotate(err, "could not connect to Buildbucket").Err())
+	if err != nil {
+		check(ctx, errors.Annotate(err, "could not connect to Buildbucket").Err())
+	}
 
 	var build *bbpb.Build
 	if bbagentCtx.TaskId == "" {
@@ -240,7 +248,9 @@ func parseHostBuildID(ctx context.Context, hostname *string, buildID *int64, bba
 					AllFields: true,
 				},
 			})
-		check(ctx, errors.Annotate(err, "failed to fetch build").Err())
+		if err != nil {
+			check(ctx, errors.Annotate(err, "failed to fetch build").Err())
+		}
 	} else {
 		var res *bbpb.StartBuildResponse
 		res, err = startBuild(ctx, bbclient, *buildID, bbagentCtx.TaskId)
@@ -249,7 +259,9 @@ func parseHostBuildID(ctx context.Context, hostname *string, buildID *int64, bba
 			logging.Infof(ctx, err.Error())
 			os.Exit(0)
 		}
-		check(ctx, errors.Annotate(err, "failed to start build").Err())
+		if err != nil {
+			check(ctx, errors.Annotate(err, "failed to start build").Err())
+		}
 		build = res.Build
 		bbagentCtx.Secrets.BuildToken = res.UpdateBuildToken
 	}
@@ -502,12 +514,16 @@ func processExeArgs(ctx context.Context, c clientInput) []string {
 
 		if strings.Contains(exeArgs[0], "/") || strings.Contains(exeArgs[0], "\\") {
 			absPath, err := filepath.Abs(exeArgs[0])
-			checkReport(ctx, c, errors.Annotate(err, "absoluting wrapper path: %q", exeArgs[0]).Err())
+			if err != nil {
+				checkReport(ctx, c, errors.Annotate(err, "absoluting wrapper path: %q", exeArgs[0]).Err())
+			}
 			exeArgs[0] = absPath
 		}
 
 		cmdPath, err := exec.LookPath(exeArgs[0])
-		checkReport(ctx, c, errors.Annotate(err, "wrapper not found: %q", exeArgs[0]).Err())
+		if err != nil {
+			checkReport(ctx, c, errors.Annotate(err, "wrapper not found: %q", exeArgs[0]).Err())
+		}
 		exeArgs[0] = cmdPath
 	}
 
@@ -632,7 +648,9 @@ func mainImpl() int {
 	ctx = setRealmContext(ctx, bbclientInput.input)
 
 	logdogOutput, err := mkLogdogOutput(ctx, bbclientInput.input.Build.Infra.Logdog)
-	check(ctx, errors.Annotate(err, "could not create logdog output").Err())
+	if err != nil {
+		check(ctx, errors.Annotate(err, "could not create logdog output").Err())
+	}
 
 	var (
 		cctx   context.Context
@@ -665,7 +683,9 @@ func mainImpl() int {
 				UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.output.status"}},
 				Mask:       readMask,
 			})
-		check(ctx, errors.Annotate(err, "failed to report status STARTED to Buildbucket").Err())
+		if err != nil {
+			check(ctx, errors.Annotate(err, "failed to report status STARTED to Buildbucket").Err())
+		}
 
 		// The build has been canceled, bail out early.
 		if updatedBuild.CancelTime != nil {
@@ -706,13 +726,17 @@ func mainImpl() int {
 		ExeAuth:      host.DefaultExeAuth("bbagent", bbclientInput.input.KnownPublicGerritHosts),
 	}
 	cwd, err := os.Getwd()
-	checkReport(ctx, bbclientInput, errors.Annotate(err, "getting cwd").Err())
+	if err != nil {
+		checkReport(ctx, bbclientInput, errors.Annotate(err, "getting cwd").Err())
+	}
 	opts.BaseDir = filepath.Join(cwd, "x")
 
 	initialJSONPB, err := (&jsonpb.Marshaler{
 		OrigName: true, Indent: "  ",
 	}).MarshalToString(bbclientInput.input)
-	checkReport(ctx, bbclientInput, errors.Annotate(err, "marshalling input args").Err())
+	if err != nil {
+		checkReport(ctx, bbclientInput, errors.Annotate(err, "marshalling input args").Err())
+	}
 	logging.Infof(ctx, "Input args:\n%s", initialJSONPB)
 
 	// Downloading cipd packages if any.
@@ -744,7 +768,9 @@ func mainImpl() int {
 	}
 	buildsCh, err := dispatcher.NewChannel[*bbpb.Build](
 		cctx, dispatcherOpts, mkSendFn(cctx, bbclientForDispatcher, bbclientInput.input.Build.Id, canceledBuildCh))
-	checkReport(ctx, bbclientInput, errors.Annotate(err, "could not create builds dispatcher channel").Err())
+	if err != nil {
+		checkReport(ctx, bbclientInput, errors.Annotate(err, "could not create builds dispatcher channel").Err())
+	}
 	defer buildsCh.CloseAndDrain(cctx)
 
 	shutdownCh := newCloseOnceCh()
