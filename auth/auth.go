@@ -742,6 +742,34 @@ func (a *Authenticator) GetAccessToken(lifetime time.Duration) (*oauth2.Token, e
 	return &tok.Token, nil
 }
 
+func (a *Authenticator) GetTokenMetadata(key string) (any, error) {
+	_, err := a.currentToken()
+	if err != nil {
+		return nil, errors.Annotate(err, "get token metadata").Err()
+	}
+	a.lock.RLock()
+	v, err := a.authToken.getMetadata(key)
+	a.lock.RUnlock()
+	if err != nil {
+		return nil, errors.Annotate(err, "get token metadata").Err()
+	}
+	return v, nil
+}
+
+func (a *Authenticator) PutTokenMetadata(key string, val any) error {
+	_, err := a.currentToken()
+	if err != nil {
+		return errors.Annotate(err, "put token metadata").Err()
+	}
+	a.lock.Lock()
+	err = a.authToken.setMetadata(key, val)
+	a.lock.Unlock()
+	if err != nil {
+		return errors.Annotate(err, "put token metadata").Err()
+	}
+	return nil
+}
+
 // GetEmail returns an email associated with the credentials.
 //
 // In most cases this is a fast call that hits the cache. In some rare cases it
@@ -1488,6 +1516,28 @@ func (t *tokenWithProvider) refreshTokenWithRetries(ctx context.Context, prev, b
 		return err
 	}, retry.LogCallback(ctx, "token-refresh"))
 	return
+}
+
+func (t *tokenWithProvider) setMetadata(key string, val any) error {
+	if t.token == nil {
+		return errors.New("set metadata: missing token")
+	}
+	if t.token.Metadata == nil {
+		t.token.Metadata = make(map[string]any)
+	}
+	t.token.Metadata[key] = val
+	return nil
+}
+
+func (t *tokenWithProvider) getMetadata(key string) (any, error) {
+	if t.token == nil {
+		return nil, errors.New("get metadata: missing token")
+	}
+	v, ok := t.token.Metadata[key]
+	if !ok {
+		return nil, errors.Fmt("get metadata: no value for key %v", key)
+	}
+	return v, nil
 }
 
 ////////////////////////////////////////////////////////////////////////////////
