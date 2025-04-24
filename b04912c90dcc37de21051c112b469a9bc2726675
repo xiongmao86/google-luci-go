@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c18c139a_60539016",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-24T22:04:24Z",
+      "side": 1,
+      "message": "Does `teeErr` predate support for `if something :\u003d somethingElse; condition { blah blah blah }`?\n\nThat would explain why it was used originally.",
+      "parentUuid": "7a9bca71_3cd0e559",
+      "revId": "b04912c90dcc37de21051c112b469a9bc2726675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fc7915c9_4d04b382",
         "filename": "buildbucket/appengine/rpc/cancel_build.go",
         "patchSetId": 2
