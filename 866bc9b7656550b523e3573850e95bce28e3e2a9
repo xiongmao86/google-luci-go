@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe96671f_f1fedb17",
+        "filename": "lucicfg/pkg/deps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-24T01:20:57Z",
+      "side": 1,
+      "message": "🤷‍♂️\n\nthis would be something like \"git: exit status 128\"\n\nbut it is not much different from what err.Error() is (which is the same, but also with loooong command line).\n\nThe end result may look something like this:\n\n```\n[P33037 18:18:32.035 generate.go:104 I] Generating configs using lucicfg v1.45.0...\nTraversing dependencies\n ! @infradata-gae        ed02c601dcaf10305e34cb67618b48b7e69fc400 git: exit status 128\n ! @infradata-gae/config 9d23acd0e10c91da3ef429c7bc6ce0cc889d83c2 canceled\nError: fetching \"ed02c601dcaf10305e34cb67618b48b7e69fc400\" of https://chrome-internal.googlesource.com/infradata/gae/+/refs/heads/main/PACKAGE.star: running /usr/local/git/current/bin/git --git-dir /Users/vadimsh/Library/Caches/lucicfg/remote/nhgVbFXRw3xFVCd4Gym_3yH6MojQweYBXlfutt0e13A cat-file blob ed02c601dcaf10305e34cb67618b48b7e69fc400:PACKAGE.star: exit status 128\n```\n\nEnabling `-git-debug` would actually show \"fatal: ...\" lines from the git process (along with a ton of other crap).",
+      "range": {
+        "startLine": 501,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 2
+      },
+      "revId": "866bc9b7656550b523e3573850e95bce28e3e2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
