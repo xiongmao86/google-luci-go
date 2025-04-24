@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c833b5_ffb6aa21",
+        "filename": "lucicfg/pkg/remote.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-24T16:18:03Z",
+      "side": 1,
+      "message": "oh, nice, I didn\u0027t know there was a package for this now... had always bodged one together with a channel...",
+      "revId": "064256b0512f1d3987b8f2f9efc37abba6d6cf27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
