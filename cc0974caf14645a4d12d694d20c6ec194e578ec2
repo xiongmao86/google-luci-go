@@ -16,6 +16,24 @@
       "message": "Two things from the demo:\n1. Filtered with the \"Completed\" status doesn\u0027t work.\n2. When you select filters (one or two, doesn\u0027t matter), and then from that chip unselect all of them, the chip remains, and it basically adds a filter \"fulfillment_status \u003d \\\"\\\"\".",
       "revId": "cc0974caf14645a4d12d694d20c6ec194e578ec2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b25ed03_485195fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-04-24T12:01:28Z",
+      "side": 1,
+      "message": "fixed no 2, no 1 needs to be adjusted on the proto level, I\u0027ll take care of it separately",
+      "parentUuid": "035d7e26_2858ab42",
+      "revId": "cc0974caf14645a4d12d694d20c6ec194e578ec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
