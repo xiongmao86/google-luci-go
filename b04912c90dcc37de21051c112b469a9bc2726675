@@ -16,6 +16,40 @@
       "message": "Here is where `teeErr` was introduced. It is not as ridiculous as it seems at first. I think the idea is to validate the summary markdown, or whatever, and keep errors from valdiating the summary markdown and errors from the underlying thing separate.\n\nIn either case, the commit message should probably reference the commit that introduced teeErr if we\u0027re going to rip it out.\n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/2363011\n\n+1 to removing it though. I like the name and the concept, but it exceeds the weirdness budget for infra code.",
       "revId": "b04912c90dcc37de21051c112b469a9bc2726675",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc7915c9_4d04b382",
+        "filename": "buildbucket/appengine/rpc/cancel_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-24T22:03:31Z",
+      "side": 1,
+      "message": "This is fine.",
+      "revId": "b04912c90dcc37de21051c112b469a9bc2726675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "233f58c4_5cceecb4",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-24T22:03:31Z",
+      "side": 1,
+      "message": "This function is also fine.\n\nwe return immediately if error is non-nil on line 360 so there is no chance of swallowing an error.",
+      "revId": "b04912c90dcc37de21051c112b469a9bc2726675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
