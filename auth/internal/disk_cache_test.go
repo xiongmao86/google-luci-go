@@ -349,4 +349,27 @@ func TestDiskTokenCache(t *testing.T) {
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, tok, should.BeNil)
 	})
+
+	ftt.Run("metadata round trip", t, func(t *ftt.Test) {
+		cache := &DiskTokenCache{
+			Context:    ctx,
+			SecretsDir: tmp,
+		}
+
+		err := cache.PutToken(&CacheKey{Key: "a"}, &Token{
+			Token: oauth2.Token{
+				AccessToken: "abc",
+				Expiry:      clock.Now(ctx),
+			},
+			Metadata: map[string]any{
+				"nahi": "teri",
+			},
+		})
+		assert.Loosely(t, err, should.BeNil)
+		tok, err := cache.GetToken(&CacheKey{Key: "a"})
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, tok.Metadata, should.Match(map[string]any{
+			"nahi": "teri",
+		}))
+	})
 }
