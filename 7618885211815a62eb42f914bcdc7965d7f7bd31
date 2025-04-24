@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "7618885211815a62eb42f914bcdc7965d7f7bd31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f653b88_47fb5580",
+        "filename": "swarming/server/botapi/task_error.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-24T20:14:34Z",
+      "side": 1,
+      "message": "we should probably change the bot code to be able to reuse model.CASReference\ntask_update and task_error using different types for the same data is weird",
+      "range": {
+        "startLine": 60,
+        "startChar": 14,
+        "endLine": 60,
+        "endChar": 26
+      },
+      "revId": "7618885211815a62eb42f914bcdc7965d7f7bd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a1dfbf5_9050428f",
+        "filename": "swarming/server/botapi/task_error.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-24T20:14:34Z",
+      "side": 1,
+      "message": "I think we should proceed unconditionally (here and in task_update): if a task is already finished (e.g. by some cron job), it should not block the BotInfo update that clears the task ID assigned to the bot (this one).\n\nWe\u0027ll have some extraneous BotEventTaskError event, but I think it is not a big deal (considering it was a race condition after all).",
+      "range": {
+        "startLine": 142,
+        "startChar": 43,
+        "endLine": 142,
+        "endChar": 58
+      },
+      "revId": "7618885211815a62eb42f914bcdc7965d7f7bd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51628042_4234931f",
+        "filename": "swarming/server/botapi/task_update.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-24T20:14:34Z",
+      "side": 1,
+      "message": "please move it to helpers.go which is specifically for code shared by different RPC methods",
+      "range": {
+        "startLine": 345,
+        "startChar": 5,
+        "endLine": 345,
+        "endChar": 19
+      },
+      "revId": "7618885211815a62eb42f914bcdc7965d7f7bd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
