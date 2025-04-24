@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "134e5186_3c84b529",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-24T22:46:41Z",
+      "side": 1,
+      "message": "I don\u0027t think it pre-dates the `if x:\u003d expr; cond(x)` syntax, I think that\u0027s pretty old.\n\nWill add ref to original CL.",
+      "parentUuid": "5155a8b4_ba263934",
+      "revId": "b04912c90dcc37de21051c112b469a9bc2726675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fc7915c9_4d04b382",
         "filename": "buildbucket/appengine/rpc/cancel_build.go",
         "patchSetId": 2
