@@ -118,12 +118,6 @@ func commonPostlude(ctx context.Context, methodName string, rsp proto.Message, e
 	return appstatus.GRPCifyAndLog(ctx, err)
 }
 
-// teeErr saves `err` in `keep` and then returns `err`
-func teeErr(err error, keep *error) error {
-	*keep = err
-	return err
-}
-
 // timeKey is the key to a time.Time in the context.
 var timeKey = "start time"
 
