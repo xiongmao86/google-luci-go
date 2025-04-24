@@ -86,6 +86,24 @@
       "message": "This function is also fine.\n\nwe return immediately if error is non-nil on line 360 so there is no chance of swallowing an error.",
       "revId": "b04912c90dcc37de21051c112b469a9bc2726675",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "620bde3c_71935d4f",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-24T22:06:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "233f58c4_5cceecb4",
+      "revId": "b04912c90dcc37de21051c112b469a9bc2726675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
