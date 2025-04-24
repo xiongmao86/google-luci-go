@@ -36,6 +36,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97fc3917_9366ef76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 94
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-24T21:44:54Z",
+      "side": 1,
+      "message": "Maybe we should just add functionality of attaching arbitrary data to cached refreshed tokens and implement RAPT tokens on top of it. This will be cleaner than trying to inject RAPT specifics directly into the auth library, but only for a limited subset of its functionality.\n\nBasically, I don\u0027t see a reason why this should be generalized yet, considering this generic API kind of sucks and doesn\u0027t \"harmonize\" (popular word) with the rest of auth.Authenticator API. \n\nIf there are multiple users, then we\u0027ll have understanding of commonalities and we\u0027ll be able to come up with a better general API.\n\nFor now I see this as a separate reauth client, that takes (or constructs) auth.Authenticator, knows how to manage RAPT tokens through it, and knows how to construct *http.Client that injects them as cookies or whatever.",
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d3490a2_e08459bf",
