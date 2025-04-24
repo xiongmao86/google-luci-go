@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c53c1475_9e655460",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 94
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-24T20:59:27Z",
+      "side": 1,
+      "message": "It should be bound to the refresh token.",
+      "parentUuid": "c2afd816_33ecf248",
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d3490a2_e08459bf",
