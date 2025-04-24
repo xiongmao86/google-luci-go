@@ -85,17 +85,16 @@ func validateExpirationDuration(d *durationpb.Duration) error {
 
 // validateRequestedDimension validates the requested dimension.
 func validateRequestedDimension(dim *pb.RequestedDimension) error {
-	var err error
-	switch {
-	case teeErr(validateDimension(dim, true), &err) != nil:
+	if err := validateDimension(dim, true); err != nil {
 		return err
-	case dim.Key == "caches":
-		return errors.Annotate(errors.Reason("caches may only be specified in builder configs (cr-buildbucket.cfg)").Err(), "key").Err()
-	case dim.Key == "pool":
-		return errors.Annotate(errors.Reason("pool may only be specified in builder configs (cr-buildbucket.cfg)").Err(), "key").Err()
-	default:
-		return nil
 	}
+	if dim.Key == "caches" {
+		return errors.Annotate(errors.Reason("caches may only be specified in builder configs (cr-buildbucket.cfg)").Err(), "key").Err()
+	}
+	if dim.Key == "pool" {
+		return errors.Annotate(errors.Reason("pool may only be specified in builder configs (cr-buildbucket.cfg)").Err(), "key").Err()
+	}
+	return nil
 }
 
 // validateRequestedDimensions validates the requested dimensions.
@@ -126,15 +125,15 @@ func validateRequestedDimensions(dims []*pb.RequestedDimension) error {
 
 // validateExecutable validates the given executable.
 func validateExecutable(exe *pb.Executable) error {
-	var err error
-	switch {
-	case exe.GetCipdPackage() != "":
+	if exe.GetCipdPackage() != "" {
 		return errors.Reason("cipd_package must not be specified").Err()
-	case exe.GetCipdVersion() != "" && teeErr(cipdcommon.ValidateInstanceVersion(exe.CipdVersion), &err) != nil:
-		return errors.Annotate(err, "cipd_version").Err()
-	default:
-		return nil
 	}
+	if exe.GetCipdVersion() != "" {
+		if err := cipdcommon.ValidateInstanceVersion(exe.CipdVersion); err != nil {
+			return errors.Annotate(err, "cipd_version").Err()
+		}
+	}
+	return nil
 }
 
 // validateGerritChange validates a given gerrit change.
@@ -446,31 +445,48 @@ func validateParents(ctx context.Context, pIDs []int64) (*parentsMap, error) {
 
 // validateSchedule validates the given request.
 func validateSchedule(ctx context.Context, req *pb.ScheduleBuildRequest, wellKnownExperiments stringset.Set, parent *model.Build) error {
-	var err error
-	switch {
-	case strings.Contains(req.GetRequestId(), "/"):
+	if strings.Contains(req.GetRequestId(), "/") {
 		return errors.Reason("request_id cannot contain '/'").Err()
-	case req.GetBuilder() == nil && req.GetTemplateBuildId() == 0:
+	}
+	if req.GetBuilder() == nil && req.GetTemplateBuildId() == 0 {
 		return errors.Reason("builder or template_build_id is required").Err()
-	case req.Builder != nil && teeErr(protoutil.ValidateRequiredBuilderID(req.Builder), &err) != nil:
-		return errors.Annotate(err, "builder").Err()
-	case teeErr(validateRequestedDimensions(req.Dimensions), &err) != nil:
+	}
+	if req.Builder != nil {
+		if err := protoutil.ValidateRequiredBuilderID(req.Builder); err != nil {
+			return errors.Annotate(err, "builder").Err()
+		}
+	}
+	if err := validateRequestedDimensions(req.Dimensions); err != nil {
 		return errors.Annotate(err, "dimensions").Err()
-	case teeErr(validateExecutable(req.Exe), &err) != nil:
+	}
+	if err := validateExecutable(req.Exe); err != nil {
 		return errors.Annotate(err, "exe").Err()
-	case teeErr(validateGerritChanges(req.GerritChanges), &err) != nil:
+	}
+	if err := validateGerritChanges(req.GerritChanges); err != nil {
 		return errors.Annotate(err, "gerrit_changes").Err()
-	case req.GitilesCommit != nil && teeErr(validateCommitWithRef(req.GitilesCommit), &err) != nil:
-		return errors.Annotate(err, "gitiles_commit").Err()
-	case req.Notify != nil && teeErr(validateNotificationConfig(ctx, req.Notify), &err) != nil:
-		return errors.Annotate(err, "notify").Err()
-	case req.Priority < 0 || req.Priority > 255:
+	}
+	if req.GitilesCommit != nil {
+		if err := validateCommitWithRef(req.GitilesCommit); err != nil {
+			return errors.Annotate(err, "gitiles_commit").Err()
+		}
+	}
+	if req.Notify != nil {
+		if err := validateNotificationConfig(ctx, req.Notify); err != nil {
+			return errors.Annotate(err, "notify").Err()
+		}
+	}
+	if req.Priority < 0 || req.Priority > 255 {
 		return errors.Reason("priority must be in [0, 255]").Err()
-	case req.Properties != nil && teeErr(validateProperties(req.Properties), &err) != nil:
-		return errors.Annotate(err, "properties").Err()
-	case parent == nil && req.CanOutliveParent != pb.Trinary_UNSET:
+	}
+	if req.Properties != nil {
+		if err := validateProperties(req.Properties); err != nil {
+			return errors.Annotate(err, "properties").Err()
+		}
+	}
+	if parent == nil && req.CanOutliveParent != pb.Trinary_UNSET {
 		return errors.Reason("can_outlive_parent is specified without parent").Err()
-	case teeErr(validateTags(req.Tags, TagNew), &err) != nil:
+	}
+	if err := validateTags(req.Tags, TagNew); err != nil {
 		return errors.Annotate(err, "tags").Err()
 	}
 
