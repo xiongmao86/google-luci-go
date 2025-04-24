@@ -112,7 +112,9 @@ func (si stopInfo) stopEvents(ctx context.Context, c clientInput, fatalUpdateBui
 	for {
 		select {
 		case err := <-si.invokeErr:
-			checkReport(ctx, c, errors.Annotate(err, "could not invoke luciexe").Err())
+			if err != nil {
+				checkReport(ctx, c, errors.Annotate(err, "could not invoke luciexe").Err())
+			}
 		case err := <-si.dispatcherErrCh:
 			if !stopped && grpcutil.Code(err) == codes.InvalidArgument {
 				si.shutdownCh.close()
@@ -181,9 +183,13 @@ func parseBbAgentArgs(ctx context.Context, arg string, bbagentCtx *bbpb.Buildbuc
 	// TODO(crbug/1219018): Remove CLI BBAgentArgs mode in favor of -host + -build-id.
 	logging.Debugf(ctx, "parsing BBAgentArgs")
 	input, err := bbinput.Parse(arg)
-	check(ctx, errors.Annotate(err, "could not unmarshal BBAgentArgs").Err())
+	if err != nil {
+		check(ctx, errors.Annotate(err, "could not unmarshal BBAgentArgs").Err())
+	}
 	bbclient, err := newBuildsClient(ctx, bbagentCtx, input.Build.Infra.Buildbucket.GetHostname(), retry.Default)
-	check(ctx, errors.Annotate(err, "could not connect to Buildbucket").Err())
+	if err != nil {
+		check(ctx, errors.Annotate(err, "could not connect to Buildbucket").Err())
+	}
 	return clientInput{bbclient, input}
 }
 
@@ -216,7 +222,9 @@ func retrieveTaskIDFromContext(ctx context.Context) string {
 func parseHostBuildID(ctx context.Context, hostname *string, buildID *int64, bbagentCtx *bbpb.BuildbucketAgentContext) clientInput {
 	logging.Debugf(ctx, "fetching build %d", *buildID)
 	bbclient, err := newBuildsClient(ctx, bbagentCtx, *hostname, defaultRetryStrategy)
-	check(ctx, errors.Annotate(err, "could not connect to Buildbucket").Err())
+	if err != nil {
+		check(ctx, errors.Annotate(err, "could not connect to Buildbucket").Err())
+	}
 
 	var build *bbpb.Build
 	if bbagentCtx.TaskId == "" {
@@ -240,7 +248,9 @@ func parseHostBuildID(ctx context.Context, hostname *string, buildID *int64, bba
 					AllFields: true,
 				},
 			})
-		check(ctx, errors.Annotate(err, "failed to fetch build").Err())
+		if err != nil {
+			check(ctx, errors.Annotate(err, "failed to fetch build").Err())
+		}
 	} else {
 		var res *bbpb.StartBuildResponse
 		res, err = startBuild(ctx, bbclient, *buildID, bbagentCtx.TaskId)
@@ -249,7 +259,9 @@ func parseHostBuildID(ctx context.Context, hostname *string, buildID *int64, bba
 			logging.Infof(ctx, err.Error())
 			os.Exit(0)
 		}
-		check(ctx, errors.Annotate(err, "failed to start build").Err())
+		if err != nil {
+			check(ctx, errors.Annotate(err, "failed to start build").Err())
+		}
 		build = res.Build
 		bbagentCtx.Secrets.BuildToken = res.UpdateBuildToken
 	}
