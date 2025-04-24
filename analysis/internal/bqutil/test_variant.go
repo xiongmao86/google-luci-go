@@ -35,11 +35,11 @@ func StructuredTestIdentifier(testID string, variant *pb.Variant) (*bqpb.TestIde
 func StructuredTestIdentifierRDB(testID string, variant *rdbpb.Variant) (*bqpb.TestIdentifier, error) {
 	test, err := rdbpbutil.ParseAndValidateTestID(testID)
 	if err != nil {
-		return nil, errors.Annotate(err, "parse test ID").Err()
+		return nil, errors.Fmt("parse test ID: %w", err)
 	}
 	variantJSON, err := VariantJSON(variant)
 	if err != nil {
-		return nil, errors.Annotate(err, "format variant").Err()
+		return nil, errors.Fmt("format variant: %w", err)
 	}
 	return &bqpb.TestIdentifier{
 		ModuleName:        test.ModuleName,

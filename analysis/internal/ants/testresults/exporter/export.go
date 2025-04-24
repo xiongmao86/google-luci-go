@@ -61,11 +61,11 @@ func (e *Exporter) Export(ctx context.Context, testVariants []*rdbpb.TestVariant
 
 	exportRow, err := prepareExportRow(testVariants, opts, insertTime)
 	if err != nil {
-		return errors.Annotate(err, "prepare row").Err()
+		return errors.Fmt("prepare row: %w", err)
 	}
 
 	if err := e.client.Insert(ctx, exportRow); err != nil {
-		return errors.Annotate(err, "insert rows").Err()
+		return errors.Fmt("insert rows: %w", err)
 	}
 	return nil
 }
@@ -75,7 +75,7 @@ func prepareExportRow(verdicts []*rdbpb.TestVariant, opts ExportOptions, insertT
 
 	invocationID, err := rdbpbutil.ParseInvocationName(opts.Invocation.Name)
 	if err != nil {
-		return nil, errors.Annotate(err, "invalid invocation name %q", invocationID).Err()
+		return nil, errors.Fmt("invalid invocation name %q: %w", invocationID, err)
 	}
 	// Initially allocate enough space for 2 result per test variant,
 	// slice will be re-sized if necessary.
@@ -85,7 +85,7 @@ func prepareExportRow(verdicts []*rdbpb.TestVariant, opts ExportOptions, insertT
 
 		testIDStructured, err := bqutil.StructuredTestIdentifierRDB(tv.TestId, tv.Variant)
 		if err != nil {
-			return nil, errors.Annotate(err, "test_id_structured").Err()
+			return nil, errors.Fmt("test_id_structured: %w", err)
 		}
 		testIdentifier := &bqpb.AntsTestResultRow_TestIdentifier{
 			Module: testIDStructured.ModuleName,
