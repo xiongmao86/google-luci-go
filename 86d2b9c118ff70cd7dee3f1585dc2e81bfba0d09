@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2afd816_33ecf248",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 94
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-24T19:00:12Z",
+      "side": 1,
+      "message": "I\u0027m still not convinced it should be integrated so deeply with auth.Authenticator, at least for now, when there\u0027s only one client that actually uses it (git). It adds complexity to an already hairy code, and its API ends up being underspecified, because it doesn\u0027t handle all various features of auth.Authenticator (what happens when trying to use reauth with service accounts? with impersonation? with LUCI accounts? How to use it via luci-auth binary? etc). It also doesn\u0027t work correctly with PerRPCCredentials or TokenSource or GetAccessToken.\n\nTo me it looks like it should be a separate layer on top. And this library can be used by clients that know for sure backends they interact with understand RAPT.\n\nIs RAPT cookie bound to a specific instance of the refresh token or it is bound to a user account? If it is bound to a user account, then there\u0027s even no need to mess with the auth library cache. It can be a totally parallel cache keyed by user email.",
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d3490a2_e08459bf",
+        "filename": "auth/auth.go",
+        "patchSetId": 94
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-24T19:00:12Z",
+      "side": 1,
+      "message": "Lock",
+      "range": {
+        "startLine": 796,
+        "startChar": 8,
+        "endLine": 796,
+        "endChar": 13
+      },
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "060cb4d0_9f9287c6",
+        "filename": "auth/auth.go",
+        "patchSetId": 94
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-24T19:00:12Z",
+      "side": 1,
+      "message": "Unlock",
+      "range": {
+        "startLine": 797,
+        "startChar": 14,
+        "endLine": 797,
+        "endChar": 21
+      },
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5f241ad_6750a375",
+        "filename": "auth/auth.go",
+        "patchSetId": 94
+      },
+      "lineNbr": 1348,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-24T19:00:12Z",
+      "side": 1,
+      "message": "I\u0027m not sure it should be here. What backends understand RAPT cookie? I think most of them don\u0027t and they should not be getting it.",
+      "range": {
+        "startLine": 1348,
+        "startChar": 1,
+        "endLine": 1348,
+        "endChar": 42
+      },
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d7a8ec_1e9a2eeb",
+        "filename": "auth/auth.go",
+        "patchSetId": 94
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-24T19:00:12Z",
+      "side": 1,
+      "message": "This looks somewhat sloppy. If we want RAPT, but it is missing or invalid, we should get an error instead of silently skipping it.\n\nAnd in the opposite direction: if we don\u0027t want a RAPT, we shouldn\u0027t waste time and logging getting it.\n\nConsider adding an option to auth.Options \"RequireRAPT\" or something like that. Or just don\u0027t touch this function.",
+      "range": {
+        "startLine": 1351,
+        "startChar": 4,
+        "endLine": 1351,
+        "endChar": 14
+      },
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf935a4_3e20c45a",
+        "filename": "auth/auth.go",
+        "patchSetId": 94
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-24T19:00:12Z",
+      "side": 1,
+      "message": "This will be spamming logs a lot. In lots of places there will be no RAPT (e.g. on all bots).",
+      "range": {
+        "startLine": 1352,
+        "startChar": 2,
+        "endLine": 1352,
+        "endChar": 75
+      },
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "421f428f_0730b07a",
+        "filename": "auth/auth.go",
+        "patchSetId": 94
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-24T19:00:12Z",
+      "side": 1,
+      "message": "I suspect this may not survive access token refresh process.",
+      "range": {
+        "startLine": 1567,
+        "startChar": 1,
+        "endLine": 1567,
+        "endChar": 13
+      },
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c186471_49c7a7e2",
+        "filename": "auth/internal/disk_cache_test.go",
+        "patchSetId": 94
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-24T19:00:12Z",
+      "side": 1,
+      "message": "this is weird, in particular the expiry time\ncan we omit empty tokens from JSON?",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 8
+      },
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38149e2d_c4ea96c9",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 94
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-24T19:00:12Z",
+      "side": 1,
+      "message": "This looks unused?",
+      "range": {
+        "startLine": 134,
+        "startChar": 3,
+        "endLine": 134,
+        "endChar": 4
+      },
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a9e24d3_cb9ba598",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 94
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-24T19:00:12Z",
+      "side": 1,
+      "message": "This also looks unused?",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 9
+      },
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
