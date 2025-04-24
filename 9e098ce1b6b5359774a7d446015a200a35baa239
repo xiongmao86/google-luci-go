@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1989d7cf_7da200a9",
+        "filename": "lucicfg/errs/errs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-24T23:43:54Z",
+      "side": 1,
+      "message": "no changes here, just replaced `out \u003d append(out, ...)` with `errMsg \u003d ...`.",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 2
+      },
+      "revId": "9e098ce1b6b5359774a7d446015a200a35baa239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
