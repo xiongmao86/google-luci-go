@@ -74,6 +74,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2d31b83a_91c982a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-24T22:52:02Z",
+      "side": 1,
+      "message": "I think teeErr was added to be used in switch cases. IIRC switch blocks are preferred over a bunch of if statements for conciseness. But I admit it was clearly abused here.\n\nI think practically the errs passed teeErr check should not be nil, but I\u0027m fine removing it.",
+      "parentUuid": "5155a8b4_ba263934",
+      "revId": "b04912c90dcc37de21051c112b469a9bc2726675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fc7915c9_4d04b382",
         "filename": "buildbucket/appengine/rpc/cancel_build.go",
         "patchSetId": 2
