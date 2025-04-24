@@ -743,6 +743,31 @@ func TestNormalizeScopes(t *testing.T) {
 	})
 }
 
+func TestMetadata(t *testing.T) {
+	t.Parallel()
+
+	ftt.Run("Test pack and unpack", t, func(t *ftt.Test) {
+		provider := &fakeTokenProvider{
+			interactive: false,
+		}
+		auth, _ := newAuth(InteractiveLogin, provider, nil, "")
+		cacheToken(auth, provider, &internal.Token{
+			Token: oauth2.Token{
+				AccessToken: "cached",
+				Expiry:      future,
+			},
+		})
+
+		err := auth.PackTokenMetadata("nahi", "teri")
+		assert.Loosely(t, err, should.BeNil)
+
+		var got string
+		err = auth.UnpackTokenMetadata("nahi", &got)
+		assert.Loosely(t, err, should.BeNil)
+		assert.That(t, got, should.Equal("teri"))
+	})
+}
+
 func newAuth(loginMode LoginMode, base, iam internal.TokenProvider, actAs string) (*Authenticator, context.Context) {
 	// Use auto-advancing fake time.
 	ctx := mathrand.Set(context.Background(), rand.New(rand.NewSource(123)))
