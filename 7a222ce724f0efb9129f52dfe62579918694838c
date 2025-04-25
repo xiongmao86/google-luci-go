@@ -33,6 +33,24 @@
       "message": "LGTM",
       "revId": "7a222ce724f0efb9129f52dfe62579918694838c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "212b1395_08f97857",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-04-25T12:26:27Z",
+      "side": 1,
+      "message": "I added a demo link, its kinda hard to see because the previous cl removes those same links but if you go to https://18145-be505fc-pietro-b409778569-filter-missin-dot-luci-milo-dev.appspot.com/ui/fleet/labs/devices?filters\u003dlabels.pool+%3D+\"ChromeOSSkylab\"+labels.status+%3D+\"Alive\"\u0026c\u003did\u0026c\u003ddut_state\u0026c\u003dlabel-board\u0026c\u003dlabel-pool\u0026order_by\u003dlabels.label-pool you can see them for a second before they get removed\n\nLet me know if this is still LGTMed",
+      "parentUuid": "033bc672_9af6ef5a",
+      "revId": "7a222ce724f0efb9129f52dfe62579918694838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
