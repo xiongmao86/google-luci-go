@@ -69,6 +69,24 @@
       "parentUuid": "212b1395_08f97857",
       "revId": "7a222ce724f0efb9129f52dfe62579918694838c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51643176_3e45d71f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-04-25T13:02:52Z",
+      "side": 1,
+      "message": "Good catch, apparently I only checked filters for base dimensions. It should be fixed now",
+      "parentUuid": "5103b53b_dcbe4bc7",
+      "revId": "7a222ce724f0efb9129f52dfe62579918694838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
