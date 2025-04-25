@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea70042_d3a68f2b",
+        "filename": "auth/authctx/context.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-25T00:52:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce1fa7fa_9645e702",
+      "range": {
+        "startLine": 634,
+        "startChar": 0,
+        "endLine": 637,
+        "endChar": 11
+      },
+      "revId": "78542ae98cc644595bc86c1ddd49011972cf8880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "337bf76b_92a0acaf",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a16c11_eeb4df75",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-25T00:52:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "337bf76b_92a0acaf",
+      "revId": "78542ae98cc644595bc86c1ddd49011972cf8880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "595bcc2f_cec39b53",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-04-25T00:17:32Z",
       "side": 1,
       "message": "Same nit here\n\nif err !\u003d nil {\n\treturn errors.Annotate(err, \"reading \u003center\u003e\").Err()\n}\nreturn nil",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 11
+      },
+      "revId": "78542ae98cc644595bc86c1ddd49011972cf8880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42aab831_793650e1",
+        "filename": "led/ledcmd/tty_supported.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-25T00:52:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "595bcc2f_cec39b53",
       "range": {
         "startLine": 37,
         "startChar": 1,
