@@ -16,6 +16,98 @@
       "message": "PTAL",
       "revId": "2ad87b5f80e14e9e9f164eb65c92a72232839f27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9aebe8d_6a924294",
+        "filename": "swarming/server/tasks/expire_slice.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-25T23:27:39Z",
+      "side": 1,
+      "message": "nit: `errors.Reason(\"task %q not found\", taskID)` to be similar to other handlers",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 54
+      },
+      "revId": "2ad87b5f80e14e9e9f164eb65c92a72232839f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee8d60a5_fb82c46c",
+        "filename": "swarming/server/tasks/expire_slice.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-25T23:27:39Z",
+      "side": 1,
+      "message": "I forgot, do we report this to monitoring for non-final slices? Or only for final slices?\n\nThere must be a reason we update this field...",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 42
+      },
+      "revId": "2ad87b5f80e14e9e9f164eb65c92a72232839f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a69b27c_1da0f0a5",
+        "filename": "swarming/server/tasks/expire_slice.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-25T23:27:39Z",
+      "side": 1,
+      "message": "Create",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 9
+      },
+      "revId": "2ad87b5f80e14e9e9f164eb65c92a72232839f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e1da43_fba5bb14",
+        "filename": "swarming/server/tasks/expire_slice.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-25T23:27:39Z",
+      "side": 1,
+      "message": "would it make sense to extract this code into a function that is used from both CompleteTxn and here?",
+      "range": {
+        "startLine": 150,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 0
+      },
+      "revId": "2ad87b5f80e14e9e9f164eb65c92a72232839f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
