@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ca4f6e_a0a9a259",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-25T17:14:15Z",
+      "side": 1,
+      "message": "Looks like this https://screencast.googleplex.com/cast/NjI2OTIzNjU5ODAxMzk1MnwyMWM2NWRmOC01Mw (cold cache, fast cache is 0.4s and nothing is shown at all except the \"Processed dependencies in 0.4s\" log line, since the UI has a 1s delay until it pops up).",
+      "revId": "279b27f6d29bf46fe99f726d0f83130695eafc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
