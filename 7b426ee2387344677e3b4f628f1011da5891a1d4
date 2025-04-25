@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2172fd58_a3c295ae",
+        "filename": "swarming/server/rbe/reservation_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-25T23:13:29Z",
+      "side": 1,
+      "message": "These tests continue testing the code path to send request to py.",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 0
+      },
+      "revId": "7b426ee2387344677e3b4f628f1011da5891a1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
