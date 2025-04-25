@@ -281,7 +281,9 @@ func (o *options) marshalMessage(enc *msgpack.Encoder, msg protoreflect.Message)
 				if err = encodeKey(mk); err == nil {
 					err = o.marshalValue(enc, fd, v)
 				}
-				err = errors.Annotate(err, "%s[%s]", name, mk).Err()
+				if err != nil {
+					err = errors.Annotate(err, "%s[%s]", name, mk).Err()
+				}
 				return err == nil
 			})
 			if err != nil {

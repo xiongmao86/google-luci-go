@@ -21,6 +21,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 
 	"go.chromium.org/luci/common/errors"
@@ -82,6 +83,12 @@ var CustomRunner = execmock.Register(func(in *CustomInput) (*CustomOutput, int, 
 	return ret, 0, nil
 })
 
+func mustMsg(err error, format string, args ...any) {
+	if err != nil {
+		panic(errors.Fmt(format+"%w", append(slices.Clip(args), err)))
+	}
+}
+
 func must(err error) {
 	if err != nil {
 		panic(err)
@@ -102,7 +109,9 @@ func ExampleInit() {
 		CollectInput: true,
 	})
 	tmpDir, err := os.MkdirTemp("", "")
-	must(errors.Annotate(err, "failed to create tmpDir").Err())
+	if err != nil {
+		mustMsg(err, "failed to create tmpDir")
+	}
 
 	defer func() {
 		must(os.RemoveAll(tmpDir))
@@ -131,7 +140,7 @@ func ExampleInit() {
 	must(outputCall.Run())
 
 	outputFileData, err := os.ReadFile(outputFile)
-	must(errors.Annotate(err, "our mock failed to write %q", outputFile).Err())
+	mustMsg(err, "our mock failed to write %q", outputFile)
 	if !bytes.Equal(outputFileData, []byte("hello I am Mx. Catopolous")) {
 		panic(errors.New("our mock failed to write the expected data"))
 	}
@@ -145,7 +154,7 @@ func ExampleInit() {
 	fmt.Printf("outputUses: got %d calls\n", len(outputUses.Snapshot()))
 
 	incallMock, _, err := inputUses.Snapshot()[0].GetOutput(ctx)
-	must(errors.Annotate(err, "could not get output from --input call").Err())
+	mustMsg(err, "could not get output from --input call")
 	fmt.Printf("incallMock: saw %q written to the mock program\n", incallMock.InputData)
 	// END: TEST CODE
 

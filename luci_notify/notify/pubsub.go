@@ -416,7 +416,10 @@ func handleBuild(c context.Context, build *Build, getCheckout CheckoutFunc, hist
 			ch <- func() error { return UpdateTreeClosers(c, build, 0) }
 		})
 	}, nil)
-	return errors.Annotate(err, "failed to save builder").Tag(transient.Tag).Err()
+	if err != nil {
+		err = errors.Annotate(err, "failed to save builder").Tag(transient.Tag).Err()
+	}
+	return err
 }
 
 func newBuildsClient(c context.Context, host, project string) (buildbucketpb.BuildsClient, error) {

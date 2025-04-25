@@ -123,5 +123,8 @@ func uploadToBQ(ctx context.Context, job dsmapper.JobID, rows []bigquery.ValueSa
 	if _, ok := err.(bigquery.PutMultiError); ok {
 		return errors.Annotate(err, "fatal error when uploading to BQ").Err()
 	}
-	return errors.Annotate(err, "transient error when uploading to BQ").Tag(transient.Tag).Err()
+	if err != nil {
+		err = errors.Annotate(err, "transient error when uploading to BQ").Tag(transient.Tag).Err()
+	}
+	return err
 }

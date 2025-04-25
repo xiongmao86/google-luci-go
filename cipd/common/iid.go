@@ -69,10 +69,10 @@ func ValidateInstanceID(iid string, v HashAlgoValidation) (err error) {
 			err = ValidateObjectRef(ref, KnownHash)
 		}
 	}
-	if err == nil {
-		return
+	if err != nil {
+		err = errors.Annotate(err, "not a valid package instance ID %q", iid).Err()
 	}
-	return errors.Annotate(err, "not a valid package instance ID %q", iid).Err()
+	return err
 }
 
 // ValidateObjectRef returns a grpc-annotated error if the given object ref is

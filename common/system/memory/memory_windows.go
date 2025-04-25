@@ -41,8 +41,11 @@ func totalSystemMemoryBytes() (uint64, error) {
 	var msx memoryStatusEX
 	msx.dwLength = uint32(unsafe.Sizeof(memoryStatusEX{}))
 	ok, _, err := proc.Call(uintptr(unsafe.Pointer(&msx)))
+	if err != nil {
+		return 0, errors.Fmt("memory.TotalSystemMemoryMB: %w", err)
+	}
 	if ok == 0 {
-		return 0, errors.Annotate(err, "memory.TotalSystemMemoryMB").Err()
+		return 0, errors.New("memory.TotalSystemMemoryMB: not OK")
 	}
 	return msx.ullTotalPhys, nil
 }

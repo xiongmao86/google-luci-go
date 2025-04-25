@@ -2028,7 +2028,9 @@ func (c *clientImpl) EnsurePackages(ctx context.Context, allPins common.PinSlice
 		}
 		logging.Errorf(ctx, "Failed to %s %s%s: %s", a.action, a.pin.PackageName, subdir, err)
 
-		err = errors.Annotate(err, "failed to %s %s%s", a.action, a.pin.PackageName, subdir).Err()
+		if err != nil {
+			err = errors.Annotate(err, "failed to %s %s%s", a.action, a.pin.PackageName, subdir).Err()
+		}
 		cipderr.AttachDetails(&err, cipderr.Details{
 			Package: a.pin.PackageName,
 			Version: a.pin.InstanceID,

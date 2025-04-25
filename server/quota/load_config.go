@@ -150,6 +150,9 @@ func (a *Application) loadPolicies(ctx context.Context, cid *quotapb.PolicyConfi
 		}
 
 		_, err = conn.Do("HSET", args...)
-		return errors.Annotate(err, "unable to load policy config").Err()
+		if err != nil {
+			err = errors.Annotate(err, "unable to load policy config").Err()
+		}
+		return err
 	})
 }

@@ -302,20 +302,18 @@ func GetBuild(c context.Context, host string, project string, path types.StreamP
 	}
 
 	// Load the Milo annotation protobuf from the annotation stream.
-	switch err := as.populateCache(c); errors.Unwrap(err) {
-	case nil, errNoEntries:
-
-	case coordinator.ErrNoSuchStream:
+	err = as.populateCache(c)
+	if errors.Is(err, coordinator.ErrNoSuchStream) {
 		return nil, nil, grpcutil.NotFoundTag.Apply(err)
-
-	case coordinator.ErrNoAccess:
+	}
+	if errors.Is(err, coordinator.ErrNoAccess) {
 		return nil, nil, grpcutil.PermissionDeniedTag.Apply(err)
-
-	case errNotMilo, errNotDatagram:
+	}
+	if errors.Is(err, errNotMilo) || errors.Is(err, errNotDatagram) {
 		// The user requested a LogDog url that isn't a Milo annotation.
 		return nil, nil, grpcutil.InvalidArgumentTag.Apply(err)
-
-	default:
+	}
+	if err != nil {
 		return nil, nil, errors.Annotate(err, "failed to load stream").Err()
 	}
 

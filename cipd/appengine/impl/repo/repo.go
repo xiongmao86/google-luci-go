@@ -1392,31 +1392,35 @@ func (impl *repoImpl) DescribeInstance(ctx context.Context, r *api.DescribeInsta
 	var mds []*model.InstanceMetadata
 	err = parallel.FanOutIn(func(tasks chan<- func() error) {
 		if r.DescribeRefs {
-			tasks <- func() error {
-				var err error
-				refs, err = model.ListInstanceRefs(ctx, inst)
-				return errors.Annotate(err, "failed to fetch refs").Err()
+			tasks <- func() (err error) {
+				if refs, err = model.ListInstanceRefs(ctx, inst); err != nil {
+					err = errors.Annotate(err, "failed to fetch refs").Err()
+				}
+				return err
 			}
 		}
 		if r.DescribeTags {
-			tasks <- func() error {
-				var err error
-				tags, err = model.ListInstanceTags(ctx, inst)
-				return errors.Annotate(err, "failed to fetch tags").Err()
+			tasks <- func() (err error) {
+				if tags, err = model.ListInstanceTags(ctx, inst); err != nil {
+					err = errors.Annotate(err, "failed to fetch tags").Err()
+				}
+				return err
 			}
 		}
 		if r.DescribeProcessors {
-			tasks <- func() error {
-				var err error
-				proc, err = model.FetchProcessors(ctx, inst)
-				return errors.Annotate(err, "failed to fetch processors").Err()
+			tasks <- func() (err error) {
+				if proc, err = model.FetchProcessors(ctx, inst); err != nil {
+					err = errors.Annotate(err, "failed to fetch processors").Err()
+				}
+				return err
 			}
 		}
 		if r.DescribeMetadata {
-			tasks <- func() error {
-				var err error
-				mds, err = listMetadata(ctx, inst)
-				return errors.Annotate(err, "failed to fetch metadata").Err()
+			tasks <- func() (err error) {
+				if mds, err = listMetadata(ctx, inst); err != nil {
+					err = errors.Annotate(err, "failed to fetch metadata").Err()
+				}
+				return err
 			}
 		}
 	})

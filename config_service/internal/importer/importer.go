@@ -152,7 +152,10 @@ func importAllConfigs(ctx context.Context, dispatcher *tq.Dispatcher) error {
 					Title:   fmt.Sprintf("configset/%s", cs),
 					ETA:     clock.Now(ctx).Add(common.DistributeOffset(importAllConfigsInterval, "config_set", string(cs))),
 				})
-				return errors.Annotate(err, "failed to enqueue ImportConfigs task for %q: %s", cs, err).Err()
+				if err != nil {
+					err = errors.Annotate(err, "failed to enqueue ImportConfigs task for %q: %s", cs, err).Err()
+				}
+				return err
 			}
 		}
 	})

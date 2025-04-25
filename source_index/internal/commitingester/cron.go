@@ -64,7 +64,10 @@ func syncCommitsHandler(ctx context.Context) (err error) {
 		return mr.RunMulti(func(c chan<- func() error) {
 			c <- func() error {
 				err := scheduleTasks(ctx, taskC)
-				return errors.Annotate(err, "schedule tasks").Err()
+				if err != nil {
+					err = errors.Annotate(err, "schedule tasks").Err()
+				}
+				return err
 			}
 
 			c <- func() error {
@@ -73,7 +76,10 @@ func syncCommitsHandler(ctx context.Context) (err error) {
 					for _, hostConfig := range cfg.HostConfigs() {
 						c <- func() error {
 							err := scanHostForTasks(ctx, mr, hostConfig, taskC)
-							return errors.Annotate(err, "scan host %q for tasks", hostConfig.Host()).Err()
+							if err != nil {
+								err = errors.Annotate(err, "scan host %q for tasks", hostConfig.Host()).Err()
+							}
+							return err
 						}
 					}
 				})

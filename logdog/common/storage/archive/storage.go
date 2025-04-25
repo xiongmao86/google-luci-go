@@ -116,17 +116,16 @@ func (s *storageImpl) Get(c context.Context, req storage.GetRequest, cb storage.
 		return nil
 	}
 
-	switch err := s.getLogEntriesIter(c, st, cb); errors.Unwrap(err) {
-	case nil, io.EOF:
+	err = s.getLogEntriesIter(c, st, cb)
+	if err == nil || errors.Is(err, io.EOF) {
 		// We hit the end of our log stream.
 		return nil
-
-	case cloudStorage.ErrObjectNotExist, cloudStorage.ErrBucketNotExist:
-		return storage.ErrDoesNotExist
-
-	default:
-		return errors.Annotate(err, "failed to read log stream").Err()
 	}
+	if errors.Is(err, cloudStorage.ErrObjectNotExist) ||
+		errors.Is(err, cloudStorage.ErrBucketNotExist) {
+		return storage.ErrDoesNotExist
+	}
+	return errors.Annotate(err, "failed to read log stream").Err()
 }
 
 // getLogEntriesImpl retrieves log entries from archive until complete.

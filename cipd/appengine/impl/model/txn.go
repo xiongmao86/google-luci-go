@@ -42,7 +42,7 @@ func Txn(ctx context.Context, name string, cb func(context.Context) error) error
 		return innerErr
 	}, nil)
 
-	if err != innerErr {
+	if err != nil && err != innerErr {
 		return errors.Annotate(err, "failed to land %s transaction", name).Tag(transient.Tag).Err()
 	}
 	return innerErr

@@ -938,7 +938,10 @@ func (s *authSessionImpl) unseal() error {
 	s.once.Do(func() {
 		if !s.done {
 			private, _, err := internal.UnsealPrivate(s.cookie, s.session)
-			s.unsealed(private, errors.Annotate(err, "failed to unseal the session").Err())
+			if err != nil {
+				err = errors.Annotate(err, "failed to unseal the session").Err()
+			}
+			s.unsealed(private, err)
 		}
 	})
 	return s.err

@@ -177,6 +177,10 @@ func TQifyError(ctx context.Context, err error) error {
 //
 // expectedErrors must contain only unwrapped errors.
 func LogError(ctx context.Context, err error, expectedErrors ...error) {
+	if err == nil {
+		return
+	}
+
 	if matchesErrors(err, expectedErrors...) {
 		logging.Warningf(ctx, "%s", err)
 		return

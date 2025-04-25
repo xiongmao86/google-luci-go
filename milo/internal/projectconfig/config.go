@@ -503,12 +503,15 @@ func UpdateProjects(c context.Context) error {
 			cfg := cfg
 			tasks <- func() error {
 				project, miloCfg, miloCfgMeta, err := fetchProject(c, &cfg)
+				if err != nil {
+					err = errors.Annotate(err, "fetching %q", cfg.ConfigSet).Err()
+				}
 				results <- result{
 					projectID:   cfg.ConfigSet.Project(),
 					project:     project,
 					miloCfg:     miloCfg,
 					miloCfgMeta: miloCfgMeta,
-					err:         errors.Annotate(err, "fetching %q", cfg.ConfigSet).Err(),
+					err:         err,
 				}
 				return nil
 			}
@@ -554,11 +557,14 @@ func UpdateProjects(c context.Context) error {
 					toPut = append(toPut, res.project)
 					return datastore.Put(c, toPut)
 				}, nil)
-				if res.miloCfgMeta != nil {
-					return errors.Annotate(err, "when applying config rev %q of %q", res.miloCfgMeta.Revision, res.miloCfgMeta.ConfigSet).Err()
-				} else {
-					return errors.Annotate(err, "when updating config for %q", res.project.ID).Err()
+				if err != nil {
+					if res.miloCfgMeta != nil {
+						err = errors.Annotate(err, "when applying config rev %q of %q", res.miloCfgMeta.Revision, res.miloCfgMeta.ConfigSet).Err()
+					} else {
+						err = errors.Annotate(err, "when updating config for %q", res.project.ID).Err()
+					}
 				}
+				return err
 			}
 		}
 	})
@@ -650,11 +656,11 @@ func GetAllConsoles(c context.Context, builderID string) ([]*Console, error) {
 		}
 		con := []*Console{}
 		err := datastore.GetAll(c, q, &con)
-
-		return con, 0, errors.
-			Annotate(err, "getting consoles for %q", builderID).
-			Tag(transient.Tag).
-			Err()
+		if err != nil {
+			err = transient.Tag.Apply(errors.Fmt(
+				"getting consoles for %q: %w", builderID, err))
+		}
+		return con, 0, err
 	})
 	con, _ := itm.([]*Console)
 	return con, err
@@ -668,8 +674,10 @@ func GetProject(c context.Context, project string) (*Project, error) {
 	err := datastore.Get(c, &proj)
 	if err == datastore.ErrNoSuchEntity {
 		err = nil
+	} else if err != nil {
+		err = errors.Annotate(err, "getting project %q", project).Err()
 	}
-	return &proj, errors.Annotate(err, "getting project %q", project).Err()
+	return &proj, err
 }
 
 // GetVisibleProjects returns all projects with consoles the current user has

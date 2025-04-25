@@ -415,11 +415,10 @@ func IsEmptyDir(dir string) (bool, error) {
 	defer d.Close()
 
 	names, err := d.Readdirnames(1)
-	if len(names) > 0 || err == io.EOF {
-		return len(names) == 0, nil
+	if err != nil && err != io.EOF {
+		return false, errors.Annotate(err, "failed to call Readdirnames(1) for %s", dir).Err()
 	}
-
-	return false, errors.Annotate(err, "failed to call Readdirnames(1) for %s", dir).Err()
+	return len(names) == 0, nil
 }
 
 // IsDir to see whether |path| is a directory.
@@ -563,7 +562,7 @@ func GetCommonAncestor(paths []string, rootSentinels []string) (string, error) {
 			}
 			if !fi.IsDir() {
 				// this SHOULD ALSO be impossible...
-				return "", errors.Annotate(err, "path %q could not be resolved to parent dir", path).Err()
+				return "", errors.Reason("path %q could not be resolved to parent dir", path).Err()
 			}
 		}
 

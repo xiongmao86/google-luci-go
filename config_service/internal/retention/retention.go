@@ -87,7 +87,10 @@ func DeleteStaleConfigs(ctx context.Context) error {
 			}
 			workCh <- func() error {
 				err := clients.GetGsClient(ctx).Delete(ctx, f.Bucket(), f.Filename())
-				return errors.Annotate(err, "cannot delete GCS file %q", f).Err()
+				if err != nil {
+					err = errors.Annotate(err, "cannot delete GCS file %q", f).Err()
+				}
+				return err
 			}
 		}
 	})

@@ -257,7 +257,10 @@ func GetAllGerritHosts(ctx context.Context) (map[string]stringset.Set, error) {
 			p := p
 			work <- func() error {
 				err := addGerritHosts(ctx, p, hosts)
-				return errors.Annotate(err, "%s: addGerritHosts", p.Project).Err()
+				if err != nil {
+					err = errors.Annotate(err, "%s: addGerritHosts", p.Project).Err()
+				}
+				return err
 			}
 		}
 	})

@@ -73,7 +73,10 @@ func createErrorResponse(err error, code codes.Code) *pb.SetBuilderHealthRespons
 }
 
 func annotateErrorWithBuilder(err error, builder *pb.BuilderID) error {
-	return errors.Annotate(err, "Builder: %s/%s/%s", builder.Project, builder.Bucket, builder.Builder).Err()
+	if err != nil {
+		return errors.Annotate(err, "Builder: %s/%s/%s", builder.Project, builder.Bucket, builder.Builder).Err()
+	}
+	return err
 }
 
 var sbhrWalker = protowalk.NewWalker[*pb.SetBuilderHealthRequest](
