@@ -16,6 +16,24 @@
       "message": "I assume this is the thing where you tried to use a tag instead?\n\nI\u0027m guessing it was annoying because tag values have to be comparable and you want to defer the calculation in ExtraContext as late as possible?",
       "revId": "6b40c48ff367b03bcfe4a8994c89272b75d6717a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3506515f_92a2610f",
+        "filename": "lucicfg/errs/errs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-25T23:34:52Z",
+      "side": 1,
+      "message": "It was one of the things.\n\nI could be a tag theoretically, but making it a error results in somewhat simpler code. Either way all places that produce the error need to change (either to attach the tag or to wrap the error), and similarly the place that needs to extract the information needs to do it somehow (either by grabbing the tag value or by using errors.As). I chose to avoid tags since I don\u0027t see why they are better in this case.",
+      "parentUuid": "43ef698c_6c466abf",
+      "revId": "6b40c48ff367b03bcfe4a8994c89272b75d6717a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
