@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "6b4189633a2b71253e457b214446b48a997a8fcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40dc67a9_2df7dfb7",
+        "filename": "swarming/server/rbe/reservation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-25T23:41:55Z",
+      "side": 1,
+      "message": "This is already done by ExpireSliceTxn. The only difference is ErrNoSuchEntity handling (and that the check is in a transaction, but at this point we are reasonably sure that `ttr` is not reaped yet, so we\u0027ll mostly likely need to open the transaction anyway).\n\nI think it would be better to change ExpireSliceTxn to ignore missing entities (i.e. just log a warning and finish successfully) and then change expireSlice(...) to accept only *internalspb.TaskPayload (without *model.TaskToRun). It is sufficient to construct ToRunKey (using task.TaskToRunShard and task.TaskToRunId). Then two code paths that call expireSlice(...) would be the same.",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 2
+      },
+      "revId": "6b4189633a2b71253e457b214446b48a997a8fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
