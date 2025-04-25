@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fffe47d9_0284c9c2",
+        "filename": "auth/auth.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-25T01:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7512d011_47bc1cd1",
+      "range": {
+        "startLine": 751,
+        "startChar": 0,
+        "endLine": 751,
+        "endChar": 1
+      },
+      "revId": "9e15bb45236f68fe0b91eefd4241b83cc18893ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d55a87c1_033d3122",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-25T00:21:03Z",
       "side": 1,
       "message": "this should call `t.cache.PutToken(cacheKey, t.token)` in the end to actually persist this change on disk (where cacheKey is `t.provider.CacheKey(ctx)`).",
+      "range": {
+        "startLine": 1541,
+        "startChar": 8,
+        "endLine": 1541,
+        "endChar": 11
+      },
+      "revId": "9e15bb45236f68fe0b91eefd4241b83cc18893ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b06eff_48ec2288",
+        "filename": "auth/auth.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-25T01:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d55a87c1_033d3122",
       "range": {
         "startLine": 1541,
         "startChar": 8,
