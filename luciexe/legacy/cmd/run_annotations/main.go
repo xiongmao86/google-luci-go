@@ -45,7 +45,7 @@ NOTE: The original stdout/stderr log for this step is available at
 annotation.stdout/annotation.stderr log stream.
 `
 
-func check(err error) {
+func check(err error, msg ...string) {
 	if err != nil {
 		panic(err)
 	}
@@ -68,7 +68,9 @@ func main() {
 		stderr, err := cmd.StderrPipe()
 		check(err)
 		err = cmd.Start()
-		check(errors.Annotate(err, "failed to start subprocess").Err())
+		if err != nil {
+			check(errors.Annotate(err, "failed to start subprocess").Err())
+		}
 
 		ldBootstrap, err := bootstrap.Get()
 		check(err)
@@ -76,7 +78,9 @@ func main() {
 		var buildMU sync.Mutex
 		sendAnnotations := func(ann *annopb.Step) {
 			latest, err := annotee.ConvertRootStep(ctx, ann)
-			check(errors.Annotate(err, "failed to convert an annotation root step to a build").Err())
+			if err != nil {
+				check(errors.Annotate(err, "failed to convert an annotation root step to a build").Err())
+			}
 
 			buildMU.Lock()
 			defer buildMU.Unlock()
@@ -95,7 +99,10 @@ func main() {
 			CloseSteps:             true,
 			AnnotationUpdated: func(annBytes []byte) {
 				ann := &annopb.Step{}
-				check(errors.Annotate(proto.Unmarshal(annBytes, ann), "failed to parse annotation proto").Err())
+				err := proto.Unmarshal(annBytes, ann)
+				if err != nil {
+					check(errors.Annotate(err, "failed to parse annotation proto").Err())
+				}
 				sendAnnotations(ann)
 			},
 		})
@@ -112,7 +119,9 @@ func main() {
 			},
 		}
 		err = processor.RunStreams(streams)
-		check(errors.Annotate(err, "failed to process annotations").Err())
+		if err != nil {
+			check(errors.Annotate(err, "failed to process annotations").Err())
+		}
 
 		// Wait for the subprocess to exit.
 		switch err := cmd.Wait().(type) {

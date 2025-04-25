@@ -89,8 +89,12 @@ func Start(ctx context.Context, luciexeArgs []string, input *bbpb.Build, opts *O
 		case <-closeChannels:
 		}
 		err := errors.NewLazyMultiError(2)
-		err.Assign(0, errors.Annotate(launchOpts.stdout.Close(), "closing stdout").Err())
-		err.Assign(1, errors.Annotate(launchOpts.stderr.Close(), "closing stderr").Err())
+		if serr := launchOpts.stdout.Close(); serr != nil {
+			err.Assign(0, errors.Annotate(serr, "closing stdout").Err())
+		}
+		if serr := launchOpts.stderr.Close(); serr != nil {
+			err.Assign(1, errors.Annotate(serr, "closing stderr").Err())
+		}
 		allClosed <- err.Get()
 	}()
 
@@ -217,7 +221,9 @@ func (s *Subprocess) Wait() (finalBuild *bbpb.Build, err error) {
 		}()
 
 		err := s.cmd.Wait()
-		s.err.MaybeAdd(errors.Annotate(err, "waiting for luciexe").Err())
+		if err != nil {
+			s.err.MaybeAdd(errors.Annotate(err, "waiting for luciexe").Err())
+		}
 
 		// Even if the Wait fails (e.g. process returns non-0 exit code, or other
 		// issue), still try to read the build output.

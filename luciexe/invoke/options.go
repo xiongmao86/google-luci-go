@@ -274,7 +274,9 @@ func (o *Options) mkdirs() (ret dirs, err error) {
 	maybeMkdir := func(out *string, dirname, friendlyName string) {
 		if err == nil {
 			*out = filepath.Join(base, dirname)
-			err = errors.Annotate(os.Mkdir(*out, 0777), "preparing %q", friendlyName).Err()
+			if err = os.Mkdir(*out, 0777); err != nil {
+				err = errors.Annotate(err, "preparing %q", friendlyName).Err()
+			}
 		}
 	}
 
@@ -302,7 +304,9 @@ func (lo *launchOptions) prepStdio(ctx context.Context) error {
 	openStream := func(name string) (ret io.WriteCloser, err error) {
 		ret, err = bs.Client.NewStream(
 			ctx, types.StreamName(name), streamclient.ForProcess())
-		err = errors.Annotate(err, "opening %q", name).Err()
+		if err != nil {
+			err = errors.Annotate(err, "opening %q", name).Err()
+		}
 		return
 	}
 
