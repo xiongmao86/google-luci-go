@@ -51,6 +51,24 @@
       "parentUuid": "033bc672_9af6ef5a",
       "revId": "7a222ce724f0efb9129f52dfe62579918694838c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5103b53b_dcbe4bc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-04-25T12:41:24Z",
+      "side": 1,
+      "message": "Hey, it seems that valid filters are now rejected: https://screencast.googleplex.com/cast/NTQ2NTc1MTYxOTEwODg2NHxhOGZiZmNhZi1iZA",
+      "parentUuid": "212b1395_08f97857",
+      "revId": "7a222ce724f0efb9129f52dfe62579918694838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
