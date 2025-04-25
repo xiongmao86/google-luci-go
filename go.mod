@@ -178,3 +178,9 @@ require (
 	golang.org/x/xerrors v0.0.0-20240903120638-7835f813f4da // indirect
 	gopkg.in/warnings.v0 v0.1.2 // indirect
 )
+
+// Replace the now-unmaintained YAML library with copied versions in third-party
+replace (
+	gopkg.in/yaml.v2 => ./third_party/yamlv2
+	gopkg.in/yaml.v3 => ./third_party/yamlv3
+)
