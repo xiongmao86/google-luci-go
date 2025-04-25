@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43ef698c_6c466abf",
+        "filename": "lucicfg/errs/errs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-25T23:29:58Z",
+      "side": 1,
+      "message": "I assume this is the thing where you tried to use a tag instead?\n\nI\u0027m guessing it was annoying because tag values have to be comparable and you want to defer the calculation in ExtraContext as late as possible?",
+      "revId": "6b40c48ff367b03bcfe4a8994c89272b75d6717a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
