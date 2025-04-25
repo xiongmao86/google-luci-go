@@ -67,9 +67,9 @@ type ClientError struct {
 // as model.CASReference.
 type CASReference struct {
 	// Instance is a full name of RBE-CAS instance.
-	Instance string `json:"instance"`
+	Instance string `json:"instance,omitempty"`
 	// Digest identifies the root tree to fetch in the format "<hash>/<size_bytes>"
-	Digest string `json:"digest"`
+	Digest string `json:"digest,omitempty"`
 }
 
 func (r *TaskErrorRequest) ExtractSession() []byte { return r.Session }
@@ -98,7 +98,11 @@ func (srv *BotAPIServer) TaskError(ctx context.Context, body *TaskErrorRequest, 
 	}
 
 	var clientError *tasks.ClientError
-	if body.ClientError != nil {
+	// Bot sends empty lists as missing_cas and missing_cipd when they are
+	// actually None (http://shortn/_SMQs8Oh1KX).
+	// TODO(b/355013586): Change bot code to actually omit client error if both
+	// missing_cas and missing_cipd are none.
+	if body.ClientError != nil && (len(body.ClientError.MissingCAS) > 0 || len(body.ClientError.MissingCIPD) > 0) {
 		clientError = &tasks.ClientError{
 			MissingCIPD: body.ClientError.MissingCIPD,
 		}
