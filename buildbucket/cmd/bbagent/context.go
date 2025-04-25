@@ -100,7 +100,9 @@ func setLocalAuth(ctx context.Context) context.Context {
 		ExposeSystemAccount: true,
 	}
 	err := authCtx.Launch(ctx, "")
-	check(ctx, errors.Annotate(err, "failed launch the local LUCI auth context").Err())
+	if err != nil {
+		check(ctx, errors.Annotate(err, "failed launch the local LUCI auth context").Err())
+	}
 	defer authCtx.Close(ctx)
 
 	// Switch the default auth in the context to the one we just setup.
