@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2d1154_dcd9d6e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-26T01:34:01Z",
+      "side": 1,
+      "message": "The lint error is right, sadly. This strategy is doomed. Some of the details are in chat.\n\nIt does work, though, for validating changes locally if we want to unify v2 and v3, it just isn\u0027t a viable path forward for, like, actually landing stuff.",
+      "revId": "af8a3dc8bcf5b2e1757c114dc354a03adef46d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
