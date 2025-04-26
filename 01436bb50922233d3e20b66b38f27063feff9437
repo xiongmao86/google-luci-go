@@ -1,0 +1,286 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce425a9a_2a38c3a6",
+        "filename": "lucicfg/doc/templates/README.mdt",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-26T00:12:40Z",
+      "side": 1,
+      "message": "```suggestion\n* `@\u003cother-package\u003e//\u003cpath-relative-to-other-package-root\u003e` for referencing files in\n```",
+      "range": {
+        "startLine": 217,
+        "startChar": 38,
+        "endLine": 217,
+        "endChar": 50
+      },
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb8c6bfe_be83eb76",
+        "filename": "lucicfg/doc/templates/README.mdt",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-26T00:12:40Z",
+      "side": 1,
+      "message": "must",
+      "range": {
+        "startLine": 219,
+        "startChar": 21,
+        "endLine": 219,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b6cfce1d_d815ae9d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "lucicfg/doc/templates/README.mdt",
+              "range": {
+                "startLine": 219,
+                "startChar": 0,
+                "endLine": 220,
+                "endChar": 0
+              },
+              "replacement": "  referenced package must be declared in the current\u0027s package `PACKAGE.star`\n"
+            }
+          ]
+        }
+      ],
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8091cd28_c92d7a34",
+        "filename": "lucicfg/doc/templates/README.mdt",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-26T00:12:40Z",
+      "side": 1,
+      "message": "```suggestion\n    source \u003d pkg.source.googlesource(\n      # This would be:\n      #   https://some-gerrit-host.googlesource.com/starlark-libs/+/refs/heads/main/shared-lib\n      # at version ed02c601dcaf10305e34cb67618b48b7e69fc401\n```",
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea04ee7_0c610e6d",
+        "filename": "lucicfg/doc/templates/README.mdt",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-26T00:12:40Z",
+      "side": 1,
+      "message": "can we consistently use \u0027ref\u0027 everywhere? branch technically means a ref under refs/heads/* :/",
+      "range": {
+        "startLine": 308,
+        "startChar": 38,
+        "endLine": 308,
+        "endChar": 44
+      },
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa978a0_108f8265",
+        "filename": "lucicfg/doc/templates/README.mdt",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-26T00:12:40Z",
+      "side": 1,
+      "message": "```suggestion\n`lucicfg validate` (i.e. it behaves just like any other generated output file).\n```",
+      "range": {
+        "startLine": 327,
+        "startChar": 9,
+        "endLine": 327,
+        "endChar": 18
+      },
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0bd5fa4_b6c1263b",
+        "filename": "lucicfg/doc/templates/README.mdt",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-26T00:12:40Z",
+      "side": 1,
+      "message": "```suggestion\nIt must be checked in into the repository with the package code.\n```",
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c8d7a16_053884e3",
+        "filename": "lucicfg/starlark/pkg/builtins.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-26T00:12:40Z",
+      "side": 1,
+      "message": "```suggestion\n    The name must start with `@` and it must be a slash-separated path, where\n    each path component must consists of lower case letters, numbers or the\n    symbols `-`, or `_`. Each path component must begin with a letter. The\n    total length of the name must be less than 300 characters. This is a logical\n    path and it has no relation to any file systems paths.\n```",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 46
+      },
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "562c0868_aca9585c",
+        "filename": "lucicfg/starlark/pkg/builtins.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-26T00:12:40Z",
+      "side": 1,
+      "message": "```suggestion\n    a constraint on acceptable revisions of the dependency).\n```",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 15
+      },
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c91e80_233d483f",
+        "filename": "lucicfg/starlark/pkg/builtins.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-26T00:12:40Z",
+      "side": 1,
+      "message": "```suggestion\n    The lock file is generated as a side effect of running `lucicfg generate`\n```",
+      "range": {
+        "startLine": 90,
+        "startChar": 48,
+        "endLine": 90,
+        "endChar": 50
+      },
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8641a70e_30a8a50b",
+        "filename": "lucicfg/starlark/pkg/builtins.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-26T00:12:40Z",
+      "side": 1,
+      "message": "```suggestion\n    subcommand and it must be checked in into the repository with the rest\n```",
+      "range": {
+        "startLine": 91,
+        "startChar": 22,
+        "endLine": 91,
+        "endChar": 28
+      },
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f91849ba_5ef50a03",
+        "filename": "lucicfg/starlark/pkg/builtins.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-26T00:12:40Z",
+      "side": 1,
+      "message": "worth mentioning that this is OK because the calculation is fully deterministic (with the exception of force pushes)?",
+      "range": {
+        "startLine": 94,
+        "startChar": 44,
+        "endLine": 94,
+        "endChar": 64
+      },
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b76b692_aa937c92",
+        "filename": "lucicfg/starlark/stdlib/native_doc.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-26T00:12:40Z",
+      "side": 1,
+      "message": "why did this flip around? 😄\n\n(I noticed in the readme mdt too)",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 10
+      },
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
