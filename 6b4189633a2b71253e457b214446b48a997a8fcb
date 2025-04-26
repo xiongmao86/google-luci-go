@@ -39,6 +39,30 @@
       },
       "revId": "6b4189633a2b71253e457b214446b48a997a8fcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f8b21c0_321bbcad",
+        "filename": "swarming/server/rbe/reservation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-26T00:10:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40dc67a9_2df7dfb7",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 2
+      },
+      "revId": "6b4189633a2b71253e457b214446b48a997a8fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
