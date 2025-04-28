@@ -19,7 +19,7 @@ import (
 	"fmt"
 	"strings"
 
-	"gopkg.in/yaml.v2"
+	"go.chromium.org/luci/common/goyamlv2shim/yaml"
 )
 
 // IndexColumn represents a sort order for a single entity field.
