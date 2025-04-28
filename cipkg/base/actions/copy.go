@@ -28,9 +28,8 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"go.chromium.org/luci/common/system/environ"
-
 	"go.chromium.org/luci/cipkg/core"
+	"go.chromium.org/luci/common/system/environ"
 )
 
 // ActionFilesCopyTransformer is the default transformer for

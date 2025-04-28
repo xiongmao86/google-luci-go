@@ -27,13 +27,12 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/distribution"
-	"go.chromium.org/luci/server/tq"
-
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/tasks/taskspb"
 	"go.chromium.org/luci/resultdb/internal/testutil"
 	"go.chromium.org/luci/resultdb/internal/testutil/insert"
 	resultpb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/server/tq"
 )
 
 func TestExpiredInvocations(t *testing.T) {

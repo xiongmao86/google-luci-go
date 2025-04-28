@@ -18,14 +18,13 @@ package app
 import (
 	"context"
 
+	"go.chromium.org/luci/analysis/internal/services/resultingester"
+	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/server/auth/realms"
 	"go.chromium.org/luci/server/pubsub"
-
-	"go.chromium.org/luci/analysis/internal/services/resultingester"
-	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
 )
 
 var (

@@ -19,11 +19,10 @@ import (
 	"strconv"
 	"strings"
 
+	spanutil "go.chromium.org/luci/analysis/internal/span"
 	"go.chromium.org/luci/common/data/aip132"
 	"go.chromium.org/luci/common/data/aip160"
 	"go.chromium.org/luci/common/errors"
-
-	spanutil "go.chromium.org/luci/analysis/internal/span"
 )
 
 // whereClause constructs Standard SQL WHERE clause parts from

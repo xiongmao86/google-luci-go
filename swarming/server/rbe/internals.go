@@ -21,7 +21,6 @@ import (
 
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
-
 	internalspb "go.chromium.org/luci/swarming/proto/internals"
 )
 

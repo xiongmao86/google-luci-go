@@ -32,7 +32,6 @@ import (
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/mailer/api/mailer"
-
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/internal/gae"
 	gaebasepb "go.chromium.org/luci/server/internal/gae/base"

@@ -19,13 +19,12 @@ import (
 	"testing"
 	"time"
 
+	"go.chromium.org/luci/analysis/internal/testutil"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/server/span"
-
-	"go.chromium.org/luci/analysis/internal/testutil"
 )
 
 func TestCheckpoints(t *testing.T) {

@@ -35,7 +35,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/logdog/common/types"
-
 	annopb "go.chromium.org/luci/luciexe/legacy/annotee/proto"
 )
 

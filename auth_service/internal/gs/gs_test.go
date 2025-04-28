@@ -21,15 +21,14 @@ import (
 	"cloud.google.com/go/storage"
 	"github.com/golang/mock/gomock"
 
+	"go.chromium.org/luci/auth_service/api/configspb"
+	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/settingscfg"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/server/auth/service/protocol"
-
-	"go.chromium.org/luci/auth_service/api/configspb"
-	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/settingscfg"
 )
 
 func TestGetPath(t *testing.T) {

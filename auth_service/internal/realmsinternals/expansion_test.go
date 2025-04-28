@@ -18,14 +18,13 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
+	"go.chromium.org/luci/auth_service/internal/permissions"
+	"go.chromium.org/luci/auth_service/testsupport"
 	realmsconf "go.chromium.org/luci/common/proto/realms"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/server/auth/service/protocol"
-
-	"go.chromium.org/luci/auth_service/internal/permissions"
-	"go.chromium.org/luci/auth_service/testsupport"
 )
 
 func TestConditionsSet(t *testing.T) {

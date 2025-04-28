@@ -26,7 +26,6 @@ import (
 	"go.chromium.org/luci/common/logging"
 	cproto "go.chromium.org/luci/common/proto"
 	"go.chromium.org/luci/common/system/filesystem"
-
 	"go.chromium.org/luci/vpython/api/vpython"
 )
 

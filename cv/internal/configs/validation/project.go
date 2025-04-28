@@ -32,7 +32,6 @@ import (
 	"go.chromium.org/luci/common/git/footer"
 	luciconfig "go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/validation"
-
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	apipb "go.chromium.org/luci/cv/api/v1"
 	"go.chromium.org/luci/cv/internal/configs/srvcfg"

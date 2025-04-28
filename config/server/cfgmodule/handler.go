@@ -28,10 +28,9 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	cfgpb "go.chromium.org/luci/common/proto/config"
-	"go.chromium.org/luci/server/auth"
-
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/validation"
+	"go.chromium.org/luci/server/auth"
 )
 
 // Members of this group can call the validation endpoint directly.

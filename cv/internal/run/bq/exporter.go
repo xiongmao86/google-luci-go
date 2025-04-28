@@ -20,10 +20,9 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/server/tq"
-
 	"go.chromium.org/luci/cv/internal/common"
 	cvbq "go.chromium.org/luci/cv/internal/common/bq"
+	"go.chromium.org/luci/server/tq"
 )
 
 const exportRunToBQTaskClass = "bq-export"

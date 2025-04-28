@@ -21,10 +21,9 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
-	"go.chromium.org/luci/server/caching"
-
 	"go.chromium.org/luci/luci_notify/config"
 	"go.chromium.org/luci/luci_notify/mailtmpl"
+	"go.chromium.org/luci/server/caching"
 )
 
 // bundle is a wrapper around mailtmpl.Bundle to provide extra info

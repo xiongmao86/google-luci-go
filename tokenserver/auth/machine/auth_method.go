@@ -31,7 +31,6 @@ import (
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/signing"
-
 	tokenserverpb "go.chromium.org/luci/tokenserver/api"
 )
 

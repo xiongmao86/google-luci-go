@@ -17,6 +17,8 @@ package admin
 import (
 	"testing"
 
+	api "go.chromium.org/luci/cipd/api/admin/v1"
+	"go.chromium.org/luci/cipd/appengine/impl/model"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/memlogger"
 	"go.chromium.org/luci/common/testing/ftt"
@@ -24,9 +26,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/convey"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	api "go.chromium.org/luci/cipd/api/admin/v1"
-	"go.chromium.org/luci/cipd/appengine/impl/model"
 )
 
 func TestEnumeratePackages(t *testing.T) {

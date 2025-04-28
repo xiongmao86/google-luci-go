@@ -34,13 +34,12 @@ import (
 	cfgcommonpb "go.chromium.org/luci/common/proto/config"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/config/validation"
+	"go.chromium.org/luci/config_service/internal/common"
+	"go.chromium.org/luci/config_service/internal/model"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
-
-	"go.chromium.org/luci/config_service/internal/common"
-	"go.chromium.org/luci/config_service/internal/model"
 )
 
 // Update updates the `Service` entities for all registered services.

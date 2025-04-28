@@ -26,7 +26,6 @@ import (
 
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/monitor"
-
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/portal"
 	"go.chromium.org/luci/server/settings"

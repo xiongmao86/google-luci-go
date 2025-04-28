@@ -33,10 +33,9 @@ import (
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/prpc"
+	"go.chromium.org/luci/luci_notify/config"
 	"go.chromium.org/luci/server/auth"
 	tspb "go.chromium.org/luci/tree_status/proto/v1"
-
-	"go.chromium.org/luci/luci_notify/config"
 )
 
 var botUsernames = []string{

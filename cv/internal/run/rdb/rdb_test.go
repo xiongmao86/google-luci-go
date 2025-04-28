@@ -28,10 +28,9 @@ import (
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
+	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/grpc/appstatus"
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
-
-	"go.chromium.org/luci/cv/internal/cvtesting"
 )
 
 func TestRecorderClient(t *testing.T) {

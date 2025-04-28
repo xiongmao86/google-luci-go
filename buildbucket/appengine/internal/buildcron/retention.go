@@ -18,14 +18,13 @@ import (
 	"context"
 	"time"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/buildid"
+	"go.chromium.org/luci/buildbucket/appengine/model"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	"go.chromium.org/luci/buildbucket/appengine/internal/buildid"
-	"go.chromium.org/luci/buildbucket/appengine/model"
 )
 
 // buildKeyByAge returns a datastore key for a given age old Build.

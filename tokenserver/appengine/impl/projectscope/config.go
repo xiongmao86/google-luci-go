@@ -25,7 +25,6 @@ import (
 	configset "go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/cfgclient"
 	"go.chromium.org/luci/config/validation"
-
 	"go.chromium.org/luci/tokenserver/appengine/impl/utils/projectidentity"
 )
 

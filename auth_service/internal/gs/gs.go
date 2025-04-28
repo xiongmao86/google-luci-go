@@ -23,12 +23,11 @@ import (
 	"cloud.google.com/go/storage"
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/settingscfg"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth/service/protocol"
-
-	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/settingscfg"
 )
 
 // mockedGSClientKey is the context key to indicate using a mocked GS

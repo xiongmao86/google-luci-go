@@ -19,11 +19,10 @@ import (
 	"strings"
 
 	"go.chromium.org/luci/auth/identity"
+	api "go.chromium.org/luci/cipd/api/cipd/v1"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/auth"
-
-	api "go.chromium.org/luci/cipd/api/cipd/v1"
 )
 
 // impliedRoles defines what roles are "inherited" by other roles, e.g.

@@ -24,7 +24,6 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/logging"
-
 	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
 )
 

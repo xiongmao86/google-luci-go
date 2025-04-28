@@ -25,12 +25,11 @@ import (
 	"github.com/mgutz/ansi"
 	"google.golang.org/protobuf/encoding/protojson"
 
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 var buildJSON = `

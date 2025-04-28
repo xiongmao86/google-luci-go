@@ -23,15 +23,13 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/resultdb"
+	taskdefs "go.chromium.org/luci/buildbucket/appengine/tasks/defs"
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/gcloud/pubsub"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/tq"
-
-	"go.chromium.org/luci/buildbucket/appengine/internal/resultdb"
-	taskdefs "go.chromium.org/luci/buildbucket/appengine/tasks/defs"
-	pb "go.chromium.org/luci/buildbucket/proto"
-
 	// Enable datastore transactional tasks support.
 	_ "go.chromium.org/luci/server/tq/txn/datastore"
 )

@@ -17,11 +17,10 @@ package admin
 import (
 	"context"
 
+	api "go.chromium.org/luci/cipd/api/admin/v1"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/dsmapper"
-
-	api "go.chromium.org/luci/cipd/api/admin/v1"
 )
 
 func init() {

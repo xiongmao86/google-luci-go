@@ -31,11 +31,10 @@ import (
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/openid"
-	"go.chromium.org/luci/tokenserver/auth/machine"
-
 	configpb "go.chromium.org/luci/swarming/proto/config"
 	"go.chromium.org/luci/swarming/server/cfg"
 	"go.chromium.org/luci/swarming/server/metrics"
+	"go.chromium.org/luci/tokenserver/auth/machine"
 )
 
 // AuthorizeBot checks the bot credentials in the context match requirements

@@ -24,10 +24,9 @@ import (
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/deploy/api/modelpb"
 	"go.chromium.org/luci/deploy/api/rpcpb"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 // ActuationEndOp collects changes to transactionally apply to the datastore

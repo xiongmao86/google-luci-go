@@ -21,11 +21,10 @@ import (
 	"sort"
 	"strings"
 
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/iotools"
-
 	"go.chromium.org/luci/cipd/common"
 	"go.chromium.org/luci/cipd/common/cipderr"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/iotools"
 )
 
 // VersionsFile contains a mapping "(package name, version) -> instance ID" used

@@ -18,10 +18,9 @@ package testutil
 import (
 	"context"
 
-	"go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 // PutBuilder saves a *model.Builder to datastore for test usage.

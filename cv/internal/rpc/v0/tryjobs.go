@@ -21,14 +21,13 @@ import (
 
 	bbutil "go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/grpc/appstatus"
-
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	apiv0pb "go.chromium.org/luci/cv/api/v0"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/rpc/versioning"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
+	"go.chromium.org/luci/grpc/appstatus"
 )
 
 func makeTryjobInvocations(ctx context.Context, r *run.Run) ([]*apiv0pb.TryjobInvocation, error) {

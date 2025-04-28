@@ -22,9 +22,8 @@ import (
 	"go.starlark.net/starlark"
 
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/starlark/interpreter"
-
 	"go.chromium.org/luci/lucicfg/fileset"
+	"go.chromium.org/luci/starlark/interpreter"
 )
 
 // GenericLoaderParams is parameters for GenericLoader.

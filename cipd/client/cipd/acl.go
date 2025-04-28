@@ -17,10 +17,9 @@ package cipd
 import (
 	"time"
 
-	"go.chromium.org/luci/common/errors"
-
 	api "go.chromium.org/luci/cipd/api/cipd/v1"
 	"go.chromium.org/luci/cipd/common/cipderr"
+	"go.chromium.org/luci/common/errors"
 )
 
 // Helper structs and functions for working with package ACLs.

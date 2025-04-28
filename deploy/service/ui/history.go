@@ -22,12 +22,11 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.chromium.org/luci/server/router"
-	"go.chromium.org/luci/server/templates"
-
 	"go.chromium.org/luci/deploy/api/modelpb"
 	"go.chromium.org/luci/deploy/api/rpcpb"
 	"go.chromium.org/luci/deploy/service/model"
+	"go.chromium.org/luci/server/router"
+	"go.chromium.org/luci/server/templates"
 )
 
 // actuationOutcome is an outcome of an actuation of a single asset.

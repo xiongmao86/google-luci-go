@@ -25,6 +25,8 @@ import (
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/store"
 	"go.chromium.org/luci/common/tsmon/target"
+	"go.chromium.org/luci/cv/internal/aggrmetrics"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/gaeemulation"
@@ -32,9 +34,6 @@ import (
 	"go.chromium.org/luci/server/redisconn"
 	"go.chromium.org/luci/server/secrets"
 	tsmonsrv "go.chromium.org/luci/server/tsmon"
-
-	"go.chromium.org/luci/cv/internal/aggrmetrics"
-	"go.chromium.org/luci/cv/internal/common"
 )
 
 const (

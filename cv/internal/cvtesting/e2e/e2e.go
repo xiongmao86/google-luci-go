@@ -39,14 +39,6 @@ import (
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/sync/dispatcher"
 	"go.chromium.org/luci/common/sync/dispatcher/buffer"
-	"go.chromium.org/luci/gae/filter/featureBreaker"
-	"go.chromium.org/luci/gae/filter/featureBreaker/flaky"
-	"go.chromium.org/luci/gae/service/datastore"
-	"go.chromium.org/luci/hardcoded/chromeinfra"
-	"go.chromium.org/luci/server/dsmapper"
-	"go.chromium.org/luci/server/tq"
-	"go.chromium.org/luci/server/tq/tqtesting"
-
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	bbfacade "go.chromium.org/luci/cv/internal/buildbucket/facade"
 	bblistener "go.chromium.org/luci/cv/internal/buildbucket/listener"
@@ -72,6 +64,13 @@ import (
 	"go.chromium.org/luci/cv/internal/tryjob"
 	"go.chromium.org/luci/cv/internal/tryjob/tjcancel"
 	tjupdate "go.chromium.org/luci/cv/internal/tryjob/update"
+	"go.chromium.org/luci/gae/filter/featureBreaker"
+	"go.chromium.org/luci/gae/filter/featureBreaker/flaky"
+	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/hardcoded/chromeinfra"
+	"go.chromium.org/luci/server/dsmapper"
+	"go.chromium.org/luci/server/tq"
+	"go.chromium.org/luci/server/tq/tqtesting"
 )
 
 const (

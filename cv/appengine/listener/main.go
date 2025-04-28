@@ -25,6 +25,9 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/config/server/cfgmodule"
+	"go.chromium.org/luci/cv/internal/changelist"
+	"go.chromium.org/luci/cv/internal/configs/srvcfg"
+	glistener "go.chromium.org/luci/cv/internal/gerrit/listener"
 	"go.chromium.org/luci/grpc/grpcmon"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
@@ -34,10 +37,6 @@ import (
 	"go.chromium.org/luci/server/redisconn"
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/tq"
-
-	"go.chromium.org/luci/cv/internal/changelist"
-	"go.chromium.org/luci/cv/internal/configs/srvcfg"
-	glistener "go.chromium.org/luci/cv/internal/gerrit/listener"
 )
 
 func main() {

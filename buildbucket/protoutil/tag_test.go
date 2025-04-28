@@ -17,12 +17,11 @@ package protoutil
 import (
 	"testing"
 
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 func TestBuildSet(t *testing.T) {

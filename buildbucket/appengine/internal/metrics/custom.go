@@ -19,6 +19,10 @@ import (
 	"fmt"
 	"sync"
 
+	"go.chromium.org/luci/buildbucket/appengine/common/buildcel"
+	"go.chromium.org/luci/buildbucket/appengine/model"
+	bbmetrics "go.chromium.org/luci/buildbucket/metrics"
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -28,11 +32,6 @@ import (
 	"go.chromium.org/luci/common/tsmon/registry"
 	"go.chromium.org/luci/common/tsmon/store"
 	"go.chromium.org/luci/common/tsmon/types"
-
-	"go.chromium.org/luci/buildbucket/appengine/common/buildcel"
-	"go.chromium.org/luci/buildbucket/appengine/model"
-	bbmetrics "go.chromium.org/luci/buildbucket/metrics"
-	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 var cmKey = "custom_metrics"

@@ -23,12 +23,11 @@ import (
 
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/starlark/interpreter"
-
 	"go.chromium.org/luci/lucicfg/errs"
 	"go.chromium.org/luci/lucicfg/graph"
 	"go.chromium.org/luci/lucicfg/pkg"
 	"go.chromium.org/luci/lucicfg/vars"
+	"go.chromium.org/luci/starlark/interpreter"
 )
 
 // State is mutated throughout execution of the script and at the end contains

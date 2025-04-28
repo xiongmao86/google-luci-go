@@ -26,6 +26,15 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/bisection/culpritverification"
+	"go.chromium.org/luci/bisection/hosts"
+	"go.chromium.org/luci/bisection/internal/buildbucket"
+	"go.chromium.org/luci/bisection/internal/config"
+	"go.chromium.org/luci/bisection/model"
+	configpb "go.chromium.org/luci/bisection/proto/config"
+	pb "go.chromium.org/luci/bisection/proto/v1"
+	tpb "go.chromium.org/luci/bisection/task/proto"
+	"go.chromium.org/luci/bisection/util/testutil"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
@@ -37,16 +46,6 @@ import (
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq"
-
-	"go.chromium.org/luci/bisection/culpritverification"
-	"go.chromium.org/luci/bisection/hosts"
-	"go.chromium.org/luci/bisection/internal/buildbucket"
-	"go.chromium.org/luci/bisection/internal/config"
-	"go.chromium.org/luci/bisection/model"
-	configpb "go.chromium.org/luci/bisection/proto/config"
-	pb "go.chromium.org/luci/bisection/proto/v1"
-	tpb "go.chromium.org/luci/bisection/task/proto"
-	"go.chromium.org/luci/bisection/util/testutil"
 )
 
 func TestUpdate(t *testing.T) {

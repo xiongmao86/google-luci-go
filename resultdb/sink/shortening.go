@@ -19,7 +19,6 @@ import (
 	"encoding/hex"
 
 	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/resultdb/pbutil"
 	sinkpb "go.chromium.org/luci/resultdb/sink/proto/v1"
 )

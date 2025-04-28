@@ -17,13 +17,12 @@ package testvariantbranch
 import (
 	"time"
 
-	"go.chromium.org/luci/common/errors"
-	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
-
 	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
 	"go.chromium.org/luci/analysis/internal/changepoints/sources"
 	"go.chromium.org/luci/analysis/internal/ingestion/resultdb"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/common/errors"
+	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
 // ToRuns converts a test verdict to a set of runs for the

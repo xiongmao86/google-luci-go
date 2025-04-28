@@ -25,9 +25,8 @@ import (
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/descriptorpb"
 
-	"go.chromium.org/luci/common/bq"
-
 	"go.chromium.org/luci/auth_service/api/bqpb"
+	"go.chromium.org/luci/common/bq"
 )
 
 const (

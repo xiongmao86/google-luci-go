@@ -30,11 +30,10 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/gae/service/memcache"
-	swarmingpb "go.chromium.org/luci/swarming/proto/api_v2"
-
 	"go.chromium.org/luci/gce/api/tasks/v1"
 	"go.chromium.org/luci/gce/appengine/backend/internal/metrics"
 	"go.chromium.org/luci/gce/appengine/model"
+	swarmingpb "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 // utcRFC3339 is the timestamp format used by Swarming.

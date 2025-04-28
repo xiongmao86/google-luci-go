@@ -22,9 +22,8 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"go.chromium.org/luci/common/data/strpair"
-
 	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/data/strpair"
 )
 
 // StringPairs converts a strpair.Map to a slice of StringPair messages.

@@ -30,10 +30,9 @@ import (
 	"go.chromium.org/luci/common/testing/truth/convey"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/config"
-	"go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/config_service/internal/model"
 	"go.chromium.org/luci/config_service/testutil"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 func TestFinder(t *testing.T) {

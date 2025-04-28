@@ -24,10 +24,9 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/starlark/interpreter"
-
 	"go.chromium.org/luci/lucicfg"
 	"go.chromium.org/luci/lucicfg/buildifier"
+	"go.chromium.org/luci/starlark/interpreter"
 )
 
 // ValidateParams contains parameters for Validate call.

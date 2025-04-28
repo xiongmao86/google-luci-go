@@ -18,9 +18,8 @@ import (
 	"context"
 	"time"
 
-	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/analysis/internal/config/compiledcfg"
+	"go.chromium.org/luci/common/errors"
 )
 
 // readProjectConfig reads project config. This is intended for use in

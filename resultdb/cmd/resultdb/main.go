@@ -19,15 +19,14 @@ import (
 
 	"go.chromium.org/luci/common/flag/stringmapflag"
 	"go.chromium.org/luci/config/server/cfgmodule"
-	"go.chromium.org/luci/server"
-	"go.chromium.org/luci/server/cron"
-	"go.chromium.org/luci/server/module"
-	quota "go.chromium.org/luci/server/quotabeta"
-
 	"go.chromium.org/luci/resultdb/internal"
 	"go.chromium.org/luci/resultdb/internal/artifactcontent"
 	"go.chromium.org/luci/resultdb/internal/rpcquota"
 	"go.chromium.org/luci/resultdb/internal/services/resultdb"
+	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/cron"
+	"go.chromium.org/luci/server/module"
+	quota "go.chromium.org/luci/server/quotabeta"
 )
 
 func main() {

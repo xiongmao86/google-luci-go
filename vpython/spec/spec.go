@@ -21,7 +21,6 @@ import (
 
 	"go.chromium.org/luci/common/data/sortby"
 	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/vpython/api/vpython"
 )
 

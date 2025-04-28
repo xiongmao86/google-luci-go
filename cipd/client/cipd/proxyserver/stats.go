@@ -24,9 +24,8 @@ import (
 
 	"github.com/dustin/go-humanize"
 
-	"go.chromium.org/luci/common/logging"
-
 	cipdpb "go.chromium.org/luci/cipd/api/cipd/v1"
+	"go.chromium.org/luci/common/logging"
 )
 
 // ProxyStats are used in -json-output of `proxy` subcommand.

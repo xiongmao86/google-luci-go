@@ -17,13 +17,12 @@ package main
 
 import (
 	"go.chromium.org/luci/config/server/cfgmodule"
-	"go.chromium.org/luci/server"
-	"go.chromium.org/luci/server/module"
-	quota "go.chromium.org/luci/server/quotabeta"
-
 	"go.chromium.org/luci/resultdb/internal"
 	"go.chromium.org/luci/resultdb/internal/rpcquota"
 	"go.chromium.org/luci/resultdb/internal/services/experiments"
+	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/module"
+	quota "go.chromium.org/luci/server/quotabeta"
 )
 
 func main() {

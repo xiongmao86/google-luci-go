@@ -29,7 +29,6 @@ import (
 	"context"
 
 	"go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/tq/internal/db"
 	"go.chromium.org/luci/server/tq/internal/lessor"

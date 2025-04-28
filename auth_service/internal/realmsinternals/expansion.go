@@ -22,15 +22,14 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/luci/auth_service/constants"
+	"go.chromium.org/luci/auth_service/internal/permissions"
 	"go.chromium.org/luci/common/data/sortby"
 	"go.chromium.org/luci/common/data/stringset"
 	lucierr "go.chromium.org/luci/common/errors"
 	realmsconf "go.chromium.org/luci/common/proto/realms"
 	"go.chromium.org/luci/server/auth/realms"
 	"go.chromium.org/luci/server/auth/service/protocol"
-
-	"go.chromium.org/luci/auth_service/constants"
-	"go.chromium.org/luci/auth_service/internal/permissions"
 )
 
 var (

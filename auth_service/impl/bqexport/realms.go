@@ -20,12 +20,11 @@ import (
 
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/auth_service/api/bqpb"
+	customerrors "go.chromium.org/luci/auth_service/impl/errors"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth/service/protocol"
-
-	"go.chromium.org/luci/auth_service/api/bqpb"
-	customerrors "go.chromium.org/luci/auth_service/impl/errors"
 )
 
 // parseRealms parses the realms from the given AuthDB to construct realm rows

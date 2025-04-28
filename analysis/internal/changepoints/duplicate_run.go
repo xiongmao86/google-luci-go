@@ -17,12 +17,11 @@ package changepoints
 import (
 	"context"
 
+	"go.chromium.org/luci/analysis/internal/ingestion/resultdb"
+	pb "go.chromium.org/luci/analysis/proto/v1"
 	"go.chromium.org/luci/common/errors"
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/server/span"
-
-	"go.chromium.org/luci/analysis/internal/ingestion/resultdb"
-	pb "go.chromium.org/luci/analysis/proto/v1"
 )
 
 // tryClaimInvocations tries to claim use of the given invocations'

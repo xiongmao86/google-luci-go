@@ -21,13 +21,12 @@ import (
 	"cloud.google.com/go/spanner"
 	"go.opentelemetry.io/otel/attribute"
 
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/server/auth/realms"
-	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/analysis/internal/checkpoints"
 	"go.chromium.org/luci/analysis/internal/testresults/exporter"
 	"go.chromium.org/luci/analysis/internal/tracing"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/server/auth/realms"
+	"go.chromium.org/luci/server/span"
 )
 
 // NewTestResultsExporter initialises a new TestResultsExporter instance.

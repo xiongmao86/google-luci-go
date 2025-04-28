@@ -27,11 +27,10 @@ import (
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/cfgclient"
 	cfgmemory "go.chromium.org/luci/config/impl/memory"
-	"go.chromium.org/luci/gae/service/datastore"
-
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/refresher"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 // Create creates project config for the first time.

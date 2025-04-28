@@ -27,6 +27,8 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/encoding/protojson"
 
+	"go.chromium.org/luci/buildbucket"
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -34,9 +36,6 @@ import (
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/grpc/grpcutil"
-
-	"go.chromium.org/luci/buildbucket"
-	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 func cmdBatch(p Params) *subcommands.Command {

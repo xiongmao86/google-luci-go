@@ -20,9 +20,8 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/proto/gitiles"
-	"go.chromium.org/luci/server/auth"
-
 	milopb "go.chromium.org/luci/milo/proto/v1"
+	"go.chromium.org/luci/server/auth"
 )
 
 // ProxyGitilesLog implements milopb.MiloInternal service

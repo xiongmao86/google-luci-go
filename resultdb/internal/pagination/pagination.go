@@ -22,7 +22,6 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
-
 	internalpb "go.chromium.org/luci/resultdb/internal/proto"
 )
 

@@ -26,9 +26,8 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
-	swarmingpb "go.chromium.org/luci/swarming/proto/api_v2"
-
 	"go.chromium.org/luci/led/job"
+	swarmingpb "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 // Returns "bbagent", "kitchen" or "raw" depending on the type of task detected.

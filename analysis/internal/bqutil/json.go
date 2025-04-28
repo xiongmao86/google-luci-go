@@ -18,9 +18,8 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
-
 	"go.chromium.org/luci/analysis/pbutil"
+	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
 // VariantJSON returns the JSON equivalent for a variant.

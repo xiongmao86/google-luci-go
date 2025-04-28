@@ -29,14 +29,12 @@ import (
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/quota"
 	"go.chromium.org/luci/server/quota/internal/quotakeys"
 	"go.chromium.org/luci/server/quota/quotapb"
-	"go.chromium.org/luci/server/redisconn"
-
 	_ "go.chromium.org/luci/server/quota/quotatestmonkeypatch"
+	"go.chromium.org/luci/server/redisconn"
 )
 
 var integrationTestApp = quota.Register("ita", &quota.ApplicationOptions{

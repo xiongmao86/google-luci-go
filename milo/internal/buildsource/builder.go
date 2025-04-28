@@ -19,7 +19,6 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/grpcutil"
-
 	"go.chromium.org/luci/milo/internal/model"
 )
 

@@ -21,7 +21,6 @@ import (
 	"google.golang.org/appengine/datastore"
 
 	"go.chromium.org/luci/common/errors"
-
 	ds "go.chromium.org/luci/gae/service/datastore"
 )
 

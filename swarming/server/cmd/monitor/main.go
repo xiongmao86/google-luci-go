@@ -28,7 +28,6 @@ import (
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/tq"
 	tsmonsrv "go.chromium.org/luci/server/tsmon"
-
 	"go.chromium.org/luci/swarming/server/cfg"
 	"go.chromium.org/luci/swarming/server/resultdb"
 	"go.chromium.org/luci/swarming/server/scan"

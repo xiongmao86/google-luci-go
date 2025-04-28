@@ -22,9 +22,8 @@ import (
 
 	"github.com/golang/protobuf/proto"
 
-	"go.chromium.org/luci/common/errors"
-
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/errors"
 )
 
 // Parse returns proto.Unmarshal(zlibDec(base64Dec(encodedData))).

@@ -22,10 +22,9 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry/transient"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/appstatus"
-
-	"go.chromium.org/luci/cv/internal/common"
 )
 
 // LoadRunChecker allows to plug ACL checking when loading Run from Datastore.

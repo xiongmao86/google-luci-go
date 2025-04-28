@@ -21,10 +21,9 @@ import (
 	"sort"
 
 	"go.chromium.org/luci/auth/identity"
-	"go.chromium.org/luci/common/data/stringset"
-
 	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/auth_service/impl/model"
+	"go.chromium.org/luci/common/data/stringset"
 )
 
 var (

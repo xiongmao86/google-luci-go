@@ -29,7 +29,6 @@ import (
 	"go.chromium.org/luci/server/caching"
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/secrets/testsecrets"
-
 	"go.chromium.org/luci/teams/internal/teams"
 	"go.chromium.org/luci/teams/internal/testutil"
 	pb "go.chromium.org/luci/teams/proto/v1"

@@ -26,7 +26,6 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/service/datastore"
-
 	bqpb "go.chromium.org/luci/swarming/proto/bq"
 	"go.chromium.org/luci/swarming/server/model"
 )

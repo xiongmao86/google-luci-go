@@ -34,12 +34,11 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/realms"
-	minterpb "go.chromium.org/luci/tokenserver/api/minter/v1"
-
 	"go.chromium.org/luci/swarming/server/acls"
 	"go.chromium.org/luci/swarming/server/botsrv"
 	"go.chromium.org/luci/swarming/server/model"
 	"go.chromium.org/luci/swarming/server/validate"
+	minterpb "go.chromium.org/luci/tokenserver/api/minter/v1"
 )
 
 // minTokenTTL is minimal possible lifetime of a returned minted token.

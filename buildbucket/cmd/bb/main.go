@@ -17,9 +17,8 @@ package main
 import (
 	"os"
 
-	"go.chromium.org/luci/hardcoded/chromeinfra"
-
 	"go.chromium.org/luci/buildbucket/cli"
+	"go.chromium.org/luci/hardcoded/chromeinfra"
 )
 
 func main() {

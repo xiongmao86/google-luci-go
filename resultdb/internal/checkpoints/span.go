@@ -26,9 +26,8 @@ import (
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/resultdb/pbutil"
+	"go.chromium.org/luci/server/span"
 )
 
 var processIDRe = regexp.MustCompile(`^[a-z0-9\-/]{1,64}$`)

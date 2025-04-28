@@ -28,9 +28,8 @@ import (
 	"go.chromium.org/luci/common/gcloud/gs"
 	cfgcommonpb "go.chromium.org/luci/common/proto/config"
 	"go.chromium.org/luci/config"
-	"go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/config_service/internal/clients"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 const (

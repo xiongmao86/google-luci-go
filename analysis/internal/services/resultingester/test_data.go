@@ -21,11 +21,10 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	analysispb "go.chromium.org/luci/analysis/proto/v1"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/resultdb/pbutil"
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
-
-	analysispb "go.chromium.org/luci/analysis/proto/v1"
 )
 
 var sampleVar = pbutil.Variant("k1", "v1")

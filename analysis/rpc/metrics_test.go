@@ -23,6 +23,11 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/analysis/internal/analysis/metrics"
+	"go.chromium.org/luci/analysis/internal/config"
+	"go.chromium.org/luci/analysis/internal/perms"
+	configpb "go.chromium.org/luci/analysis/proto/config"
+	pb "go.chromium.org/luci/analysis/proto/v1"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -30,12 +35,6 @@ import (
 	"go.chromium.org/luci/grpc/grpcutil/testing/grpccode"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
-
-	"go.chromium.org/luci/analysis/internal/analysis/metrics"
-	"go.chromium.org/luci/analysis/internal/config"
-	"go.chromium.org/luci/analysis/internal/perms"
-	configpb "go.chromium.org/luci/analysis/proto/config"
-	pb "go.chromium.org/luci/analysis/proto/v1"
 )
 
 func TestMetrics(t *testing.T) {

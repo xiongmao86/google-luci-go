@@ -18,13 +18,12 @@ import (
 	"context"
 	"testing"
 
+	"go.chromium.org/luci/auth_service/api/configspb"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/gae/impl/memory"
-
-	"go.chromium.org/luci/auth_service/api/configspb"
 )
 
 func TestConfigContext(t *testing.T) {

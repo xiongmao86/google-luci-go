@@ -24,7 +24,6 @@ import (
 
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/server/auth/signing"
-
 	tokenserver "go.chromium.org/luci/tokenserver/api"
 	admin "go.chromium.org/luci/tokenserver/api/admin/v1"
 	"go.chromium.org/luci/tokenserver/appengine/impl/certchecker"

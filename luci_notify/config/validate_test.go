@@ -23,7 +23,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/config/validation"
-
 	"go.chromium.org/luci/luci_notify/common"
 	"go.chromium.org/luci/luci_notify/testutil"
 )

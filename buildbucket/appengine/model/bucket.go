@@ -17,9 +17,8 @@ package model
 import (
 	"context"
 
-	"go.chromium.org/luci/gae/service/datastore"
-
 	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 const (

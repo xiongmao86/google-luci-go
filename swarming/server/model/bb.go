@@ -21,7 +21,6 @@ import (
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/gae/service/datastore"
-
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 )
 

@@ -24,6 +24,10 @@ import (
 
 	"google.golang.org/grpc/codes"
 
+	"go.chromium.org/luci/analysis/internal/changepoints/analyzer"
+	"go.chromium.org/luci/analysis/internal/changepoints/testvariantbranch"
+	"go.chromium.org/luci/analysis/internal/gitiles"
+	"go.chromium.org/luci/analysis/internal/testverdicts"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/proto/git"
@@ -31,11 +35,6 @@ import (
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/span"
-
-	"go.chromium.org/luci/analysis/internal/changepoints/analyzer"
-	"go.chromium.org/luci/analysis/internal/changepoints/testvariantbranch"
-	"go.chromium.org/luci/analysis/internal/gitiles"
-	"go.chromium.org/luci/analysis/internal/testverdicts"
 )
 
 const (

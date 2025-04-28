@@ -22,11 +22,10 @@ import (
 
 	"cloud.google.com/go/spanner"
 
-	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/analysis/internal/testresults"
 	"go.chromium.org/luci/analysis/internal/testutil"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/server/span"
 )
 
 // TestResultBuilder provides methods to build a test result for testing.

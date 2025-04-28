@@ -29,15 +29,14 @@ import (
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/clock"
 	cfgcommonpb "go.chromium.org/luci/common/proto/config"
+	"go.chromium.org/luci/config_service/internal/importer"
+	configpb "go.chromium.org/luci/config_service/proto"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/xsrf"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
 	bootstrap "go.chromium.org/luci/web/third_party/bootstrap/v5"
-
-	"go.chromium.org/luci/config_service/internal/importer"
-	configpb "go.chromium.org/luci/config_service/proto"
 )
 
 //go:embed pages includes

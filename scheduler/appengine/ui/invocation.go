@@ -19,10 +19,9 @@ import (
 	"net/http"
 	"strconv"
 
+	"go.chromium.org/luci/scheduler/appengine/engine"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
-
-	"go.chromium.org/luci/scheduler/appengine/engine"
 )
 
 func invocationPage(c *router.Context) {

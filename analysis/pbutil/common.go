@@ -24,12 +24,11 @@ import (
 
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	pb "go.chromium.org/luci/analysis/proto/v1"
 	"go.chromium.org/luci/common/errors"
 	cvv0 "go.chromium.org/luci/cv/api/v0"
 	"go.chromium.org/luci/resultdb/pbutil"
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
-
-	pb "go.chromium.org/luci/analysis/proto/v1"
 )
 
 // EmptyJSON corresponds to a serialized, empty JSON object.

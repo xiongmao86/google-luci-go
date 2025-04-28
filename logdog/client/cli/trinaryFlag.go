@@ -18,7 +18,6 @@ import (
 	"flag"
 
 	"go.chromium.org/luci/common/flag/flagenum"
-
 	"go.chromium.org/luci/logdog/client/coordinator"
 )
 

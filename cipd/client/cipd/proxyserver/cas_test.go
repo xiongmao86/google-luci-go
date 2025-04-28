@@ -21,10 +21,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
+	"go.chromium.org/luci/cipd/client/cipd/proxyserver/proxypb"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"go.chromium.org/luci/cipd/client/cipd/proxyserver/proxypb"
 )
 
 func TestProxyCAS(t *testing.T) {

@@ -27,6 +27,10 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	analysispb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/bisection/analysis"
+	"go.chromium.org/luci/bisection/model"
+	pb "go.chromium.org/luci/bisection/proto/v1"
+	"go.chromium.org/luci/bisection/util/testutil"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
@@ -34,11 +38,6 @@ import (
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/secrets"
-
-	"go.chromium.org/luci/bisection/analysis"
-	"go.chromium.org/luci/bisection/model"
-	pb "go.chromium.org/luci/bisection/proto/v1"
-	"go.chromium.org/luci/bisection/util/testutil"
 )
 
 func TestQueryAnalysis(t *testing.T) {

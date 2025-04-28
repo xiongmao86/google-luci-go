@@ -22,7 +22,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/server/cfgcache"
-
 	listenerpb "go.chromium.org/luci/cv/settings/listener"
 )
 

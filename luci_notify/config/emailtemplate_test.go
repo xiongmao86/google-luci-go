@@ -25,7 +25,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/impl/memory"
-
 	"go.chromium.org/luci/luci_notify/common"
 )
 

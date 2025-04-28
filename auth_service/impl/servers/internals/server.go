@@ -21,10 +21,9 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"go.chromium.org/luci/auth_service/api/internalspb"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/server/auth/xsrf"
-
-	"go.chromium.org/luci/auth_service/api/internalspb"
 )
 
 // Server implements Internals server.

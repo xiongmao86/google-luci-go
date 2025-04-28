@@ -26,7 +26,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/lucictx"
-
 	"go.chromium.org/luci/server"
 	srvauth "go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"

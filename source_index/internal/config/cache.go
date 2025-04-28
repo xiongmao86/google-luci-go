@@ -21,7 +21,6 @@ import (
 
 	"go.chromium.org/luci/config/server/cfgcache"
 	"go.chromium.org/luci/config/validation"
-
 	configpb "go.chromium.org/luci/source_index/proto/config"
 )
 

@@ -25,7 +25,6 @@ import (
 	"go.chromium.org/luci/config/server/cfgcache"
 	"go.chromium.org/luci/config/validation"
 	"go.chromium.org/luci/gae/service/datastore"
-
 	configpb "go.chromium.org/luci/resultdb/proto/config"
 )
 

@@ -30,10 +30,9 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/config"
+	"go.chromium.org/luci/config_service/internal/clients"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	"go.chromium.org/luci/config_service/internal/clients"
 )
 
 func TestModel(t *testing.T) {

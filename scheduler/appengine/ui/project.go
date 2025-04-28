@@ -17,10 +17,9 @@ package ui
 import (
 	"strings"
 
+	"go.chromium.org/luci/scheduler/appengine/presentation"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
-
-	"go.chromium.org/luci/scheduler/appengine/presentation"
 )
 
 func projectPage(c *router.Context) {

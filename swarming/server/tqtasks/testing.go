@@ -24,7 +24,6 @@ import (
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/server/tq"
 	"go.chromium.org/luci/server/tq/tqtesting"
-
 	internalspb "go.chromium.org/luci/swarming/proto/internals"
 	notificationspb "go.chromium.org/luci/swarming/server/notifications/taskspb"
 	"go.chromium.org/luci/swarming/server/tasks/taskspb"

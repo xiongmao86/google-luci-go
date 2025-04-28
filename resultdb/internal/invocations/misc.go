@@ -20,10 +20,9 @@ import (
 	"cloud.google.com/go/spanner"
 
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/resultdb/internal/pagination"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
+	"go.chromium.org/luci/server/span"
 )
 
 // Shards is the sharding level for the Invocations table.

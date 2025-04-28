@@ -28,18 +28,6 @@ import (
 	"go.chromium.org/luci/config/server/cfgmodule"
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/grpc/prpc"
-	resultpb "go.chromium.org/luci/resultdb/proto/v1"
-	"go.chromium.org/luci/server"
-	"go.chromium.org/luci/server/auth"
-	"go.chromium.org/luci/server/cron"
-	"go.chromium.org/luci/server/encryptedcookies"
-	"go.chromium.org/luci/server/gaeemulation"
-	"go.chromium.org/luci/server/loginsessions"
-	"go.chromium.org/luci/server/module"
-	"go.chromium.org/luci/server/pubsub"
-	"go.chromium.org/luci/server/redisconn"
-	"go.chromium.org/luci/server/secrets"
-
 	"go.chromium.org/luci/milo/frontend/handlers"
 	"go.chromium.org/luci/milo/httpservice"
 	"go.chromium.org/luci/milo/internal/buildsource/buildbucket"
@@ -49,9 +37,19 @@ import (
 	configpb "go.chromium.org/luci/milo/proto/config"
 	milopb "go.chromium.org/luci/milo/proto/v1"
 	"go.chromium.org/luci/milo/rpc"
-
+	resultpb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/cron"
+	"go.chromium.org/luci/server/encryptedcookies"
 	// Register store impl for encryptedcookies module.
 	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
+	"go.chromium.org/luci/server/gaeemulation"
+	"go.chromium.org/luci/server/loginsessions"
+	"go.chromium.org/luci/server/module"
+	"go.chromium.org/luci/server/pubsub"
+	"go.chromium.org/luci/server/redisconn"
+	"go.chromium.org/luci/server/secrets"
 )
 
 // Main implements the common entrypoint for all MILO GAE services.

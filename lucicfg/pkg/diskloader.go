@@ -21,9 +21,8 @@ import (
 	"strings"
 
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/starlark/interpreter"
-
 	"go.chromium.org/luci/lucicfg/fileset"
+	"go.chromium.org/luci/starlark/interpreter"
 )
 
 // diskPackageLoader returns a loader that can load files belonging to the

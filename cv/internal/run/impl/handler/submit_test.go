@@ -35,9 +35,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/check"
 	"go.chromium.org/luci/common/testing/truth/should"
-	"go.chromium.org/luci/gae/service/datastore"
-	tspb "go.chromium.org/luci/tree_status/proto/v1"
-
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
@@ -52,6 +49,8 @@ import (
 	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/run/impl/submit"
 	"go.chromium.org/luci/cv/internal/run/runtest"
+	"go.chromium.org/luci/gae/service/datastore"
+	tspb "go.chromium.org/luci/tree_status/proto/v1"
 )
 
 func init() {

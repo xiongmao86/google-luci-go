@@ -29,11 +29,10 @@ import (
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/cfgclient"
 	"go.chromium.org/luci/config/validation"
-	"go.chromium.org/luci/server/router"
-
 	gce "go.chromium.org/luci/gce/api/config/v1"
 	"go.chromium.org/luci/gce/api/projects/v1"
 	"go.chromium.org/luci/gce/appengine/rpc"
+	"go.chromium.org/luci/server/router"
 )
 
 // projectsFile is the name of the projects config file.

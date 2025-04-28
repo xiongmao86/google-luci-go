@@ -34,7 +34,6 @@ import (
 	"go.chromium.org/luci/cipkg/core"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/system/environ"
-
 	"go.chromium.org/luci/vpython/api/vpython"
 	"go.chromium.org/luci/vpython/spec"
 )

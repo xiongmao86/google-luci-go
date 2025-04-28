@@ -24,7 +24,6 @@ import (
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
 	cfgcommonpb "go.chromium.org/luci/common/proto/config"
-
 	"go.chromium.org/luci/config_service/internal/common"
 )
 

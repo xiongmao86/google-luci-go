@@ -21,14 +21,13 @@ import (
 
 	"google.golang.org/protobuf/encoding/prototext"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/tsmon/registry"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/server/cfgcache"
 	"go.chromium.org/luci/config/validation"
-
-	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
-	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 const settingsCfgFilename = "settings.cfg"

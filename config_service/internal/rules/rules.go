@@ -27,10 +27,9 @@ import (
 	cfgcommonpb "go.chromium.org/luci/common/proto/config"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/validation"
+	"go.chromium.org/luci/config_service/internal/common"
 	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/server/auth"
-
-	"go.chromium.org/luci/config_service/internal/common"
 )
 
 func init() {

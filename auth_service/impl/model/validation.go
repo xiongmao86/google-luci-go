@@ -19,12 +19,11 @@ import (
 	"fmt"
 
 	"go.chromium.org/luci/auth/identity"
+	customerrors "go.chromium.org/luci/auth_service/impl/errors"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authdb"
 	"go.chromium.org/luci/server/auth/service/protocol"
-
-	customerrors "go.chromium.org/luci/auth_service/impl/errors"
 )
 
 // validateAuthDB returns nil if AuthDB is valid.

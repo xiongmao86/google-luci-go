@@ -24,7 +24,6 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/errors"
-
 	mc "go.chromium.org/luci/gae/service/datastore/internal/protos/multicursor"
 )
 

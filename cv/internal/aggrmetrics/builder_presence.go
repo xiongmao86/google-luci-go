@@ -20,13 +20,12 @@ import (
 	bbutil "go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/common/tsmon/types"
-	"go.chromium.org/luci/hardcoded/chromeinfra"
-
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/metrics"
 	"go.chromium.org/luci/cv/internal/tryjob"
+	"go.chromium.org/luci/hardcoded/chromeinfra"
 )
 
 type builderPresenceAggregator struct {

@@ -24,13 +24,12 @@ import (
 	"cloud.google.com/go/spanner"
 	"google.golang.org/protobuf/types/known/durationpb"
 
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/analysis/internal/pagination"
 	spanutil "go.chromium.org/luci/analysis/internal/span"
 	"go.chromium.org/luci/analysis/pbutil"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/server/span"
 )
 
 const pageTokenTimeFormat = time.RFC3339Nano

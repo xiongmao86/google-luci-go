@@ -23,6 +23,7 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
+	configpb "go.chromium.org/luci/bisection/proto/config"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/tsmon/field"
@@ -32,8 +33,6 @@ import (
 	"go.chromium.org/luci/config/validation"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/caching"
-
-	configpb "go.chromium.org/luci/bisection/proto/config"
 )
 
 var projectCacheSlot = caching.RegisterCacheSlot()

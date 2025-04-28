@@ -17,6 +17,7 @@ import (
 	"fmt"
 	"testing"
 
+	"go.chromium.org/luci/auth_service/api/configspb"
 	"go.chromium.org/luci/common/data/stringset"
 	realmsconf "go.chromium.org/luci/common/proto/realms"
 	"go.chromium.org/luci/common/testing/ftt"
@@ -24,8 +25,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/config"
 	protocol "go.chromium.org/luci/server/auth/service/protocol"
-
-	"go.chromium.org/luci/auth_service/api/configspb"
 )
 
 func TestPermissionsDBGeneration(t *testing.T) {

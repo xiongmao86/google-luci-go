@@ -27,7 +27,6 @@ import (
 	"google.golang.org/protobuf/types/known/durationpb"
 
 	"go.chromium.org/luci/common/errors"
-
 	bqpb "go.chromium.org/luci/swarming/proto/bq"
 )
 

@@ -26,7 +26,6 @@ import (
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/swarming/server/model"
 	"go.chromium.org/luci/swarming/server/model/internalmodelpb"
 )

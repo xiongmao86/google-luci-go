@@ -24,7 +24,6 @@ import (
 	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/gae/service/datastore"
-
 	pb "go.chromium.org/luci/luci_notify/api/service/v1"
 	"go.chromium.org/luci/luci_notify/config"
 )

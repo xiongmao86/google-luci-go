@@ -24,7 +24,6 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/server/tq/internal/tqpb"
 )
 

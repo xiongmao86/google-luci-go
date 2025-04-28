@@ -27,11 +27,10 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/openid"
 	"go.chromium.org/luci/server/router"
-	"go.chromium.org/luci/tokenserver/auth/machine"
-
 	"go.chromium.org/luci/swarming/server/acls"
 	"go.chromium.org/luci/swarming/server/cfg"
 	"go.chromium.org/luci/swarming/server/model"
+	"go.chromium.org/luci/tokenserver/auth/machine"
 )
 
 // BotCode serves the bot archive blob or an HTTP redirect to it.

@@ -18,7 +18,6 @@ import (
 	"github.com/golang/protobuf/proto"
 
 	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/logdog/api/logpb"
 	"go.chromium.org/luci/logdog/common/types"
 )

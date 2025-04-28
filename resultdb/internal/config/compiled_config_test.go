@@ -26,9 +26,8 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/gae/impl/memory"
-	"go.chromium.org/luci/server/caching"
-
 	configpb "go.chromium.org/luci/resultdb/proto/config"
+	"go.chromium.org/luci/server/caching"
 )
 
 func TestCompiledConfig(t *testing.T) {

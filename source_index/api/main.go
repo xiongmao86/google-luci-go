@@ -19,7 +19,6 @@ import (
 
 	luciserver "go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/router"
-
 	"go.chromium.org/luci/source_index/server"
 )
 

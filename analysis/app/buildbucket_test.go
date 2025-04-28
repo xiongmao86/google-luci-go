@@ -20,6 +20,7 @@ import (
 
 	"google.golang.org/protobuf/encoding/protojson"
 
+	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
@@ -27,8 +28,6 @@ import (
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/server/pubsub"
 	"go.chromium.org/luci/server/tq"
-
-	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
 )
 
 const (

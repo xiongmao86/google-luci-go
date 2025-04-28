@@ -26,7 +26,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/distribution"
-
 	"go.chromium.org/luci/server/cmd/statsd-to-tsmon/config"
 )
 

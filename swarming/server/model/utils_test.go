@@ -23,7 +23,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/service/datastore"
-
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 )
 

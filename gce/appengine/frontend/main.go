@@ -28,6 +28,13 @@ import (
 	"go.chromium.org/luci/config/appengine/gaeconfig"
 	"go.chromium.org/luci/config/server/cfgmodule"
 	"go.chromium.org/luci/config/validation"
+	server "go.chromium.org/luci/gce/api/config/v1"
+	"go.chromium.org/luci/gce/api/instances/v1"
+	"go.chromium.org/luci/gce/api/projects/v1"
+	"go.chromium.org/luci/gce/appengine/backend"
+	"go.chromium.org/luci/gce/appengine/config"
+	"go.chromium.org/luci/gce/appengine/rpc"
+	"go.chromium.org/luci/gce/vmtoken"
 	"go.chromium.org/luci/grpc/discovery"
 	"go.chromium.org/luci/grpc/grpcmon"
 	"go.chromium.org/luci/grpc/grpcutil"
@@ -36,14 +43,6 @@ import (
 	"go.chromium.org/luci/server/auth/signing"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/web/rpcexplorer"
-
-	server "go.chromium.org/luci/gce/api/config/v1"
-	"go.chromium.org/luci/gce/api/instances/v1"
-	"go.chromium.org/luci/gce/api/projects/v1"
-	"go.chromium.org/luci/gce/appengine/backend"
-	"go.chromium.org/luci/gce/appengine/config"
-	"go.chromium.org/luci/gce/appengine/rpc"
-	"go.chromium.org/luci/gce/vmtoken"
 )
 
 func main() {

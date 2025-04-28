@@ -22,7 +22,6 @@ import (
 	"net/url"
 
 	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/secrets"
 )

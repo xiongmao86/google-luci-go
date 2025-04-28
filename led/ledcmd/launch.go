@@ -33,14 +33,13 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/system/environ"
 	"go.chromium.org/luci/common/system/filesystem"
+	"go.chromium.org/luci/led/job"
+	"go.chromium.org/luci/led/job/jobexport"
 	"go.chromium.org/luci/logdog/client/butler/output/directory"
 	"go.chromium.org/luci/lucictx"
 	"go.chromium.org/luci/luciexe/host"
 	"go.chromium.org/luci/luciexe/invoke"
 	swarmingpb "go.chromium.org/luci/swarming/proto/api_v2"
-
-	"go.chromium.org/luci/led/job"
-	"go.chromium.org/luci/led/job/jobexport"
 )
 
 // UserAgentTag is added by default to all Swarming tasks launched by LED.

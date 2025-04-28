@@ -25,12 +25,11 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 
 	"go.chromium.org/luci/common/proto/google/descutil"
+	// Register proto extensions defined in util.proto.
+	_ "go.chromium.org/luci/common/proto/google/descutil/internal"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	// Register proto extensions defined in util.proto.
-	_ "go.chromium.org/luci/common/proto/google/descutil/internal"
 )
 
 func TestPrinter(t *testing.T) {

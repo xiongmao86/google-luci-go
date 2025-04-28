@@ -21,7 +21,6 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/server/caching"
 	"go.chromium.org/luci/server/internal/gae"
 	"go.chromium.org/luci/server/internal/gae/memcache"

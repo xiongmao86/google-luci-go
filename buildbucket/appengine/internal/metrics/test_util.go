@@ -17,10 +17,9 @@ package metrics
 import (
 	"context"
 
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/tsmon"
-
-	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 func getCustomMetricsAndState(ctx context.Context) (map[pb.CustomMetricBase]map[string]CustomMetric, *tsmon.State) {

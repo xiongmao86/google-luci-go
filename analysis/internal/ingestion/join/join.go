@@ -27,6 +27,10 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/analysis/internal/ingestion/control"
+	ctlpb "go.chromium.org/luci/analysis/internal/ingestion/control/proto"
+	"go.chromium.org/luci/analysis/internal/services/verdictingester"
+	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -34,11 +38,6 @@ import (
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/server/span"
-
-	"go.chromium.org/luci/analysis/internal/ingestion/control"
-	ctlpb "go.chromium.org/luci/analysis/internal/ingestion/control/proto"
-	"go.chromium.org/luci/analysis/internal/services/verdictingester"
-	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
 )
 
 const (

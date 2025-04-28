@@ -30,10 +30,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-	"go.chromium.org/luci/gae/service/datastore"
-	"go.chromium.org/luci/server/quota/quotapb"
-	"go.chromium.org/luci/server/tq/tqtesting"
-
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	apipb "go.chromium.org/luci/cv/api/v1"
 	"go.chromium.org/luci/cv/internal/changelist"
@@ -57,6 +53,9 @@ import (
 	"go.chromium.org/luci/cv/internal/run/rdb"
 	"go.chromium.org/luci/cv/internal/run/runtest"
 	"go.chromium.org/luci/cv/internal/tryjob"
+	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/quota/quotapb"
+	"go.chromium.org/luci/server/tq/tqtesting"
 )
 
 func TestEndRun(t *testing.T) {

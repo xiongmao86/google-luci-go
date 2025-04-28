@@ -19,14 +19,13 @@ import (
 	"testing"
 	"time"
 
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 func TestBuilderStat(t *testing.T) {

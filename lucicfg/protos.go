@@ -24,15 +24,10 @@ import (
 	"google.golang.org/protobuf/reflect/protoregistry"
 	"google.golang.org/protobuf/types/descriptorpb"
 
+	_ "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
 	luciproto "go.chromium.org/luci/common/proto"
-	"go.chromium.org/luci/starlark/interpreter"
-	"go.chromium.org/luci/starlark/starlarkproto"
-
-	// Dependency of some LUCI protos.
-	_ "github.com/envoyproxy/protoc-gen-validate/validate"
-	_ "go.chromium.org/luci/buildbucket/proto"
 	_ "go.chromium.org/luci/common/proto/config"
 	_ "go.chromium.org/luci/common/proto/realms"
 	_ "go.chromium.org/luci/cv/api/config/v2"
@@ -41,6 +36,11 @@ import (
 	_ "go.chromium.org/luci/milo/proto/projectconfig"
 	_ "go.chromium.org/luci/resultdb/proto/v1"
 	_ "go.chromium.org/luci/scheduler/appengine/messages"
+	"go.chromium.org/luci/starlark/interpreter"
+	"go.chromium.org/luci/starlark/starlarkproto"
+
+	// Dependency of some LUCI protos.
+	_ "github.com/envoyproxy/protoc-gen-validate/validate"
 	// This covers all of google/api/*.proto
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	_ "google.golang.org/genproto/googleapis/type/calendarperiod"

@@ -28,7 +28,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/swarming/server/model"
 	"go.chromium.org/luci/swarming/server/model/internalmodelpb"
 )

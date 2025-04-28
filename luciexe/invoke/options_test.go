@@ -36,7 +36,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/logdog/client/butlerlib/bootstrap"
 	"go.chromium.org/luci/lucictx"
-
 	"go.chromium.org/luci/luciexe"
 )
 

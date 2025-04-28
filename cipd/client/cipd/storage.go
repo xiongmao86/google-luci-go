@@ -25,13 +25,12 @@ import (
 
 	"golang.org/x/net/context/ctxhttp"
 
+	"go.chromium.org/luci/cipd/client/cipd/ui"
+	"go.chromium.org/luci/cipd/common/cipderr"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
-
-	"go.chromium.org/luci/cipd/client/cipd/ui"
-	"go.chromium.org/luci/cipd/common/cipderr"
 )
 
 const (

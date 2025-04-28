@@ -18,13 +18,12 @@ import (
 	"strings"
 	"testing"
 
+	pb "go.chromium.org/luci/analysis/proto/v1"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/cv/api/bigquery/v1"
 	cvv0 "go.chromium.org/luci/cv/api/v0"
-
-	pb "go.chromium.org/luci/analysis/proto/v1"
 )
 
 func TestCommon(t *testing.T) {

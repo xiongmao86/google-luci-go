@@ -17,10 +17,9 @@ package buildbucket
 import (
 	"time"
 
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors/errtag"
-
-	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 // This file contains helper functions for pb package.

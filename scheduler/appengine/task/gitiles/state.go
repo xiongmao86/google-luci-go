@@ -31,7 +31,6 @@ import (
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
 	ds "go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/scheduler/appengine/messages"
 	"go.chromium.org/luci/scheduler/appengine/task/gitiles/pb"
 )

@@ -31,7 +31,6 @@ import (
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/data/stringset"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
-
 	"go.chromium.org/luci/cv/internal/gerrit"
 )
 

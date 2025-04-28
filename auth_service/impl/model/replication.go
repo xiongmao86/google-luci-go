@@ -23,6 +23,9 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/luci/auth_service/api/taskspb"
+	"go.chromium.org/luci/auth_service/internal/gs"
+	"go.chromium.org/luci/auth_service/internal/pubsub"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
@@ -31,10 +34,6 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/service/protocol"
 	"go.chromium.org/luci/server/tq"
-
-	"go.chromium.org/luci/auth_service/api/taskspb"
-	"go.chromium.org/luci/auth_service/internal/gs"
-	"go.chromium.org/luci/auth_service/internal/pubsub"
 )
 
 // EnqueueReplicationTask adds a ReplicationTask task to the cloud task

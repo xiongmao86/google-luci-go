@@ -22,11 +22,10 @@ import (
 
 	"go.chromium.org/luci/common/lhttp"
 	"go.chromium.org/luci/common/retry"
+	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 	tspb "go.chromium.org/luci/tree_status/proto/v1"
-
-	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 )
 
 // ClientFactory creates client for tree status server that ties to a LUCI project.

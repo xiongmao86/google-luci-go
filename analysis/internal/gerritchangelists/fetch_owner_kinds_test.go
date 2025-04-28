@@ -18,17 +18,16 @@ import (
 	"testing"
 	"time"
 
+	"go.chromium.org/luci/analysis/internal/gerrit"
+	"go.chromium.org/luci/analysis/internal/testutil"
+	"go.chromium.org/luci/analysis/pbutil"
+	pb "go.chromium.org/luci/analysis/proto/v1"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/server/span"
-
-	"go.chromium.org/luci/analysis/internal/gerrit"
-	"go.chromium.org/luci/analysis/internal/testutil"
-	"go.chromium.org/luci/analysis/pbutil"
-	pb "go.chromium.org/luci/analysis/proto/v1"
 )
 
 func TestPopulateOwnerKinds(t *testing.T) {

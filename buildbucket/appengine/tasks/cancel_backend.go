@@ -20,14 +20,13 @@ import (
 
 	"google.golang.org/grpc/codes"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
+	"go.chromium.org/luci/buildbucket/appengine/internal/config"
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/server/tq"
-
-	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
-	"go.chromium.org/luci/buildbucket/appengine/internal/config"
-	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 func HandleCancelBackendTask(ctx context.Context, project, target, taskID string) error {

@@ -21,11 +21,10 @@ import (
 
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/analysis/internal/changepoints"
 	bqpb "go.chromium.org/luci/analysis/proto/bq"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/common/errors"
 )
 
 // InsertClient defines an interface for inserting rows into BigQuery.

@@ -26,10 +26,9 @@ import (
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/sync/parallel"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq"
-
-	"go.chromium.org/luci/cv/internal/common"
 )
 
 // BatchOnCLUpdatedTaskClass is the Task Class ID of the BatchOnCLUpdatedTask,

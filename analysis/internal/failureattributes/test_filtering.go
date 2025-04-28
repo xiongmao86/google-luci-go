@@ -20,10 +20,9 @@ import (
 
 	"cloud.google.com/go/bigquery"
 
+	"go.chromium.org/luci/analysis/internal/config"
 	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/errors"
-
-	"go.chromium.org/luci/analysis/internal/config"
 )
 
 // NewFilteredRunsAttributionHandler initialises a new TestFilteringHandler instance.

@@ -21,6 +21,9 @@ import (
 	"path/filepath"
 	"testing"
 
+	"go.chromium.org/luci/buildbucket"
+	bbpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging/memlogger"
 	"go.chromium.org/luci/common/testing/ftt"
@@ -29,10 +32,6 @@ import (
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/lucictx"
 	"go.chromium.org/luci/luciexe"
-
-	"go.chromium.org/luci/buildbucket"
-	bbpb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/buildbucket/protoutil"
 )
 
 func TestReadyToFinalize(t *testing.T) {

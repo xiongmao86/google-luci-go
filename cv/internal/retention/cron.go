@@ -17,10 +17,9 @@ package retention
 import (
 	"context"
 
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/tq"
-
-	"go.chromium.org/luci/cv/internal/common"
 )
 
 // RegisterCrons registers cron jobs for data retention.

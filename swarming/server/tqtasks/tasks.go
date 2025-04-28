@@ -24,13 +24,11 @@ package tqtasks
 
 import (
 	"go.chromium.org/luci/server/tq"
-
+	// Enable datastore transactional tasks support.
+	_ "go.chromium.org/luci/server/tq/txn/datastore"
 	internalspb "go.chromium.org/luci/swarming/proto/internals"
 	notificationspb "go.chromium.org/luci/swarming/server/notifications/taskspb"
 	"go.chromium.org/luci/swarming/server/tasks/taskspb"
-
-	// Enable datastore transactional tasks support.
-	_ "go.chromium.org/luci/server/tq/txn/datastore"
 )
 
 // Tasks is a collection of registered TQ task classes.

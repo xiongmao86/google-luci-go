@@ -27,7 +27,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
 	ds "go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/server/tq/internal/partition"
 )
 

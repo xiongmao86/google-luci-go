@@ -29,12 +29,11 @@ import (
 	"go.starlark.net/starlark"
 
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/starlark/builtins"
-	"go.chromium.org/luci/starlark/starlarktest"
-
 	"go.chromium.org/luci/lucicfg/errs"
 	"go.chromium.org/luci/lucicfg/internal"
 	"go.chromium.org/luci/lucicfg/pkg"
+	"go.chromium.org/luci/starlark/builtins"
+	"go.chromium.org/luci/starlark/starlarktest"
 )
 
 // If this env var is 1, the test will regenerate the "Expect configs:" part of

@@ -34,12 +34,11 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry/transient"
+	"go.chromium.org/luci/config"
+	pb "go.chromium.org/luci/config_service/proto"
 	"go.chromium.org/luci/grpc/grpcmon"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/auth"
-
-	"go.chromium.org/luci/config"
-	pb "go.chromium.org/luci/config_service/proto"
 )
 
 // ClientFactory returns HTTP client to use (given a context).

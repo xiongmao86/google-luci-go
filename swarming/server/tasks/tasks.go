@@ -20,7 +20,6 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/server/tq"
-
 	"go.chromium.org/luci/swarming/server/resultdb"
 	"go.chromium.org/luci/swarming/server/tasks/taskspb"
 	"go.chromium.org/luci/swarming/server/tqtasks"

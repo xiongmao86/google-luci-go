@@ -27,7 +27,6 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/config/validation"
-
 	pb "go.chromium.org/luci/server/quotabeta/proto"
 )
 

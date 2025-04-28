@@ -18,7 +18,6 @@ import (
 	"go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/common/validate"
 	"go.chromium.org/luci/config/validation"
-
 	"go.chromium.org/luci/source_index/internal/validationutil"
 	configpb "go.chromium.org/luci/source_index/proto/config"
 )

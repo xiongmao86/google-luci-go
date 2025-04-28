@@ -25,14 +25,13 @@ import (
 	"testing"
 	"time"
 
+	cipdpb "go.chromium.org/luci/cipd/api/cipd/v1"
+	"go.chromium.org/luci/cipd/client/cipd/proxyclient"
+	"go.chromium.org/luci/cipd/client/cipd/proxyserver/proxypb"
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/grpc/prpc"
-
-	cipdpb "go.chromium.org/luci/cipd/api/cipd/v1"
-	"go.chromium.org/luci/cipd/client/cipd/proxyclient"
-	"go.chromium.org/luci/cipd/client/cipd/proxyserver/proxypb"
 )
 
 const (

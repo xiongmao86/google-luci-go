@@ -25,7 +25,6 @@ import (
 
 	"go.chromium.org/luci/common/data/recordio"
 	log "go.chromium.org/luci/common/logging"
-
 	"go.chromium.org/luci/logdog/common/storage"
 	"go.chromium.org/luci/logdog/common/types"
 )

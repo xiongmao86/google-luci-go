@@ -25,7 +25,6 @@ import (
 	"slices"
 
 	"go.chromium.org/luci/common/logging"
-
 	"go.chromium.org/luci/lucicfg"
 	"go.chromium.org/luci/lucicfg/lockfilepb"
 	"go.chromium.org/luci/lucicfg/pkg"

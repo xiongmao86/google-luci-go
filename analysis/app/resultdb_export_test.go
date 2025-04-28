@@ -20,6 +20,8 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
+	_ "go.chromium.org/luci/analysis/internal/services/resultingester" // Needed to ensure task class is registered.
+	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -27,10 +29,6 @@ import (
 	resultpb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/server/pubsub"
 	"go.chromium.org/luci/server/tq"
-
-	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
-
-	_ "go.chromium.org/luci/analysis/internal/services/resultingester" // Needed to ensure task class is registered.
 )
 
 func TestInvocationReadyForExportHandler(t *testing.T) {

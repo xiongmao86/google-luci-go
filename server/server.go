@@ -238,8 +238,6 @@ import (
 	"go.chromium.org/luci/grpc/logging/requestcheck"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/hardcoded/chromeinfra" // should be used ONLY in Main()
-	"go.chromium.org/luci/web/rpcexplorer"
-
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authdb"
 	"go.chromium.org/luci/server/auth/authdb/dump"
@@ -256,6 +254,7 @@ import (
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/tsmon"
 	"go.chromium.org/luci/server/warmup"
+	"go.chromium.org/luci/web/rpcexplorer"
 )
 
 const (

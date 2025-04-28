@@ -33,6 +33,7 @@ import (
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/mailer/api/mailer"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/openid"
@@ -40,8 +41,6 @@ import (
 	"go.chromium.org/luci/server/limiter"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/redisconn"
-
-	"go.chromium.org/luci/mailer/api/mailer"
 )
 
 // Note: to run this code locally you'll need an SMTP server. A simple solution

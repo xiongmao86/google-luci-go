@@ -19,9 +19,8 @@ import (
 
 	"google.golang.org/grpc"
 
-	"go.chromium.org/luci/common/errors"
-
 	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/errors"
 )
 
 type contextKey string

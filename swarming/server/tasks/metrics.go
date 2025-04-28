@@ -19,7 +19,6 @@ import (
 	"time"
 
 	"go.chromium.org/luci/common/clock"
-
 	"go.chromium.org/luci/swarming/server/metrics"
 	"go.chromium.org/luci/swarming/server/model"
 )

@@ -33,13 +33,12 @@ import (
 	"go.starlark.net/syntax"
 
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/starlark/builtins"
-	"go.chromium.org/luci/starlark/interpreter"
-	"go.chromium.org/luci/starlark/starlarkproto"
-
 	"go.chromium.org/luci/lucicfg/internal"
 	"go.chromium.org/luci/lucicfg/pkg"
 	embedded "go.chromium.org/luci/lucicfg/starlark"
+	"go.chromium.org/luci/starlark/builtins"
+	"go.chromium.org/luci/starlark/interpreter"
+	"go.chromium.org/luci/starlark/starlarkproto"
 )
 
 const (

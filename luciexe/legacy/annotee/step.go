@@ -28,7 +28,6 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-
 	annotpb "go.chromium.org/luci/luciexe/legacy/annotee/proto"
 )
 

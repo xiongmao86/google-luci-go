@@ -26,7 +26,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/config/validation"
 	"go.chromium.org/luci/server/auth/realms"
-
 	configpb "go.chromium.org/luci/swarming/proto/config"
 	"go.chromium.org/luci/swarming/server/validate"
 )

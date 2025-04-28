@@ -19,11 +19,10 @@ import (
 	"time"
 
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/server/auth"
-	"go.chromium.org/luci/server/caching/layered"
-
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/configs/validation"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/caching/layered"
 )
 
 const (

@@ -27,11 +27,10 @@ import (
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
-	"go.chromium.org/luci/server/auth"
-	"go.chromium.org/luci/server/span"
-
 	pb "go.chromium.org/luci/luci_notify/api/service/v1"
 	"go.chromium.org/luci/luci_notify/internal/alerts"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/span"
 )
 
 type alertsServer struct{}

@@ -23,22 +23,6 @@ import (
 	"golang.org/x/sync/errgroup"
 
 	"go.chromium.org/luci/config/server/cfgmodule"
-	"go.chromium.org/luci/grpc/prpc"
-	"go.chromium.org/luci/server"
-	"go.chromium.org/luci/server/analytics"
-	"go.chromium.org/luci/server/auth"
-	"go.chromium.org/luci/server/cron"
-	"go.chromium.org/luci/server/dsmapper"
-	"go.chromium.org/luci/server/encryptedcookies"
-	"go.chromium.org/luci/server/gaeemulation"
-	"go.chromium.org/luci/server/gerritauth"
-	"go.chromium.org/luci/server/module"
-	srvquota "go.chromium.org/luci/server/quota"
-	"go.chromium.org/luci/server/redisconn"
-	"go.chromium.org/luci/server/router"
-	"go.chromium.org/luci/server/secrets"
-	"go.chromium.org/luci/server/tq"
-
 	apiv0pb "go.chromium.org/luci/cv/api/v0"
 	"go.chromium.org/luci/cv/internal/buildbucket"
 	bbfacade "go.chromium.org/luci/cv/internal/buildbucket/facade"
@@ -49,6 +33,8 @@ import (
 	"go.chromium.org/luci/cv/internal/common/tree"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/refresher"
 	"go.chromium.org/luci/cv/internal/configs/srvcfg"
+	// Ensure registration of validation rules before registering cfgcache.
+	_ "go.chromium.org/luci/cv/internal/configs/validation"
 	"go.chromium.org/luci/cv/internal/gerrit"
 	gerritupdater "go.chromium.org/luci/cv/internal/gerrit/updater"
 	"go.chromium.org/luci/cv/internal/prjmanager"
@@ -65,11 +51,23 @@ import (
 	"go.chromium.org/luci/cv/internal/tryjob/tjcancel"
 	tjupdate "go.chromium.org/luci/cv/internal/tryjob/update"
 	"go.chromium.org/luci/cv/internal/userhtml"
-
-	// Ensure registration of validation rules before registering cfgcache.
-	_ "go.chromium.org/luci/cv/internal/configs/validation"
+	"go.chromium.org/luci/grpc/prpc"
+	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/analytics"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/cron"
+	"go.chromium.org/luci/server/dsmapper"
+	"go.chromium.org/luci/server/encryptedcookies"
 	// Using datastore for user sessions.
 	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
+	"go.chromium.org/luci/server/gaeemulation"
+	"go.chromium.org/luci/server/gerritauth"
+	"go.chromium.org/luci/server/module"
+	srvquota "go.chromium.org/luci/server/quota"
+	"go.chromium.org/luci/server/redisconn"
+	"go.chromium.org/luci/server/router"
+	"go.chromium.org/luci/server/secrets"
+	"go.chromium.org/luci/server/tq"
 	_ "go.chromium.org/luci/server/tq/txn/datastore"
 )
 

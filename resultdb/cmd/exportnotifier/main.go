@@ -17,10 +17,9 @@ package main
 import (
 	"flag"
 
-	"go.chromium.org/luci/server"
-
 	"go.chromium.org/luci/resultdb/internal"
 	"go.chromium.org/luci/resultdb/internal/services/exportnotifier"
+	"go.chromium.org/luci/server"
 )
 
 func main() {

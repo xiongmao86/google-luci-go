@@ -21,6 +21,14 @@ import (
 	"google.golang.org/grpc/codes"
 	grpcStatus "google.golang.org/grpc/status"
 
+	"go.chromium.org/luci/analysis/internal/config"
+	"go.chromium.org/luci/analysis/internal/perms"
+	"go.chromium.org/luci/analysis/internal/testresults"
+	"go.chromium.org/luci/analysis/internal/testresults/stability"
+	"go.chromium.org/luci/analysis/internal/testutil"
+	"go.chromium.org/luci/analysis/pbutil"
+	configpb "go.chromium.org/luci/analysis/proto/config"
+	pb "go.chromium.org/luci/analysis/proto/v1"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
@@ -32,15 +40,6 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/secrets/testsecrets"
-
-	"go.chromium.org/luci/analysis/internal/config"
-	"go.chromium.org/luci/analysis/internal/perms"
-	"go.chromium.org/luci/analysis/internal/testresults"
-	"go.chromium.org/luci/analysis/internal/testresults/stability"
-	"go.chromium.org/luci/analysis/internal/testutil"
-	"go.chromium.org/luci/analysis/pbutil"
-	configpb "go.chromium.org/luci/analysis/proto/config"
-	pb "go.chromium.org/luci/analysis/proto/v1"
 )
 
 func TestTestVariantsServer(t *testing.T) {

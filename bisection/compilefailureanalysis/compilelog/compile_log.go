@@ -22,13 +22,12 @@ import (
 
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 
-	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/common/logging"
-
 	"go.chromium.org/luci/bisection/internal/buildbucket"
 	"go.chromium.org/luci/bisection/internal/logdog"
 	"go.chromium.org/luci/bisection/model"
 	"go.chromium.org/luci/bisection/util"
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/logging"
 )
 
 // GetCompileLogs gets the compile log for a build bucket build

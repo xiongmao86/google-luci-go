@@ -18,12 +18,11 @@ import (
 	"context"
 	"testing"
 
+	customerrors "go.chromium.org/luci/auth_service/impl/errors"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/server/auth/service/protocol"
-
-	customerrors "go.chromium.org/luci/auth_service/impl/errors"
 )
 
 func TestValidation(t *testing.T) {

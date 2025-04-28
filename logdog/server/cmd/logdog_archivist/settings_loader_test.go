@@ -27,7 +27,6 @@ import (
 	"go.chromium.org/luci/config/cfgclient"
 	cfgmem "go.chromium.org/luci/config/impl/memory"
 	"go.chromium.org/luci/gae/impl/memory"
-
 	"go.chromium.org/luci/logdog/server/archivist"
 	srvcfg "go.chromium.org/luci/logdog/server/config"
 )

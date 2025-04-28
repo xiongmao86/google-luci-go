@@ -27,7 +27,6 @@ import (
 	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/info"
-
 	"go.chromium.org/luci/tree_status/bqutil"
 	bqpb "go.chromium.org/luci/tree_status/proto/bq"
 )

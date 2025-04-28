@@ -27,12 +27,11 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
-	"go.chromium.org/luci/common/retry"
-	"go.chromium.org/luci/grpc/prpc"
-
 	cipdpb "go.chromium.org/luci/cipd/api/cipd/v1"
 	"go.chromium.org/luci/cipd/client/cipd/proxyserver/proxypb"
 	"go.chromium.org/luci/cipd/common"
+	"go.chromium.org/luci/common/retry"
+	"go.chromium.org/luci/grpc/prpc"
 )
 
 // RemoteFactory creates a client connected to a remote CIPD backend.

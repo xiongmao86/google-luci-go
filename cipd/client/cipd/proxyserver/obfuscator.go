@@ -24,9 +24,8 @@ import (
 	"github.com/google/tink/go/tink"
 	"google.golang.org/protobuf/proto"
 
-	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/cipd/client/cipd/proxyserver/proxypb"
+	"go.chromium.org/luci/common/errors"
 )
 
 // CASURLObfuscator takes real GCS signed URLs and transforms them into URLs

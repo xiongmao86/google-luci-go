@@ -19,16 +19,15 @@ import (
 	"fmt"
 	"testing"
 
+	"go.chromium.org/luci/auth_service/constants"
+	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/permissionscfg"
+	"go.chromium.org/luci/auth_service/testsupport"
 	realmsconf "go.chromium.org/luci/common/proto/realms"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/config/validation"
 	"go.chromium.org/luci/gae/impl/memory"
-
-	"go.chromium.org/luci/auth_service/constants"
-	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/permissionscfg"
-	"go.chromium.org/luci/auth_service/testsupport"
 )
 
 const (

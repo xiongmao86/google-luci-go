@@ -20,7 +20,6 @@ import (
 	"google.golang.org/grpc/codes"
 
 	"go.chromium.org/luci/grpc/appstatus"
-
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 

@@ -29,9 +29,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/retry/transient"
-	srvquota "go.chromium.org/luci/server/quota"
-	"go.chromium.org/luci/server/quota/quotapb"
-
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	acls "go.chromium.org/luci/cv/internal/acls"
 	"go.chromium.org/luci/cv/internal/common"
@@ -39,6 +36,8 @@ import (
 	"go.chromium.org/luci/cv/internal/gerrit"
 	"go.chromium.org/luci/cv/internal/metrics"
 	"go.chromium.org/luci/cv/internal/run"
+	srvquota "go.chromium.org/luci/server/quota"
+	"go.chromium.org/luci/server/quota/quotapb"
 )
 
 var qinit sync.Once

@@ -19,7 +19,6 @@ import (
 
 	"go.chromium.org/luci/common/testing/truth/comparison"
 	"go.chromium.org/luci/common/testing/truth/failure"
-
 	"go.chromium.org/luci/grpc/grpcutil"
 )
 

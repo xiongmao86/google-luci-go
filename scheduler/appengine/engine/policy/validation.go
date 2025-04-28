@@ -16,7 +16,6 @@ package policy
 
 import (
 	"go.chromium.org/luci/config/validation"
-
 	"go.chromium.org/luci/scheduler/appengine/messages"
 )
 

@@ -26,9 +26,8 @@ import (
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-	"go.chromium.org/luci/starlark/starlarkproto"
-
 	"go.chromium.org/luci/lucicfg/internal"
+	"go.chromium.org/luci/starlark/starlarkproto"
 )
 
 // testMessageType represents testproto.Msg from misc/support/test.proto as

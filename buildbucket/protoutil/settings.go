@@ -17,9 +17,8 @@ package protoutil
 import (
 	"regexp"
 
-	"go.chromium.org/luci/common/data/stringset"
-
 	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/data/stringset"
 )
 
 // ExperimentNameRE is the regular expression that a valid Buildbucket

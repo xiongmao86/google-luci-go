@@ -35,10 +35,9 @@ import (
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
+	"go.chromium.org/luci/milo/internal/utils"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/redisconn"
-
-	"go.chromium.org/luci/milo/internal/utils"
 )
 
 // LogOptions are options for Log function.

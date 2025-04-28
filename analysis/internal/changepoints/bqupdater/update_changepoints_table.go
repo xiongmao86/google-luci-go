@@ -21,10 +21,9 @@ import (
 
 	"cloud.google.com/go/bigquery"
 
+	"go.chromium.org/luci/analysis/internal/bqutil"
 	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/errors"
-
-	"go.chromium.org/luci/analysis/internal/bqutil"
 )
 
 // UpdateChangepointTable is the entry point of the update-changepoint-table cron job.

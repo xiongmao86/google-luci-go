@@ -30,7 +30,6 @@ import (
 	gitpb "go.chromium.org/luci/common/proto/git"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/milo/internal/utils"
 )
 

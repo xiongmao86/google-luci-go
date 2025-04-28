@@ -20,12 +20,11 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
+	configpb "go.chromium.org/luci/analysis/proto/config"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/server/cfgcache"
 	"go.chromium.org/luci/config/validation"
-
-	configpb "go.chromium.org/luci/analysis/proto/config"
 )
 
 // Cached service config.

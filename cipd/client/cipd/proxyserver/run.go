@@ -23,12 +23,11 @@ import (
 
 	"google.golang.org/grpc"
 
+	cipdpb "go.chromium.org/luci/cipd/api/cipd/v1"
+	"go.chromium.org/luci/cipd/client/cipd/proxyserver/proxypb"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/system/signals"
-
-	cipdpb "go.chromium.org/luci/cipd/api/cipd/v1"
-	"go.chromium.org/luci/cipd/client/cipd/proxyserver/proxypb"
 )
 
 // ProxyParams is high-level configuration of the proxy.

@@ -22,10 +22,9 @@ import (
 	"golang.org/x/sync/semaphore"
 
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/starlark/interpreter"
-
 	"go.chromium.org/luci/lucicfg/fileset"
 	"go.chromium.org/luci/lucicfg/pkg/gitsource"
+	"go.chromium.org/luci/starlark/interpreter"
 )
 
 // RemoteRepoManager implements RepoManager that knows how to work with remote

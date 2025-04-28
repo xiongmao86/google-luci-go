@@ -25,9 +25,8 @@ import (
 	"go.chromium.org/luci/common/testing/truth"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/luci_notify/internal/testutil"
+	"go.chromium.org/luci/server/span"
 )
 
 func TestValidation(t *testing.T) {

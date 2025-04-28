@@ -37,12 +37,11 @@ import (
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
 	"go.chromium.org/luci/grpc/grpcmon"
-	"go.chromium.org/luci/server"
-	"go.chromium.org/luci/server/auth"
-
 	logdog "go.chromium.org/luci/logdog/api/endpoints/coordinator/services/v1"
 	"go.chromium.org/luci/logdog/server/archivist"
 	"go.chromium.org/luci/logdog/server/service"
+	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/auth"
 )
 
 var (

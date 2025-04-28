@@ -21,13 +21,12 @@ import (
 
 	"google.golang.org/protobuf/encoding/prototext"
 
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/monitor"
-
-	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 var testContext context.Context

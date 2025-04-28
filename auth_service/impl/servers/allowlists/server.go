@@ -23,11 +23,10 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/emptypb"
 
-	"go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/allowlistcfg"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 // Server implements Allowlists server.

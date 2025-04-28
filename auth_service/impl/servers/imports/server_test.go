@@ -27,6 +27,11 @@ import (
 	"github.com/julienschmidt/httprouter"
 	"google.golang.org/grpc/codes"
 
+	"go.chromium.org/luci/auth_service/api/configspb"
+	"go.chromium.org/luci/auth_service/impl/info"
+	"go.chromium.org/luci/auth_service/impl/model"
+	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/importscfg"
+	"go.chromium.org/luci/auth_service/testsupport"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -38,12 +43,6 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/tq"
-
-	"go.chromium.org/luci/auth_service/api/configspb"
-	"go.chromium.org/luci/auth_service/impl/info"
-	"go.chromium.org/luci/auth_service/impl/model"
-	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/importscfg"
-	"go.chromium.org/luci/auth_service/testsupport"
 )
 
 func TestIngestTarball(t *testing.T) {

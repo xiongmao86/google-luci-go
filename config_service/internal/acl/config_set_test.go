@@ -25,12 +25,11 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/config"
+	"go.chromium.org/luci/config_service/internal/common"
+	"go.chromium.org/luci/config_service/testutil"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/auth/realms"
-
-	"go.chromium.org/luci/config_service/internal/common"
-	"go.chromium.org/luci/config_service/testutil"
 )
 
 func TestConfigSet(t *testing.T) {

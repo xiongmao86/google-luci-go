@@ -19,7 +19,6 @@ import (
 	"strings"
 
 	"go.chromium.org/luci/cipd/client/cipd/template"
-
 	"go.chromium.org/luci/vpython/api/vpython"
 	"go.chromium.org/luci/vpython/common"
 )

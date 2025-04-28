@@ -20,11 +20,10 @@ import (
 	"fmt"
 
 	"go.chromium.org/luci/common/sync/parallel"
-	"go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/run"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 // RecentQueryBuilder builds a VERY SLOW query for searching recent Runs

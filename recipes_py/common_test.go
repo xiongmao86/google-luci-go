@@ -21,7 +21,6 @@ import (
 
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
 	recipepb "go.chromium.org/luci/recipes_py/proto"
 )
 

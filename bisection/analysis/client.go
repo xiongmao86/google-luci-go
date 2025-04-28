@@ -23,10 +23,9 @@ import (
 	"google.golang.org/grpc"
 
 	analysispb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/bisection/internal/tracing"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
-
-	"go.chromium.org/luci/bisection/internal/tracing"
 )
 
 // mockTVBClientKey is the context key indicates using LUCI Analysis test variant branches client in tests.

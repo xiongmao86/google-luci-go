@@ -29,7 +29,6 @@ import (
 	"go.chromium.org/luci/common/gcloud/gs"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config"
-
 	"go.chromium.org/luci/config_service/internal/common"
 )
 

@@ -24,6 +24,7 @@ import (
 	"strings"
 	"testing"
 
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/memlogger"
 	"go.chromium.org/luci/common/testing/ftt"
@@ -31,8 +32,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/convey"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
-
-	bbpb "go.chromium.org/luci/buildbucket/proto"
 )
 
 var successResult = &cipdOut{

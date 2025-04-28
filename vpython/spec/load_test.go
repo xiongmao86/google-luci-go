@@ -27,7 +27,6 @@ import (
 	"go.chromium.org/luci/common/testing/testfs"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
 	"go.chromium.org/luci/vpython/api/vpython"
 )
 

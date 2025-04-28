@@ -31,12 +31,11 @@ import (
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/cfgclient"
 	"go.chromium.org/luci/config/impl/memory"
+	"go.chromium.org/luci/milo/internal/git"
+	"go.chromium.org/luci/milo/internal/projectconfig"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/router"
-
-	"go.chromium.org/luci/milo/internal/git"
-	"go.chromium.org/luci/milo/internal/projectconfig"
 )
 
 func TestFuncs(t *testing.T) {

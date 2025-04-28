@@ -31,7 +31,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/logdog/api/logpb"
 	"go.chromium.org/luci/logdog/common/types"
-
 	"go.chromium.org/luci/luciexe"
 )
 

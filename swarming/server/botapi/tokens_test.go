@@ -40,13 +40,12 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/auth/openid"
 	"go.chromium.org/luci/server/caching"
-	minterpb "go.chromium.org/luci/tokenserver/api/minter/v1"
-
 	internalspb "go.chromium.org/luci/swarming/proto/internals"
 	"go.chromium.org/luci/swarming/server/acls"
 	"go.chromium.org/luci/swarming/server/botsrv"
 	"go.chromium.org/luci/swarming/server/cfg/cfgtest"
 	"go.chromium.org/luci/swarming/server/model"
+	minterpb "go.chromium.org/luci/tokenserver/api/minter/v1"
 )
 
 func TestTaskTokens(t *testing.T) {

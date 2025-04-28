@@ -33,13 +33,12 @@ import (
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/gae/service/datastore"
-	"go.chromium.org/luci/server/auth"
-	"go.chromium.org/luci/server/pubsub"
-	"go.chromium.org/luci/server/redisconn"
-
 	"go.chromium.org/luci/milo/internal/model"
 	"go.chromium.org/luci/milo/internal/model/milostatus"
 	"go.chromium.org/luci/milo/internal/utils"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/pubsub"
+	"go.chromium.org/luci/server/redisconn"
 )
 
 // BuildSummaryStorageDuration is the maximum lifetime of a BuildSummary.

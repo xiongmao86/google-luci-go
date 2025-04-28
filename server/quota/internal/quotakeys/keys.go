@@ -24,7 +24,6 @@ import (
 	"google.golang.org/protobuf/reflect/protoreflect"
 
 	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/server/quota/quotapb"
 )
 

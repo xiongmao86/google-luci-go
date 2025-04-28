@@ -25,11 +25,10 @@ import (
 	"cloud.google.com/go/bigquery/storage/managedwriter"
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/luci/auth_service/api/bqpb"
 	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/info"
-
-	"go.chromium.org/luci/auth_service/api/bqpb"
 )
 
 const (

@@ -35,7 +35,6 @@ import (
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/common/system/environ"
 	"go.chromium.org/luci/common/system/filesystem"
-
 	vpythonAPI "go.chromium.org/luci/vpython/api/vpython"
 	"go.chromium.org/luci/vpython/common"
 	"go.chromium.org/luci/vpython/python"

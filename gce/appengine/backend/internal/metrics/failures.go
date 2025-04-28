@@ -19,7 +19,6 @@ import (
 
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
-
 	"go.chromium.org/luci/gce/appengine/model"
 )
 

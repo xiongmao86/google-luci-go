@@ -26,9 +26,8 @@ import (
 	"github.com/google/cel-go/common/types/traits"
 	"google.golang.org/protobuf/proto"
 
-	"go.chromium.org/luci/common/errors"
-
 	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/errors"
 )
 
 var env *buildCELEnv

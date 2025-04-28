@@ -15,13 +15,12 @@
 package bqutil
 
 import (
-	"go.chromium.org/luci/common/errors"
-	rdbpbutil "go.chromium.org/luci/resultdb/pbutil"
-	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
-
 	"go.chromium.org/luci/analysis/pbutil"
 	bqpb "go.chromium.org/luci/analysis/proto/bq"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/common/errors"
+	rdbpbutil "go.chromium.org/luci/resultdb/pbutil"
+	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
 // StructuredTestIdentifier constructs a BigQuery-format TestIdentifier from

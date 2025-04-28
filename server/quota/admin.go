@@ -18,7 +18,6 @@ import (
 	"context"
 
 	"go.chromium.org/luci/grpc/appstatus"
-
 	"go.chromium.org/luci/server/quota/quotapb"
 )
 

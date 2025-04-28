@@ -22,7 +22,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/source_index/internal/spanutil"
 	"go.chromium.org/luci/source_index/internal/testutil"
 )

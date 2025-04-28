@@ -35,7 +35,6 @@ import (
 	"go.chromium.org/luci/common/testing/prpctest"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
 	minterpb "go.chromium.org/luci/tokenserver/api/minter/v1"
 )
 

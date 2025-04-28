@@ -35,7 +35,6 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/auth/signing"
 	"go.chromium.org/luci/server/auth/signing/signingtest"
-
 	tokenserverpb "go.chromium.org/luci/tokenserver/api"
 )
 

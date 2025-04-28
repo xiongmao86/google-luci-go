@@ -19,7 +19,6 @@ import (
 	"strings"
 
 	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/tree_status/pbutil"
 )
 

@@ -20,9 +20,8 @@ import (
 	"net/url"
 	"strings"
 
-	"go.chromium.org/luci/gae/service/info"
-
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
+	"go.chromium.org/luci/gae/service/info"
 )
 
 // GerritHost returns Gerrit host.

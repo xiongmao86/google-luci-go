@@ -40,16 +40,15 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/milo/frontend/handlers/ui"
+	"go.chromium.org/luci/milo/internal/model"
+	"go.chromium.org/luci/milo/internal/model/milostatus"
+	"go.chromium.org/luci/milo/internal/projectconfig"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/settings"
 	"go.chromium.org/luci/server/templates"
-
-	"go.chromium.org/luci/milo/frontend/handlers/ui"
-	"go.chromium.org/luci/milo/internal/model"
-	"go.chromium.org/luci/milo/internal/model/milostatus"
-	"go.chromium.org/luci/milo/internal/projectconfig"
 )
 
 var now = time.Date(2019, time.February, 3, 4, 5, 6, 7, time.UTC)

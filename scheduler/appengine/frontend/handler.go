@@ -42,11 +42,6 @@ import (
 	"go.chromium.org/luci/grpc/grpcmon"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/grpc/prpc"
-	"go.chromium.org/luci/server/auth"
-	"go.chromium.org/luci/server/auth/signing"
-	"go.chromium.org/luci/server/router"
-	"go.chromium.org/luci/web/rpcexplorer"
-
 	"go.chromium.org/luci/scheduler/api/scheduler/v1"
 	"go.chromium.org/luci/scheduler/appengine/apiservers"
 	"go.chromium.org/luci/scheduler/appengine/catalog"
@@ -58,6 +53,10 @@ import (
 	"go.chromium.org/luci/scheduler/appengine/task/noop"
 	"go.chromium.org/luci/scheduler/appengine/task/urlfetch"
 	"go.chromium.org/luci/scheduler/appengine/ui"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/signing"
+	"go.chromium.org/luci/server/router"
+	"go.chromium.org/luci/web/rpcexplorer"
 )
 
 //// Global state. See main().

@@ -21,10 +21,9 @@ import (
 
 	"cloud.google.com/go/spanner"
 
-	"go.chromium.org/luci/server/span"
-
 	spanutil "go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/internal/testutil"
+	"go.chromium.org/luci/server/span"
 )
 
 // ReadAllForTesting reads all checkpoints for testing, e.g. to assert

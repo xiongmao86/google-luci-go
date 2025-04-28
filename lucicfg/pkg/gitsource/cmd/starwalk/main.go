@@ -35,7 +35,6 @@ import (
 	"go.chromium.org/luci/common/flag/stringlistflag"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
-
 	"go.chromium.org/luci/lucicfg/pkg/gitsource"
 )
 

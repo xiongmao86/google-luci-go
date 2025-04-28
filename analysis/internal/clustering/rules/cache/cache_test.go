@@ -19,15 +19,14 @@ import (
 	"testing"
 	"time"
 
+	"go.chromium.org/luci/analysis/internal/bugs"
+	"go.chromium.org/luci/analysis/internal/clustering/rules"
+	"go.chromium.org/luci/analysis/internal/testutil"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/server/caching"
-
-	"go.chromium.org/luci/analysis/internal/bugs"
-	"go.chromium.org/luci/analysis/internal/clustering/rules"
-	"go.chromium.org/luci/analysis/internal/testutil"
 )
 
 var cache = caching.RegisterLRUCache[string, *Ruleset](50)

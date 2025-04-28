@@ -26,7 +26,6 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 	gitpb "go.chromium.org/luci/common/proto/git"
 	"go.chromium.org/luci/common/sync/parallel"
-
 	notifypb "go.chromium.org/luci/luci_notify/api/config"
 )
 

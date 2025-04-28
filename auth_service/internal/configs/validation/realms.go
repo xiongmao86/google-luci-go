@@ -24,6 +24,9 @@ import (
 	"google.golang.org/protobuf/encoding/prototext"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/auth_service/constants"
+	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/permissionscfg"
+	"go.chromium.org/luci/auth_service/internal/permissions"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -31,10 +34,6 @@ import (
 	"go.chromium.org/luci/config/validation"
 	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/server/auth"
-
-	"go.chromium.org/luci/auth_service/constants"
-	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/permissionscfg"
-	"go.chromium.org/luci/auth_service/internal/permissions"
 )
 
 const (

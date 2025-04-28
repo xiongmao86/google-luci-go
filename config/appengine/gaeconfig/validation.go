@@ -17,10 +17,9 @@ package gaeconfig
 import (
 	"context"
 
+	"go.chromium.org/luci/config/vars"
 	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/server/auth/signing"
-
-	"go.chromium.org/luci/config/vars"
 )
 
 func init() {

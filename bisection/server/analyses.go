@@ -30,16 +30,6 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	analysispb "go.chromium.org/luci/analysis/proto/v1"
-	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/common/pagination"
-	"go.chromium.org/luci/common/pagination/dscursor"
-	"go.chromium.org/luci/common/proto/mask"
-	"go.chromium.org/luci/common/sync/parallel"
-	"go.chromium.org/luci/gae/service/datastore"
-	rdbpbutil "go.chromium.org/luci/resultdb/pbutil"
-
 	"go.chromium.org/luci/bisection/analysis"
 	"go.chromium.org/luci/bisection/compilefailureanalysis/heuristic"
 	"go.chromium.org/luci/bisection/compilefailureanalysis/nthsection"
@@ -50,6 +40,15 @@ import (
 	"go.chromium.org/luci/bisection/util/datastoreutil"
 	"go.chromium.org/luci/bisection/util/loggingutil"
 	"go.chromium.org/luci/bisection/util/protoutil"
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/pagination"
+	"go.chromium.org/luci/common/pagination/dscursor"
+	"go.chromium.org/luci/common/proto/mask"
+	"go.chromium.org/luci/common/sync/parallel"
+	"go.chromium.org/luci/gae/service/datastore"
+	rdbpbutil "go.chromium.org/luci/resultdb/pbutil"
 )
 
 var listAnalysesPageTokenVault = dscursor.NewVault([]byte("luci.bisection.v1.ListAnalyses"))

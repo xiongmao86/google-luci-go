@@ -38,15 +38,14 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/milo/internal/model"
+	"go.chromium.org/luci/milo/internal/model/milostatus"
+	"go.chromium.org/luci/milo/internal/projectconfig"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/caching"
 	"go.chromium.org/luci/server/pubsub"
 	"go.chromium.org/luci/server/redisconn"
-
-	"go.chromium.org/luci/milo/internal/model"
-	"go.chromium.org/luci/milo/internal/model/milostatus"
-	"go.chromium.org/luci/milo/internal/projectconfig"
 )
 
 func newMockClient(c context.Context, t *testing.T) (context.Context, *gomock.Controller, *buildbucketpb.MockBuildsClient) {

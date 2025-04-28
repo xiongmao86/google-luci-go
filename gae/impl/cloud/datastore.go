@@ -27,7 +27,6 @@ import (
 	pb "google.golang.org/genproto/googleapis/datastore/v1"
 
 	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/gae/impl/prod/constraints"
 	ds "go.chromium.org/luci/gae/service/datastore"
 )

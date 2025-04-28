@@ -23,13 +23,12 @@ import (
 	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/auth/identity"
+	api "go.chromium.org/luci/cipd/api/cipd/v1"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
-
-	api "go.chromium.org/luci/cipd/api/cipd/v1"
 )
 
 func TestACLDecorator(t *testing.T) {

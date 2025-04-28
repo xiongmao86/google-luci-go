@@ -20,6 +20,8 @@ import (
 
 	gomock "github.com/golang/mock/gomock"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
@@ -30,9 +32,6 @@ import (
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/secrets/testsecrets"
 	"go.chromium.org/luci/server/tq"
-
-	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
-	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 func TestBackendTaskClient(t *testing.T) {

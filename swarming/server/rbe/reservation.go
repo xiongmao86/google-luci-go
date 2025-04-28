@@ -38,7 +38,6 @@ import (
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/pubsub"
 	"go.chromium.org/luci/server/tq"
-
 	notificationspb "go.chromium.org/luci/swarming/internal/notifications"
 	"go.chromium.org/luci/swarming/internal/remoteworkers"
 	internalspb "go.chromium.org/luci/swarming/proto/internals"

@@ -21,13 +21,12 @@ import (
 
 	"google.golang.org/protobuf/types/known/emptypb"
 
+	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
-
-	"go.chromium.org/luci/auth_service/api/rpcpb"
 )
 
 func TestAccountsServer(t *testing.T) {

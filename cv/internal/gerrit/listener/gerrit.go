@@ -28,7 +28,6 @@ import (
 	"go.chromium.org/luci/common/logging"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/common/retry/transient"
-
 	"go.chromium.org/luci/cv/internal/changelist"
 	listenerpb "go.chromium.org/luci/cv/settings/listener"
 )

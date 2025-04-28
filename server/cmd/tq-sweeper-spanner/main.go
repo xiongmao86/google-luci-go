@@ -27,12 +27,10 @@ import (
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/logging"
-
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/span"
 	"go.chromium.org/luci/server/tq"
-
 	// Sweep Spanner DB.
 	_ "go.chromium.org/luci/server/tq/txn/spanner"
 )

@@ -25,7 +25,6 @@ import (
 	"go.chromium.org/luci/common/gcloud/gae"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
-
 	logdog "go.chromium.org/luci/logdog/api/endpoints/coordinator/services/v1"
 )
 

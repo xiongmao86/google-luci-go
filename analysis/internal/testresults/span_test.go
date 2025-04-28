@@ -23,14 +23,13 @@ import (
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/analysis/internal/testutil"
+	"go.chromium.org/luci/analysis/pbutil"
+	pb "go.chromium.org/luci/analysis/proto/v1"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/server/span"
-
-	"go.chromium.org/luci/analysis/internal/testutil"
-	"go.chromium.org/luci/analysis/pbutil"
-	pb "go.chromium.org/luci/analysis/proto/v1"
 )
 
 func TestReadTestHistory(t *testing.T) {

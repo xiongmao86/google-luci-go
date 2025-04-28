@@ -19,9 +19,8 @@ import (
 
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/proto/gitiles"
-	"go.chromium.org/luci/server/auth"
-
 	configpb "go.chromium.org/luci/milo/proto/config"
+	"go.chromium.org/luci/server/auth"
 )
 
 // MiloInternalService implements milopb.MiloInternal

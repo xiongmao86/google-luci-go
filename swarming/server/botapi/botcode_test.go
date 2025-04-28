@@ -36,11 +36,10 @@ import (
 	"go.chromium.org/luci/server/auth/openid"
 	"go.chromium.org/luci/server/caching"
 	"go.chromium.org/luci/server/router"
-	"go.chromium.org/luci/tokenserver/auth/machine"
-
 	configpb "go.chromium.org/luci/swarming/proto/config"
 	"go.chromium.org/luci/swarming/server/cfg/cfgtest"
 	"go.chromium.org/luci/swarming/server/model"
+	"go.chromium.org/luci/tokenserver/auth/machine"
 )
 
 func TestBotCode(t *testing.T) {

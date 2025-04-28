@@ -18,16 +18,14 @@
 package main
 
 import (
-	"go.chromium.org/luci/server"
-	"go.chromium.org/luci/server/cron"
-	"go.chromium.org/luci/server/module"
-
 	"go.chromium.org/luci/auth_service/impl"
 	"go.chromium.org/luci/auth_service/impl/bqexport"
 	"go.chromium.org/luci/auth_service/impl/model"
-
 	// Ensure registration of validation rules.
 	_ "go.chromium.org/luci/auth_service/internal/configs/validation"
+	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/cron"
+	"go.chromium.org/luci/server/module"
 )
 
 func main() {

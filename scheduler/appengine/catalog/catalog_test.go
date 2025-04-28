@@ -38,7 +38,6 @@ import (
 	"go.chromium.org/luci/config/impl/resolving"
 	"go.chromium.org/luci/config/validation"
 	"go.chromium.org/luci/config/vars"
-
 	"go.chromium.org/luci/scheduler/appengine/internal"
 	"go.chromium.org/luci/scheduler/appengine/messages"
 	"go.chromium.org/luci/scheduler/appengine/task"

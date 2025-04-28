@@ -24,11 +24,10 @@ import (
 	"go.opentelemetry.io/otel/attribute"
 	"google.golang.org/api/iterator"
 
-	"go.chromium.org/luci/common/bq"
-	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/analysis/internal/pagination"
 	"go.chromium.org/luci/analysis/internal/tracing"
+	"go.chromium.org/luci/common/bq"
+	"go.chromium.org/luci/common/errors"
 )
 
 // NewClient creates a new client for reading changepints.

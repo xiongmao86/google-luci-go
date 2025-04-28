@@ -23,9 +23,8 @@ import (
 
 	"go.chromium.org/luci/common/logging"
 	cfgcommonpb "go.chromium.org/luci/common/proto/config"
-	"go.chromium.org/luci/server/router"
-
 	"go.chromium.org/luci/config_service/internal/common"
+	"go.chromium.org/luci/server/router"
 )
 
 // InstallHandler installs handler for schema redirection.

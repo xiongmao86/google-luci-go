@@ -27,7 +27,6 @@ import (
 	"go.chromium.org/luci/config/impl/memory"
 	"go.chromium.org/luci/config/validation"
 	ds "go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/tokenserver/api/admin/v1"
 )
 

@@ -19,10 +19,9 @@ import (
 	"context"
 	"fmt"
 
+	pb "go.chromium.org/luci/analysis/proto/v1"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/validate"
-
-	pb "go.chromium.org/luci/analysis/proto/v1"
 )
 
 // ValidateStringPair returns an error if p is invalid.

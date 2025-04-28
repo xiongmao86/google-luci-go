@@ -28,16 +28,15 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/grpc/grpcutil/testing/grpccode"
+	pb "go.chromium.org/luci/luci_notify/api/service/v1"
+	"go.chromium.org/luci/luci_notify/internal/alerts"
+	"go.chromium.org/luci/luci_notify/internal/testutil"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/caching"
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/secrets/testsecrets"
 	"go.chromium.org/luci/server/span"
-
-	pb "go.chromium.org/luci/luci_notify/api/service/v1"
-	"go.chromium.org/luci/luci_notify/internal/alerts"
-	"go.chromium.org/luci/luci_notify/internal/testutil"
 )
 
 func TestAlerts(t *testing.T) {

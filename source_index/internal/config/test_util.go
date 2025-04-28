@@ -18,7 +18,6 @@ import (
 	"context"
 
 	lucicfg "go.chromium.org/luci/config"
-
 	configpb "go.chromium.org/luci/source_index/proto/config"
 )
 

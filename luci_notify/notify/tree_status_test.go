@@ -33,11 +33,10 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
-	tspb "go.chromium.org/luci/tree_status/proto/v1"
-
 	notifypb "go.chromium.org/luci/luci_notify/api/config"
 	"go.chromium.org/luci/luci_notify/common"
 	"go.chromium.org/luci/luci_notify/config"
+	tspb "go.chromium.org/luci/tree_status/proto/v1"
 )
 
 // fakeTreeStatusClient simulates the behaviour of a real tree status instance,

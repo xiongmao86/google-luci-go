@@ -22,7 +22,6 @@ import (
 
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/gce/api/instances/v1"
 )
 

@@ -31,7 +31,6 @@ import (
 	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/tq"
 	"go.chromium.org/luci/server/tq/tqtesting"
-
 	"go.chromium.org/luci/swarming/server/model"
 )
 

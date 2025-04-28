@@ -16,12 +16,11 @@
 package main
 
 import (
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/redisconn"
-
-	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 func main() {

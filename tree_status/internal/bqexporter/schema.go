@@ -24,7 +24,6 @@ import (
 	"google.golang.org/protobuf/types/descriptorpb"
 
 	"go.chromium.org/luci/common/bq"
-
 	bqpb "go.chromium.org/luci/tree_status/proto/bq"
 )
 

@@ -25,7 +25,6 @@ import (
 
 	"go.chromium.org/luci/common/sync/dispatcher"
 	"go.chromium.org/luci/common/sync/dispatcher/buffer"
-
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 

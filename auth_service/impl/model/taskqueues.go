@@ -19,10 +19,9 @@ import (
 
 	"google.golang.org/protobuf/reflect/protoreflect"
 
+	"go.chromium.org/luci/auth_service/api/taskspb"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/tq"
-
-	"go.chromium.org/luci/auth_service/api/taskspb"
 )
 
 var changeTC = tq.RegisterTaskClass(tq.TaskClass{

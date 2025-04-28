@@ -20,13 +20,11 @@ import (
 	"net/http"
 	"strings"
 
-	"go.chromium.org/luci/server"
-	"go.chromium.org/luci/server/router"
-
 	"go.chromium.org/luci/analysis/internal/ui"
 	analysisserver "go.chromium.org/luci/analysis/server"
-
+	"go.chromium.org/luci/server"
 	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
+	"go.chromium.org/luci/server/router"
 )
 
 // Entrypoint for the default service.

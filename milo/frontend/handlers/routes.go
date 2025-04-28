@@ -23,15 +23,14 @@ import (
 
 	"github.com/julienschmidt/httprouter"
 
+	"go.chromium.org/luci/milo/internal/bbv1"
+	"go.chromium.org/luci/milo/internal/buildsource/swarming"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/xsrf"
 	"go.chromium.org/luci/server/middleware"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
-
-	"go.chromium.org/luci/milo/internal/bbv1"
-	"go.chromium.org/luci/milo/internal/buildsource/swarming"
 )
 
 // Run sets up all the routes and runs the server.

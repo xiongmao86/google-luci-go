@@ -23,9 +23,8 @@ import (
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/starlark/builtins"
-
 	"go.chromium.org/luci/lucicfg/graph"
+	"go.chromium.org/luci/starlark/builtins"
 )
 
 // Backtracable is an error that has a Starlark backtrace attached to it.

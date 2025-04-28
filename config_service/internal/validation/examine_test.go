@@ -27,11 +27,10 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/config"
-	"go.chromium.org/luci/server/auth/authtest"
-
 	"go.chromium.org/luci/config_service/internal/clients"
 	"go.chromium.org/luci/config_service/internal/model"
 	"go.chromium.org/luci/config_service/testutil"
+	"go.chromium.org/luci/server/auth/authtest"
 )
 
 func TestExamine(t *testing.T) {

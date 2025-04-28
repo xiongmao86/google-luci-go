@@ -26,7 +26,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/teams/internal/teams"
 	pb "go.chromium.org/luci/teams/proto/v1"
 )

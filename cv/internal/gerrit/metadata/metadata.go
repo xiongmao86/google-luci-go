@@ -19,7 +19,6 @@ import (
 	"sort"
 
 	"go.chromium.org/luci/common/git/footer"
-
 	"go.chromium.org/luci/cv/internal/changelist"
 )
 

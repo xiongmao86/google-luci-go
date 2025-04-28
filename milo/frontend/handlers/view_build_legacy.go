@@ -23,12 +23,11 @@ import (
 
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/logdog/common/types"
-	"go.chromium.org/luci/server/router"
-	"go.chromium.org/luci/server/templates"
-
 	"go.chromium.org/luci/milo/frontend/handlers/ui"
 	"go.chromium.org/luci/milo/internal/buildsource/rawpresentation"
 	"go.chromium.org/luci/milo/internal/buildsource/swarming"
+	"go.chromium.org/luci/server/router"
+	"go.chromium.org/luci/server/templates"
 )
 
 func handleSwarmingBuild(c *router.Context) error {

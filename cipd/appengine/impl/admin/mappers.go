@@ -20,11 +20,10 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
+	api "go.chromium.org/luci/cipd/api/admin/v1"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/dsmapper"
-
-	api "go.chromium.org/luci/cipd/api/admin/v1"
 )
 
 // A registry of mapping job configurations.

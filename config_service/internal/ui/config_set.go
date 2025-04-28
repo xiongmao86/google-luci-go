@@ -23,11 +23,10 @@ import (
 
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config"
-	"go.chromium.org/luci/server/router"
-	"go.chromium.org/luci/server/templates"
-
 	"go.chromium.org/luci/config_service/internal/acl"
 	configpb "go.chromium.org/luci/config_service/proto"
+	"go.chromium.org/luci/server/router"
+	"go.chromium.org/luci/server/templates"
 )
 
 var getConfigSetMask *fieldmaskpb.FieldMask

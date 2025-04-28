@@ -17,9 +17,8 @@ package lucicfg
 import (
 	"go.starlark.net/starlark"
 
-	"go.chromium.org/luci/starlark/builtins"
-
 	"go.chromium.org/luci/lucicfg/errs"
+	"go.chromium.org/luci/starlark/builtins"
 )
 
 func init() {

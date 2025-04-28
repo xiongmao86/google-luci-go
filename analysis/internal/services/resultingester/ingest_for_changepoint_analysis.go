@@ -22,12 +22,11 @@ package resultingester
 import (
 	"context"
 
-	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/analysis/internal/changepoints"
 	tvbexporter "go.chromium.org/luci/analysis/internal/changepoints/bqexporter"
 	"go.chromium.org/luci/analysis/internal/config"
 	"go.chromium.org/luci/analysis/internal/tracing"
+	"go.chromium.org/luci/common/errors"
 )
 
 // IngestForChangepointAnalysis implements an ingestion stage that ingests test

@@ -23,12 +23,11 @@ import (
 	"google.golang.org/api/iterator"
 	"google.golang.org/protobuf/proto"
 
+	bqpb "go.chromium.org/luci/bisection/proto/bq"
+	"go.chromium.org/luci/bisection/util/bqutil"
 	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/info"
-
-	bqpb "go.chromium.org/luci/bisection/proto/bq"
-	"go.chromium.org/luci/bisection/util/bqutil"
 )
 
 // NewClient creates a new client for exporting test analyses

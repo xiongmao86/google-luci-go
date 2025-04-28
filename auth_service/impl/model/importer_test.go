@@ -24,6 +24,11 @@ import (
 	"time"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/auth_service/api/configspb"
+	customerrors "go.chromium.org/luci/auth_service/impl/errors"
+	"go.chromium.org/luci/auth_service/impl/info"
+	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/importscfg"
+	"go.chromium.org/luci/auth_service/testsupport"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/data/stringset"
@@ -36,12 +41,6 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/tq"
-
-	"go.chromium.org/luci/auth_service/api/configspb"
-	customerrors "go.chromium.org/luci/auth_service/impl/errors"
-	"go.chromium.org/luci/auth_service/impl/info"
-	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/importscfg"
-	"go.chromium.org/luci/auth_service/testsupport"
 )
 
 func TestLoadGroupFile(t *testing.T) {

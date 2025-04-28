@@ -24,7 +24,6 @@ import (
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/tq"
-
 	"go.chromium.org/luci/swarming/server/bq"
 )
 

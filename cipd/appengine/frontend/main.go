@@ -19,20 +19,18 @@ package main
 import (
 	"net/http"
 
-	"go.chromium.org/luci/server"
-	"go.chromium.org/luci/server/auth"
-	"go.chromium.org/luci/server/encryptedcookies"
-	"go.chromium.org/luci/server/module"
-	"go.chromium.org/luci/server/router"
-
 	adminapi "go.chromium.org/luci/cipd/api/admin/v1"
 	pubapi "go.chromium.org/luci/cipd/api/cipd/v1"
 	"go.chromium.org/luci/cipd/appengine/impl"
 	"go.chromium.org/luci/cipd/appengine/impl/accesslog"
 	"go.chromium.org/luci/cipd/appengine/ui"
-
+	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/encryptedcookies"
 	// Using datastore for user sessions.
 	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
+	"go.chromium.org/luci/server/module"
+	"go.chromium.org/luci/server/router"
 	// Using transactional datastore TQ tasks.
 	_ "go.chromium.org/luci/server/tq/txn/datastore"
 )

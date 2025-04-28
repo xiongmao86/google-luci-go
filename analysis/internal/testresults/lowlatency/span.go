@@ -22,11 +22,10 @@ import (
 
 	"cloud.google.com/go/spanner"
 
-	"go.chromium.org/luci/server/span"
-
 	spanutil "go.chromium.org/luci/analysis/internal/span"
 	"go.chromium.org/luci/analysis/internal/testresults"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/server/span"
 )
 
 // TestResult represents a row in the TestResultsBySourcePosition table.

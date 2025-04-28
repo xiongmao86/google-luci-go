@@ -21,9 +21,8 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"go.chromium.org/luci/server/tq"
-
 	tpb "go.chromium.org/luci/bisection/task/proto"
+	"go.chromium.org/luci/server/tq"
 )
 
 // CompileFailureTasks describes how to route compile failure culprit verification tasks.

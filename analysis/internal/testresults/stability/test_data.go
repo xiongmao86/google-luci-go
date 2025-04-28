@@ -18,12 +18,11 @@ import (
 	"context"
 	"time"
 
-	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/analysis/internal/testresults"
 	"go.chromium.org/luci/analysis/internal/testresults/lowlatency"
 	"go.chromium.org/luci/analysis/pbutil"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/server/span"
 )
 
 var referenceTime = time.Date(2022, time.June, 17, 8, 0, 0, 0, time.UTC)

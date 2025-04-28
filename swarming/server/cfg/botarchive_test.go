@@ -33,7 +33,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
-
 	configpb "go.chromium.org/luci/swarming/proto/config"
 )
 

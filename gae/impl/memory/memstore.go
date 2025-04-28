@@ -20,7 +20,6 @@ import (
 	"github.com/luci/gtreap"
 
 	"go.chromium.org/luci/common/data/treapstore"
-
 	"go.chromium.org/luci/gae/service/datastore"
 )
 

@@ -20,10 +20,9 @@ import (
 	"regexp"
 	"strings"
 
-	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/analysis/internal/clustering/rules/lang"
 	configpb "go.chromium.org/luci/analysis/proto/config"
+	"go.chromium.org/luci/common/errors"
 )
 
 // likeRewriter escapes usages of '\', '%' and '_', so that

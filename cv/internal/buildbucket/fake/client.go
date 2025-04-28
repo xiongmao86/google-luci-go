@@ -36,7 +36,6 @@ import (
 	bbutil "go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
-
 	"go.chromium.org/luci/cv/internal/buildbucket"
 )
 

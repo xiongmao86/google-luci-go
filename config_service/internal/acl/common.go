@@ -20,10 +20,9 @@ import (
 	"time"
 
 	cfgcommonpb "go.chromium.org/luci/common/proto/config"
+	"go.chromium.org/luci/config_service/internal/common"
 	"go.chromium.org/luci/server/auth/realms"
 	"go.chromium.org/luci/server/caching"
-
-	"go.chromium.org/luci/config_service/internal/common"
 )
 
 var (

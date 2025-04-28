@@ -23,9 +23,8 @@ import (
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/flag/stringlistflag"
 	"go.chromium.org/luci/common/flag/stringmapflag"
-	swarmingpb "go.chromium.org/luci/swarming/proto/api_v2"
-
 	"go.chromium.org/luci/led/job"
+	swarmingpb "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 func editCmd(opts cmdBaseOptions) *subcommands.Command {

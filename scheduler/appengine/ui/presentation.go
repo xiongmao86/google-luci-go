@@ -32,8 +32,6 @@ import (
 	"go.chromium.org/luci/common/data/sortby"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/server/auth/realms"
-
 	"go.chromium.org/luci/scheduler/appengine/catalog"
 	"go.chromium.org/luci/scheduler/appengine/engine"
 	"go.chromium.org/luci/scheduler/appengine/engine/policy"
@@ -42,6 +40,7 @@ import (
 	"go.chromium.org/luci/scheduler/appengine/presentation"
 	"go.chromium.org/luci/scheduler/appengine/schedule"
 	"go.chromium.org/luci/scheduler/appengine/task"
+	"go.chromium.org/luci/server/auth/realms"
 )
 
 // schedulerJob is UI representation of engine.Job entity.

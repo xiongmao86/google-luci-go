@@ -17,16 +17,14 @@ package rpc
 import (
 	"context"
 
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/grpc/appstatus"
-	"go.chromium.org/luci/server/auth"
-	"go.chromium.org/luci/server/auth/realms"
-
-	milopb "go.chromium.org/luci/milo/proto/v1"
-
 	// Ensure those permissions are registered in memory.
 	_ "go.chromium.org/luci/buildbucket/bbperms"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/grpc/appstatus"
+	milopb "go.chromium.org/luci/milo/proto/v1"
 	_ "go.chromium.org/luci/resultdb/rdbperms"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/realms"
 )
 
 // The maximum number of permissions allowed in the BatchCheckPermissions RPC.

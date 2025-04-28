@@ -17,10 +17,9 @@ package ensure
 import (
 	"fmt"
 
-	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/cipd/client/cipd/template"
 	"go.chromium.org/luci/cipd/common"
+	"go.chromium.org/luci/common/errors"
 )
 
 // PackageDef defines a package line parsed out of an ensure file.

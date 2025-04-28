@@ -17,11 +17,10 @@ package rules
 import (
 	"testing"
 
+	configpb "go.chromium.org/luci/analysis/proto/config"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	configpb "go.chromium.org/luci/analysis/proto/config"
 )
 
 func TestRule(t *testing.T) {

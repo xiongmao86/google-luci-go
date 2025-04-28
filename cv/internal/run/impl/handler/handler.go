@@ -18,8 +18,6 @@ import (
 	"context"
 	"time"
 
-	"go.chromium.org/luci/server/quota/quotapb"
-
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
@@ -33,6 +31,7 @@ import (
 	"go.chromium.org/luci/cv/internal/run/pubsub"
 	"go.chromium.org/luci/cv/internal/run/rdb"
 	"go.chromium.org/luci/cv/internal/tryjob"
+	"go.chromium.org/luci/server/quota/quotapb"
 )
 
 // Result is the result of handling the events.

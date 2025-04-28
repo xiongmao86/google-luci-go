@@ -21,17 +21,15 @@ import (
 
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	controlpb "go.chromium.org/luci/analysis/internal/ingestion/control/proto"
+	_ "go.chromium.org/luci/analysis/internal/services/verdictingester" // Needed to ensure task class is registered.
+	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
+	"go.chromium.org/luci/analysis/internal/testutil"
+	pb "go.chromium.org/luci/analysis/proto/v1"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/server/tq"
-
-	controlpb "go.chromium.org/luci/analysis/internal/ingestion/control/proto"
-	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
-	"go.chromium.org/luci/analysis/internal/testutil"
-	pb "go.chromium.org/luci/analysis/proto/v1"
-
-	_ "go.chromium.org/luci/analysis/internal/services/verdictingester" // Needed to ensure task class is registered.
 )
 
 func TestHandleInvocationFinalization(t *testing.T) {

@@ -22,7 +22,6 @@ import (
 	"cloud.google.com/go/spanner"
 
 	"go.chromium.org/luci/server/span"
-
 	pb "go.chromium.org/luci/tree_status/proto/v1"
 )
 

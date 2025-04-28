@@ -29,7 +29,6 @@ import (
 	"go.chromium.org/luci/cipkg/base/generators"
 	"go.chromium.org/luci/cipkg/base/workflow"
 	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/vpython/common"
 )
 

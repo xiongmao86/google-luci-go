@@ -22,15 +22,14 @@ import (
 
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/analysis/internal/config"
+	configpb "go.chromium.org/luci/analysis/proto/config"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/server/caching"
-
-	"go.chromium.org/luci/analysis/internal/config"
-	configpb "go.chromium.org/luci/analysis/proto/config"
 )
 
 func TestCompiledConfig(t *testing.T) {

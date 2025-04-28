@@ -22,10 +22,9 @@ import (
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
+	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	gaememory "go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 )
 
 func TestComputeHash(t *testing.T) {

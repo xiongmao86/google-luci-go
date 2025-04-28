@@ -21,14 +21,13 @@ import (
 	"os"
 	"testing"
 
+	"go.chromium.org/luci/cipkg/base/actions"
+	"go.chromium.org/luci/cipkg/base/generators"
+	"go.chromium.org/luci/cipkg/core"
 	"go.chromium.org/luci/common/exec/execmock"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"go.chromium.org/luci/cipkg/base/actions"
-	"go.chromium.org/luci/cipkg/base/generators"
-	"go.chromium.org/luci/cipkg/core"
 )
 
 func TestExecutor(t *testing.T) {

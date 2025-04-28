@@ -38,7 +38,6 @@ import (
 	"go.chromium.org/luci/config"
 	grpcLogging "go.chromium.org/luci/grpc/logging"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
-
 	"go.chromium.org/luci/logdog/client/butler"
 	"go.chromium.org/luci/logdog/client/butler/output"
 	"go.chromium.org/luci/logdog/client/butlerlib/streamproto"

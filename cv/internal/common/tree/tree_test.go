@@ -19,7 +19,6 @@ import (
 
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 )
 

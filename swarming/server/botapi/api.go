@@ -21,14 +21,13 @@ import (
 	"context"
 
 	"go.chromium.org/luci/common/data/caching/lru"
-	minterpb "go.chromium.org/luci/tokenserver/api/minter/v1"
-
 	configpb "go.chromium.org/luci/swarming/proto/config"
 	"go.chromium.org/luci/swarming/server/botinfo"
 	"go.chromium.org/luci/swarming/server/botsrv"
 	"go.chromium.org/luci/swarming/server/cfg"
 	"go.chromium.org/luci/swarming/server/hmactoken"
 	"go.chromium.org/luci/swarming/server/tasks"
+	minterpb "go.chromium.org/luci/tokenserver/api/minter/v1"
 )
 
 // BotAPIServer implements core Bot API handlers.

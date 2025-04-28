@@ -25,7 +25,6 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/grpc/grpcutil"
-
 	"go.chromium.org/luci/logdog/common/storage"
 )
 

@@ -39,7 +39,6 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/grpc/prpc"
-
 	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
 )
 

@@ -17,9 +17,8 @@ package config
 import (
 	"google.golang.org/protobuf/encoding/prototext"
 
-	"go.chromium.org/luci/common/errors"
-
 	configpb "go.chromium.org/luci/analysis/proto/config"
+	"go.chromium.org/luci/common/errors"
 )
 
 var sampleConfigStr = `

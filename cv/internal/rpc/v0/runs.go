@@ -19,12 +19,11 @@ import (
 
 	"google.golang.org/grpc/codes"
 
-	"go.chromium.org/luci/grpc/appstatus"
-
 	apiv0pb "go.chromium.org/luci/cv/api/v0"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/rpc/versioning"
 	"go.chromium.org/luci/cv/internal/run"
+	"go.chromium.org/luci/grpc/appstatus"
 )
 
 // RunsServer implements the v0 API.

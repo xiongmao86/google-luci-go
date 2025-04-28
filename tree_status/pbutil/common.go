@@ -24,7 +24,6 @@ import (
 	"golang.org/x/text/unicode/norm"
 
 	"go.chromium.org/luci/common/errors"
-
 	pb "go.chromium.org/luci/tree_status/proto/v1"
 )
 

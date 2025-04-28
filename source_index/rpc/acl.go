@@ -29,7 +29,6 @@ import (
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/caching/layered"
-
 	"go.chromium.org/luci/source_index/internal/gitilesutil"
 )
 

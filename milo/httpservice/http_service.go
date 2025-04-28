@@ -24,13 +24,12 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
+	configpb "go.chromium.org/luci/milo/proto/config"
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/middleware"
 	"go.chromium.org/luci/server/router"
-
-	configpb "go.chromium.org/luci/milo/proto/config"
 )
 
 // HTTPService is the Milo frontend service that serves multiple regular HTTP

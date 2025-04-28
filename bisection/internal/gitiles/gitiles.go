@@ -23,11 +23,10 @@ import (
 	"strings"
 	"time"
 
-	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/common/logging"
-
 	"go.chromium.org/luci/bisection/model"
 	"go.chromium.org/luci/bisection/util"
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/logging"
 )
 
 var MockedGitilesClientKey = "mocked gitiles client"

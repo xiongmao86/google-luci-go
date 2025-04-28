@@ -20,7 +20,6 @@ import (
 	"net/http"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
-
 	"go.chromium.org/luci/led/job"
 	"go.chromium.org/luci/led/job/jobcreate"
 )

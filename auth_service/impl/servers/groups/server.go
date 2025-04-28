@@ -25,16 +25,15 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/emptypb"
 
+	"go.chromium.org/luci/auth_service/api/rpcpb"
+	customerrors "go.chromium.org/luci/auth_service/impl/errors"
+	"go.chromium.org/luci/auth_service/impl/model"
+	"go.chromium.org/luci/auth_service/impl/model/graph"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
-
-	"go.chromium.org/luci/auth_service/api/rpcpb"
-	customerrors "go.chromium.org/luci/auth_service/impl/errors"
-	"go.chromium.org/luci/auth_service/impl/model"
-	"go.chromium.org/luci/auth_service/impl/model/graph"
 )
 
 // AuthGroupJSON is the underlying data structure returned by the legacy

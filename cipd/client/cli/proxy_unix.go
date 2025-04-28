@@ -26,12 +26,11 @@ import (
 
 	"github.com/dustin/go-humanize"
 
-	"go.chromium.org/luci/common/logging"
-
 	cipdpb "go.chromium.org/luci/cipd/api/cipd/v1"
 	"go.chromium.org/luci/cipd/client/cipd"
 	"go.chromium.org/luci/cipd/client/cipd/proxyserver"
 	"go.chromium.org/luci/cipd/client/cipd/proxyserver/proxypb"
+	"go.chromium.org/luci/common/logging"
 )
 
 func runProxyImpl(ctx context.Context, unixSocket string, policy *proxypb.Policy, authClient *http.Client) (*proxyserver.ProxyStats, error) {

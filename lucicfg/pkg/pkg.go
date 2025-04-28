@@ -24,11 +24,10 @@ import (
 	"strings"
 
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/starlark/interpreter"
-
 	"go.chromium.org/luci/lucicfg/buildifier"
 	"go.chromium.org/luci/lucicfg/internal"
 	"go.chromium.org/luci/lucicfg/lockfilepb"
+	"go.chromium.org/luci/starlark/interpreter"
 )
 
 const (

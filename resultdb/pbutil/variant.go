@@ -23,7 +23,6 @@ import (
 	"sort"
 
 	"go.chromium.org/luci/common/errors"
-
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 

@@ -26,11 +26,10 @@ import (
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/sync/parallel"
-	"go.chromium.org/luci/server/tq"
-
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/run/runquery"
+	"go.chromium.org/luci/server/tq"
 )
 
 // clsPerTask controls how many cls to wipeout per TQ task.

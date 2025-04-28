@@ -30,13 +30,11 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/span"
 	"go.chromium.org/luci/server/tq"
-
+	// Add support for Spanner transactions in TQ.
+	_ "go.chromium.org/luci/server/tq/txn/spanner"
 	"go.chromium.org/luci/source_index/internal/commit"
 	"go.chromium.org/luci/source_index/internal/commitingester/internal/taskspb"
 	"go.chromium.org/luci/source_index/internal/gitilesutil"
-
-	// Add support for Spanner transactions in TQ.
-	_ "go.chromium.org/luci/server/tq/txn/spanner"
 )
 
 const (

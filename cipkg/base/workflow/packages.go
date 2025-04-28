@@ -25,11 +25,10 @@ import (
 
 	"github.com/danjacques/gofslock/fslock"
 
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/common/system/filesystem"
-
 	"go.chromium.org/luci/cipkg/base/actions"
 	"go.chromium.org/luci/cipkg/core"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/system/filesystem"
 )
 
 // LocalPackageManager implements core.PackageManager.

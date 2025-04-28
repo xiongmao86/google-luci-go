@@ -22,11 +22,10 @@ import (
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/grpc/appstatus"
-	"go.chromium.org/luci/server/auth"
-
 	"go.chromium.org/luci/milo/internal/projectconfig"
 	projectconfigpb "go.chromium.org/luci/milo/proto/projectconfig"
 	milopb "go.chromium.org/luci/milo/proto/v1"
+	"go.chromium.org/luci/server/auth"
 )
 
 // GetProjectCfg implements milopb.MiloInternal service

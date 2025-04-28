@@ -21,9 +21,8 @@ import (
 	"net/url"
 	"sync/atomic"
 
-	"go.chromium.org/luci/common/logging"
-
 	"go.chromium.org/luci/cipd/client/cipd/proxyserver/proxypb"
+	"go.chromium.org/luci/common/logging"
 )
 
 // CASOp records how many bytes passed through the CAS proxy.

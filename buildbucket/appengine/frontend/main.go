@@ -22,6 +22,16 @@ import (
 	"time"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/buildbucket/appengine/internal/buildcron"
+	"go.chromium.org/luci/buildbucket/appengine/internal/buildercron"
+	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
+	"go.chromium.org/luci/buildbucket/appengine/internal/config"
+	"go.chromium.org/luci/buildbucket/appengine/internal/internalcontext"
+	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
+	"go.chromium.org/luci/buildbucket/appengine/internal/redirect"
+	"go.chromium.org/luci/buildbucket/appengine/rpc"
+	"go.chromium.org/luci/buildbucket/appengine/tasks"
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
@@ -38,6 +48,8 @@ import (
 	"go.chromium.org/luci/server/bqlog"
 	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/encryptedcookies"
+	// Store auth sessions in the datastore.
+	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/gerritauth"
 	"go.chromium.org/luci/server/module"
@@ -45,23 +57,9 @@ import (
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/tq"
-	tsmonsrv "go.chromium.org/luci/server/tsmon"
-
-	"go.chromium.org/luci/buildbucket/appengine/internal/buildcron"
-	"go.chromium.org/luci/buildbucket/appengine/internal/buildercron"
-	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
-	"go.chromium.org/luci/buildbucket/appengine/internal/config"
-	"go.chromium.org/luci/buildbucket/appengine/internal/internalcontext"
-	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
-	"go.chromium.org/luci/buildbucket/appengine/internal/redirect"
-	"go.chromium.org/luci/buildbucket/appengine/rpc"
-	"go.chromium.org/luci/buildbucket/appengine/tasks"
-	pb "go.chromium.org/luci/buildbucket/proto"
-
-	// Store auth sessions in the datastore.
-	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
 	// Enable datastore transactional tasks support.
 	_ "go.chromium.org/luci/server/tq/txn/datastore"
+	tsmonsrv "go.chromium.org/luci/server/tsmon"
 )
 
 var cacheEnabled = stringset.NewFromSlice("Project", "BuildStatus")

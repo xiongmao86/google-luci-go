@@ -22,14 +22,6 @@ import (
 	"golang.org/x/sync/errgroup"
 	"google.golang.org/protobuf/encoding/prototext"
 
-	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/common/data/rand/mathrand"
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
-	realmsconf "go.chromium.org/luci/common/proto/realms"
-	"go.chromium.org/luci/config"
-	"go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/allowlistcfg"
 	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/importscfg"
 	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/oauthcfg"
@@ -40,6 +32,13 @@ import (
 	"go.chromium.org/luci/auth_service/internal/permissions"
 	"go.chromium.org/luci/auth_service/internal/pubsub"
 	"go.chromium.org/luci/auth_service/internal/realmsinternals"
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/data/rand/mathrand"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	realmsconf "go.chromium.org/luci/common/proto/realms"
+	"go.chromium.org/luci/config"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 const (

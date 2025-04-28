@@ -27,7 +27,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/config/validation"
-
 	configpb "go.chromium.org/luci/resultdb/proto/config"
 )
 

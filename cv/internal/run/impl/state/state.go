@@ -26,12 +26,11 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	tspb "go.chromium.org/luci/tree_status/proto/v1"
-
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/tree"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/run"
+	tspb "go.chromium.org/luci/tree_status/proto/v1"
 )
 
 // RunState represents the current state of a Run.

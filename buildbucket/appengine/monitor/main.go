@@ -20,6 +20,10 @@ import (
 	"sync"
 	"time"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/config"
+	"go.chromium.org/luci/buildbucket/appengine/internal/internalcontext"
+	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -34,11 +38,6 @@ import (
 	"go.chromium.org/luci/server/redisconn"
 	"go.chromium.org/luci/server/secrets"
 	tsmonsrv "go.chromium.org/luci/server/tsmon"
-
-	"go.chromium.org/luci/buildbucket/appengine/internal/config"
-	"go.chromium.org/luci/buildbucket/appengine/internal/internalcontext"
-	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
-	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 func main() {

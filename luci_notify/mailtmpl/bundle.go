@@ -32,7 +32,6 @@ import (
 	"go.chromium.org/luci/common/data/text/sanitizehtml"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-
 	"go.chromium.org/luci/luci_notify/api/config"
 )
 

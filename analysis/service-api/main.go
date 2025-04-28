@@ -17,12 +17,10 @@ package main
 import (
 	"net/http"
 
-	luciserver "go.chromium.org/luci/server"
-	"go.chromium.org/luci/server/router"
-
 	"go.chromium.org/luci/analysis/server"
-
+	luciserver "go.chromium.org/luci/server"
 	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
+	"go.chromium.org/luci/server/router"
 )
 
 // main implements the entrypoint for the api service.

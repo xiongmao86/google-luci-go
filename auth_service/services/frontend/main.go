@@ -28,20 +28,6 @@ import (
 	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/auth/identity"
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/grpc/grpcutil"
-	"go.chromium.org/luci/grpc/prpc"
-	"go.chromium.org/luci/server"
-	"go.chromium.org/luci/server/auth"
-	srvauthdb "go.chromium.org/luci/server/auth/authdb"
-	"go.chromium.org/luci/server/auth/openid"
-	"go.chromium.org/luci/server/auth/xsrf"
-	"go.chromium.org/luci/server/encryptedcookies"
-	"go.chromium.org/luci/server/module"
-	"go.chromium.org/luci/server/router"
-	"go.chromium.org/luci/server/templates"
-
 	"go.chromium.org/luci/auth_service/api/internalspb"
 	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/auth_service/impl"
@@ -56,12 +42,24 @@ import (
 	"go.chromium.org/luci/auth_service/impl/servers/oauth"
 	"go.chromium.org/luci/auth_service/impl/servers/replicas"
 	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/settingscfg"
-	"go.chromium.org/luci/auth_service/services/frontend/subscription"
-
 	// Ensure registration of validation rules.
 	_ "go.chromium.org/luci/auth_service/internal/configs/validation"
+	"go.chromium.org/luci/auth_service/services/frontend/subscription"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/grpc/grpcutil"
+	"go.chromium.org/luci/grpc/prpc"
+	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/auth"
+	srvauthdb "go.chromium.org/luci/server/auth/authdb"
+	"go.chromium.org/luci/server/auth/openid"
+	"go.chromium.org/luci/server/auth/xsrf"
+	"go.chromium.org/luci/server/encryptedcookies"
 	// Store auth sessions in the datastore.
 	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
+	"go.chromium.org/luci/server/module"
+	"go.chromium.org/luci/server/router"
+	"go.chromium.org/luci/server/templates"
 )
 
 var (

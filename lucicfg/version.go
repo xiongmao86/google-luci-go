@@ -20,7 +20,6 @@ import (
 	"go.starlark.net/starlark"
 
 	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/lucicfg/pkg"
 )
 

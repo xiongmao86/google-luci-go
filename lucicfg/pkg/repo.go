@@ -26,9 +26,8 @@ import (
 	"sync"
 
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/starlark/interpreter"
-
 	"go.chromium.org/luci/lucicfg/fileset"
+	"go.chromium.org/luci/starlark/interpreter"
 )
 
 // PinnedVersion is a version placeholder that is used only by the root package

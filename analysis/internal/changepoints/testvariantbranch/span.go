@@ -19,13 +19,12 @@ import (
 
 	"cloud.google.com/go/spanner"
 
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
 	"go.chromium.org/luci/analysis/internal/pagination"
 	spanutil "go.chromium.org/luci/analysis/internal/span"
 	"go.chromium.org/luci/analysis/internal/tracing"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/server/span"
 )
 
 // RefHash is used for RefHash field in TestVariantBranchKey.

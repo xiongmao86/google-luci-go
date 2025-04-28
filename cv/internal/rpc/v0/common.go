@@ -20,10 +20,9 @@ import (
 	"google.golang.org/grpc/codes"
 
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/cv/internal/acls"
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/auth"
-
-	"go.chromium.org/luci/cv/internal/acls"
 )
 
 // checkCanUseAPI ensures that calling user is granted permission to use

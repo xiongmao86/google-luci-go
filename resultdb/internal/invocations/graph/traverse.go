@@ -24,10 +24,9 @@ import (
 	"golang.org/x/sync/semaphore"
 
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
+	"go.chromium.org/luci/server/span"
 )
 
 // FindInheritSourcesDescendants finds and return all invocations (including the root)

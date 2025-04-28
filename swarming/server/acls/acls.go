@@ -29,7 +29,6 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authdb"
 	"go.chromium.org/luci/server/auth/realms"
-
 	"go.chromium.org/luci/swarming/server/cfg"
 )
 

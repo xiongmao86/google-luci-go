@@ -46,7 +46,6 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/common/proto/msgpackpb"
-
 	_ "go.chromium.org/luci/server/quota/quotapb"
 )
 

@@ -44,14 +44,13 @@ import (
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/prpc/prpcpb"
-	"go.chromium.org/luci/server/caching"
-	"go.chromium.org/luci/server/tq"
-
 	apicfg "go.chromium.org/luci/luci_notify/api/config"
 	"go.chromium.org/luci/luci_notify/common"
 	"go.chromium.org/luci/luci_notify/config"
 	"go.chromium.org/luci/luci_notify/internal"
 	"go.chromium.org/luci/luci_notify/testutil"
+	"go.chromium.org/luci/server/caching"
+	"go.chromium.org/luci/server/tq"
 )
 
 func dummyBuildWithEmails(builder string, status buildbucketpb.Status, creationTime time.Time, revision string, notifyEmails ...EmailNotify) *Build {

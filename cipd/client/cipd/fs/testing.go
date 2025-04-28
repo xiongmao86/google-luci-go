@@ -19,9 +19,8 @@ import (
 	"io"
 	"time"
 
-	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/cipd/common/cipderr"
+	"go.chromium.org/luci/common/errors"
 )
 
 // TestFileOpts holds options for NewTestFile method. Used in unittests.

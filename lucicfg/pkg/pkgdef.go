@@ -28,11 +28,10 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/starlark/builtins"
-	"go.chromium.org/luci/starlark/interpreter"
-
 	"go.chromium.org/luci/lucicfg/fileset"
 	embedded "go.chromium.org/luci/lucicfg/starlark"
+	"go.chromium.org/luci/starlark/builtins"
+	"go.chromium.org/luci/starlark/interpreter"
 )
 
 // LucicfgVersion is "<major>.<minor>.<patch>" with lucicfg version.

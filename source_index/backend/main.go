@@ -17,7 +17,6 @@ package main
 import (
 	"go.chromium.org/luci/common/errors"
 	luciserver "go.chromium.org/luci/server"
-
 	"go.chromium.org/luci/source_index/server"
 )
 

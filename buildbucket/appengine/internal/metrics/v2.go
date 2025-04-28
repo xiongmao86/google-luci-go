@@ -18,14 +18,13 @@ import (
 	"fmt"
 	"math"
 
+	bbmetrics "go.chromium.org/luci/buildbucket/metrics"
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/tsmon/distribution"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
-
-	bbmetrics "go.chromium.org/luci/buildbucket/metrics"
-	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 func stringsToFields(fieldStrings []string) []field.Field {

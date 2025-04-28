@@ -18,7 +18,6 @@ import (
 	"time"
 
 	"go.chromium.org/luci/gae/service/datastore"
-
 	notifypb "go.chromium.org/luci/luci_notify/api/config"
 )
 

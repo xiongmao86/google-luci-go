@@ -26,7 +26,6 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcmon"
 	"go.chromium.org/luci/server/auth"
-
 	"go.chromium.org/luci/swarming/internal/remoteworkers"
 )
 

@@ -17,9 +17,8 @@ package pkg
 import (
 	"runtime"
 
-	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/cipd/common/cipderr"
+	"go.chromium.org/luci/common/errors"
 )
 
 // InstallMode defines how to install a package.

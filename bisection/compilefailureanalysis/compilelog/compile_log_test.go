@@ -21,15 +21,14 @@ import (
 
 	"github.com/golang/mock/gomock"
 
+	"go.chromium.org/luci/bisection/internal/buildbucket"
+	"go.chromium.org/luci/bisection/internal/logdog"
+	"go.chromium.org/luci/bisection/model"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
-
-	"go.chromium.org/luci/bisection/internal/buildbucket"
-	"go.chromium.org/luci/bisection/internal/logdog"
-	"go.chromium.org/luci/bisection/model"
 )
 
 func TestGetCompileLogs(t *testing.T) {

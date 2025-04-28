@@ -23,12 +23,11 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/server/auth/service/protocol"
-
 	customerrors "go.chromium.org/luci/auth_service/impl/errors"
 	"go.chromium.org/luci/auth_service/impl/util/indexset"
 	"go.chromium.org/luci/auth_service/impl/util/zlib"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/server/auth/service/protocol"
 )
 
 // RealmPermissions represent the permissions in a single realm.

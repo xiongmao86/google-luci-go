@@ -23,7 +23,6 @@ import (
 
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
-
 	"go.chromium.org/luci/lucicfg/depsource"
 	"go.chromium.org/luci/lucicfg/internal/ui"
 )

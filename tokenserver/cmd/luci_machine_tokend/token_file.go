@@ -23,7 +23,6 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 
 	"go.chromium.org/luci/common/logging"
-
 	tokenserver "go.chromium.org/luci/tokenserver/api"
 )
 

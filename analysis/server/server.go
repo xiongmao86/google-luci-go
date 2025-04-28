@@ -20,19 +20,6 @@ import (
 	"context"
 	"fmt"
 
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/config/server/cfgmodule"
-	"go.chromium.org/luci/grpc/prpc"
-	luciserver "go.chromium.org/luci/server"
-	"go.chromium.org/luci/server/cron"
-	"go.chromium.org/luci/server/encryptedcookies"
-	"go.chromium.org/luci/server/gaeemulation"
-	"go.chromium.org/luci/server/module"
-	"go.chromium.org/luci/server/pubsub"
-	"go.chromium.org/luci/server/secrets"
-	spanmodule "go.chromium.org/luci/server/span"
-	"go.chromium.org/luci/server/tq"
-
 	"go.chromium.org/luci/analysis/app"
 	"go.chromium.org/luci/analysis/internal/admin"
 	adminpb "go.chromium.org/luci/analysis/internal/admin/proto"
@@ -65,6 +52,18 @@ import (
 	"go.chromium.org/luci/analysis/internal/views"
 	analysispb "go.chromium.org/luci/analysis/proto/v1"
 	"go.chromium.org/luci/analysis/rpc"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/config/server/cfgmodule"
+	"go.chromium.org/luci/grpc/prpc"
+	luciserver "go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/cron"
+	"go.chromium.org/luci/server/encryptedcookies"
+	"go.chromium.org/luci/server/gaeemulation"
+	"go.chromium.org/luci/server/module"
+	"go.chromium.org/luci/server/pubsub"
+	"go.chromium.org/luci/server/secrets"
+	spanmodule "go.chromium.org/luci/server/span"
+	"go.chromium.org/luci/server/tq"
 )
 
 // Main implements the common entrypoint for all LUCI Analysis GAE services.

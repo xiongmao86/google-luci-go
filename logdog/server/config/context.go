@@ -29,9 +29,8 @@ import (
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/gae/service/datastore"
-	"go.chromium.org/luci/server/router"
-
 	"go.chromium.org/luci/logdog/api/config/svcconfig"
+	"go.chromium.org/luci/server/router"
 )
 
 var (

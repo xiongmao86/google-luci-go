@@ -25,13 +25,12 @@ import (
 	compute "google.golang.org/api/compute/v1"
 
 	"go.chromium.org/luci/appengine/tq"
+	"go.chromium.org/luci/gce/api/tasks/v1"
+	"go.chromium.org/luci/gce/appengine/model"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
 	swarmingpb "go.chromium.org/luci/swarming/proto/api_v2"
-
-	"go.chromium.org/luci/gce/api/tasks/v1"
-	"go.chromium.org/luci/gce/appengine/model"
 )
 
 // Operation is a wrapper type over operation results in alpha and stable GCP operations.

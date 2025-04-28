@@ -26,6 +26,10 @@ import (
 	"google.golang.org/grpc/metadata"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/buildbucket"
+	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
+	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
@@ -33,11 +37,6 @@ import (
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/bqlog"
-
-	"go.chromium.org/luci/buildbucket"
-	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
-	pb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/buildbucket/protoutil"
 )
 
 type tagValidationMode int

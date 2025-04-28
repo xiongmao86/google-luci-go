@@ -22,13 +22,12 @@ import (
 
 	"google.golang.org/grpc/credentials"
 
-	"go.chromium.org/luci/gae/service/info"
-	"go.chromium.org/luci/server/auth"
-
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/cfgclient"
 	"go.chromium.org/luci/config/impl/erroring"
 	"go.chromium.org/luci/config/vars"
+	"go.chromium.org/luci/gae/service/info"
+	"go.chromium.org/luci/server/auth"
 )
 
 // devCfgDir is a name of the directory with config files when running in

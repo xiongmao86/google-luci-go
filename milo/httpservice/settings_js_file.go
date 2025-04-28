@@ -20,11 +20,10 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/server/router"
-
 	"go.chromium.org/luci/milo/internal/config"
 	"go.chromium.org/luci/milo/internal/hosts"
 	configpb "go.chromium.org/luci/milo/proto/config"
+	"go.chromium.org/luci/server/router"
 )
 
 var settingsJsTemplateStr = `

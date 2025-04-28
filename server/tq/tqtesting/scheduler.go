@@ -32,7 +32,6 @@ import (
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
-
 	"go.chromium.org/luci/server/tq/internal/reminder"
 )
 

@@ -35,10 +35,9 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/proto/textpb"
 	"go.chromium.org/luci/common/sync/parallel"
-	"go.chromium.org/luci/starlark/starlarkproto"
-
 	"go.chromium.org/luci/lucicfg/fileset"
 	"go.chromium.org/luci/lucicfg/internal"
+	"go.chromium.org/luci/starlark/starlarkproto"
 )
 
 // Output is an in-memory representation of all generated output files.

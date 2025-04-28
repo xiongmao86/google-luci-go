@@ -20,10 +20,9 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"go.chromium.org/luci/common/errors"
-
 	cpb "go.chromium.org/luci/analysis/internal/clustering/proto"
 	"go.chromium.org/luci/analysis/pbutil"
+	"go.chromium.org/luci/common/errors"
 )
 
 // FakeClient provides a fake implementation of a chunk store, for testing.

@@ -28,15 +28,6 @@ import (
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/common/errors"
-	gitilespb "go.chromium.org/luci/common/proto/gitiles"
-	"go.chromium.org/luci/common/sync/parallel"
-	"go.chromium.org/luci/grpc/appstatus"
-	rdbpbutil "go.chromium.org/luci/resultdb/pbutil"
-	"go.chromium.org/luci/server/auth"
-	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/analysis/internal/changepoints/analyzer"
 	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
 	"go.chromium.org/luci/analysis/internal/changepoints/model"
@@ -51,6 +42,14 @@ import (
 	"go.chromium.org/luci/analysis/internal/tracing"
 	"go.chromium.org/luci/analysis/pbutil"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/errors"
+	gitilespb "go.chromium.org/luci/common/proto/gitiles"
+	"go.chromium.org/luci/common/sync/parallel"
+	"go.chromium.org/luci/grpc/appstatus"
+	rdbpbutil "go.chromium.org/luci/resultdb/pbutil"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/span"
 )
 
 type TestVerdictClient interface {

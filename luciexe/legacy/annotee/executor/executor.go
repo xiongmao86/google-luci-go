@@ -26,7 +26,6 @@ import (
 	log "go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/system/exitcode"
 	"go.chromium.org/luci/logdog/common/types"
-
 	"go.chromium.org/luci/luciexe/legacy/annotee"
 	"go.chromium.org/luci/luciexe/legacy/annotee/annotation"
 )

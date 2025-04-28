@@ -18,7 +18,6 @@ import (
 	"net/http"
 
 	"go.chromium.org/luci/common/runtime/paniccatcher"
-
 	"go.chromium.org/luci/server/router"
 )
 

@@ -16,11 +16,9 @@
 package main
 
 import (
+	"go.chromium.org/luci/cipd/appengine/impl"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/router"
-
-	"go.chromium.org/luci/cipd/appengine/impl"
-
 	// Using transactional datastore TQ tasks.
 	_ "go.chromium.org/luci/server/tq/txn/datastore"
 )

@@ -23,12 +23,11 @@ import (
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-	tspb "go.chromium.org/luci/tree_status/proto/v1"
-
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 	"go.chromium.org/luci/cv/internal/run"
+	tspb "go.chromium.org/luci/tree_status/proto/v1"
 )
 
 func TestSubmissionDuringClosedTree(t *testing.T) {

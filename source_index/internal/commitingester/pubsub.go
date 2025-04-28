@@ -29,7 +29,6 @@ import (
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/pubsub"
 	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/source_index/internal/commitingester/internal/taskspb"
 	"go.chromium.org/luci/source_index/internal/config"
 	"go.chromium.org/luci/source_index/internal/pubsubutil"

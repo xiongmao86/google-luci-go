@@ -31,7 +31,6 @@ import (
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/flag"
-
 	"go.chromium.org/luci/grpc/prpc"
 )
 

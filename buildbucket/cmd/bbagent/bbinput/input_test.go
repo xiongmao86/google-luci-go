@@ -17,11 +17,10 @@ package bbinput
 import (
 	"testing"
 
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	bbpb "go.chromium.org/luci/buildbucket/proto"
 )
 
 func TestInputOK(t *testing.T) {

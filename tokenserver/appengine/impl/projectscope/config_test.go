@@ -27,7 +27,6 @@ import (
 	"go.chromium.org/luci/config/impl/memory"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
-
 	"go.chromium.org/luci/tokenserver/appengine/impl/utils/projectidentity"
 )
 

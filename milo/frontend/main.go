@@ -15,9 +15,8 @@
 package main
 
 import (
-	"go.chromium.org/luci/server"
-
 	miloserver "go.chromium.org/luci/milo/server"
+	"go.chromium.org/luci/server"
 )
 
 func main() {

@@ -21,11 +21,10 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/router"
-
-	"go.chromium.org/luci/auth_service/impl/model"
 )
 
 // HandleLegacyOAuthEndpoint returns client_id and client_secret to support

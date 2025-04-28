@@ -26,7 +26,6 @@ import (
 	"go.chromium.org/luci/config/impl/memory"
 	"go.chromium.org/luci/config/validation"
 	gae "go.chromium.org/luci/gae/impl/memory"
-
 	gce "go.chromium.org/luci/gce/api/config/v1"
 	"go.chromium.org/luci/gce/api/projects/v1"
 	rpc "go.chromium.org/luci/gce/appengine/rpc/memory"

@@ -17,7 +17,6 @@ package config
 import (
 	"go.chromium.org/luci/config/validation"
 	"go.chromium.org/luci/server/auth/realms"
-
 	"go.chromium.org/luci/tree_status/pbutil"
 	configpb "go.chromium.org/luci/tree_status/proto/config"
 )

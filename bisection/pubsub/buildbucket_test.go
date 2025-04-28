@@ -27,6 +27,11 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
 
+	"go.chromium.org/luci/bisection/compilefailuredetection"
+	"go.chromium.org/luci/bisection/internal/buildbucket"
+	"go.chromium.org/luci/bisection/internal/config"
+	configpb "go.chromium.org/luci/bisection/proto/config"
+	taskpb "go.chromium.org/luci/bisection/task/proto"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
@@ -35,12 +40,6 @@ import (
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/server/pubsub"
 	"go.chromium.org/luci/server/tq"
-
-	"go.chromium.org/luci/bisection/compilefailuredetection"
-	"go.chromium.org/luci/bisection/internal/buildbucket"
-	"go.chromium.org/luci/bisection/internal/config"
-	configpb "go.chromium.org/luci/bisection/proto/config"
-	taskpb "go.chromium.org/luci/bisection/task/proto"
 )
 
 func TestBuildBucketPubsub(t *testing.T) {

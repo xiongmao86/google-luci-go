@@ -17,9 +17,8 @@ package datastoreutil
 import (
 	"context"
 
-	"go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/bisection/model"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 // GetTestFailures returns all TestFailures for a test.

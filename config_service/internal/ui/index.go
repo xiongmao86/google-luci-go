@@ -17,10 +17,9 @@ package ui
 import (
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 
+	configpb "go.chromium.org/luci/config_service/proto"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
-
-	configpb "go.chromium.org/luci/config_service/proto"
 )
 
 var mask *fieldmaskpb.FieldMask

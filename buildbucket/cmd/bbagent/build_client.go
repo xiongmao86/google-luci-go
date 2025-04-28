@@ -26,6 +26,8 @@ import (
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 
 	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/buildbucket"
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/lhttp"
 	"go.chromium.org/luci/common/logging"
@@ -37,9 +39,6 @@ import (
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/lucictx"
-
-	"go.chromium.org/luci/buildbucket"
-	bbpb "go.chromium.org/luci/buildbucket/proto"
 )
 
 // BuildsClient is a trimmed version of `bbpb.BuildsClient` which only

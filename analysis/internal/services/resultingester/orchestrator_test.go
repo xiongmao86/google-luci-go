@@ -24,6 +24,14 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/analysis/internal/buildbucket"
+	"go.chromium.org/luci/analysis/internal/checkpoints"
+	"go.chromium.org/luci/analysis/internal/config"
+	"go.chromium.org/luci/analysis/internal/gerrit"
+	"go.chromium.org/luci/analysis/internal/resultdb"
+	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
+	"go.chromium.org/luci/analysis/internal/testutil"
+	configpb "go.chromium.org/luci/analysis/proto/config"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth"
 	"go.chromium.org/luci/common/testing/truth/assert"
@@ -33,16 +41,6 @@ import (
 	"go.chromium.org/luci/server/span"
 	"go.chromium.org/luci/server/tq"
 	"go.chromium.org/luci/server/tq/tqtesting"
-
-	"go.chromium.org/luci/analysis/internal/buildbucket"
-	"go.chromium.org/luci/analysis/internal/checkpoints"
-	"go.chromium.org/luci/analysis/internal/config"
-	"go.chromium.org/luci/analysis/internal/gerrit"
-	"go.chromium.org/luci/analysis/internal/resultdb"
-	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
-	"go.chromium.org/luci/analysis/internal/testutil"
-	configpb "go.chromium.org/luci/analysis/proto/config"
-
 	_ "go.chromium.org/luci/server/tq/txn/spanner"
 )
 

@@ -37,13 +37,12 @@ import (
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/config/validation"
-	"go.chromium.org/luci/server/auth"
-
 	api "go.chromium.org/luci/scheduler/api/scheduler/v1"
 	"go.chromium.org/luci/scheduler/appengine/internal"
 	"go.chromium.org/luci/scheduler/appengine/messages"
 	"go.chromium.org/luci/scheduler/appengine/task"
 	"go.chromium.org/luci/scheduler/appengine/task/gitiles/pb"
+	"go.chromium.org/luci/server/auth"
 )
 
 // gitilesRPCTimeout limits how long Gitiles RPCs are allowed to last.

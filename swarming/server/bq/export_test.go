@@ -30,7 +30,6 @@ import (
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq"
-
 	"go.chromium.org/luci/swarming/server/bq/taskspb"
 )
 

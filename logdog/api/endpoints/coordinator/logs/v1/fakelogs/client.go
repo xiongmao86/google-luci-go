@@ -27,7 +27,6 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/taskqueue"
-
 	logs_api "go.chromium.org/luci/logdog/api/endpoints/coordinator/logs/v1"
 	reg_api "go.chromium.org/luci/logdog/api/endpoints/coordinator/registration/v1"
 	services_api "go.chromium.org/luci/logdog/api/endpoints/coordinator/services/v1"
