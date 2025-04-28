@@ -24,8 +24,7 @@ import (
 	"os/exec"
 	"path/filepath"
 
-	"gopkg.in/yaml.v2"
-
+	"go.chromium.org/luci/common/goyamlv2shim/yaml"
 	log "go.chromium.org/luci/common/logging"
 )
 
