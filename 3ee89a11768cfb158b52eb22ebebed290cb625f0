@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20758053_9d98e6c5",
+        "filename": "common/goyamlv2shim/yaml/yaml.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-28T18:16:27Z",
+      "side": 1,
+      "message": "\u003e and there\u0027s a good chance we will need to fix up one of the services affected by this CL or move it back to the original library.\n\nI think a shim will only make it harder...",
+      "parentUuid": "9af12d0e_971a21c1",
+      "revId": "3ee89a11768cfb158b52eb22ebebed290cb625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a767d55_d5c75a8c",
         "filename": "scripts/bump_go_mod.sh",
         "patchSetId": 1

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e653b16_43cf253f",
+        "filename": "go.mod",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-28T18:16:27Z",
+      "side": 1,
+      "message": "please moved it into the existing require (...) section below",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 50
+      },
+      "revId": "fcc87c37e61900b797b52026abce01adcf2fb856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0294a77_b60b72cc",
+        "filename": "lucicfg/testdata/core/misc/strutil.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-28T18:16:27Z",
+      "side": 1,
+      "message": "this will likely require regenerating a bunch of configs once lucicfg with this change is released",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 40
+      },
+      "revId": "fcc87c37e61900b797b52026abce01adcf2fb856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
