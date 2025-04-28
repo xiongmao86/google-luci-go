@@ -118,7 +118,7 @@ func TestArchiveAbsolutePaths(t *testing.T) {
 // absToOS converts a POSIX path to OS specific format.
 func absToOS(drive, p string) string {
 	if runtime.GOOS == "windows" {
-		return drive + strings.Replace(p, "/", "\\", -1)
+		return drive + strings.ReplaceAll(p, "/", "\\")
 	}
 	return p
 }

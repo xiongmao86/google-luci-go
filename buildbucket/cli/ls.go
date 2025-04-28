@@ -252,15 +252,15 @@ func (r *lsRun) parseBuildPredicates(ctx context.Context, args []string) ([]*pb.
 		Tags:                r.Tags(),
 		Status:              r.status,
 		IncludeExperimental: r.includeExperimental,
-		Experiments:         r.experimentsFlag.experimentsFlat(),
+		Experiments:         r.experimentsFlat(),
 	}
 
-	if r.experimentsFlag.experiments[bb.ExperimentNonProduction] {
+	if r.experiments[bb.ExperimentNonProduction] {
 		basePredicate.IncludeExperimental = true
 	}
 
 	var err error
-	if basePredicate.GerritChanges, err = r.clsFlag.retrieveCLs(ctx, r.httpClient, kRequirePatchset); err != nil {
+	if basePredicate.GerritChanges, err = r.retrieveCLs(ctx, r.httpClient, kRequirePatchset); err != nil {
 		return nil, err
 	}
 

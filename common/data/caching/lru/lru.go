@@ -408,7 +408,7 @@ func (c *Cache[K, V]) pruneExpiredLocked(now time.Time) {
 // Will return false if the entry has no expiration, or if the entry is not
 // expired.
 func (c *Cache[K, V]) hasExpired(now time.Time, ent *cacheEntry[K, V]) bool {
-	return !(ent.expiry.IsZero() || now.Before(ent.expiry))
+	return !ent.expiry.IsZero() && !now.Before(ent.expiry)
 }
 
 // pushToFrontLocked adds a new entry to the front of the linked list.

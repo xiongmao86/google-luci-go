@@ -297,7 +297,7 @@ func TestPackageReading(t *testing.T) {
 			}))
 		}
 
-		assert.Loosely(t, string(dest.fileByName("testing/qwerty").Bytes()), should.Equal("12345"))
+		assert.Loosely(t, dest.fileByName("testing/qwerty").String(), should.Equal("12345"))
 		assert.Loosely(t, dest.fileByName("abc").executable, should.BeTrue)
 		assert.Loosely(t, dest.fileByName("abc").writable, should.BeFalse)
 		assert.Loosely(t, dest.fileByName("writable").writable, should.BeTrue)
@@ -317,7 +317,7 @@ func TestPackageReading(t *testing.T) {
 				"package_name": "testing"
 			}`
 		}
-		assert.Loosely(t, string(dest.fileByName("subpath/version.json").Bytes()),
+		assert.Loosely(t, dest.fileByName("subpath/version.json").String(),
 			shouldBeSameJSONDict(goodVersionFile))
 
 		// Verify manifest file is correct.
@@ -386,7 +386,7 @@ func TestPackageReading(t *testing.T) {
 				"hash": "XD6QlRyLX4Cj09wtPLAEQGacygrySk317U38Ku2d9zIC"
 			}`)
 		}
-		assert.Loosely(t, string(dest.fileByName(".cipdpkg/manifest.json").Bytes()),
+		assert.Loosely(t, dest.fileByName(".cipdpkg/manifest.json").String(),
 			shouldBeSameJSONDict(goodManifest))
 	})
 
@@ -460,7 +460,7 @@ func TestPackageReading(t *testing.T) {
 			}))
 		}
 
-		assert.Loosely(t, string(dest.fileByName("testing/qwerty").Bytes()), should.Equal("12345"))
+		assert.Loosely(t, dest.fileByName("testing/qwerty").String(), should.Equal("12345"))
 		assert.Loosely(t, dest.fileByName("abc").executable, should.BeTrue)
 		assert.Loosely(t, dest.fileByName("abc").writable, should.BeFalse)
 		assert.Loosely(t, dest.fileByName("rel_symlink").symlinkTarget, should.Equal("abc"))
@@ -477,7 +477,7 @@ func TestPackageReading(t *testing.T) {
 				"package_name": "testing"
 			}`
 		}
-		assert.Loosely(t, string(dest.fileByName("subpath/version.json").Bytes()),
+		assert.Loosely(t, dest.fileByName("subpath/version.json").String(),
 			shouldBeSameJSONDict(goodVersionFile))
 
 		// Verify manifest file is correct.
@@ -534,7 +534,7 @@ func TestPackageReading(t *testing.T) {
 				"hash": "JlgQS4Xa4D7f94PYzpQcvgPsDfQqySYVlUBBYfF6x8sC"
 			}`)
 		}
-		assert.Loosely(t, string(dest.fileByName(".cipdpkg/manifest.json").Bytes()),
+		assert.Loosely(t, dest.fileByName(".cipdpkg/manifest.json").String(),
 			shouldBeSameJSONDict(goodManifest))
 	})
 }

@@ -525,7 +525,7 @@ func TestParseIsolate(t *testing.T) {
 // absToOS converts a POSIX path to OS specific format.
 func absToOS(p string) string {
 	if runtime.GOOS == "windows" {
-		return "e:" + strings.Replace(p, "/", "\\", -1)
+		return "e:" + strings.ReplaceAll(p, "/", "\\")
 	}
 	return p
 }

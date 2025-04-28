@@ -989,7 +989,7 @@ func (c *restClient) ListIssues(ctx context.Context, req *issuetrackerpb.ListIss
 		if err != nil {
 			return nil, "", err
 		}
-		baseUrl.Path += fmt.Sprintf("/v1/issues")
+		baseUrl.Path += "/v1/issues"
 
 		params := url.Values{}
 		if req.GetIssueDescriptionView() != 0 {
@@ -1066,7 +1066,7 @@ func (c *restClient) BatchGetIssues(ctx context.Context, req *issuetrackerpb.Bat
 	if err != nil {
 		return nil, err
 	}
-	baseUrl.Path += fmt.Sprintf("/v1/issues:batchGet")
+	baseUrl.Path += "/v1/issues:batchGet"
 
 	params := url.Values{}
 	if req.GetIssueDescriptionView() != 0 {
@@ -1185,7 +1185,7 @@ func (c *restClient) CreateIssue(ctx context.Context, req *issuetrackerpb.Create
 	if err != nil {
 		return nil, err
 	}
-	baseUrl.Path += fmt.Sprintf("/v1/issues")
+	baseUrl.Path += "/v1/issues"
 
 	params := url.Values{}
 	if req.GetTemplateOptions().GetApplyTemplate() {
@@ -1827,7 +1827,7 @@ func (c *restClient) GetAutomationAccess(ctx context.Context, req *issuetrackerp
 	if err != nil {
 		return nil, err
 	}
-	baseUrl.Path += fmt.Sprintf("")
+	baseUrl.Path += ""
 
 	params := url.Values{}
 	if req.GetRelation() != "" {

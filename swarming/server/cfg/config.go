@@ -734,19 +734,19 @@ func fetchFromDatastore(ctx context.Context) (*Config, error) {
 	if err != nil {
 		logging.Errorf(ctx,
 			"Broken config in the datastore at rev %s (digest %s, fetched %s ago): %s",
-			bundle.VersionInfo.Revision,
-			bundle.VersionInfo.Digest,
+			bundle.Revision,
+			bundle.Digest,
 			clock.Since(ctx, bundle.Fetched),
 			err,
 		)
 		return nil, errors.Annotate(err, "broken config in the datastore").Err()
 	}
 
-	if bundle.VersionInfo.Revision != emptyRev {
+	if bundle.Revision != emptyRev {
 		logging.Infof(ctx,
 			"Loaded configs at rev %s (digest %s, first fetched %s ago)",
-			bundle.VersionInfo.Revision,
-			bundle.VersionInfo.Digest,
+			bundle.Revision,
+			bundle.Digest,
 			clock.Since(ctx, bundle.Fetched),
 		)
 	} else {

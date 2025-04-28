@@ -810,7 +810,7 @@ func mainImpl() int {
 	checkReport(ctx, bbclientInput, err, "could not start luciexe host environment")
 
 	var (
-		finalBuild                *bbpb.Build = proto.Clone(bbclientInput.input.Build).(*bbpb.Build)
+		finalBuild                = proto.Clone(bbclientInput.input.Build).(*bbpb.Build)
 		fatalUpdateBuildErrorSlot atomic.Value
 	)
 

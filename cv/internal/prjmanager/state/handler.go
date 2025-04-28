@@ -428,8 +428,8 @@ func (h *Handler) OnTriggeringCLDepsCompleted(ctx context.Context, s *State, eve
 	var purgeTasks []*prjpb.PurgeCLTask
 	for i, evt := range events {
 		ctx := logging.SetField(ctx, "origin_cl", evt.GetOrigin())
-		switch op := s.PB.GetTriggeringCLDeps(evt.GetOrigin()); {
-		case op == nil:
+		switch op := s.PB.GetTriggeringCLDeps(evt.GetOrigin()); op {
+		case nil:
 			logging.Warningf(ctx, "OnTriggeringCLDepsCompleted: event arrived but the op(%s) doesn't exist", evt.GetOperationId())
 		default:
 			if len(evt.GetFailed()) > 0 {

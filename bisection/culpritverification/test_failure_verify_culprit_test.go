@@ -136,7 +136,7 @@ func TestProcessTestFailureTask(t *testing.T) {
 	err = datastore.Get(c, parentRerun)
 	assert.Loosely(t, err, should.BeNil)
 	expectedRerun.ID = build2.Id
-	expectedRerun.LUCIBuild.BuildID = build2.Id
-	expectedRerun.LUCIBuild.GitilesCommit = build2.Input.GitilesCommit
+	expectedRerun.BuildID = build2.Id
+	expectedRerun.GitilesCommit = build2.Input.GitilesCommit
 	assert.Loosely(t, parentRerun, should.Match(expectedRerun))
 }

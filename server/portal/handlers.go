@@ -183,11 +183,11 @@ func adminAutologin(c *router.Context, next router.Handler) {
 			if transient.Tag.In(err) {
 				http.Error(c.Writer, "Transient error when generating login URL, see logs", 500)
 			} else {
-				http.Error(c.Writer, "Can't generate login URL, see logs", 401)
+				http.Error(c.Writer, "Can't generate login URL, see logs", http.StatusUnauthorized)
 			}
 			return
 		}
-		http.Redirect(c.Writer, c.Request, url, 302)
+		http.Redirect(c.Writer, c.Request, url, http.StatusFound)
 		return
 	}
 

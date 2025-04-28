@@ -376,8 +376,8 @@ func UpdateTestRerunStatus(ctx context.Context, build *buildbucketpb.Build) erro
 			return errors.Annotate(err, "couldn't get TestSingleRerun %d", bbid).Err()
 		}
 
-		singleRerun.LUCIBuild.StartTime = build.StartTime.AsTime()
-		singleRerun.LUCIBuild.EndTime = build.EndTime.AsTime()
+		singleRerun.StartTime = build.StartTime.AsTime()
+		singleRerun.EndTime = build.EndTime.AsTime()
 		singleRerun.LUCIBuild.Status = build.Status
 		buildEnded := build.Status&buildbucketpb.Status_ENDED_MASK == buildbucketpb.Status_ENDED_MASK
 

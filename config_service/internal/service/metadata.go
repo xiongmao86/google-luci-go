@@ -41,8 +41,8 @@ func validateLegacyMetadata(legacyMetadata *cfgcommonpb.ServiceDynamicMetadata) 
 			errs = append(errs, fmt.Errorf("invalid config pattern [%d]: %w", i, err))
 		}
 	}
-	switch u := legacyMetadata.GetValidation().GetUrl(); {
-	case u == "":
+	switch u := legacyMetadata.GetValidation().GetUrl(); u {
+	case "":
 		errs = append(errs, errors.New("empty validation url"))
 	default:
 		if _, err := url.Parse(u); err != nil {

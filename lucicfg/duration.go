@@ -54,27 +54,27 @@ func (x duration) Binary(op syntax.Token, y starlark.Value, side starlark.Side) 
 	case starlark.Int:
 		switch {
 		case op == syntax.STAR:
-			return duration{x.Int.Mul(y)}, nil
+			return duration{x.Mul(y)}, nil
 		case (op == syntax.SLASH || op == syntax.SLASHSLASH) && side == starlark.Left:
-			return duration{x.Int.Div(y)}, nil
+			return duration{x.Div(y)}, nil
 		}
 
 	case duration:
 		switch {
 		case op == syntax.PLUS:
-			return duration{x.Int.Add(y.Int)}, nil
+			return duration{x.Add(y.Int)}, nil
 		case op == syntax.MINUS && side == starlark.Left:
-			return duration{x.Int.Sub(y.Int)}, nil
+			return duration{x.Sub(y.Int)}, nil
 		case op == syntax.MINUS && side == starlark.Right:
-			return duration{y.Int.Sub(x.Int)}, nil
+			return duration{y.Sub(x.Int)}, nil
 		case (op == syntax.SLASH || op == syntax.SLASHSLASH) && side == starlark.Left:
-			return x.Int.Div(y.Int), nil
+			return x.Div(y.Int), nil
 		case (op == syntax.SLASH || op == syntax.SLASHSLASH) && side == starlark.Right:
-			return y.Int.Div(x.Int), nil
+			return y.Div(x.Int), nil
 		case (op == syntax.PERCENT) && side == starlark.Left:
-			return x.Int.Mod(y.Int), nil
+			return x.Mod(y.Int), nil
 		case (op == syntax.PERCENT) && side == starlark.Right:
-			return y.Int.Mod(x.Int), nil
+			return y.Mod(x.Int), nil
 		}
 	}
 

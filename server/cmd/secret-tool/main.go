@@ -525,10 +525,10 @@ func (c *commandRun) cmdCreate(ctx context.Context) error {
 			Parent:   c.secretRef,
 			PageSize: 1,
 		})
-		switch _, err := iter.Next(); {
-		case err == iterator.Done:
+		switch _, err := iter.Next(); err {
+		case iterator.Done:
 			logging.Infof(ctx, "The secret already exists and has no versions, proceeding...")
-		case err == nil:
+		case nil:
 			return errors.New(
 				"This secret already exists and has versions. "+
 					"If you want to rotate it use rotation-begin and rotation-end subcommands.", userError)

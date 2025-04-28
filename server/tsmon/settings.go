@@ -90,10 +90,10 @@ var defaultSettings = Settings{
 // very unlikely.
 func fetchCachedSettings(c context.Context) Settings {
 	s := Settings{}
-	switch err := settings.Get(c, settingsKey, &s); {
-	case err == nil:
+	switch err := settings.Get(c, settingsKey, &s); err {
+	case nil:
 		return s
-	case err == settings.ErrNoSettings:
+	case settings.ErrNoSettings:
 		return defaultSettings
 	default:
 		panic(fmt.Errorf("could not fetch tsmon settings - %s", err))

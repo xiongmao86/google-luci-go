@@ -57,11 +57,11 @@ func Serialize(fields []Field, values []any) []*pb.MetricsData_MetricField {
 
 		switch f.Type {
 		case StringType:
-			d.Value = &pb.MetricsData_MetricField_StringValue{values[i].(string)}
+			d.Value = &pb.MetricsData_MetricField_StringValue{StringValue: values[i].(string)}
 		case BoolType:
-			d.Value = &pb.MetricsData_MetricField_BoolValue{values[i].(bool)}
+			d.Value = &pb.MetricsData_MetricField_BoolValue{BoolValue: values[i].(bool)}
 		case IntType:
-			d.Value = &pb.MetricsData_MetricField_Int64Value{values[i].(int64)}
+			d.Value = &pb.MetricsData_MetricField_Int64Value{Int64Value: values[i].(int64)}
 		}
 
 		ret[i] = d

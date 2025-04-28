@@ -501,7 +501,7 @@ func (m *Mask) Submask(path string) (*Mask, error) {
 	ctx := &parseCtx{
 		curDescriptor: m.descriptor,
 		allowAdvanced: m.isAdvanced,
-		isList:        m.isRepeated && !(m.descriptor != nil && m.descriptor.IsMapEntry()),
+		isList:        m.isRepeated && (m.descriptor == nil || !m.descriptor.IsMapEntry()),
 	}
 
 	parsedPath, err := parsePathWithContext(path, ctx)

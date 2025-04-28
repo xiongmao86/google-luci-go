@@ -36,9 +36,9 @@ const (
 func ReplaceCommandParameters(ctx context.Context, arg, outDir, botFile string) (string, error) {
 
 	if runtime.GOOS == "windows" {
-		arg = strings.Replace(arg, executableSuffixParameter, ".exe", -1)
+		arg = strings.ReplaceAll(arg, executableSuffixParameter, ".exe")
 	} else {
-		arg = strings.Replace(arg, executableSuffixParameter, "", -1)
+		arg = strings.ReplaceAll(arg, executableSuffixParameter, "")
 	}
 	replaceSlash := false
 
@@ -46,13 +46,13 @@ func ReplaceCommandParameters(ctx context.Context, arg, outDir, botFile string) 
 		if outDir == "" {
 			return "", errors.Reason("output directory is requested in command or env var, but not provided; please specify one").Err()
 		}
-		arg = strings.Replace(arg, isolatedOutdirParameter, outDir, -1)
+		arg = strings.ReplaceAll(arg, isolatedOutdirParameter, outDir)
 		replaceSlash = true
 	}
 
 	if strings.Contains(arg, swarmingBotFileParameter) {
 		if botFile != "" {
-			arg = strings.Replace(arg, swarmingBotFileParameter, botFile, -1)
+			arg = strings.ReplaceAll(arg, swarmingBotFileParameter, botFile)
 			replaceSlash = true
 		} else {
 			logging.Warningf(ctx, "swarmingBotFileParameter found in command or env var, but no bot_file specified. Leaving parameter unchanged.")
@@ -60,7 +60,7 @@ func ReplaceCommandParameters(ctx context.Context, arg, outDir, botFile string) 
 	}
 
 	if replaceSlash {
-		arg = strings.Replace(arg, "/", string(filepath.Separator), -1)
+		arg = strings.ReplaceAll(arg, "/", string(filepath.Separator))
 	}
 
 	return arg, nil

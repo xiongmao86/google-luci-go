@@ -476,9 +476,7 @@ func (s *streamState) streamUpdated(name string) {
 func (s *streamState) forEachStream(f func(bundlerStream) bool) {
 	// Clone our streams, since the callback may mutate their order.
 	streams := make([]bundlerStream, len(s.streams))
-	for i, s := range s.streams {
-		streams[i] = s
-	}
+	copy(streams, s.streams)
 
 	for _, s := range streams {
 		if !f(s) {

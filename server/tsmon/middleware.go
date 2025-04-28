@@ -380,10 +380,10 @@ func (s *State) ensureTaskNumAndFlush(ctx context.Context, state *tsmon.State, s
 	if s.TaskNumAllocator != nil {
 		// Notify the task number allocator that we are still alive and grab
 		// the TaskNum assigned to us.
-		switch num, err := s.TaskNumAllocator.NotifyTaskIsAlive(ctx, &task, s.instanceID); {
-		case err == nil:
+		switch num, err := s.TaskNumAllocator.NotifyTaskIsAlive(ctx, &task, s.instanceID); err {
+		case nil:
 			task.TaskNum = int32(num)
-		case err == ErrNoTaskNumber:
+		case ErrNoTaskNumber:
 			if task.TaskNum >= 0 {
 				logging.Warningf(ctx, "The task was inactive for too long and lost its task number, clearing cumulative metrics")
 				state.ResetCumulativeMetrics(ctx)

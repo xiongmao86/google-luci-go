@@ -36,7 +36,7 @@ func cmdDownloadFile(authOpts auth.Options) *subcommands.Command {
 		LongDesc:  "Prints the contents of the file at path in the repository at requested commit.",
 		CommandRun: func() subcommands.CommandRun {
 			c := downloadFileRun{}
-			c.commonFlags.Init(authOpts)
+			c.Init(authOpts)
 			return &c
 		},
 	}

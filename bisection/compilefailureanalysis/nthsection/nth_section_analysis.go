@@ -362,8 +362,8 @@ func CreateSnapshot(c context.Context, nthSectionAnalysis *model.CompileNthSecti
 	statusMap := map[string]pb.RerunStatus{}
 	typeMap := map[string]model.RerunBuildType{}
 	for _, r := range reruns {
-		statusMap[r.GitilesCommit.GetId()] = r.Status
-		typeMap[r.GitilesCommit.GetId()] = r.Type
+		statusMap[r.GetId()] = r.Status
+		typeMap[r.GetId()] = r.Type
 		if r.Status == pb.RerunStatus_RERUN_STATUS_INFRA_FAILED {
 			snapshot.NumInfraFailed++
 		}

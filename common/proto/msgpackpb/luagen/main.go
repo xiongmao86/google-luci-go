@@ -417,11 +417,12 @@ func emitUnmarshalTypeCheck(p *printer, valName string, field protoreflect.Field
 func kindString(fd protoreflect.FieldDescriptor) (kindString string) {
 	singular := func(fd protoreflect.FieldDescriptor) (ret string) {
 		kind := fd.Kind()
-		if kind == protoreflect.MessageKind {
+		switch kind {
+		case protoreflect.MessageKind:
 			ret = string(fd.Message().FullName())
-		} else if kind == protoreflect.EnumKind {
+		case protoreflect.EnumKind:
 			ret = "enum " + string(fd.Enum().FullName())
-		} else {
+		default:
 			ret = kind.String()
 		}
 		if fd.IsList() {

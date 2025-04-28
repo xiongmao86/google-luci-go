@@ -84,9 +84,9 @@ var generate = flag.Bool(
 	"test.generate", false, "Generate expectations instead of running tests.")
 
 func expectFileName(name string) string {
-	name = strings.Replace(name, " ", "_", -1)
-	name = strings.Replace(name, "/", "_", -1)
-	name = strings.Replace(name, ":", "-", -1)
+	name = strings.ReplaceAll(name, " ", "_")
+	name = strings.ReplaceAll(name, "/", "_")
+	name = strings.ReplaceAll(name, ":", "-")
 	return filepath.Join("expectations", name)
 }
 

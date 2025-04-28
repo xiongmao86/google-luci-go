@@ -243,7 +243,7 @@ func IsRelated(fullFilePath string, fileInLog string) bool {
 // During compile, a/b/c/file.cc in TARGET will be compiled into object file
 // obj/a/b/c/TARGET.file.o, thus 'obj/' and TARGET need to be removed from path.
 func NormalizeObjectFilePath(filePath string) string {
-	if !(strings.HasSuffix(filePath, ".o") || strings.HasSuffix(filePath, ".obj")) {
+	if !strings.HasSuffix(filePath, ".o") && !strings.HasSuffix(filePath, ".obj") {
 		return filePath
 	}
 	filePath = strings.TrimPrefix(filePath, "obj/")

@@ -99,7 +99,7 @@ func cmdStream(p Params) *subcommands.Command {
 				vars: make(map[string]string),
 				tags: make(strpair.Map),
 			}
-			r.baseCommandRun.RegisterGlobalFlags(p)
+			r.RegisterGlobalFlags(p)
 			r.Flags.BoolVar(&r.isNew, "new", false, text.Doc(`
 				If true, create and use a new invocation for the test command.
 				If false, use the current invocation, set in LUCI_CONTEXT.

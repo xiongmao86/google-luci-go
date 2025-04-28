@@ -304,7 +304,7 @@ func (mgs *keyMGS) GetMeta(key string) (any, bool) {
 }
 
 func (mgs *keyMGS) SetMeta(key string, value any) bool {
-	if !(key == "key" && mgs.slot.CanAddr()) {
+	if key != "key" || !mgs.slot.CanAddr() {
 		return false
 	}
 	mgs.slot.Set(reflect.ValueOf(value))

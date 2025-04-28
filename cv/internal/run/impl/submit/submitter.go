@@ -185,8 +185,8 @@ func (s RunCLsSubmitter) submitCLs(ctx context.Context, cls []*run.RunCL) *event
 		var msg string
 		err := retry.Retry(ctx, perCLRetryFactory, func() error {
 			if !submitted {
-				switch err := s.submitCL(ctx, cl); {
-				case err == nil:
+				switch err := s.submitCL(ctx, cl); err {
+				case nil:
 					submitted = true
 				default:
 					var isTransient bool

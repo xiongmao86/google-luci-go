@@ -47,7 +47,7 @@ memory before being written to disk.
 		`,
 		CommandRun: func() subcommands.CommandRun {
 			c := archiveRun{}
-			c.commonFlags.Init(authOpts)
+			c.Init(authOpts)
 			c.Flags.StringVar(&c.rawFormat, "format", "GZIP",
 				fmt.Sprintf("Format of the archive requested. One of %s", formatChoices()))
 			c.Flags.StringVar(&c.output, "output", "", "Path to write archive to.")

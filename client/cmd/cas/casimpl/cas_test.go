@@ -67,7 +67,7 @@ func TestArchiveDownload(t *testing.T) {
 		assert.Loosely(t, testfs.Build(uploaded, layout), should.BeNil)
 
 		var ar archiveRun
-		ar.commonFlags.Init(&testAuthFlags{testEnv: testEnv})
+		ar.Init(&testAuthFlags{testEnv: testEnv})
 		ar.dumpDigest = filepath.Join(t.TempDir(), "digest")
 		assert.Loosely(t, ar.paths.Set(uploaded+":."), should.BeNil)
 		assert.Loosely(t, ar.doArchive(ctx), should.BeNil)
@@ -76,7 +76,7 @@ func TestArchiveDownload(t *testing.T) {
 		assert.Loosely(t, err, should.BeNil)
 
 		var dr downloadRun
-		dr.commonFlags.Init(&testAuthFlags{testEnv: testEnv})
+		dr.Init(&testAuthFlags{testEnv: testEnv})
 		dr.digest = string(digest)
 		dr.dir = t.TempDir()
 

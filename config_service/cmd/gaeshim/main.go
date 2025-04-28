@@ -83,7 +83,7 @@ func main() {
 		srv.Routes.GET("/_ah/api/discovery/v1/apis/config/v1/rest", nil, func(ctx *router.Context) {
 			ctx.Writer.Header().Set("Content-Type", "application/json")
 			rootURL := fmt.Sprintf("https://%s", ctx.Request.Host)
-			_, _ = ctx.Writer.Write([]byte(fmt.Sprintf(discoveryDoc, rootURL, rootURL)))
+			_, _ = fmt.Fprintf(ctx.Writer, discoveryDoc, rootURL, rootURL)
 		})
 
 		// An emulation of get_project_configs v1 API method.

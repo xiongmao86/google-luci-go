@@ -195,7 +195,7 @@ func (c *Client) sendBundle(ctx context.Context, entries []*batchEntry, opts ...
 		req.Req[i] = ent.req
 	}
 
-	resp, err := c.ServicesClient.Batch(ctx, &req, opts...)
+	resp, err := c.Batch(ctx, &req, opts...)
 
 	// Supply a response to each blocking request. Note that "complete" is a
 	// buffered channel, so this will not block.

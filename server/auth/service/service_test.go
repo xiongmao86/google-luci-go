@@ -213,12 +213,12 @@ func TestGetSnapshot(t *testing.T) {
 		ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			assert.Loosely(c, r.URL.Path, should.Equal("/auth_service/api/v1/authdb/revisions/123"))
 			body, digest := generateSnapshot(123)
-			w.Write([]byte(fmt.Sprintf(`{"snapshot": {
+			fmt.Fprintf(w, `{"snapshot": {
 				"auth_db_rev": 123,
 				"sha256": "%s",
 				"created_ts": 1446599918304238,
 				"deflated_body": "%s"
-			}}`, digest, body)))
+			}}`, digest, body)
 		}))
 		defer ts.Close()
 

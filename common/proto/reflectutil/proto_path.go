@@ -52,7 +52,7 @@ func (f PathField) Retrieve(v protoreflect.Value) (ret protoreflect.Value) {
 // This makes the most sense when used with Path.String(); this formats as
 // `.proto_field_name`..
 func (f PathField) String() string {
-	return fmt.Sprintf(".%s", f.FieldDescriptor.Name())
+	return fmt.Sprintf(".%s", f.Name())
 }
 
 // PathListIdx is a PathItem which indicates the indexing of

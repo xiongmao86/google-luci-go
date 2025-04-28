@@ -350,7 +350,7 @@ func readZip(data []byte) []zippedFile {
 		}
 		files[i] = zippedFile{
 			name:     zf.Name,
-			size:     zf.FileHeader.UncompressedSize64,
+			size:     zf.UncompressedSize64,
 			mode:     zf.Mode(),
 			modTime:  mtime,
 			body:     body,

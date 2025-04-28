@@ -45,9 +45,9 @@ func TestEncoding(t *testing.T) {
 
 	ftt.Run("responseFormat", t, func(t *ftt.Test) {
 		test := func(acceptHeader string, expectedFormat Format, expectedErr any) {
-			acceptHeader = strings.Replace(acceptHeader, "{json}", mtPRPCJSONPB, -1)
-			acceptHeader = strings.Replace(acceptHeader, "{binary}", mtPRPCBinary, -1)
-			acceptHeader = strings.Replace(acceptHeader, "{text}", mtPRPCText, -1)
+			acceptHeader = strings.ReplaceAll(acceptHeader, "{json}", mtPRPCJSONPB)
+			acceptHeader = strings.ReplaceAll(acceptHeader, "{binary}", mtPRPCBinary)
+			acceptHeader = strings.ReplaceAll(acceptHeader, "{text}", mtPRPCText)
 
 			t.Run("Accept: "+acceptHeader, func(t *ftt.Test) {
 				actualFormat, protoErr := responseFormat(acceptHeader)
@@ -262,7 +262,7 @@ func normalizeEnc(codec protoCodec, blob []byte) []byte {
 	case codecWireV2:
 		return blob
 	case codecJSONV2, codecTextV2:
-		return bytes.Replace(blob, []byte(" "), nil, -1)
+		return bytes.ReplaceAll(blob, []byte(" "), nil)
 	default:
 		panic("impossible")
 	}

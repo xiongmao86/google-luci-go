@@ -320,7 +320,7 @@ func TestPinToString(t *testing.T) {
 
 	ftt.Run("Pin.String works", t, func(t *ftt.Test) {
 		assert.Loosely(t,
-			fmt.Sprintf("%s", Pin{"good/name", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}),
+			Pin{"good/name", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}.String(),
 			should.Equal(
 				"good/name:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"))
 	})

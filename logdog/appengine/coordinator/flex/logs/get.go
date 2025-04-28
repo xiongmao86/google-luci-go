@@ -232,7 +232,7 @@ func getHead(c context.Context, req *logdog.GetRequest, st coordinator.SigningSt
 			}
 
 			sidx, _ := e.GetStreamIndex() // GetLogEntry succeeded, so this must.
-			if !(req.NonContiguous || sidx == sreq.Index) {
+			if !req.NonContiguous && sidx != sreq.Index {
 				return false
 			}
 
@@ -240,7 +240,7 @@ func getHead(c context.Context, req *logdog.GetRequest, st coordinator.SigningSt
 			sreq.Index = sidx + 1
 			byteLimit -= len(e.D)
 			count++
-			return !(logCount > 0 && count >= logCount)
+			return logCount <= 0 || count < logCount
 		})
 	}, func(err error, delay time.Duration) {
 		log.Fields{

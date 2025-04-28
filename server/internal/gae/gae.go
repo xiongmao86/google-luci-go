@@ -99,7 +99,7 @@ type Headers interface {
 func DefaultTickets() *Tickets {
 	return &Tickets{
 		api: fmt.Sprintf("%s/%s.%s.%s",
-			strings.Replace(strings.Replace(os.Getenv("GOOGLE_CLOUD_PROJECT"), ":", "_", -1), ".", "_", -1),
+			strings.ReplaceAll(strings.ReplaceAll(os.Getenv("GOOGLE_CLOUD_PROJECT"), ":", "_"), ".", "_"),
 			os.Getenv("GAE_SERVICE"),
 			os.Getenv("GAE_VERSION"),
 			os.Getenv("GAE_INSTANCE"),

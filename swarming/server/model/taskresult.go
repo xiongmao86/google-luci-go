@@ -397,7 +397,7 @@ func NewTaskResultSummary(ctx context.Context, req *TaskRequest, serverVersion s
 // of fetching another datastore entity. Please refer to PerformanceStats to
 // fetch them.
 func (p *TaskResultSummary) ToProto() *apipb.TaskResultResponse {
-	pb := p.TaskResultCommon.toProto()
+	pb := p.toProto()
 	pb.BotId = p.BotID.Get()
 	pb.CostSavedUsd = float32(p.CostSavedUSD)
 	pb.CostsUsd = p.CostsUSD()
@@ -841,7 +841,7 @@ func (p *TaskRunResult) PerformanceStatsKey(ctx context.Context) *datastore.Key 
 // TaskRequest entity. See TaskRunResultMissingFieldsFromRequest. This fallback
 // can be removed in ~2026.
 func (p *TaskRunResult) ToProto() *apipb.TaskResultResponse {
-	pb := p.TaskResultCommon.toProto()
+	pb := p.toProto()
 	pb.BotId = p.BotID
 	pb.CostSavedUsd = 0 // the task is running, it doesn't save any cost
 	pb.CostsUsd = []float32{float32(p.CostUSD)}

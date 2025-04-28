@@ -43,10 +43,10 @@ func testStorageCache(t *testing.T, compress bool) {
 			k storage.CacheKey
 			v []byte
 		}{
-			{storage.CacheKey{"test", "type", "foo"}, []byte("foo")},
-			{storage.CacheKey{"test", "type", "bar"}, []byte("bar")},
-			{storage.CacheKey{"test", "othertype", "foo"}, []byte("foo2")},
-			{storage.CacheKey{"otherschema", "othertype", "foo"}, []byte("foo3")},
+			{storage.CacheKey{Schema: "test", Type: "type", Key: "foo"}, []byte("foo")},
+			{storage.CacheKey{Schema: "test", Type: "type", Key: "bar"}, []byte("bar")},
+			{storage.CacheKey{Schema: "test", Type: "othertype", Key: "foo"}, []byte("foo2")},
+			{storage.CacheKey{Schema: "otherschema", Type: "othertype", Key: "foo"}, []byte("foo3")},
 		}
 
 		t.Run(`Can load those items into cache`, func(t *ftt.Test) {

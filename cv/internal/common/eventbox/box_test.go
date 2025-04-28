@@ -238,8 +238,8 @@ func TestEventboxWorks(t *testing.T) {
 
 func get(ctx context.Context, index int) (*cell, error) {
 	c := &cell{Index: index}
-	switch err := datastore.Get(ctx, c); {
-	case err == datastore.ErrNoSuchEntity || err == nil:
+	switch err := datastore.Get(ctx, c); err {
+	case datastore.ErrNoSuchEntity, nil:
 		return c, nil
 	default:
 		return nil, transient.Tag.Apply(err)

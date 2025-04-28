@@ -166,11 +166,11 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 					var m types.Metric
 					if test.bucketer != nil {
 						m = &fakeDistributionMetric{FakeMetric{
-							types.MetricInfo{"m", "", []field.Field{}, test.typ, target.NilType},
+							types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{}, ValueType: test.typ, TargetType: target.NilType},
 							types.MetricMetadata{}}, test.bucketer}
 					} else {
 						m = &FakeMetric{
-							types.MetricInfo{"m", "", []field.Field{}, test.typ, target.NilType},
+							types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{}, ValueType: test.typ, TargetType: target.NilType},
 							types.MetricMetadata{},
 						}
 					}
@@ -199,11 +199,11 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 					var m types.Metric
 					if test.bucketer != nil {
 						m = &fakeDistributionMetric{FakeMetric{
-							types.MetricInfo{"m", "", []field.Field{field.String("f")}, test.typ, target.NilType},
+							types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{field.String("f")}, ValueType: test.typ, TargetType: target.NilType},
 							types.MetricMetadata{}}, test.bucketer}
 					} else {
 						m = &FakeMetric{
-							types.MetricInfo{"m", "", []field.Field{field.String("f")}, test.typ, target.NilType},
+							types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{field.String("f")}, ValueType: test.typ, TargetType: target.NilType},
 							types.MetricMetadata{}}
 					}
 
@@ -242,11 +242,11 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 					var m types.Metric
 					if test.bucketer != nil {
 						m = &fakeDistributionMetric{FakeMetric{
-							types.MetricInfo{"m", "", []field.Field{}, test.typ, target.NilType},
+							types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{}, ValueType: test.typ, TargetType: target.NilType},
 							types.MetricMetadata{}}, test.bucketer}
 					} else {
 						m = &FakeMetric{
-							types.MetricInfo{"m", "", []field.Field{}, test.typ, target.NilType},
+							types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{}, ValueType: test.typ, TargetType: target.NilType},
 							types.MetricMetadata{}}
 					}
 
@@ -317,7 +317,7 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 				}
 				t.Run(fmt.Sprintf("%d. %s", i, test.typ), func(t *ftt.Test) {
 					m := &FakeMetric{
-						types.MetricInfo{"m", "", []field.Field{}, test.typ, target.NilType},
+						types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{}, ValueType: test.typ, TargetType: target.NilType},
 						types.MetricMetadata{}}
 					s := opts.Factory()
 
@@ -340,12 +340,12 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 					var m types.Metric
 					if test.bucketer != nil {
 						m = &fakeDistributionMetric{FakeMetric{
-							types.MetricInfo{"m", "", []field.Field{}, test.typ, target.NilType},
+							types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{}, ValueType: test.typ, TargetType: target.NilType},
 							types.MetricMetadata{}}, test.bucketer}
 
 					} else {
 						m = &FakeMetric{
-							types.MetricInfo{"m", "", []field.Field{}, test.typ, target.NilType},
+							types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{}, ValueType: test.typ, TargetType: target.NilType},
 							types.MetricMetadata{}}
 					}
 
@@ -382,11 +382,11 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 					var m types.Metric
 					if test.bucketer != nil {
 						m = &fakeDistributionMetric{FakeMetric{
-							types.MetricInfo{"m", "", []field.Field{field.String("f")}, test.typ, target.NilType},
+							types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{field.String("f")}, ValueType: test.typ, TargetType: target.NilType},
 							types.MetricMetadata{}}, test.bucketer}
 					} else {
 						m = &FakeMetric{
-							types.MetricInfo{"m", "", []field.Field{field.String("f")}, test.typ, target.NilType},
+							types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{field.String("f")}, ValueType: test.typ, TargetType: target.NilType},
 							types.MetricMetadata{}}
 					}
 
@@ -433,12 +433,12 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 					var m types.Metric
 					if test.bucketer != nil {
 						m = &fakeDistributionMetric{
-							FakeMetric{types.MetricInfo{"m", "", []field.Field{}, test.typ, target.NilType},
+							FakeMetric{types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{}, ValueType: test.typ, TargetType: target.NilType},
 								types.MetricMetadata{}},
 							test.bucketer}
 					} else {
 						m = &FakeMetric{
-							types.MetricInfo{"m", "", []field.Field{}, test.typ, target.NilType},
+							types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{}, ValueType: test.typ, TargetType: target.NilType},
 							types.MetricMetadata{}}
 					}
 
@@ -542,79 +542,79 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 		sort.Sort(sortableCellSlice(got))
 		want := []types.Cell{
 			{
-				types.MetricInfo{
+				MetricInfo: types.MetricInfo{
 					Name:       "foo",
 					Fields:     []field.Field{},
 					ValueType:  types.NonCumulativeIntType,
 					TargetType: target.NilType,
 				},
-				types.MetricMetadata{Units: types.Seconds},
-				types.CellData{
+				MetricMetadata: types.MetricMetadata{Units: types.Seconds},
+				CellData: types.CellData{
 					FieldVals: []any{},
 					Value:     int64(42),
 				},
 			},
 			{
-				types.MetricInfo{
+				MetricInfo: types.MetricInfo{
 					Name:       "bar",
 					Fields:     []field.Field{field.String("f")},
 					ValueType:  types.StringType,
 					TargetType: target.NilType,
 				},
-				types.MetricMetadata{Units: types.Bytes},
-				types.CellData{
+				MetricMetadata: types.MetricMetadata{Units: types.Bytes},
+				CellData: types.CellData{
 					FieldVals: makeInterfaceSlice("one"),
 					Value:     "hello",
 				},
 			},
 			{
-				types.MetricInfo{
+				MetricInfo: types.MetricInfo{
 					Name:       "bar",
 					Fields:     []field.Field{field.String("f")},
 					ValueType:  types.StringType,
 					TargetType: target.NilType,
 				},
-				types.MetricMetadata{Units: types.Bytes},
-				types.CellData{
+				MetricMetadata: types.MetricMetadata{Units: types.Bytes},
+				CellData: types.CellData{
 					FieldVals: makeInterfaceSlice("two"),
 					Value:     "world",
 				},
 			},
 			{
-				types.MetricInfo{
+				MetricInfo: types.MetricInfo{
 					Name:       "baz",
 					Fields:     []field.Field{field.String("f")},
 					ValueType:  types.NonCumulativeFloatType,
 					TargetType: target.NilType,
 				},
-				types.MetricMetadata{},
-				types.CellData{
+				MetricMetadata: types.MetricMetadata{},
+				CellData: types.CellData{
 					FieldVals: makeInterfaceSlice("three"),
 					Value:     1.23,
 				},
 			},
 			{
-				types.MetricInfo{
+				MetricInfo: types.MetricInfo{
 					Name:       "baz",
 					Fields:     []field.Field{field.String("f")},
 					ValueType:  types.NonCumulativeFloatType,
 					TargetType: target.NilType,
 				},
-				types.MetricMetadata{},
-				types.CellData{
+				MetricMetadata: types.MetricMetadata{},
+				CellData: types.CellData{
 					FieldVals: makeInterfaceSlice("four"),
 					Value:     4.56,
 				},
 			},
 			{
-				types.MetricInfo{
+				MetricInfo: types.MetricInfo{
 					Name:       "qux",
 					Fields:     []field.Field{field.String("f")},
 					ValueType:  types.CumulativeDistributionType,
 					TargetType: target.NilType,
 				},
-				types.MetricMetadata{},
-				types.CellData{
+				MetricMetadata: types.MetricMetadata{},
+				CellData: types.CellData{
 					FieldVals: makeInterfaceSlice("five"),
 					Value:     distribution.New(nil),
 				},
@@ -643,12 +643,12 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 					var m types.Metric
 					if test.bucketer != nil {
 						m = &fakeDistributionMetric{FakeMetric{
-							types.MetricInfo{"m", "", []field.Field{}, test.typ, target.NilType},
+							types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{}, ValueType: test.typ, TargetType: target.NilType},
 							types.MetricMetadata{}}, test.bucketer}
 
 					} else {
 						m = &FakeMetric{
-							types.MetricInfo{"m", "", []field.Field{}, test.typ, target.NilType},
+							types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{}, ValueType: test.typ, TargetType: target.NilType},
 							types.MetricMetadata{}}
 					}
 
@@ -679,11 +679,11 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 					var m types.Metric
 					if test.bucketer != nil {
 						m = &fakeDistributionMetric{FakeMetric{
-							types.MetricInfo{"m", "", []field.Field{field.String("f")}, test.typ, target.NilType},
+							types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{field.String("f")}, ValueType: test.typ, TargetType: target.NilType},
 							types.MetricMetadata{}}, test.bucketer}
 					} else {
 						m = &FakeMetric{
-							types.MetricInfo{"m", "", []field.Field{field.String("f")}, test.typ, target.NilType},
+							types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{field.String("f")}, ValueType: test.typ, TargetType: target.NilType},
 							types.MetricMetadata{}}
 					}
 
@@ -720,11 +720,11 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 					var m types.Metric
 					if test.bucketer != nil {
 						m = &fakeDistributionMetric{FakeMetric{
-							types.MetricInfo{"m", "", []field.Field{field.String("f")}, test.typ, target.NilType},
+							types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{field.String("f")}, ValueType: test.typ, TargetType: target.NilType},
 							types.MetricMetadata{}}, test.bucketer}
 					} else {
 						m = &FakeMetric{
-							types.MetricInfo{"m", "", []field.Field{field.String("f")}, test.typ, target.NilType},
+							types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{field.String("f")}, ValueType: test.typ, TargetType: target.NilType},
 							types.MetricMetadata{}}
 					}
 
@@ -764,7 +764,7 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 		t.Run("Incr", func(c *ftt.Test) {
 			s := opts.Factory()
 			m := &FakeMetric{
-				types.MetricInfo{"m", "", []field.Field{}, types.CumulativeIntType, target.NilType},
+				types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{}, ValueType: types.CumulativeIntType, TargetType: target.NilType},
 				types.MetricMetadata{}}
 
 			wg := sync.WaitGroup{}
@@ -790,7 +790,7 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 		c.Run("Gets from context", func(c *ftt.Test) {
 			s := opts.Factory()
 			m := &FakeMetric{
-				types.MetricInfo{"m", "", []field.Field{}, types.NonCumulativeIntType, target.NilType},
+				types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{}, ValueType: types.NonCumulativeIntType, TargetType: target.NilType},
 				types.MetricMetadata{}}
 			opts.RegistrationFinished(s)
 
@@ -825,10 +825,10 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 			s := opts.Factory()
 			// Two metrics with the same metric name, but different types.
 			mTask := &FakeMetric{
-				types.MetricInfo{"m", "", []field.Field{}, types.NonCumulativeIntType, target.TaskType},
+				types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{}, ValueType: types.NonCumulativeIntType, TargetType: target.TaskType},
 				types.MetricMetadata{}}
 			mDevice := &FakeMetric{
-				types.MetricInfo{"m", "", []field.Field{}, types.NonCumulativeIntType, target.DeviceType},
+				types.MetricInfo{Name: "m", Description: "", Fields: []field.Field{}, ValueType: types.NonCumulativeIntType, TargetType: target.DeviceType},
 				types.MetricMetadata{}}
 			opts.RegistrationFinished(s)
 

@@ -141,8 +141,6 @@ func (res parseResult) andExpectPath(t testing.TB, segments ...string) {
 	t.Helper()
 	assert.Loosely(t, res.err, should.BeNil, truth.LineContext())
 	expectedPath := make(path, len(segments))
-	for i, seg := range segments {
-		expectedPath[i] = seg
-	}
+	copy(expectedPath, segments)
 	assert.Loosely(t, res.p, should.Match(expectedPath), truth.LineContext())
 }

@@ -31,7 +31,7 @@ import (
 func TestMain(t *testing.T) {
 	ftt.Run("computeMutexPaths returns empty strings without environment variable set", t, func(t *ftt.Test) {
 		env := subcommands.Env{
-			"MMUTEX_LOCK_DIR": subcommands.EnvVar{"", false},
+			"MMUTEX_LOCK_DIR": subcommands.EnvVar{Value: "", Exists: false},
 		}
 		lockFilePath, drainFilePath, err := computeMutexPaths(env)
 		assert.Loosely(t, err, should.BeNil)
@@ -45,7 +45,7 @@ func TestMain(t *testing.T) {
 		assert.Loosely(t, os.Remove(tempDir), should.BeNil)
 
 		env := subcommands.Env{
-			"MMUTEX_LOCK_DIR": subcommands.EnvVar{tempDir, true},
+			"MMUTEX_LOCK_DIR": subcommands.EnvVar{Value: tempDir, Exists: true},
 		}
 		lockFilePath, drainFilePath, err := computeMutexPaths(env)
 		assert.Loosely(t, lockFilePath, should.BeZero)
@@ -59,7 +59,7 @@ func TestMain(t *testing.T) {
 		assert.Loosely(t, err, should.BeNil)
 
 		env := subcommands.Env{
-			"MMUTEX_LOCK_DIR": subcommands.EnvVar{tempDir, true},
+			"MMUTEX_LOCK_DIR": subcommands.EnvVar{Value: tempDir, Exists: true},
 		}
 		lockFilePath, drainFilePath, err := computeMutexPaths(env)
 		assert.Loosely(t, err, should.BeNil)
@@ -70,7 +70,7 @@ func TestMain(t *testing.T) {
 	ftt.Run("computeMutexPaths returns error when lock dir is a relative path", t, func(t *ftt.Test) {
 		path := filepath.Join("a", "b", "c")
 		env := subcommands.Env{
-			"MMUTEX_LOCK_DIR": subcommands.EnvVar{path, true},
+			"MMUTEX_LOCK_DIR": subcommands.EnvVar{Value: path, Exists: true},
 		}
 		lockFilePath, drainFilePath, err := computeMutexPaths(env)
 		assert.Loosely(t, err, should.ErrLike(fmt.Sprintf("Lock file directory %s must be an absolute path", path)))

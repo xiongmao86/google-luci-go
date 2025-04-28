@@ -63,7 +63,7 @@ func checkTypOk(typ reflect.Type) error {
 		// map[string]* types
 		ktyp := typ.Key()
 		kknd := ktyp.Kind()
-		if !(kknd == reflect.String || kknd == reflect.Int || ktyp.Implements(textUnmarshalTyp)) {
+		if kknd != reflect.String && kknd != reflect.Int && !ktyp.Implements(textUnmarshalTyp) {
 			return errors.New("used with map with non-string, non-int keys.")
 		}
 	} else {

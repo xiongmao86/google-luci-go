@@ -161,7 +161,7 @@ func (p *stepConverter) convertSteps(c context.Context, bbSteps *[]*pb.Step, ann
 
 	// Unlike annotation step names, buildbucket step names must be unique.
 	// Choose a name.
-	stripPrefix := strings.Replace(strings.TrimSuffix(stepPrefix, StepSep), "|", ".", -1) + "."
+	stripPrefix := strings.ReplaceAll(strings.TrimSuffix(stepPrefix, StepSep), "|", ".") + "."
 	baseName := stepPrefix + strings.TrimPrefix(ann.Name, stripPrefix)
 	bb.Name = baseName
 	for i := 2; p.steps[bb.Name] != nil; i++ {
@@ -373,9 +373,9 @@ func (p *stepConverter) convertLinks(c context.Context, ann *annotpb.Step) ([]*p
 		case l.GetUrl() != "":
 			// Arbitrary links go into the summary.
 			s := l.GetUrl() // Backslash escape all parens.
-			s = strings.Replace(s, `(`, `\(`, -1)
-			s = strings.Replace(s, `)`, `\)`, -1)
-			s = strings.Replace(s, `&`, `&amp;`, -1)
+			s = strings.ReplaceAll(s, `(`, `\(`)
+			s = strings.ReplaceAll(s, `)`, `\)`)
+			s = strings.ReplaceAll(s, `&`, `&amp;`)
 			summary = append(summary, fmt.Sprintf("* [%s](%s)", l.Label, s))
 		default:
 			logging.Warningf(c, "Got neither URL nor Logdog stream, skipping: %v", l)

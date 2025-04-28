@@ -96,8 +96,8 @@ func (t *uploadTask) CreateRequest() (*pb.CreateArtifactRequest, error) {
 	}
 
 	// parent
-	switch {
-	case tID == "":
+	switch tID {
+	case "":
 		// Invocation-level artifact
 		req.Parent = pbutil.InvocationName(invID)
 	default:

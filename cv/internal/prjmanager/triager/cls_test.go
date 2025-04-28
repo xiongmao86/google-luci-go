@@ -528,7 +528,7 @@ func TestCLsTriage(t *testing.T) {
 					assert.That(t, info.purgeReasons, should.Match([]*prjpb.PurgeReason{{
 						ClError: &changelist.CLError{
 							Kind: &changelist.CLError_InvalidDeps_{
-								InvalidDeps: info.triagedCL.deps.invalidDeps,
+								InvalidDeps: info.deps.invalidDeps,
 							},
 						},
 						ApplyTo: &prjpb.PurgeReason_Triggers{

@@ -58,7 +58,7 @@ func ShouldHaveAppStatus(actual any, expected ...any) string {
 // convey.ShouldContainSubstring.
 func ShouldHaveRPCCode(actual any, expected ...any) string {
 	aerr, ok := actual.(error)
-	if !(ok || actual == nil) {
+	if !ok && actual != nil {
 		return "actual argument must be an error."
 	}
 

@@ -297,7 +297,7 @@ func (msgpackpbGoBytesCodec) encode(msg proto.Message, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	fmt.Fprint(w, []byte(raw))
+	fmt.Fprint(w, string([]byte(raw)))
 	return nil
 }
 func (m msgpackpbGoBytesCodec) decode(msg proto.Message, r io.Reader) error {

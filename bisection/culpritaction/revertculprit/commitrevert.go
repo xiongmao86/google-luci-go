@@ -82,7 +82,7 @@ func commitRevert(ctx context.Context, gerritClient *gerrit.Client,
 	culpritModel *model.Suspect, revert *gerritpb.ChangeInfo) error {
 	// CC on-call arborists
 	ccEmails, err := rotationproxy.GetOnCallEmails(ctx,
-		culpritModel.GitilesCommit.Project)
+		culpritModel.Project)
 	if err != nil {
 		// non-critical, just log the error
 		err = errors.Annotate(err, "failed getting accounts to CC on bot-commit").Err()

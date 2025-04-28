@@ -78,11 +78,11 @@ func TestResolve(t *testing.T) {
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, res.PackagesBySubdir, should.Match(common.PinSliceBySubdir{
 				"1": common.PinSlice{
-					{"pkg1/zzz", iid1},
+					{PackageName: "pkg1/zzz", InstanceID: iid1},
 				},
 				"2": common.PinSlice{
-					{"pkg1/zzz", iid1},
-					{"pkg2", iid2},
+					{PackageName: "pkg1/zzz", InstanceID: iid1},
+					{PackageName: "pkg2", InstanceID: iid2},
 				},
 			}))
 
@@ -104,11 +104,11 @@ func TestResolve(t *testing.T) {
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, res.PackagesBySubdir, should.Match(common.PinSliceBySubdir{
 				"1": common.PinSlice{
-					{"pkg1/zzz", iid1},
+					{PackageName: "pkg1/zzz", InstanceID: iid1},
 				},
 				"2": common.PinSlice{
-					{"pkg1/zzz", iid1},
-					{"pkg2", iid2},
+					{PackageName: "pkg1/zzz", InstanceID: iid1},
+					{PackageName: "pkg2", InstanceID: iid2},
 				},
 			}))
 
@@ -189,16 +189,16 @@ func TestResolveAllPlatforms(t *testing.T) {
 		res, err := r.ResolveAllPlatforms(ctx, file)
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, res, should.HaveLength(2))
-		assert.Loosely(t, res[template.Platform{"linux", "amd64"}].PackagesBySubdir, should.Match(common.PinSliceBySubdir{
+		assert.Loosely(t, res[template.Platform{OS: "linux", Arch: "amd64"}].PackagesBySubdir, should.Match(common.PinSliceBySubdir{
 			"": common.PinSlice{
-				{"pkg1/linux-amd64", iid2},
-				{"pkg2/linux-amd64", iid4},
+				{PackageName: "pkg1/linux-amd64", InstanceID: iid2},
+				{PackageName: "pkg2/linux-amd64", InstanceID: iid4},
 			},
 		}))
-		assert.Loosely(t, res[template.Platform{"windows", "amd64"}].PackagesBySubdir, should.Match(common.PinSliceBySubdir{
+		assert.Loosely(t, res[template.Platform{OS: "windows", Arch: "amd64"}].PackagesBySubdir, should.Match(common.PinSliceBySubdir{
 			"": common.PinSlice{
-				{"pkg1/windows-amd64", iid1},
-				{"pkg2/windows-amd64", iid3},
+				{PackageName: "pkg1/windows-amd64", InstanceID: iid1},
+				{PackageName: "pkg2/windows-amd64", InstanceID: iid3},
 			},
 		}))
 	})
@@ -245,12 +245,12 @@ func newMockedClient() *mockedClient {
 }
 
 func (mc *mockedClient) mockResolve(pkg, ver, iid string) {
-	mc.resolved[pkg+"@"+ver] = common.Pin{pkg, iid}
+	mc.resolved[pkg+"@"+ver] = common.Pin{PackageName: pkg, InstanceID: iid}
 	mc.mockPin(pkg, iid)
 }
 
 func (mc *mockedClient) mockPin(pkg, iid string) {
-	mc.pins[common.Pin{pkg, iid}] = struct{}{}
+	mc.pins[common.Pin{PackageName: pkg, InstanceID: iid}] = struct{}{}
 }
 
 func (mc *mockedClient) BeginBatch(ctx context.Context) {}

@@ -257,9 +257,10 @@ func (b *Build) IterExperiments(cb func(enabled bool, exp string) bool) {
 		hadNonProd = hadNonProd || exp == bb.ExperimentNonProduction
 
 		keepGoing := true
-		if plusMinus == '+' {
+		switch plusMinus {
+		case '+':
 			keepGoing = cb(true, exp)
-		} else if plusMinus == '-' {
+		case '-':
 			keepGoing = cb(false, exp)
 		}
 		if !keepGoing {
@@ -331,30 +332,30 @@ func (b *Build) Save(withMeta bool) (datastore.PropertyMap, error) {
 	// Set legacy values used by Python.
 	switch b.Status {
 	case pb.Status_SCHEDULED:
-		b.LegacyProperties.Result = 0
+		b.Result = 0
 		b.LegacyProperties.Status = Scheduled
 	case pb.Status_STARTED:
-		b.LegacyProperties.Result = 0
+		b.Result = 0
 		b.LegacyProperties.Status = Started
 	case pb.Status_SUCCESS:
-		b.LegacyProperties.Result = Success
+		b.Result = Success
 		b.LegacyProperties.Status = Completed
 	case pb.Status_FAILURE:
-		b.LegacyProperties.FailureReason = BuildFailure
-		b.LegacyProperties.Result = Failure
+		b.FailureReason = BuildFailure
+		b.Result = Failure
 		b.LegacyProperties.Status = Completed
 	case pb.Status_INFRA_FAILURE:
 		if b.Proto.StatusDetails.GetTimeout() != nil {
-			b.LegacyProperties.CancelationReason = TimeoutCanceled
-			b.LegacyProperties.Result = Canceled
+			b.CancelationReason = TimeoutCanceled
+			b.Result = Canceled
 		} else {
-			b.LegacyProperties.FailureReason = InfraFailure
-			b.LegacyProperties.Result = Failure
+			b.FailureReason = InfraFailure
+			b.Result = Failure
 		}
 		b.LegacyProperties.Status = Completed
 	case pb.Status_CANCELED:
-		b.LegacyProperties.CancelationReason = ExplicitlyCanceled
-		b.LegacyProperties.Result = Canceled
+		b.CancelationReason = ExplicitlyCanceled
+		b.Result = Canceled
 		b.LegacyProperties.Status = Completed
 	}
 
@@ -375,11 +376,11 @@ func (b *Build) Save(withMeta bool) (datastore.PropertyMap, error) {
 	// written to the datastore. Since Python interprets these fields as JSON, and
 	// and an empty string is not a valid JSON object, convert empty strings to nil.
 	// TODO(crbug/1042991): Remove Properties default once v1 API is removed.
-	if len(b.LegacyProperties.Parameters) == 0 {
+	if len(b.Parameters) == 0 {
 		p["parameters"] = datastore.MkProperty(nil)
 	}
 	// TODO(crbug/1042991): Remove ResultDetails default once v1 API is removed.
-	if len(b.LegacyProperties.ResultDetails) == 0 {
+	if len(b.ResultDetails) == 0 {
 		p["result_details"] = datastore.MkProperty(nil)
 	}
 
@@ -427,7 +428,7 @@ func (b *Build) GetParentID() int64 {
 //
 // NeverLeased is kept unchanged.
 func (b *Build) ClearLease() {
-	b.LeaseProperties = LeaseProperties{NeverLeased: b.LeaseProperties.NeverLeased}
+	b.LeaseProperties = LeaseProperties{NeverLeased: b.NeverLeased}
 }
 
 // GenerateNextBackendSyncTime generates the build's NextBackendSyncTime if the build

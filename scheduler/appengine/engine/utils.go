@@ -309,11 +309,11 @@ func (o *opsCache) Do(c context.Context, key string, cb func() error) error {
 	}
 
 	// Check the global cache.
-	switch _, err := memcache.GetKey(c, key); {
-	case err == nil:
+	switch _, err := memcache.GetKey(c, key); err {
+	case nil:
 		o.setFlag(key)
 		return nil
-	case err == memcache.ErrCacheMiss:
+	case memcache.ErrCacheMiss:
 		break
 	default:
 		logging.WithError(err).Warningf(c, "opsCache failed to check memcache, will proceed executing op")

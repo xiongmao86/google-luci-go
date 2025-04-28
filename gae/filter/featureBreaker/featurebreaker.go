@@ -168,10 +168,10 @@ func (s *state) run(c context.Context, f func() error) error {
 		return f()
 	}
 
-	switch err := cb(c, name); {
-	case err == nil: // the callback decided not to break the feature
+	switch err := cb(c, name); err {
+	case nil: // the callback decided not to break the feature
 		return f()
-	case err == errUseDefault:
+	case errUseDefault:
 		if dflt != nil {
 			return dflt
 		}

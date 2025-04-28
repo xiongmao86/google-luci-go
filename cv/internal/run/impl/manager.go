@@ -335,7 +335,7 @@ func (tr *triageResult) triage(ctx context.Context, item eventbox.Event, eventLo
 		logging.Errorf(ctx, "CRITICAL: failed to deserialize event %q: %s", item.ID, err)
 		panic(err)
 	}
-	eventLog.WriteString(fmt.Sprintf("%T: ", e.GetEvent()))
+	fmt.Fprintf(eventLog, "%T: ", e.GetEvent())
 	// Use compact JSON to make log short.
 	eventLog.WriteString((protojson.MarshalOptions{Multiline: false}).Format(e))
 	if pa := e.GetProcessAfter().AsTime(); pa.After(clock.Now(ctx)) {
@@ -498,7 +498,7 @@ func (rp *runProcessor) processTriageResults(ctx context.Context, tr *triageResu
 	}
 	_, transitions = applyResult(res, nil, transitions)
 
-	if err := rp.enqueueNextPoke(ctx, statingState.Run.Status, tr.nextReadyEventTime); err != nil {
+	if err := rp.enqueueNextPoke(ctx, statingState.Status, tr.nextReadyEventTime); err != nil {
 		return nil, err
 	}
 	return transitions, nil

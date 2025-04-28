@@ -198,7 +198,7 @@ func executeNamespaceQuery(fq *ds.FinalizedQuery, kc ds.KeyContext, head memStor
 		len(fq.Orders()) > 1 {
 		return nil
 	}
-	if !(fq.IneqFilterProp() == "" || fq.IneqFilterProp() == "__key__") {
+	if fq.IneqFilterProp() != "" && fq.IneqFilterProp() != "__key__" {
 		return nil
 	}
 	limit, hasLimit := fq.Limit()
@@ -207,7 +207,7 @@ func executeNamespaceQuery(fq *ds.FinalizedQuery, kc ds.KeyContext, head memStor
 
 	cursErr := errors.New("cursors not supported for __namespace__ query")
 	cursFn := func() (ds.Cursor, error) { return nil, cursErr }
-	if !(start == nil && end == nil) {
+	if start != nil || end != nil {
 		return cursErr
 	}
 

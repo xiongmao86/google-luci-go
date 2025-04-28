@@ -67,14 +67,15 @@ func CronHandler(ctx context.Context, gcpProject string) error {
 
 func projectWhereClause(luciProject string) string {
 	// Special treatment for chromium/chrome project views.
-	if luciProject == "chromium" {
+	switch luciProject {
+	case "chromium":
 		// Enclose in brackets to ensure expression is evaluated to
 		// a boolean wherever it is injected. I.E. So that
 		// `WHERE something = a AND ` + projectWhereClause(luciProject) is safe.
 		return `(project = "chromium" OR STARTS_WITH(project, "chromium-m"))`
-	} else if luciProject == "chrome" {
+	case "chrome":
 		return `(project IN ("chromium", "chrome") OR STARTS_WITH(project, "chromium-m") OR STARTS_WITH(project, "chrome-m"))`
-	} else if luciProject == "fuchsia" {
+	case "fuchsia":
 		return `(project IN ("fuchsia", "turquoise"))`
 	}
 

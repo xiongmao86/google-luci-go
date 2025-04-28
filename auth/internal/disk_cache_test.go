@@ -180,7 +180,7 @@ func TestDiskTokenCache(t *testing.T) {
 
 		tok, err := cache.GetToken(&CacheKey{Key: "a"})
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, tok.Token.AccessToken, should.Equal("better-abc"))
+		assert.Loosely(t, tok.AccessToken, should.Equal("better-abc"))
 		assert.Loosely(t, cache.PutToken(&CacheKey{Key: "a"}, &Token{
 			Token: oauth2.Token{
 				AccessToken: "xyz",

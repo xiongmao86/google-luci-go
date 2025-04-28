@@ -53,7 +53,7 @@ func TestInstanceCache(t *testing.T) {
 		fs := fs.NewFileSystem(tempDir, "")
 
 		pin := func(i int) common.Pin {
-			pin := common.Pin{"pkg", fmt.Sprintf("%d", i)}
+			pin := common.Pin{PackageName: "pkg", InstanceID: fmt.Sprintf("%d", i)}
 			pin.InstanceID = strings.Repeat("a", 40-len(pin.InstanceID)) + pin.InstanceID
 			return pin
 		}
@@ -392,7 +392,7 @@ func TestInstanceCache(t *testing.T) {
 					assert.Loosely(t, lastAccess.UnixNano(), should.Equal(clock.Now(ctx).UnixNano()))
 				}
 
-				_, ok := accessTime(cache, common.Pin{"nonexistent", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"})
+				_, ok := accessTime(cache, common.Pin{PackageName: "nonexistent", InstanceID: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"})
 				assert.Loosely(t, ok, should.BeFalse)
 			}
 

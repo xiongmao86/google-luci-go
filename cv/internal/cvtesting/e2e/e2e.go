@@ -149,7 +149,7 @@ func (t *Test) SetUp(testingT testing.TB) context.Context {
 
 	// Delegate most setup to cvtesting.Test.
 	ctx := t.Test.SetUp(testingT)
-	t.Test.DisableProjectInGerritListener(ctx, ".*")
+	t.DisableProjectInGerritListener(ctx, ".*")
 
 	if (*dsFlakinessFlag) != 0 {
 		t.dsFlakiness = *dsFlakinessFlag
@@ -175,7 +175,7 @@ func (t *Test) SetUp(testingT testing.TB) context.Context {
 	testingT.Cleanup(cleanupFn)
 	qm := quota.NewManager(gFactory)
 	gerritupdater.RegisterUpdater(clUpdater, gFactory)
-	rdbFactory := rdb.NewMockRecorderClientFactory(t.Test.GoMockCtl)
+	rdbFactory := rdb.NewMockRecorderClientFactory(t.GoMockCtl)
 	_ = pmimpl.New(t.PMNotifier, t.RunNotifier, clMutator, gFactory, clUpdater)
 	_ = runimpl.New(t.RunNotifier, t.PMNotifier, tjNotifier, clMutator, clUpdater, gFactory, bbFactory, tree.NewClientFactory(t.TreeFakeSrv.Host()), t.BQFake, rdbFactory, qm, t.Env)
 	bbFacade := &bbfacade.Facade{

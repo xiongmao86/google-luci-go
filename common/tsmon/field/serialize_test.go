@@ -80,7 +80,7 @@ func TestSerialize(t *testing.T) {
 			want: []*pb.MetricsData_MetricField{
 				{
 					Name:  proto.String("foo"),
-					Value: &pb.MetricsData_MetricField_StringValue{"v"},
+					Value: &pb.MetricsData_MetricField_StringValue{StringValue: "v"},
 				},
 			},
 		},
@@ -90,7 +90,7 @@ func TestSerialize(t *testing.T) {
 			want: []*pb.MetricsData_MetricField{
 				{
 					Name:  proto.String("foo"),
-					Value: &pb.MetricsData_MetricField_Int64Value{123},
+					Value: &pb.MetricsData_MetricField_Int64Value{Int64Value: 123},
 				},
 			},
 		},
@@ -100,7 +100,7 @@ func TestSerialize(t *testing.T) {
 			want: []*pb.MetricsData_MetricField{
 				{
 					Name:  proto.String("foo"),
-					Value: &pb.MetricsData_MetricField_BoolValue{true},
+					Value: &pb.MetricsData_MetricField_BoolValue{BoolValue: true},
 				},
 			},
 		},

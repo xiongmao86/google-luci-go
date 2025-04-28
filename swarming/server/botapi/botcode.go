@@ -100,10 +100,10 @@ func (srv *BotAPIServer) BotCode(c *router.Context) {
 	// Get the bot code from the memory cache or fetch it from the datastore.
 	blob, err := srv.botCodeCache.GetOrCreate(ctx, version, func() (blob []byte, exp time.Duration, err error) {
 		var ba *cfg.BotArchiveInfo
-		switch {
-		case version == conf.VersionInfo.StableBot.Digest:
+		switch version {
+		case conf.VersionInfo.StableBot.Digest:
 			ba = &conf.VersionInfo.StableBot
-		case version == conf.VersionInfo.CanaryBot.Digest:
+		case conf.VersionInfo.CanaryBot.Digest:
 			ba = &conf.VersionInfo.CanaryBot
 		default:
 			panic("impossible, known == true")

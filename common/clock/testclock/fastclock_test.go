@@ -104,10 +104,10 @@ func TestFastClock(t *testing.T) {
 				}
 				res := <-afterC
 				// The timer must not wake up earlier than necessary.
-				assert.Loosely(t, res.Time.Sub(t0), should.BeGreaterThanOrEqual(time.Second))
+				assert.Loosely(t, res.Sub(t0), should.BeGreaterThanOrEqual(time.Second))
 				// The timer may wake a bit later than possible, especially if the
 				// process is starving of CPU, so give it 1 hour of (fake) grace time.
-				assert.Loosely(t, res.Time.Sub(t1), should.BeLessThan(time.Second+time.Hour))
+				assert.Loosely(t, res.Sub(t1), should.BeLessThan(time.Second+time.Hour))
 			})
 
 			t.Run(`Awakens quickly without being manipulated due to passage of wall clock time.`, func(t *ftt.Test) {

@@ -103,7 +103,7 @@ func (i *textArtifactRowInput) id() []byte {
 
 func (b *bqExporter) downloadArtifactContent(ctx context.Context, a *artifact, rowC chan rowInput) error {
 	ac := artifactcontent.Reader{
-		RBEInstance: b.Options.ArtifactRBEInstance,
+		RBEInstance: b.ArtifactRBEInstance,
 		Hash:        a.RBECASHash,
 		Size:        a.SizeBytes,
 	}

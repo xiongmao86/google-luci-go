@@ -373,7 +373,7 @@ func validateQueryChangepointGroupSummariesRequestLegacy(req *pb.QueryChangepoin
 	}
 	if req.BeginOfWeek != nil {
 		isSunday := req.BeginOfWeek.AsTime().Weekday() == time.Sunday
-		isMidnight := req.BeginOfWeek.AsTime().Truncate(24*time.Hour) == req.BeginOfWeek.AsTime()
+		isMidnight := req.BeginOfWeek.AsTime().Truncate(24 * time.Hour).Equal(req.BeginOfWeek.AsTime())
 		if !isSunday || !isMidnight {
 			return errors.New("begin_of_week: must be Sunday midnight")
 		}

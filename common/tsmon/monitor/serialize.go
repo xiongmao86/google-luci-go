@@ -148,15 +148,15 @@ func SerializeValue(c types.Cell, now time.Time) *pb.MetricsData {
 
 	switch c.ValueType {
 	case types.NonCumulativeIntType, types.CumulativeIntType:
-		d.Value = &pb.MetricsData_Int64Value{c.Value.(int64)}
+		d.Value = &pb.MetricsData_Int64Value{Int64Value: c.Value.(int64)}
 	case types.NonCumulativeFloatType, types.CumulativeFloatType:
-		d.Value = &pb.MetricsData_DoubleValue{c.Value.(float64)}
+		d.Value = &pb.MetricsData_DoubleValue{DoubleValue: c.Value.(float64)}
 	case types.CumulativeDistributionType, types.NonCumulativeDistributionType:
-		d.Value = &pb.MetricsData_DistributionValue{serializeDistribution(c.Value.(*distribution.Distribution))}
+		d.Value = &pb.MetricsData_DistributionValue{DistributionValue: serializeDistribution(c.Value.(*distribution.Distribution))}
 	case types.StringType:
-		d.Value = &pb.MetricsData_StringValue{c.Value.(string)}
+		d.Value = &pb.MetricsData_StringValue{StringValue: c.Value.(string)}
 	case types.BoolType:
-		d.Value = &pb.MetricsData_BoolValue{c.Value.(bool)}
+		d.Value = &pb.MetricsData_BoolValue{BoolValue: c.Value.(bool)}
 	}
 	return &d
 }
@@ -173,7 +173,7 @@ func serializeDistribution(d *distribution.Distribution) *pb.MetricsData_Distrib
 	// Copy the bucketer params.
 	if d.Bucketer().Width() == 0 {
 		ret.BucketOptions = &pb.MetricsData_Distribution_ExponentialBuckets{
-			&pb.MetricsData_Distribution_ExponentialOptions{
+			ExponentialBuckets: &pb.MetricsData_Distribution_ExponentialOptions{
 				NumFiniteBuckets: proto.Int32(int32(d.Bucketer().NumFiniteBuckets())),
 				GrowthFactor:     proto.Float64(d.Bucketer().GrowthFactor()),
 				Scale:            proto.Float64(d.Bucketer().Scale()),
@@ -181,7 +181,7 @@ func serializeDistribution(d *distribution.Distribution) *pb.MetricsData_Distrib
 		}
 	} else {
 		ret.BucketOptions = &pb.MetricsData_Distribution_LinearBuckets{
-			&pb.MetricsData_Distribution_LinearOptions{
+			LinearBuckets: &pb.MetricsData_Distribution_LinearOptions{
 				NumFiniteBuckets: proto.Int32(int32(d.Bucketer().NumFiniteBuckets())),
 				Width:            proto.Float64(d.Bucketer().Width()),
 				Offset:           proto.Float64(0.0),

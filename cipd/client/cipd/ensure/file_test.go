@@ -140,7 +140,7 @@ func TestFileClone(t *testing.T) {
 			"ResolvedVersions",
 			"OverrideInstallMode",
 			map[string]PackageSlice{"key": {{"PackageTemplate", "UnresolvedVersion", 0}}},
-			[]template.Platform{{"os", "arch"}},
+			[]template.Platform{{OS: "os", Arch: "arch"}},
 		}
 		assert.Loosely(t, f.Clone(), should.Match(f))
 	})

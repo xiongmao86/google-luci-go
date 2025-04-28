@@ -86,5 +86,5 @@ portal</a> and follow instructions there.</p>
 func sendError(w http.ResponseWriter, msg string, code int) {
 	w.Header().Set("Content-Type", "text/html")
 	w.WriteHeader(code)
-	w.Write([]byte(fmt.Sprintf(errorPage, html.EscapeString(msg))))
+	fmt.Fprintf(w, errorPage, html.EscapeString(msg))
 }

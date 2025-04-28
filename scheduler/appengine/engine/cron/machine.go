@@ -86,7 +86,7 @@ func (s *State) Equal(o *State) bool {
 //
 // A disabled cron machine is also considered suspended.
 func (s *State) IsSuspended() bool {
-	return !s.Enabled || s.LastTick.When.IsZero() || s.LastTick.When == schedule.DistantFuture
+	return !s.Enabled || s.LastTick.When.IsZero() || s.LastTick.When.Equal(schedule.DistantFuture)
 }
 
 ////////////////////////////////////////////////////////////////////////////////

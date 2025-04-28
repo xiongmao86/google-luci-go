@@ -94,7 +94,7 @@ func (p *textParser) nextEntry(c *constraints) (*logpb.LogEntry, error) {
 				// If we're closed and this is the last byte in the stream, it is a
 				// dangling "\r" and we should include it. Otherwise, leave it for the
 				// next round.
-				split = !(c.closed && int64(p.buf.Len()) == p.Len())
+				split = !c.closed || int64(p.buf.Len()) != p.Len()
 			}
 
 			if split {

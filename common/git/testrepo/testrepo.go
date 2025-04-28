@@ -125,9 +125,10 @@ func (p *patchReader) Read(buf []byte) (n int, err error) {
 		var newN int
 		newN, err = p.cur.Read(buf)
 		n += newN
-		if err == nil {
+		switch err {
+		case nil:
 			return
-		} else if err == io.EOF {
+		case io.EOF:
 			p.cur.Close()
 			p.cur = nil
 		}

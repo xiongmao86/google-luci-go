@@ -68,7 +68,7 @@ func TestAuthorizeBot(t *testing.T) {
 			store := tsmon.Store(ctx)
 			cells := store.GetAll(ctx)
 			for _, cell := range cells {
-				if cell.MetricInfo.Name == "swarming/bot_auth/success" {
+				if cell.Name == "swarming/bot_auth/success" {
 					out += fmt.Sprintf("%s:%s", cell.FieldVals[0], cell.FieldVals[1])
 				}
 			}

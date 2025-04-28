@@ -97,8 +97,8 @@ func (op *ResetTriggersOp) Do(ctx context.Context) (*eventpb.LongOpCompleted, er
 			Id:         int64(cl.ID),
 			ExternalId: string(cl.ExternalID),
 		}
-		switch err := result.err; {
-		case err == nil:
+		switch err := result.err; err {
+		case nil:
 			rt.Results[i].Detail = &eventpb.LongOpCompleted_ResetTriggers_Result_SuccessInfo{
 				SuccessInfo: &eventpb.LongOpCompleted_ResetTriggers_Result_Success{
 					ResetAt: timestamppb.New(result.resetAt),

@@ -223,7 +223,7 @@ func TakeCulpritAction(ctx context.Context, culpritModel *model.Suspect) error {
 
 	// Get the culprit's Gerrit change
 	culprit, err := gerritClient.GetChange(ctx,
-		culpritModel.GitilesCommit.Project, culpritModel.GitilesCommit.Id)
+		culpritModel.Project, culpritModel.GitilesCommit.Id)
 	if err != nil {
 		logging.Errorf(ctx, err.Error())
 		return err

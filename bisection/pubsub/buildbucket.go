@@ -148,7 +148,7 @@ func BuildbucketPubSubHandler(c context.Context, msg pubsub.Message, bbmsg *buil
 
 	// For now, we only handle chromium/ci builds
 	// TODO (nqmtuan): Move this into config
-	if !(project == "chromium" && bucket == "ci") {
+	if project != "chromium" || bucket != "ci" {
 		logging.Debugf(c, "Unsupported build for bucket (%q, %q). Exiting early...", project, bucket)
 		bbCounter.Add(c, 1, project, string(OutcomeTypeUnsupported))
 		return nil

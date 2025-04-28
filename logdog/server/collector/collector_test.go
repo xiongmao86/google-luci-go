@@ -307,7 +307,7 @@ func testCollectorImpl(t *testing.T, caching bool) {
 				StreamIndex: 2,
 				Sequence:    2,
 				Content: &logpb.LogEntry_Binary{
-					&logpb.Binary{
+					Binary: &logpb.Binary{
 						Data: []byte{0xd0, 0x6f, 0x00, 0xd5},
 					},
 				},

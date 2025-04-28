@@ -162,15 +162,15 @@ func (r *MintServiceAccountTokenRPC) MintServiceAccountToken(ctx context.Context
 
 	// Mint the token of the corresponding kind.
 	var tok *auth.Token
-	switch {
-	case validated.kind == minter.ServiceAccountTokenKind_SERVICE_ACCOUNT_TOKEN_ACCESS_TOKEN:
+	switch validated.kind {
+	case minter.ServiceAccountTokenKind_SERVICE_ACCOUNT_TOKEN_ACCESS_TOKEN:
 		tok, err = r.MintAccessToken(ctx, auth.MintAccessTokenParams{
 			ServiceAccount: validated.account,
 			Scopes:         validated.oauthScopes,
 			Delegates:      delegates,
 			MinTTL:         validated.minTTL,
 		})
-	case validated.kind == minter.ServiceAccountTokenKind_SERVICE_ACCOUNT_TOKEN_ID_TOKEN:
+	case minter.ServiceAccountTokenKind_SERVICE_ACCOUNT_TOKEN_ID_TOKEN:
 		tok, err = r.MintIDToken(ctx, auth.MintIDTokenParams{
 			ServiceAccount: validated.account,
 			Audience:       validated.idTokenAudience,

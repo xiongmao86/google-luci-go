@@ -71,7 +71,7 @@ func (*FakeConfigClient) GetProjectConfigs(ctx context.Context, path string, met
 				},
 			}
 			if project == criaDev {
-				conf.Meta.ConfigSet = criaDev
+				conf.ConfigSet = criaDev
 			}
 			configsToReturn = append(configsToReturn, conf)
 		}

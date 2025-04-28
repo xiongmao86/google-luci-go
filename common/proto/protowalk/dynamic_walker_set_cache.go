@@ -100,7 +100,7 @@ func (t tempCache) generateCacheEntry(msg protoreflect.MessageDescriptor, proces
 			ProcessAttr: processor.ShouldProcess(field),
 		}
 
-		if !value.ProcessAttr.Valid() {
+		if !value.Valid() {
 			panic(fmt.Errorf("(%T).ShouldProcess returned invalid ProcessAttr value: %d",
 				processor, value.ProcessAttr))
 		}

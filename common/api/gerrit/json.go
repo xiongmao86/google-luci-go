@@ -415,7 +415,7 @@ type mergeableInfo struct {
 
 func (mi *mergeableInfo) ToProto() (*gerritpb.MergeableInfo, error) {
 	// Convert something like 'simple-two-way-in-core' to 'SIMPLE_TWO_WAY_IN_CORE'.
-	strategyEnumName := strings.Replace(strings.ToUpper(mi.Strategy), "-", "_", -1)
+	strategyEnumName := strings.ReplaceAll(strings.ToUpper(mi.Strategy), "-", "_")
 	strategyEnumNum, found := gerritpb.MergeableStrategy_value[strategyEnumName]
 	if !found {
 		return nil, errors.Reason("no MergeableStrategy enum value for %q", strategyEnumName).Err()

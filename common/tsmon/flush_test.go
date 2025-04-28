@@ -41,13 +41,13 @@ func TestFlush(t *testing.T) {
 			c, s, m := WithFakes(c)
 			s.Cells = []types.Cell{
 				{
-					types.MetricInfo{
+					MetricInfo: types.MetricInfo{
 						Name:      "foo",
 						Fields:    []field.Field{},
 						ValueType: types.StringType,
 					},
-					types.MetricMetadata{},
-					types.CellData{
+					MetricMetadata: types.MetricMetadata{},
+					CellData: types.CellData{
 						FieldVals: []any{},
 						ResetTime: time.Unix(1234, 1000),
 						Value:     "bar",
@@ -62,13 +62,13 @@ func TestFlush(t *testing.T) {
 			assert.Loosely(t, len(m.Cells), should.Equal(1))
 			assert.Loosely(t, len(m.Cells[0]), should.Equal(1))
 			assert.Loosely(t, m.Cells[0][0], should.Match(types.Cell{
-				types.MetricInfo{
+				MetricInfo: types.MetricInfo{
 					Name:      "foo",
 					Fields:    []field.Field{},
 					ValueType: types.StringType,
 				},
-				types.MetricMetadata{},
-				types.CellData{
+				MetricMetadata: types.MetricMetadata{},
+				CellData: types.CellData{
 					FieldVals: []any{},
 					ResetTime: time.Unix(1234, 1000),
 					Value:     "bar",
@@ -84,13 +84,13 @@ func TestFlush(t *testing.T) {
 
 			for i := 0; i < 43; i++ {
 				s.Cells[i] = types.Cell{
-					types.MetricInfo{
+					MetricInfo: types.MetricInfo{
 						Name:      "foo",
 						Fields:    []field.Field{},
 						ValueType: types.StringType,
 					},
-					types.MetricMetadata{},
-					types.CellData{
+					MetricMetadata: types.MetricMetadata{},
+					CellData: types.CellData{
 						FieldVals: []any{},
 						ResetTime: time.Unix(1234, 1000),
 						Value:     "bar",
@@ -113,13 +113,13 @@ func TestFlush(t *testing.T) {
 
 			for i := 0; i < 43; i++ {
 				s.Cells[i] = types.Cell{
-					types.MetricInfo{
+					MetricInfo: types.MetricInfo{
 						Name:      "foo",
 						Fields:    []field.Field{},
 						ValueType: types.StringType,
 					},
-					types.MetricMetadata{},
-					types.CellData{
+					MetricMetadata: types.MetricMetadata{},
+					CellData: types.CellData{
 						FieldVals: []any{},
 						ResetTime: time.Unix(1234, 1000),
 						Value:     "bar",

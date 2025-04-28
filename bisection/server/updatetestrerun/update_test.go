@@ -667,7 +667,7 @@ func TestScheduleNewRerun(t *testing.T) {
 		tfa, _, rerun, nsa := setupTestAnalysisForTesting(ctx, t, 1)
 		enableBisection(ctx, t, true, tfa.Project)
 		// Commit 1 pass -> commit 0 is the culprit.
-		rerun.LUCIBuild.GitilesCommit = &bbpb.GitilesCommit{
+		rerun.GitilesCommit = &bbpb.GitilesCommit{
 			Id:      "commit1",
 			Host:    "chromium.googlesource.com",
 			Project: "chromium/src",
@@ -720,7 +720,7 @@ func TestScheduleNewRerun(t *testing.T) {
 		tfa, _, rerun, nsa := setupTestAnalysisForTesting(ctx, t, 1)
 		enableBisection(ctx, t, true, tfa.Project)
 		// Commit 1 pass -> commit 0 is the culprit.
-		rerun.LUCIBuild.GitilesCommit = &bbpb.GitilesCommit{
+		rerun.GitilesCommit = &bbpb.GitilesCommit{
 			Id:      "commit1",
 			Host:    "chromium.googlesource.com",
 			Project: "chromium/src",
@@ -750,7 +750,7 @@ func TestScheduleNewRerun(t *testing.T) {
 		tfa, _, rerun, nsa := setupTestAnalysisForTesting(ctx, t, 1)
 		enableBisection(ctx, t, true, tfa.Project)
 		// Commit 0 pass -> no culprit.
-		rerun.LUCIBuild.GitilesCommit = &bbpb.GitilesCommit{
+		rerun.GitilesCommit = &bbpb.GitilesCommit{
 			Id:      "commit0",
 			Host:    "chromium.googlesource.com",
 			Project: "chromium/src",
@@ -783,7 +783,7 @@ func TestScheduleNewRerun(t *testing.T) {
 		tfa, tfs, rerun, nsa := setupTestAnalysisForTesting(ctx, t, 1)
 		enableBisection(ctx, t, true, tfa.Project)
 		// Commit 1 pass -> commit 0 is the culprit.
-		rerun.LUCIBuild.GitilesCommit = &bbpb.GitilesCommit{
+		rerun.GitilesCommit = &bbpb.GitilesCommit{
 			Id:      "commit2",
 			Host:    "chromium.googlesource.com",
 			Project: "chromium/src",

@@ -284,7 +284,7 @@ func (c *nativeCall) unpack(min int, vars ...any) error {
 
 // cleanPath normalizes a path.
 func cleanPath(p string) string {
-	return path.Clean(strings.Replace(p, "\\", "/", -1))
+	return path.Clean(strings.ReplaceAll(p, "\\", "/"))
 }
 
 // declNative registers all __native__.<name> functions.

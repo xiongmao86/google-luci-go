@@ -87,9 +87,7 @@ func sortResultsByStartTime(results []*rdbpb.TestResultBundle) []*rdbpb.TestResu
 	// Copy the results to avoid modifying parameter slice, which
 	// the caller to IngestFromResultDB may not expect.
 	sortedResults := make([]*rdbpb.TestResultBundle, len(results))
-	for i, r := range results {
-		sortedResults[i] = r
-	}
+	copy(sortedResults, results)
 
 	sort.Slice(sortedResults, func(i, j int) bool {
 		aResult := sortedResults[i].Result

@@ -221,13 +221,13 @@ func TestSearch(t *testing.T) {
 
 		c.Run("Duplicate build", func(c *ftt.Test) {
 			client.searchBuilds = func(ctx context.Context, in *pb.SearchBuildsRequest) (*pb.SearchBuildsResponse, error) {
-				switch {
-				case in.Predicate.Status == pb.Status_SUCCESS:
+				switch in.Predicate.Status {
+				case pb.Status_SUCCESS:
 					return &pb.SearchBuildsResponse{
 						Builds: []*pb.Build{{Id: 1}, {Id: 11}, {Id: 21}},
 					}, nil
 
-				case in.Predicate.Status == pb.Status_FAILURE:
+				case pb.Status_FAILURE:
 					return &pb.SearchBuildsResponse{
 						Builds: []*pb.Build{{Id: 2}, {Id: 11}, {Id: 22}},
 					}, nil

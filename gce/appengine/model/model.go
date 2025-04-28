@@ -244,9 +244,7 @@ func (vm *VM) getServiceAccounts() []*compute.ServiceAccount {
 		}
 		if len(sa.GetScope()) > 0 {
 			accts[i].Scopes = make([]string, len(sa.Scope))
-			for j, s := range sa.Scope {
-				accts[i].Scopes[j] = s
-			}
+			copy(accts[i].Scopes, sa.Scope)
 		}
 	}
 	return accts
@@ -260,9 +258,7 @@ func (vm *VM) getTags() *compute.Tags {
 	tags := &compute.Tags{
 		Items: make([]string, len(vm.Attributes.Tag)),
 	}
-	for i, tag := range vm.Attributes.Tag {
-		tags.Items[i] = tag
-	}
+	copy(tags.Items, vm.Attributes.Tag)
 	return tags
 }
 
@@ -295,9 +291,7 @@ func (vm *VM) getScheduling() *compute.Scheduling {
 		}
 		if len(na.Values) > 0 {
 			affinities[i].Values = make([]string, len(na.Values))
-			for j, v := range na.Values {
-				affinities[i].Values[j] = v
-			}
+			copy(affinities[i].Values, na.Values)
 		}
 	}
 	scheduling.NodeAffinities = affinities

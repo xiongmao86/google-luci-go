@@ -83,7 +83,7 @@ func (g *Generator) funcMap() template.FuncMap {
 
 // escapeMD makes sure 's' gets rendered as is in markdown.
 func escapeMD(s string) string {
-	return strings.Replace(s, "*", "\\*", -1)
+	return strings.ReplaceAll(s, "*", "\\*")
 }
 
 func (g *Generator) load(module string) (*symbols.Struct, error) {
@@ -184,7 +184,7 @@ type symbol struct {
 func (s *symbol) Flavor() string {
 	switch s.Symbol.(type) {
 	case *symbols.Term:
-		switch s.Symbol.Def().(type) {
+		switch s.Def().(type) {
 		case *ast.Function:
 			return "func"
 		case *ast.Var:

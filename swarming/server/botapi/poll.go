@@ -536,13 +536,13 @@ func (srv *BotAPIServer) pollResponse(ctx context.Context, pr *pollRequest, resp
 func deriveRBEEffectiveBotID(dims []string, effectiveDimKey string) (string, error) {
 	var pool, effectiveDim string
 	for _, dim := range dims {
-		switch k, v, _ := strings.Cut(dim, ":"); {
-		case k == "pool":
+		switch k, v, _ := strings.Cut(dim, ":"); k {
+		case "pool":
 			if pool != "" {
 				return "", errors.Reason("bots using effective Bot ID feature cannot belong to multiple pools").Err()
 			}
 			pool = v
-		case k == effectiveDimKey:
+		case effectiveDimKey:
 			if effectiveDim != "" {
 				return "", errors.Reason("effective bot ID dimension %q must have only one value", effectiveDimKey).Err()
 			}

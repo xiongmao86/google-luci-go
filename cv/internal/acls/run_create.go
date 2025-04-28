@@ -240,8 +240,8 @@ func (ck runCreateChecker) canCreateDryRun(ctx context.Context) (evalResult, err
 		return no, err
 	}
 	if isCommitter {
-		switch {
-		case ck.triggerer == ck.owner:
+		switch ck.triggerer {
+		case ck.owner:
 			// A committer can trigger a dry run on their own CL
 			// without CL being submittable. We assume dependencies
 			// are trusted since they uploaded the CL.

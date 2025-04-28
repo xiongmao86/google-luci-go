@@ -808,7 +808,7 @@ func writeTextLine(w io.Writer, line string) error {
 
 func extractAnnotation(line string) string {
 	line = strings.TrimRightFunc(line, unicode.IsSpace)
-	if len(line) <= 6 || !(strings.HasPrefix(line, "@@@") && strings.HasSuffix(line, "@@@")) {
+	if len(line) <= 6 || (!strings.HasPrefix(line, "@@@") || !strings.HasSuffix(line, "@@@")) {
 		return ""
 	}
 	return strings.TrimSpace(line[3 : len(line)-3])

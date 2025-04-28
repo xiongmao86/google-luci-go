@@ -68,10 +68,10 @@ var (
 )
 
 func monitoringResult(err error) string {
-	switch {
-	case err == nil:
+	switch err {
+	case nil:
 		return "OK"
-	case err == context.DeadlineExceeded:
+	case context.DeadlineExceeded:
 		return "TIMEOUT"
 	default:
 		return "FAILURE"

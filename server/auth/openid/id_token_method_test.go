@@ -296,10 +296,10 @@ func (f *fakeIdentityProvider) start() {
 	f.ts = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case "/discovery":
-			w.Write([]byte(fmt.Sprintf(`{
+			fmt.Fprintf(w, `{
 					"issuer": "%s",
 					"jwks_uri": "%s/jwks"
-				}`, f.Issuer, f.ts.URL)))
+				}`, f.Issuer, f.ts.URL)
 		case "/jwks":
 			json.NewEncoder(w).Encode(jwks)
 		default:

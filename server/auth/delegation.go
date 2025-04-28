@@ -171,7 +171,7 @@ func MintDelegationToken(ctx context.Context, p DelegationTokenParams) (_ *Token
 		target = "*"
 	} else {
 		p.TargetHost = strings.ToLower(p.TargetHost)
-		if strings.IndexRune(p.TargetHost, '/') != -1 {
+		if strings.ContainsRune(p.TargetHost, '/') {
 			report(ErrBadTargetHost, "ERROR_BAD_HOST")
 			return nil, ErrBadTargetHost
 		}

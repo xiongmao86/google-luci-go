@@ -103,7 +103,7 @@ func HappenOnOrAfter(target time.Time) comparison.Func[time.Time] {
 func HappenOnOrBetween(lower, upper time.Time) comparison.Func[time.Time] {
 	const cmpName = "should.HappenOnOrBetween"
 
-	if !(lower.Before(upper) || lower.Equal(upper)) {
+	if !lower.Before(upper) && !lower.Equal(upper) {
 		panic(fmt.Errorf("%s: !lower.Before(upper)", cmpName))
 	}
 

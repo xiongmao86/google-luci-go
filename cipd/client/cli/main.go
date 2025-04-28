@@ -1372,7 +1372,7 @@ func (c *attachRun) Run(a subcommands.Application, args []string, env subcommand
 
 	ctx := cli.GetContext(a, c, env)
 
-	md, err := c.metadataOptions.load(ctx)
+	md, err := c.load(ctx)
 	if err != nil {
 		return c.done(nil, err)
 	}
@@ -1675,7 +1675,7 @@ func cmdResolve(params Parameters) *subcommands.Command {
 		CommandRun: func() subcommands.CommandRun {
 			c := &resolveRun{}
 			c.registerBaseFlags()
-			c.clientOptions.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
+			c.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
 			c.Flags.StringVar(&c.version, "version", "<version>", "Package version to resolve.")
 			return c
 		},
@@ -1805,7 +1805,7 @@ func cmdDescribe(params Parameters) *subcommands.Command {
 		CommandRun: func() subcommands.CommandRun {
 			c := &describeRun{}
 			c.registerBaseFlags()
-			c.clientOptions.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
+			c.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
 			c.Flags.StringVar(&c.version, "version", "<version>", "Package version to describe.")
 			return c
 		},
@@ -1916,7 +1916,7 @@ func cmdInstances(params Parameters) *subcommands.Command {
 		CommandRun: func() subcommands.CommandRun {
 			c := &instancesRun{}
 			c.registerBaseFlags()
-			c.clientOptions.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
+			c.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
 			c.Flags.IntVar(&c.limit, "limit", 20, "How many instances to return or 0 for all.")
 			return c
 		},
@@ -2113,7 +2113,7 @@ type visitPinsArgs struct {
 }
 
 func visitPins(ctx context.Context, args *visitPinsArgs) ([]pinInfo, error) {
-	client, err := args.clientOptions.makeCIPDClient(ctx)
+	client, err := args.makeCIPDClient(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -2250,7 +2250,7 @@ func (c *setMetadataRun) Run(a subcommands.Application, args []string, env subco
 
 	ctx := cli.GetContext(a, c, env)
 
-	md, err := c.metadataOptions.load(ctx)
+	md, err := c.load(ctx)
 	if err == nil && len(md) == 0 {
 		err = makeCLIError("at least one -metadata or -metadata-from-file must be provided")
 	}
@@ -2288,7 +2288,7 @@ func cmdExpandPackageName(params Parameters) *subcommands.Command {
 		CommandRun: func() subcommands.CommandRun {
 			c := &expandPackageNameRun{}
 			c.registerBaseFlags()
-			c.clientOptions.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
+			c.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
 			return c
 		},
 	}
@@ -2335,7 +2335,7 @@ func cmdListPackages(params Parameters) *subcommands.Command {
 		CommandRun: func() subcommands.CommandRun {
 			c := &listPackagesRun{}
 			c.registerBaseFlags()
-			c.clientOptions.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
+			c.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
 			c.Flags.BoolVar(&c.recursive, "r", false, "Whether to list packages in subdirectories.")
 			c.Flags.BoolVar(&c.showHidden, "h", false, "Whether also to list hidden packages.")
 			return c
@@ -2460,7 +2460,7 @@ func cmdListACL(params Parameters) *subcommands.Command {
 		CommandRun: func() subcommands.CommandRun {
 			c := &listACLRun{}
 			c.registerBaseFlags()
-			c.clientOptions.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
+			c.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
 			return c
 		},
 	}
@@ -2554,7 +2554,7 @@ func cmdEditACL(params Parameters) *subcommands.Command {
 		CommandRun: func() subcommands.CommandRun {
 			c := &editACLRun{}
 			c.registerBaseFlags()
-			c.clientOptions.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
+			c.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
 			c.Flags.Var(&c.owner, "owner", "Users (user:email) or groups (`group:name`) to grant OWNER role.")
 			c.Flags.Var(&c.writer, "writer", "Users (user:email) or groups (`group:name`) to grant WRITER role.")
 			c.Flags.Var(&c.reader, "reader", "Users (user:email) or groups (`group:name`) to grant READER role.")
@@ -2638,7 +2638,7 @@ func cmdCheckACL(params Parameters) *subcommands.Command {
 		CommandRun: func() subcommands.CommandRun {
 			c := &checkACLRun{}
 			c.registerBaseFlags()
-			c.clientOptions.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
+			c.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
 			c.Flags.BoolVar(&c.owner, "owner", false, "Check for OWNER role.")
 			c.Flags.BoolVar(&c.writer, "writer", false, "Check for WRITER role.")
 			c.Flags.BoolVar(&c.reader, "reader", false, "Check for READER role.")
@@ -2861,7 +2861,7 @@ func cmdFetch(params Parameters) *subcommands.Command {
 		CommandRun: func() subcommands.CommandRun {
 			c := &fetchRun{}
 			c.registerBaseFlags()
-			c.clientOptions.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
+			c.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
 			c.Flags.StringVar(&c.version, "version", "<version>", "Package version to fetch.")
 			c.Flags.StringVar(&c.outputPath, "out", "<path>", "Path to a file to write fetch to.")
 			return c
@@ -2958,7 +2958,7 @@ func cmdInspect() *subcommands.Command {
 		CommandRun: func() subcommands.CommandRun {
 			c := &inspectRun{}
 			c.registerBaseFlags()
-			c.hashOptions.registerFlags(&c.Flags)
+			c.registerFlags(&c.Flags)
 			return c
 		},
 	}
@@ -3075,7 +3075,7 @@ func (c *registerRun) Run(a subcommands.Application, args []string, env subcomma
 
 func registerInstanceFile(ctx context.Context, instanceFile string, knownPin *common.Pin, opts *registerOpts) (common.Pin, error) {
 	// Load metadata, in particular process -metadata-from-file, which may fail.
-	metadata, err := opts.metadataOptions.load(ctx)
+	metadata, err := opts.load(ctx)
 	if err != nil {
 		return common.Pin{}, err
 	}
@@ -3101,13 +3101,13 @@ func registerInstanceFile(ctx context.Context, instanceFile string, knownPin *co
 	}
 	inspectPin(ctx, pin)
 
-	client, err := opts.clientOptions.makeCIPDClient(ctx)
+	client, err := opts.makeCIPDClient(ctx)
 	if err != nil {
 		return common.Pin{}, err
 	}
 	defer client.Close(ctx)
 
-	err = client.RegisterInstance(ctx, pin, src, opts.uploadOptions.verificationTimeout)
+	err = client.RegisterInstance(ctx, pin, src, opts.verificationTimeout)
 	if err != nil {
 		return common.Pin{}, err
 	}
@@ -3154,7 +3154,7 @@ func cmdSelfUpdate(params Parameters) *subcommands.Command {
 			c.logConfig.Level = logging.Warning
 
 			c.registerBaseFlags()
-			c.clientOptions.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
+			c.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
 			c.Flags.StringVar(&c.version, "version", "", "Version of the client to update to (incompatible with -version-file).")
 			c.Flags.StringVar(&c.versionFile, "version-file", "",
 				"Indicates the path to read the new version from (<version-file> itself) and "+
@@ -3206,7 +3206,7 @@ func (c *selfupdateRun) Run(a subcommands.Application, args []string, env subcom
 		if err != nil {
 			return common.Pin{}, err
 		}
-		opts, err := c.clientOptions.toCIPDClientOpts(ctx)
+		opts, err := c.toCIPDClientOpts(ctx)
 		if err != nil {
 			return common.Pin{}, err
 		}
@@ -3238,7 +3238,7 @@ func cmdSelfUpdateRoll(params Parameters) *subcommands.Command {
 			c := &selfupdateRollRun{}
 
 			c.registerBaseFlags()
-			c.clientOptions.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
+			c.registerFlags(&c.Flags, params, withoutRootDir, withoutMaxThreads)
 			c.Flags.StringVar(&c.version, "version", "", "Version of the client to roll to.")
 			c.Flags.StringVar(&c.versionFile, "version-file", "<version-file>",
 				"Indicates the path to a file with the version (<version-file> itself) and "+
@@ -3265,7 +3265,7 @@ func (c *selfupdateRollRun) Run(a subcommands.Application, args []string, env su
 	}
 
 	ctx := cli.GetContext(a, c, env)
-	client, err := c.clientOptions.makeCIPDClient(ctx)
+	client, err := c.makeCIPDClient(ctx)
 	if err != nil {
 		return c.done(nil, err)
 	}
@@ -3449,7 +3449,7 @@ func cmdCheckDeployment(params Parameters) *subcommands.Command {
 		CommandRun: func() subcommands.CommandRun {
 			c := &checkDeploymentRun{}
 			c.registerBaseFlags()
-			c.clientOptions.registerFlags(&c.Flags, params, withRootDir, withoutMaxThreads)
+			c.registerFlags(&c.Flags, params, withRootDir, withoutMaxThreads)
 			return c
 		},
 	}
@@ -3507,7 +3507,7 @@ func cmdRepairDeployment(params Parameters) *subcommands.Command {
 		CommandRun: func() subcommands.CommandRun {
 			c := &repairDeploymentRun{}
 			c.registerBaseFlags()
-			c.clientOptions.registerFlags(&c.Flags, params, withRootDir, withMaxThreads)
+			c.registerFlags(&c.Flags, params, withRootDir, withMaxThreads)
 			return c
 		},
 	}

@@ -221,11 +221,12 @@ func parsePath(rel nativePath) (cs configSet, path luciPath, ok bool) {
 
 	const jsonExt = ".json"
 
-	if toks[0] == "services" {
+	switch toks[0] {
+	case "services":
 		cs = newConfigSet(toks[:2]...)
 		path = newLUCIPath(toks[2:]...)
 		ok = true
-	} else if toks[0] == "projects" {
+	case "projects":
 		ok = true
 		if len(toks) == 2 && strings.HasSuffix(toks[1], jsonExt) {
 			cs = newConfigSet(toks[0], toks[1][:len(toks[1])-len(jsonExt)])

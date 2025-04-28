@@ -79,7 +79,7 @@ func prepareTemplates(opts *server.Options, templatesPath string) *templates.Bun
 			},
 			"Title": func(s string) string {
 				caser := cases.Title(language.English)
-				return caser.String(strings.ToLower(strings.Replace(s, "_", " ", -1)))
+				return caser.String(strings.ToLower(strings.ReplaceAll(s, "_", " ")))
 			},
 			// Shortens a cl id for display purposes.
 			// Accepts string or changelist.ExternalID.

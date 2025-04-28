@@ -257,7 +257,7 @@ func replaceLinkChunks(chunks []formatChunk) []formatChunk {
 	// Replace b/ and crbug/ URLs
 	chunks = replaceAllInChunks(chunks, rBUGLINK, func(s string) template.HTML {
 		// Normalize separator.
-		u := strings.Replace(s, ":", "/", -1)
+		u := strings.ReplaceAll(s, ":", "/")
 		u = strings.Replace(u, "crbug/", "crbug.com/", 1)
 		scheme := "https://"
 		if strings.HasPrefix(u, "b/") {

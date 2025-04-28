@@ -228,7 +228,7 @@ func getLastPassedFirstFailedBuilds(c context.Context, refBuild *buildbucketpb.B
 	// too old for the analysis to be useful.
 	var buildsToSearch int32 = 100
 	var batchSize int32 = 20
-	var pageToken string = ""
+	var pageToken = ""
 
 	buildMask := &buildbucketpb.BuildMask{
 		Fields: &fieldmaskpb.FieldMask{

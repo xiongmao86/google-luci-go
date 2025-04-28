@@ -76,7 +76,7 @@ type printRun struct {
 
 func (r *printRun) RegisterDefaultFlags(p Params) {
 	r.baseCommandRun.RegisterDefaultFlags(p)
-	r.baseCommandRun.RegisterJSONFlag()
+	r.RegisterJSONFlag()
 }
 
 // RegisterIDFlag registers -id flag.

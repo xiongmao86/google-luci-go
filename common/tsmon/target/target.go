@@ -92,7 +92,8 @@ func (t *NetworkDevice) Type() types.TargetType {
 
 // NewFromFlags returns a Target configured from commandline flags.
 func NewFromFlags(fl *Flags) (types.Target, error) {
-	if fl.TargetType == TaskType {
+	switch fl.TargetType {
+	case TaskType:
 		if fl.TaskServiceName == "" {
 			return nil, errors.New(
 				"--ts-mon-task-service-name must be provided when using --ts-mon-target-type=task")
@@ -109,14 +110,14 @@ func NewFromFlags(fl *Flags) (types.Target, error) {
 			HostName:    fl.TaskHostname,
 			TaskNum:     int32(fl.TaskNumber),
 		}, nil
-	} else if fl.TargetType == DeviceType {
+	case DeviceType:
 		return &NetworkDevice{
 			Metro:     fl.DeviceRegion,
 			Role:      fl.DeviceRole,
 			Hostname:  fl.DeviceHostname,
 			Hostgroup: fl.DeviceNetwork,
 		}, nil
-	} else {
+	default:
 		return nil, fmt.Errorf("unknown --ts-mon-target-type '%s'", fl.TargetType)
 	}
 }

@@ -101,7 +101,7 @@ func (b *StatusBuilder) CreateInDB(ctx context.Context) *Status {
 	if err != nil {
 		panic(err)
 	}
-	if s.CreateTime == spanner.CommitTimestamp {
+	if s.CreateTime.Equal(spanner.CommitTimestamp) {
 		s.CreateTime = ts.UTC()
 	}
 	return s

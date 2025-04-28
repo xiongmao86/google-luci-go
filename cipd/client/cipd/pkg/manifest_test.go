@@ -54,6 +54,6 @@ func TestReadManifest(t *testing.T) {
 			PackageName:   "package/name",
 		}
 		assert.Loosely(t, WriteManifest(&m, buf), should.BeNil)
-		assert.Loosely(t, string(buf.Bytes()), should.Equal(goodManifest))
+		assert.Loosely(t, buf.String(), should.Equal(goodManifest))
 	})
 }

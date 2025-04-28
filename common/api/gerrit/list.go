@@ -304,7 +304,7 @@ func (d *listChangesDeduper) appendSorted(dest, add []*gerritpb.ChangeInfo) []*g
 	// Use slices instead of maps because typical case is 1 change overlap.
 	// In the worst case, it'll be O(len(changes)^2) == O(pageSize^2) with
 	// pageSize max of 1000.
-	for i := len(dest) - 1; i >= 0 && dest[i].GetUpdated().AsTime() == u; i-- {
+	for i := len(dest) - 1; i >= 0 && dest[i].GetUpdated().AsTime().Equal(u); i-- {
 		d.seenIds = append(d.seenIds, dest[i].GetNumber())
 	}
 	for i, c := range add {

@@ -128,8 +128,7 @@ func (r *Registry) parseInitialState(ctx context.Context, input *structpb.Struct
 		return nil
 	}
 
-	var myStruct *structpb.Struct
-	myStruct = &structpb.Struct{Fields: make(map[string]*structpb.Value, len(input.Fields))}
+	var myStruct *structpb.Struct = &structpb.Struct{Fields: make(map[string]*structpb.Value, len(input.Fields))}
 	for namespace, v := range input.Fields {
 		myStruct.Fields[namespace] = v
 	}

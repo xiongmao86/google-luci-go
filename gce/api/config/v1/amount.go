@@ -110,7 +110,7 @@ func (a *Amount) validateSchedules(c *validation.Context) {
 			// succeed when i is 0, meaning i-1 is never -1.
 			c.Errorf("start time is before change %d", schs[i-1].index)
 		}
-		sec, err := schs[i].Schedule.Length.ToSeconds()
+		sec, err := schs[i].Length.ToSeconds()
 		if err != nil {
 			c.Exit()
 			return

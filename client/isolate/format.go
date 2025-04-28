@@ -146,9 +146,9 @@ func LoadIsolateForConfig(isolateDir string, content []byte, configVariables map
 	if os.PathSeparator != '/' {
 		dependencies = make([]string, len(config.Files))
 		for i, f := range config.Files {
-			dependencies[i] = strings.Replace(f, "/", osPathSeparator, -1)
+			dependencies[i] = strings.ReplaceAll(f, "/", osPathSeparator)
 		}
-		relDir = strings.Replace(relDir, "/", osPathSeparator, -1)
+		relDir = strings.ReplaceAll(relDir, "/", osPathSeparator)
 	}
 	return dependencies, relDir, nil
 }
@@ -372,7 +372,7 @@ func (lhs *ConfigSettings) union(rhs *ConfigSettings) (*ConfigSettings, error) {
 	if err != nil {
 		return nil, err
 	}
-	rebasePath = strings.Replace(rebasePath, osPathSeparator, "/", -1)
+	rebasePath = strings.ReplaceAll(rebasePath, osPathSeparator, "/")
 
 	filesSet := map[string]bool{}
 	for _, f := range lFiles {
@@ -380,7 +380,7 @@ func (lhs *ConfigSettings) union(rhs *ConfigSettings) (*ConfigSettings, error) {
 	}
 	for _, f := range rFiles {
 		// Rebase item.
-		if !(strings.HasPrefix(f, "<(") || rebasePath == ".") {
+		if !strings.HasPrefix(f, "<(") && rebasePath != "." {
 			// paths are posix here.
 			trailingSlash := strings.HasSuffix(f, "/")
 			f = path.Join(rebasePath, f)
@@ -605,8 +605,8 @@ func convertIsolateToJSON5(content []byte) io.Reader {
 		if len(l) == 0 || l[0] == '#' {
 			continue
 		}
-		l = strings.Replace(l, "\"", "\\\"", -1)
-		l = strings.Replace(l, "'", "\"", -1)
+		l = strings.ReplaceAll(l, "\"", "\\\"")
+		l = strings.ReplaceAll(l, "'", "\"")
 		_, _ = io.WriteString(out, l+"\n")
 	}
 	return out
@@ -804,9 +804,10 @@ func (c *conditionEvaluator) eval(e ast.Expr) bool {
 	case *ast.ParenExpr:
 		return c.eval(e.X)
 	case *ast.BinaryExpr:
-		if e.Op == token.LAND {
+		switch e.Op {
+		case token.LAND:
 			return c.eval(e.X) && c.eval(e.Y)
-		} else if e.Op == token.LOR {
+		case token.LOR:
 			return c.eval(e.X) || c.eval(e.Y)
 		}
 		must(e.Op == token.EQL)

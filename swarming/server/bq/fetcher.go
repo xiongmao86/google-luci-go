@@ -151,10 +151,10 @@ func (f *Fetcher[E, R]) Fetch(ctx context.Context, start time.Time, duration tim
 		return flushErr
 	}
 
-	switch {
-	case err == nil:
+	switch err {
+	case nil:
 		return nil
-	case err == innerErr:
+	case innerErr:
 		// The callback failed (e.g. flushPending returned an error). Propagate
 		// the error as is. It comes from the `flush` callback.
 		return innerErr

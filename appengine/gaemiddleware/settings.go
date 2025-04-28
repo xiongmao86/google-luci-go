@@ -68,10 +68,10 @@ type gaeSettings struct {
 // idea to implement /_ah/warmup to warm this up.
 func fetchCachedSettings(ctx context.Context) gaeSettings {
 	s := gaeSettings{}
-	switch err := settings.Get(ctx, settingsKey, &s); {
-	case err == nil:
+	switch err := settings.Get(ctx, settingsKey, &s); err {
+	case nil:
 		return s
-	case err == settings.ErrNoSettings:
+	case settings.ErrNoSettings:
 		// Defaults.
 		return gaeSettings{LoggingLevel: logging.Debug}
 	default:

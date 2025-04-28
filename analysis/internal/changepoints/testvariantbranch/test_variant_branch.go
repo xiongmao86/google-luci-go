@@ -377,7 +377,7 @@ func toSegment(evictedSegment inputbuffer.EvictedSegment) *cpb.Segment {
 }
 
 func toTimestampOrNil(t time.Time) *timestamppb.Timestamp {
-	if t == (time.Time{}) {
+	if t.Equal((time.Time{})) {
 		return nil
 	}
 	return timestamppb.New(t)

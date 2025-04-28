@@ -106,10 +106,7 @@ func (ts *testSource) LogEntries(c context.Context, req *LogRequest) ([]*logpb.L
 	var logs []*logpb.LogEntry
 	bytes := int64(0)
 	index := req.Index
-	for {
-		if len(logs) >= maxCount {
-			break
-		}
+	for len(logs) < maxCount {
 
 		log, ok := ts.logs[index]
 		if !ok {

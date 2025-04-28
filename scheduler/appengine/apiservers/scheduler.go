@@ -234,10 +234,10 @@ func (s *SchedulerServer) EmitTriggers(ctx context.Context, in *scheduler.EmitTr
 // Returns grpc errors that can be returned as is.
 func (s *SchedulerServer) getJob(ctx context.Context, ref *scheduler.JobRef) (*engine.Job, error) {
 	jobID := ref.GetProject() + "/" + ref.GetJob()
-	switch job, err := s.Engine.GetVisibleJob(ctx, jobID); {
-	case err == nil:
+	switch job, err := s.Engine.GetVisibleJob(ctx, jobID); err {
+	case nil:
 		return job, nil
-	case err == engine.ErrNoSuchJob:
+	case engine.ErrNoSuchJob:
 		return nil, status.Errorf(codes.NotFound, "no such job or no permission to see it")
 	default:
 		return nil, status.Errorf(codes.Internal, "internal error when fetching job: %s", err)
@@ -249,14 +249,14 @@ func (s *SchedulerServer) runAction(ctx context.Context, ref *scheduler.JobRef, 
 	if err != nil {
 		return nil, err
 	}
-	switch err := action(job); {
-	case err == nil:
+	switch err := action(job); err {
+	case nil:
 		return &emptypb.Empty{}, nil
-	case err == engine.ErrNoSuchJob:
+	case engine.ErrNoSuchJob:
 		return nil, status.Errorf(codes.NotFound, "no such job or no permission to see it")
-	case err == engine.ErrNoPermission:
+	case engine.ErrNoPermission:
 		return nil, status.Errorf(codes.PermissionDenied, "no permission to execute the action")
-	case err == engine.ErrNoSuchInvocation:
+	case engine.ErrNoSuchInvocation:
 		return nil, status.Errorf(codes.NotFound, "no such invocation")
 	default:
 		return nil, status.Errorf(codes.Internal, "internal error: %s", err)

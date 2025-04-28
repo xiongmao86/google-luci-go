@@ -33,10 +33,10 @@ type oauthSettings struct {
 // FetchFrontendClientID fetches the frontend client ID from the settings store.
 func FetchFrontendClientID(ctx context.Context) (string, error) {
 	cfg := &oauthSettings{}
-	switch err := settings.Get(ctx, oauthSettingsKey, cfg); {
-	case err == nil:
+	switch err := settings.Get(ctx, oauthSettingsKey, cfg); err {
+	case nil:
 		return cfg.ClientID, nil
-	case err == settings.ErrNoSettings:
+	case settings.ErrNoSettings:
 		return "", nil
 	default:
 		return "", errors.Annotate(err, "failed to fetch OAuth settings").Tag(transient.Tag).Err()

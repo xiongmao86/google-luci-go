@@ -340,7 +340,7 @@ func (e *Invocation) trimDebugLog() {
 	trimmed := make([]byte, 0, debugLogSizeLimit)
 	trimmed = append(trimmed, lines[0]...)
 	for i := 1; i < len(lines); i++ {
-		if !(lines[i-1] == cutMsg && lines[i] == cutMsg) {
+		if lines[i-1] != cutMsg || lines[i] != cutMsg {
 			trimmed = append(trimmed, '\n')
 			trimmed = append(trimmed, lines[i]...)
 		}

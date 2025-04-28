@@ -190,9 +190,10 @@ func (w *whereClause) restrictionQuery(restriction *aip160.Restriction) (string,
 		if err != nil {
 			return "", errors.Annotate(err, "argument for field %s", column.fieldPath.String()).Err()
 		}
-		if restriction.Comparator == "=" {
+		switch restriction.Comparator {
+		case "=":
 			return fmt.Sprintf("(EXISTS (SELECT key, value FROM UNNEST(%s) WHERE key = %s AND value = %s))", column.databaseName, key, value), nil
-		} else if restriction.Comparator == "!=" {
+		case "!=":
 			return fmt.Sprintf("(EXISTS (SELECT key, value FROM UNNEST(%s) WHERE key = %s AND value <> %s))", column.databaseName, key, value), nil
 		}
 		return "", fmt.Errorf("comparator operator not implemented for fields yet")
@@ -210,25 +211,26 @@ func (w *whereClause) restrictionQuery(restriction *aip160.Restriction) (string,
 		}
 		return "", fmt.Errorf("comparator operator not implemented for arrays yet")
 	}
-	if restriction.Comparator == "=" {
+	switch restriction.Comparator {
+	case "=":
 		arg, err := w.argValue(restriction.Arg, column)
 		if err != nil {
 			return "", errors.Annotate(err, "argument for field %s", column.fieldPath.String()).Err()
 		}
 		return fmt.Sprintf("(%s = %s)", column.databaseName, arg), nil
-	} else if restriction.Comparator == "!=" {
+	case "!=":
 		arg, err := w.argValue(restriction.Arg, column)
 		if err != nil {
 			return "", errors.Annotate(err, "argument for field %s", column.fieldPath.String()).Err()
 		}
 		return fmt.Sprintf("(%s <> %s)", column.databaseName, arg), nil
-	} else if restriction.Comparator == ":" {
+	case ":":
 		arg, err := w.likeArgValue(restriction.Arg, column)
 		if err != nil {
 			return "", errors.Annotate(err, "argument for field %s", column.fieldPath.String()).Err()
 		}
 		return fmt.Sprintf("(%s LIKE %s)", column.databaseName, arg), nil
-	} else {
+	default:
 		return "", fmt.Errorf("comparator operator not implemented yet")
 	}
 }

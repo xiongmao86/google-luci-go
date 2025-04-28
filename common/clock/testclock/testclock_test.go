@@ -68,7 +68,7 @@ func TestTestClock(t *testing.T) {
 
 			clk.Set(now.Add(1 * time.Second))
 			clk.Set(now.Add(2 * time.Second))
-			assert.Loosely(t, <-afterC, should.Match(clock.TimerResult{now.Add(2 * time.Second), nil}))
+			assert.Loosely(t, <-afterC, should.Match(clock.TimerResult{Time: now.Add(2 * time.Second), Err: nil}))
 		})
 
 		t.Run(`When sleeping, awakens if canceled.`, func(t *ftt.Test) {

@@ -373,8 +373,8 @@ func (buf *Buffer[T]) NACK(ctx context.Context, err error, leased *Batch[T]) {
 	}
 
 	// TODO(iannucci): decouple retry from context (pass in 'now' instead)
-	switch toWait := leased.retry.Next(ctx, err); {
-	case toWait == retry.Stop:
+	switch toWait := leased.retry.Next(ctx, err); toWait {
+	case retry.Stop:
 		return
 	default:
 		leased.nextSend = clock.Now(ctx).Add(toWait)

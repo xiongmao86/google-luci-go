@@ -48,7 +48,7 @@ so on).
 `,
 		CommandRun: func() subcommands.CommandRun {
 			c := batchArchiveRun{}
-			c.commonServerFlags.Init(defaultAuthOpts)
+			c.Init(defaultAuthOpts)
 			c.casFlags.Init(&c.Flags)
 			c.Flags.StringVar(&c.dumpJSON, "dump-json", "", "Write CAS root digest of archived trees to this file as JSON")
 			return &c
@@ -156,7 +156,7 @@ func (c *batchArchiveRun) main(a subcommands.Application, args []string) error {
 	if err != nil {
 		return err
 	}
-	_, err = c.uploadToCAS(ctx, c.dumpJSON, c.commonServerFlags.parsedAuthOpts, &c.casFlags, al, opts...)
+	_, err = c.uploadToCAS(ctx, c.dumpJSON, c.parsedAuthOpts, &c.casFlags, al, opts...)
 	return err
 }
 

@@ -1479,16 +1479,16 @@ func TestFindDeployed(t *testing.T) {
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, out, should.Resemble(PinSliceBySubdir{
 				"": PinSlice{
-					{"test", "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"},
-					{"test/pkg", "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"},
-					{"test/pkg/123", "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"},
-					{"test/pkg/456", "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"},
+					{PackageName: "test", InstanceID: "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"},
+					{PackageName: "test/pkg", InstanceID: "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"},
+					{PackageName: "test/pkg/123", InstanceID: "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"},
+					{PackageName: "test/pkg/456", InstanceID: "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"},
 				},
 				"subdir": PinSlice{
-					{"test", "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"},
-					{"test/pkg", "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"},
-					{"test/pkg/123", "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"},
-					{"test/pkg/456", "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"},
+					{PackageName: "test", InstanceID: "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"},
+					{PackageName: "test/pkg", InstanceID: "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"},
+					{PackageName: "test/pkg/123", InstanceID: "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"},
+					{PackageName: "test/pkg/456", InstanceID: "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"},
 				},
 			}))
 		})
@@ -1901,7 +1901,7 @@ func TestUpgradeOldPkgDir(t *testing.T) {
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, pins, should.Resemble(PinSliceBySubdir{
 				"": PinSlice{
-					{"test/package", "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"},
+					{PackageName: "test/package", InstanceID: "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"},
 				},
 			}))
 
@@ -2022,7 +2022,7 @@ func TestResolveValidPackageDirs(t *testing.T) {
 			for desc, absPath := range all {
 				rel, err := filepath.Rel(tempDir, absPath)
 				assert.Loosely(t, err, should.BeNil)
-				all[desc] = strings.Replace(filepath.Clean(rel), "\\", "/", -1)
+				all[desc] = strings.ReplaceAll(filepath.Clean(rel), "\\", "/")
 			}
 			return nums, all
 		}
@@ -2299,7 +2299,7 @@ func makeTestInstance(name string, files []fs.File, manifestInstallMode pkg.Inst
 	if err != nil {
 		panic("Failed to write a manifest")
 	}
-	files = append(files, fs.NewTestFile(pkg.ManifestName, string(out.Bytes()), fs.TestFileOpts{}))
+	files = append(files, fs.NewTestFile(pkg.ManifestName, out.String(), fs.TestFileOpts{}))
 	return &testPackageInstance{
 		packageName: name,
 		instanceID:  "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC", // some "representative" SHA256 IID
@@ -2307,7 +2307,9 @@ func makeTestInstance(name string, files []fs.File, manifestInstallMode pkg.Inst
 	}
 }
 
-func (f *testPackageInstance) Pin() Pin                          { return Pin{f.packageName, f.instanceID} }
+func (f *testPackageInstance) Pin() Pin {
+	return Pin{PackageName: f.packageName, InstanceID: f.instanceID}
+}
 func (f *testPackageInstance) Files() []fs.File                  { return f.files }
 func (f *testPackageInstance) Source() pkg.Source                { panic("Not implemented") }
 func (f *testPackageInstance) Close(context.Context, bool) error { return nil }

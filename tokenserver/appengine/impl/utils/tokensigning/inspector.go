@@ -146,7 +146,7 @@ func (i *Inspector) checkLifetime(c context.Context, body proto.Message) string 
 	lifespan := i.Lifespan(body)
 	now := clock.Now(c)
 	switch {
-	case lifespan.NotAfter == lifespan.NotBefore:
+	case lifespan.NotAfter.Equal(lifespan.NotBefore):
 		return "can't extract the token lifespan"
 	case now.Before(lifespan.NotBefore):
 		return "not active yet"

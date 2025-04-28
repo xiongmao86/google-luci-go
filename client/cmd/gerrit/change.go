@@ -66,7 +66,7 @@ func newChangeRun(authOpts auth.Options, cmdOpts changeRunOptions, apiFunc apiCa
 		changeRunOptions: cmdOpts,
 		apiFunc:          apiFunc,
 	}
-	c.commonFlags.Init(authOpts)
+	c.Init(authOpts)
 	c.Flags.StringVar(&c.inputLocation, "input", "", "(required) Path to file containing json input for the request (use '-' for stdin).")
 	return &c
 }
@@ -86,8 +86,8 @@ func (c *changeRun) Parse(a subcommands.Application, args []string) error {
 	}
 
 	// Copy inputs from options to json-decodable input.
-	c.input.JSONInput = c.changeRunOptions.jsonInput
-	c.input.QueryInput = c.changeRunOptions.queryInput
+	c.input.JSONInput = c.jsonInput
+	c.input.QueryInput = c.queryInput
 
 	// Load json from file and decode.
 	input := os.Stdin

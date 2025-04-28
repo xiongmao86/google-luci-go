@@ -135,13 +135,13 @@ func (impl *Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error
 	if rs.Mode != run.NewPatchsetRun {
 		// Run quota should be debited from the creator before the run is started.
 		// When run quota isn't available, the run is left in the pending state.
-		pendingMsg := fmt.Sprintf("User %s has exhausted their run quota. This run will start once the quota balance has recovered.", rs.Run.BilledTo.Email())
+		pendingMsg := fmt.Sprintf("User %s has exhausted their run quota. This run will start once the quota balance has recovered.", rs.BilledTo.Email())
 		switch quotaOp, userLimit, err := impl.QM.DebitRunQuota(ctx, &rs.Run); {
 		case err == nil && quotaOp != nil:
-			rs.LogInfof(ctx, logEntryLabelRunQuotaBalanceMessage, "Run quota debited from %s; balance: %d", rs.Run.BilledTo.Email(), quotaOp.GetNewBalance())
+			rs.LogInfof(ctx, logEntryLabelRunQuotaBalanceMessage, "Run quota debited from %s; balance: %d", rs.BilledTo.Email(), quotaOp.GetNewBalance())
 		case errors.Is(err, quota.ErrQuotaApply) && quotaOp.GetStatus() == quotapb.OpResult_ERR_UNDERFLOW:
 			// run quota isn't currently available for the user; leave the run in pending.
-			logging.Debugf(ctx, "Run quota underflow for %s; leaving the run %s pending", rs.Run.BilledTo.Email(), rs.Run.ID)
+			logging.Debugf(ctx, "Run quota underflow for %s; leaving the run %s pending", rs.BilledTo.Email(), rs.ID)
 			return postPendingCommentOnCLs(ctx, rs, pendingMsg, userLimit, runCLs)
 		case errors.Is(err, quota.ErrQuotaApply):
 			return nil, errors.Annotate(err, "QM.DebitRunQuota: unexpected quotaOp Status %s", quotaOp.GetStatus()).Tag(transient.Tag).Err()
@@ -261,8 +261,8 @@ func postPendingCommentOnCLs(ctx context.Context, rs *state.RunState, pendingMsg
 			metrics.Public.RunQuotaRejection.Add(
 				ctx,
 				1,
-				rs.Run.ID.LUCIProject(),
-				rs.Run.ConfigGroupID.Name(),
+				rs.ID.LUCIProject(),
+				rs.ConfigGroupID.Name(),
 				gerritAccountID,
 			)
 		}

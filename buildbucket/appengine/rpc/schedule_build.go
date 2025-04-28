@@ -1857,18 +1857,20 @@ func normalizeSchedule(req *pb.ScheduleBuildRequest) {
 	}
 
 	if _, has := req.Experiments[bb.ExperimentBBCanarySoftware]; !has {
-		if req.Canary == pb.Trinary_YES {
+		switch req.Canary {
+		case pb.Trinary_YES:
 			req.Experiments[bb.ExperimentBBCanarySoftware] = true
-		} else if req.Canary == pb.Trinary_NO {
+		case pb.Trinary_NO:
 			req.Experiments[bb.ExperimentBBCanarySoftware] = false
 		}
 		req.Canary = pb.Trinary_UNSET
 	}
 
 	if _, has := req.Experiments[bb.ExperimentNonProduction]; !has {
-		if req.Experimental == pb.Trinary_YES {
+		switch req.Experimental {
+		case pb.Trinary_YES:
 			req.Experiments[bb.ExperimentNonProduction] = true
-		} else if req.Experimental == pb.Trinary_NO {
+		case pb.Trinary_NO:
 			req.Experiments[bb.ExperimentNonProduction] = false
 		}
 		req.Experimental = pb.Trinary_UNSET

@@ -54,7 +54,7 @@ func newRuleImpl(impl starlark.Callable, defaults *starlark.Dict) (*ruleImpl, er
 
 // String lets caller know this is a rule now.
 func (r *ruleImpl) String() string {
-	name := r.Callable.Name()
+	name := r.Name()
 	return fmt.Sprintf("<rule %s>", strings.TrimPrefix(name, "_"))
 }
 

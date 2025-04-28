@@ -518,7 +518,7 @@ func diffLabels(currentLabels, newLabels map[string]string) (setLabels map[strin
 	// Identify new and updated labels in newLabels.
 	for k, v := range newLabels {
 		existingValue, ok := currentLabels[k]
-		if !(ok && existingValue == v) {
+		if !ok || existingValue != v {
 			setLabels[k] = v
 		}
 	}

@@ -52,14 +52,14 @@ func TestRequestBuilder(t *testing.T) {
 		r.FromTrigger(&internal.Trigger{
 			Payload: &internal.Trigger_Noop{Noop: &api.NoopTrigger{Data: "abc"}},
 		})
-		assert.Loosely(t, r.Request.Properties, should.Match(&structpb.Struct{
+		assert.Loosely(t, r.Properties, should.Match(&structpb.Struct{
 			Fields: map[string]*structpb.Value{
 				"noop_trigger_data": {
 					Kind: &structpb.Value_StringValue{StringValue: "abc"},
 				},
 			},
 		}))
-		assert.Loosely(t, r.Request.Tags, should.BeEmpty)
+		assert.Loosely(t, r.Tags, should.BeEmpty)
 	})
 
 	ftt.Run("FromGitilesTrigger good", t, func(t *ftt.Test) {
@@ -71,7 +71,7 @@ func TestRequestBuilder(t *testing.T) {
 				Revision: "aaaaaaaa",
 			}},
 		})
-		assert.Loosely(t, r.Request.Properties, should.Match(&structpb.Struct{
+		assert.Loosely(t, r.Properties, should.Match(&structpb.Struct{
 			Fields: map[string]*structpb.Value{
 				"revision": {
 					Kind: &structpb.Value_StringValue{StringValue: "aaaaaaaa"},
@@ -84,7 +84,7 @@ func TestRequestBuilder(t *testing.T) {
 				},
 			},
 		}))
-		assert.Loosely(t, r.Request.Tags, should.Match([]string{
+		assert.Loosely(t, r.Tags, should.Match([]string{
 			"buildset:commit/gitiles/example.googlesource.com/repo/+/aaaaaaaa",
 			"gitiles_ref:refs/heads/master",
 		}))
@@ -108,7 +108,7 @@ func TestRequestBuilder(t *testing.T) {
 				},
 			}},
 		})
-		assert.Loosely(t, r.Request.Properties, should.Match(&structpb.Struct{
+		assert.Loosely(t, r.Properties, should.Match(&structpb.Struct{
 			Fields: map[string]*structpb.Value{
 				"revision": {
 					Kind: &structpb.Value_StringValue{StringValue: "aaaaaaaa"},
@@ -124,7 +124,7 @@ func TestRequestBuilder(t *testing.T) {
 				},
 			},
 		}))
-		assert.Loosely(t, r.Request.Tags, should.Match([]string{
+		assert.Loosely(t, r.Tags, should.Match([]string{
 			"buildset:commit/gitiles/example.googlesource.com/repo/+/aaaaaaaa",
 			"gitiles_ref:refs/heads/master",
 			"tag1:val1",
@@ -155,14 +155,14 @@ func TestRequestBuilder(t *testing.T) {
 				Tags:       []string{"c:d"},
 			}},
 		})
-		assert.Loosely(t, r.Request.Properties, should.Match(&structpb.Struct{
+		assert.Loosely(t, r.Properties, should.Match(&structpb.Struct{
 			Fields: map[string]*structpb.Value{
 				"a": {
 					Kind: &structpb.Value_StringValue{StringValue: "b"},
 				},
 			},
 		}))
-		assert.Loosely(t, r.Request.Tags, should.Match([]string{"c:d"}))
+		assert.Loosely(t, r.Tags, should.Match([]string{"c:d"}))
 	})
 
 	ftt.Run("From unknown", t, func(t *ftt.Test) {

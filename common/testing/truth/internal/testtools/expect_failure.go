@@ -88,7 +88,7 @@ func (e *ExpectFailure) Check(msgs ...string) {
 		}
 		e.T.Fail()
 	}
-	if e.T.Failed() {
+	if e.Failed() {
 		e.T.FailNow()
 	}
 }

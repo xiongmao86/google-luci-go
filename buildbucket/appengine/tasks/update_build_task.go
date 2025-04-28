@@ -304,7 +304,7 @@ func updateBuildTask(ctx context.Context, req buildTaskUpdate) error {
 
 	// TODO(b/288158829): remove it once the root cause for the Skia failure is found.
 	if strings.Contains(req.subscription, "skia") {
-		logging.Debugf(ctx, "BuildTaskUpdate.Task: %v", req.BuildTaskUpdate.Task)
+		logging.Debugf(ctx, "BuildTaskUpdate.Task: %v", req.Task)
 	}
 
 	entities, err := common.GetBuildEntities(ctx, buildID, model.BuildInfraKind)

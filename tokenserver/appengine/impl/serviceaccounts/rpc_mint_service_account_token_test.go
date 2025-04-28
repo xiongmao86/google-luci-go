@@ -405,7 +405,7 @@ func TestMintServiceAccountToken(t *testing.T) {
 		})
 
 		t.Run("Not in the mapping", func(t *ftt.Test) {
-			mapping, _ = loadMapping(ctx, fmt.Sprintf(`mapping {}`))
+			mapping, _ = loadMapping(ctx, `mapping {}`)
 			assert.Loosely(t, call(ctx), should.ErrLike("is not allowed to be used"))
 		})
 	})

@@ -110,7 +110,7 @@ func makeJob(c context.Context, j *engine.Job, log *engine.JobTriageLog) *schedu
 	now := clock.Now(c).UTC()
 	nextRun := ""
 	switch ts := j.CronTickTime(); {
-	case ts == schedule.DistantFuture:
+	case ts.Equal(schedule.DistantFuture):
 		nextRun = "-"
 	case !ts.IsZero():
 		nextRun = humanize.RelTime(ts, now, "ago", "from now")
@@ -148,10 +148,10 @@ func makeJob(c context.Context, j *engine.Job, log *engine.JobTriageLog) *schedu
 	}
 
 	can := func(perm realms.Permission) bool {
-		switch err := engine.CheckPermission(c, j, perm); {
-		case err == nil:
+		switch err := engine.CheckPermission(c, j, perm); err {
+		case nil:
 			return true
-		case err == engine.ErrNoPermission:
+		case engine.ErrNoPermission:
 			return false
 		default:
 			panic(fmt.Sprintf("error when checking permission %s: %s", perm, err))

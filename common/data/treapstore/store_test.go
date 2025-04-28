@@ -308,7 +308,7 @@ func TestStoreParallel(t *testing.T) {
 
 			<-writeDoneC
 
-			var check func(int) comparison.Func[int] = should.BeGreaterThan[int]
+			var check = should.BeGreaterThan[int]
 			if i == 0 {
 				// The first time around, we *could* read before anything has been
 				// written. Every other time, something from the previous round will

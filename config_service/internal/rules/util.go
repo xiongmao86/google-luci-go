@@ -43,8 +43,8 @@ func validateAccess(vctx *validation.Context, access string) {
 }
 
 func validateEmail(vctx *validation.Context, email string) {
-	switch {
-	case email == "":
+	switch email {
+	case "":
 		vctx.Errorf("email not specified")
 	default:
 		if _, err := mail.ParseAddress(email); err != nil {

@@ -736,7 +736,7 @@ func (a *Authenticator) GetAccessToken(lifetime time.Duration) (*oauth2.Token, e
 
 	// This should not be happening, but in case it does, better to return an
 	// error instead of a phony access token.
-	if tok.Token.AccessToken == internal.NoAccessToken {
+	if tok.AccessToken == internal.NoAccessToken {
 		return nil, ErrNoAccessToken
 	}
 
@@ -944,10 +944,10 @@ func (a *Authenticator) purgeCredentialsCacheLocked() error {
 		merr = errors.NewMultiError(a.baseToken.purgeToken(a.ctx))
 	}
 
-	switch total, first := merr.Summary(); {
-	case total == 0:
+	switch total, first := merr.Summary(); total {
+	case 0:
 		return nil
-	case total == 1:
+	case 1:
 		return first
 	default:
 		return merr

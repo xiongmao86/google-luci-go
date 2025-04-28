@@ -178,7 +178,7 @@ func sendRevertForReview(ctx context.Context, gerritClient *gerrit.Client,
 
 	// Get on-call arborists
 	reviewerEmails, err := rotationproxy.GetOnCallEmails(ctx,
-		culpritModel.GitilesCommit.Project)
+		culpritModel.Project)
 	if err != nil {
 		return errors.Annotate(err, "failed getting reviewers for manual review").Err()
 	}

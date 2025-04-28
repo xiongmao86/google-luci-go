@@ -450,7 +450,7 @@ func cmdInstall(params Parameters) *subcommands.Command {
 			c := &installRun{defaultServiceURL: params.ServiceURL}
 			c.registerBaseFlags()
 			c.authFlags.Register(&c.Flags, params.DefaultAuthOptions)
-			c.siteRootOptions.registerFlags(&c.Flags)
+			c.registerFlags(&c.Flags)
 			c.Flags.BoolVar(&c.force, "force", false, "Check all package files and present and reinstall them if missing.")
 			return c
 		},
@@ -526,7 +526,7 @@ func cmdInstalled(params Parameters) *subcommands.Command {
 		CommandRun: func() subcommands.CommandRun {
 			c := &installedRun{defaultServiceURL: params.ServiceURL}
 			c.registerBaseFlags()
-			c.siteRootOptions.registerFlags(&c.Flags)
+			c.registerFlags(&c.Flags)
 			return c
 		},
 	}

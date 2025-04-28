@@ -38,7 +38,7 @@ type chunkNode struct {
 }
 
 func (n *chunkNode) release() {
-	n.Chunk.Release()
+	n.Release()
 	n.Chunk = nil
 	n.next = nil
 	chunkNodePool.Put(n)

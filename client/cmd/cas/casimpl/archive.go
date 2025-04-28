@@ -72,7 +72,7 @@ type archiveRun struct {
 }
 
 func (c *archiveRun) parse(a subcommands.Application, args []string) error {
-	if err := c.commonFlags.Parse(); err != nil {
+	if err := c.Parse(); err != nil {
 		return err
 	}
 	if len(args) != 0 {

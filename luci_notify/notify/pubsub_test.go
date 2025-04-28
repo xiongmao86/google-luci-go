@@ -73,7 +73,7 @@ func dummyBuildWithEmails(builder string, status buildbucketpb.Status, creationT
 		},
 		EmailNotify: notifyEmails,
 	}
-	ret.Build.CreateTime = timestamppb.New(creationTime)
+	ret.CreateTime = timestamppb.New(creationTime)
 	return ret
 }
 
@@ -98,7 +98,7 @@ func dummyBuildWithFailingSteps(status buildbucketpb.Status, failingSteps []stri
 	}
 
 	for _, stepName := range failingSteps {
-		build.Build.Steps = append(build.Build.Steps, &buildbucketpb.Step{
+		build.Steps = append(build.Steps, &buildbucketpb.Step{
 			Name:   stepName,
 			Status: buildbucketpb.Status_FAILURE,
 		})

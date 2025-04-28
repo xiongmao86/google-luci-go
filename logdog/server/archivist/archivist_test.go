@@ -285,7 +285,7 @@ func TestHandleArchive(t *testing.T) {
 				le := logpb.LogEntry{
 					PrefixIndex: uint64(v),
 					StreamIndex: uint64(v),
-					Content: &logpb.LogEntry_Text{&logpb.Text{
+					Content: &logpb.LogEntry_Text{Text: &logpb.Text{
 						Lines: []*logpb.Text_Line{
 							{
 								Value:     []byte(fmt.Sprintf("line #%d", v)),

@@ -708,7 +708,7 @@ func newBucketAnalyzer(buckets []*sourcePositionBucket) bucketAnalyzer {
 		if b.EndSourcePosition < b.StartSourcePosition {
 			panic("end source position should be equal to or after start source position")
 		}
-		if i < len(buckets)-2 && !(buckets[i].EndSourcePosition < buckets[i+1].StartSourcePosition) {
+		if i < len(buckets)-2 && (buckets[i].EndSourcePosition >= buckets[i+1].StartSourcePosition) {
 			panic("end source position of bucket should be before start source position of next bucket")
 		}
 		// Regardless of the earliest time a source position in this bucket was observed,

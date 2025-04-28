@@ -121,9 +121,7 @@ func updateStepFromBuild(step *bbpb.Step, build *bbpb.Build) {
 		step.Status = build.Status
 	}
 	step.EndTime = build.EndTime
-	for _, log := range build.Output.GetLogs() {
-		step.Logs = append(step.Logs, log)
-	}
+	step.Logs = append(step.Logs, build.Output.GetLogs()...)
 }
 
 // updateBaseFromUserBuild updates a 'template' base build with all the

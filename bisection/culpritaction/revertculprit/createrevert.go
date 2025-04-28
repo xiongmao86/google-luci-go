@@ -38,7 +38,8 @@ func isCulpritRevertible(ctx context.Context, gerritClient *gerrit.Client,
 	culprit *gerritpb.ChangeInfo, culpritModel *model.Suspect, project string) (bool, string, error) {
 	// We only create revert if it belongs to a builder being watched
 	// by sheriffs.
-	if culpritModel.AnalysisType == bisectionpb.AnalysisType_TEST_FAILURE_ANALYSIS {
+	switch culpritModel.AnalysisType {
+	case bisectionpb.AnalysisType_TEST_FAILURE_ANALYSIS:
 		tfa, err := datastoreutil.GetTestFailureAnalysisForSuspect(ctx, culpritModel)
 		if err != nil {
 			return false, "", errors.Annotate(err, "get test failure analysis for suspect").Err()
@@ -46,7 +47,7 @@ func isCulpritRevertible(ctx context.Context, gerritClient *gerrit.Client,
 		if len(tfa.SheriffRotations) == 0 {
 			return false, "the builder that this CL broke is not watched by gardeners, therefore less important. You can consider revert this CL, fix forward or let builder owners resolve it themselves", nil
 		}
-	} else if culpritModel.AnalysisType == bisectionpb.AnalysisType_COMPILE_FAILURE_ANALYSIS {
+	case bisectionpb.AnalysisType_COMPILE_FAILURE_ANALYSIS:
 		buildID, err := datastoreutil.GetBuildIDForCompileSuspect(ctx, culpritModel)
 		if err != nil {
 			return false, "", errors.Annotate(err, "get build id for suspect").Err()

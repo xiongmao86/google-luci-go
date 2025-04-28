@@ -304,10 +304,10 @@ func fetchTags(ctx context.Context, tagEnts []*Tag, expectedTag func(idx int) *a
 	}
 
 	for i, ent := range tagEnts {
-		switch kv := common.JoinInstanceTag(expectedTag(i)); {
-		case ent.Tag == kv:
+		switch kv := common.JoinInstanceTag(expectedTag(i)); ent.Tag {
+		case kv:
 			exist = append(exist, ent)
-		case ent.Tag == "":
+		case "":
 			ent.Tag = kv // so the caller knows what tag this is
 			miss = append(miss, ent)
 		default: // ent.Tag != kv

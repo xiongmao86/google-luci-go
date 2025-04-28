@@ -64,7 +64,7 @@ func (h commitHeap) Less(i, j int) bool {
 	jTime := h[j].commits[0].Committer.Time.AsTime()
 
 	// Ensure consistent ordering based on commit hash when times are identical.
-	if iTime == jTime {
+	if iTime.Equal(jTime) {
 		return h[i].commits[0].Id > h[j].commits[0].Id
 	}
 

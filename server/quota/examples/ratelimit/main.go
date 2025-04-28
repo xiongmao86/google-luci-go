@@ -88,10 +88,10 @@ func main() {
 					Delta:      -1,
 				},
 			})
-			dur := time.Now().Sub(now)
+			dur := time.Since(now)
 			switch err {
 			case nil:
-				fmt.Fprintf(c.Writer, "OK (balance remaining: %d, %s ago, rpc time: %s)\n", resp.Results[0].NewBalance, time.Now().Sub(resp.OriginallySet.AsTime()), dur)
+				fmt.Fprintf(c.Writer, "OK (balance remaining: %d, %s ago, rpc time: %s)\n", resp.Results[0].NewBalance, time.Since(resp.OriginallySet.AsTime()), dur)
 			case quota.ErrQuotaApply:
 				c.Writer.WriteHeader(http.StatusTooManyRequests)
 				fmt.Fprintf(c.Writer, "Quota Denied (%s) (rpc time: %s)", resp, dur)

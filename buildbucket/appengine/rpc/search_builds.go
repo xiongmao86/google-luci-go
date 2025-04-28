@@ -50,7 +50,7 @@ func validateExperiment(exp string, canary pb.Trinary, includeExperimental bool)
 		return
 	}
 	plusMinus = exp[0]
-	if !(plusMinus == '+' || plusMinus == '-') {
+	if plusMinus != '+' && plusMinus != '-' {
 		err = errors.New("first character must be + or -")
 		return
 	}

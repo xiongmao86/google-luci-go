@@ -60,10 +60,10 @@ func RelRepoPath(base, target string) (string, error) {
 }
 
 func splitPath(p string) ([]string, error) {
-	switch chunks := strings.Split(path.Clean(p), "/"); {
-	case chunks[0] == "..":
+	switch chunks := strings.Split(path.Clean(p), "/"); chunks[0] {
+	case "..":
 		return nil, errors.Reason("bad repo path %q, goes outside of the repo root", p).Err()
-	case chunks[0] == ".":
+	case ".":
 		return nil, nil // empty path indicating the root of the repo
 	default:
 		return chunks, nil

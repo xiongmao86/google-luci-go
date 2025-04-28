@@ -40,7 +40,7 @@ func walkVisit(err error, fn func(error) bool, leavesOnly bool) bool {
 	}
 
 	// Call fn if we are not in leavesOnly mode.
-	if !(leavesOnly || fn(err)) {
+	if !leavesOnly && !fn(err) {
 		return false
 	}
 

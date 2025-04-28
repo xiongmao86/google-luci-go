@@ -248,11 +248,11 @@ func CulpritToPb(ctx context.Context, culprit *model.Suspect, nsa *model.TestNth
 
 	if culpritMask.MustIncludes("commit") == mask.IncludeEntirely {
 		result.Commit = &buildbucketpb.GitilesCommit{
-			Host:     culprit.GitilesCommit.Host,
-			Project:  culprit.GitilesCommit.Project,
-			Ref:      culprit.GitilesCommit.Ref,
+			Host:     culprit.Host,
+			Project:  culprit.Project,
+			Ref:      culprit.Ref,
 			Id:       culprit.GitilesCommit.Id,
-			Position: culprit.GitilesCommit.Position,
+			Position: culprit.Position,
 		}
 	}
 
@@ -385,10 +385,10 @@ func testSingleRerunToPb(ctx context.Context, rerun *model.TestSingleRerun, nsa 
 		Bbid:       rerun.ID,
 		CreateTime: timestamppb.New(rerun.CreateTime),
 		Commit: &buildbucketpb.GitilesCommit{
-			Host:    rerun.LUCIBuild.GitilesCommit.GetHost(),
-			Project: rerun.LUCIBuild.GitilesCommit.GetProject(),
-			Ref:     rerun.LUCIBuild.GitilesCommit.GetRef(),
-			Id:      rerun.LUCIBuild.GitilesCommit.GetId(),
+			Host:    rerun.GitilesCommit.GetHost(),
+			Project: rerun.GitilesCommit.GetProject(),
+			Ref:     rerun.GitilesCommit.GetRef(),
+			Id:      rerun.GitilesCommit.GetId(),
 		},
 	}
 	if rerun.HasStarted() {

@@ -62,15 +62,15 @@ func TestCheckTree(t *testing.T) {
 		meta, err := prjcfg.GetLatestMeta(ctx, lProject)
 		assert.NoErr(t, err)
 		assert.Loosely(t, meta.ConfigGroupIDs, should.HaveLength(1))
-		rs.Run.ConfigGroupID = meta.ConfigGroupIDs[0]
+		rs.ConfigGroupID = meta.ConfigGroupIDs[0]
 		clientFactory := tree.NewClientFactory(ct.TreeFakeSrv.Host())
 		t.Run("Open", func(t *ftt.Test) {
 			ct.TreeFakeSrv.ModifyState(lProject, tspb.GeneralState_OPEN)
 			open, err := rs.CheckTree(ctx, clientFactory)
 			assert.NoErr(t, err)
 			assert.That(t, open, should.BeTrue)
-			assert.That(t, rs.Run.Submission.TreeOpen, should.BeTrue)
-			assert.That(t, rs.Run.Submission.LastTreeCheckTime, should.Match(timestamppb.New(ct.Clock.Now().UTC())))
+			assert.That(t, rs.Submission.TreeOpen, should.BeTrue)
+			assert.That(t, rs.Submission.LastTreeCheckTime, should.Match(timestamppb.New(ct.Clock.Now().UTC())))
 		})
 
 		t.Run("Closed", func(t *ftt.Test) {
@@ -78,18 +78,18 @@ func TestCheckTree(t *testing.T) {
 			open, err := rs.CheckTree(ctx, clientFactory)
 			assert.NoErr(t, err)
 			assert.That(t, open, should.BeFalse)
-			assert.That(t, rs.Run.Submission.TreeOpen, should.BeFalse)
-			assert.That(t, rs.Run.Submission.LastTreeCheckTime, should.Match(timestamppb.New(ct.Clock.Now().UTC())))
+			assert.That(t, rs.Submission.TreeOpen, should.BeFalse)
+			assert.That(t, rs.Submission.LastTreeCheckTime, should.Match(timestamppb.New(ct.Clock.Now().UTC())))
 		})
 
 		t.Run("Closed but ignored", func(t *ftt.Test) {
 			ct.TreeFakeSrv.ModifyState(lProject, tspb.GeneralState_CLOSED)
-			rs.Run.Options = &run.Options{SkipTreeChecks: true}
+			rs.Options = &run.Options{SkipTreeChecks: true}
 			open, err := rs.CheckTree(ctx, clientFactory)
 			assert.NoErr(t, err)
 			assert.That(t, open, should.BeTrue)
-			assert.That(t, rs.Run.Submission.TreeOpen, should.BeTrue)
-			assert.That(t, rs.Run.Submission.LastTreeCheckTime, should.Match(timestamppb.New(ct.Clock.Now().UTC())))
+			assert.That(t, rs.Submission.TreeOpen, should.BeTrue)
+			assert.That(t, rs.Submission.LastTreeCheckTime, should.Match(timestamppb.New(ct.Clock.Now().UTC())))
 		})
 
 		t.Run("Tree not defined", func(t *ftt.Test) {
@@ -103,12 +103,12 @@ func TestCheckTree(t *testing.T) {
 			meta, err := prjcfg.GetLatestMeta(ctx, lProject)
 			assert.NoErr(t, err)
 			assert.Loosely(t, meta.ConfigGroupIDs, should.HaveLength(1))
-			rs.Run.ConfigGroupID = meta.ConfigGroupIDs[0]
+			rs.ConfigGroupID = meta.ConfigGroupIDs[0]
 			open, err := rs.CheckTree(ctx, clientFactory)
 			assert.NoErr(t, err)
 			assert.That(t, open, should.BeTrue)
-			assert.That(t, rs.Run.Submission.TreeOpen, should.BeTrue)
-			assert.That(t, rs.Run.Submission.LastTreeCheckTime, should.Match(timestamppb.New(ct.Clock.Now().UTC())))
+			assert.That(t, rs.Submission.TreeOpen, should.BeTrue)
+			assert.That(t, rs.Submission.LastTreeCheckTime, should.Match(timestamppb.New(ct.Clock.Now().UTC())))
 		})
 	})
 }

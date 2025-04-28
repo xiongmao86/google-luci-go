@@ -160,14 +160,14 @@ func syncProjectConfigs(ctx context.Context) (merr errors.MultiError) {
 			}
 		}
 
-		if ent.Meta.Revision == cfg.Meta.Revision {
-			logging.Infof(ctx, "Project config of %q is up-to-date at rev %s", projectID, cfg.Meta.Revision)
+		if ent.Meta.Revision == cfg.Revision {
+			logging.Infof(ctx, "Project config of %q is up-to-date at rev %s", projectID, cfg.Revision)
 			continue
 		}
 
-		logging.Infof(ctx, "Updating project config of %q: %s => %s", projectID, ent.Meta.Revision, cfg.Meta.Revision)
+		logging.Infof(ctx, "Updating project config of %q: %s => %s", projectID, ent.Meta.Revision, cfg.Revision)
 		if err := ent.update(&cfg, &svcconfig.ProjectConfig{}); err != nil {
-			logging.Errorf(ctx, "Skipping bad project config %q at rev %s: %s", projectID, cfg.Meta.Revision, err)
+			logging.Errorf(ctx, "Skipping bad project config %q at rev %s: %s", projectID, cfg.Revision, err)
 			merr = append(merr, errors.Annotate(err, "bad project config %q at rev %s", projectID, cfg.Meta.Revision).Err())
 		} else {
 			toPut = append(toPut, ent)
@@ -207,11 +207,11 @@ func syncServiceConfig(ctx context.Context) error {
 		return errors.Annotate(err, "failed to fetch service config from datastore").Err()
 	}
 
-	if ent.Meta.Revision == cfg.Meta.Revision {
-		logging.Infof(ctx, "Service config %q is up-to-date at rev %s", serviceConfigPath, cfg.Meta.Revision)
+	if ent.Meta.Revision == cfg.Revision {
+		logging.Infof(ctx, "Service config %q is up-to-date at rev %s", serviceConfigPath, cfg.Revision)
 		return nil
 	}
-	logging.Infof(ctx, "Updating service config %q: %s => %s", serviceConfigPath, ent.Meta.Revision, cfg.Meta.Revision)
+	logging.Infof(ctx, "Updating service config %q: %s => %s", serviceConfigPath, ent.Meta.Revision, cfg.Revision)
 	if err := ent.update(cfg, &svcconfig.Config{}); err != nil {
 		return errors.Annotate(err, "bad service config at rev %s", cfg.Meta.Revision).Err()
 	}

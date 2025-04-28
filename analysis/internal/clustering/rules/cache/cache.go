@@ -102,7 +102,7 @@ func (c *RulesCache) Ruleset(ctx context.Context, project string, minimumPredica
 }
 
 func isRulesetUpToDate(rs *Ruleset, readStart, minimumPredicatesVersion time.Time) bool {
-	if minimumPredicatesVersion == StrongRead {
+	if minimumPredicatesVersion.Equal(StrongRead) {
 		if rs.LastRefresh.After(readStart) {
 			// We deliberately use a cached ruleset for some strong
 			// reads so long as the refresh occurred after the call to

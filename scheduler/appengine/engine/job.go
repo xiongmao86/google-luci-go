@@ -336,7 +336,7 @@ func (s *triggersSet) Add(c context.Context, triggers []*internal.Trigger) error
 // Returns the original dsset listing (that can be used later with BeginPop or
 // CleanupGarbage), as well as the actual deserialized set of triggers.
 func (s *triggersSet) Triggers(c context.Context) (*dsset.Listing, []*internal.Trigger, error) {
-	l, err := s.Set.List(c)
+	l, err := s.List(c)
 	if err != nil {
 		return nil, nil, err
 	}

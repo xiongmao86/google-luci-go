@@ -149,7 +149,7 @@ func (s *X509Signer) initialize() error {
 		if pub, _ = cert.PublicKey.(*rsa.PublicKey); pub == nil {
 			return fmt.Errorf("the certificate doesn't match the private key - wrong types")
 		}
-		if key.PublicKey.E != pub.E || key.PublicKey.N.Cmp(pub.N) != 0 {
+		if key.E != pub.E || key.N.Cmp(pub.N) != 0 {
 			return fmt.Errorf("the certificate doesn't match the private key")
 		}
 		algo = x509.SHA256WithRSA

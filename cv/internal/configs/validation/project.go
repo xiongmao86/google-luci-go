@@ -760,8 +760,8 @@ func (vd *projectConfigValidator) validateUserLimit(limit *cfgpb.UserLimit, name
 	}
 
 	vd.ctx.Enter("run")
-	switch r := limit.GetRun(); {
-	case r == nil:
+	switch r := limit.GetRun(); r {
+	case nil:
 		vd.ctx.Errorf("missing; set all limits with `unlimited` if there are no limits")
 	default:
 		vd.ctx.Enter("max_active")

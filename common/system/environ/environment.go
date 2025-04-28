@@ -109,7 +109,7 @@ func (e Env) SetEntry(entry string) {
 
 	// "entry" must be a well-formed "key=value" entry. If it doesn't have an "=",
 	// we will forcibly add one to make it well-formed.
-	if strings.IndexRune(entry, '=') < 0 {
+	if !strings.ContainsRune(entry, '=') {
 		entry += "="
 	}
 	k, _ := Split(entry)

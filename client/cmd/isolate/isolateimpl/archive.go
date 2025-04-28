@@ -87,7 +87,7 @@ func (c *archiveRun) main(a subcommands.Application, args []string) error {
 	if err != nil {
 		return err
 	}
-	_, err = c.uploadToCAS(ctx, c.dumpJSON, c.commonServerFlags.parsedAuthOpts, &c.casFlags, al, &c.ArchiveOptions)
+	_, err = c.uploadToCAS(ctx, c.dumpJSON, c.parsedAuthOpts, &c.casFlags, al, &c.ArchiveOptions)
 	return err
 }
 

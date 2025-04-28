@@ -77,10 +77,7 @@ func readMulti(ctx context.Context, ids IDSet, mask ReadMask, f func(id ID, inv 
 	}
 
 	// Determine if extended properties should be included
-	includeExtendedProperties := true
-	if mask == ExcludeExtendedProperties {
-		includeExtendedProperties = false
-	}
+	includeExtendedProperties := !(mask == ExcludeExtendedProperties)
 
 	baseCols := []string{
 		"i.InvocationId",

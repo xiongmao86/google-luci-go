@@ -491,7 +491,7 @@ func TestUpdateTestRerunStatus(t *testing.T) {
 
 			// Checking the start time
 			assert.Loosely(t, datastore.Get(c, singleRerun), should.BeNil)
-			assert.Loosely(t, singleRerun.LUCIBuild.StartTime.Unix(), should.Equal(100))
+			assert.Loosely(t, singleRerun.StartTime.Unix(), should.Equal(100))
 			assert.Loosely(t, singleRerun.LUCIBuild.Status, should.Equal(bbpb.Status_STARTED))
 		})
 
@@ -517,7 +517,7 @@ func TestUpdateTestRerunStatus(t *testing.T) {
 
 				// Checking the end time and status.
 				assert.Loosely(t, datastore.Get(c, singleRerun), should.BeNil)
-				assert.Loosely(t, singleRerun.LUCIBuild.EndTime.Unix(), should.Equal(200))
+				assert.Loosely(t, singleRerun.EndTime.Unix(), should.Equal(200))
 				assert.Loosely(t, singleRerun.LUCIBuild.Status, should.Equal(bbpb.Status_SUCCESS))
 				assert.Loosely(t, singleRerun.Status, should.Equal(pb.RerunStatus_RERUN_STATUS_INFRA_FAILED))
 
@@ -544,7 +544,7 @@ func TestUpdateTestRerunStatus(t *testing.T) {
 				datastore.GetTestable(c).CatchupIndexes()
 				// Checking the end time and status.
 				assert.Loosely(t, datastore.Get(c, singleRerun), should.BeNil)
-				assert.Loosely(t, singleRerun.LUCIBuild.EndTime.Unix(), should.Equal(200))
+				assert.Loosely(t, singleRerun.EndTime.Unix(), should.Equal(200))
 				assert.Loosely(t, singleRerun.LUCIBuild.Status, should.Equal(bbpb.Status_SUCCESS))
 				assert.Loosely(t, singleRerun.Status, should.Equal(pb.RerunStatus_RERUN_STATUS_PASSED))
 			})

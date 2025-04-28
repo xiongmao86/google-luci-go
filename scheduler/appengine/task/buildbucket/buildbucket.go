@@ -620,15 +620,15 @@ func popCommitFromTags(ctl task.Controller, props *structpb.Struct, tags *[]stri
 	// reconstructed based on GitilesCommit by Buildbucket.
 	kept := (*tags)[:0]
 	for _, tag := range *tags {
-		switch k, v := strpair.Parse(tag); {
-		case k == "gitiles_ref":
+		switch k, v := strpair.Parse(tag); k {
+		case "gitiles_ref":
 			// The last one wins (per BBv1's parse_v1_tags).
 			if ref != "" {
 				ctl.DebugLog("Ignoring extra gitiles_ref %q", ref)
 			}
 			ref = normalizeRef(v)
 
-		case k == "buildset":
+		case "buildset":
 			// This first one wins (per BBv1's parse_v1_tags).
 			if commit != nil {
 				ctl.DebugLog("Ignoring extra buildset tag %q", tag)

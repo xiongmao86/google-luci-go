@@ -67,7 +67,7 @@ func (li *loggerImpl) LogCall(l logging.Level, calldepth int, format string, arg
 	// Append the fields to the format string.
 	if len(li.fields) > 0 {
 		text := formatWithFields(format, li.fields, args)
-		format = strings.Replace(text, "%", "%%", -1)
+		format = strings.ReplaceAll(text, "%", "%%")
 		args = nil
 	}
 

@@ -633,10 +633,10 @@ func (impl *repoImpl) RegisterInstance(ctx context.Context, r *api.Instance) (re
 	uploadOp, err := impl.cas.BeginUpload(ctx, &api.BeginUploadRequest{
 		Object: r.Instance,
 	})
-	switch code := status.Code(err); {
-	case code == codes.AlreadyExists:
+	switch code := status.Code(err); code {
+	case codes.AlreadyExists:
 		break // the object is already there
-	case code == codes.OK:
+	case codes.OK:
 		// The object is not in the storage and we have just started the upload. Let
 		// the client finish it.
 		return &api.RegisterInstanceResponse{

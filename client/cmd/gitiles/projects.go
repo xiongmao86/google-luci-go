@@ -41,7 +41,7 @@ Example: projects chromium.googlesource.com`,
 
 		CommandRun: func() subcommands.CommandRun {
 			c := projectsRun{}
-			c.commonFlags.Init(authOpts)
+			c.Init(authOpts)
 			c.Flags.StringVar(&c.jsonOutput, "json-output", "", "Path to write operation results to.")
 			return &c
 		},
@@ -67,7 +67,7 @@ func (c *projectsRun) Parse(a subcommands.Application, args []string) error {
 func (c *projectsRun) main(a subcommands.Application, args []string) error {
 	ctx := c.defaultFlags.MakeLoggingContext(os.Stderr)
 
-	if strings.Index(args[0], "/") != -1 {
+	if strings.Contains(args[0], "/") {
 		return fmt.Errorf("host mustn't contain any slashes %s", args[0])
 	}
 

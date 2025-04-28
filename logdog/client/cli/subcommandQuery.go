@@ -142,7 +142,7 @@ func (cmd *queryCommandRun) Run(scApp subcommands.Application, args []string, _ 
 		}
 
 		count++
-		return !(cmd.results > 0 && count >= cmd.results)
+		return cmd.results <= 0 || count < cmd.results
 	})
 	if err == nil {
 		// Propagate internal error.

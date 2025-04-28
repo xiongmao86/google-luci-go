@@ -40,7 +40,7 @@ func TestAdd(t *testing.T) {
 			ret := &metricDef{MetricInfo: types.MetricInfo{Name: name}}
 			for _, n := range fns {
 				f := field.Field{Name: n, Type: field.IntType}
-				ret.MetricInfo.Fields = append(ret.MetricInfo.Fields, f)
+				ret.Fields = append(ret.Fields, f)
 			}
 			return ret
 		}

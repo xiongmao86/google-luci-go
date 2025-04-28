@@ -79,7 +79,7 @@ func TestHelperProcess(t *testing.T) {
 	}
 
 	// check if it's a `cipd ensure` command.
-	if !(args[0][len(args[0])-4:] == "cipd" && args[1] == "ensure") {
+	if args[0][len(args[0])-4:] != "cipd" || args[1] != "ensure" {
 		fmt.Fprintf(os.Stderr, "Not a cipd ensure command: %s\n", args)
 		os.Exit(1)
 	}

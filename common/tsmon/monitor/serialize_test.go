@@ -116,14 +116,14 @@ func TestSerializeCell(t *testing.T) {
 
 	ftt.Run("Int", t, func(t *ftt.Test) {
 		ret := SerializeCells([]types.Cell{{
-			types.MetricInfo{
+			MetricInfo: types.MetricInfo{
 				Name:        "foo",
 				Description: "bar",
 				Fields:      []field.Field{},
 				ValueType:   types.NonCumulativeIntType,
 			},
-			types.MetricMetadata{Units: types.Seconds},
-			types.CellData{
+			MetricMetadata: types.MetricMetadata{Units: types.Seconds},
+			CellData: types.CellData{
 				FieldVals: []any{},
 				Target:    &target.Task{},
 				ResetTime: reset,
@@ -139,7 +139,7 @@ func TestSerializeCell(t *testing.T) {
 				ValueType:       pb.ValueType_INT64.Enum(),
 				Description:     proto.String("bar"),
 				Data: []*pb.MetricsData{{
-					Value:          &pb.MetricsData_Int64Value{42},
+					Value:          &pb.MetricsData_Int64Value{Int64Value: 42},
 					Field:          []*pb.MetricsData_MetricField{},
 					StartTimestamp: nowTS,
 					EndTimestamp:   nowTS,
@@ -154,15 +154,15 @@ func TestSerializeCell(t *testing.T) {
 
 	ftt.Run("Counter", t, func(t *ftt.Test) {
 		ret := SerializeCells([]types.Cell{{
-			types.MetricInfo{
+			MetricInfo: types.MetricInfo{
 				// Metric name with "/" prefix will be used as it is.
 				Name:        "/foo",
 				Description: "bar",
 				Fields:      []field.Field{},
 				ValueType:   types.CumulativeIntType,
 			},
-			types.MetricMetadata{Units: types.Bytes},
-			types.CellData{
+			MetricMetadata: types.MetricMetadata{Units: types.Bytes},
+			CellData: types.CellData{
 				FieldVals: []any{},
 				Target:    &target.Task{},
 				ResetTime: reset,
@@ -178,7 +178,7 @@ func TestSerializeCell(t *testing.T) {
 				ValueType:       pb.ValueType_INT64.Enum(),
 				Description:     proto.String("bar"),
 				Data: []*pb.MetricsData{{
-					Value:          &pb.MetricsData_Int64Value{42},
+					Value:          &pb.MetricsData_Int64Value{Int64Value: 42},
 					Field:          []*pb.MetricsData_MetricField{},
 					StartTimestamp: resetTS,
 					EndTimestamp:   nowTS,
@@ -193,14 +193,14 @@ func TestSerializeCell(t *testing.T) {
 
 	ftt.Run("Float", t, func(t *ftt.Test) {
 		ret := SerializeCells([]types.Cell{{
-			types.MetricInfo{
+			MetricInfo: types.MetricInfo{
 				Name:        "foo",
 				Description: "bar",
 				Fields:      []field.Field{},
 				ValueType:   types.NonCumulativeFloatType,
 			},
-			types.MetricMetadata{},
-			types.CellData{
+			MetricMetadata: types.MetricMetadata{},
+			CellData: types.CellData{
 				FieldVals: []any{},
 				Target:    &target.Task{},
 				ResetTime: reset,
@@ -216,7 +216,7 @@ func TestSerializeCell(t *testing.T) {
 				ValueType:       pb.ValueType_DOUBLE.Enum(),
 				Description:     proto.String("bar"),
 				Data: []*pb.MetricsData{{
-					Value:          &pb.MetricsData_DoubleValue{42},
+					Value:          &pb.MetricsData_DoubleValue{DoubleValue: 42},
 					Field:          []*pb.MetricsData_MetricField{},
 					StartTimestamp: nowTS,
 					EndTimestamp:   nowTS,
@@ -227,14 +227,14 @@ func TestSerializeCell(t *testing.T) {
 
 	ftt.Run("FloatCounter", t, func(t *ftt.Test) {
 		ret := SerializeCells([]types.Cell{{
-			types.MetricInfo{
+			MetricInfo: types.MetricInfo{
 				Name:        "foo",
 				Description: "bar",
 				Fields:      []field.Field{},
 				ValueType:   types.CumulativeFloatType,
 			},
-			types.MetricMetadata{},
-			types.CellData{
+			MetricMetadata: types.MetricMetadata{},
+			CellData: types.CellData{
 				FieldVals: []any{},
 				Target:    &target.Task{},
 				ResetTime: reset,
@@ -250,7 +250,7 @@ func TestSerializeCell(t *testing.T) {
 				ValueType:       pb.ValueType_DOUBLE.Enum(),
 				Description:     proto.String("bar"),
 				Data: []*pb.MetricsData{{
-					Value:          &pb.MetricsData_DoubleValue{42},
+					Value:          &pb.MetricsData_DoubleValue{DoubleValue: 42},
 					Field:          []*pb.MetricsData_MetricField{},
 					StartTimestamp: resetTS,
 					EndTimestamp:   nowTS,
@@ -261,14 +261,14 @@ func TestSerializeCell(t *testing.T) {
 
 	ftt.Run("String", t, func(t *ftt.Test) {
 		ret := SerializeCells([]types.Cell{{
-			types.MetricInfo{
+			MetricInfo: types.MetricInfo{
 				Name:        "foo",
 				Description: "bar",
 				Fields:      []field.Field{},
 				ValueType:   types.StringType,
 			},
-			types.MetricMetadata{},
-			types.CellData{
+			MetricMetadata: types.MetricMetadata{},
+			CellData: types.CellData{
 				FieldVals: []any{},
 				Target:    &target.Task{},
 				ResetTime: reset,
@@ -284,7 +284,7 @@ func TestSerializeCell(t *testing.T) {
 				ValueType:       pb.ValueType_STRING.Enum(),
 				Description:     proto.String("bar"),
 				Data: []*pb.MetricsData{{
-					Value:          &pb.MetricsData_StringValue{"hello"},
+					Value:          &pb.MetricsData_StringValue{StringValue: "hello"},
 					Field:          []*pb.MetricsData_MetricField{},
 					StartTimestamp: nowTS,
 					EndTimestamp:   nowTS,
@@ -295,14 +295,14 @@ func TestSerializeCell(t *testing.T) {
 
 	ftt.Run("Boolean", t, func(t *ftt.Test) {
 		ret := SerializeCells([]types.Cell{{
-			types.MetricInfo{
+			MetricInfo: types.MetricInfo{
 				Name:        "foo",
 				Description: "bar",
 				Fields:      []field.Field{},
 				ValueType:   types.BoolType,
 			},
-			types.MetricMetadata{},
-			types.CellData{
+			MetricMetadata: types.MetricMetadata{},
+			CellData: types.CellData{
 				FieldVals: []any{},
 				Target:    &target.Task{},
 				ResetTime: reset,
@@ -318,7 +318,7 @@ func TestSerializeCell(t *testing.T) {
 				ValueType:       pb.ValueType_BOOL.Enum(),
 				Description:     proto.String("bar"),
 				Data: []*pb.MetricsData{{
-					Value:          &pb.MetricsData_BoolValue{true},
+					Value:          &pb.MetricsData_BoolValue{BoolValue: true},
 					Field:          []*pb.MetricsData_MetricField{},
 					StartTimestamp: nowTS,
 					EndTimestamp:   nowTS,
@@ -334,14 +334,14 @@ func TestSerializeCell(t *testing.T) {
 		}
 
 		ret := SerializeCells([]types.Cell{{
-			types.MetricInfo{
+			MetricInfo: types.MetricInfo{
 				Name:        "foo",
 				Description: "bar",
 				Fields:      []field.Field{},
 				ValueType:   types.NonCumulativeIntType,
 			},
-			types.MetricMetadata{},
-			types.CellData{
+			MetricMetadata: types.MetricMetadata{},
+			CellData: types.CellData{
 				FieldVals: []any{},
 				Target:    &taskTarget,
 				ResetTime: reset,
@@ -367,7 +367,7 @@ func TestSerializeCell(t *testing.T) {
 				ValueType:       pb.ValueType_INT64.Enum(),
 				Description:     proto.String("bar"),
 				Data: []*pb.MetricsData{{
-					Value:          &pb.MetricsData_Int64Value{42},
+					Value:          &pb.MetricsData_Int64Value{Int64Value: 42},
 					Field:          []*pb.MetricsData_MetricField{},
 					StartTimestamp: nowTS,
 					EndTimestamp:   nowTS,

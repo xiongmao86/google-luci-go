@@ -117,7 +117,7 @@ func (m *Meta) detectTouchedFlags() {
 	fields := m.fieldsMap()
 
 	m.fs.Visit(func(f *flag.Flag) {
-		if ptr := fields[strings.Replace(f.Name, "-", "_", -1)]; ptr != nil {
+		if ptr := fields[strings.ReplaceAll(f.Name, "-", "_")]; ptr != nil {
 			m.touch(ptr)
 		}
 	})

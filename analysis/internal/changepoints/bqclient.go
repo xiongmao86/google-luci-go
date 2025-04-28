@@ -263,7 +263,7 @@ func (c *Client) ReadChangepointsRealtime(ctx context.Context, week time.Time) (
 // Therefore, t MUST be a timestamp at Sunday midnight (00:00 AM) UTC for this to return True.
 func isBeginOfWeek(t time.Time) bool {
 	isSunday := t.Weekday() == time.Sunday
-	isMidnight := t.Truncate(24*time.Hour) == t
+	isMidnight := t.Truncate(24 * time.Hour).Equal(t)
 	return isSunday && isMidnight
 }
 

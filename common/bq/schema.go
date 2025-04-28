@@ -293,8 +293,8 @@ func SchemaDiff(before, after bigquery.Schema) string {
 func AddMissingFields(dest *bigquery.Schema, src bigquery.Schema) {
 	destFields := indexFields(*dest)
 	for _, sf := range src {
-		switch df := destFields[sf.Name]; {
-		case df == nil:
+		switch df := destFields[sf.Name]; df {
+		case nil:
 			*dest = append(*dest, sf)
 		default:
 			AddMissingFields(&df.Schema, sf.Schema)

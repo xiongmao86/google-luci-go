@@ -74,12 +74,12 @@ func TestFullFlow(t *testing.T) {
 			switch r.URL.Path {
 
 			case "/discovery":
-				w.Write([]byte(fmt.Sprintf(`{
+				fmt.Fprintf(w, `{
 					"issuer": "https://issuer.example.com",
 					"authorization_endpoint": "%s/authorization",
 					"token_endpoint": "%s/token",
 					"jwks_uri": "%s/jwks"
-				}`, ts.URL, ts.URL, ts.URL)))
+				}`, ts.URL, ts.URL, ts.URL)
 
 			case "/jwks":
 				json.NewEncoder(w).Encode(jwks)
@@ -93,7 +93,7 @@ func TestFullFlow(t *testing.T) {
 					"code":          {"omg_auth_code"},
 					"grant_type":    {"authorization_code"},
 				}))
-				w.Write([]byte(fmt.Sprintf(`{"id_token": "%s"}`, idToken)))
+				fmt.Fprintf(w, `{"id_token": "%s"}`, idToken)
 
 			default:
 				http.Error(w, "Not found", http.StatusNotFound)

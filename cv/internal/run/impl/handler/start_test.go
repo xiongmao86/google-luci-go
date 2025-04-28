@@ -227,7 +227,7 @@ func TestStart(t *testing.T) {
 			assert.Loosely(t, len(ops), should.Equal(1))
 			assert.Loosely(t, ops, should.ContainKey("1-1"))
 			assert.That(t, ops["1-1"].GetPostGerritMessage(), should.Match(&run.OngoingLongOps_Op_PostGerritMessage{
-				Message: fmt.Sprintf("User %s has exhausted their run quota. This run will start once the quota balance has recovered.\n\nfoo bar.", rs.Run.BilledTo.Email()),
+				Message: fmt.Sprintf("User %s has exhausted their run quota. This run will start once the quota balance has recovered.\n\nfoo bar.", rs.BilledTo.Email()),
 			}))
 			assert.Loosely(t, ct.TSMonSentValue(
 				ctx,
@@ -243,7 +243,7 @@ func TestStart(t *testing.T) {
 				ops := res.State.OngoingLongOps.GetOps()
 				assert.Loosely(t, ops, should.ContainKey("1-1"))
 				assert.That(t, ops["1-1"].GetPostGerritMessage(), should.Match(&run.OngoingLongOps_Op_PostGerritMessage{
-					Message: fmt.Sprintf("User %s has exhausted their run quota. This run will start once the quota balance has recovered.\n\nfoo bar.", rs.Run.BilledTo.Email()),
+					Message: fmt.Sprintf("User %s has exhausted their run quota. This run will start once the quota balance has recovered.\n\nfoo bar.", rs.BilledTo.Email()),
 				}))
 			})
 		})
@@ -578,7 +578,7 @@ func TestOnCompletedPostStartMessage(t *testing.T) {
 			// NOTE: This should be rare. And since posting the starting message isn't
 			// a critical operation, it's OK to ignore its failures if the Run is
 			// already submitting the CL.
-			rs.Run.Status = run.Status_SUBMITTING
+			rs.Status = run.Status_SUBMITTING
 			result.Status = eventpb.LongOpCompleted_FAILED
 			res, err := h.OnLongOpCompleted(ctx, rs, result)
 			assert.NoErr(t, err)

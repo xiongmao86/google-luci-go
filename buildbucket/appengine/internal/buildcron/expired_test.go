@@ -170,7 +170,7 @@ func TestTimeoutExpiredBuilds(t *testing.T) {
 			}
 			b1, bs1 := newBuildAndStatus(ctx, pb.Status_SCHEDULED, now.Add(-model.BuildMaxCompletionTime-time.Minute))
 			inf1 := newInfraFromBuild(ctx, b1)
-			b1.LegacyProperties.LeaseProperties.IsLeased = true
+			b1.IsLeased = true
 			b1.CustomMetrics = cms
 			b2, bs2 := newBuildAndStatus(ctx, pb.Status_STARTED, now.Add(-model.BuildMaxCompletionTime-time.Minute))
 			inf2 := newInfraFromBuild(ctx, b2)
@@ -203,7 +203,7 @@ func TestTimeoutExpiredBuilds(t *testing.T) {
 			bs := &model.BuildStatus{Build: datastore.KeyForObj(ctx, b)}
 			assert.Loosely(t, datastore.Get(ctx, b, bs), should.BeNil)
 			assert.Loosely(t, b.Proto.Status, should.Equal(pb.Status_INFRA_FAILURE))
-			assert.Loosely(t, b.LegacyProperties.LeaseProperties.IsLeased, should.BeFalse)
+			assert.Loosely(t, b.IsLeased, should.BeFalse)
 			assert.Loosely(t, b.Proto.StatusDetails.GetTimeout(), should.NotBeNil)
 			assert.Loosely(t, bs.Status, should.Equal(pb.Status_INFRA_FAILURE))
 

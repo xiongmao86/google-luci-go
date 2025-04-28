@@ -41,7 +41,7 @@ refspath should start with "refs" and should not include glob '*'.
 Typically, "refs/heads" should be used.`,
 		CommandRun: func() subcommands.CommandRun {
 			c := refsRun{}
-			c.commonFlags.Init(authOpts)
+			c.Init(authOpts)
 			c.Flags.StringVar(&c.jsonOutput, "json-output", "", "Path to write operation results to.")
 			return &c
 		},

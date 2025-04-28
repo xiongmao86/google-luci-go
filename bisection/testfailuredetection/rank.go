@@ -59,7 +59,7 @@ func (s sortableTestFailureBundles) Less(i int, j int) bool {
 	// We sort test bundle by recency descendingly first (truncated to day), and by redundancy score ascendingly.
 	di := s[i].Primary().StartHour.Truncate(time.Hour * 24)
 	dj := s[j].Primary().StartHour.Truncate(time.Hour * 24)
-	return di.After(dj) || (di == dj && s[i].Primary().RedundancyScore < s[j].Primary().RedundancyScore)
+	return di.After(dj) || (di.Equal(dj) && s[i].Primary().RedundancyScore < s[j].Primary().RedundancyScore)
 }
 
 // Swap swaps the elements with indexes i and j.

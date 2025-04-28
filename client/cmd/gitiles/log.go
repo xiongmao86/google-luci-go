@@ -43,7 +43,7 @@ func cmdLog(authOpts auth.Options) *subcommands.Command {
 This should be equivalent of a "git log <committish>" call in that repository.`,
 		CommandRun: func() subcommands.CommandRun {
 			c := logRun{}
-			c.commonFlags.Init(authOpts)
+			c.Init(authOpts)
 			c.Flags.IntVar(&c.limit, "limit", 0, "Limit the number of log entries returned.")
 			c.Flags.BoolVar(&c.withTreeDiff, "with-tree-diff", false, "Return 'TreeDiff' information in the returned commits.")
 			c.Flags.StringVar(

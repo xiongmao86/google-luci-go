@@ -811,10 +811,10 @@ func (e *engineImpl) jobTxn(c context.Context, jobID string, callback txnCallbac
 // Doesn't check ACLs.
 func (e *engineImpl) getJob(c context.Context, jobID string) (*Job, error) {
 	job := &Job{JobID: jobID}
-	switch err := ds.Get(c, job); {
-	case err == nil:
+	switch err := ds.Get(c, job); err {
+	case nil:
 		return job, nil
-	case err == ds.ErrNoSuchEntity:
+	case ds.ErrNoSuchEntity:
 		return nil, nil
 	default:
 		return nil, transient.Tag.Apply(err)
@@ -1045,8 +1045,8 @@ func (e *engineImpl) getInvocation(c context.Context, jobID string, invID int64)
 		return nil, ErrNoSuchInvocation
 	}
 	inv := &Invocation{ID: invID}
-	switch err := ds.Get(c, inv); {
-	case err == nil:
+	switch err := ds.Get(c, inv); err {
+	case nil:
 		if inv.JobID != jobID {
 			logging.Errorf(c,
 				"Invocation %d is associated with job %q, not %q. Treating it as missing.",
@@ -1054,7 +1054,7 @@ func (e *engineImpl) getInvocation(c context.Context, jobID string, invID int64)
 			return nil, ErrNoSuchInvocation
 		}
 		return inv, nil
-	case err == ds.ErrNoSuchEntity:
+	case ds.ErrNoSuchEntity:
 		return nil, ErrNoSuchInvocation
 	default:
 		return nil, transient.Tag.Apply(err)
@@ -1973,7 +1973,7 @@ func (e *engineImpl) genTopicAndSubNames(c context.Context, manager, publisher s
 	id := fmt.Sprintf("%s.%s.%s",
 		prefix,
 		manager,
-		strings.Replace(publisher, "@", "~", -1))
+		strings.ReplaceAll(publisher, "@", "~"))
 
 	appID := info.AppID(c)
 	topic = fmt.Sprintf("projects/%s/topics/%s", appID, id)

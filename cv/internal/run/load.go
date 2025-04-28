@@ -118,10 +118,10 @@ func (b LoadRunsBuilder) DoIgnoreNotFound(ctx context.Context) ([]*Run, error) {
 	runs, errs := b.Do(ctx)
 	out := runs[:0]
 	for i, r := range runs {
-		switch err := errs[i]; {
-		case err == nil:
+		switch err := errs[i]; err {
+		case nil:
 			out = append(out, r)
-		case err == datastore.ErrNoSuchEntity:
+		case datastore.ErrNoSuchEntity:
 			// Skip.
 		default:
 			if st, ok := appstatus.Get(err); !ok || st.Code() != codes.NotFound {
@@ -201,10 +201,10 @@ func (b LoadRunsBuilder) Do(ctx context.Context) ([]*Run, errors.MultiError) {
 
 	loadErrs := loadFromDS(entities)
 	for i, err := range loadErrs {
-		switch {
-		case err == nil:
+		switch err {
+		case nil:
 			err = b.checker.After(ctx, entities[i])
-		case err == datastore.ErrNoSuchEntity:
+		case datastore.ErrNoSuchEntity:
 			err = b.checker.After(ctx, nil)
 		}
 

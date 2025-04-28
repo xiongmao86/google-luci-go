@@ -173,10 +173,10 @@ func (*TaskBackendLite) checkPerm(ctx context.Context) (string, error) {
 func extractBuilderInfo(req *pb.RunTaskRequest) (string, string, string) {
 	proj, bucket, builder := "", "", ""
 	for _, tag := range req.BackendConfig.GetFields()["tags"].GetListValue().GetValues() {
-		switch key, val, _ := strings.Cut(tag.GetStringValue(), ":"); {
-		case key == "builder":
+		switch key, val, _ := strings.Cut(tag.GetStringValue(), ":"); key {
+		case "builder":
 			builder = val
-		case key == "buildbucket_bucket":
+		case "buildbucket_bucket":
 			proj, bucket, _ = protoutil.ParseBucketID(val)
 		}
 	}

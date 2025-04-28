@@ -142,7 +142,7 @@ func (c *Cmd) applyMock() (restore func(), mock *mockPayload, err error) {
 	}
 
 	mock = c.mock
-	invocation, err := mock.mocker(execmockctx.NewMockCriteria(c.Cmd), &c.Cmd.Process)
+	invocation, err := mock.mocker(execmockctx.NewMockCriteria(c.Cmd), &c.Process)
 	c.mock = nil // we should never try to mock this Cmd again
 	if err != nil {
 		c.Err = err
@@ -319,7 +319,7 @@ func (c *Cmd) CombinedOutput() ([]byte, error) {
 // Output operates the same as "os/exec".Cmd.Output.
 func (c *Cmd) Output() ([]byte, error) {
 	stdoutSet := c.Stdout != nil
-	captureStderr := c.Cmd.Stderr == nil
+	captureStderr := c.Stderr == nil
 
 	restore, mock, err := c.applyMock()
 	if err != nil {
@@ -442,7 +442,7 @@ func commandImpl(ctx context.Context, name string, arg []string, mkFn func(ctx c
 	ret.Cmd = mkFn(ctx, curExe)
 	if filepath.Base(name) != name {
 		// The user gave a name which would not be resolved via PATH; restore it.
-		ret.Cmd.Path = name
+		ret.Path = name
 	} else {
 		// The user gave a `name` with the intent of resolving it from PATH.
 		//
@@ -450,12 +450,12 @@ func commandImpl(ctx context.Context, name string, arg []string, mkFn func(ctx c
 		// absolute path; We know this context contains test mocks, so make
 		// something up here which will be obvious if printed.
 		if runtime.GOOS == "windows" {
-			ret.Cmd.Path = filepath.Join(`C:\execmock\PATH`, name)
+			ret.Path = filepath.Join(`C:\execmock\PATH`, name)
 		} else {
-			ret.Cmd.Path = filepath.Join(`/execmock/PATH`, name)
+			ret.Path = filepath.Join(`/execmock/PATH`, name)
 		}
 	}
-	ret.Cmd.Args = append([]string{name}, arg...)
+	ret.Args = append([]string{name}, arg...)
 	return ret
 
 }

@@ -55,9 +55,9 @@ func TestCredentialsClient(t *testing.T) {
 
 			w.Header().Set("Content-Type", "application/json")
 			w.WriteHeader(200)
-			w.Write([]byte(
-				fmt.Sprintf(`{"keyId":"key_id","signedBlob":"%s"}`,
-					base64.StdEncoding.EncodeToString([]byte("signature")))))
+			fmt.Fprintf(w,
+				`{"keyId":"key_id","signedBlob":"%s"}`,
+				base64.StdEncoding.EncodeToString([]byte("signature")))
 		}))
 		defer ts.Close()
 

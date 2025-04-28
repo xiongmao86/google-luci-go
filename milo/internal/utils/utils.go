@@ -59,13 +59,13 @@ func MergeStrings(sss ...[]string) []string {
 // into email<junk>@address.com.
 func ObfuscateEmail(email string) template.HTML {
 	email = template.HTMLEscapeString(email)
-	return template.HTML(strings.Replace(
-		email, "@", "<span style=\"display:none\">ohnoyoudont</span>@", -1))
+	return template.HTML(strings.ReplaceAll(
+		email, "@", "<span style=\"display:none\">ohnoyoudont</span>@"))
 }
 
 // ShortenEmail shortens Google emails.
 func ShortenEmail(email string) string {
-	return strings.Replace(email, "@google.com", "", -1)
+	return strings.ReplaceAll(email, "@google.com", "")
 }
 
 // TagGRPC annotates some gRPC with Milo specific semantics, specifically:

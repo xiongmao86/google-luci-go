@@ -157,10 +157,10 @@ func (s *DatastoreSessionStore) Create(ctx context.Context, session *statepb.Log
 
 func (s *DatastoreSessionStore) Get(ctx context.Context, sessionID string) (*statepb.LoginSession, error) {
 	ent := loginSessionEntity{ID: sessionID}
-	switch err := datastore.Get(ctx, &ent); {
-	case err == nil:
+	switch err := datastore.Get(ctx, &ent); err {
+	case nil:
 		return ent.Session, nil
-	case err == datastore.ErrNoSuchEntity:
+	case datastore.ErrNoSuchEntity:
 		return nil, ErrNoSession
 	default:
 		return nil, errors.Annotate(err, "datastore error fetching session").Err()

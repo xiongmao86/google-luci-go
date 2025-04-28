@@ -82,7 +82,7 @@ type downloadRun struct {
 }
 
 func (r *downloadRun) parse(a subcommands.Application, args []string) error {
-	if err := r.commonFlags.Parse(); err != nil {
+	if err := r.Parse(); err != nil {
 		return err
 	}
 	if len(args) != 0 {

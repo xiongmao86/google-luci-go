@@ -64,7 +64,7 @@ func (b *TeamBuilder) CreateInDB(ctx context.Context) (*Team, error) {
 	if err != nil {
 		return nil, err
 	}
-	if t.CreateTime == spanner.CommitTimestamp {
+	if t.CreateTime.Equal(spanner.CommitTimestamp) {
 		t.CreateTime = ts.UTC()
 	}
 	return t, nil

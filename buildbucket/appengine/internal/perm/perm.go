@@ -88,8 +88,8 @@ func getBucket(ctx context.Context, project, bucket string) (*pb.Bucket, error) 
 
 	item, err := bucketCache.GetOrCreate(ctx, project+"/"+bucket, func() (*pb.Bucket, time.Duration, error) {
 		entity := &model.Bucket{ID: bucket, Parent: model.ProjectKey(ctx, project)}
-		switch err := datastore.Get(ctx, entity); {
-		case err == nil:
+		switch err := datastore.Get(ctx, entity); err {
+		case nil:
 			// We rely on Name to not be empty for existing buckets. Make sure it is
 			// not empty.
 			bucketPB := entity.Proto
@@ -98,7 +98,7 @@ func getBucket(ctx context.Context, project, bucket string) (*pb.Bucket, error) 
 			}
 			bucketPB.Name = bucket
 			return bucketPB, time.Minute, nil
-		case err == datastore.ErrNoSuchEntity:
+		case datastore.ErrNoSuchEntity:
 			// Cache "absence" for a shorter duration to make it harder to overflow
 			// the cache with requests for non-existing buckets.
 			return &pb.Bucket{}, 15 * time.Second, nil
@@ -305,12 +305,12 @@ func RedactBuild(ctx context.Context, bucketPermCache map[string]realms.Permissi
 		return err
 	}
 	var redactionMask *model.BuildMask
-	switch {
-	case broadestPerm == bbperms.BuildsGet:
+	switch broadestPerm {
+	case bbperms.BuildsGet:
 		return nil
-	case broadestPerm == bbperms.BuildsGetLimited:
+	case bbperms.BuildsGetLimited:
 		redactionMask = model.GetLimitedBuildMask
-	case broadestPerm == bbperms.BuildsList:
+	case bbperms.BuildsList:
 		redactionMask = model.ListOnlyBuildMask
 	}
 	if err := redactionMask.Trim(build); err != nil {

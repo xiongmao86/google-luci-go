@@ -215,7 +215,7 @@ func (s StreamName) Validate() error {
 			// Test forward slash, and ensure no adjacent forward slashes.
 			if r == StreamNameSep {
 				segmentIdx = idx + utf8.RuneLen(r)
-			} else if !(r == '.' || r == '_' || r == '-' || r == ':') {
+			} else if r != '.' && r != '_' && r != '-' && r != ':' {
 				// Test remaining allowed characters.
 				return fmt.Errorf("illegal character (%c) at index %d", r, idx)
 			}

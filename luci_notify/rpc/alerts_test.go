@@ -424,7 +424,7 @@ func (b *AlertBuilder) CreateInDB(ctx context.Context, t testing.TB) *alerts.Ale
 	m := spanner.InsertOrUpdateMap("Alerts", row)
 	ts, err := span.Apply(ctx, []*spanner.Mutation{m})
 	assert.Loosely(t, err, should.BeNil, truth.LineContext())
-	if s.ModifyTime == spanner.CommitTimestamp {
+	if s.ModifyTime.Equal(spanner.CommitTimestamp) {
 		s.ModifyTime = ts.UTC()
 	}
 	return s

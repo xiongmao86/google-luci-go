@@ -30,7 +30,7 @@ import (
 // Hash returns a uint64 hash of this target.
 func (t *DummyProject) Hash() uint64 {
 	h := fnv.New64a()
-	h.Write([]byte(fmt.Sprintf("%+v", t)))
+	fmt.Fprintf(h, "%+v", t)
 	return h.Sum64()
 }
 
