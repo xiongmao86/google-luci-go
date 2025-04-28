@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "169576cc_d6db26cf",
+        "filename": "lucicfg/doc/templates/README.mdt",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-28T16:58:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce425a9a_2a38c3a6",
+      "range": {
+        "startLine": 217,
+        "startChar": 38,
+        "endLine": 217,
+        "endChar": 50
+      },
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb8c6bfe_be83eb76",
@@ -65,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50a7181d_630a4c68",
+        "filename": "lucicfg/doc/templates/README.mdt",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-28T16:58:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb8c6bfe_be83eb76",
+      "range": {
+        "startLine": 219,
+        "startChar": 21,
+        "endLine": 219,
+        "endChar": 27
+      },
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8091cd28_c92d7a34",
@@ -82,6 +130,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c8f57ed_a0387475",
+        "filename": "lucicfg/doc/templates/README.mdt",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-28T16:58:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8091cd28_c92d7a34",
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ea04ee7_0c610e6d",
@@ -95,6 +161,30 @@
       "writtenOn": "2025-04-26T00:12:40Z",
       "side": 1,
       "message": "can we consistently use \u0027ref\u0027 everywhere? branch technically means a ref under refs/heads/* :/",
+      "range": {
+        "startLine": 308,
+        "startChar": 38,
+        "endLine": 308,
+        "endChar": 44
+      },
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10da3751_22e073c3",
+        "filename": "lucicfg/doc/templates/README.mdt",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-28T16:58:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ea04ee7_0c610e6d",
       "range": {
         "startLine": 308,
         "startChar": 38,
@@ -128,6 +218,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbaf451a_13fb0021",
+        "filename": "lucicfg/doc/templates/README.mdt",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-28T16:58:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fa978a0_108f8265",
+      "range": {
+        "startLine": 327,
+        "startChar": 9,
+        "endLine": 327,
+        "endChar": 18
+      },
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0bd5fa4_b6c1263b",
@@ -145,6 +259,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cef3590_0e42ebda",
+        "filename": "lucicfg/doc/templates/README.mdt",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-28T16:58:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0bd5fa4_b6c1263b",
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c8d7a16_053884e3",
@@ -158,6 +290,30 @@
       "writtenOn": "2025-04-26T00:12:40Z",
       "side": 1,
       "message": "```suggestion\n    The name must start with `@` and it must be a slash-separated path, where\n    each path component must consists of lower case letters, numbers or the\n    symbols `-`, or `_`. Each path component must begin with a letter. The\n    total length of the name must be less than 300 characters. This is a logical\n    path and it has no relation to any file systems paths.\n```",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 46
+      },
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0c6419b_614dc01c",
+        "filename": "lucicfg/starlark/pkg/builtins.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-28T16:58:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c8d7a16_053884e3",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -191,6 +347,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab922459_09bddfd1",
+        "filename": "lucicfg/starlark/pkg/builtins.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-28T16:58:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "562c0868_aca9585c",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 15
+      },
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57c91e80_233d483f",
@@ -204,6 +384,30 @@
       "writtenOn": "2025-04-26T00:12:40Z",
       "side": 1,
       "message": "```suggestion\n    The lock file is generated as a side effect of running `lucicfg generate`\n```",
+      "range": {
+        "startLine": 90,
+        "startChar": 48,
+        "endLine": 90,
+        "endChar": 50
+      },
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd86023_00191710",
+        "filename": "lucicfg/starlark/pkg/builtins.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-28T16:58:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57c91e80_233d483f",
       "range": {
         "startLine": 90,
         "startChar": 48,
@@ -237,6 +441,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "209e6672_ff01965a",
+        "filename": "lucicfg/starlark/pkg/builtins.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-28T16:58:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8641a70e_30a8a50b",
+      "range": {
+        "startLine": 91,
+        "startChar": 22,
+        "endLine": 91,
+        "endChar": 28
+      },
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f91849ba_5ef50a03",
@@ -260,6 +488,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e748c99_ac2d23a8",
+        "filename": "lucicfg/starlark/pkg/builtins.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-28T16:58:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f91849ba_5ef50a03",
+      "range": {
+        "startLine": 94,
+        "startChar": 44,
+        "endLine": 94,
+        "endChar": 64
+      },
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b76b692_aa937c92",
@@ -273,6 +525,30 @@
       "writtenOn": "2025-04-26T00:12:40Z",
       "side": 1,
       "message": "why did this flip around? 😄\n\n(I noticed in the readme mdt too)",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 10
+      },
+      "revId": "01436bb50922233d3e20b66b38f27063feff9437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc179211_46571975",
+        "filename": "lucicfg/starlark/stdlib/native_doc.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-28T16:58:13Z",
+      "side": 1,
+      "message": "I noticed that \"__load\" wasn\u0027t actually visible at all, since it is a \"private\" symbol (starting with \"_\"). Either way the doc for load(...) is still broken, per the TODO above. Just slightly less broken now.",
+      "parentUuid": "9b76b692_aa937c92",
       "range": {
         "startLine": 26,
         "startChar": 4,
