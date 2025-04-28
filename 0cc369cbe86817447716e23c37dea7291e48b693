@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d39828fc_a5873cee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-28T07:31:02Z",
+      "side": 1,
+      "message": "(Extracting init_db.sql change from https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6491232/3 )",
+      "revId": "0cc369cbe86817447716e23c37dea7291e48b693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
