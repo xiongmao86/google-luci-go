@@ -19,7 +19,7 @@ import (
 	"fmt"
 	"strings"
 
-	"gopkg.in/yaml.v2"
+	"go.chromium.org/luci/common/goyamlv2shim/yaml"
 )
 
 // IndexColumn represents a sort order for a single entity field.
@@ -91,7 +91,7 @@ func (i *IndexColumn) MarshalYAML() (any, error) {
 		direction = "desc"
 	}
 
-	return yaml.Marshal(map[string]string{
+	return yaml.MarshalStructural(map[string]string{
 		"name":      i.Property,
 		"direction": direction,
 	})
@@ -133,7 +133,7 @@ func (id *IndexDefinition) MarshalYAML() (any, error) {
 		return nil, fmt.Errorf("cannot generate YAML for %s", id)
 	}
 
-	return yaml.Marshal(map[string]any{
+	return yaml.MarshalStructural(map[string]any{
 		"kind":       id.Kind,
 		"ancestor":   id.Ancestor,
 		"properties": id.SortBy,
@@ -313,7 +313,7 @@ func (id *IndexDefinition) YAMLString() (string, error) {
 
 	ws(fmt.Sprintf("- kind: %s", id.Kind), 0)
 	if id.Ancestor {
-		ws("ancestor: yes", 1)
+		ws("ancestor: true", 1)
 	}
 	ws("properties:", 1)
 	for _, o := range id.SortBy {

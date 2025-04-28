@@ -20,9 +20,9 @@ import (
 	"fmt"
 
 	"go.starlark.net/starlark"
-	"gopkg.in/yaml.v2"
 
 	"go.chromium.org/luci/common/data/text/intsetexpr"
+	"go.chromium.org/luci/common/goyamlv2shim/yaml"
 )
 
 // See //internal/strutil.star for where these functions are referenced.
@@ -52,7 +52,7 @@ func init() {
 		if err := yaml.Unmarshal([]byte(json.GoString()), &buf); err != nil {
 			return nil, fmt.Errorf("failed to unmarshal JSON as YAML: %s", err)
 		}
-		out, err := yaml.Marshal(buf)
+		out, err := yaml.MarshalStructural(buf)
 		if err != nil {
 			return nil, err
 		}
