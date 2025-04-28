@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "255e5c9c_1249966f",
+        "filename": "common/goyamlv2shim/yaml/yaml.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-28T17:45:48Z",
+      "side": 1,
+      "message": "if this is all that\u0027s needed, why the shim?",
+      "revId": "3ee89a11768cfb158b52eb22ebebed290cb625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a767d55_d5c75a8c",
+        "filename": "scripts/bump_go_mod.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-28T17:45:48Z",
+      "side": 1,
+      "message": "rm?",
+      "range": {
+        "startLine": 100,
+        "startChar": 13,
+        "endLine": 100,
+        "endChar": 17
+      },
+      "revId": "3ee89a11768cfb158b52eb22ebebed290cb625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
