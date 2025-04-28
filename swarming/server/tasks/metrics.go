@@ -69,6 +69,8 @@ func onTaskToRunConsumed(ctx context.Context, ttr *model.TaskToRun, trs *model.T
 	)
 }
 
+// reportOnTaskCompleted reports to JobsCompleted and JobsDuration on the
+// completed task.
 func reportOnTaskCompleted(ctx context.Context, trs *model.TaskResultSummary) {
 	fields := trs.MetricFields(false)
 	status := model.TaskStateString(trs.State)
@@ -102,6 +104,30 @@ func reportOnTaskCompleted(ctx context.Context, trs *model.TaskResultSummary) {
 			fields.Pool,
 			fields.RBE,
 			result,
+		)
+	}
+}
+
+// onTaskExpired reports to TaskSliceExpirationDelay and probably TaskExpirationDelay
+// for an expired task slice (and probably an expired task).
+func onTaskExpired(ctx context.Context, trs *model.TaskResultSummary, ttr *model.TaskToRun, reason string) {
+	fields := trs.MetricFields(false)
+
+	if ttr.ExpirationDelay.IsSet() {
+		metrics.TaskSliceExpirationDelay.Add(
+			ctx, ttr.ExpirationDelay.Get(),
+			fields.ProjectID,
+			fields.RBE,
+			ttr.TaskSliceIndex(),
+			reason,
+		)
+	}
+
+	if trs.ExpirationDelay.IsSet() {
+		metrics.TaskExpirationDelay.Add(
+			ctx, trs.ExpirationDelay.Get(),
+			fields.ProjectID,
+			fields.RBE,
 		)
 	}
 }
