@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9af12d0e_971a21c1",
+        "filename": "common/goyamlv2shim/yaml/yaml.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-28T18:05:20Z",
+      "side": 1,
+      "message": "If we were swapping out one JSON parser with another I would agree with you, but different YAML parsers implement different subsets of YAML, and there\u0027s a good chance we will need to fix up one of the services affected by this CL or move it back to the original library.\n\nI think having a shim does a good job of loudly announcing the messiness of this operation.\n\nOnce the dust has settled, I have no issue whatsoever dropping the shim.",
+      "parentUuid": "255e5c9c_1249966f",
+      "revId": "3ee89a11768cfb158b52eb22ebebed290cb625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a767d55_d5c75a8c",
         "filename": "scripts/bump_go_mod.sh",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2025-04-28T17:45:48Z",
       "side": 1,
       "message": "rm?",
+      "range": {
+        "startLine": 100,
+        "startChar": 13,
+        "endLine": 100,
+        "endChar": 17
+      },
+      "revId": "3ee89a11768cfb158b52eb22ebebed290cb625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "089d652a_77a9550e",
+        "filename": "scripts/bump_go_mod.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-28T18:05:20Z",
+      "side": 1,
+      "message": "Done. That was a reminder to me to add the new library here.",
+      "parentUuid": "9a767d55_d5c75a8c",
       "range": {
         "startLine": 100,
         "startChar": 13,
