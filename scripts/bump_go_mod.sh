@@ -97,7 +97,7 @@ deps=(
   google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
   google.golang.org/grpc@latest
   google.golang.org/protobuf@latest
-  gopkg.in/yaml.v2@latest
+  # gopkg.in/yaml.v2@latest
 
   # Pinned versions must be updated last, since if something is updated after
   # them, they can be bumped as dependencies. By updating them last, we'll
