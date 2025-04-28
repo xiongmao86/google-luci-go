@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c6ad86_18c82b43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-28T03:47:19Z",
+      "side": 1,
+      "message": "Came across this CL in my inbox, have one comment...",
+      "revId": "32321b6b6cd340ec73e881f0168e1a7b38c23dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "883c604a_ee420cf5",
+        "filename": "analysis/internal/ants/testresults/exporter/hash.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-28T03:47:19Z",
+      "side": 1,
+      "message": "this is going into an open-source repo, maybe can\u0027t put this here?\n\nIf you want to keep it, maybe a go-link would be better...",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 143
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "50092aa3_3b4a19d5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/ants/testresults/exporter/hash.go",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "// found in go/ants-test-identifier-hashing.\n"
+            },
+            {
+              "path": "analysis/internal/ants/testresults/exporter/hash.go",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "// go/ants-test-identifier-hashing.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "32321b6b6cd340ec73e881f0168e1a7b38c23dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
