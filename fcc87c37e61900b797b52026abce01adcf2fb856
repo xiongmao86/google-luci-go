@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7dbb858_1844edeb",
+        "filename": "go.mod",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-28T19:35:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e653b16_43cf253f",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 50
+      },
+      "revId": "fcc87c37e61900b797b52026abce01adcf2fb856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0294a77_b60b72cc",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-28T18:16:27Z",
       "side": 1,
       "message": "this will likely require regenerating a bunch of configs once lucicfg with this change is released",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 40
+      },
+      "revId": "fcc87c37e61900b797b52026abce01adcf2fb856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac01ecc_7f03973b",
+        "filename": "lucicfg/testdata/core/misc/strutil.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-28T19:35:59Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "a0294a77_b60b72cc",
       "range": {
         "startLine": 15,
         "startChar": 4,
