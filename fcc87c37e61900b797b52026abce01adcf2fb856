@@ -93,6 +93,30 @@
       },
       "revId": "fcc87c37e61900b797b52026abce01adcf2fb856",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af6f9799_74c59cb3",
+        "filename": "lucicfg/testdata/core/misc/strutil.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-28T19:43:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dac01ecc_7f03973b",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 40
+      },
+      "revId": "fcc87c37e61900b797b52026abce01adcf2fb856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
