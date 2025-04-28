@@ -72,12 +72,12 @@ func TestBatchGetTestVariants(t *testing.T) {
 			}),
 		)
 		testutil.MustApply(ctx, t, testutil.CombineMutations(
-			insert.TestResults(t, "i0", "test1", pbutil.Variant("a", "b"), pb.TestStatus_PASS),
-			insert.TestResults(t, "i0", "test2", pbutil.Variant("c", "d"), pb.TestStatus_PASS),
-			insert.TestResults(t, "i0", "test3", pbutil.Variant("a", "b"), pb.TestStatus_FAIL),
-			insert.TestResults(t, "i0", "test4", pbutil.Variant("g", "h"), pb.TestStatus_SKIP),
-			insert.TestResults(t, "i1", "test1", pbutil.Variant("e", "f"), pb.TestStatus_PASS),
-			insert.TestResults(t, "i1", "test3", pbutil.Variant("c", "d"), pb.TestStatus_PASS),
+			insert.TestResults(t, "i0", "test1", pbutil.Variant("a", "b"), pb.TestResult_PASSED),
+			insert.TestResults(t, "i0", "test2", pbutil.Variant("c", "d"), pb.TestResult_PASSED),
+			insert.TestResults(t, "i0", "test3", pbutil.Variant("a", "b"), pb.TestResult_FAILED),
+			insert.TestResults(t, "i0", "test4", pbutil.Variant("g", "h"), pb.TestResult_EXECUTION_ERRORED),
+			insert.TestResults(t, "i1", "test1", pbutil.Variant("e", "f"), pb.TestResult_PASSED),
+			insert.TestResults(t, "i1", "test3", pbutil.Variant("c", "d"), pb.TestResult_PASSED),
 		)...)
 
 		srv := newTestResultDBService()
