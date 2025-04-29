@@ -39,6 +39,30 @@
       },
       "revId": "a416ee0b97ffa21871d3c7e610240c7bf3503a8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da8f9e0_0381cb27",
+        "filename": "luciexe/legacy/cmd/run_annotations/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-29T00:10:02Z",
+      "side": 1,
+      "message": "hmmmmmmm... I found some other busted stuff too, just a second.",
+      "parentUuid": "b56d060d_c6fbd144",
+      "range": {
+        "startLine": 48,
+        "startChar": 20,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "a416ee0b97ffa21871d3c7e610240c7bf3503a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
