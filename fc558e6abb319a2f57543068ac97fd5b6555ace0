@@ -22,6 +22,30 @@
       },
       "revId": "fc558e6abb319a2f57543068ac97fd5b6555ace0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c00936b3_737fc436",
+        "filename": "auth/reauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-29T21:25:41Z",
+      "side": 1,
+      "message": "Maybe?  At a minimum, I\u0027d have to copy all of the test helpers.  I\u0027ll also need to override the `Client()` to attach the RAPT cookie later... since this embeds an `Authenticator` and it will provide all of the functionality of such + RAPT support, I thought it\u0027d fit better here.",
+      "parentUuid": "1568185d_cd1dac1a",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "fc558e6abb319a2f57543068ac97fd5b6555ace0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
