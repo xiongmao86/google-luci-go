@@ -46,6 +46,30 @@
       },
       "revId": "fc558e6abb319a2f57543068ac97fd5b6555ace0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f9020ac_afc17d21",
+        "filename": "auth/reauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T21:41:50Z",
+      "side": 1,
+      "message": "Fine.\n\nWhat will be using this Client? The code I reviewed so far doesn\u0027t need it (the cookie is attached via git credentials protocol).",
+      "parentUuid": "c00936b3_737fc436",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "fc558e6abb319a2f57543068ac97fd5b6555ace0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
