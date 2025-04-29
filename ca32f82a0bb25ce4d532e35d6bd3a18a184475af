@@ -67,6 +67,30 @@
       ],
       "revId": "ca32f82a0bb25ce4d532e35d6bd3a18a184475af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c971b5_05ff39a7",
+        "filename": "common/errors/annotate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-29T20:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6aaa139_4b47a14d",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 1
+      },
+      "revId": "ca32f82a0bb25ce4d532e35d6bd3a18a184475af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
