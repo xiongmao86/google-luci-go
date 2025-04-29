@@ -1,0 +1,487 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad0dbd8_29634283",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "this appears to be unused\nI don\u0027t understand why \"go build\" is not complaning.",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 4
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b68324_20c45c06",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "this is most likely pointless, git-credential-luci is a short-lived process, nothing will be reading from this cache",
+      "range": {
+        "startLine": 142,
+        "startChar": 3,
+        "endLine": 142,
+        "endChar": 35
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eea55e4_c87c8c44",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "please add `json:\"...\"` annotations",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b8ef143_46024b37",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "Is the configuration on the backend really that granular?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 11
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a689d7d8_9b21d7e2",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "caching this is bogus, validness of a RAPT cookie changes over time",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a545b81_b5395965",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 52,
+        "startChar": 43,
+        "endLine": 52,
+        "endChar": 56
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1456699_8ecabe4f",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "ReAuthCheckResult",
+      "range": {
+        "startLine": 52,
+        "startChar": 25,
+        "endLine": 52,
+        "endChar": 36
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "498fa8d9_90303467",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "how? ReAuthCheckResult has no timestamps in it. Or is it some best effort cleanup of old entries, unrelated to expiry of any tokens or configuration?",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 54
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5e5468f_c58744bf",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "this implies to me that caching it per ref is not really necessary...",
+      "range": {
+        "startLine": 65,
+        "startChar": 36,
+        "endLine": 65,
+        "endChar": 56
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "596e2bef_1e32e390",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "this should probably just be *auth.ReAuthenticator so that the implementation can grab RAPT cookie through it if necessary. This also enforces via types that this is indeed a ReAuth-enabled client.",
+      "range": {
+        "startLine": 83,
+        "startChar": 22,
+        "endLine": 83,
+        "endChar": 41
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f5c5f10_21b25910",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "What\u0027s the point of having it at all then?",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 87
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ba08fdf_4bc99ff1",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "note unless GetForProject does some probabilistic cache expiration, this is susceptible to a \"cache stampede\" problem if called in a concurrent environment (i.e. a lot of concurrent calls: they all will notice that cache has expired and will all go concurrently call checkGerritProject).",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eff5434b_d0140570",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "should this be \"chromium-review.googlesource.com\" instead? Or both.",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 10
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "117b5a99_5a0c18e3",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "I don\u0027t think this will be populating RAPT cookie.",
+      "range": {
+        "startLine": 130,
+        "startChar": 45,
+        "endLine": 130,
+        "endChar": 46
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b06df534_67762cde",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "this probably needs a mutex (since caches are usually used in a concurrent environment) (or just remove MemResultCache, since I doesn\u0027t appear to be useful)",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 11
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a1038ef_739eff55",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "why not just regular json with a map at top level like `{\"entries\": [...]}`? that way the cache format can evolve over time by having new fields and the implementation will be noticeably shorter",
+      "range": {
+        "startLine": 200,
+        "startChar": 50,
+        "endLine": 200,
+        "endChar": 55
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b90b2d_34377e83",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "this seems extreme\n\ndo we really want to wait 1 month after changing host config?\n\nconsider also having two different expiration times (one for positive response, one for negative)",
+      "range": {
+        "startLine": 201,
+        "startChar": 28,
+        "endLine": 201,
+        "endChar": 47
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3244fbd_2ac4c322",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "this can be done lazily, then NewDiskResultCache doesn\u0027t need to return an error and it is one less error code path to worry about",
+      "range": {
+        "startLine": 207,
+        "startChar": 1,
+        "endLine": 209,
+        "endChar": 2
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f230f67c_c05635ce",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "what if there\u0027a already a corresponding entry?",
+      "range": {
+        "startLine": 248,
+        "startChar": 1,
+        "endLine": 248,
+        "endChar": 34
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9dacd92_83fc02b3",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "this is not a very good approach since there\u0027s no bound on how much time passes between load(...) and this Flush: there may be a lot of other cache writes happening in-between and they will all be overwritten by this Flush.\n\nA better approach is to treat each Put as a transaction:\n1. Open the file, read it.\n2. Mutate it (doing opportunistic GC while at it).\n3. Write it back.\n\nThis will always be relatively short.",
+      "range": {
+        "startLine": 266,
+        "startChar": 26,
+        "endLine": 266,
+        "endChar": 31
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd710da0_bb6dbe31",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T22:17:07Z",
+      "side": 1,
+      "message": "please delete the temp file on errors",
+      "range": {
+        "startLine": 278,
+        "startChar": 3,
+        "endLine": 278,
+        "endChar": 61
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
