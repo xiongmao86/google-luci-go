@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c164cb51_133a7066",
+        "filename": "luciexe/build_file_codecs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-29T23:27:02Z",
+      "side": 1,
+      "message": "oh this is actually a bug!",
+      "range": {
+        "startLine": 177,
+        "startChar": 15,
+        "endLine": 177,
+        "endChar": 21
+      },
+      "revId": "c0c30700b9edee98f981b51a71900276da75089f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e4bc3c9_4552ecbf",
+        "filename": "luciexe/build_file_codecs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-29T23:27:02Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 200,
+        "startChar": 15,
+        "endLine": 200,
+        "endChar": 21
+      },
+      "revId": "c0c30700b9edee98f981b51a71900276da75089f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
