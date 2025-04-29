@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e738f86_301fea49",
+        "filename": "analysis/internal/clustering/rules/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-29T23:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2d81199_959e027e",
+      "range": {
+        "startLine": 644,
+        "startChar": 16,
+        "endLine": 644,
+        "endChar": 24
+      },
+      "revId": "6f1695c041420fec9c400a98cd4ce2a153b7218d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaa30908_cea2d8a1",
