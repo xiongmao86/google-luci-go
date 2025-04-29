@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e216255_5ce9bde1",
+        "filename": "auth/auth.go",
+        "patchSetId": 94
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-29T21:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d3490a2_e08459bf",
+      "range": {
+        "startLine": 796,
+        "startChar": 8,
+        "endLine": 796,
+        "endChar": 13
+      },
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "060cb4d0_9f9287c6",
@@ -89,6 +113,30 @@
       "writtenOn": "2025-04-24T19:00:12Z",
       "side": 1,
       "message": "Unlock",
+      "range": {
+        "startLine": 797,
+        "startChar": 14,
+        "endLine": 797,
+        "endChar": 21
+      },
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0101f351_e164d991",
+        "filename": "auth/auth.go",
+        "patchSetId": 94
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-29T21:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "060cb4d0_9f9287c6",
       "range": {
         "startLine": 797,
         "startChar": 14,
@@ -122,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "333e3f1d_bd4a7bed",
+        "filename": "auth/auth.go",
+        "patchSetId": 94
+      },
+      "lineNbr": 1348,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-29T21:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5f241ad_6750a375",
+      "range": {
+        "startLine": 1348,
+        "startChar": 1,
+        "endLine": 1348,
+        "endChar": 42
+      },
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1d7a8ec_1e9a2eeb",
@@ -135,6 +207,30 @@
       "writtenOn": "2025-04-24T19:00:12Z",
       "side": 1,
       "message": "This looks somewhat sloppy. If we want RAPT, but it is missing or invalid, we should get an error instead of silently skipping it.\n\nAnd in the opposite direction: if we don\u0027t want a RAPT, we shouldn\u0027t waste time and logging getting it.\n\nConsider adding an option to auth.Options \"RequireRAPT\" or something like that. Or just don\u0027t touch this function.",
+      "range": {
+        "startLine": 1351,
+        "startChar": 4,
+        "endLine": 1351,
+        "endChar": 14
+      },
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf91f83d_7e52bfcc",
+        "filename": "auth/auth.go",
+        "patchSetId": 94
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-29T21:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1d7a8ec_1e9a2eeb",
       "range": {
         "startLine": 1351,
         "startChar": 4,
@@ -168,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11fec447_71e97258",
+        "filename": "auth/auth.go",
+        "patchSetId": 94
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-29T21:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbf935a4_3e20c45a",
+      "range": {
+        "startLine": 1352,
+        "startChar": 2,
+        "endLine": 1352,
+        "endChar": 75
+      },
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "421f428f_0730b07a",
@@ -181,6 +301,30 @@
       "writtenOn": "2025-04-24T19:00:12Z",
       "side": 1,
       "message": "I suspect this may not survive access token refresh process.",
+      "range": {
+        "startLine": 1567,
+        "startChar": 1,
+        "endLine": 1567,
+        "endChar": 13
+      },
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61cf876a_6c2a59dd",
+        "filename": "auth/auth.go",
+        "patchSetId": 94
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-29T21:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "421f428f_0730b07a",
       "range": {
         "startLine": 1567,
         "startChar": 1,
@@ -237,6 +381,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04a62ed8_e4be75ed",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 94
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-29T21:27:49Z",
+      "side": 1,
+      "message": "This was from the Gerrit check if ReAuth was needed, which I split out, removed for now.",
+      "parentUuid": "38149e2d_c4ea96c9",
+      "range": {
+        "startLine": 134,
+        "startChar": 3,
+        "endLine": 134,
+        "endChar": 4
+      },
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a9e24d3_cb9ba598",
@@ -250,6 +418,30 @@
       "writtenOn": "2025-04-24T19:00:12Z",
       "side": 1,
       "message": "This also looks unused?",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 9
+      },
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d32dcd52_aa37cf1b",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 94
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-29T21:27:49Z",
+      "side": 1,
+      "message": "This was from the Gerrit check if ReAuth was needed, which I split out, removed for now.",
+      "parentUuid": "8a9e24d3_cb9ba598",
       "range": {
         "startLine": 142,
         "startChar": 4,
