@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c294bd4_90432f25",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-29T06:14:56Z",
+      "side": 1,
+      "message": "Replace `Status v2` with `webtest.status`?",
+      "revId": "ac67c867c873f4d7c272be99f06be521c6019ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e5afb7_56794311",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-29T06:14:56Z",
+      "side": 1,
+      "message": "Why do we need this? I think this only set default value for newly inserted rows which statusV2 is always set with value deriving from legacy status.",
+      "revId": "ac67c867c873f4d7c272be99f06be521c6019ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "477e2275_402c2e57",
+        "filename": "resultdb/internal/testvariants/query_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-29T06:14:56Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"currnetly\" is a possible misspelling of \"currently\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"currnetly\" is a possible misspelling of \"currently\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 212,
+        "startChar": 10,
+        "endLine": 212,
+        "endChar": 19
+      },
+      "revId": "ac67c867c873f4d7c272be99f06be521c6019ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
