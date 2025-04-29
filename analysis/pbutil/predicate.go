@@ -55,11 +55,20 @@ func ValidateVariant(vr *pb.Variant) error {
 func ValidateVariantPredicate(p *pb.VariantPredicate) error {
 	switch pr := p.Predicate.(type) {
 	case *pb.VariantPredicate_Equals:
-		return errors.Annotate(ValidateVariant(pr.Equals), "equals").Err()
+		if err := ValidateVariant(pr.Equals); err != nil {
+			return errors.Annotate(err, "equals").Err()
+		}
+		return nil
 	case *pb.VariantPredicate_Contains:
-		return errors.Annotate(ValidateVariant(pr.Contains), "contains").Err()
+		if err := ValidateVariant(pr.Contains); err != nil {
+			return errors.Annotate(err, "contains").Err()
+		}
+		return nil
 	case *pb.VariantPredicate_HashEquals:
-		return errors.Annotate(validate.SpecifiedWithRe(variantHashRe, pr.HashEquals), "hash_equals").Err()
+		if err := validate.SpecifiedWithRe(variantHashRe, pr.HashEquals); err != nil {
+			return errors.Annotate(err, "hash_equals").Err()
+		}
+		return nil
 	case nil:
 		return validate.Unspecified()
 	default:

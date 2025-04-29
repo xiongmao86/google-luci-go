@@ -448,11 +448,11 @@ func (b *BugUpdater) updateBugsForSystem(ctx context.Context, system string, bug
 	var updateRuleRequests []updateRuleRequest
 
 	for i, rsp := range responses {
-		if rsp.Error != nil {
+		if err := rsp.Error; err != nil {
 			// Capture the error, but continue processing this bug
 			// and other bugs, as partial success is possible
 			// and pending rule updates must be applied.
-			err := errors.Annotate(rsp.Error, "updating bug (%s)", bugsToUpdate[i].Bug.String()).Err()
+			err := errors.Annotate(err, "updating bug (%s)", bugsToUpdate[i].Bug.String()).Err()
 			errs = append(errs, err)
 			logging.Errorf(ctx, "%s", err)
 		}
@@ -1139,12 +1139,12 @@ func (b *BugUpdater) createBug(ctx context.Context, cs *analysis.Cluster) (creat
 		}
 	}
 
-	if response.Error != nil {
+	if err := response.Error; err != nil {
 		// We encountered an error creating the bug. Note that this
 		// is not mutually exclusive with having filed a bug, as
 		// steps after creating the bug may have failed, and in
 		// this case a failure association rule should still be created.
-		return false, errors.Annotate(response.Error, "create issue in %v (created ID: %q)", system, response.ID).Err()
+		return false, errors.Annotate(err, "create issue in %v (created ID: %q)", system, response.ID).Err()
 	}
 
 	return true, nil
