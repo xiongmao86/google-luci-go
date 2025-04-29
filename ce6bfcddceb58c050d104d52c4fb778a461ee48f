@@ -16,6 +16,24 @@
       "message": "Well, this looks like shit now https://chrome-internal-review.googlesource.com/c/infradata/k8s/+/8232162/1/projects/luci-resultdb/prod/generated/envoy.gen.yaml",
       "revId": "ce6bfcddceb58c050d104d52c4fb778a461ee48f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "856af222_42644359",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T16:44:26Z",
+      "side": 1,
+      "message": "There\u0027s probably an option to tell it to format multi-line strings differently. Maybe https://pkg.go.dev/github.com/goccy/go-yaml#UseLiteralStyleIfMultiline. I\u0027ll see if it is possible to reduce or eliminate the diff by passing options to avoid breaking change.",
+      "parentUuid": "9cdeff07_e14deeca",
+      "revId": "ce6bfcddceb58c050d104d52c4fb778a461ee48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
