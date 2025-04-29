@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6aaa139_4b47a14d",
+        "filename": "common/errors/annotate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-29T18:17:27Z",
+      "side": 1,
+      "message": "Nit: I\u0027d suggest to flip the if condition",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "45ac2cfd_d8aa45ab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/errors/annotate.go",
+              "range": {
+                "startLine": 243,
+                "startChar": 0,
+                "endLine": 249,
+                "endChar": 0
+              },
+              "replacement": "\tif err \u003d\u003d nil {\n\t\treturn nil\n"
+            },
+            {
+              "path": "common/errors/annotate.go",
+              "range": {
+                "startLine": 250,
+                "startChar": 0,
+                "endLine": 251,
+                "endChar": 0
+              },
+              "replacement": "\t// The 1 is because this is a helper function we don\u0027t want to see in the\n\t// captured trace.\n\t//\n\t// Clip is necessary to avoid mutating a passed-in `args`.\n\treturn stacktag.Capture(fmt.Errorf(format+\": %w\", append(slices.Clip(args), err)), 1)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ca32f82a0bb25ce4d532e35d6bd3a18a184475af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
