@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2d81199_959e027e",
+        "filename": "analysis/internal/clustering/rules/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-29T23:18:59Z",
+      "side": 1,
+      "message": "I will do a bulk rewrite later, this is JUST converting callsites where the argument to errors.Annotate may be nil. In this case we statically know that err is not nil.",
+      "parentUuid": "ce700860_81114d5f",
+      "range": {
+        "startLine": 644,
+        "startChar": 16,
+        "endLine": 644,
+        "endChar": 24
+      },
+      "revId": "6f1695c041420fec9c400a98cd4ce2a153b7218d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eaa30908_cea2d8a1",
         "filename": "analysis/internal/failureattributes/test_filtering.go",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-29T23:17:01Z",
       "side": 1,
       "message": "Same here",
+      "range": {
+        "startLine": 233,
+        "startChar": 16,
+        "endLine": 233,
+        "endChar": 24
+      },
+      "revId": "6f1695c041420fec9c400a98cd4ce2a153b7218d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d68ebb6_cfc91ef2",
+        "filename": "analysis/internal/failureattributes/test_filtering.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-29T23:18:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "eaa30908_cea2d8a1",
       "range": {
         "startLine": 233,
         "startChar": 16,
