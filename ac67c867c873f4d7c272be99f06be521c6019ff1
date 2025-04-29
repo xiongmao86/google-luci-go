@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d87a04df_d2594d18",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-29T08:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c294bd4_90432f25",
+      "revId": "ac67c867c873f4d7c272be99f06be521c6019ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4e5afb7_56794311",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-29T06:14:56Z",
       "side": 1,
       "message": "Why do we need this? I think this only set default value for newly inserted rows which statusV2 is always set with value deriving from legacy status.",
+      "revId": "ac67c867c873f4d7c272be99f06be521c6019ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e1e16b_c5177e92",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-29T08:00:42Z",
+      "side": 1,
+      "message": "We need it to stop reads of existing results from blowing up, NULL does not read into an int64/enum.\n\nAs we found out when we ran those experiments, we need to drop the column and re-create it with DEFAULT (0) from the outset, otherwise each cell will remain NULL.",
+      "parentUuid": "b4e5afb7_56794311",
       "revId": "ac67c867c873f4d7c272be99f06be521c6019ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
