@@ -36,7 +36,7 @@ export interface PendingBuildsSectionProps {
 
 export function PendingBuildsSection({ builderId }: PendingBuildsSectionProps) {
   const client = useBuildsClient();
-  const { data, error, isError, isLoading } = useQuery(
+  const { data, error, isError, isPending } = useQuery(
     client.SearchBuilds.query(
       SearchBuildsRequest.fromPartial({
         predicate: {
@@ -58,38 +58,40 @@ export function PendingBuildsSection({ builderId }: PendingBuildsSectionProps) {
     <>
       <h3>
         Scheduled Builds
-        {!isLoading && (
+        {!isPending && (
           <>
             {' '}
             (
-            {data.nextPageToken
-              ? `most recent ${PAGE_SIZE} builds`
-              : data.builds?.length || 0}
+            {data &&
+              (data.nextPageToken
+                ? `most recent ${PAGE_SIZE} builds`
+                : data.builds?.length || 0)}
             )
           </>
         )}
       </h3>
-      {isLoading ? (
+      {isPending ? (
         <CircularProgress />
       ) : (
         <ul css={{ maxHeight: '400px', overflow: 'auto' }}>
-          {data.builds?.map((b) => {
-            return (
-              <li key={b.id}>
-                <Link href={getBuildURLPathFromBuildId(b.id)}>
-                  {b.number || `b${b.id}`}
-                </Link>{' '}
-                <DurationBadge
-                  durationLabel="Pending Duration"
-                  fromLabel="Schedule Time"
-                  from={DateTime.fromISO(b.createTime!)}
-                  toLabel="Start Time"
-                  intervalMs={10_000}
-                />{' '}
-                ago
-              </li>
-            );
-          })}
+          {data &&
+            data.builds?.map((b) => {
+              return (
+                <li key={b.id}>
+                  <Link href={getBuildURLPathFromBuildId(b.id)}>
+                    {b.number || `b${b.id}`}
+                  </Link>{' '}
+                  <DurationBadge
+                    durationLabel="Pending Duration"
+                    fromLabel="Schedule Time"
+                    from={DateTime.fromISO(b.createTime!)}
+                    toLabel="Start Time"
+                    intervalMs={10_000}
+                  />{' '}
+                  ago
+                </li>
+              );
+            })}
         </ul>
       )}
     </>
