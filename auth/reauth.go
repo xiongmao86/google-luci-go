@@ -81,9 +81,42 @@ func (a *ReAuthenticator) RenewRAPT(ctx context.Context) error {
 	return nil
 }
 
+// Transport optionally performs a login and returns http.RoundTripper.
+//
+// It is a high level wrapper around CheckLoginRequired() and Login() calls. See
+// documentation for LoginMode for more details.
+func (a *ReAuthenticator) Transport() (http.RoundTripper, error) {
+	t, err := a.Authenticator.Transport()
+	if err != nil {
+		return nil, errors.Annotate(err, "ReAuthenticator.Transport").Err()
+	}
+	return NewModifyingTransport(t, a.raptInjector), nil
+}
+
+// Client optionally performs a login and returns http.Client.
+//
+// It uses transport returned by Transport(). See documentation for LoginMode
+// for more details.
+func (a *ReAuthenticator) Client() (*http.Client, error) {
+	transport, err := a.Transport()
+	if err != nil {
+		return nil, err
+	}
+	return &http.Client{Transport: transport}, nil
+}
+
 func (a *ReAuthenticator) getRAPT(ctx context.Context, c *http.Client) (*reauth.RAPT, error) {
 	if a.provider != nil {
 		return a.provider(ctx, c)
 	}
 	return reauth.GetRAPT(ctx, c)
+}
+
+func (a *ReAuthenticator) raptInjector(req *http.Request) error {
+	rapt, err := a.GetRAPT(req.Context())
+	if err != nil {
+		return errors.Annotate(err, "ReAuthenticator.authTokenInjector").Err()
+	}
+	req.Header.Add("Cookie", "RAPT="+rapt)
+	return nil
 }
