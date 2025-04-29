@@ -352,6 +352,12 @@ func TestQueryTestVariants(t *testing.T) {
 					for _, tv := range tvs {
 						assert.Loosely(t, tv.TestId, should.NotBeEmpty)
 						assert.Loosely(t, tv.VariantHash, should.NotBeEmpty)
+						assert.Loosely(t, tv.TestIdStructured, should.NotBeNil)
+						assert.Loosely(t, tv.TestIdStructured.ModuleName, should.NotBeEmpty)
+						assert.Loosely(t, tv.TestIdStructured.ModuleScheme, should.NotBeEmpty)
+						assert.Loosely(t, tv.TestIdStructured.ModuleVariantHash, should.NotBeEmpty)
+						assert.Loosely(t, tv.TestIdStructured.CaseName, should.NotBeEmpty)
+
 						assert.That(t, tv.Status, should.NotEqual(pb.TestVariantStatus_TEST_VARIANT_STATUS_UNSPECIFIED))
 						assert.Loosely(t, tv.Results, should.NotBeEmpty)
 						assert.Loosely(t, tv.TestMetadata, should.NotBeNil)
@@ -377,6 +383,7 @@ func TestQueryTestVariants(t *testing.T) {
 							if tv.TestId == "T7" {
 								assert.Loosely(t, result.Result.SkippedReason, should.NotBeNil)
 							}
+							assert.Loosely(t, result.Result.FrameworkExtensions, should.NotBeNil)
 							assert.Loosely(t, result, should.Match(&pb.TestResultBundle{
 								Result: &pb.TestResult{
 									Name:                result.Result.Name,
@@ -410,15 +417,16 @@ func TestQueryTestVariants(t *testing.T) {
 						}
 
 						assert.Loosely(t, tv, should.Match(&pb.TestVariant{
-							TestId:       tv.TestId,
-							VariantHash:  tv.VariantHash,
-							Status:       tv.Status,
-							Results:      tv.Results,
-							Exonerations: tv.Exonerations,
-							Variant:      tv.Variant,
-							TestMetadata: tv.TestMetadata,
-							SourcesId:    tv.SourcesId,
-							Instruction:  tv.Instruction,
+							TestId:           tv.TestId,
+							VariantHash:      tv.VariantHash,
+							TestIdStructured: tv.TestIdStructured,
+							Status:           tv.Status,
+							Results:          tv.Results,
+							Exonerations:     tv.Exonerations,
+							Variant:          tv.Variant,
+							TestMetadata:     tv.TestMetadata,
+							SourcesId:        tv.SourcesId,
+							Instruction:      tv.Instruction,
 						}))
 					}
 				}
