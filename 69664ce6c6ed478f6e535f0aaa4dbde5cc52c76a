@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0afa8407_e53787a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2025-04-29T20:28:50Z",
+      "side": 1,
+      "message": "Is this normal? So many changes after I ran gen proto.",
+      "revId": "69664ce6c6ed478f6e535f0aaa4dbde5cc52c76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
