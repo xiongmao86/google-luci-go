@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c995807_4f766789",
+        "filename": "milo/ui/src/common/components/gm3_styled_components/gm3_styled_components.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-29T06:39:03Z",
+      "side": 1,
+      "message": "This is a lot of styled components.  Should we set up an MUI theme instead?",
+      "revId": "324d5542c85c9b722532ff10fa12e160073c5da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
