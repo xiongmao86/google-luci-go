@@ -16,6 +16,24 @@
       "message": "Just as a high-level comment. There will be a LOT of these problematic call sites in the infra tree.\n\nWe considered a best practice for a long time to just call `return errors.Annotate(err, \"askldjaskldjaslkjdaskljd\").Err()` at the end of a function because we looked at the implementation and it Did The Right Thing™ when `err` was `nil`.",
       "revId": "db4733e72d50cb8936119e643040feff6d87e280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f9c08ee_06c1587d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-29T23:18:01Z",
+      "side": 1,
+      "message": "Yep, I considered this best practice too - the alternative would be to keep a non-standard errors.X function (errors.Wrap(err, fmt, args))... maybe that\u0027s better?\n\nedit: I added errors.WrapIf",
+      "parentUuid": "e4fa7e1b_1525f7bc",
+      "revId": "db4733e72d50cb8936119e643040feff6d87e280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
