@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4fa7e1b_1525f7bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-29T17:26:53Z",
+      "side": 1,
+      "message": "Just as a high-level comment. There will be a LOT of these problematic call sites in the infra tree.\n\nWe considered a best practice for a long time to just call `return errors.Annotate(err, \"askldjaskldjaslkjdaskljd\").Err()` at the end of a function because we looked at the implementation and it Did The Right Thing™ when `err` was `nil`.",
+      "revId": "db4733e72d50cb8936119e643040feff6d87e280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
