@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed83c16_96181825",
+        "filename": "swarming/server/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-29T18:45:45Z",
+      "side": 1,
+      "message": "Same bucketer as [the py side](https://source.chromium.org/chromium/_/chromium/infra/luci/luci-py/+/10c47b6ae72102d2863f77df6349281a246d862e:appengine/third_party/gae_ts_mon/common/distribution.py;l\u003d119).",
+      "revId": "50f1e151cb90ee0ee4ac3e93028d05d2c18602dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6abbab73_cd0ea49f",
+        "filename": "swarming/server/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-04-29T18:45:45Z",
+      "side": 1,
+      "message": "same bucketer as [the py side](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/luci/appengine/swarming/ts_mon_metrics.py;l\u003d158;drc\u003d2a6fca225e4504cbb3d2d5e3947517f6ed86cfd8)",
+      "revId": "50f1e151cb90ee0ee4ac3e93028d05d2c18602dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
