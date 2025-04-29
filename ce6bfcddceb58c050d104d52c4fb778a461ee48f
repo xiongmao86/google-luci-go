@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cdeff07_e14deeca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T16:40:16Z",
+      "side": 1,
+      "message": "Well, this looks like shit now https://chrome-internal-review.googlesource.com/c/infradata/k8s/+/8232162/1/projects/luci-resultdb/prod/generated/envoy.gen.yaml",
+      "revId": "ce6bfcddceb58c050d104d52c4fb778a461ee48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
