@@ -45,7 +45,7 @@ NOTE: The original stdout/stderr log for this step is available at
 annotation.stdout/annotation.stderr log stream.
 `
 
-func check(err error) {
+func check(err error, msg ...string) {
 	if err != nil {
 		panic(err)
 	}
@@ -99,7 +99,10 @@ func main() {
 			CloseSteps:             true,
 			AnnotationUpdated: func(annBytes []byte) {
 				ann := &annopb.Step{}
-				check(errors.Annotate(proto.Unmarshal(annBytes, ann), "failed to parse annotation proto").Err())
+				err := proto.Unmarshal(annBytes, ann)
+				if err != nil {
+					check(errors.Annotate(err, "failed to parse annotation proto").Err())
+				}
 				sendAnnotations(ann)
 			},
 		})
