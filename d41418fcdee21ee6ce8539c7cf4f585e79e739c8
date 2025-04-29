@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a8da41d_f9a4c2a6",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 115
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T21:44:53Z",
+      "side": 1,
+      "message": "it maybe useful for debugging to print if there\u0027s an RAPT token available (and its expiry time)",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 33
+      },
+      "revId": "d41418fcdee21ee6ce8539c7cf4f585e79e739c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
