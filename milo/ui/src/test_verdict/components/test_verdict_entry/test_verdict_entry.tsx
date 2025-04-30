@@ -90,7 +90,13 @@ export function TestVerdictEntry({
   const { data, isLoading, isError, error } = useQuery({
     ...client.BatchGetTestVariants.query({
       invocation: 'invocations/' + invocationId,
-      testVariants: [{ testId, variantHash }],
+      testVariants: [
+        {
+          testId: testId,
+          variantHash: variantHash,
+          testIdStructured: undefined,
+        },
+      ],
       resultLimit: RESULT_LIMIT,
     }),
     select: (data) => data as OutputBatchGetTestVariantResponse,
