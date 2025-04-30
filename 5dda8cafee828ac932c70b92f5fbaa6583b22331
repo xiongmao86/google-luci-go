@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3941779_4d90eade",
+        "filename": "resultdb/pbutil/test_id.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-30T01:33:30Z",
+      "side": 1,
+      "message": "ValidateStructuredTestIdentifierForQuery",
+      "revId": "5dda8cafee828ac932c70b92f5fbaa6583b22331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82da22eb_b50d6d23",
+        "filename": "resultdb/pbutil/test_id.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-30T01:33:30Z",
+      "side": 1,
+      "message": "ValidateStructuredTestIdentifierForStorage",
+      "revId": "5dda8cafee828ac932c70b92f5fbaa6583b22331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bddfa1e8_fc2e1bde",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-04-30T01:33:30Z",
+      "side": 1,
+      "message": "\u003e  this field may be specified as an alternative to module_variant.\n\nThis is not reflected in `ValidateStructuredTestIdentifierForQuery`, which ensure variant and variantHash to match when variantHash is not empty.",
+      "revId": "5dda8cafee828ac932c70b92f5fbaa6583b22331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
