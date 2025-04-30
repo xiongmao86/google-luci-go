@@ -119,6 +119,16 @@ const columns = [
       flex: 1,
     },
     valueGetter: (rr: ResourceRequest) =>
+      toIsoString(rr.procurementTargetDeliveryDate),
+  },
+  {
+    id: 'material_sourcing_actual_delivery_date',
+    gridColDef: {
+      field: 'material_sourcing_actual_delivery_date',
+      headerName: 'Material Sourcing Actual Delivery Date',
+      flex: 1,
+    },
+    valueGetter: (rr: ResourceRequest) =>
       toIsoString(rr.procurementActualDeliveryDate),
   },
   {
@@ -126,6 +136,16 @@ const columns = [
     gridColDef: {
       field: 'build_target_delivery_date',
       headerName: 'Build Target Delivery Date',
+      flex: 1,
+    },
+    valueGetter: (rr: ResourceRequest) =>
+      toIsoString(rr.buildTargetDeliveryDate),
+  },
+  {
+    id: 'build_actual_delivery_date',
+    gridColDef: {
+      field: 'build_actual_delivery_date',
+      headerName: 'Build Actual Delivery Date',
       flex: 1,
     },
     valueGetter: (rr: ResourceRequest) =>
@@ -138,6 +158,15 @@ const columns = [
       headerName: 'QA Target Delivery Date',
       flex: 1,
     },
+    valueGetter: (rr: ResourceRequest) => toIsoString(rr.qaTargetDeliveryDate),
+  },
+  {
+    id: 'qa_actual_delivery_date',
+    gridColDef: {
+      field: 'qa_actual_delivery_date',
+      headerName: 'QA Actual Delivery Date',
+      flex: 1,
+    },
     valueGetter: (rr: ResourceRequest) => toIsoString(rr.qaActualDeliveryDate),
   },
   {
@@ -145,6 +174,16 @@ const columns = [
     gridColDef: {
       field: 'config_target_delivery_date',
       headerName: 'Config Target Delivery Date',
+      flex: 1,
+    },
+    valueGetter: (rr: ResourceRequest) =>
+      toIsoString(rr.configTargetDeliveryDate),
+  },
+  {
+    id: 'config_actual_delivery_date',
+    gridColDef: {
+      field: 'config_actual_delivery_date',
+      headerName: 'Config Actual Delivery Date',
       flex: 1,
     },
     valueGetter: (rr: ResourceRequest) =>
