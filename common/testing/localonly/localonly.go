@@ -15,42 +15,11 @@
 package localonly
 
 import (
-	"log"
-	"os"
-	"regexp"
 	"testing"
+
+	"go.chromium.org/luci/common/testing/citest"
 )
 
-var bugPattern = regexp.MustCompile(`b/[0-9]+`)
-
-// Because skips a test in CI and writes a reference to the bug in the logs.
-//
-// This function is a kinder alternative to t.Skip(...) for tests that work okay locally
-// but are breaking for various reasons in CI.
-//
-// Please do not use this function as an excuse to write bad tests.
-//
-// In a perfect world, this function would never be used.
 func Because(t testing.TB, bug string) {
-	if !bugPattern.MatchString(bug) {
-		log.Fatal(`Local only tests are technical debt. You must include a valid bug number.`)
-	}
-	if isRunningInCI() {
-		t.Skipf("skipping test in CI due to %s", bug)
-	} else {
-		t.Logf("test is marked local-only due to %s", bug)
-	}
-}
-
-// Function isRunningInCI guesses whether we are running in a CI.
-func isRunningInCI() bool {
-	switch {
-	case os.Getenv("CI") != "":
-		return true
-	case os.Getenv("SWARMING_HEADLESS") != "":
-		return true
-	case os.Getenv("CHROME_HEADLESS") != "":
-		return true
-	}
-	return false
+	citest.LocalOnlyBecause(t, bug)
 }
