@@ -358,6 +358,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd84bcbb_d5f403f8",
+        "filename": "auth/internal/disk_cache_test.go",
+        "patchSetId": 94
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-30T01:40:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c186471_49c7a7e2",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 8
+      },
+      "revId": "86d2b9c118ff70cd7dee3f1585dc2e81bfba0d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38149e2d_c4ea96c9",
