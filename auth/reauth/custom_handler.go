@@ -344,8 +344,8 @@ func pluginEncode(v any) ([]byte, error) {
 	if err != nil {
 		return nil, errors.Annotate(err, "pluginEncode").Err()
 	}
-	if len(body) > math.MaxUint32 {
-		return nil, errors.Reason("pluginEncode: body too big").Err()
+	if uint64(len(body)) > math.MaxUint32 {
+		return nil, errors.Reason("pluginEncode: body too big (%d bytes)", len(body)).Err()
 	}
 	msg := make([]byte, len(body)+4)
 	if _, err = binary.Encode(msg[:4], pluginHeaderOrder, uint32(len(body))); err != nil {
