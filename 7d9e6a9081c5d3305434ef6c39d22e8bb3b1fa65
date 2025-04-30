@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a371cdff_1683908d",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-30T21:52:01Z",
+      "side": 1,
+      "message": "Sorry, the code in `main.go` is a bit WIP, main focus for initial review is caching impl details, I\u0027ll patch up the glue in `main.go` as well as add tests when the impl is solid.",
+      "parentUuid": "5ad0dbd8_29634283",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 4
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6b68324_20c45c06",
         "filename": "client/cmd/git-credential-luci/main.go",
         "patchSetId": 29
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-29T22:17:07Z",
       "side": 1,
       "message": "this is most likely pointless, git-credential-luci is a short-lived process, nothing will be reading from this cache",
+      "range": {
+        "startLine": 142,
+        "startChar": 3,
+        "endLine": 142,
+        "endChar": 35
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f7f829a_bcb181a5",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-30T21:52:01Z",
+      "side": 1,
+      "message": "Fallback implementation so the code works (without explicit nil handling).  Since we have the impl already for testing...",
+      "parentUuid": "c6b68324_20c45c06",
       "range": {
         "startLine": 142,
         "startChar": 3,
@@ -93,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9eb340c_58d18ee7",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-30T21:52:01Z",
+      "side": 1,
+      "message": "yes, review requirements apply to refs (e.g. official vs dev branches)",
+      "parentUuid": "5b8ef143_46024b37",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 11
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a689d7d8_9b21d7e2",
@@ -106,6 +178,30 @@
       "writtenOn": "2025-04-29T22:17:07Z",
       "side": 1,
       "message": "caching this is bogus, validness of a RAPT cookie changes over time",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10bb1552_2abd6238",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-30T21:52:01Z",
+      "side": 1,
+      "message": "It is, I noted in Check doc comment.  I thought it\u0027d be simpler to cache the response directly than to create a shadow struct that is only missing this field.",
+      "parentUuid": "a689d7d8_9b21d7e2",
       "range": {
         "startLine": 45,
         "startChar": 0,
@@ -162,6 +258,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dcb1561_6d101220",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-30T21:52:01Z",
+      "side": 1,
+      "message": "Sorry, patchset with partial rename, fixed now",
+      "parentUuid": "3a545b81_b5395965",
+      "range": {
+        "startLine": 52,
+        "startChar": 43,
+        "endLine": 52,
+        "endChar": 56
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba6a3bb5_8d229e5d",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-30T21:52:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1456699_8ecabe4f",
+      "range": {
+        "startLine": 52,
+        "startChar": 25,
+        "endLine": 52,
+        "endChar": 36
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "498fa8d9_90303467",
@@ -175,6 +319,30 @@
       "writtenOn": "2025-04-29T22:17:07Z",
       "side": 1,
       "message": "how? ReAuthCheckResult has no timestamps in it. Or is it some best effort cleanup of old entries, unrelated to expiry of any tokens or configuration?",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 54
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edcf231f_a5ab9786",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-30T21:52:01Z",
+      "side": 1,
+      "message": "Best effort.  There is no way to actually know when the submit requirement configuration has changed upstream.  But it usually doesn\u0027t change often (like, once every 1+ years), so calling Gerrit RPC repeatedly is inefficient.\n\nThus, some staleness is possible.  I\u0027m treating how this is handled as an impl detail for now, later I\u0027ll need to plumb in some kind of explicit revocation (e.g., when we get a reauth required error from upstream, or at least some manual revocation command).",
+      "parentUuid": "498fa8d9_90303467",
       "range": {
         "startLine": 54,
         "startChar": 3,
@@ -210,6 +378,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4af9c92_9311d4b0",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-30T21:52:01Z",
+      "side": 1,
+      "message": "Git cred helper protocol doesn\u0027t expose access to the ref in a way that would allow us to check it here.  The Gerrit half of the plumbing supports it, the Git/client side doesn\u0027t currently.",
+      "parentUuid": "a5e5468f_c58744bf",
+      "range": {
+        "startLine": 65,
+        "startChar": 36,
+        "endLine": 65,
+        "endChar": 56
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "596e2bef_1e32e390",
         "filename": "common/gerrit/reauth.go",
         "patchSetId": 29
@@ -221,6 +413,30 @@
       "writtenOn": "2025-04-29T22:17:07Z",
       "side": 1,
       "message": "this should probably just be *auth.ReAuthenticator so that the implementation can grab RAPT cookie through it if necessary. This also enforces via types that this is indeed a ReAuth-enabled client.",
+      "range": {
+        "startLine": 83,
+        "startChar": 22,
+        "endLine": 83,
+        "endChar": 41
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd1b23d_a3d3f11e",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-30T21:52:01Z",
+      "side": 1,
+      "message": "RAPT is not necessary for this, but passing it allows us to verify the RAPT.  Currently, this is useful only for debugging, as I (and you) noted the cached validity result for the RAPT is not useful and I plan to heavily cache this so we aren\u0027t hitting Gerrit RPCs all the time.\n\n(Tangent, RAPT will be \"required\" for calling Gerrit RPCs that count as \"code review\", mainly setting labels.  Although, it\u0027s required in the sense that it won\u0027t count as code review, not in the sense that the RPC will fail, which is a different can of worms)",
+      "parentUuid": "596e2bef_1e32e390",
       "range": {
         "startLine": 83,
         "startChar": 22,
@@ -256,6 +472,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2d9ed02_5974ac9b",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-30T21:52:01Z",
+      "side": 1,
+      "message": "So I don\u0027t need to create a shadow copy of the struct type and maintain translation logic.\n\nThe field is still valid for a fresh RPC call, which will be exposed for debugging purposes.",
+      "parentUuid": "8f5c5f10_21b25910",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 87
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ba08fdf_4bc99ff1",
         "filename": "common/gerrit/reauth.go",
         "patchSetId": 29
@@ -267,6 +507,30 @@
       "writtenOn": "2025-04-29T22:17:07Z",
       "side": 1,
       "message": "note unless GetForProject does some probabilistic cache expiration, this is susceptible to a \"cache stampede\" problem if called in a concurrent environment (i.e. a lot of concurrent calls: they all will notice that cache has expired and will all go concurrently call checkGerritProject).",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff26ffbb_4bac03cb",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-30T21:52:01Z",
+      "side": 1,
+      "message": "This is already a problem in a fresh environment that needs to fully populate the cache initially, so I\u0027m not sure it\u0027s worth handling for expiration.\n\nty for pointing it out though.",
+      "parentUuid": "4ba08fdf_4bc99ff1",
       "range": {
         "startLine": 106,
         "startChar": 0,
@@ -300,6 +564,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "698f4251_bfd2a5d8",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-30T21:52:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eff5434b_d0140570",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 10
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "117b5a99_5a0c18e3",
@@ -313,6 +601,30 @@
       "writtenOn": "2025-04-29T22:17:07Z",
       "side": 1,
       "message": "I don\u0027t think this will be populating RAPT cookie.",
+      "range": {
+        "startLine": 130,
+        "startChar": 45,
+        "endLine": 130,
+        "endChar": 46
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "632ab1c1_5e6a270c",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-04-30T21:52:01Z",
+      "side": 1,
+      "message": "don\u0027t understand (maybe comment is outdated)?  RAPT cookie will be populated by ReAuthenticator.Client.",
+      "parentUuid": "117b5a99_5a0c18e3",
       "range": {
         "startLine": 130,
         "startChar": 45,
