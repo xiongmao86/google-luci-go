@@ -167,7 +167,8 @@ func ReadBuildFile(buildFilePath string) (ret *bbpb.Build, err error) {
 		return nil, err
 	}
 	if !codec.IsNoop() {
-		file, err := os.Open(buildFilePath)
+		var file *os.File
+		file, err = os.Open(buildFilePath)
 		if err != nil {
 			return nil, errors.Annotate(err, "opening build file %q", buildFilePath).Err()
 		}
@@ -192,7 +193,8 @@ func WriteBuildFile(buildFilePath string, build *bbpb.Build) (err error) {
 		return err
 	}
 	if !codec.IsNoop() {
-		file, err := os.Create(buildFilePath)
+		var file *os.File
+		file, err = os.Create(buildFilePath)
 		if err != nil {
 			return errors.Annotate(err, "opening build file %q", buildFilePath).Err()
 		}
