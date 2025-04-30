@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "898c1a78_987e671d",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-04-30T04:08:52Z",
+      "side": 1,
+      "message": "This is redundant paren?",
+      "range": {
+        "startLine": 355,
+        "startChar": 16,
+        "endLine": 355,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eff0d80f_377e27b0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth/reauth/custom_handler.go",
+              "range": {
+                "startLine": 355,
+                "startChar": 0,
+                "endLine": 356,
+                "endChar": 0
+              },
+              "replacement": "\tif len(body) \u003e math.MaxInt-4 {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "83115cc79934f3b02a5a019ee1ed2ea7f7035c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
