@@ -464,7 +464,7 @@ func (s *ReservationServer) expireSliceBasedOnReservation(ctx context.Context, r
 func (s *ReservationServer) expireSlice(ctx context.Context, task *internalspb.TaskPayload, code internalspb.ExpireSliceRequest_Reason, culpritRBEBotID, details string) error {
 	// Use `/prpc/swarming.internals.rbe.Internals/ExpireSlice` as the pseudo
 	// route for traffic migration, even though the Go server uses
-	// tasks.ExpireSliceTxn instead of the real RPC to expire slice.
+	// tasks.ExpireSliceTxn instead of the real RPC to expire slice. random change
 	percent := s.cfg.Cached(ctx).RouteToGoPercent("/prpc/swarming.internals.rbe.Internals/ExpireSlice")
 	if percent != 0 && (percent == 100 || mathrand.Intn(ctx, 100) < percent) {
 		// Do not log when 100% of requests are configured to be routed to Go, this
