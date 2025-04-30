@@ -34,6 +34,24 @@
       ],
       "revId": "2118fda1e95f838f3f959e69112f61d7c6116f6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b96bfce_474df7c1",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-04-30T03:26:26Z",
+      "side": 1,
+      "message": "Made https://crrev.com/c/6497426",
+      "parentUuid": "83ae5928_26f5bd39",
+      "revId": "2118fda1e95f838f3f959e69112f61d7c6116f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
