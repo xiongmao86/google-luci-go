@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "999848f8_afbf101a",
+        "filename": "milo/ui/src/test_verdict/components/test_verdict_entry/test_verdict_entry.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2025-04-30T22:33:27Z",
+      "side": 1,
+      "message": "@mdraz@google.com Can you take a look to see if this change works for you?",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 8
+      },
+      "revId": "e9179ef2802c58827e1df98e4d92b8f4e9ebe0b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
