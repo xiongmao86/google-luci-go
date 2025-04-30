@@ -16,6 +16,23 @@
       "message": "PTAL. Recently I\u0027ve seen a lot of bug reports regarding bots mysteriously dying. And 90% of them are due to OOMs inside the task. I hope this change will make OOM-induced failures less mysterious.\n\nI\u0027ll also make Swarming bot task_runner recognize -9 (SIGKILL) and -15 (SIGTERM) process exit codes and announce that they may be caused by the task running out of memory. Unfortunately, this likely won\u0027t help much for cases when e.g. siso is being killed, since there are like 10 layers of other processes between the task_runner and siso. Hopefully some of them will log -9 exit code or something.\n\nI looked at detecting OOM kills programmatically, but it appears to be either non-trivial (e.g. need to maintain a cgroup) or hacky (kernel log parsing...). Maybe some other day...",
       "revId": "04e6261ac27cfb49b9cc416e191609f78181eda5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "965948cc_0e595e2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2025-04-30T22:43:24Z",
+      "side": 1,
+      "message": "Nice.  We\u0027ve been discussing this for various reasons as well.",
+      "revId": "04e6261ac27cfb49b9cc416e191609f78181eda5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
