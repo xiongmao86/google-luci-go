@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83ae5928_26f5bd39",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-04-30T03:02:18Z",
+      "side": 1,
+      "message": "Does this cause\nhttps://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket/8716202425461774145/+/u/cipd_windows-386:_build/stdout#:~:text\u003dauth%5Creauth%5Ccustom_handler.go%3A347%3A17%3A%20math.MaxUint32%20(untyped%20int%20constant%204294967295)%20overflows%20int\n?",
+      "fixSuggestions": [
+        {
+          "fixId": "e25e5a5c_d85d2858",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth/reauth/custom_handler.go",
+              "range": {
+                "startLine": 349,
+                "startChar": 0,
+                "endLine": 350,
+                "endChar": 0
+              },
+              "replacement": "\tif uint64(len(body)) \u003e math.MaxUint32 {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2118fda1e95f838f3f959e69112f61d7c6116f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
