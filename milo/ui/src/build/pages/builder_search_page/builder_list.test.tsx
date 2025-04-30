@@ -118,7 +118,7 @@ describe('<BuilderList />', () => {
           ],
         },
       },
-      expect.anything(),
+      undefined,
     );
 
     // Filter builder.
@@ -144,7 +144,7 @@ describe('<BuilderList />', () => {
           ],
         },
       },
-      expect.anything(),
+      undefined,
     );
 
     // Fuzzy search builder.
@@ -165,7 +165,7 @@ describe('<BuilderList />', () => {
           ],
         },
       },
-      expect.anything(),
+      undefined,
     );
   });
 });

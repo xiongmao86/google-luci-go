@@ -71,7 +71,7 @@ describe('useVirtualizedQuery', () => {
     expect(queryFn).toHaveBeenCalledWith(140, 160);
     expect(result.current.get(100)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
     expect(result.current.get(120)).toMatchObject({
@@ -84,7 +84,7 @@ describe('useVirtualizedQuery', () => {
     });
     expect(result.current.get(160)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
   });
@@ -122,12 +122,12 @@ describe('useVirtualizedQuery', () => {
     expect(queryFn).not.toHaveBeenCalledWith(100, 120);
     expect(result.current.get(80)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
     expect(result.current.get(100)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
     // Items in `[start, end) ∩ [prevStart, prevEnd)` is still accessible.
@@ -137,7 +137,7 @@ describe('useVirtualizedQuery', () => {
     });
     expect(result.current.get(140)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
 
@@ -148,7 +148,7 @@ describe('useVirtualizedQuery', () => {
     expect(queryFn).toHaveBeenCalledWith(100, 120);
     expect(result.current.get(80)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
     expect(result.current.get(100)).toMatchObject({
@@ -162,7 +162,7 @@ describe('useVirtualizedQuery', () => {
     });
     expect(result.current.get(140)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
 
@@ -172,12 +172,12 @@ describe('useVirtualizedQuery', () => {
     expect(queryFn).toHaveBeenCalledTimes(3);
     expect(result.current.get(80)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
     expect(result.current.get(100)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
     // Items in `[start, end) ∩ [prevStart, prevEnd)` is still accessible.
@@ -242,7 +242,7 @@ describe('useVirtualizedQuery', () => {
     expect(queryFn).toHaveBeenCalledWith(100, 120);
     expect(result.current.get(70)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
     expect(result.current.get(80)).toMatchObject({
@@ -255,7 +255,7 @@ describe('useVirtualizedQuery', () => {
     });
     expect(result.current.get(123)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
   });
@@ -366,7 +366,7 @@ describe('useVirtualizedQuery', () => {
     expect(queryFn).toHaveBeenCalledWith(80, 100);
     expect(result.current.get(70)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
     expect(result.current.get(80)).toMatchObject({
@@ -403,7 +403,7 @@ describe('useVirtualizedQuery', () => {
     expect(queryFn).toHaveBeenCalledWith(140, 160);
     expect(result.current.get(100)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
     expect(result.current.get(120)).toMatchObject({
@@ -416,7 +416,7 @@ describe('useVirtualizedQuery', () => {
     });
     expect(result.current.get(160)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
   });
@@ -449,7 +449,7 @@ describe('useVirtualizedQuery', () => {
     expect(queryFn).toHaveBeenCalledWith(140, 160);
     expect(result.current.get(100)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
     expect(result.current.get(120)).toMatchObject({
@@ -462,7 +462,7 @@ describe('useVirtualizedQuery', () => {
     });
     expect(result.current.get(160)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
   });
@@ -496,7 +496,7 @@ describe('useVirtualizedQuery', () => {
     expect(queryFn).toHaveBeenCalledWith(140, 160);
     expect(result.current.get(80)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
     expect(result.current.get(100)).toMatchObject({
@@ -513,7 +513,7 @@ describe('useVirtualizedQuery', () => {
     });
     expect(result.current.get(160)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
   });
@@ -546,7 +546,7 @@ describe('useVirtualizedQuery', () => {
     expect(queryFn).toHaveBeenCalledWith(120, 140);
     expect(result.current.get(101)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
     expect(result.current.get(120)).toMatchObject({
@@ -559,7 +559,7 @@ describe('useVirtualizedQuery', () => {
     });
     expect(result.current.get(140)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
   });
@@ -592,7 +592,7 @@ describe('useVirtualizedQuery', () => {
     expect(queryFn).toHaveBeenCalledWith(180, 198);
     expect(result.current.get(155)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
     expect(result.current.get(162)).toMatchObject({
@@ -609,7 +609,7 @@ describe('useVirtualizedQuery', () => {
     });
     expect(result.current.get(202)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
   });
@@ -659,7 +659,7 @@ describe('useVirtualizedQuery', () => {
     expect(queryFn).toHaveBeenCalledWith(140, 145);
     expect(result.current.get(70)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
     expect(result.current.get(80)).toMatchObject({
@@ -677,7 +677,7 @@ describe('useVirtualizedQuery', () => {
     });
     expect(result.current.get(150)).toMatchObject({
       data: undefined,
-      status: 'loading',
+      status: 'pending',
       fetchStatus: 'idle',
     });
   });
