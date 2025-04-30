@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6be0fd31_f7f8d4b3",
+        "filename": "auth/reauth.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-30T23:34:00Z",
+      "side": 1,
+      "message": "nit: as a third party import, it should be in a separate import group after stdlib and before go.chromium.org\n\nOur linter infra has a bug where it doesn\u0027t recognize this kind of lint (because it is reported for line 23, where it expects to find the import, and because this CL doesn\u0027t touch line 23, the lint is ignored).",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "08f4d039e61d611cd59561abe93178efc4320e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
