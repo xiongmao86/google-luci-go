@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc1f956b_e57a80fa",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-30T03:53:30Z",
+      "side": 1,
+      "message": "This may overflow too (probably not in practice since you\u0027d have a hard time creating a slice near ~2 GB on an x86 go system due to limits on addressable memory), should we add another check?\nSee: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6497427",
+      "range": {
+        "startLine": 350,
+        "startChar": 20,
+        "endLine": 350,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c4d3e852_fabd3ca5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth/reauth/custom_handler.go",
+              "range": {
+                "startLine": 350,
+                "startChar": 0,
+                "endLine": 351,
+                "endChar": 0
+              },
+              "replacement": "\tmsgLen :\u003d len(body) + 4\n\tif msgLen \u003c len(body) {\n\t\treturn nil, errors.Reason(\"pluginEncode: msgLen overflow\").Err()\n\t}\n\tmsg :\u003d make([]byte, msgLen)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "816219d5ca182f7c619b9457c6ce12112f511138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb8498d_75295fcc",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-30T03:53:30Z",
+      "side": 1,
+      "message": "When I looked at this, I noticed this check was also buggy (cast uint32 to int which may be only 32 bits).",
+      "range": {
+        "startLine": 371,
+        "startChar": 4,
+        "endLine": 371,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3611b604_c089fbcc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth/reauth/custom_handler.go",
+              "range": {
+                "startLine": 371,
+                "startChar": 0,
+                "endLine": 372,
+                "endChar": 0
+              },
+              "replacement": "\tif uint32(len(d)-4) !\u003d bodyLen {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "816219d5ca182f7c619b9457c6ce12112f511138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
