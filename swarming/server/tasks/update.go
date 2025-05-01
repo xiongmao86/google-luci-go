@@ -59,8 +59,11 @@ type UpdateOp struct {
 }
 
 type UpdateTxnOutcome struct {
-	// Whether the bot should stop running the task.
+	// MustStop indicates whether the bot should stop running the task.
 	MustStop bool
+
+	// StopReason is the reason why the task must stop.
+	StopReason string
 }
 
 // UpdateTxn runs the transactional logic to update a single task.
@@ -87,7 +90,7 @@ func (m *managerImpl) UpdateTxn(ctx context.Context, op *UpdateOp) (*UpdateTxnOu
 		// completed with BOT_DIED or KILLED states). Inform the bot to stop
 		// running it.
 		logging.Debugf(ctx, "task %q is already completed with state %s", taskID, trs.State)
-		return &UpdateTxnOutcome{MustStop: true}, nil
+		return &UpdateTxnOutcome{MustStop: true, StopReason: "Task is already completed by server"}, nil
 	}
 
 	toPut := []any{trr, trs}
@@ -113,7 +116,12 @@ func (m *managerImpl) UpdateTxn(ctx context.Context, op *UpdateOp) (*UpdateTxnOu
 		return nil, status.Errorf(codes.Internal, "failed to update task %q: %s", taskID, err)
 	}
 
-	return &UpdateTxnOutcome{MustStop: trr.Killing}, nil
+	stopReason := ""
+	if trr.Killing {
+		stopReason = "Killing task"
+	}
+
+	return &UpdateTxnOutcome{MustStop: trr.Killing, StopReason: stopReason}, nil
 }
 
 // runUpdateTxn performs the shared updates on task result entities for both
