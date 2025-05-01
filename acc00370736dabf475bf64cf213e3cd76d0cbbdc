@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4dd4e61b_c2ea8e77",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-01T21:27:43Z",
+      "side": 1,
+      "message": "Also this means that scripts and things will break during refactorings.\n\nI get that using `SWARMING_INTEGRATION_TESTS` introduces another layer of namespacing, but I think it\u0027s worth it to keep the implementation simple.",
+      "parentUuid": "a52ce577_fb429b8c",
+      "range": {
+        "startLine": 60,
+        "startChar": 26,
+        "endLine": 60,
+        "endChar": 40
+      },
+      "revId": "acc00370736dabf475bf64cf213e3cd76d0cbbdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ca857e0_bf72f30e",
         "filename": "common/testing/localonly/localonly.go",
         "patchSetId": 2
