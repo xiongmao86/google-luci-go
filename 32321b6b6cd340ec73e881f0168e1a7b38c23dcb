@@ -91,6 +91,30 @@
       },
       "revId": "32321b6b6cd340ec73e881f0168e1a7b38c23dcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac456880_15a6bb4b",
+        "filename": "analysis/internal/ants/testresults/exporter/hash.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-01T07:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca21944b_2e69d100",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 143
+      },
+      "revId": "32321b6b6cd340ec73e881f0168e1a7b38c23dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
