@@ -16,6 +16,91 @@
       "message": "Changed column names according to what we discussed.",
       "revId": "f47f2b89dcaed3d674b8bb6e9178fd3586d7e88d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee00647_1aa3eeb7",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-05-01T19:06:06Z",
+      "side": 1,
+      "message": "There is a field in BQ called \"execution_status\" which should be used in place of Fulfillment Status. It is not a label change but actual replacement of this existing column.",
+      "fixSuggestions": [
+        {
+          "fixId": "5f88e9a7_db848f38",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "import { executionStatusDisplayValueMap } from \u0027@/fleet/utils/execution_status\u0027;\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "  ResourceRequest_ExecutionStatus,\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "    id: \u0027execution_status\u0027,\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "      field: \u0027execution_status\u0027,\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "      rr.executionStatus !\u003d\u003d undefined\n        ? executionStatusDisplayValueMap[\n            ResourceRequest_ExecutionStatus[\n              rr.executionStatus\n            ] as keyof typeof ResourceRequest_ExecutionStatus\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f47f2b89dcaed3d674b8bb6e9178fd3586d7e88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
