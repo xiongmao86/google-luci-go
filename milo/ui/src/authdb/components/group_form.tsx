@@ -132,8 +132,13 @@ export function GroupForm({ name, refetchList }: GroupFormProps) {
       membersRef.current?.resetToSavedValues();
       globsRef.current?.resetToSavedValues();
       subgroupsRef.current?.resetToSavedValues();
-      setDescription(savedDescription);
-      setOwners(savedOwners);
+      // If there is an error editing, reset that field to original value & into edit (textfield) mode.
+      if (description !== savedDescription) {
+        setDescriptionMode(true);
+      }
+      if (owners !== savedOwners) {
+        setOwnersMode(true);
+      }
     },
   });
 
