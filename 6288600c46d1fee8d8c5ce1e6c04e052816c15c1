@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "700653e6_711e3f42",
+        "filename": "milo/ui/src/fleet/components/actions/autorepair/shared.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-05-01T21:44:38Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"shcedule\" is a possible misspelling of \"schedule\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"shcedule\" is a possible misspelling of \"schedule\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 49,
+        "startChar": 23,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "6288600c46d1fee8d8c5ce1e6c04e052816c15c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
