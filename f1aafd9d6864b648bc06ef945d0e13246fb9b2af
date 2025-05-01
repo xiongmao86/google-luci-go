@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e86614a_7bc735ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-01T21:34:35Z",
+      "side": 1,
+      "message": "I don\u0027t think the bot checks `ok` so maybe it doesn\u0027t really matter what the value is",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "f1aafd9d6864b648bc06ef945d0e13246fb9b2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36da8496_5e666ab1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-01T21:34:35Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "f1aafd9d6864b648bc06ef945d0e13246fb9b2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
