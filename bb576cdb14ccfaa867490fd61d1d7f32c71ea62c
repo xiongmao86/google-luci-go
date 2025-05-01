@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c569d55_2dc68836",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-01T21:45:09Z",
+      "side": 1,
+      "message": "That\u0027s a very good catch. Done.",
+      "parentUuid": "a9004641_77ead5b3",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 8
+      },
+      "revId": "bb576cdb14ccfaa867490fd61d1d7f32c71ea62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5ac48c0_3e0891ee",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-01T21:34:31Z",
       "side": 1,
       "message": "give a hint how to unskip them, e.g. `\"skipping CI test: %s_INTEGRATION_TESTS is not set\"`",
+      "range": {
+        "startLine": 68,
+        "startChar": 10,
+        "endLine": 68,
+        "endChar": 40
+      },
+      "revId": "bb576cdb14ccfaa867490fd61d1d7f32c71ea62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73ec61a1_054556e0",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-01T21:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5ac48c0_3e0891ee",
       "range": {
         "startLine": 68,
         "startChar": 10,
