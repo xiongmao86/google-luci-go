@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b79365f_1b074880",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-01T21:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fb7160d_c0aec57a",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "acc00370736dabf475bf64cf213e3cd76d0cbbdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9479fd5_ca7ecbf0",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-05-01T21:00:24Z",
       "side": 1,
       "message": "can it be a go package path instead? then we don\u0027t need to come up with a new identifier\n\nINTEGRATION_TESTS env var can be a comma-separated list of package paths",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 97
+      },
+      "revId": "acc00370736dabf475bf64cf213e3cd76d0cbbdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1605a72d_d094987e",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-01T21:25:24Z",
+      "side": 1,
+      "message": "This comment and the comment on `project string` in the function `CITest` are basically the same discussion.\n\nI am closing this comment and using the other comment for this discussion.",
+      "parentUuid": "e9479fd5_ca7ecbf0",
       "range": {
         "startLine": 47,
         "startChar": 2,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a52ce577_fb429b8c",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-01T21:25:24Z",
+      "side": 1,
+      "message": "I think that\u0027s a bad idea because different packages slice themselves into packages coarsely or finely.\n\nRight now that decision has no impact on runtime behavior (other than perhaps missed opportunities for optimization).\n\nI would be open to marking subproject boundaries with some kind of metadata-bearing file, such as:\n\n```\n$ cat someproject.anythingbutyaml\n{\n  \"name\": \"GREGS_AWESOME_PROJECT\"\n}\n```\n\nAnd then having a presubmit check or whatever that checks consistency between arguments to `CITest(...)` and project config files.\n\n--------------\n\nThe other thing that we need to consider is the magical meaning of the special string `1`, which is used, by convention to turn on all integration tests.\n\n--------------\n\nI was hoping for an implementation that\u0027s simple enough that no explicit design is required.\n\nIn my opinion, using something like comma or semicolon or whatever -delimited go paths brings us into the territory of needing a design.",
+      "parentUuid": "5065dbe3_d916b215",
+      "range": {
+        "startLine": 60,
+        "startChar": 26,
+        "endLine": 60,
+        "endChar": 40
+      },
+      "revId": "acc00370736dabf475bf64cf213e3cd76d0cbbdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ca857e0_bf72f30e",
         "filename": "common/testing/localonly/localonly.go",
         "patchSetId": 2
@@ -100,6 +172,30 @@
       "writtenOn": "2025-05-01T21:00:24Z",
       "side": 1,
       "message": "can we delete this package instead and always use citest.LocalOnlyBecause?",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "acc00370736dabf475bf64cf213e3cd76d0cbbdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e337ba_ac3c904e",
+        "filename": "common/testing/localonly/localonly.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-01T21:25:24Z",
+      "side": 1,
+      "message": "Done.\n\n`localonly` is currently used in infra but not in luci.\n\nThis will cost me a roll after it lands, but that is okay.",
+      "parentUuid": "5ca857e0_bf72f30e",
       "range": {
         "startLine": 15,
         "startChar": 8,
