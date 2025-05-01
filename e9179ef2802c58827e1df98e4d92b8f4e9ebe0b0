@@ -22,6 +22,30 @@
       },
       "revId": "e9179ef2802c58827e1df98e4d92b8f4e9ebe0b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e8d2aee_0cf2e0f5",
+        "filename": "milo/ui/src/test_verdict/components/test_verdict_entry/test_verdict_entry.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-01T06:50:24Z",
+      "side": 1,
+      "message": "no but I have created a CL to make make this doable: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6504618",
+      "parentUuid": "999848f8_afbf101a",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 8
+      },
+      "revId": "e9179ef2802c58827e1df98e4d92b8f4e9ebe0b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
