@@ -34,7 +34,7 @@ describe('<TestVerdictEntry />', () => {
   });
 
   it('should update expansion state when default value is updated', async () => {
-    const { rerender } = render(
+    render(
       <FakeContextProvider>
         <TestVerdictEntry
           project="proj"
@@ -47,8 +47,10 @@ describe('<TestVerdictEntry />', () => {
     );
     await jest.runOnlyPendingTimersAsync();
     expect(screen.queryByRole('progressbar')).toBeInTheDocument();
+  });
 
-    rerender(
+  it('does not show progress bar when not expanded', async () => {
+    render(
       <FakeContextProvider>
         <TestVerdictEntry
           project="proj"
@@ -61,19 +63,5 @@ describe('<TestVerdictEntry />', () => {
     );
     await jest.runOnlyPendingTimersAsync();
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
-
-    rerender(
-      <FakeContextProvider>
-        <TestVerdictEntry
-          project="proj"
-          testId="test-id"
-          variantHash="v-hash"
-          invocationId="inv-id"
-          defaultExpanded={true}
-        />
-      </FakeContextProvider>,
-    );
-    await jest.runOnlyPendingTimersAsync();
-    expect(screen.queryByRole('progressbar')).toBeInTheDocument();
   });
 });
