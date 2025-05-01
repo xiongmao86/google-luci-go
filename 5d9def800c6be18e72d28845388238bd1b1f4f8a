@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ac1ff37_db6d1905",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-01T21:46:51Z",
+      "side": 1,
+      "message": "Vadim, this change might be controversial.\n\nI changed `wantIntegrationTest(\"SWARMING\")` to `wantIntegrationTest(\"SWARMING_INTEGRATION_TESTS\")`.\n\nI want to make it as obvious as possible to a casual observer what the environment variable that controls the test actually is.\n\nWhat do you think?",
+      "revId": "5d9def800c6be18e72d28845388238bd1b1f4f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa21844e_d7cc785f",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-01T21:46:51Z",
+      "side": 1,
+      "message": "I don\u0027t love `log.Fatal`.\n\nI want a stack trace and a fatal log.",
+      "revId": "5d9def800c6be18e72d28845388238bd1b1f4f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
