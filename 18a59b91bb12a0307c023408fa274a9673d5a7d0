@@ -1,0 +1,198 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d898da26_d704e2a3",
+        "filename": "analysis/internal/ants/testresults/exporter/export.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-01T07:28:16Z",
+      "side": 1,
+      "message": "very optional: make([]*bqpb.AntsTestResultRow_StringPair, 0, len(tv.Variant.GetDef()))\n\n(allocating array to the right capacity might avoid need for resizing -\u003e an unnecessary malloc. I\u0027ll let you judge whether it hurts readability though.)",
+      "range": {
+        "startLine": 91,
+        "startChar": 22,
+        "endLine": 91,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "068d0a5f_25a1e747",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/ants/testresults/exporter/export.go",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "\t\tmoduleParameters :\u003d make([]*bqpb.AntsTestResultRow_StringPair, 0, len(tv.GetVariant().GetDef()))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18a59b91bb12a0307c023408fa274a9673d5a7d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "847f6427_a5b8a1b3",
+        "filename": "analysis/internal/ants/testresults/exporter/export.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-01T07:28:16Z",
+      "side": 1,
+      "message": "tiny nit: this can be .Variant.GetDef() (tv is never nil).",
+      "range": {
+        "startLine": 92,
+        "startChar": 27,
+        "endLine": 92,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "579298cc_334743cb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/ants/testresults/exporter/export.go",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "\t\tfor key, val :\u003d range tv.Variant.GetDef() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18a59b91bb12a0307c023408fa274a9673d5a7d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ba15d94_49bdc267",
+        "filename": "analysis/internal/ants/testresults/exporter/hash.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-01T07:28:16Z",
+      "side": 1,
+      "message": "TIL we can do this. Across the codebase hex.EncodeToString(...) seems to be more popular. But if this works, that\u0027s fine too.",
+      "range": {
+        "startLine": 116,
+        "startChar": 15,
+        "endLine": 116,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "58eb4e8a_266280c4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/ants/testresults/exporter/hash.go",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "\thashString :\u003d hex.EncodeToString(hashBytes)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18a59b91bb12a0307c023408fa274a9673d5a7d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "905266bf_821dc582",
+        "filename": "analysis/internal/ants/testresults/exporter/hash.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-01T07:28:16Z",
+      "side": 1,
+      "message": "N.B. we don\u0027t need GetName(), GetValue() unless we are concerned a string pair can be nil, can they be? (I assumed not.)",
+      "range": {
+        "startLine": 137,
+        "startChar": 18,
+        "endLine": 137,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aa537ccf_0da238e6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/ants/testresults/exporter/hash.go",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "\t\tif paramsCopy[i].Name !\u003d paramsCopy[j].Name {\n\t\t\treturn paramsCopy[i].Name \u003c paramsCopy[j].Name\n"
+            },
+            {
+              "path": "analysis/internal/ants/testresults/exporter/hash.go",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 141,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn paramsCopy[i].Value \u003c paramsCopy[j].Value\n"
+            },
+            {
+              "path": "analysis/internal/ants/testresults/exporter/hash.go",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "\t\tsb.WriteString(p.Name)\n"
+            },
+            {
+              "path": "analysis/internal/ants/testresults/exporter/hash.go",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "\t\tsb.WriteString(p.Value)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18a59b91bb12a0307c023408fa274a9673d5a7d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
