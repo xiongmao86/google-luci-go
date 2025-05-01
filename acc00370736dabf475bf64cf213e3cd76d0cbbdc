@@ -16,6 +16,98 @@
       "message": "ping of friendliness",
       "revId": "acc00370736dabf475bf64cf213e3cd76d0cbbdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fb7160d_c0aec57a",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-01T21:00:24Z",
+      "side": 1,
+      "message": "nit: \"isRunningInCI guesses ...\"",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "acc00370736dabf475bf64cf213e3cd76d0cbbdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9479fd5_ca7ecbf0",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-01T21:00:24Z",
+      "side": 1,
+      "message": "can it be a go package path instead? then we don\u0027t need to come up with a new identifier\n\nINTEGRATION_TESTS env var can be a comma-separated list of package paths",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 97
+      },
+      "revId": "acc00370736dabf475bf64cf213e3cd76d0cbbdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5065dbe3_d916b215",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-01T21:00:24Z",
+      "side": 1,
+      "message": "strictly speaking if we use go package paths, we can theoretically even omit this argument and grab it from the stack trace, though it might be too magical",
+      "range": {
+        "startLine": 60,
+        "startChar": 26,
+        "endLine": 60,
+        "endChar": 40
+      },
+      "revId": "acc00370736dabf475bf64cf213e3cd76d0cbbdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ca857e0_bf72f30e",
+        "filename": "common/testing/localonly/localonly.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-01T21:00:24Z",
+      "side": 1,
+      "message": "can we delete this package instead and always use citest.LocalOnlyBecause?",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "acc00370736dabf475bf64cf213e3cd76d0cbbdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
