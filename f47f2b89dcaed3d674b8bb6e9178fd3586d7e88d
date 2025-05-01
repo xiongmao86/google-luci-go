@@ -101,6 +101,24 @@
       ],
       "revId": "f47f2b89dcaed3d674b8bb6e9178fd3586d7e88d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ecfd8a_ae640547",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2025-05-01T22:21:57Z",
+      "side": 1,
+      "message": "Acknowledged. I\u0027ll do this in a different CL because it requires us to expose another column.",
+      "parentUuid": "2ee00647_1aa3eeb7",
+      "revId": "f47f2b89dcaed3d674b8bb6e9178fd3586d7e88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
