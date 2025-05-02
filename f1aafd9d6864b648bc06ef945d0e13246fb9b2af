@@ -39,6 +39,75 @@
       "message": "PTAL",
       "revId": "f1aafd9d6864b648bc06ef945d0e13246fb9b2af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "044144ee_b6391dd7",
+        "filename": "swarming/server/botapi/task_error.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-02T00:16:26Z",
+      "side": 1,
+      "message": "can we still log this as a warning?",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 34
+      },
+      "revId": "f1aafd9d6864b648bc06ef945d0e13246fb9b2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a140a0d_97860112",
+        "filename": "swarming/server/botapi/task_update.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-02T00:16:26Z",
+      "side": 1,
+      "message": "`err.Error()`",
+      "range": {
+        "startLine": 164,
+        "startChar": 68,
+        "endLine": 164,
+        "endChar": 83
+      },
+      "revId": "f1aafd9d6864b648bc06ef945d0e13246fb9b2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28a76ea9_46fed7dd",
+        "filename": "swarming/server/tasks/update.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-02T00:16:26Z",
+      "side": 1,
+      "message": "nit: \"The task is already marked as completed on the server\".\n\n\"completed by server\" sounds like the server completed it itself, which is not always correct",
+      "range": {
+        "startLine": 93,
+        "startChar": 56,
+        "endLine": 93,
+        "endChar": 91
+      },
+      "revId": "f1aafd9d6864b648bc06ef945d0e13246fb9b2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

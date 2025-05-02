@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7f10743_e108b48b",
+        "filename": "swarming/server/botapi/helpers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-02T00:16:26Z",
+      "side": 0,
+      "message": "I think this was important clarification. \"Wrong task ID\" can be misunderstood as \"incorrect format\" or \"missing task\".\n\nMaybe we can make it \"the bot is not associated with this task on the backend\" or something like that.",
+      "range": {
+        "startLine": 143,
+        "startChar": 70,
+        "endLine": 143,
+        "endChar": 104
+      },
+      "revId": "c5713058035cbdc63b0138b53993642eac108951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
