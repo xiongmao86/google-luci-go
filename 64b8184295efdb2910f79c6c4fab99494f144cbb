@@ -34,6 +34,24 @@
       "parentUuid": "2caca745_c004824c",
       "revId": "64b8184295efdb2910f79c6c4fab99494f144cbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84eefaec_c760829e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-02T05:55:16Z",
+      "side": 1,
+      "message": "Upstreaming into .../google/go-cmp sounds interesting - hopefully this works!",
+      "parentUuid": "7fef2fc5_9036554d",
+      "revId": "64b8184295efdb2910f79c6c4fab99494f144cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
