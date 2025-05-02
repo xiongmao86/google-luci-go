@@ -22,6 +22,30 @@
       },
       "revId": "c5713058035cbdc63b0138b53993642eac108951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce062ce9_fa3e7aa6",
+        "filename": "swarming/server/botapi/helpers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-02T00:39:30Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "e7f10743_e108b48b",
+      "range": {
+        "startLine": 143,
+        "startChar": 70,
+        "endLine": 143,
+        "endChar": 104
+      },
+      "revId": "c5713058035cbdc63b0138b53993642eac108951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
