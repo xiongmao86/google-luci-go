@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa71d627_8aef627d",
+        "filename": "analysis/internal/ants/testresults/exporter/export.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-02T05:50:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d898da26_d704e2a3",
+      "range": {
+        "startLine": 91,
+        "startChar": 22,
+        "endLine": 91,
+        "endChar": 60
+      },
+      "revId": "18a59b91bb12a0307c023408fa274a9673d5a7d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "847f6427_a5b8a1b3",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "18a59b91bb12a0307c023408fa274a9673d5a7d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38aa1bc8_973a1410",
+        "filename": "analysis/internal/ants/testresults/exporter/export.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-02T05:50:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "847f6427_a5b8a1b3",
+      "range": {
+        "startLine": 92,
+        "startChar": 27,
+        "endLine": 92,
+        "endChar": 39
+      },
       "revId": "18a59b91bb12a0307c023408fa274a9673d5a7d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -191,6 +239,30 @@
           ]
         }
       ],
+      "revId": "18a59b91bb12a0307c023408fa274a9673d5a7d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e106b6e_68a0e9c8",
+        "filename": "analysis/internal/ants/testresults/exporter/hash.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-02T05:50:12Z",
+      "side": 1,
+      "message": "Thanks. I used AI to generate this, didn\u0027t pick up this when I look at it myself.",
+      "parentUuid": "905266bf_821dc582",
+      "range": {
+        "startLine": 137,
+        "startChar": 18,
+        "endLine": 137,
+        "endChar": 29
+      },
       "revId": "18a59b91bb12a0307c023408fa274a9673d5a7d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
