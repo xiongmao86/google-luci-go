@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2caca745_c004824c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-02T04:00:00Z",
+      "side": 1,
+      "message": "For this one, please read the commit message.\n\nHere is my plan, more or less.\n\n1) make typed internal\n2) fix up infra\n3) try to upstream some of typed\u0027s good ideas\n\nIf 3 is successful, stuff can use `cmp.DiffStrict` or `cmp.Got` or whatever and that\u0027s fine.\n\nIf 3 fails, hey at least our codebase is more consistent.",
+      "revId": "64b8184295efdb2910f79c6c4fab99494f144cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
