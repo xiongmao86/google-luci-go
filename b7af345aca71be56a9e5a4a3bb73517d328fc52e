@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "023f7861_c59f1030",
+        "filename": "milo/ui/src/authdb/components/group_form.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-05-02T00:11:27Z",
+      "side": 1,
+      "message": "(For another CL) The `UpdateGroup` RPC returns a more descriptive error message. You could display it to the user.",
+      "revId": "b7af345aca71be56a9e5a4a3bb73517d328fc52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b18bec29_b92fce0a",
