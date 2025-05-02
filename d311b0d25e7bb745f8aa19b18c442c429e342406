@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0409e91_e2af4cca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-02T04:55:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f8939fc1_d1759911",
+      "revId": "d311b0d25e7bb745f8aa19b18c442c429e342406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5faef28_8c852a50",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-02T04:33:39Z",
       "side": 1,
       "message": "Do we need this here?",
+      "revId": "d311b0d25e7bb745f8aa19b18c442c429e342406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c895dce_be2ea17b",
+        "filename": "analysis/internal/testresults/exporter/schema.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-02T04:55:28Z",
+      "side": 1,
+      "message": "We need at least one thing from each file. This enum happens to be in the same file as SkippedReason so it seems to be one or the other.",
+      "parentUuid": "c5faef28_8c852a50",
       "revId": "d311b0d25e7bb745f8aa19b18c442c429e342406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99051ab_57601d51",
+        "filename": "analysis/internal/testresults/exporter/schema.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-02T04:55:28Z",
+      "side": 1,
+      "message": "Not really, it is in the same file as SkippedReason but I put it in anyhow.",
+      "parentUuid": "b4842100_0110f15a",
+      "revId": "d311b0d25e7bb745f8aa19b18c442c429e342406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1d49e32_e71b3634",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-05-02T04:33:39Z",
       "side": 1,
       "message": "ditto",
+      "revId": "d311b0d25e7bb745f8aa19b18c442c429e342406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07926f3c_d41090b0",
+        "filename": "analysis/internal/testverdicts/schema.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-02T04:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1d49e32_e71b3634",
       "revId": "d311b0d25e7bb745f8aa19b18c442c429e342406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
