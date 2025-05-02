@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "774f1d26_a53142d8",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-02T06:01:51Z",
+      "side": 1,
+      "message": "why log.Fatal and not t.Fatal to associate the failure with the test? Maybe also t.Helper here and IntegrationTest as well?",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 5
+      },
+      "revId": "7c92b708269e6bc50917713e096651c60d0c096e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b51a0b72_e3403218",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-02T06:01:51Z",
+      "side": 1,
+      "message": "I think this one can\u0027t hit because we did log.Fatal above?",
+      "revId": "7c92b708269e6bc50917713e096651c60d0c096e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
