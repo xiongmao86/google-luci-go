@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91c6e191_32aa4f4a",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-02T00:10:48Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "1ac1ff37_db6d1905",
+      "revId": "5d9def800c6be18e72d28845388238bd1b1f4f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa21844e_d7cc785f",
@@ -31,6 +49,116 @@
       "writtenOn": "2025-05-01T21:46:51Z",
       "side": 1,
       "message": "I don\u0027t love `log.Fatal`.\n\nI want a stack trace and a fatal log.",
+      "revId": "5d9def800c6be18e72d28845388238bd1b1f4f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe789676_90ec86c0",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-02T00:10:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fa21844e_d7cc785f",
+      "revId": "5d9def800c6be18e72d28845388238bd1b1f4f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "399c463b_cc3655a0",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-02T00:10:48Z",
+      "side": 1,
+      "message": "is this correct?",
+      "range": {
+        "startLine": 63,
+        "startChar": 46,
+        "endLine": 63,
+        "endChar": 69
+      },
+      "revId": "5d9def800c6be18e72d28845388238bd1b1f4f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e8f27f4_5f84ab97",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-02T00:10:48Z",
+      "side": 1,
+      "message": "IntegrationTest",
+      "range": {
+        "startLine": 63,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 9
+      },
+      "revId": "5d9def800c6be18e72d28845388238bd1b1f4f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac346fd_885ff9e9",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-02T00:10:48Z",
+      "side": 1,
+      "message": "why not an `if`?",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 2
+      },
+      "revId": "5d9def800c6be18e72d28845388238bd1b1f4f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "518e5b85_087401d5",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-02T00:10:48Z",
+      "side": 1,
+      "message": "nit: this sounds like \"because these envvar are set\" (since the default meaning of \"because of SOME_ENV_VAR\" is something to do with its value, not an absence of value).\n\nConsider being more precise: `skipping the test because neither %q or %q are set`.",
+      "range": {
+        "startLine": 71,
+        "startChar": 27,
+        "endLine": 71,
+        "endChar": 53
+      },
       "revId": "5d9def800c6be18e72d28845388238bd1b1f4f8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
