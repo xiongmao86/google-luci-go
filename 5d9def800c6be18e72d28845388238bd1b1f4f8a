@@ -117,6 +117,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b35fab9_bcfc340d",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-02T03:33:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e8f27f4_5f84ab97",
+      "range": {
+        "startLine": 63,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 9
+      },
+      "revId": "5d9def800c6be18e72d28845388238bd1b1f4f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "841904e1_e907af5c",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-02T03:33:31Z",
+      "side": 1,
+      "message": "нет",
+      "parentUuid": "399c463b_cc3655a0",
+      "range": {
+        "startLine": 63,
+        "startChar": 46,
+        "endLine": 63,
+        "endChar": 69
+      },
+      "revId": "5d9def800c6be18e72d28845388238bd1b1f4f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eac346fd_885ff9e9",
@@ -130,6 +178,30 @@
       "writtenOn": "2025-05-02T00:10:48Z",
       "side": 1,
       "message": "why not an `if`?",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 2
+      },
+      "revId": "5d9def800c6be18e72d28845388238bd1b1f4f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4477a5f_2e072200",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-02T03:33:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eac346fd_885ff9e9",
       "range": {
         "startLine": 66,
         "startChar": 1,
