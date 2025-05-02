@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8939fc1_d1759911",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-02T04:33:39Z",
+      "side": 1,
+      "message": "I think it will be helpful if you can mention this in `analysis/proto/bq/test_result_row.proto` or `analysis/proto/bq/readme` ?",
+      "revId": "d311b0d25e7bb745f8aa19b18c442c429e342406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5faef28_8c852a50",
+        "filename": "analysis/internal/testresults/exporter/schema.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-02T04:33:39Z",
+      "side": 1,
+      "message": "Do we need this here?",
+      "revId": "d311b0d25e7bb745f8aa19b18c442c429e342406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4842100_0110f15a",
+        "filename": "analysis/internal/testresults/exporter/schema.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-02T04:33:39Z",
+      "side": 1,
+      "message": "Do we need `FrameworkExtensions` here as well?",
+      "revId": "d311b0d25e7bb745f8aa19b18c442c429e342406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d49e32_e71b3634",
+        "filename": "analysis/internal/testverdicts/schema.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-02T04:33:39Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "d311b0d25e7bb745f8aa19b18c442c429e342406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
