@@ -16,6 +16,23 @@
       "message": "PTAL\n\nI\u0027ve tested locally, the ui code is included in the tarball.",
       "revId": "ec6aeaf528d36c3d2a42f726d0ca396660897f48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f08b45f_2cc20344",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-03T00:29:03Z",
+      "side": 1,
+      "message": "Only dist/... part should end up in the tarball. And dist/... part should not be checked in into the repo at all, but built by the gae-tarball-uploader builder (similar to how Milo and other frontends in LUCI work).",
+      "revId": "ec6aeaf528d36c3d2a42f726d0ca396660897f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
