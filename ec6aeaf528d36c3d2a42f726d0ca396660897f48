@@ -33,6 +33,24 @@
       "message": "Only dist/... part should end up in the tarball. And dist/... part should not be checked in into the repo at all, but built by the gae-tarball-uploader builder (similar to how Milo and other frontends in LUCI work).",
       "revId": "ec6aeaf528d36c3d2a42f726d0ca396660897f48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "690ee654_6ad40e8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-05T19:39:37Z",
+      "side": 1,
+      "message": "I\u0027ll abandon this CL and use https://crrev.com/c/6499089 instead.",
+      "parentUuid": "0f08b45f_2cc20344",
+      "revId": "ec6aeaf528d36c3d2a42f726d0ca396660897f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
