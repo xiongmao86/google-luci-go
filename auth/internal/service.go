@@ -77,6 +77,13 @@ func (p *serviceAccountTokenProvider) RequiresInteraction() bool {
 	return false
 }
 
+func (p *serviceAccountTokenProvider) RequiresWarmup() bool {
+	// TODO: This should really be "true" to proactively verify the private key
+	// hasn't been revoked yet, but changing this has danger of breaking some
+	// fragile existing code, so leave it as false.
+	return false
+}
+
 func (p *serviceAccountTokenProvider) MemoryCacheOnly() bool {
 	return false
 }

@@ -94,6 +94,17 @@ type TokenProvider interface {
 	// interaction in its MintToken implementation.
 	RequiresInteraction() bool
 
+	// RequiresWarmup is true if MintToken should be called right when
+	// constructing the authenticator (and not lazily later on first use).
+	//
+	// This is useful for token providers that can't certainly tell if they are
+	// configured correctly before they are actually used. If RequiresWarmup is
+	// true and token provider's MintToken is consistently failing , this error
+	// will surface during the initialization (e.g. when constructing the per-RPC
+	// credentials), not when the token is used (e.g. when making a first RPC
+	// that tries to use the per-RPC credentials).
+	RequiresWarmup() bool
+
 	// MemoryCacheOnly is true if the token should be stored only in the memory
 	// cache (not in the disk cache).
 	//

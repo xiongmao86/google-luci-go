@@ -849,6 +849,10 @@ func (p *fakeTokenProvider) RequiresInteraction() bool {
 	return p.interactive
 }
 
+func (p *fakeTokenProvider) RequiresWarmup() bool {
+	return false // TODO
+}
+
 func (p *fakeTokenProvider) MemoryCacheOnly() bool {
 	return true
 }
