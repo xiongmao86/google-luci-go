@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3528f0a_50b4ee5c",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-05T20:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "774f1d26_a53142d8",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 5
+      },
+      "revId": "7c92b708269e6bc50917713e096651c60d0c096e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b51a0b72_e3403218",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-05-02T06:01:51Z",
       "side": 1,
       "message": "I think this one can\u0027t hit because we did log.Fatal above?",
+      "revId": "7c92b708269e6bc50917713e096651c60d0c096e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0746ee51_24e5ead3",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-05T20:06:55Z",
+      "side": 1,
+      "message": "It can. `envvar` is the name of the environment variable that you pass into the helper. That envvar can\u0027t just be `INTEGRATION_TESTS`. Everything should be associated with a proper INTEGRATION_TEST variable like `SWARMING_INTEGRATION_TESTS`.\n\nHowever, using `INTEGRATION_TESTS` itself always turns on all integration tests.\n\nThe intent here is that using `INTEGRATION_TESTS` is a signal that you want *every* integration test to run, not just the ones in a specific project.\n\nThis is a little confusing so I added a comment.",
+      "parentUuid": "b51a0b72_e3403218",
       "revId": "7c92b708269e6bc50917713e096651c60d0c096e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
