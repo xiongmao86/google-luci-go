@@ -51,6 +51,24 @@
       "parentUuid": "1ee70821_e7d37d47",
       "revId": "c085123f55367f8401446c7fe0a2e38fda2a6be7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50ba3276_77bd9fd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-06T21:43:31Z",
+      "side": 1,
+      "message": "IMO both the test recipe and the build should call single `make` targets, and these targets should internally depend on whatever they need. Otherwise what\u0027s the point of using Makefile in the first place...\n\nCan we change the recipe to call `make test` and the workflow to call `make release` and make them both depend on `install_deps` internally or something like that?",
+      "parentUuid": "b4fb3ee5_ac3f7480",
+      "revId": "c085123f55367f8401446c7fe0a2e38fda2a6be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
