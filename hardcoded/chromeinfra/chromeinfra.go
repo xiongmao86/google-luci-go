@@ -74,7 +74,7 @@ const (
 	UFSStagingHost = "staging.ufs.api.cr.dev"
 
 	// ResultDBHost is the hostname of the production ResultDB service.
-	ResultDBHost = "results.api.cr.dev"
+	ResultDBHost = "results.api.luci.app"
 
 	// ResultDBStagingHost is the hostname of the staging ResultDB service.
 	ResultDBStagingHost = "staging.results.api.cr.dev"
