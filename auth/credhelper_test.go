@@ -28,6 +28,106 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 )
 
+func TestParseCredentialHelperSpec(t *testing.T) {
+	t.Parallel()
+
+	cases := []struct {
+		spec string
+		out  CredentialHelper
+		err  any
+	}{
+		// OK.
+		{
+			spec: `protocol=reclient exec=/usr/bin/credhelper`,
+			out: CredentialHelper{
+				Protocol:   CredentialHelperReclient,
+				Executable: "/usr/bin/credhelper",
+				Args:       []string{},
+			},
+		},
+		{
+			spec: `protocol=reclient exec=/usr/bin/credhelper --flag "a \"b\" \\" --flag=val`,
+			out: CredentialHelper{
+				Protocol:   CredentialHelperReclient,
+				Executable: "/usr/bin/credhelper",
+				Args:       []string{"--flag", `a "b" \`, "--flag=val"},
+			},
+		},
+		{
+			spec: `protocol = "reclient" exec="/usr/bin/credhelper"`,
+			out: CredentialHelper{
+				Protocol:   CredentialHelperReclient,
+				Executable: "/usr/bin/credhelper",
+				Args:       []string{},
+			},
+		},
+
+		// Fails.
+		{
+			spec: `protocol="reclient`,
+			err:  "offset 9: literal not terminated",
+		},
+		{
+			spec: `unknown=val`,
+			err:  `offset 0: unknown option "unknown"`,
+		},
+		{
+			spec: `=val`,
+			err:  `offset 0: expecting an identifier, but got "="`,
+		},
+		{
+			spec: `protocol val`,
+			err:  `offset 9: expecting "=", but got Ident`,
+		},
+		{
+			spec: `protocol = =`,
+			err:  `offset 11: expecting an identifier or a string, but got "="`,
+		},
+		{
+			spec: `protocol = =`,
+			err:  `offset 11: expecting an identifier or a string, but got "="`,
+		},
+
+		// Incomplete inputs.
+		{
+			spec: `protocol=`,
+			err:  "the spec is incomplete",
+		},
+		{
+			spec: `protocol=`,
+			err:  "the spec is incomplete",
+		},
+		{
+			spec: `protocol=val`,
+			err:  "the spec is incomplete",
+		},
+		{
+			spec: `exec=/usr/bin/credhelper`,
+			err:  `missing required "protocol=..." option`,
+		},
+		{
+			spec: `protocol=reclient exec=""`,
+			err:  `missing required "exec=..." option`,
+		},
+
+		// Misc errors.
+		{
+			spec: `protocol=unknown exec=/usr/bin/credhelper`,
+			err:  `unrecognized credential helper protocol "unknown"`,
+		},
+	}
+
+	for _, c := range cases {
+		cfg, err := ParseCredentialHelperSpec(c.spec)
+		if c.err != nil {
+			assert.That(t, err, should.ErrLike(c.err))
+		} else {
+			assert.NoErr(t, err)
+			assert.That(t, cfg, should.Match(&c.out))
+		}
+	}
+}
+
 func TestCredentialHelper(t *testing.T) {
 	t.Parallel()
 
