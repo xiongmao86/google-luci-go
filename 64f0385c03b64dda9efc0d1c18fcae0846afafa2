@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4966c4bc_b12abd31",
+        "filename": "auth/credhelper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-06T01:33:40Z",
+      "side": 1,
+      "message": "You may be wondering why so complicated. I want eventually to support multiple credential helpers. Specifying each one in its own CLI flag makes it relatively clean:\n\n```\nsome-cli \\\n  -credential-helper \"protocol\u003dreclient exec\u003d...\" \\\n  -credential-helper \"protocol\u003dgcert exec\u003d...\" \\\n  ...\n```\n\nBut it means we need to serialize everything (CredentialHelper struct) into a string. And this string should look relatively neat as a value of a command line flag.\n\nI considered doing JSON (sucks, too much escaping). I considered doing an URL-like thing (looks weird for cases when we need to pass extra flags like \"--auth_source\u003dautomaticAuth\", these \"--\" do not look very nice in URLs).\n\nEventually I decided on the approach here. For simple cases (no spaces in args) it looks pretty natural. \"key\u003dvalue\" syntax also is extensible enough to add more options if needed (e.g. a timeout, currently hardcoded at 30s, can be an option \"timeout\u003d30s\").\n\nThe only downside is this weird parsing code 🤷",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 30
+      },
+      "revId": "64f0385c03b64dda9efc0d1c18fcae0846afafa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
