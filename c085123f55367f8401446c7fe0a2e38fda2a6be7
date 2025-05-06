@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "617441d5_cde506ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-06T21:35:59Z",
+      "side": 1,
+      "message": "PTAL\n\nLooks like the tarball build stucks without it: https://ci.chromium.org/ui/p/infra-internal/builders/prod/luci-go-gae-tarballs-continuous/7244/overview",
+      "revId": "c085123f55367f8401446c7fe0a2e38fda2a6be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
