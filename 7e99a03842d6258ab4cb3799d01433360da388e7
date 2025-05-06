@@ -16,6 +16,23 @@
       "message": "gentle ping",
       "revId": "7e99a03842d6258ab4cb3799d01433360da388e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ac178c_fb12b3a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-06T19:54:09Z",
+      "side": 1,
+      "message": "Also need to add static routes to https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/swarming/server/cmd/default/service-default-go.yaml\n\nSimilar to https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/swarming/app.yaml#37 (and looks like /newres/ stuff whatever it means).",
+      "revId": "7e99a03842d6258ab4cb3799d01433360da388e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
