@@ -21,13 +21,17 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"strconv"
 	"strings"
+	"text/scanner"
 	"time"
+	"unicode"
 
 	"golang.org/x/oauth2"
 
 	"go.chromium.org/luci/auth/internal"
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/exec"
 	"go.chromium.org/luci/common/logging"
@@ -91,8 +95,136 @@ type CredentialHelper struct {
 // Note that if the spec itself is specified in a command line in a shell, `"`
 // in it (and other special symbols) must be themselves properly escaped
 // according to this shell rules.
+//
+// Note that whitespace outside of quoted string is insignificant. For example,
+// "protocol = reclient exec = /usr/bin/credhelper" is technically a valid spec
+// as well. But the recommended format is to skip whitespace in "key=val" pairs.
 func ParseCredentialHelperSpec(spec string) (*CredentialHelper, error) {
-	return nil, fmt.Errorf("not implemented yet")
+	s := (&scanner.Scanner{}).Init(strings.NewReader(spec))
+	s.Mode = scanner.ScanIdents | scanner.ScanStrings
+
+	// Any rune can be a part of an identifier as long as it is not syntactically
+	// significant. The syntax has special handling for spaces, `=` and quoted
+	// strings (as long as they are quoted by `"`).
+	//
+	// Note we stop recognizing "=" when parsing position arguments, see below
+	// where s.IsIdentRune is reassigned (this is OK to do per scanner.Scanner
+	// doc).
+	s.IsIdentRune = func(ch rune, i int) bool {
+		return !unicode.IsSpace(ch) && ch != '=' && ch != '"'
+	}
+
+	// Sets a sticky error that terminates the parsing loop.
+	var scanErr error
+	setScanErr := func(msg string, args ...any) {
+		pos := s.Position
+		if !pos.IsValid() {
+			pos = s.Pos()
+		}
+		scanErr = errors.Fmt("offset %d: "+msg, append([]any{pos.Offset}, args...)...)
+	}
+
+	// This callback is called by scanner.Scanner internally on errors.
+	s.Error = func(s *scanner.Scanner, msg string) { setScanErr("%s", msg) }
+
+	const (
+		stateKey = iota // before "key" in "key=value"
+		stateEq         // before "=" in "key=value"
+		stateVal        // before "value" in "key=value"
+		stateArg        // before a positional argument (after parsing "exec" kwarg)
+	)
+	state := stateKey
+	lastKey := ""
+
+	knownKeys := stringset.NewFromSlice("protocol", "exec")
+	kwargs := map[string]string{}
+	args := []string{}
+
+	for tok := s.Scan(); tok != scanner.EOF && scanErr == nil; tok = s.Scan() {
+		txt := s.TokenText()
+		if tok == scanner.String {
+			var err error
+			if txt, err = strconv.Unquote(txt); err != nil {
+				// This probably is impossible, since scanner.Scanner parses quoted
+				// strings already to know when they end, but keep it in case there's
+				// some discrepancy.
+				setScanErr("bad string literal %q: %s", txt, err)
+				break
+			}
+		}
+
+		switch state {
+		case stateKey:
+			if tok == scanner.Ident {
+				state = stateEq
+				if knownKeys.Has(txt) {
+					lastKey = txt
+				} else {
+					setScanErr("unknown option %q", txt)
+				}
+			} else {
+				setScanErr("expecting an identifier, but got %s", scanner.TokenString(tok))
+			}
+
+		case stateEq:
+			if tok == '=' {
+				state = stateVal
+			} else {
+				setScanErr("expecting \"=\", but got %s", scanner.TokenString(tok))
+			}
+
+		case stateVal:
+			if tok == scanner.Ident || tok == scanner.String {
+				kwargs[lastKey] = txt
+				if lastKey == "exec" {
+					state = stateArg
+					// When parsing positional arguments "=" are not significant anymore
+					// and should be considered a part of an identifier.
+					s.IsIdentRune = func(ch rune, i int) bool {
+						return !unicode.IsSpace(ch) && ch != '"'
+					}
+				} else {
+					state = stateKey
+				}
+			} else {
+				setScanErr("expecting an identifier or a string, but got %s", scanner.TokenString(tok))
+			}
+
+		case stateArg:
+			if tok == scanner.Ident || tok == scanner.String {
+				args = append(args, txt)
+			} else {
+				// This should be impossible, since we changed IsIdentRune to accept
+				// "=" as a part of an identifier (which leaves only Ident and String
+				// as possible tokens).
+				setScanErr("expecting an identifier or a string, but got %s", scanner.TokenString(tok))
+			}
+		}
+	}
+
+	switch {
+	case scanErr != nil:
+		return nil, scanErr
+	case state != stateArg:
+		return nil, errors.Fmt("the spec is incomplete, expecting something like \"protocol=<value> exec=<path>\"")
+	case kwargs["protocol"] == "":
+		return nil, errors.Fmt("missing required \"protocol=...\" option")
+	case kwargs["exec"] == "":
+		return nil, errors.Fmt("missing required \"exec=...\" option")
+	}
+
+	// Validate "protocol" is known right now. Note that we can't validate "exec",
+	// since theoretically the caller may change PATH before constructing
+	// *credHelperTokenProvider.
+	if _, err := externalHandler(CredentialHelperProtocol(kwargs["protocol"])); err != nil {
+		return nil, err
+	}
+
+	return &CredentialHelper{
+		Protocol:   CredentialHelperProtocol(kwargs["protocol"]),
+		Executable: kwargs["exec"],
+		Args:       args,
+	}, nil
 }
 
 type credHelperTokenProvider struct {
@@ -107,15 +239,10 @@ func newCredHelperTokenProvider(cfg *CredentialHelper) (internal.TokenProvider, 
 	if err != nil {
 		return nil, errors.Fmt("bad credential helper path %q: %w", cfg.Executable, err)
 	}
-
-	var handler func(stdout []byte) (*oauth2.Token, error)
-	switch cfg.Protocol {
-	case CredentialHelperReclient:
-		handler = reclientHandler
-	default:
-		return nil, errors.Fmt("unrecognized credential helper protocol %q", cfg.Protocol)
+	handler, err := externalHandler(cfg.Protocol)
+	if err != nil {
+		return nil, err
 	}
-
 	return &credHelperTokenProvider{
 		cfg: CredentialHelper{
 			Protocol:   cfg.Protocol,
@@ -218,6 +345,16 @@ func logCredHelperErr(ctx context.Context, msg string, err error, stderr *bytes.
 }
 
 ////////////////////////////////////////////////////////////////////////////////
+
+// externalHandler picks an output handler based on the protocol.
+func externalHandler(protocol CredentialHelperProtocol) (func([]byte) (*oauth2.Token, error), error) {
+	switch protocol {
+	case CredentialHelperReclient:
+		return reclientHandler, nil
+	default:
+		return nil, errors.Fmt("unrecognized credential helper protocol %q", protocol)
+	}
+}
 
 // reclientHandler parses reclient-compatible credential helper output.
 func reclientHandler(stdout []byte) (*oauth2.Token, error) {
