@@ -53,3 +53,13 @@ docs: package-lock.json
 
 install_deps:
 	npm install
+
+# Used by GAE tarball builder to build Swarming Go tarball.
+build: 
+	make install_deps
+	make release
+
+# Used by luci-go frontend tester to run Swarming UI tests.
+presubmit_test:
+	make install_deps
+	make test
