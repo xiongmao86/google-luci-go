@@ -16,6 +16,24 @@
       "message": "Looks like this CL blocks luci-go roll: https://chromium-review.googlesource.com/c/infra/infra/+/6517341",
       "revId": "16e25fa176cf00a248d7d3e159987754a4e91935",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a824de0b_afc9df29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-06T23:19:31Z",
+      "side": 1,
+      "message": "I\u0027ll fix it.",
+      "parentUuid": "a2a7538c_81aa7627",
+      "revId": "16e25fa176cf00a248d7d3e159987754a4e91935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
