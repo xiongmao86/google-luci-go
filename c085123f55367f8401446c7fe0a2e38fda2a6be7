@@ -33,6 +33,24 @@
       "message": "Can we add this to the makefile instead e.g. `make build` or something. Then the recipe can call it as well.",
       "revId": "c085123f55367f8401446c7fe0a2e38fda2a6be7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4fb3ee5_ac3f7480",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-06T21:38:08Z",
+      "side": 1,
+      "message": "I can do that. But the recipe doesn\u0027t need to call it, it calls `make install_deps` then `make test`",
+      "parentUuid": "1ee70821_e7d37d47",
+      "revId": "c085123f55367f8401446c7fe0a2e38fda2a6be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
