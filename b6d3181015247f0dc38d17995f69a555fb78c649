@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8adfab9_0ee0547f",
+        "filename": "swarming/server/ui2/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-06T22:17:39Z",
+      "side": 1,
+      "message": "this is incorrect on luci-go try builder, it should not be overriding it\n\nI think we should remove both PATH and npm_config_cache manipulations. In luci-go we assume nodejs is configured correctly already (`env.py` does that).",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 41
+      },
+      "revId": "b6d3181015247f0dc38d17995f69a555fb78c649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
