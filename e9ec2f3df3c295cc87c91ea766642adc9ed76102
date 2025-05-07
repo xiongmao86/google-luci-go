@@ -203,6 +203,67 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc622199_f34d742d",
+        "filename": "milo/ui/src/test_investigation/components/test_details/test_details.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-07T07:27:20Z",
+      "side": 1,
+      "message": "Should there also be a invocation artifacts tab TODO? (looking at the figma)",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b90dc470_069aec84",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/test_investigation/components/test_details/test_details.tsx",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  const placeholderInvocationArtifacts \u003d \u0027Invocation Artifacts Content Placeholder - TODO\u0027;\n"
+            },
+            {
+              "path": "milo/ui/src/test_investigation/components/test_details/test_details.tsx",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "        \u003cTab label\u003d\"Invocation artifacts\" /\u003e\n"
+            },
+            {
+              "path": "milo/ui/src/test_investigation/components/test_details/test_details.tsx",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "        {selectedTab \u003d\u003d\u003d 5 \u0026\u0026 (\n          \u003cTypography\u003e{placeholderInvocationArtifacts}\u003c/Typography\u003e\n        )}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e773369d_8ff96807",
         "filename": "milo/ui/src/test_investigation/components/test_details/test_tab_content.tsx",
         "patchSetId": 1
