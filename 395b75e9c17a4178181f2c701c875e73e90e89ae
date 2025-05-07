@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a8be76_2df46a1e",
+        "filename": "auth/auth.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-07T23:41:33Z",
+      "side": 1,
+      "message": "and RequiresInteraction set to false?",
+      "revId": "395b75e9c17a4178181f2c701c875e73e90e89ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e94821d9_563e2688",
+        "filename": "auth/internal/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-07T23:41:33Z",
+      "side": 1,
+      "message": "probably need to document interaction between this and RequiresInteraction?",
+      "revId": "395b75e9c17a4178181f2c701c875e73e90e89ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
