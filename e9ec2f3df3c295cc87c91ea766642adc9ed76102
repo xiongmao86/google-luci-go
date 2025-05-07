@@ -1,0 +1,770 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d59930_930b522b",
+        "filename": "milo/ui/src/common/components/copy_button.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "we already have a copy button component called, so maybe reuse it:\n\nimport { CopyToClipboard } from \u0027@/generic_libs/components/copy_to_clipboard\u0027;\n\nIt also uses some of the libraries we use",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ceb8f33_1b1a35f1",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifact_content_view.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "nit: perhaps add a todo to remove the `JSX.Element` returns, from all files. It can also just be a p2 bug",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcbd9c9a_645e94e1",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "we need to replace all these clients to use our own clients that we have, we also have wrappers for query generators. Perhaps add a bug for this as well. The query keys we use are much more stable and predictable.\nThe bug will be for all the queries in the CL.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99b7070c_defcb4d3",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "nit: move this to an external hook for simplicity and reuse. For the followup CLs, but perhaps add a TODO",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c8c0b3f_fc29621f",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "nit: these if conditionals can be simplified, we can just check that it is text in the return value",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "385145d8_744f34ad",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "We will need to use the text artifact to display the data here.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9259c59b_5f502466",
+        "filename": "milo/ui/src/test_investigation/components/test_details/clustering_controls.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "since the first value might not exist, this can display just `Unknown: Cluster` at the start, we need to handle this case. we may just not display that?",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b493340_bb9e73d8",
+        "filename": "milo/ui/src/test_investigation/components/test_details/test_details.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "nit move outside of component, ditto below.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e773369d_8ff96807",
+        "filename": "milo/ui/src/test_investigation/components/test_details/test_tab_content.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "this should probably be moved to the clustering controls section, there is no need to rerender everything here calculating the clusters.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d237e53_c8b7cb26",
+        "filename": "milo/ui/src/test_investigation/components/test_details/test_tab_content.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "We can move these to a context, and then fetch them internally in each component.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1908d455_510be856",
+        "filename": "milo/ui/src/test_investigation/components/test_details/types.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "maybe just `artifact`?",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72f6998a_02e07b50",
+        "filename": "milo/ui/src/test_investigation/components/test_details/types.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "maybe ResultsCluster? seems like it\u0027s not a result but a cluster of results.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adfc58d4_dd7f1db8",
+        "filename": "milo/ui/src/test_investigation/components/test_details/types.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "maybe just ArtifactContent?",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "212f90ed_39cff0f9",
+        "filename": "milo/ui/src/test_investigation/components/test_info/analysis_subsection.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "This should be a div or something, perhaps use a box instead.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85b80b23_3b67119e",
+        "filename": "milo/ui/src/test_investigation/components/test_info/analysis_subsection.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "this is should be replaced with just hte icon component, we should not use createElement",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d6e03b5_d55fefaf",
+        "filename": "milo/ui/src/test_investigation/components/test_info/next_steps_subsection.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "We probably need more descriptive name than subsection. It should describe what it does",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c90e635_b12f1c11",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview_actions_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "this can be collapsed.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4f6693e_c7c0e213",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview_history_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "this can be an icon and also would likely be pointing the other way.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e6be5d_5ade0ab5",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview_history_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "nit: for clarity can be split into smaller component.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "906768ed_eef7b046",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "alot of these props are just being passed to lower components, we can use a context for that to simplify the props.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb75e56a_ca9162e2",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview_status_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "This CL contains several of these functions, traditionally in milo we have been using Object.freeze for these mapping functions.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7abf5c7f_e2e74f62",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview_status_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "This can probably be it\u0027s own component",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92885022_de9f91f2",
+        "filename": "milo/ui/src/test_investigation/components/test_info/rate_box.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "I have actually modified the style of the MUI `Chip` component to match the one in the design, you can use that here instead.,",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7772b990_f161356e",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "This can be it\u0027s own component to make it easier to read.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "028617b3_164a2af5",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "nit: this should probably be moved to a const outside the component.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f043b5b5_50e750d9",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "this can be it\u0027s own component two, this way the anchor element handling can be moved to that local component\u0027s state.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab342ed0_5a31b233",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "can also be it\u0027s own component",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f31edbc_a7560c48",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "why is it using button base?",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37a94a1_21394e99",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "This will also need to support Module and Invocation in the future.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fd10389_a633d88a",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "move to own component.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9c7a145_2bc3e54b",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "nit: use vertical divider for consistency.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "906cc7a0_cbf02990",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "remove usage of cloneElement: https://react.dev/reference/react/cloneElement",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a02068e0_56470537",
+        "filename": "milo/ui/src/test_investigation/components/test_info/types.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "href should be url, href is generally something for the HTML anchor element.",
+      "fixSuggestions": [
+        {
+          "fixId": "d909dba6_a8de5c1c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/test_investigation/components/test_info/types.ts",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "  url?: string;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ac578f_752a3196",
+        "filename": "milo/ui/src/test_investigation/components/test_info/types.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "this should be `component`, and perhaps `ReactNode`",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42c0053d_b981417c",
+        "filename": "milo/ui/src/test_investigation/components/test_info/types.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "These should be in a file called `constants`",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba64e8a_41c432d1",
+        "filename": "milo/ui/src/test_investigation/utils/drawer_tree_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "Some of these functions only make sense near their components, we should move those components to directories and move those functions with them.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04314f27_bb62818d",
+        "filename": "milo/ui/src/test_investigation/utils/drawer_tree_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "Overall we need to have a task to revisit this algorithm and ensure it\u0027s correctness and readability.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc8f255_c74fcafa",
+        "filename": "milo/ui/src/test_investigation/utils/drawer_tree_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "empty if",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9399ffb9_40de4085",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "I am not actually sure why we need this function, it just access values in an object in a weird way, and doesn\u0027t really type guard the key either, it should just be removed.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5b13be7_899b650f",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "is this like a typing thing? if so we should use a better defined type.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a18635a8_266886ee",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "We have a util that handles, we should use that one.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18db881b_6d351fca",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "should these be URL encoded?",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a93f8882_cd406dfc",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "this should only wrap the new line URL as that is the only thing we want to ignore.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a274122a_2308e121",
+        "filename": "milo/ui/src/test_investigation/utils/test_variant_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-07T07:01:35Z",
+      "side": 1,
+      "message": "the return type should be a fixed type.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
