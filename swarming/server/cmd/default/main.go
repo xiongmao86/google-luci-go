@@ -15,9 +15,11 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"flag"
 	"fmt"
+	"html/template"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
@@ -25,6 +27,7 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/rpcacl"
 	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/encryptedcookies"
@@ -43,7 +46,6 @@ import (
 	"go.chromium.org/luci/swarming/server/cipd"
 	"go.chromium.org/luci/swarming/server/hmactoken"
 	"go.chromium.org/luci/swarming/server/model"
-	"go.chromium.org/luci/swarming/server/notifications"
 	"go.chromium.org/luci/swarming/server/pyproxy"
 	"go.chromium.org/luci/swarming/server/rbe"
 	"go.chromium.org/luci/swarming/server/resultdb"
@@ -60,6 +62,8 @@ import (
 // Eventually it will go away. This is temporary during the development to
 // reduce the risk of leaking stuff by exposing unfinished or buggy API routes.
 const devAPIAccessGroup = "swarming-go-api-allowlist"
+
+const uiBasePath = "ui2/dist"
 
 func main() {
 	modules := []module.Module{
@@ -164,6 +168,9 @@ func main() {
 			_, _ = ctx.Writer.Write([]byte("Server up"))
 		})
 
+		// UI handler
+		installUIHandlers(srv)
+
 		// Endpoints that return bot code. Used by bots and bootstrap scripts.
 		botsrv.GET(botSrv, "/bot_code", botAPI.BotCode)
 		botsrv.GET(botSrv, "/swarming/api/v1/bot/bot_code/:Version", botAPI.BotCode)
@@ -203,14 +210,14 @@ func main() {
 		rbeReservations.RegisterPSHandlers(&pubsub.Default)
 
 		// Handlers for TQ tasks for sending PubSub messages.
-		pubSubNotifier, err := notifications.NewPubSubNotifier(srv.Context, srv.Options.CloudProject)
-		if err != nil {
-			return errors.Annotate(err, "failed to initialize the PubSubNotifier").Err()
-		}
-		pubSubNotifier.RegisterTQTasks(tqt)
-		srv.RegisterCleanup(func(context.Context) {
-			pubSubNotifier.Stop()
-		})
+		// pubSubNotifier, err := notifications.NewPubSubNotifier(srv.Context, srv.Options.CloudProject)
+		// if err != nil {
+		// 	return errors.Annotate(err, "failed to initialize the PubSubNotifier").Err()
+		// }
+		// pubSubNotifier.RegisterTQTasks(tqt)
+		// srv.RegisterCleanup(func(context.Context) {
+		// 	pubSubNotifier.Stop()
+		// })
 
 		// Old task deletion cron and TQ handlers.
 		tasks.RegisterCleanupHandlers(&cron.Default, &tq.Default)
@@ -315,5 +322,42 @@ func knownBotProvider(ctx context.Context, botID string) (*botsrv.KnownBotInfo, 
 		return nil, nil
 	default:
 		return nil, err
+	}
+}
+
+// installUIHandlers adds HTTP handlers that render HTML pages.
+func installUIHandlers(srv *server.Server) {
+	m := router.NewMiddlewareChain(
+		auth.Authenticate(srv.CookieAuth),
+	)
+
+	srv.Routes.GET("/", m, renderErr("swarming"))
+	srv.Routes.GET("/bot", m, renderErr("bot"))
+	srv.Routes.GET("/botlist", m, renderErr("botlist"))
+	srv.Routes.GET("/task", m, renderErr("task"))
+	srv.Routes.GET("/tasklist", m, renderErr("tasklist"))
+}
+
+func render(ctx *router.Context, page string) error {
+	path := fmt.Sprintf("%s/public_%s_index.html", uiBasePath, page)
+	tmpl := template.Must(template.ParseFiles(path))
+	out := bytes.Buffer{}
+	err := tmpl.Execute(&out, nil)
+	if err != nil {
+		return err
+	}
+	_, err = ctx.Writer.Write(out.Bytes())
+	return err
+}
+
+func renderErr(page string) router.Handler {
+	return func(ctx *router.Context) {
+		err := render(ctx, page)
+		if err == nil {
+			return
+		}
+
+		ctx.Writer.Header().Add("Content-Type", "text/plain; charset=utf-8")
+		_, _ = ctx.Writer.Write([]byte(err.Error()))
 	}
 }
