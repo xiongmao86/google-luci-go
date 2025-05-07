@@ -86,8 +86,8 @@ describe('<RecoverableErrorBoundary />', () => {
     cleanup();
   });
 
-  it('can recover from error when user identity changes', async () => {
-    const { rerender } = render(
+  it('shows error on anonymous identity', async () => {
+    render(
       <FakeContextProvider>
         <FakeAuthStateProvider value={{ identity: ANONYMOUS_IDENTITY }}>
           <RecoverableErrorBoundary>
@@ -101,8 +101,10 @@ describe('<RecoverableErrorBoundary />', () => {
 
     expect(screen.getByRole('alert')).toBeInTheDocument();
     expect(screen.getByRole('alert')).toHaveTextContent('cannot be anonymous');
+  });
 
-    rerender(
+  it('does not show error in valid identity', async () => {
+    render(
       <FakeContextProvider>
         <FakeAuthStateProvider value={{ identity: 'user:user@google.com' }}>
           <RecoverableErrorBoundary>

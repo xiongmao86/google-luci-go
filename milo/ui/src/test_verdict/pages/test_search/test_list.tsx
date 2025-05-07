@@ -72,11 +72,11 @@ export function TestList({ project, searchQuery }: Props) {
           <TestRow key={testId} project={project} testId={testId} />
         ))}
       </ul>
-      {(sensitive.isLoading || insensitive.isLoading) && searchQuery !== '' ? (
+      {(sensitive.isPending || insensitive.isPending) && searchQuery !== '' ? (
         <Typography component="span">
           Loading
-          {!sensitive.isLoading &&
-            insensitive.isLoading &&
+          {!sensitive.isPending &&
+            insensitive.isPending &&
             ' case insensitive results'}
           <DotSpinner />
         </Typography>
@@ -97,8 +97,8 @@ export function TestList({ project, searchQuery }: Props) {
       )}
       {testIds.length === 0 &&
         searchQuery !== '' &&
-        !sensitive.isLoading &&
-        !insensitive.isLoading && (
+        !sensitive.isPending &&
+        !insensitive.isPending && (
           <Typography component="span">
             No tests found with case insensitive substring search.
           </Typography>
