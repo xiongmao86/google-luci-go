@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbcfd1a3_2553b56c",
+        "filename": "auth/auth.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-07T23:24:16Z",
+      "side": 1,
+      "message": "```suggestion\n// It acquires a.lock inside. It MUST NOT be called when a.lock is held. It will\n```",
+      "range": {
+        "startLine": 1204,
+        "startChar": 6,
+        "endLine": 1204,
+        "endChar": 10
+      },
+      "revId": "3977c438de1ddc357b4f283a4310cf7b9006918a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
