@@ -48,6 +48,28 @@ func TestInvocationName(t *testing.T) {
 	})
 }
 
+func TestTryarseInvocationName(t *testing.T) {
+	t.Parallel()
+	ftt.Run("TryParseInvocationName", t, func(t *ftt.Test) {
+		t.Run("Parse", func(t *ftt.Test) {
+			id, ok := TryParseInvocationName("invocations/a")
+			assert.Loosely(t, ok, should.BeTrue)
+			assert.Loosely(t, id, should.Equal("a"))
+		})
+
+		t.Run("Invalid", func(t *ftt.Test) {
+			_, ok := TryParseInvocationName("invocations/-")
+			assert.Loosely(t, ok, should.BeFalse)
+		})
+
+		t.Run("Empty", func(t *ftt.Test) {
+			_, ok := TryParseInvocationName("")
+			assert.Loosely(t, ok, should.BeFalse)
+		})
+
+	})
+}
+
 func TestInvocationUtils(t *testing.T) {
 	t.Parallel()
 	ftt.Run(`Normalization normalizes tags`, t, func(t *ftt.Test) {
