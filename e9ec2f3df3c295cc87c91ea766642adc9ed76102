@@ -20,6 +20,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37c88db0_5487f5b3",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifact_content_view.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-07T07:13:13Z",
+      "side": 1,
+      "message": "not sure if these comments are unintended? Some files have, some don\u0027t",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bebe562e_5e759f7d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/test_investigation/components/test_details/artifact_content_view.tsx",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ceb8f33_1b1a35f1",
         "filename": "milo/ui/src/test_investigation/components/test_details/artifact_content_view.tsx",
         "patchSetId": 1
@@ -48,6 +89,29 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "we need to replace all these clients to use our own clients that we have, we also have wrappers for query generators. Perhaps add a bug for this as well. The query keys we use are much more stable and predictable.\nThe bug will be for all the queries in the CL.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7357d058_9e68794a",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-07T07:13:13Z",
+      "side": 1,
+      "message": "Note I think these will need to be changed to isPending after the update.",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 13
+      },
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
