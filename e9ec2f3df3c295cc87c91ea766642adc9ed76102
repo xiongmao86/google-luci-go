@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec85256d_e4dd51cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "As discussed, submitting this code in current state and we will fix up the comments in subsequent CLs.  I have just acked all the comments for now.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2d59930_930b522b",
@@ -14,6 +31,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "we already have a copy button component called, so maybe reuse it:\n\nimport { CopyToClipboard } from \u0027@/generic_libs/components/copy_to_clipboard\u0027;\n\nIt also uses some of the libraries we use",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1bdb013_78fdfba1",
+        "filename": "milo/ui/src/common/components/copy_button.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b2d59930_930b522b",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -59,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27315260_3218027a",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifact_content_view.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "37c88db0_5487f5b3",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 75
+      },
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ceb8f33_1b1a35f1",
@@ -76,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b954293b_7b8d1604",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifact_content_view.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1ceb8f33_1b1a35f1",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcbd9c9a_645e94e1",
@@ -89,6 +166,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "we need to replace all these clients to use our own clients that we have, we also have wrappers for query generators. Perhaps add a bug for this as well. The query keys we use are much more stable and predictable.\nThe bug will be for all the queries in the CL.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e0615d6_ec57a5f4",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bcbd9c9a_645e94e1",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -133,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a640ddf3_80dfd0a4",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "99b7070c_defcb4d3",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c8c0b3f_fc29621f",
@@ -146,6 +259,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "nit: these if conditionals can be simplified, we can just check that it is text in the return value",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb57f7c_619ac645",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8c8c0b3f_fc29621f",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -167,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f57b7108_d728cc2a",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "385145d8_744f34ad",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9259c59b_5f502466",
@@ -180,6 +329,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "since the first value might not exist, this can display just `Unknown: Cluster` at the start, we need to handle this case. we may just not display that?",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d41fc0_746a2f59",
+        "filename": "milo/ui/src/test_investigation/components/test_details/clustering_controls.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9259c59b_5f502466",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -262,6 +429,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4088e2a2_b4a7464b",
+        "filename": "milo/ui/src/test_investigation/components/test_details/test_details.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fc622199_f34d742d",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14f52fdd_473ed6b3",
+        "filename": "milo/ui/src/test_investigation/components/test_details/test_details.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9b493340_bb9e73d8",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e773369d_8ff96807",
@@ -275,6 +484,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "this should probably be moved to the clustering controls section, there is no need to rerender everything here calculating the clusters.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bed507c5_6521db1e",
+        "filename": "milo/ui/src/test_investigation/components/test_details/test_tab_content.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e773369d_8ff96807",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -296,6 +523,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "143aa9b0_567e8fee",
+        "filename": "milo/ui/src/test_investigation/components/test_details/test_tab_content.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8d237e53_c8b7cb26",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1908d455_510be856",
@@ -309,6 +554,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "maybe just `artifact`?",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a36248cd_b3c5d6bf",
+        "filename": "milo/ui/src/test_investigation/components/test_details/types.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1908d455_510be856",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -330,6 +593,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b03bf44_b2de66c8",
+        "filename": "milo/ui/src/test_investigation/components/test_details/types.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "72f6998a_02e07b50",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adfc58d4_dd7f1db8",
@@ -343,6 +624,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "maybe just ArtifactContent?",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f606df4_433c01ca",
+        "filename": "milo/ui/src/test_investigation/components/test_details/types.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "adfc58d4_dd7f1db8",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -364,6 +663,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22770616_d323d4e9",
+        "filename": "milo/ui/src/test_investigation/components/test_info/analysis_subsection.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "212f90ed_39cff0f9",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85b80b23_3b67119e",
@@ -377,6 +694,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "this is should be replaced with just hte icon component, we should not use createElement",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "367f032e_a3bde195",
+        "filename": "milo/ui/src/test_investigation/components/test_info/analysis_subsection.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "85b80b23_3b67119e",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -398,6 +733,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4f1899e_dcb5176c",
+        "filename": "milo/ui/src/test_investigation/components/test_info/next_steps_subsection.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7d6e03b5_d55fefaf",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c90e635_b12f1c11",
@@ -411,6 +764,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "this can be collapsed.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65123e5c_dd4d450a",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview_actions_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6c90e635_b12f1c11",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -432,6 +803,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74e11057_7eb19a67",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview_history_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c4f6693e_c7c0e213",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67e6be5d_5ade0ab5",
@@ -445,6 +834,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "nit: for clarity can be split into smaller component.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa11fe8_67db4353",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview_history_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "67e6be5d_5ade0ab5",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -466,6 +873,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68455251_9b62e4a5",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "906768ed_eef7b046",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb75e56a_ca9162e2",
@@ -479,6 +904,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "This CL contains several of these functions, traditionally in milo we have been using Object.freeze for these mapping functions.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e424f5_64b82d54",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview_status_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cb75e56a_ca9162e2",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -500,6 +943,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85d8f004_e307ad83",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview_status_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7abf5c7f_e2e74f62",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92885022_de9f91f2",
@@ -513,6 +974,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "I have actually modified the style of the MUI `Chip` component to match the one in the design, you can use that here instead.,",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02684aa8_e27f16a6",
+        "filename": "milo/ui/src/test_investigation/components/test_info/rate_box.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "92885022_de9f91f2",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -534,6 +1013,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0abee14d_b8b7c644",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7772b990_f161356e",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "028617b3_164a2af5",
@@ -547,6 +1044,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "nit: this should probably be moved to a const outside the component.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f03abe1_97c330ec",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "028617b3_164a2af5",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -568,6 +1083,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "606cad18_86dc5460",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f043b5b5_50e750d9",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab342ed0_5a31b233",
@@ -581,6 +1114,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "can also be it\u0027s own component",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b67c7b_f96378fe",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ab342ed0_5a31b233",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -602,6 +1153,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a1bd009_42511cbe",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7f31edbc_a7560c48",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f37a94a1_21394e99",
@@ -615,6 +1184,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "This will also need to support Module and Invocation in the future.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ae211a_78ffc6d0",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f37a94a1_21394e99",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -636,6 +1223,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31461b76_d8e758b8",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5fd10389_a633d88a",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9c7a145_2bc3e54b",
@@ -653,6 +1258,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b43816_abc74cc1",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f9c7a145_2bc3e54b",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "906cc7a0_cbf02990",
@@ -666,6 +1289,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "remove usage of cloneElement: https://react.dev/reference/react/cloneElement",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "808826c0_64ba08e0",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "906cc7a0_cbf02990",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -705,6 +1346,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e24b065_0980dc87",
+        "filename": "milo/ui/src/test_investigation/components/test_info/types.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a02068e0_56470537",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15ac578f_752a3196",
@@ -718,6 +1377,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "this should be `component`, and perhaps `ReactNode`",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "867a44fe_d67f4390",
+        "filename": "milo/ui/src/test_investigation/components/test_info/types.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "15ac578f_752a3196",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -739,6 +1416,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf854602_0fa4bdd1",
+        "filename": "milo/ui/src/test_investigation/components/test_info/types.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "42c0053d_b981417c",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa0793da_29bce9d9",
@@ -752,6 +1447,24 @@
       "writtenOn": "2025-05-08T06:09:16Z",
       "side": 1,
       "message": "extract this to a common styled typography item, using styled()",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffa8fb4a_0fba2523",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_content.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "aa0793da_29bce9d9",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -773,6 +1486,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "052ffafd_4776bf54",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_tree_item.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1a3f6bda_75533da0",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a419c82f_091fdbb6",
@@ -786,6 +1517,24 @@
       "writtenOn": "2025-05-08T06:09:16Z",
       "side": 1,
       "message": "remove current, just make it test id. Ditto below",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e436e4b4_428bb9a1",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_tree_item.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a419c82f_091fdbb6",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -807,6 +1556,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8432872_a693ca3a",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_tree_item.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "00c91cfb_78b25329",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "058239a0_2edd47c7",
@@ -820,6 +1587,24 @@
       "writtenOn": "2025-05-08T06:09:16Z",
       "side": 1,
       "message": "JSX.Element is not the best type, use ReactNode instead. Also for clarity this should be extracted to a function",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0f44c19_83353734",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_tree_item.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "058239a0_2edd47c7",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -841,6 +1626,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a858d28_dbf7174e",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_tree_item.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5450585b_c14563f2",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cafe1fe_6cd08fb7",
@@ -854,6 +1657,24 @@
       "writtenOn": "2025-05-08T06:09:16Z",
       "side": 1,
       "message": "this is an odd padding structure and can probably be simplified, it is adding padding left and right and then adding padding to both.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f86ee141_0f3f16b2",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_tree_item.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3cafe1fe_6cd08fb7",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -875,6 +1696,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "485d0b04_86d286fa",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_tree_item.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c02e92f9_29703b54",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1eb8c2b_03d25f2a",
@@ -888,6 +1727,24 @@
       "writtenOn": "2025-05-08T06:09:16Z",
       "side": 1,
       "message": "The drawer should use a context to pass data, it should also hold states like whether or not it is expanded and which items are expanded.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e4d606_7dd704f9",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/test_navigation_drawer.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c1eb8c2b_03d25f2a",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -909,6 +1766,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6421513e_fca0fb1f",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/test_navigation_drawer.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f285b116_94c2be6a",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8530573_6ed3269e",
@@ -922,6 +1797,24 @@
       "writtenOn": "2025-05-08T06:09:16Z",
       "side": 1,
       "message": "The page should use a context as well and use that to convey common data, it should also split the context.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2586eac_7376e0d3",
+        "filename": "milo/ui/src/test_investigation/pages/test_investigate_page/test_investigate_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b8530573_6ed3269e",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -943,6 +1836,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc6d6698_7e5a3527",
+        "filename": "milo/ui/src/test_investigation/utils/drawer_tree_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7ba64e8a_41c432d1",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04314f27_bb62818d",
@@ -956,6 +1867,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "Overall we need to have a task to revisit this algorithm and ensure it\u0027s correctness and readability.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7427fa16_c551faca",
+        "filename": "milo/ui/src/test_investigation/utils/drawer_tree_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "04314f27_bb62818d",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -977,6 +1906,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "210f2fbd_321034f6",
+        "filename": "milo/ui/src/test_investigation/utils/drawer_tree_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bdc8f255_c74fcafa",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9399ffb9_40de4085",
@@ -990,6 +1937,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "I am not actually sure why we need this function, it just access values in an object in a weird way, and doesn\u0027t really type guard the key either, it should just be removed.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3230c725_2db245ca",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9399ffb9_40de4085",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1011,6 +1976,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13efb80e_4b8edc99",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c5b13be7_899b650f",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a18635a8_266886ee",
@@ -1024,6 +2007,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "We have a util that handles, we should use that one.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de0f0786_3559b464",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a18635a8_266886ee",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1045,6 +2046,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4ab09c4_53fb3e16",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "18db881b_6d351fca",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a93f8882_cd406dfc",
@@ -1062,6 +2081,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13451267_a1352245",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a93f8882_cd406dfc",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a274122a_2308e121",
@@ -1075,6 +2112,24 @@
       "writtenOn": "2025-05-07T07:01:35Z",
       "side": 1,
       "message": "the return type should be a fixed type.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d996882e_0e4aa3b8",
+        "filename": "milo/ui/src/test_investigation/utils/test_variant_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-08T06:43:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a274122a_2308e121",
       "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
