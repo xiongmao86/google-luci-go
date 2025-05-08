@@ -56,6 +56,30 @@
       },
       "revId": "8102614241339e574326572dde5e738851eefd0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0d2e69_5f5d08ee",
+        "filename": "swarming/server/cmd/default/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-08T23:25:14Z",
+      "side": 1,
+      "message": "Ah I saw that http/template can be used to render static html pages as well so just went with that.\n\nChanged to use http.ServeFile instead",
+      "parentUuid": "9a1f370e_9436eb40",
+      "range": {
+        "startLine": 345,
+        "startChar": 10,
+        "endLine": 345,
+        "endChar": 50
+      },
+      "revId": "8102614241339e574326572dde5e738851eefd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
