@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d15eb7_0df27c01",
+        "filename": "auth/credhelper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-08T00:04:17Z",
+      "side": 1,
+      "message": "```suggestion\n\t// extra headers are treated as an error.\n```\n\n?",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "6d41da3238743fa9bd53f21189640544413751f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d291176c_0c058058",
+        "filename": "auth/credhelper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-08T00:04:17Z",
+      "side": 1,
+      "message": "bleh... could this string just be textpb without newlines or something?\n\n```\nprotocol: RECLIENT exec: \"binary\" arg: \"whatever\" arg: \"other whatever\" ...\n```\n\nThen we can at least get proto to serialize/deserialize this for us.",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 93,
+        "endChar": 33
+      },
+      "revId": "6d41da3238743fa9bd53f21189640544413751f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f49d3d9_21785ed9",
+        "filename": "auth/credhelper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-08T00:04:17Z",
+      "side": 1,
+      "message": "I don\u0027t suppose there is any way to request a token with some specific amount of life left?",
+      "revId": "6d41da3238743fa9bd53f21189640544413751f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
