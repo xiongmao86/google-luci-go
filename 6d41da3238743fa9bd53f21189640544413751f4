@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62602d24_1e780852",
+        "filename": "auth/credhelper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-08T21:25:14Z",
+      "side": 1,
+      "message": "Changed to text proto. Merged the following CL into this one, since it looked weird on its own now (and also non-trivial rebasing drains your soul).",
+      "parentUuid": "4d130156_9ab1212e",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 93,
+        "endChar": 33
+      },
+      "revId": "6d41da3238743fa9bd53f21189640544413751f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f49d3d9_21785ed9",
