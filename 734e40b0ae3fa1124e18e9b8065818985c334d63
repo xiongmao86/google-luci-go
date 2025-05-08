@@ -22,6 +22,30 @@
       },
       "revId": "734e40b0ae3fa1124e18e9b8065818985c334d63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32660bf7_3ebdda1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-08T17:00:11Z",
+      "side": 1,
+      "message": "Yes. We never used it because I believe its UX sucks for non-cloud developers (like depot_tools users). It requires \"gcloud\" to be installed to get a token representing a user (to run the login flow). It also doesn\u0027t easily allow changing OAuth client ID (needed to hit non-GCP APIs), nor does it support using differently-scoped credentials. It also doesn\u0027t support ID tokens (needed to hit Cloud Run backends).\n\nIt also silently picks up GCE metadata server credentials (which was a problem for LUCI bots, until we implemented GCE metadata server emulation).\n\nBut it is a \"standard\".",
+      "parentUuid": "c15c6bf8_f924796e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "734e40b0ae3fa1124e18e9b8065818985c334d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
