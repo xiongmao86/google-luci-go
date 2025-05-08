@@ -33,6 +33,29 @@
       "message": "gentle ping",
       "revId": "8102614241339e574326572dde5e738851eefd0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a1f370e_9436eb40",
+        "filename": "swarming/server/cmd/default/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-08T20:54:43Z",
+      "side": 1,
+      "message": "are they really Go templates? What are being templated, there\u0027s no args passed to tmpl.Execute?\n\nIf they are templates, we should parse them once and reuse parsed template instead of doing it every time the handler is called (basically move `tmpl :\u003d template.Must(template.ParseFiles(path))` outside of the inner function to be directly inside `mustRender`).",
+      "range": {
+        "startLine": 345,
+        "startChar": 10,
+        "endLine": 345,
+        "endChar": 50
+      },
+      "revId": "8102614241339e574326572dde5e738851eefd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
