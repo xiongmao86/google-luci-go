@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29c30905_14d363c4",
+        "filename": "auth/credhelper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-08T18:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42d15eb7_0df27c01",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "6d41da3238743fa9bd53f21189640544413751f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d291176c_0c058058",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc89b6ff_5b26ab1d",
+        "filename": "auth/credhelper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-08T18:58:19Z",
+      "side": 1,
+      "message": "`\"` is what really is problematic, just like in JSON. It **requires** quoting stuff in CLI flags. I don\u0027t like it much. It also make flags look more convoluted. Compare\n\n```\ncipd \\\n  -credential-provider \"protocol: RECLIENT exec: \\\"/usr/bin/credhelper\\\" arg: \\\"--flag\\\" arg: \\\"value with spaces\\\"\"\n```\n\nto \n\n```\ncipd \\\n  -credential-provider \"protocol\u003dreclient exec\u003d/usr/bin/credhelper --flag \\\"value with spaces\\\"\"\n```\n\n(and also note that \"value with spaces\" is an edge case, none of expected flags have spaces so far, so no quoting will be necessary for flags).\n\nThe downside is that constructing this flag programmatically will require using \"%q\" instead of \"%s\" to be safe. E.g. `fmt.Sprintf(\"protocol\u003dreclient exec\u003d%q --flag %q\", binary, flag)`.\n\nBut, I\u0027m 95% sure no one will be bothering to import some random-ass CIPD proto to construct the textpb programatically to build a flag (at least soong won\u0027t), so the same \"%q\" will have to be used in proto case as well. \n\nSo I don\u0027t know, I can change it to text proto if you want, but I don\u0027t think it is better.",
+      "parentUuid": "d291176c_0c058058",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 93,
+        "endChar": 33
+      },
+      "revId": "6d41da3238743fa9bd53f21189640544413751f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f49d3d9_21785ed9",
         "filename": "auth/credhelper.go",
         "patchSetId": 5
@@ -60,6 +108,24 @@
       "writtenOn": "2025-05-08T00:04:17Z",
       "side": 1,
       "message": "I don\u0027t suppose there is any way to request a token with some specific amount of life left?",
+      "revId": "6d41da3238743fa9bd53f21189640544413751f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcbcf40e_782e998b",
+        "filename": "auth/credhelper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-08T18:58:19Z",
+      "side": 1,
+      "message": "No, there\u0027s no control over it. In fact, we may need to tweak Options.MinTokenLifetime (currently default is 2m) if the credential provider is aggressively caching the tokens. There\u0027ll be an error if we see the current token expires in \u003c2m, ask the credential helper for a new one, but it returns the same cached token that still expires in \u003c2m (we\u0027d need to lower Options.MinTokenLifetime to be lower than the credential helper caching threshold, which is a total unknown and depends on the credential helper implementation). Perhaps this would be another option in the spec string or something. Can deal with it later.",
+      "parentUuid": "3f49d3d9_21785ed9",
       "revId": "6d41da3238743fa9bd53f21189640544413751f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
