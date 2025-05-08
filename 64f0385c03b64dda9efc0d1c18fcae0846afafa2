@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ec252e_2133e2ab",
+        "filename": "auth/credhelper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-08T16:54:05Z",
+      "side": 1,
+      "message": "Text proto has the same issue as JSON when it comes to encoding strings. Too much *mandatory* escaping when using as a flag value.",
+      "parentUuid": "71230404_1b2d01e5",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 30
+      },
+      "revId": "64f0385c03b64dda9efc0d1c18fcae0846afafa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77becc06_bc421a46",
