@@ -22,6 +22,64 @@
       },
       "revId": "64f0385c03b64dda9efc0d1c18fcae0846afafa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db1f95b9_7842692b",
+        "filename": "auth/credhelper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-08T00:15:57Z",
+      "side": 1,
+      "message": "probably need a reciprocal CredentialHelper.String()? At least as a reference implementation?\n\n(Assuming you don\u0027t switch to text proto, I mean...)",
+      "revId": "64f0385c03b64dda9efc0d1c18fcae0846afafa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71230404_1b2d01e5",
+        "filename": "auth/credhelper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-08T00:15:57Z",
+      "side": 1,
+      "message": "I\u0027m reviewing this anyway but maybe consider text fmt proto, I think it would only suck slightly more than this, but it would be a lot less to maintain.",
+      "parentUuid": "4966c4bc_b12abd31",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 30
+      },
+      "revId": "64f0385c03b64dda9efc0d1c18fcae0846afafa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77becc06_bc421a46",
+        "filename": "auth/credhelper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-08T00:15:57Z",
+      "side": 1,
+      "message": "probably should have this check scanErr to avoid overwriting it?",
+      "revId": "64f0385c03b64dda9efc0d1c18fcae0846afafa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
