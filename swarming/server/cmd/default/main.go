@@ -18,6 +18,8 @@ import (
 	"context"
 	"flag"
 	"fmt"
+	"net/http"
+	"path"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
@@ -25,6 +27,7 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/rpcacl"
 	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/encryptedcookies"
@@ -163,6 +166,9 @@ func main() {
 			ctx.Writer.Header().Add("Content-Type", "text/plain; charset=utf-8")
 			_, _ = ctx.Writer.Write([]byte("Server up"))
 		})
+
+		// UI handler
+		installUIHandlers(srv)
 
 		// Endpoints that return bot code. Used by bots and bootstrap scripts.
 		botsrv.GET(botSrv, "/bot_code", botAPI.BotCode)
@@ -315,5 +321,25 @@ func knownBotProvider(ctx context.Context, botID string) (*botsrv.KnownBotInfo, 
 		return nil, nil
 	default:
 		return nil, err
+	}
+}
+
+// installUIHandlers adds HTTP handlers that render HTML pages.
+func installUIHandlers(srv *server.Server) {
+	m := router.NewMiddlewareChain(
+		auth.Authenticate(srv.CookieAuth),
+	)
+
+	srv.Routes.GET("/", m, render("swarming"))
+	srv.Routes.GET("/bot", m, render("bot"))
+	srv.Routes.GET("/botlist", m, render("botlist"))
+	srv.Routes.GET("/task", m, render("task"))
+	srv.Routes.GET("/tasklist", m, render("tasklist"))
+}
+
+func render(page string) router.Handler {
+	return func(ctx *router.Context) {
+		pagePath := path.Join("ui2", "dist", fmt.Sprintf("public_%s_index.html", page))
+		http.ServeFile(ctx.Writer, ctx.Request, pagePath)
 	}
 }
