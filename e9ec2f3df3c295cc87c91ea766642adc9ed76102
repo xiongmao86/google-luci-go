@@ -741,6 +741,193 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa0793da_29bce9d9",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_content.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-08T06:09:16Z",
+      "side": 1,
+      "message": "extract this to a common styled typography item, using styled()",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a3f6bda_75533da0",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_tree_item.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-08T06:09:16Z",
+      "side": 1,
+      "message": "we peobably don\u0027t need to pass all the nodes here, we can check if the node is expanded when creating the item.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a419c82f_091fdbb6",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_tree_item.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-08T06:09:16Z",
+      "side": 1,
+      "message": "remove current, just make it test id. Ditto below",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00c91cfb_78b25329",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_tree_item.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-08T06:09:16Z",
+      "side": 1,
+      "message": "this can be fetched from the context.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "058239a0_2edd47c7",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_tree_item.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-08T06:09:16Z",
+      "side": 1,
+      "message": "JSX.Element is not the best type, use ReactNode instead. Also for clarity this should be extracted to a function",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5450585b_c14563f2",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_tree_item.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-08T06:09:16Z",
+      "side": 1,
+      "message": "add a todo to handle this case.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cafe1fe_6cd08fb7",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_tree_item.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-08T06:09:16Z",
+      "side": 1,
+      "message": "this is an odd padding structure and can probably be simplified, it is adding padding left and right and then adding padding to both.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c02e92f9_29703b54",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_tree_item.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-08T06:09:16Z",
+      "side": 1,
+      "message": "should this just let the whole nod exapnd and propagate to the parent button.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1eb8c2b_03d25f2a",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/test_navigation_drawer.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-08T06:09:16Z",
+      "side": 1,
+      "message": "The drawer should use a context to pass data, it should also hold states like whether or not it is expanded and which items are expanded.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f285b116_94c2be6a",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/test_navigation_drawer.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-08T06:09:16Z",
+      "side": 1,
+      "message": "this is unnecessary and will cause a rerender every time the response changes",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8530573_6ed3269e",
+        "filename": "milo/ui/src/test_investigation/pages/test_investigate_page/test_investigate_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-08T06:09:16Z",
+      "side": 1,
+      "message": "The page should use a context as well and use that to convey common data, it should also split the context.",
+      "revId": "e9ec2f3df3c295cc87c91ea766642adc9ed76102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ba64e8a_41c432d1",
         "filename": "milo/ui/src/test_investigation/utils/drawer_tree_utils.ts",
         "patchSetId": 1
