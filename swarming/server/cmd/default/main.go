@@ -18,6 +18,8 @@ import (
 	"context"
 	"flag"
 	"fmt"
+	"net/http"
+	"path"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
@@ -43,7 +45,6 @@ import (
 	"go.chromium.org/luci/swarming/server/cipd"
 	"go.chromium.org/luci/swarming/server/hmactoken"
 	"go.chromium.org/luci/swarming/server/model"
-	"go.chromium.org/luci/swarming/server/notifications"
 	"go.chromium.org/luci/swarming/server/pyproxy"
 	"go.chromium.org/luci/swarming/server/rbe"
 	"go.chromium.org/luci/swarming/server/resultdb"
@@ -164,6 +165,9 @@ func main() {
 			_, _ = ctx.Writer.Write([]byte("Server up"))
 		})
 
+		// UI handler
+		installUIHandlers(srv)
+
 		// Endpoints that return bot code. Used by bots and bootstrap scripts.
 		botsrv.GET(botSrv, "/bot_code", botAPI.BotCode)
 		botsrv.GET(botSrv, "/swarming/api/v1/bot/bot_code/:Version", botAPI.BotCode)
@@ -203,14 +207,14 @@ func main() {
 		rbeReservations.RegisterPSHandlers(&pubsub.Default)
 
 		// Handlers for TQ tasks for sending PubSub messages.
-		pubSubNotifier, err := notifications.NewPubSubNotifier(srv.Context, srv.Options.CloudProject)
-		if err != nil {
-			return errors.Annotate(err, "failed to initialize the PubSubNotifier").Err()
-		}
-		pubSubNotifier.RegisterTQTasks(tqt)
-		srv.RegisterCleanup(func(context.Context) {
-			pubSubNotifier.Stop()
-		})
+		// pubSubNotifier, err := notifications.NewPubSubNotifier(srv.Context, srv.Options.CloudProject)
+		// if err != nil {
+		// 	return errors.Annotate(err, "failed to initialize the PubSubNotifier").Err()
+		// }
+		// pubSubNotifier.RegisterTQTasks(tqt)
+		// srv.RegisterCleanup(func(context.Context) {
+		// 	pubSubNotifier.Stop()
+		// })
 
 		// Old task deletion cron and TQ handlers.
 		tasks.RegisterCleanupHandlers(&cron.Default, &tq.Default)
@@ -315,5 +319,21 @@ func knownBotProvider(ctx context.Context, botID string) (*botsrv.KnownBotInfo, 
 		return nil, nil
 	default:
 		return nil, err
+	}
+}
+
+// installUIHandlers adds HTTP handlers that render HTML pages.
+func installUIHandlers(srv *server.Server) {
+	srv.Routes.GET("/", nil, render("swarming"))
+	srv.Routes.GET("/bot", nil, render("bot"))
+	srv.Routes.GET("/botlist", nil, render("botlist"))
+	srv.Routes.GET("/task", nil, render("task"))
+	srv.Routes.GET("/tasklist", nil, render("tasklist"))
+}
+
+func render(page string) router.Handler {
+	return func(ctx *router.Context) {
+		pagePath := path.Join("ui2", "dist", fmt.Sprintf("public_%s_index.html", page))
+		http.ServeFile(ctx.Writer, ctx.Request, pagePath)
 	}
 }
