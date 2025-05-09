@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af05eb7_8c3825e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-09T00:03:17Z",
+      "side": 1,
+      "message": "neat 😊",
+      "revId": "6ebd7aed989589383dcc8611abf5a8077a6f865c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68cec89a_bd2ebd48",
+        "filename": "auth/auth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-09T00:03:17Z",
+      "side": 1,
+      "message": "yeah probably errors.Is is the right thing here... linter is useful for once...",
+      "revId": "6ebd7aed989589383dcc8611abf5a8077a6f865c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
