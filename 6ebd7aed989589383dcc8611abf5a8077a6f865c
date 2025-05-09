@@ -33,6 +33,24 @@
       "message": "yeah probably errors.Is is the right thing here... linter is useful for once...",
       "revId": "6ebd7aed989589383dcc8611abf5a8077a6f865c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "425b64b3_b3d34a8e",
+        "filename": "auth/auth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-09T00:08:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68cec89a_bd2ebd48",
+      "revId": "6ebd7aed989589383dcc8611abf5a8077a6f865c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
