@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03539a39_30a82e41",
+        "filename": "swarming/proto/bq/swarming.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-09T20:10:15Z",
+      "side": 1,
+      "message": "we still need to change the protos in swarming py first, right?",
+      "revId": "c0893662651fe97b911bbe705b3ae450b3dde6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
