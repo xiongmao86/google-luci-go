@@ -376,6 +376,7 @@ func (srv *BotAPIServer) Claim(ctx context.Context, body *ClaimRequest, r *botsr
 			}, nil
 		},
 		State: state,
+		// TODO: Populate BotGroupInfo based on the session.
 		CallInfo: botCallInfo(ctx, &botinfo.CallInfo{
 			SessionID: r.Session.SessionId,
 		}),
