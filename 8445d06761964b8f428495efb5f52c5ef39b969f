@@ -16,6 +16,24 @@
       "message": "lgtm, but we should also carry over CSP headers to avoid regressing XSS protection https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/swarming/handlers_frontend.py#131",
       "revId": "8445d06761964b8f428495efb5f52c5ef39b969f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a746a4_090b2fa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-09T19:42:18Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "bfa07da5_142d4126",
+      "revId": "8445d06761964b8f428495efb5f52c5ef39b969f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

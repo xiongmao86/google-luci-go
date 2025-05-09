@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24251538_87eeccb9",
+        "filename": "swarming/server/cmd/default/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-09T19:42:18Z",
+      "side": 1,
+      "message": "Copied from https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/luci/appengine/components/components/auth/handler.py;l\u003d327-371;drc\u003d3949911b31beb503aa9c1de6096dc6ae071e9dcc\n\nNot sure if we still need all of these though (I don\u0027t see them as `Content-Security-Policy` header in milo?).\n\nRemoved \u0027unsafe-eval\u0027 from `script-src`, I think we have stopped using Polymer",
+      "revId": "6820f6fd066c38f6b065df20b41d4871526a2e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
