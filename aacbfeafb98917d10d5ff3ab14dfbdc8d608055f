@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f173a14_443b5d89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-05-10T16:45:59Z",
+      "side": 1,
+      "message": "Also do you have a simple doc to discuss the pros and cons of this method? For example, did you consider using build tags for this purpose? like\n\n```\n//go:build (project_integration || grant_project_integration)\n```",
+      "revId": "aacbfeafb98917d10d5ff3ab14dfbdc8d608055f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98555d31_f8cfa806",
         "filename": "common/testing/citest/citest.go",
         "patchSetId": 10
