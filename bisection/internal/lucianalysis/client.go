@@ -68,7 +68,7 @@ WITH
         variant AS Variant,
         previous_failure_rate as StartPositionUnexpectedResultRate,
         current_failure_rate as EndPositionUnexpectedResultRate
-        ) ORDER BY test_id, variant_hash) AS TestVariants,
+        ) ORDER BY test_id, variant_hash LIMIT 1500) AS TestVariants,
       ANY_VALUE(segments[0].start_hour) AS StartHour,
       ANY_VALUE(segments[0].end_hour) AS EndHour
     FROM segments_with_failure_rate
@@ -199,10 +199,11 @@ type BuilderRegressionGroup struct {
 	Ref                     *Ref
 	RegressionStartPosition bigquery.NullInt64
 	RegressionEndPosition   bigquery.NullInt64
-	TestVariants            []*TestVariant
-	StartHour               bigquery.NullTimestamp
-	EndHour                 bigquery.NullTimestamp
-	SheriffRotations        []bigquery.NullString
+	// This list is capped at 1500 variants by the BigQuery query.
+	TestVariants     []*TestVariant
+	StartHour        bigquery.NullTimestamp
+	EndHour          bigquery.NullTimestamp
+	SheriffRotations []bigquery.NullString
 }
 
 type Ref struct {
