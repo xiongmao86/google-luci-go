@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b315e105_884d0916",
+        "filename": "milo/ui/.npmrc",
+        "patchSetId": 50
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-12T06:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efefa7aa_7caf3070",
+      "revId": "8e908eebd1d53b0471022124b95b55f4ab3d818c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "024f6031_22633bfd",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-05-08T07:12:54Z",
       "side": 1,
       "message": "once you revert the `.npmrc` file, you will need to run: `sed -i \u0027s\\https://registry.npmjs.org\\https://npm.skia.org/luci-milo\\g\u0027 package-lock.json` see `docs/guides/new_dependencies.md` for more details.",
+      "revId": "8e908eebd1d53b0471022124b95b55f4ab3d818c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97cf5de5_55895e1e",
+        "filename": "milo/ui/package-lock.json",
+        "patchSetId": 50
+      },
+      "lineNbr": 2072,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-12T06:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "024f6031_22633bfd",
       "revId": "8e908eebd1d53b0471022124b95b55f4ab3d818c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab1aa91_44ef448b",
+        "filename": "milo/ui/package.json",
+        "patchSetId": 50
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-12T06:14:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "17b9efd7_ed345670",
+      "revId": "8e908eebd1d53b0471022124b95b55f4ab3d818c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbed83ec_8b782504",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-05-08T07:12:54Z",
       "side": 1,
       "message": "hmm, why was this needed?",
+      "revId": "8e908eebd1d53b0471022124b95b55f4ab3d818c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8968bb0a_04f2ec17",
+        "filename": "milo/ui/src/analysis/components/associated_bugs_badge/lit_binding.tsx",
+        "patchSetId": 50
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-12T06:14:22Z",
+      "side": 1,
+      "message": "I believe jsx is now scoped to react (otherwise you get an error), see \nhttps://github.com/DefinitelyTyped/DefinitelyTyped/discussions/71395",
+      "parentUuid": "bbed83ec_8b782504",
       "revId": "8e908eebd1d53b0471022124b95b55f4ab3d818c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c7b215_24dd1620",
+        "filename": "milo/ui/src/build/legacy/build_page/infra_tab/failed_tests_section.tsx",
+        "patchSetId": 50
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-12T06:14:22Z",
+      "side": 1,
+      "message": "I think this was actually automatically updated with the codelab in the update (as jsx is no longer global). it\u0027s used on line 96",
+      "parentUuid": "0f83e603_89a85e28",
+      "revId": "8e908eebd1d53b0471022124b95b55f4ab3d818c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91fbf4f4_a33f06a8",
@@ -116,6 +206,24 @@
       "writtenOn": "2025-05-08T07:12:54Z",
       "side": 1,
       "message": "does this break if not used?",
+      "revId": "8e908eebd1d53b0471022124b95b55f4ab3d818c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f22cb11_2bfee372",
+        "filename": "milo/ui/src/clusters/testing_tools/libs/mock_router.tsx",
+        "patchSetId": 50
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-12T06:14:22Z",
+      "side": 1,
+      "message": "it will default to unknown if unspecified - https://react.dev/blog/2024/04/25/react-19-upgrade-guide#changes-to-the-reactelement-typescript-type\n\nI assume it might be better to specify as it was previously assumed to be \u003cany\u003e. What do you think?",
+      "parentUuid": "91fbf4f4_a33f06a8",
       "revId": "8e908eebd1d53b0471022124b95b55f4ab3d818c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e72c370_fed853c0",
+        "filename": "milo/ui/src/common/components/error_handling/recoverable_error_boundary.test.tsx",
+        "patchSetId": 50
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-12T06:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaf2fb3d_a2a802f1",
+      "revId": "8e908eebd1d53b0471022124b95b55f4ab3d818c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94079f85_c7daadbe",
@@ -150,6 +276,24 @@
       "writtenOn": "2025-05-08T07:12:54Z",
       "side": 1,
       "message": "is this needed? is it the default if not provided?",
+      "revId": "8e908eebd1d53b0471022124b95b55f4ab3d818c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96199ed1_c3eb07ae",
+        "filename": "milo/ui/src/common/components/page_meta/hooks.ts",
+        "patchSetId": 50
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-12T06:14:22Z",
+      "side": 1,
+      "message": "useRef now requires an argument - https://react.dev/blog/2024/04/25/react-19-upgrade-guide#useref-requires-argument",
+      "parentUuid": "94079f85_c7daadbe",
       "revId": "8e908eebd1d53b0471022124b95b55f4ab3d818c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -171,6 +315,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1213b025_0f8eaa1e",
+        "filename": "milo/ui/src/generic_libs/components/expandable_entry/expandable_entry.tsx",
+        "patchSetId": 50
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-12T06:14:22Z",
+      "side": 1,
+      "message": "yup see above comment for same issue in failed_tests_section file",
+      "parentUuid": "846ccf11_5f292c7d",
+      "revId": "8e908eebd1d53b0471022124b95b55f4ab3d818c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d0a236c_68296707",
@@ -188,6 +350,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27800f0f_cb2d2f4e",
+        "filename": "milo/ui/src/test_verdict/components/test_result_entry/result_associated_bugs_badge.tsx",
+        "patchSetId": 50
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-12T06:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d0a236c_68296707",
+      "revId": "8e908eebd1d53b0471022124b95b55f4ab3d818c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac067c76_c4650217",
@@ -201,6 +381,24 @@
       "writtenOn": "2025-05-08T07:12:54Z",
       "side": 1,
       "message": "this one also needs rerender, skip it as well and add a bug",
+      "revId": "8e908eebd1d53b0471022124b95b55f4ab3d818c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b30d707_b698ac3d",
+        "filename": "milo/ui/src/test_verdict/components/test_verdict_entry/test_verdict_entry.test.tsx",
+        "patchSetId": 50
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-12T06:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac067c76_c4650217",
       "revId": "8e908eebd1d53b0471022124b95b55f4ab3d818c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
