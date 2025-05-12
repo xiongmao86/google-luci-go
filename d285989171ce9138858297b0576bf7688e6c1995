@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fe5cec5_abb60177",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-05-12T15:37:57Z",
+      "side": 1,
+      "message": "I\u0027ve not manually tested the functionality but assuming that there are no regressions the code LGTM",
+      "revId": "d285989171ce9138858297b0576bf7688e6c1995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32c9288c_dba2adb5",
+        "filename": "milo/ui/src/fleet/components/device_table/device_list_selected_chip.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-05-12T15:37:57Z",
+      "side": 1,
+      "message": "Nit: Could we make these values optional in the `OptionsMenu` definition?",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 0
+      },
+      "revId": "d285989171ce9138858297b0576bf7688e6c1995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
