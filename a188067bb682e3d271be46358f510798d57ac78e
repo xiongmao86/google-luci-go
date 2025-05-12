@@ -56,6 +56,24 @@
       "message": "I think the answer is \u0027yes\u0027 but would it be really dumb if the token is going to live less than like.. 20ms... should we just sleep and try again in 21ms? 20ms being a guesstimate of how long it will take to make an RPC connection, send the payload and have the server use the token.\n\nThough I guess if the RPC forwards EUC somewhere else then all bets are off...",
       "revId": "a188067bb682e3d271be46358f510798d57ac78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95d4f071_1713d5af",
+        "filename": "auth/auth.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-12T22:41:03Z",
+      "side": 1,
+      "message": "20 ms is very-very optimistic estimate of how long it takes RPCs to reach necessary backends :) And I\u0027m sitting here, worried that 10s might not be enough 😊\n\nThis is a fine idea overall, but I think we should try to fix the credential provider instead.",
+      "parentUuid": "1769d9db_35c86c94",
+      "revId": "a188067bb682e3d271be46358f510798d57ac78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
