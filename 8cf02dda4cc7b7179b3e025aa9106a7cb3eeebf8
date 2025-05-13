@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea79197_f64d9346",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-13T23:29:00Z",
+      "side": 1,
+      "message": "this should be a footer (put at bottom of message in same paragraph as Change-Id)",
+      "revId": "8cf02dda4cc7b7179b3e025aa9106a7cb3eeebf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cd9eb881_a988a23a",
@@ -31,6 +48,91 @@
       "writtenOn": "2025-04-16T18:15:10Z",
       "side": 1,
       "message": "Removing myself as a reviewer on this one since it seems like there\u0027s other discussions that may need to be resolved before it makes sense for me to review this. \n\nPlease feel free to add me back if my input is needed.",
+      "revId": "8cf02dda4cc7b7179b3e025aa9106a7cb3eeebf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9be1689_5b6f9da8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-13T23:29:00Z",
+      "side": 1,
+      "message": "Sorry for the very late turnaround on this one - slipped through my email",
+      "revId": "8cf02dda4cc7b7179b3e025aa9106a7cb3eeebf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d30e50f1_520be7ac",
+        "filename": "gae/impl/cloud/context_lite.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-13T23:29:00Z",
+      "side": 1,
+      "message": "need docstring",
+      "revId": "8cf02dda4cc7b7179b3e025aa9106a7cb3eeebf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d96668_348fba74",
+        "filename": "gae/impl/cloud/datastore.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-13T23:29:00Z",
+      "side": 1,
+      "message": "why not assign ExperimentalCursorFn at ConfigLite construction time w/ random chance instead?",
+      "revId": "8cf02dda4cc7b7179b3e025aa9106a7cb3eeebf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40fc996e_5cb46478",
+        "filename": "gae/impl/cloud/datastore.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-13T23:29:00Z",
+      "side": 1,
+      "message": "can you later use this cursor with a different Limit?",
+      "revId": "8cf02dda4cc7b7179b3e025aa9106a7cb3eeebf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7048258d_e9f8ce73",
+        "filename": "gae/service/datastore/finalized_query.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-13T23:29:00Z",
+      "side": 1,
+      "message": "can you explain what\u0027s going on here? This is a very weird API",
       "revId": "8cf02dda4cc7b7179b3e025aa9106a7cb3eeebf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
