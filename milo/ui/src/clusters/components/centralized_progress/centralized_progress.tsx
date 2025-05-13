@@ -12,13 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import CircularProgress from '@mui/material/CircularProgress';
+import CircularProgress, {
+  CircularProgressProps,
+} from '@mui/material/CircularProgress';
 import Grid from '@mui/material/Grid2';
 
-const CentralizedProgress = () => {
+const CentralizedProgress = (props: CircularProgressProps) => {
   return (
     <Grid container alignItems="center" justifyContent="center">
-      <CircularProgress />
+      <CircularProgress {...props} />
     </Grid>
   );
 };
