@@ -20,6 +20,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9623630_c57a509f",
+        "filename": "milo/ui/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-05-13T14:35:15Z",
+      "side": 1,
+      "message": "I guess we would want approval from the LUCI team for this unless we can do it in-house?",
+      "fixSuggestions": [
+        {
+          "fixId": "72dfaeef_ca589176",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/index.html",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "  \u003c!--\n    TODO(b/328669669): Consider hosting this file locally.\n  --\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "306aa9a5_d8b35ba0",
         "filename": "milo/ui/src/fleet/utils/survey.tsx",
         "patchSetId": 1
