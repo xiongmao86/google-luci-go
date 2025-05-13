@@ -24,6 +24,8 @@ option go_package = "go.chromium.org/luci/common/bq/pb";
 message FieldOptions {
   // BigQuery field type to use for this field instead of the "guessed" one.
   optional string bq_type = 1;
+
+  optional string default_value = 2;
 }
 
 // Definition of field-level options understood by bqschemaupdater.

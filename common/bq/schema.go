@@ -88,6 +88,9 @@ func (c *SchemaConverter) field(file *descriptorpb.FileDescriptorProto, field *d
 			schema.Type = bigquery.FieldType(typ)
 			return schema, nil
 		}
+		if defaultValue := meta.GetDefaultValue(); defaultValue != "" {
+			schema.DefaultValueExpression = defaultValue
+		}
 	}
 
 	typeName := strings.TrimPrefix(field.GetTypeName(), ".")
