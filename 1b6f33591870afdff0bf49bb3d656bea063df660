@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1490515_1303c1d1",
+        "filename": "resultdb/proto/v1/test_verdict.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-13T03:48:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73acb3f7_799644c3",
+      "revId": "1b6f33591870afdff0bf49bb3d656bea063df660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31203506_e49f046e",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-13T03:28:00Z",
       "side": 1,
       "message": "update comment: NONE -\u003e NOT_OVERRIDDEN .",
+      "revId": "1b6f33591870afdff0bf49bb3d656bea063df660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65de7099_ec83350b",
+        "filename": "resultdb/proto/v1/test_verdict.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-13T03:48:19Z",
+      "side": 1,
+      "message": "Good spot, thanks.",
+      "parentUuid": "31203506_e49f046e",
       "revId": "1b6f33591870afdff0bf49bb3d656bea063df660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
