@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2345793_1630da1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-05-13T15:24:44Z",
+      "side": 1,
+      "message": "Thanks!\n\n\u003e 2. I haven\u0027t figured out rate limiting yet. First, we need to pass the user ID or auth info. Where is it available in the LUCI codebase context? Also, rate limiting won\u0027t work in testing mode so we need to move to dev first.\n\nYou can get data on the logged in user using the useAuthState() hook - here\u0027s an example: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/layouts/header.tsx;l\u003d128 - \n\nIf you need to use this outside of React, then tracing the code finds lower level functions like `obtainAuthState()`: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/common/api/auth_state/auth_state.ts;l\u003d96\n\n\u003e 3. For now, I think we can deploy it only on dev and experiment there then move to prod once we are happy with how it works.\n\nStarting with dev first SGTM - we should make sure the code disables the HaTS functionality for prod until we can verify that it works the way we want.",
+      "parentUuid": "4be52e42_674b1cbb",
+      "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9623630_c57a509f",
         "filename": "milo/ui/index.html",
         "patchSetId": 1
@@ -80,6 +98,69 @@
                 "endChar": 0
               },
               "replacement": "  \u003c!--\n    TODO(b/328669669): Consider hosting this file locally.\n  --\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d4a01e_488c743d",
+        "filename": "milo/ui/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-05-13T15:24:44Z",
+      "side": 1,
+      "message": "I have OWNERS for LUCI UI now, but I think it makes sense to explicitly run this particular change by them because it adds a new script to all of LUCI UI.\n\nFirst, we\u0027ll want to make sure we only show the HaTS survey on Fleet Console pages and not on all LUCI UI pages.",
+      "parentUuid": "e9623630_c57a509f",
+      "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1527d0_a310e70f",
+        "filename": "milo/ui/src/fleet/utils/survey.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-05-13T15:24:44Z",
+      "side": 1,
+      "message": "Before submitting this CL, let\u0027s make sure the survey is only shown in the dev / local instances. \n\nOne way to do this could be to make sure we avoid showing the survey if no Listnr ID is defined and only define Listnr IDs for dev and local instances.\n\nNote that you will probably need to submit other CLs to configure environment variable setup ahead of landing this CL, however, if you use that approach.",
+      "fixSuggestions": [
+        {
+          "fixId": "b8ba6d49_223583a8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/utils/survey.tsx",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": "  if (\n    !window.help.service.Lazy ||\n    !import.meta.env.VITE_HATS_LISTNR_PRODUCT_ID\n  ) {\n    return;\n  }\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/utils/survey.tsx",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "    enableTestingMode: import.meta.env.DEV || import.meta.env.VITE_IS_LOCAL, // Set to false for production\n"
             }
           ]
         }
@@ -159,6 +240,85 @@
           ]
         }
       ],
+      "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57aecaaf_8bd7a78f",
+        "filename": "milo/ui/src/fleet/utils/survey.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-05-13T15:24:44Z",
+      "side": 1,
+      "message": "Note that because we share our codebase with Milo UI team, if we add new environment variables for Fleet console HaTS, we probably want to namespace them to just the Fleet Console. ie:  VITE_FLEET_CONSOLE_HATS_LISTNR_PRODUCT_ID",
+      "range": {
+        "startLine": 6,
+        "startChar": 20,
+        "endLine": 6,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3dc26a1d_c0d4931e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/utils/survey.tsx",
+              "range": {
+                "startLine": 6,
+                "startChar": 0,
+                "endLine": 7,
+                "endChar": 0
+              },
+              "replacement": "    import.meta.env.VITE_FLEET_CONSOLE_HATS_LISTNR_PRODUCT_ID,\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/utils/survey.tsx",
+              "range": {
+                "startLine": 8,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": "      apiKey: import.meta.env.VITE_FLEET_CONSOLE_HATS_API_KEY,\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/utils/survey.tsx",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "    triggerId: import.meta.env.VITE_FLEET_CONSOLE_HATS_TRIGGER_ID,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc55d60_ee0f28b8",
+        "filename": "milo/ui/src/fleet/utils/survey.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-05-13T15:24:44Z",
+      "side": 1,
+      "message": "For Env vars in LUCI Milo, here\u0027s an example of how we use them: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/hooks/prpc_clients.ts;l\u003d31\n\nThese docs are specific to configuring env variables for a new host, similar to the UFS host configuration, but it offers a general map on how to add new env variables that can probably be adapted for a use case like this one: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/docs/guides/add_new_host.md;l\u003d13\n\nHere\u0027s an example of a CL where I did this: https://crrev.com/c/6431385 \n\nWe could probably add new variable like VITE_FLEET_CONSOLE_HATS_LISTNR_PRODUCT_ID and put it under the other `fleetConsole` variables.",
+      "parentUuid": "306aa9a5_d8b35ba0",
       "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
