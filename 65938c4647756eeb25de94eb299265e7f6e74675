@@ -16,6 +16,24 @@
       "message": "from the other CL?",
       "revId": "65938c4647756eeb25de94eb299265e7f6e74675",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba2c0a8_deee032e",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-13T06:33:48Z",
+      "side": 0,
+      "message": "nevermind, I thought I delete this comment.",
+      "parentUuid": "cbcd774e_40d920e0",
+      "revId": "65938c4647756eeb25de94eb299265e7f6e74675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
