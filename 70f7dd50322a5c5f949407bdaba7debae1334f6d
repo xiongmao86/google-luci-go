@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b511f5d2_9ec1a3cc",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-05-13T09:16:08Z",
+      "side": 1,
+      "message": "```suggestion\n      const label \u003d rriColumns.find(\n        (c) \u003d\u003e c.id \u003d\u003d\u003d option.value,\n      )?.gridColDef.headerName || option.value;\n\n      return {\n        label: label,\n        value: option.value,\n```\n\nor `?? option.value` if you only care about `undefined`",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 0
+      },
+      "revId": "70f7dd50322a5c5f949407bdaba7debae1334f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
