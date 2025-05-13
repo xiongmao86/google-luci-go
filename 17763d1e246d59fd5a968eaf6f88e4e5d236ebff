@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "148b3ba9_7b472ffd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-05-13T14:33:46Z",
+      "side": 1,
+      "message": "This CL adds a helper function to request HATS surveys. We need to figure out at which points of the user journey the survey is displayed (1 minute after page load or after a specific action).",
+      "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306aa9a5_d8b35ba0",
+        "filename": "milo/ui/src/fleet/utils/survey.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-05-13T14:33:46Z",
+      "side": 1,
+      "message": "Is this the typical way we work with env vars? I couldn\u0027t find much information. Also, how do we set env vars on dev/prod?",
+      "fixSuggestions": [
+        {
+          "fixId": "905f4ded_2cb34d66",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/utils/survey.tsx",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "import { getEnv } from \u0027@/common/utils/env\u0027;\n\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/utils/survey.tsx",
+              "range": {
+                "startLine": 4,
+                "startChar": 0,
+                "endLine": 5,
+                "endChar": 0
+              },
+              "replacement": "  const env \u003d getEnv();\n  if (!env.VITE_HATS_LISTNR_PRODUCT_ID || !env.VITE_HATS_API_KEY || !env.VITE_HATS_TRIGGER_ID) {\n    console.warn(\u0027Missing HaTS environment variables\u0027);\n    return;\n  }\n\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/utils/survey.tsx",
+              "range": {
+                "startLine": 6,
+                "startChar": 0,
+                "endLine": 7,
+                "endChar": 0
+              },
+              "replacement": "    env.VITE_HATS_LISTNR_PRODUCT_ID,\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/utils/survey.tsx",
+              "range": {
+                "startLine": 8,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": "      apiKey: env.VITE_HATS_API_KEY,\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/utils/survey.tsx",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "    triggerId: env.VITE_HATS_TRIGGER_ID,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
