@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4be52e42_674b1cbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-05-13T14:50:05Z",
+      "side": 1,
+      "message": "1. It works locally in testing mode. You can find a demo here https://screencast.googleplex.com/cast/NDc0NTgyOTUzNjQ5NzY2NHw4NmQ5ZGZlNS1jMQ - I just added an effect that displays the survey anytime the device list page is rendered. For dev/prod environments, I\u0027m waiting for the domain whitelisting to be confirmed (see https://buganizer.corp.google.com/issues/417147760)\n2. I haven\u0027t figured out rate limiting yet. First, we need to pass the user ID or auth info. Where is it available in the LUCI codebase context? Also, rate limiting won\u0027t work in testing mode so we need to move to dev first.\n3. For now, I think we can deploy it only on dev and experiment there then move to prod once we are happy with how it works.  Regarding different HATS instances, I think we can create different surveys at the HaTS level. So we can have a trigger ID that we use on dev and another one on prod. Also, the code in this CL won\u0027t do anything per se. We will need to explicitly call `showSurvey` so we still have control. Thois helper is kind of generic so I\u0027m thinking the whole LUCI platform could use it, they would just need to provide their own credentials.",
+      "parentUuid": "c3ea9f6d_23d6a219",
+      "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9623630_c57a509f",
         "filename": "milo/ui/index.html",
         "patchSetId": 1
