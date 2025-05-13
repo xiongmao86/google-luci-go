@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3ea9f6d_23d6a219",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-05-13T14:35:57Z",
+      "side": 1,
+      "message": "Nice! Some questions: \n\n1. Does this work now? Is there a demo? \n2. Were we able to figure out how HaTS handles rate limiting, etc from the prototyping process? \n3. Are we planning to roll this out to prod or do we want to start with eg. just Fleet Console dev? If the latter, we may want to consider adjusting the code to only run if we\u0027re on a dev or local instance of the Fleet Console. We probably want to have separate prod and dev HaTS instances regardless, so this might be something we want to do anyways.",
+      "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9623630_c57a509f",
         "filename": "milo/ui/index.html",
         "patchSetId": 1
