@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f22d6f_a8c52b84",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-14T03:03:07Z",
+      "side": 1,
+      "message": "Not for this CL: With this validation in place, I think we can simplify the V2-\u003e V1 status mapping in `statusV1FromV2` [1]? Instead of derive `expected` from (status v2 + webtest), `expected` can be derived directly from status v2?   \n \n[1]https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/internal/services/recorder/batch_create_test_results.go;l\u003d299?q\u003dstatusV1FromV2\u0026sq\u003d\u0026ss\u003dchromium",
+      "revId": "f94048a40ea53b1d653a8b9679b5a12ca20f3adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
