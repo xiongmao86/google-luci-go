@@ -16,6 +16,41 @@
       "message": "Example usage within FC:\n```\nconst auth \u003d useAuthState();\nuseEffect(() \u003d\u003e requestSurvey(SETTINGS.fleetConsole.hats, auth), []);\n```",
       "revId": "1fa0695b2d340b9c32db22c96a13849098771a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb31b5af_4bfa6144",
+        "filename": "milo/ui/src/fleet/utils/survey.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-05-14T15:10:59Z",
+      "side": 1,
+      "message": "The build command fails due to the `window.help` usage (see [logs](https://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket/8714885192236741041/+/u/milo-ui/milo_build/stdout?format\u003draw)). Would you have any suggestions on the best way to resolve it? The best info I could find on this is detailed here: https://g3doc.corp.google.com/javascript/typescript/g3doc/dev/practices/reopening.md?cl\u003dhead but I\u0027m not sure if that\u0027s the best/simpler approach.",
+      "fixSuggestions": [
+        {
+          "fixId": "96a174d7_1f71f30a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/utils/survey.tsx",
+              "range": {
+                "startLine": 8,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": "  if (\n    auth.identity \u003d\u003d\u003d \u0027\u0027 ||\n    !window.help?.service?.Lazy ||\n    !isValidCfg(cfg)\n  ) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1fa0695b2d340b9c32db22c96a13849098771a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
