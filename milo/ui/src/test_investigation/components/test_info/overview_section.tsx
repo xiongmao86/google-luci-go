@@ -23,7 +23,7 @@ import { TestVariant } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test
 
 import {
   FormattedCLInfo,
-  SegmentAnalysisResult,
+  ProcessedTestHistory,
 } from '../../utils/test_info_utils';
 
 import { OverviewActionsSection } from './overview_actions_section';
@@ -31,11 +31,11 @@ import { OverviewHistorySection } from './overview_history_section';
 import { OverviewStatusSection } from './overview_status_section';
 
 interface OverviewSectionProps {
-  invocation: Invocation; // Pass full invocation for project & actions
-  testVariant: TestVariant; // Pass full testVariant for status & actions
+  invocation: Invocation;
+  testVariant: TestVariant;
   associatedBugs?: readonly AssociatedBug[];
   bisectionAnalysis?: TestAnalysis | null;
-  segmentAnalysis: SegmentAnalysisResult;
+  processedHistory: ProcessedTestHistory;
   allFormattedCLs: readonly FormattedCLInfo[];
   onCLPopoverOpen: (event: React.MouseEvent<HTMLElement>) => void;
 
@@ -49,7 +49,7 @@ export function OverviewSection({
   testVariant,
   associatedBugs,
   bisectionAnalysis,
-  segmentAnalysis,
+  processedHistory,
   allFormattedCLs,
   onCLPopoverOpen,
   allTestHistoryLink,
@@ -83,12 +83,14 @@ export function OverviewSection({
         <Divider sx={{ my: 1 }} />
 
         <OverviewHistorySection
-          segmentAnalysis={segmentAnalysis}
+          processedHistory={processedHistory}
           allTestHistoryLink={allTestHistoryLink}
           allFormattedCLs={allFormattedCLs}
           onCLPopoverOpen={onCLPopoverOpen}
           clHistoryLinkSuffix={clHistoryLinkSuffix}
         />
+
+        <Divider sx={{ my: 1 }} />
 
         <OverviewActionsSection
           invocation={invocation}

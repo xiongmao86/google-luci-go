@@ -13,19 +13,65 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { Box, ButtonBase, Link, Typography } from '@mui/material';
-import React from 'react';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import { Box, ButtonBase, Link, Typography, Tooltip } from '@mui/material';
+import React, { memo } from 'react';
 
 import {
   FormattedCLInfo,
-  SegmentAnalysisResult,
+  ProcessedTestHistory,
 } from '@/test_investigation/utils/test_info_utils';
 
 import { RateBox } from './rate_box';
-import { NO_HISTORY_DATA_TEXT, NO_CLS_TEXT } from './types';
+
+const NO_HISTORY_DATA_TEXT = 'No history data available for this test variant.';
+const NO_CLS_TEXT = 'No CLs associated.';
+
+// Visual indicators for history boundaries
+const VerticalBar = memo(function VerticalBarComponent({
+  tooltipTitle,
+}: {
+  tooltipTitle: string;
+}) {
+  return (
+    <Tooltip title={tooltipTitle} arrow>
+      <Box
+        sx={{
+          width: '3px',
+          height: '20px',
+          backgroundColor: 'text.disabled',
+          alignSelf: 'center',
+          borderRadius: '1px',
+        }}
+      />
+    </Tooltip>
+  );
+});
+
+const EllipsisIndicator = memo(function EllipsisIndicatorComponent({
+  tooltipTitle,
+}: {
+  tooltipTitle: string;
+}) {
+  return (
+    <Tooltip title={tooltipTitle} arrow>
+      <Typography
+        variant="h6"
+        sx={{
+          color: 'text.disabled',
+          lineHeight: 'normal',
+          px: 0.5,
+          alignSelf: 'center',
+        }}
+      >
+        ...
+      </Typography>
+    </Tooltip>
+  );
+});
 
 interface OverviewHistorySectionProps {
-  segmentAnalysis: SegmentAnalysisResult;
+  processedHistory: ProcessedTestHistory;
   allTestHistoryLink: string;
   allFormattedCLs: readonly FormattedCLInfo[];
   onCLPopoverOpen: (event: React.MouseEvent<HTMLElement>) => void;
@@ -33,44 +79,120 @@ interface OverviewHistorySectionProps {
 }
 
 export function OverviewHistorySection({
-  segmentAnalysis,
+  processedHistory,
   allTestHistoryLink,
   allFormattedCLs,
   onCLPopoverOpen,
   clHistoryLinkSuffix,
 }: OverviewHistorySectionProps): JSX.Element {
+  const { displayedSegmentPoints, analysisText, hasMoreNewer, hasMoreOlder } =
+    processedHistory;
+
+  const visualItems: React.ReactNode[] = [];
+
+  if (displayedSegmentPoints && displayedSegmentPoints.length > 0) {
+    // 1. Add Left Cap (Bar or Ellipsis)
+    if (!hasMoreNewer) {
+      visualItems.push(
+        <VerticalBar
+          key="start-bar"
+          tooltipTitle="This is the most recent recorded history"
+        />,
+      );
+    } else {
+      visualItems.push(
+        <EllipsisIndicator
+          key="start-ellipsis"
+          tooltipTitle="More recent history available"
+        />,
+      );
+    }
+
+    // 2. Add Segments and Arrows
+    displayedSegmentPoints.forEach((point, index) => {
+      // Add arrow connecting the previous item (cap or segment) to this segment
+      visualItems.push(
+        <ArrowBackIcon
+          key={`arrow-before-${index}`}
+          sx={{ color: 'text.disabled', alignSelf: 'center' }}
+        />,
+      );
+
+      visualItems.push(
+        <Tooltip
+          key={`${point.startPosition}-${point.endPosition}-${index}`}
+          title={
+            `Segment: ${point.startPosition} - ${point.endPosition}` +
+            (point.startHour ? ` (started ${point.startHour})` : '') +
+            (point.isContextual ? ' (Current Invocation Context)' : '')
+          }
+          arrow
+        >
+          <Box
+            sx={{
+              border: point.isContextual
+                ? '2px solid var(--gm3-color-primary)'
+                : '1px solid transparent',
+              padding: point.isContextual ? '2px' : '3px',
+              borderRadius: '4px',
+              backgroundColor: point.isContextual
+                ? 'var(--gm3-color-primary-container-translucent)'
+                : 'transparent',
+            }}
+          >
+            <RateBox info={point.rateBox} />
+          </Box>
+        </Tooltip>,
+      );
+    });
+
+    // 3. Add Arrow after last segment connecting to Right Cap
+    visualItems.push(
+      <ArrowBackIcon
+        key="arrow-after-last"
+        sx={{ color: 'text.disabled', alignSelf: 'center' }}
+      />,
+    );
+
+    // 4. Add Right Cap (Bar or Ellipsis)
+    if (!hasMoreOlder) {
+      visualItems.push(
+        <VerticalBar
+          key="end-bar"
+          tooltipTitle="This is the oldest recorded history"
+        />,
+      );
+    } else {
+      visualItems.push(
+        <EllipsisIndicator
+          key="end-ellipsis"
+          tooltipTitle="More older history available"
+        />,
+      );
+    }
+  }
+
   return (
     <>
       <Typography variant="subtitle2" gutterBottom color="text.primary">
         History (failure rate):
       </Typography>
-      {segmentAnalysis.currentRateBox ? (
+      {visualItems.length > 0 ? (
         <Box sx={{ mb: 1 }}>
           <Box
             sx={{
               display: 'flex',
               alignItems: 'center',
-              gap: 1,
+              gap: 0.5,
               mb: 0.5,
+              flexWrap: 'wrap',
             }}
           >
-            <RateBox info={segmentAnalysis.currentRateBox} />
-            {segmentAnalysis.previousRateBox && (
-              <>
-                <Typography
-                  sx={{
-                    mx: 0.5,
-                    color: 'text.disabled',
-                    display: 'flex',
-                    alignItems: 'center',
-                  }}
-                  aria-label="to"
-                >
-                  {'➔'}
-                </Typography>
-                <RateBox info={segmentAnalysis.previousRateBox} />
-              </>
-            )}
+            {visualItems.map((item, index) => (
+              // Each item in visualItems is already a ReactNode with a key
+              <React.Fragment key={index}>{item}</React.Fragment>
+            ))}
+
             <Link
               href={allTestHistoryLink}
               variant="caption"
@@ -78,6 +200,7 @@ export function OverviewHistorySection({
                 ml: 'auto',
                 whiteSpace: 'nowrap',
                 alignSelf: 'center',
+                pl: 1,
               }}
             >
               View full history
@@ -86,7 +209,9 @@ export function OverviewHistorySection({
         </Box>
       ) : (
         <Typography variant="body2" color="text.disabled" sx={{ mb: 1 }}>
-          {NO_HISTORY_DATA_TEXT}
+          {analysisText && analysisText !== NO_HISTORY_DATA_TEXT
+            ? analysisText
+            : NO_HISTORY_DATA_TEXT}
         </Typography>
       )}
 
@@ -119,7 +244,7 @@ export function OverviewHistorySection({
             </Link>
             <ButtonBase
               onClick={onCLPopoverOpen}
-              aria-describedby="cl-popover-overview" // Ensure ID is unique if multiple popovers
+              aria-describedby="cl-popover-overview"
               sx={{
                 ml: 0.5,
                 textDecoration: 'underline',

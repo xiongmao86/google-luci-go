@@ -49,7 +49,7 @@ import {
   GetInvocationRequest,
   BatchGetTestVariantsRequest,
 } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
-import { TestStatus as ResultDbTestStatus } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_result.pb';
+import { TestResult_Status } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_result.pb';
 import { TestVariant } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_variant.pb';
 import { TestDetails } from '@/test_investigation/components/test_details';
 import { TestInfo } from '@/test_investigation/components/test_info';
@@ -148,10 +148,9 @@ export function TestInvestigatePage(): JSX.Element {
       .filter(
         (r) =>
           r &&
-          !r.expected &&
-          r.status &&
-          ![ResultDbTestStatus.PASS, ResultDbTestStatus.SKIP].includes(
-            r.status,
+          r.statusV2 &&
+          ![TestResult_Status.PASSED, TestResult_Status.SKIPPED].includes(
+            r.statusV2,
           ),
       );
   }, [testVariantData]);
@@ -187,13 +186,19 @@ export function TestInvestigatePage(): JSX.Element {
   const isLoadingAssociatedBugs =
     associatedBugsQueriesEnabled &&
     associatedBugsQueries.some((q) => q.isLoading);
+
   const associatedBugsFetchErrorQuery =
     associatedBugsQueriesEnabled &&
     associatedBugsQueries.find((q) => q.isError);
-  const associatedBugsFetchError: string | undefined =
-    associatedBugsFetchErrorQuery
-      ? (associatedBugsFetchErrorQuery?.error as string)
-      : undefined;
+
+  const associatedBugsFetchError = useMemo(() => {
+    if (!associatedBugsFetchErrorQuery || !associatedBugsFetchErrorQuery.error)
+      return undefined;
+    if (associatedBugsFetchErrorQuery.error instanceof Error) {
+      return associatedBugsFetchErrorQuery.error.message;
+    }
+    return String(associatedBugsFetchErrorQuery.error);
+  }, [associatedBugsFetchErrorQuery]);
 
   const associatedBugs: AssociatedBug[] = useMemo(() => {
     if (
@@ -405,7 +410,7 @@ export function TestInvestigatePage(): JSX.Element {
     {
       isError: isTestVariantBranchError,
       error: testVariantBranchError,
-      name: 'Test History',
+      name: 'Test History Segments',
     },
     {
       isError: isBisectionAnalysisError,
@@ -416,6 +421,19 @@ export function TestInvestigatePage(): JSX.Element {
 
   for (const check of errorChecks) {
     if (check.isError) {
+      let errorMessage = 'An unknown error occurred.';
+      if (check.error instanceof Error) {
+        errorMessage = check.error.message;
+      } else if (typeof check.error === 'string' && check.error) {
+        errorMessage = check.error;
+      } else if (
+        check.error &&
+        typeof (check.error as { toString?: () => string }).toString ===
+          'function'
+      ) {
+        errorMessage = (check.error as { toString: () => string }).toString();
+      }
+
       return (
         <Box
           sx={{
@@ -432,10 +450,17 @@ export function TestInvestigatePage(): JSX.Element {
           <Typography variant="h6" color="error">
             Error Loading {check.name}
           </Typography>
-          <Typography color="text.secondary">
-            {check.error instanceof Error
-              ? check.error.message
-              : 'An unknown error occurred.'}
+          <Typography
+            color="text.secondary"
+            component="pre"
+            sx={{
+              whiteSpace: 'pre-wrap',
+              textAlign: 'left',
+              mt: 1,
+              maxWidth: '80ch',
+            }}
+          >
+            {errorMessage}
           </Typography>
         </Box>
       );

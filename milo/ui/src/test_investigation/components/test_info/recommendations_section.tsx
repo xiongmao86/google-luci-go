@@ -16,7 +16,7 @@ import { Box, Card, Divider, Typography } from '@mui/material';
 
 import { AssociatedBug } from '@/proto/go.chromium.org/luci/analysis/proto/v1/common.pb';
 
-import { SegmentAnalysisResult } from '../../utils/test_info_utils';
+import { ProcessedTestHistory } from '../../utils/test_info_utils';
 
 import { AnalysisSubsection } from './analysis_subsection';
 import { NextStepsSubsection } from './next_steps_subsection';
@@ -24,7 +24,7 @@ import { NextStepsSubsection } from './next_steps_subsection';
 interface RecommendationsSectionProps {
   recommendationCount: number;
   lastUpdateTime: string;
-  segmentAnalysis: SegmentAnalysisResult;
+  processedHistory: ProcessedTestHistory;
   associatedBugs?: readonly AssociatedBug[];
   allTestHistoryLink?: string;
 }
@@ -32,7 +32,7 @@ interface RecommendationsSectionProps {
 export function RecommendationsSection({
   recommendationCount,
   lastUpdateTime,
-  segmentAnalysis,
+  processedHistory,
   associatedBugs,
   allTestHistoryLink,
 }: RecommendationsSectionProps): JSX.Element {
@@ -71,7 +71,7 @@ export function RecommendationsSection({
           }}
         >
           <AnalysisSubsection
-            segmentAnalysis={segmentAnalysis}
+            processedHistory={processedHistory}
             allTestHistoryLink={allTestHistoryLink}
           />
           <NextStepsSubsection associatedBugs={associatedBugs} />

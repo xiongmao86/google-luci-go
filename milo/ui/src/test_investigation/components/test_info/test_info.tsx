@@ -40,8 +40,9 @@ import {
   getCommitInfoFromInvocation,
   getVariantValue,
   formatAllCLs,
-  analyzeSegments,
   formatDurationSince,
+  processTestHistorySegments,
+  ProcessedTestHistory,
 } from '../../utils/test_info_utils';
 
 import { OverviewSection } from './overview_section';
@@ -66,7 +67,7 @@ export function TestInfo({
 }: TestInfoProps): JSX.Element {
   const testDisplayName = testVariant.testMetadata?.name || testVariant.testId;
 
-  const allFormattedCLs = useMemo(
+  const allFormattedCLsFromInvocation = useMemo(
     () => formatAllCLs(invocation.sourceSpec?.sources?.changelists),
     [invocation.sourceSpec?.sources?.changelists],
   );
@@ -93,9 +94,11 @@ export function TestInfo({
       testVariant.variant,
       'test_suite',
     );
-    const testSuiteNameFromTestId = testVariant.testId
-      ? testVariant.testId.split('.')[0]
-      : undefined;
+    const testIdParts = testVariant.testId?.split('.');
+    const testSuiteNameFromTestId =
+      testIdParts && testIdParts.length > 1
+        ? testIdParts[0].split('/').pop()
+        : undefined;
     const testSuiteNameFromInvTag = getInvocationTag(
       invocation.tags,
       'test_suite',
@@ -126,7 +129,7 @@ export function TestInfo({
       label: 'CL',
       icon: <CodeIcon />,
       customRender: () => {
-        if (allFormattedCLs.length === 0) {
+        if (allFormattedCLsFromInvocation.length === 0) {
           return (
             <Typography
               variant="body2"
@@ -138,7 +141,7 @@ export function TestInfo({
             </Typography>
           );
         }
-        const firstCL = allFormattedCLs[0];
+        const firstCL = allFormattedCLsFromInvocation[0];
         return (
           <>
             <Link
@@ -152,7 +155,7 @@ export function TestInfo({
             >
               {firstCL.display}
             </Link>
-            {allFormattedCLs.length > 1 && (
+            {allFormattedCLsFromInvocation.length > 1 && (
               <ButtonBase
                 onClick={handleCLPopoverOpen}
                 aria-describedby={clPopoverId}
@@ -164,7 +167,7 @@ export function TestInfo({
                   typography: 'body2',
                 }}
               >
-                + {allFormattedCLs.length - 1} more
+                + {allFormattedCLsFromInvocation.length - 1} more
               </ButtonBase>
             )}
           </>
@@ -177,23 +180,57 @@ export function TestInfo({
   }, [
     testVariant,
     invocation,
-    allFormattedCLs,
+    allFormattedCLsFromInvocation,
     handleCLPopoverOpen,
     clPopoverId,
   ]);
 
-  const segmentAnalysis = useMemo(
-    () => analyzeSegments(testVariantBranch?.segments),
-    [testVariantBranch],
+  const processedHistory: ProcessedTestHistory = useMemo(
+    () =>
+      processTestHistorySegments(
+        testVariantBranch?.segments,
+        invocation,
+        testVariant,
+      ),
+    [testVariantBranch, invocation, testVariant],
   );
 
-  // Data points that were part of uiPlaceholders, now defined directly or passed
   const recommendationCount = associatedBugs?.length || 0;
   const lastUpdateTime = invocation.finalizeTime
     ? formatDurationSince(invocation.finalizeTime) || 'N/A'
     : 'N/A';
-  // Define any other *real* links or data points that were in uiPlaceholders and are still needed
-  const allTestHistoryLink = '#all-history-todo'; // Keep if this is a real link target
+
+  const projectFromRealm = useMemo(
+    () => invocation.realm?.split(':')[0],
+    [invocation.realm],
+  );
+
+  const allTestHistoryLink = useMemo(() => {
+    if (!projectFromRealm || !testVariant.testId) {
+      return '#all-history-missing-data'; // Should never happen.
+    }
+    const encodedTestId = encodeURIComponent(testVariant.testId);
+    const basePath = `/ui/test/${projectFromRealm}/${encodedTestId}`;
+
+    const variantQueryParts: string[] = [];
+    if (testVariant.variant?.def) {
+      for (const [key, value] of Object.entries(testVariant.variant.def)) {
+        // Ensure value is a string or can be meaningfully converted to one for the URL
+        if (value !== undefined && value !== null) {
+          variantQueryParts.push(`V:${key}=${String(value)}`);
+        }
+      }
+    }
+
+    if (variantQueryParts.length > 0) {
+      const params = new URLSearchParams();
+      params.set('q', variantQueryParts.join(' ')); // URLSearchParams handles space to '+'
+      return `${basePath}?${params.toString()}`;
+    }
+
+    return basePath; // No variant info to append
+  }, [projectFromRealm, testVariant.testId, testVariant.variant]);
+
   const clHistoryLinkSuffix = '/+log';
   const compareLink = '#compare-todo';
 
@@ -202,7 +239,7 @@ export function TestInfo({
       <TestInfoHeader
         testDisplayName={testDisplayName}
         infoLineItems={infoLineItems}
-        allFormattedCLs={allFormattedCLs}
+        allFormattedCLs={allFormattedCLsFromInvocation}
       />
       <Popover
         id={clPopoverId}
@@ -213,7 +250,7 @@ export function TestInfo({
         transformOrigin={{ vertical: 'top', horizontal: 'left' }}
       >
         <List dense sx={{ minWidth: 250, maxWidth: 500, p: 1 }}>
-          {allFormattedCLs.map((cl) => (
+          {allFormattedCLsFromInvocation.map((cl) => (
             <ListItemButton
               key={cl.key}
               component="a"
@@ -242,7 +279,7 @@ export function TestInfo({
         sx={{
           display: 'flex',
           flexDirection: { xs: 'column', md: 'row' },
-          gap: '32px',
+          gap: { xs: '24px', md: '32px' },
           mb: 2,
         }}
       >
@@ -251,8 +288,8 @@ export function TestInfo({
           testVariant={testVariant}
           associatedBugs={associatedBugs}
           bisectionAnalysis={bisectionAnalysis}
-          segmentAnalysis={segmentAnalysis}
-          allFormattedCLs={allFormattedCLs}
+          processedHistory={processedHistory}
+          allFormattedCLs={allFormattedCLsFromInvocation}
           onCLPopoverOpen={handleCLPopoverOpen}
           allTestHistoryLink={allTestHistoryLink}
           clHistoryLinkSuffix={clHistoryLinkSuffix}
@@ -261,7 +298,7 @@ export function TestInfo({
         <RecommendationsSection
           recommendationCount={recommendationCount}
           lastUpdateTime={lastUpdateTime}
-          segmentAnalysis={segmentAnalysis}
+          processedHistory={processedHistory}
           associatedBugs={associatedBugs}
           allTestHistoryLink={allTestHistoryLink}
         />

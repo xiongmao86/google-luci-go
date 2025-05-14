@@ -13,29 +13,22 @@
 // limitations under the License.
 
 import { Box, Link, Typography } from '@mui/material';
-import { createElement } from 'react';
 
-import { getStatusStyle } from '@/common/styles/status_styles';
+import { ProcessedTestHistory } from '../../utils/test_info_utils';
 
-import { SegmentAnalysisResult } from '../../utils/test_info_utils';
+const NO_ANALYSIS_TEXT = 'No analysis available for test history.';
 
-import { RateBox } from './rate_box';
-
-interface AnalysisSubsectionsProps {
-  segmentAnalysis: SegmentAnalysisResult;
+interface AnalysisSubsectionProps {
+  processedHistory: ProcessedTestHistory;
   allTestHistoryLink?: string;
 }
 
 export function AnalysisSubsection({
-  segmentAnalysis,
+  processedHistory,
   allTestHistoryLink,
-}: AnalysisSubsectionsProps): JSX.Element {
-  const currentRateBoxStyle = segmentAnalysis.currentRateBox
-    ? getStatusStyle(segmentAnalysis.currentRateBox.statusType)
-    : getStatusStyle('unknown'); // Fallback style
-
-  const TransitionIconComponent = currentRateBoxStyle.icon;
-
+}: AnalysisSubsectionProps): JSX.Element {
+  const { analysisText } = processedHistory;
+  // TODO: reintroduce analysis status icon.
   return (
     <Box sx={{ flex: 1 }}>
       <Typography
@@ -47,70 +40,40 @@ export function AnalysisSubsection({
         Analysis
       </Typography>
 
-      {/* Transition Text / Current Rate */}
-      {segmentAnalysis.transitionText && segmentAnalysis.currentRateBox ? (
+      {analysisText && analysisText.trim() !== '' ? (
         <Typography
           variant="body2"
-          sx={{ display: 'flex', alignItems: 'flex-start', mb: 1 }}
+          component="div"
+          sx={{
+            display: 'flex',
+            alignItems: 'flex-start',
+            mb: 1,
+            flexWrap: 'wrap',
+          }}
         >
-          {TransitionIconComponent && (
-            <TransitionIconComponent
-              sx={{
-                fontSize: 18,
-                mr: 0.5,
-                mt: '2px',
-                color:
-                  currentRateBoxStyle.iconColor ||
-                  currentRateBoxStyle.textColor,
-              }}
-            />
-          )}
-          <span>{segmentAnalysis.transitionText}</span>
+          <Box component="span" sx={{ mr: 0.5 }}>
+            {analysisText}
+          </Box>
           {allTestHistoryLink && (
             <Link
               href={allTestHistoryLink}
-              sx={{ ml: 0.5, whiteSpace: 'nowrap', alignSelf: 'center' }}
+              sx={{
+                whiteSpace: 'nowrap',
+                alignSelf: 'center',
+                display: 'inline-block',
+              }}
               target="_blank"
               rel="noopener noreferrer"
+              variant="body2"
             >
               View all test history
             </Link>
           )}
         </Typography>
       ) : (
-        segmentAnalysis.currentRateBox && (
-          <Typography
-            variant="body2"
-            sx={{ display: 'flex', alignItems: 'center', mb: 1 }}
-          >
-            {currentRateBoxStyle.icon &&
-              createElement(currentRateBoxStyle.icon, {
-                sx: {
-                  fontSize: 18,
-                  mr: 1,
-                  color:
-                    currentRateBoxStyle.iconColor ||
-                    currentRateBoxStyle.textColor,
-                },
-              })}
-            Current <RateBox info={segmentAnalysis.currentRateBox} /> failure
-            rate{' '}
-            {segmentAnalysis.stabilitySinceText
-              ? `since ${segmentAnalysis.stabilitySinceText}`
-              : 'for some time'}
-            .
-            {allTestHistoryLink && (
-              <Link
-                href={allTestHistoryLink}
-                sx={{ ml: 0.5, whiteSpace: 'nowrap' }}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View all test history
-              </Link>
-            )}
-          </Typography>
-        )
+        <Typography variant="body2" color="text.disabled">
+          {NO_ANALYSIS_TEXT}
+        </Typography>
       )}
     </Box>
   );
