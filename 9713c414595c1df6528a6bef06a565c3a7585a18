@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6996cd82_293c7fc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-05-14T13:43:21Z",
+      "side": 1,
+      "message": "Thank you for addressing the first round of feedback! I think it still makes sense to split this CL and wrote a comment on that - I\u0027ll review again after the CLs have been split since it will be easier to review these changes separately",
+      "revId": "9713c414595c1df6528a6bef06a565c3a7585a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

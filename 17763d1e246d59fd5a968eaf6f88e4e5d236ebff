@@ -225,6 +225,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4735f8af_f572ad10",
+        "filename": "milo/ui/src/fleet/utils/survey.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-05-14T13:43:21Z",
+      "side": 1,
+      "message": "The reason to split these changes into separate CLs is because the backend service that populates the env variables deploys separately from the frontend. \n\nSo you have to wait for the backend changes to deploy before you submit a frontend CL that\u0027s dependent on them because otherwise, the frontend CL might break from having an unimplemented dependency.\n\nAnother reason is just for separating out CLs implementing different kind of logic to keep thins more organized. ie: http://go/smallcls",
+      "parentUuid": "6e7db75e_f6de570d",
+      "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "306aa9a5_d8b35ba0",
         "filename": "milo/ui/src/fleet/utils/survey.tsx",
         "patchSetId": 1
