@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf1f13a_0f2d1ac8",
+        "filename": "milo/ui/src/test_investigation/pages/test_investigate_page/test_investigate_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-14T05:27:51Z",
+      "side": 1,
+      "message": "there is no need for this whole section, we use error boundaries anyway and we should let errors bubble to the error boundary, we can also add error boundaries if want.\nIn my CL I removed it.",
+      "fixSuggestions": [
+        {
+          "fixId": "95746494_6c8e6699",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/test_investigation/pages/test_investigate_page/test_investigate_page.tsx",
+              "range": {
+                "startLine": 393,
+                "startChar": 0,
+                "endLine": 469,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "30fe95a0aa26e5d9f8f86bc8a3cf3117a62a932c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abaf990b_8b204aa8",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-14T05:27:51Z",
+      "side": 1,
+      "message": "we have tools which we use to view timstamps and relative timestamps and time manipulation [1], if this a unique functionality please move it there.\nWe also have a relative timestamp component [2].\n\n[1] https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/common/tools/time_utils/time_utils.ts \n\n[2] https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/common/components/relative_timestamp/relative_timestamp.tsx",
+      "revId": "30fe95a0aa26e5d9f8f86bc8a3cf3117a62a932c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f73f29_6aab6925",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-14T05:27:51Z",
+      "side": 1,
+      "message": "this function is quite long and should be broken down into multiple functions each generating a piece of the response.",
+      "revId": "30fe95a0aa26e5d9f8f86bc8a3cf3117a62a932c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
