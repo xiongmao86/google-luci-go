@@ -17,7 +17,6 @@ import { useQuery } from '@tanstack/react-query';
 import { AssociatedBugsBadge } from '@/analysis/components/associated_bugs_badge';
 import { OutputClusterResponse } from '@/analysis/types';
 import { useBatchedClustersClient } from '@/common/hooks/prpc_clients';
-import { logging } from '@/common/tools/logging';
 import { ClusterRequest } from '@/proto/go.chromium.org/luci/analysis/proto/v1/clusters.pb';
 import {
   TestResult,
@@ -44,7 +43,7 @@ export function ResultAssociatedBugsBadge({
   testId,
 }: ResultAssociatedBugsBadgeProps) {
   const client = useBatchedClustersClient();
-  const { data } = useQuery({
+  const { data, isError, error } = useQuery({
     ...client.Cluster.query(
       ClusterRequest.fromPartial({
         project,
@@ -64,11 +63,12 @@ export function ResultAssociatedBugsBadge({
     enabled:
       !testResult.expected &&
       ![TestStatus.PASS, TestStatus.SKIP].includes(testResult.status),
-    onError: (err) => {
-      logging.error(err);
-    },
     select: (res) => res as OutputClusterResponse,
   });
+
+  if (isError && error) {
+    throw error;
+  }
 
   if (!data) {
     return <></>;
