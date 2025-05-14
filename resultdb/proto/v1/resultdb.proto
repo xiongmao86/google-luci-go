@@ -587,7 +587,7 @@ message QueryArtifactFailureOnlyLinesResponse {
 }
 
 // A request message for QueryTestVariants RPC.
-// Next id: 9.
+// Next id: 10.
 message QueryTestVariantsRequest {
   // Retrieve test verdicts included in these invocations, directly or indirectly
   // (via Invocation.included_invocations).
@@ -636,6 +636,19 @@ message QueryTestVariantsRequest {
   // * variant_hash
   // * status
   google.protobuf.FieldMask read_mask = 7;
+
+  // The ordering of test verdicts in the response.
+  //
+  // See https://google.aip.dev/132 for syntax.
+  //
+  // Currently, due to performance constraints, only two sort orders are supported:
+  // - verdict status v1 ascending (by verdict status, most interesting tests first).
+  //   This is the default. It can be explicitly requested by "status" or "status asc".
+  // - effective verdict status v2 ascending (by verdict status v2 including any status overrides;
+  //   most interesting test first).
+  //   It can be requested by "status_v2_effective" or "status_v2_effective asc" where status_v2_effective
+  //   is a virtual field representing status_v2 overriden by status_override (if any).
+  string order_by = 9;
 }
 
 // A response message for QueryTestVariants RPC.
