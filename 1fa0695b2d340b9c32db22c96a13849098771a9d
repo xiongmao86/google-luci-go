@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd285969_3fc15e18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-05-14T15:02:12Z",
+      "side": 1,
+      "message": "Example usage within FC:\n```\nconst auth \u003d useAuthState();\nuseEffect(() \u003d\u003e requestSurvey(SETTINGS.fleetConsole.hats, auth), []);\n```",
+      "revId": "1fa0695b2d340b9c32db22c96a13849098771a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

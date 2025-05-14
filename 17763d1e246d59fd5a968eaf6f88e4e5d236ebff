@@ -241,6 +241,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aacac304_b20320eb",
+        "filename": "milo/ui/src/fleet/utils/survey.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-05-14T15:02:12Z",
+      "side": 1,
+      "message": "Makes sense, I\u0027ve created a separate CL here: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6543495",
+      "parentUuid": "4735f8af_f572ad10",
+      "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "306aa9a5_d8b35ba0",
