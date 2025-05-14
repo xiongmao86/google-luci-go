@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6eabfa4_0a90dcd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-05-14T13:25:44Z",
+      "side": 1,
+      "message": "Thanks for the answers, I\u0027ve updated the CL.",
+      "parentUuid": "a2345793_1630da1d",
+      "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9623630_c57a509f",
@@ -126,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb7afeb4_f5a09474",
+        "filename": "milo/ui/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-05-14T13:25:44Z",
+      "side": 1,
+      "message": "Sounds good, @mdraz@google.com could you please review this change?\n\nThe HaTS survey will only be shown when `requestSurvey` is called. This CL only adds the function but it\u0027s not called anywhere so no survey will be displayed.",
+      "parentUuid": "c1d4a01e_488c743d",
+      "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f1527d0_a310e70f",
         "filename": "milo/ui/src/fleet/utils/survey.tsx",
         "patchSetId": 1
@@ -165,6 +201,24 @@
           ]
         }
       ],
+      "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e7db75e_f6de570d",
+        "filename": "milo/ui/src/fleet/utils/survey.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-05-14T13:25:44Z",
+      "side": 1,
+      "message": "I\u0027ve updated the approach to use env vars. Is there a specific reason you wanted me to submit it in a separate CL? For now, I\u0027ve made the changes here directly.",
+      "parentUuid": "4f1527d0_a310e70f",
       "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -319,6 +373,48 @@
       "side": 1,
       "message": "For Env vars in LUCI Milo, here\u0027s an example of how we use them: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/hooks/prpc_clients.ts;l\u003d31\n\nThese docs are specific to configuring env variables for a new host, similar to the UFS host configuration, but it offers a general map on how to add new env variables that can probably be adapted for a use case like this one: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/docs/guides/add_new_host.md;l\u003d13\n\nHere\u0027s an example of a CL where I did this: https://crrev.com/c/6431385 \n\nWe could probably add new variable like VITE_FLEET_CONSOLE_HATS_LISTNR_PRODUCT_ID and put it under the other `fleetConsole` variables.",
       "parentUuid": "306aa9a5_d8b35ba0",
+      "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abf3f8ae_001e93e8",
+        "filename": "milo/ui/src/fleet/utils/survey.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-05-14T13:25:44Z",
+      "side": 1,
+      "message": "Great info, thansk!",
+      "parentUuid": "1dc55d60_ee0f28b8",
+      "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fe2c94d_578a9590",
+        "filename": "milo/ui/src/fleet/utils/survey.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-05-14T13:25:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "57aecaaf_8bd7a78f",
+      "range": {
+        "startLine": 6,
+        "startChar": 20,
+        "endLine": 6,
+        "endChar": 48
+      },
       "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
