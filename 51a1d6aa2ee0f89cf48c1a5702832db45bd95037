@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ae00569_2183717c",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-14T23:02:15Z",
+      "side": 1,
+      "message": "nit: touch, since this is used by both ConsumeTaskToRun and ActivateTaskToRun",
+      "range": {
+        "startLine": 429,
+        "startChar": 28,
+        "endLine": 429,
+        "endChar": 35
+      },
+      "revId": "51a1d6aa2ee0f89cf48c1a5702832db45bd95037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
