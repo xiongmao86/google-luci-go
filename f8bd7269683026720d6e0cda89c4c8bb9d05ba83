@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a0d525_969faab9",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-14T05:45:41Z",
+      "side": 1,
+      "message": "optional: WHEN num_failed \u003d 0 AND num_skipped \u003e 0 (removed num_passed \u003d 0) is sufficient?",
+      "revId": "f8bd7269683026720d6e0cda89c4c8bb9d05ba83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
