@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca1d166c_3140761b",
+        "filename": "swarming/server/scan/slice_expiration.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-15T21:59:33Z",
+      "side": 1,
+      "message": "nit: expire",
+      "range": {
+        "startLine": 106,
+        "startChar": 33,
+        "endLine": 106,
+        "endChar": 40
+      },
+      "revId": "36b8ac144d865674ad70c6ff949e954668a08c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
