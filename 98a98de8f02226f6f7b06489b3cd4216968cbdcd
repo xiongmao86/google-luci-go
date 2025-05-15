@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "98a98de8f02226f6f7b06489b3cd4216968cbdcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a3aa965_cd1dd3b6",
+        "filename": "swarming/server/tasks/create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-15T23:00:53Z",
+      "side": 1,
+      "message": "oops",
+      "range": {
+        "startLine": 377,
+        "startChar": 1,
+        "endLine": 377,
+        "endChar": 30
+      },
+      "revId": "98a98de8f02226f6f7b06489b3cd4216968cbdcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
