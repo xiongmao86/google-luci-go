@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1033e0f5_a4f06ce9",
+        "filename": "milo/ui/src/test_investigation/components/test_info/context/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-15T03:46:14Z",
+      "side": 1,
+      "message": "yes we tend to not re-export the context itself and only the hooks",
+      "parentUuid": "ea69a40b_34f4a29b",
+      "revId": "83a99ccad2d57798fb155500ee2087df1b3b3e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d78b603_9b57d839",
         "filename": "milo/ui/src/test_investigation/components/test_info/context/provider.tsx",
         "patchSetId": 1
@@ -48,6 +66,30 @@
       "writtenOn": "2025-05-14T04:02:26Z",
       "side": 1,
       "message": "safer to use ? here and below?",
+      "range": {
+        "startLine": 82,
+        "startChar": 33,
+        "endLine": 82,
+        "endChar": 34
+      },
+      "revId": "83a99ccad2d57798fb155500ee2087df1b3b3e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acada1ba_ce470428",
+        "filename": "milo/ui/src/test_investigation/components/test_info/context/provider.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-15T03:46:14Z",
+      "side": 1,
+      "message": "fixed.",
+      "parentUuid": "9d78b603_9b57d839",
       "range": {
         "startLine": 82,
         "startChar": 33,
