@@ -71,10 +71,12 @@ export const TestHistoryPage = types
     graphType: types.frozen<GraphType>(GraphType.STATUS),
     xAxisType: types.frozen<XAxisType>(XAxisType.DATE),
 
-    countUnexpected: true,
-    countUnexpectedlySkipped: true,
+    countPassed: false,
+    countFailed: true,
+    countExecutionErrored: true,
+    countPrecluded: true,
     countFlaky: true,
-    countExonerated: true,
+    countSkipped: false,
 
     durationInitialized: false,
     minDurationMs: 0,
@@ -286,17 +288,23 @@ export const TestHistoryPage = types
     setXAxisType(type: XAxisType) {
       self.xAxisType = type;
     },
-    setCountUnexpected(count: boolean) {
-      self.countUnexpected = count;
+    setCountPassed(count: boolean) {
+      self.countPassed = count;
     },
-    setCountUnexpectedlySkipped(count: boolean) {
-      self.countUnexpectedlySkipped = count;
+    setCountFailed(count: boolean) {
+      self.countFailed = count;
+    },
+    setCountExecutionErrored(count: boolean) {
+      self.countExecutionErrored = count;
+    },
+    setCountPrecluded(count: boolean) {
+      self.countPrecluded = count;
     },
     setCountFlaky(count: boolean) {
       self.countFlaky = count;
     },
-    setCountExonerated(count: boolean) {
-      self.countExonerated = count;
+    setCountSkipped(count: boolean) {
+      self.countSkipped = count;
     },
     setDuration(durationMs: number) {
       if (self.durationInitialized) {

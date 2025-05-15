@@ -28,9 +28,8 @@ import { computed, makeObservable, observable } from 'mobx';
 import { fromPromise } from 'mobx-utils';
 
 import {
-  VARIANT_STATUS_CLASS_MAP,
-  VARIANT_STATUS_ICON_MAP,
-  VERDICT_VARIANT_STATUS_MAP,
+  VERDICT_STATUS_CLASS_MAP,
+  VERDICT_STATUS_ICON_MAP,
 } from '@/common/constants/legacy';
 import { TestVerdictBundle } from '@/common/services/luci_analysis';
 import { RESULT_LIMIT } from '@/common/services/resultdb';
@@ -252,16 +251,17 @@ export class TestHistoryDetailsEntryElement
   }
 
   protected render() {
-    const status =
-      VERDICT_VARIANT_STATUS_MAP[this.verdictBundle.verdict.status];
+    // Do account for any exoneration overrides, show the underlying test status.
+    const status = this.verdictBundle.verdict.statusV2;
+
     return html`
       <milo-expandable-entry
         .expanded=${this.expanded}
         .onToggle=${(expanded: boolean) => (this.expanded = expanded)}
       >
         <div id="header" slot="header">
-          <mwc-icon class=${VARIANT_STATUS_CLASS_MAP[status]}
-            >${VARIANT_STATUS_ICON_MAP[status]}</mwc-icon
+          <mwc-icon class=${VERDICT_STATUS_CLASS_MAP[status]}
+            >${VERDICT_STATUS_ICON_MAP[status]}</mwc-icon
           >
           <div title=${this.dateTime?.toFormat(LONG_TIME_FORMAT) || ''}>
             ${this.dateTime?.toFormat(SHORT_TIME_FORMAT) || ''}
