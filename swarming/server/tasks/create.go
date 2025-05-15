@@ -377,6 +377,7 @@ func (c *CreationOp) copyDuplicateTask(ctx context.Context, new, dup *model.Task
 	new.Started = dup.Started
 	new.ExitCode = dup.ExitCode
 	new.Completed = dup.Completed
+	new.DurationSecs = dup.DurationSecs
 	new.ExitCode = dup.ExitCode
 	new.StdoutChunks = dup.StdoutChunks
 	new.CASOutputRoot = dup.CASOutputRoot
