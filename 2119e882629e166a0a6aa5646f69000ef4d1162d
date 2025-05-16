@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c03c2b7_f6a164a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-16T07:40:45Z",
+      "side": 1,
+      "message": "what does this mean?",
+      "revId": "2119e882629e166a0a6aa5646f69000ef4d1162d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bfbc5517_7069dee1",
         "filename": "resultdb/internal/testvariants/query.go",
         "patchSetId": 3
@@ -14,6 +31,24 @@
       "writtenOn": "2025-05-16T07:30:47Z",
       "side": 1,
       "message": "I might miss something, Why do we need to compute the v1 verdict status here? I think if statusV2 is pb.TestVerdict_PASSED or pb.TestVerdict_SKIPPED, legacy status is already `expected` ? Can we only check one of them here no matter what the request ordering strategy is?",
+      "revId": "2119e882629e166a0a6aa5646f69000ef4d1162d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e871076f_603450c3",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-16T07:40:45Z",
+      "side": 1,
+      "message": "legacy status is always* expected",
+      "parentUuid": "bfbc5517_7069dee1",
       "revId": "2119e882629e166a0a6aa5646f69000ef4d1162d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
