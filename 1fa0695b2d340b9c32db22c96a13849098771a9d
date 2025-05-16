@@ -86,6 +86,24 @@
       "parentUuid": "fb31b5af_4bfa6144",
       "revId": "1fa0695b2d340b9c32db22c96a13849098771a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ffa877e_94412441",
+        "filename": "milo/ui/src/fleet/utils/survey.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-16T06:36:28Z",
+      "side": 1,
+      "message": "I also think that you are using the v1 interface, https://g3doc.corp.google.com/java/com/google/corp/hiring/boq/common/web/hatsweb/README.md?cl\u003dhead#typescript-javascript and https://source.corp.google.com/piper///depot/google3/java/com/google/corp/hiring/boq/common/web/hatsweb/survey/v2/survey_service.ts",
+      "parentUuid": "0fda3f29_5d672e41",
+      "revId": "1fa0695b2d340b9c32db22c96a13849098771a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
