@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfbc5517_7069dee1",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-16T07:30:47Z",
+      "side": 1,
+      "message": "I might miss something, Why do we need to compute the v1 verdict status here? I think if statusV2 is pb.TestVerdict_PASSED or pb.TestVerdict_SKIPPED, legacy status is already `expected` ? Can we only check one of them here no matter what the request ordering strategy is?",
+      "revId": "2119e882629e166a0a6aa5646f69000ef4d1162d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79cf6c6c_fc31fb59",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-16T07:30:47Z",
+      "side": 1,
+      "message": "nits: mention this is the effective status, not the actual status. Because I got confused about the presence of exonerated status here.",
+      "revId": "2119e882629e166a0a6aa5646f69000ef4d1162d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80df3434_9c222c87",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-16T07:30:47Z",
+      "side": 1,
+      "message": "Do we need this `ORDER BY` here given there is another `ORDER BY` around line 1329?",
+      "revId": "2119e882629e166a0a6aa5646f69000ef4d1162d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
