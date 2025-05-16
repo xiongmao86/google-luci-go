@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d207a15_adfe306e",
+        "filename": "milo/ui/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-16T05:48:59Z",
+      "side": 1,
+      "message": "it looks good to me.",
+      "parentUuid": "fb7afeb4_f5a09474",
+      "revId": "17763d1e246d59fd5a968eaf6f88e4e5d236ebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f1527d0_a310e70f",
         "filename": "milo/ui/src/fleet/utils/survey.tsx",
         "patchSetId": 1

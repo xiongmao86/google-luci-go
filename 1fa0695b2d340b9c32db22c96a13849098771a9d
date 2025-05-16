@@ -51,6 +51,24 @@
       ],
       "revId": "1fa0695b2d340b9c32db22c96a13849098771a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fda3f29_5d672e41",
+        "filename": "milo/ui/src/fleet/utils/survey.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-16T05:48:59Z",
+      "side": 1,
+      "message": "you should use something like this:\n\n```\ndeclare global {\n  interface Window {\n    helper: {\n     service: {\n     \tLazy:\n.....\n     }\n    }\n  }\n}\n```\nyou would need to define the interface for the function, you can probably get that from where it is defined in the file.\n\nAlternatively, if there are types you can install you can use those.",
+      "parentUuid": "fb31b5af_4bfa6144",
+      "revId": "1fa0695b2d340b9c32db22c96a13849098771a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
