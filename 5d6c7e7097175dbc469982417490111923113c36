@@ -16,6 +16,23 @@
       "message": "Looks good, thanks.\n\nNote I believe BQ supports creating tables with the default value set (just not adding a new column to an existing table with it set immediately), so this should handle the case where we create a new table with the same schema.",
       "revId": "5d6c7e7097175dbc469982417490111923113c36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aea872a_aec82f11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-19T05:45:41Z",
+      "side": 1,
+      "message": "Maybe also update this comment here:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/common/bq/schemaapplyer.go;l\u003d111?q\u003d%22Schema:%20schema.Relax(),%20%2F%2F%20Ensure%20no%20mandatory%20fiel%22",
+      "revId": "5d6c7e7097175dbc469982417490111923113c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
