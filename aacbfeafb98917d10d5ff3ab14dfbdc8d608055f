@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c68355e_6d359dc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-19T22:05:00Z",
+      "side": 1,
+      "message": "There\u0027s no doc per se, but that does not mean we haven\u0027t thought through the design.\n\nI could collect some of the discussion on this and other CLs into a doc, but I would prefer to do that after we have consensus on a path forward for integration tests, not before.\n\nBasically, this package is the combination of two bits of LUCI-wide functionality.\n\n1) the `INTEGRATION_TESTS` environment variable. This doesn\u0027t live anywhere, it\u0027s just a convention that arose organically.\n2) the `localtest` library. This is something I wrote that uses (1) as a way of taking misbehaving tests out of CQ so they don\u0027t close the tree.\n\nI am adding new features to it very slowly.\n\nThere are three important criteria here:\n\n1) obviousness to the reader.\n2) discoverability of the tests.\n3) uniformity between projects.\n\nGo build tags fail (2) and fail (3) unless we put in some effort to migrate the LUCI tests to the new mechanism.",
+      "parentUuid": "4f173a14_443b5d89",
+      "revId": "aacbfeafb98917d10d5ff3ab14dfbdc8d608055f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98555d31_f8cfa806",
         "filename": "common/testing/citest/citest.go",
         "patchSetId": 10
