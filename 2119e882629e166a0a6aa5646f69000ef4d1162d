@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2464a3d_6faf585f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-19T00:44:14Z",
+      "side": 1,
+      "message": "Updated comment.",
+      "parentUuid": "7c03c2b7_f6a164a2",
+      "revId": "2119e882629e166a0a6aa5646f69000ef4d1162d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfbc5517_7069dee1",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02807e02_b275bf92",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-19T00:44:14Z",
+      "side": 1,
+      "message": "Given the names it\u0027s easy to think they are equivalent, but the test results combination (EXECUTION_ERRORED + (PASSED|SKIPPED)) produces a v2 verdict of PASSED|SKIPPED, but in the v1 verdict model this is considered a FLAKY verdict (as it is an unexpected skip + expected result).\n\nThus the implication (PASSED|SKIPPED) -\u003e EXPECTED does not hold.\n\nWhile the implication EXPECTED -\u003e (PASSED OR SKIPPED) does hold, it does not help here.",
+      "parentUuid": "e871076f_603450c3",
+      "revId": "2119e882629e166a0a6aa5646f69000ef4d1162d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79cf6c6c_fc31fb59",
@@ -70,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dbed139_879da5e9",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-19T00:44:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79cf6c6c_fc31fb59",
+      "revId": "2119e882629e166a0a6aa5646f69000ef4d1162d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80df3434_9c222c87",
@@ -83,6 +137,24 @@
       "writtenOn": "2025-05-16T07:30:47Z",
       "side": 1,
       "message": "Do we need this `ORDER BY` here given there is another `ORDER BY` around line 1329?",
+      "revId": "2119e882629e166a0a6aa5646f69000ef4d1162d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9fdb6b0_320e7446",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-19T00:44:14Z",
+      "side": 1,
+      "message": "Semantically, it makes no difference. How it affects execution time: if the query optimiser is any good it won\u0027t but there is a small risk it will upset something. I\u0027ve deleted it for now.",
+      "parentUuid": "80df3434_9c222c87",
       "revId": "2119e882629e166a0a6aa5646f69000ef4d1162d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
