@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38368de9_46c7a03b",
+        "filename": "milo/ui/src/common/services/luci_analysis/luci_analysis.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-19T02:35:17Z",
+      "side": 1,
+      "message": "nit: is the part of QueryTestHistoryResponse important? can we just call GroupVerdictCounts",
+      "revId": "b500752454109202ae6803d131638c384ab6b21d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
