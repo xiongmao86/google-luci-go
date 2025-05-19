@@ -51,6 +51,24 @@
       "message": "Can we define an integration test for two (or more) projects? e.g.\n\n```\nfunc TestMyProjectAndBiggerProject(t *testing.T){\n  IntegrationTest(t, \"PROJECT_INTEGRATION_TEST\")\n  IntegrationTest(t, \"GRANT_PROJECT_INTEGRATION_TEST\")\n  ...\n}\n```\nIf I read the code right, in this case, the test will be skipped unless we define both env var. But users may expect it to be run as long as one env var is defined.",
       "revId": "aacbfeafb98917d10d5ff3ab14dfbdc8d608055f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c6d0e1f_7295fff3",
+        "filename": "common/testing/citest/citest.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-19T22:06:42Z",
+      "side": 1,
+      "message": "I\u0027m open to adding this feature if it would be used by two or more projects.\n\nThis library could easily become very complicated if we don\u0027t keep the feature size small.",
+      "parentUuid": "98555d31_f8cfa806",
+      "revId": "aacbfeafb98917d10d5ff3ab14dfbdc8d608055f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
