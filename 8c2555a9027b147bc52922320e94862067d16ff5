@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b4c9367_ceac7c25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4076511
+      },
+      "writtenOn": "2025-05-19T03:23:06Z",
+      "side": 1,
+      "message": "Comment removed by: Dan Le Febvre; Reason: offensive",
+      "revId": "8c2555a9027b147bc52922320e94862067d16ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
