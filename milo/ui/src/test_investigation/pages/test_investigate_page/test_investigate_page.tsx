@@ -1,3 +1,4 @@
+// src/test_investigation/pages/test_investigate_page/test_investigate_page.tsx
 // Copyright 2025 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -21,9 +22,10 @@ import {
 } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
-import { useParams } from 'react-router';
+import { useParams } from 'react-router'; // Assuming this should be react-router-dom if navigate is used
 
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
+// Only import the client hooks that are used in this file
 import { useResultDbClient } from '@/common/hooks/prpc_clients';
 import { gm3PageTheme } from '@/common/themes/gm3_theme';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
@@ -38,7 +40,10 @@ import { TestNavigationDrawer } from '@/test_investigation/components/test_navig
 import {
   InvocationProvider,
   TestVariantProvider,
-} from '@/test_investigation/context/provider';
+} from '@/test_investigation/context/provider'; // Ensure correct path to providers
+
+// Assuming getProjectFromRealm is correctly defined in this path
+// import { getProjectFromRealm } from '../../utils/test_variant_utils'; // Not used in this file version
 
 export function TestInvestigatePage() {
   const {
@@ -50,6 +55,8 @@ export function TestInvestigatePage() {
     testId: string;
     variantHash: string;
   }>();
+  // const navigate = useNavigate(); // Not used in this version of the file
+
   const resultDbClient = useResultDbClient();
 
   // Validate URL parameters
@@ -72,6 +79,7 @@ export function TestInvestigatePage() {
       }),
     ),
     staleTime: 5 * 60 * 1000, // 5 minutes
+    // select: (data: Invocation | null) => data, // Default select behavior is fine
   });
 
   const { data: testVariant, isPending: isLoadingTestVariant } = useQuery({
@@ -84,11 +92,12 @@ export function TestInvestigatePage() {
             variantHash: rawVariantHash,
           },
         ],
-        resultLimit: 100,
+        resultLimit: 100, // This limit might be relevant depending on TestVariant structure
       }),
     ),
-    staleTime: Infinity,
+    staleTime: Infinity, // TestVariant data for a specific inv and hash is usually immutable
     select: (data): TestVariant | null => {
+      // Keep select if it ensures single TestVariant or null
       if (!data || !data.testVariants || data.testVariants.length === 0) {
         return null;
       }
@@ -115,6 +124,7 @@ export function TestInvestigatePage() {
     );
   }
 
+  // Error states after loading
   if (!invocation) {
     return (
       <Box
@@ -152,7 +162,8 @@ export function TestInvestigatePage() {
         <ErrorOutlineIcon color="action" sx={{ fontSize: '3rem', mb: 1 }} />
         <Typography variant="h6">Test Variant Not Found</Typography>
         <Typography color="text.secondary">
-          No test variant data was found for the specified parameters.
+          No test variant data was found for Test ID: {decodedTestId}, Variant
+          Hash: {rawVariantHash}.
         </Typography>
       </Box>
     );
@@ -161,7 +172,7 @@ export function TestInvestigatePage() {
   return (
     <InvocationProvider
       invocation={invocation}
-      rawInvocationId={rawInvocationId}
+      rawInvocationId={rawInvocationId} // Pass rawInvocationId if needed by context consumers
     >
       <TestVariantProvider testVariant={testVariant}>
         <ThemeProvider theme={gm3PageTheme}>
@@ -171,10 +182,10 @@ export function TestInvestigatePage() {
             <Box component="main" sx={{ height: '100%' }}>
               <Box
                 sx={{
-                  padding: { xs: 1, sm: 2 },
+                  padding: { xs: '12px', sm: '24px', md: '32px' }, // Consistent padding
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: { xs: '24px', md: '36px' },
+                  gap: { xs: '24px', md: '36px' }, // Consistent gap
                   maxWidth: '100%',
                   boxSizing: 'border-box',
                 }}
@@ -183,6 +194,7 @@ export function TestInvestigatePage() {
                 <TestDetails />
               </Box>
             </Box>
+            {/* TestNavigationDrawer likely also consumes context, e.g., useInvocation */}
             <TestNavigationDrawer />
           </Box>
         </ThemeProvider>

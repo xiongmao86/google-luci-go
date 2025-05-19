@@ -27,7 +27,7 @@ export function TestInfo() {
         sx={{
           display: 'flex',
           flexDirection: { xs: 'column', md: 'row' },
-          gap: '32px',
+          gap: { xs: '24px', md: '32px' },
           mb: 2,
         }}
       >
