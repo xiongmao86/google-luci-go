@@ -1,3 +1,4 @@
+// src/test_investigation/components/test_info/recommendation/recommendations_section.tsx
 // Copyright 2025 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,24 +14,49 @@
 // limitations under the License.
 
 import { Box, Card, Divider, Typography } from '@mui/material';
+import { DateTime } from 'luxon';
+import { useMemo } from 'react'; // Added useMemo for lastUpdateTime calculation
 
+import { displayApproxDuartion } from '@/common/tools/time_utils/time_utils'; // Import common util
 import { useInvocation } from '@/test_investigation/context';
-import { formatDurationSince } from '@/test_investigation/utils/test_info_utils';
+// Removed: import { formatDurationSince } from '@/test_investigation/utils/test_info_utils';
 
 import { useAssociatedBugs } from '../context';
 
 import { AnalysisSubsection } from './analysis_subsection';
 import { NextStepsSubsection } from './next_steps_subsection';
 
+// Helper to convert ISO string to Luxon DateTime (can be shared or local)
+// Assuming proto timestamps are ISO strings here.
+function isoStringToLuxonDateTime(isoString?: string): DateTime | undefined {
+  if (!isoString) return undefined;
+  const dt = DateTime.fromISO(isoString, { zone: 'utc' }); // Assume UTC
+  return dt.isValid ? dt : undefined;
+}
+
 export function RecommendationsSection() {
   const invocation = useInvocation();
   const associatedBugs = useAssociatedBugs();
-  // Data points that were part of uiPlaceholders, now defined directly or passed
-  const recommendationCount = associatedBugs.length || 0;
-  const lastUpdateTime = invocation.finalizeTime
-    ? formatDurationSince(invocation.finalizeTime) || 'N/A'
-    : 'N/A';
-  // Define any other *real* links or data points that were in uiPlaceholders and are still needed
+
+  const recommendationCount = associatedBugs?.length || 0; // Ensure associatedBugs is checked
+
+  const lastUpdateTime = useMemo(() => {
+    if (!invocation?.finalizeTime) {
+      return 'N/A';
+    }
+    const finalizeDt = isoStringToLuxonDateTime(invocation.finalizeTime);
+    const nowDt = DateTime.now(); // Represents "current time" for "ago" calculation
+
+    if (finalizeDt && finalizeDt.isValid && nowDt.isValid) {
+      const duration = nowDt.diff(finalizeDt);
+      const approxText = displayApproxDuartion(duration);
+      if (approxText && approxText !== 'N/A') {
+        return `${approxText} ago`;
+      }
+    }
+    return 'N/A'; // Fallback if date parsing or formatting fails
+  }, [invocation?.finalizeTime]);
+
   return (
     <Box sx={{ flex: { md: 2 } }}>
       <Card
@@ -65,7 +91,9 @@ export function RecommendationsSection() {
             flexGrow: 1,
           }}
         >
+          {/* AnalysisSubsection now fetches its own data from context */}
           <AnalysisSubsection />
+          {/* NextStepsSubsection likely also uses context (useAssociatedBugs is already used here) */}
           <NextStepsSubsection />
         </Box>
       </Card>
