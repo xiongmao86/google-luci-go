@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69dea9e2_a606c9e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4076511
+      },
+      "writtenOn": "2025-05-19T03:44:30Z",
+      "side": 1,
+      "message": "Kissoon.aveer@gmail.com",
+      "revId": "c5fce79fffbbfb70f2b51d47d361d66b2a0048f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
