@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf618d76_8d79a6ff",
+        "filename": "milo/ui/src/test_investigation/pages/test_investigate_page/test_investigate_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-19T04:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acf1f13a_0f2d1ac8",
+      "revId": "30fe95a0aa26e5d9f8f86bc8a3cf3117a62a932c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abaf990b_8b204aa8",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16d6304_7931954b",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-19T04:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abaf990b_8b204aa8",
+      "revId": "30fe95a0aa26e5d9f8f86bc8a3cf3117a62a932c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86f73f29_6aab6925",
@@ -66,6 +102,24 @@
       "writtenOn": "2025-05-14T05:27:51Z",
       "side": 1,
       "message": "this function is quite long and should be broken down into multiple functions each generating a piece of the response.",
+      "revId": "30fe95a0aa26e5d9f8f86bc8a3cf3117a62a932c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48772f39_6ba0117b",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-19T04:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86f73f29_6aab6925",
       "revId": "30fe95a0aa26e5d9f8f86bc8a3cf3117a62a932c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
