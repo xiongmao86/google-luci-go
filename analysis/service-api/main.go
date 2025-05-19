@@ -15,11 +15,14 @@
 package main
 
 import (
+	"fmt"
 	"net/http"
 
+	"go.chromium.org/luci/common/logging"
 	luciserver "go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/router"
 
+	"go.chromium.org/luci/analysis/internal/ants/testresults/exporter"
 	"go.chromium.org/luci/analysis/server"
 
 	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
@@ -38,6 +41,27 @@ func main() {
 		// Redirect the frontend to RPC explorer.
 		srv.Routes.GET("/", nil, func(ctx *router.Context) {
 			http.Redirect(ctx.Writer, ctx.Request, "/rpcexplorer/", http.StatusFound)
+		})
+
+		srv.Routes.GET("/internal/admin/ensure-ants-schema", router.MiddlewareChain{}, func(ctx *router.Context) {
+			reqCtx := ctx.Request.Context()
+
+			client, err := exporter.NewClient(reqCtx, "luci-analysis-dev")
+			if err != nil {
+				errStatus := http.StatusInternalServerError
+				logging.Errorf(reqCtx, "Failed to create AnTS exporter client: %v", err)
+				http.Error(ctx.Writer, fmt.Sprintf("Failed to create AnTS exporter client: %s", err), errStatus)
+				return
+			}
+			defer client.Close()
+
+			if err := client.TestSchema(reqCtx); err != nil {
+				logging.Errorf(reqCtx, "Failed to ensure AnTS schema: %v", err)
+				http.Error(ctx.Writer, fmt.Sprintf("Failed to ensure AnTS schema: %s", err), http.StatusInternalServerError)
+				return
+			}
+			ctx.Writer.Header().Set("Content-Type", "text/plain")
+			fmt.Fprintf(ctx.Writer, "AnTS test results schema ensured successfully for project %s.", "luci-analysis-dev")
 		})
 		return nil
 	})

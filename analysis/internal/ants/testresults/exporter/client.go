@@ -97,6 +97,10 @@ func (c *Client) ensureSchema(ctx context.Context) error {
 	return nil
 }
 
+func (c *Client) TestSchema(ctx context.Context) error {
+	return c.ensureSchema(ctx)
+}
+
 // Insert inserts the given rows in BigQuery.
 func (c *Client) Insert(ctx context.Context, rows []*bqpb.AntsTestResultRow) error {
 	if err := c.ensureSchema(ctx); err != nil {

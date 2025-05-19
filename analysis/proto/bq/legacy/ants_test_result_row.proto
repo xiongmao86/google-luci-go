@@ -17,6 +17,7 @@ syntax = "proto3";
 package luci.analysis.bq.legacy;
 
 import "google/protobuf/timestamp.proto";
+import "go.chromium.org/luci/common/bq/pb/options.proto";
 
 option go_package = "go.chromium.org/luci/analysis/proto/bq/legacy;bqpb";
 
@@ -317,4 +318,8 @@ message AntsTestResultRow {
   // https://cloud.google.com/bigquery/docs/change-history
   // Not exported to placer.
   google.protobuf.Timestamp insert_time = 29;
+
+  google.protobuf.Timestamp bq_insert_time = 30;
+
+  google.protobuf.Timestamp bq_insert_time_2 = 31 [(bqschema.options).default_value = "CURRENT_TIMESTAMP()"];
 }
