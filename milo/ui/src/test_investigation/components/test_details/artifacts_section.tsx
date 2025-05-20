@@ -22,7 +22,7 @@ import {
   Typography,
 } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useMemo, useState, JSX } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels';
 
 import { useResultDbClient } from '@/common/hooks/prpc_clients';
@@ -53,7 +53,7 @@ export function ArtifactsSection({
   invocationName,
   panelId,
   headerId,
-}: ArtifactsSectionProps): JSX.Element {
+}: ArtifactsSectionProps): React.ReactNode {
   const resultDbClient = useResultDbClient();
 
   const [selectedArtifactForDisplay, setSelectedArtifactForDisplay] =
