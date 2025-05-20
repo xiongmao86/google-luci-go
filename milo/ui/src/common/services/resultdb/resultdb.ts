@@ -43,6 +43,64 @@ export enum TestStatus {
   Skip = 'SKIP',
 }
 
+export const enum TestVariantStatus {
+  TEST_VARIANT_STATUS_UNSPECIFIED = 'TEST_VARIANT_STATUS_UNSPECIFIED',
+  UNEXPECTED = 'UNEXPECTED',
+  UNEXPECTEDLY_SKIPPED = 'UNEXPECTEDLY_SKIPPED',
+  FLAKY = 'FLAKY',
+  EXONERATED = 'EXONERATED',
+  EXPECTED = 'EXPECTED',
+}
+
+export enum TestVerdict_Status {
+  STATUS_UNSPECIFIED = 'STATUS_UNSPECIFIED',
+  FAILED = 'FAILED',
+  EXECUTION_ERRORED = 'EXECUTION_ERRORED',
+  PRECLUDED = 'PRECLUDED',
+  FLAKY = 'FLAKY',
+  SKIPPED = 'SKIPPED',
+  PASSED = 'PASSED',
+}
+
+export enum TestVerdict_StatusOverride {
+  STATUS_OVERRIDE_UNSPECIFIED = 'STATUS_OVERRIDE_UNSPECIFIED',
+  NOT_OVERRIDDEN = 'NOT_OVERRIDDEN',
+  EXONERATED = 'EXONERATED',
+}
+
+export enum TestResult_Status {
+  STATUS_UNSPECIFIED = 'STATUS_UNSPECIFIED',
+  FAILED = 'FAILED',
+  PASSED = 'PASSED',
+  SKIPPED = 'SKIPPED',
+  EXECUTION_ERRORED = 'EXECUTION_ERRORED',
+  PRECLUDED = 'PRECLUDED',
+}
+
+export enum FailureReason_Kind {
+  KIND_UNSPECIFIED = 'KIND_UNSPECIFIED',
+  ORDINARY = 'ORDINARY',
+  CRASH = 'CRASH',
+  TIMEOUT = 'TIMEOUT',
+}
+
+export enum SkippedReason_Kind {
+  KIND_UNSPECIFIED = 'KIND_UNSPECIFIED',
+  DISABLED_AT_DECLARATION = 'DISABLED_AT_DECLARATION',
+  SKIPPED_BY_TEST_BODY = 'SKIPPED_BY_TEST_BODY',
+  DEMOTED = 'DEMOTED',
+  OTHER = 'OTHER',
+}
+
+export enum WebTest_Status {
+  STATUS_UNSPECIFIED = 'STATUS_UNSPECIFIED',
+  PASS = 'PASS',
+  FAIL = 'FAIL',
+  CRASH = 'CRASH',
+  TIMEOUT = 'TIMEOUT',
+  SKIP = 'SKIP',
+}
+
 export enum InvocationState {
   Unspecified = 'STATE_UNSPECIFIED',
   Active = 'ACTIVE',
@@ -70,17 +128,34 @@ export interface TestResult {
   readonly variantHash?: string;
   readonly expected?: boolean;
   readonly status: TestStatus;
+  readonly statusV2: TestResult_Status;
   readonly summaryHtml: string;
   readonly startTime: string;
   readonly duration?: string;
   readonly tags?: StringPair[];
   readonly failureReason?: FailureReason;
+  readonly skippedReason?: SkippedReason;
+  readonly frameworkExtensions?: FrameworkExtensions;
 }
 
 export interface TestLocation {
   readonly repo: string;
   readonly fileName: string;
   readonly line?: number;
+}
+
+export interface SkippedReason {
+  readonly kind?: SkippedReason_Kind;
+  readonly reasonMessage?: string;
+}
+
+export interface WebTest {
+  readonly status: WebTest_Status;
+  readonly isExpected?: boolean;
+}
+
+export interface FrameworkExtensions {
+  readonly webTest?: WebTest;
 }
 
 export interface TestExoneration {
@@ -108,6 +183,7 @@ export interface Variant {
 }
 
 export interface FailureReason {
+  readonly kind?: FailureReason_Kind;
   readonly primaryErrorMessage: string;
 }
 
@@ -199,6 +275,7 @@ export interface QueryTestVariantsRequest {
   readonly pageSize?: number;
   readonly pageToken?: string;
   readonly resultLimit?: number;
+  readonly orderBy?: string;
 }
 
 export interface QueryTestVariantsResponse {
@@ -211,6 +288,8 @@ export interface TestVariant {
   readonly variant?: Variant;
   readonly variantHash: string;
   readonly status: TestVariantStatus;
+  readonly statusV2: TestVerdict_Status;
+  readonly statusOverride: TestVerdict_StatusOverride;
   readonly results?: readonly TestResultBundle[];
   readonly exonerations?: readonly TestExoneration[];
   readonly testMetadata?: TestMetadata;
@@ -221,15 +300,6 @@ export interface TestVariant {
 export interface Sources {
   readonly gitilesCommit?: GitilesCommit;
   readonly changelists?: GerritChange[];
-}
-
-export const enum TestVariantStatus {
-  TEST_VARIANT_STATUS_UNSPECIFIED = 'TEST_VARIANT_STATUS_UNSPECIFIED',
-  UNEXPECTED = 'UNEXPECTED',
-  UNEXPECTEDLY_SKIPPED = 'UNEXPECTEDLY_SKIPPED',
-  FLAKY = 'FLAKY',
-  EXONERATED = 'EXONERATED',
-  EXPECTED = 'EXPECTED',
 }
 
 // Note: once we have more than 9 statuses, we need to add '0' prefix so '10'
@@ -513,7 +583,11 @@ export function createTVPropGetter(
     case 'name':
       return (v) => v.testMetadata?.name || v.testId;
     case 'status':
-      return (v) => v.status;
+      return (v) => {
+        return v.statusOverride === TestVerdict_StatusOverride.EXONERATED
+          ? v.statusOverride
+          : v.status;
+      };
     default:
       logging.warn('invalid property key', propKey);
       return () => '';

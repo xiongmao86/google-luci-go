@@ -31,6 +31,8 @@ import {
   TestStatus,
   TestVariant,
   TestVariantStatus,
+  TestVerdict_Status,
+  TestVerdict_StatusOverride,
 } from '@/common/services/resultdb';
 import { provideStore, Store, StoreInstance } from '@/common/store';
 import { logging } from '@/common/tools/logging';
@@ -174,6 +176,8 @@ describe('<TestVariantEntry />', () => {
       sourcesId: '1',
       variantHash: 'vhash',
       status: TestVariantStatus.FLAKY,
+      statusV2: TestVerdict_Status.FLAKY,
+      statusOverride: TestVerdict_StatusOverride.NOT_OVERRIDDEN,
       results: [
         // Passed result. Ignore.
         makeResult('result-1', false, TestStatus.Pass, 'reason1'),
@@ -225,6 +229,8 @@ describe('<TestVariantEntry />', () => {
       sourcesId: '1',
       variantHash: 'vhash',
       status: TestVariantStatus.UNEXPECTED,
+      statusV2: TestVerdict_Status.FAILED,
+      statusOverride: TestVerdict_StatusOverride.NOT_OVERRIDDEN,
       results: [
         {
           result: {
@@ -276,6 +282,8 @@ describe('<TestVariantEntry />', () => {
       sourcesId: '1',
       variantHash: 'vhash',
       status: TestVariantStatus.UNEXPECTED,
+      statusV2: TestVerdict_Status.FAILED,
+      statusOverride: TestVerdict_StatusOverride.NOT_OVERRIDDEN,
       results: [
         {
           result: {

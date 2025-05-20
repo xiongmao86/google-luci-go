@@ -29,9 +29,12 @@ import {
   TestVerdict_StatusOverride,
 } from '@/common/services/luci_analysis';
 import {
+  FailureReason_Kind,
   InvocationState,
+  SkippedReason_Kind,
   TestStatus,
   TestVariantStatus,
+  WebTest_Status,
 } from '@/common/services/resultdb';
 
 import { NEVER_PROMISE } from './utils';
@@ -119,6 +122,24 @@ export const TEST_STATUS_V2_DISPLAY_MAP = Object.freeze({
   [TestResult_Status.SKIPPED]: 'skipped',
   [TestResult_Status.EXECUTION_ERRORED]: 'execution errored',
   [TestResult_Status.PRECLUDED]: 'precluded',
+});
+
+export const TEST_STATUS_V2_CLASS_MAP = Object.freeze({
+  [TestResult_Status.STATUS_UNSPECIFIED]: 'unspecified',
+  [TestResult_Status.FAILED]: 'failed-result',
+  [TestResult_Status.PASSED]: 'passed-result',
+  [TestResult_Status.SKIPPED]: 'skipped-result',
+  [TestResult_Status.EXECUTION_ERRORED]: 'execution-errored-result',
+  [TestResult_Status.PRECLUDED]: 'precluded-result',
+});
+
+export const WEB_TEST_STATUS_DISPLAY_MAP = Object.freeze({
+  [WebTest_Status.STATUS_UNSPECIFIED]: 'unspecified',
+  [WebTest_Status.FAIL]: 'failed',
+  [WebTest_Status.PASS]: 'passed',
+  [WebTest_Status.SKIP]: 'skipped',
+  [WebTest_Status.CRASH]: 'crashed',
+  [WebTest_Status.TIMEOUT]: 'timed out',
 });
 
 export const BUILD_STATUS_DISPLAY_MAP = Object.freeze({

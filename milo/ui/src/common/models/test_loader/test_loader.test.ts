@@ -158,17 +158,17 @@ describe('TestLoader', () => {
       expect(stub.mock.calls.length).toStrictEqual(0);
 
       await testLoader.loadNextTestVariants();
-      expect(testLoader.unexpectedTestVariants).toEqual([variant1, variant2]);
-      expect(testLoader.nonExpectedTestVariants).toEqual([
+      expect(testLoader.failedTestVariants).toEqual([variant1, variant2]);
+      expect(testLoader.nonPassedNorSkippedTestVariants).toEqual([
         variant1,
         variant2,
         variant3,
         variant4,
       ]);
-      expect(testLoader.expectedTestVariants).toEqual([]);
-      expect(testLoader.unfilteredUnexpectedVariantsCount).toStrictEqual(2);
+      expect(testLoader.passedAndSkippedTestVariants).toEqual([]);
+      expect(testLoader.unfilteredFailedVariantsCount).toStrictEqual(2);
       expect(
-        testLoader.unfilteredUnexpectedlySkippedVariantsCount,
+        testLoader.unfilteredExecutionErroredVariantsCount,
       ).toStrictEqual(1);
       expect(testLoader.unfilteredFlakyVariantsCount).toStrictEqual(1);
       expect(testLoader.stage).toStrictEqual(LoadingStage.LoadingFlaky);
@@ -180,8 +180,8 @@ describe('TestLoader', () => {
       });
 
       await testLoader.loadNextTestVariants();
-      expect(testLoader.unexpectedTestVariants).toEqual([variant1, variant2]);
-      expect(testLoader.nonExpectedTestVariants).toEqual([
+      expect(testLoader.failedTestVariants).toEqual([variant1, variant2]);
+      expect(testLoader.nonPassedNorSkippedTestVariants).toEqual([
         variant1,
         variant2,
         variant3,
@@ -190,7 +190,7 @@ describe('TestLoader', () => {
         variant6,
         variant7,
       ]);
-      expect(testLoader.expectedTestVariants).toEqual([]);
+      expect(testLoader.passedAndSkippedTestVariants).toEqual([]);
       expect(testLoader.stage).toStrictEqual(LoadingStage.LoadingExpected);
       expect(stub.mock.calls.length).toStrictEqual(2);
       expect(stub.mock.lastCall?.[0]).toEqual({
@@ -200,8 +200,8 @@ describe('TestLoader', () => {
       });
 
       await testLoader.loadNextTestVariants();
-      expect(testLoader.unexpectedTestVariants).toEqual([variant1, variant2]);
-      expect(testLoader.nonExpectedTestVariants).toEqual([
+      expect(testLoader.failedTestVariants).toEqual([variant1, variant2]);
+      expect(testLoader.nonPassedNorSkippedTestVariants).toEqual([
         variant1,
         variant2,
         variant3,
@@ -210,15 +210,15 @@ describe('TestLoader', () => {
         variant6,
         variant7,
       ]);
-      expect(testLoader.expectedTestVariants).toEqual([
+      expect(testLoader.passedAndSkippedTestVariants).toEqual([
         variant8,
         variant9,
         variant10,
         variant11,
       ]);
-      expect(testLoader.unfilteredUnexpectedVariantsCount).toStrictEqual(2);
+      expect(testLoader.unfilteredFailedVariantsCount).toStrictEqual(2);
       expect(
-        testLoader.unfilteredUnexpectedlySkippedVariantsCount,
+        testLoader.unfilteredExecutionErroredVariantsCount,
       ).toStrictEqual(1);
       expect(testLoader.unfilteredFlakyVariantsCount).toStrictEqual(2);
       expect(testLoader.stage).toStrictEqual(LoadingStage.LoadingExpected);
@@ -230,8 +230,8 @@ describe('TestLoader', () => {
       });
 
       await testLoader.loadNextTestVariants();
-      expect(testLoader.unexpectedTestVariants).toEqual([variant1, variant2]);
-      expect(testLoader.nonExpectedTestVariants).toEqual([
+      expect(testLoader.failedTestVariants).toEqual([variant1, variant2]);
+      expect(testLoader.nonPassedNorSkippedTestVariants).toEqual([
         variant1,
         variant2,
         variant3,
@@ -240,16 +240,16 @@ describe('TestLoader', () => {
         variant6,
         variant7,
       ]);
-      expect(testLoader.expectedTestVariants).toEqual([
+      expect(testLoader.passedAndSkippedTestVariants).toEqual([
         variant8,
         variant9,
         variant10,
         variant11,
         variant12,
       ]);
-      expect(testLoader.unfilteredUnexpectedVariantsCount).toStrictEqual(2);
+      expect(testLoader.unfilteredFailedVariantsCount).toStrictEqual(2);
       expect(
-        testLoader.unfilteredUnexpectedlySkippedVariantsCount,
+        testLoader.unfilteredExecutionErroredVariantsCount,
       ).toStrictEqual(1);
       expect(testLoader.unfilteredFlakyVariantsCount).toStrictEqual(2);
       expect(testLoader.stage).toStrictEqual(LoadingStage.Done);
@@ -262,8 +262,8 @@ describe('TestLoader', () => {
 
       // Should not load when the iterator is exhausted.
       await testLoader.loadNextTestVariants();
-      expect(testLoader.unexpectedTestVariants).toEqual([variant1, variant2]);
-      expect(testLoader.nonExpectedTestVariants).toEqual([
+      expect(testLoader.failedTestVariants).toEqual([variant1, variant2]);
+      expect(testLoader.nonPassedNorSkippedTestVariants).toEqual([
         variant1,
         variant2,
         variant3,
@@ -272,16 +272,16 @@ describe('TestLoader', () => {
         variant6,
         variant7,
       ]);
-      expect(testLoader.expectedTestVariants).toEqual([
+      expect(testLoader.passedAndSkippedTestVariants).toEqual([
         variant8,
         variant9,
         variant10,
         variant11,
         variant12,
       ]);
-      expect(testLoader.unfilteredUnexpectedVariantsCount).toStrictEqual(2);
+      expect(testLoader.unfilteredFailedVariantsCount).toStrictEqual(2);
       expect(
-        testLoader.unfilteredUnexpectedlySkippedVariantsCount,
+        testLoader.unfilteredExecutionErroredVariantsCount,
       ).toStrictEqual(1);
       expect(testLoader.unfilteredFlakyVariantsCount).toStrictEqual(2);
       expect(testLoader.stage).toStrictEqual(LoadingStage.Done);
@@ -300,26 +300,26 @@ describe('TestLoader', () => {
       expect(testLoader.stage).toStrictEqual(LoadingStage.LoadingUnexpected);
 
       await loadReq1;
-      expect(testLoader.unexpectedTestVariants).toEqual([variant1, variant2]);
-      expect(testLoader.nonExpectedTestVariants).toEqual([
+      expect(testLoader.failedTestVariants).toEqual([variant1, variant2]);
+      expect(testLoader.nonPassedNorSkippedTestVariants).toEqual([
         variant1,
         variant2,
         variant3,
         variant4,
       ]);
-      expect(testLoader.expectedTestVariants).toEqual([]);
+      expect(testLoader.passedAndSkippedTestVariants).toEqual([]);
       // loadReq2 has not finished loading yet.
       expect(testLoader.isLoading).toBeTruthy();
-      expect(testLoader.unfilteredUnexpectedVariantsCount).toStrictEqual(2);
+      expect(testLoader.unfilteredFailedVariantsCount).toStrictEqual(2);
       expect(
-        testLoader.unfilteredUnexpectedlySkippedVariantsCount,
+        testLoader.unfilteredExecutionErroredVariantsCount,
       ).toStrictEqual(1);
       expect(testLoader.unfilteredFlakyVariantsCount).toStrictEqual(1);
       expect(testLoader.stage).toStrictEqual(LoadingStage.LoadingFlaky);
 
       await loadReq2;
-      expect(testLoader.unexpectedTestVariants).toEqual([variant1, variant2]);
-      expect(testLoader.nonExpectedTestVariants).toEqual([
+      expect(testLoader.failedTestVariants).toEqual([variant1, variant2]);
+      expect(testLoader.nonPassedNorSkippedTestVariants).toEqual([
         variant1,
         variant2,
         variant3,
@@ -328,19 +328,19 @@ describe('TestLoader', () => {
         variant6,
         variant7,
       ]);
-      expect(testLoader.expectedTestVariants).toEqual([]);
+      expect(testLoader.passedAndSkippedTestVariants).toEqual([]);
       // loadReq3 has not finished loading yet.
       expect(testLoader.isLoading).toBeTruthy();
-      expect(testLoader.unfilteredUnexpectedVariantsCount).toStrictEqual(2);
+      expect(testLoader.unfilteredFailedVariantsCount).toStrictEqual(2);
       expect(
-        testLoader.unfilteredUnexpectedlySkippedVariantsCount,
+        testLoader.unfilteredExecutionErroredVariantsCount,
       ).toStrictEqual(1);
       expect(testLoader.unfilteredFlakyVariantsCount).toStrictEqual(2);
       expect(testLoader.stage).toStrictEqual(LoadingStage.LoadingExpected);
 
       await loadReq3;
-      expect(testLoader.unexpectedTestVariants).toEqual([variant1, variant2]);
-      expect(testLoader.nonExpectedTestVariants).toEqual([
+      expect(testLoader.failedTestVariants).toEqual([variant1, variant2]);
+      expect(testLoader.nonPassedNorSkippedTestVariants).toEqual([
         variant1,
         variant2,
         variant3,
@@ -349,7 +349,7 @@ describe('TestLoader', () => {
         variant6,
         variant7,
       ]);
-      expect(testLoader.expectedTestVariants).toEqual([
+      expect(testLoader.passedAndSkippedTestVariants).toEqual([
         variant8,
         variant9,
         variant10,
@@ -357,16 +357,16 @@ describe('TestLoader', () => {
       ]);
       // loadReq4 has not finished loading yet.
       expect(testLoader.isLoading).toBeTruthy();
-      expect(testLoader.unfilteredUnexpectedVariantsCount).toStrictEqual(2);
+      expect(testLoader.unfilteredFailedVariantsCount).toStrictEqual(2);
       expect(
-        testLoader.unfilteredUnexpectedlySkippedVariantsCount,
+        testLoader.unfilteredExecutionErroredVariantsCount,
       ).toStrictEqual(1);
       expect(testLoader.unfilteredFlakyVariantsCount).toStrictEqual(2);
       expect(testLoader.stage).toStrictEqual(LoadingStage.LoadingExpected);
 
       await loadReq4;
-      expect(testLoader.unexpectedTestVariants).toEqual([variant1, variant2]);
-      expect(testLoader.nonExpectedTestVariants).toEqual([
+      expect(testLoader.failedTestVariants).toEqual([variant1, variant2]);
+      expect(testLoader.nonPassedNorSkippedTestVariants).toEqual([
         variant1,
         variant2,
         variant3,
@@ -375,7 +375,7 @@ describe('TestLoader', () => {
         variant6,
         variant7,
       ]);
-      expect(testLoader.expectedTestVariants).toEqual([
+      expect(testLoader.passedAndSkippedTestVariants).toEqual([
         variant8,
         variant9,
         variant10,
@@ -384,16 +384,16 @@ describe('TestLoader', () => {
       ]);
       // The list is exhausted, loadReq5 should not change the loading state.
       expect(testLoader.isLoading).toBeFalsy();
-      expect(testLoader.unfilteredUnexpectedVariantsCount).toStrictEqual(2);
+      expect(testLoader.unfilteredFailedVariantsCount).toStrictEqual(2);
       expect(
-        testLoader.unfilteredUnexpectedlySkippedVariantsCount,
+        testLoader.unfilteredExecutionErroredVariantsCount,
       ).toStrictEqual(1);
       expect(testLoader.unfilteredFlakyVariantsCount).toStrictEqual(2);
       expect(testLoader.stage).toStrictEqual(LoadingStage.Done);
 
       await loadReq5;
-      expect(testLoader.unexpectedTestVariants).toEqual([variant1, variant2]);
-      expect(testLoader.nonExpectedTestVariants).toEqual([
+      expect(testLoader.failedTestVariants).toEqual([variant1, variant2]);
+      expect(testLoader.nonPassedNorSkippedTestVariants).toEqual([
         variant1,
         variant2,
         variant3,
@@ -402,7 +402,7 @@ describe('TestLoader', () => {
         variant6,
         variant7,
       ]);
-      expect(testLoader.expectedTestVariants).toEqual([
+      expect(testLoader.passedAndSkippedTestVariants).toEqual([
         variant8,
         variant9,
         variant10,
@@ -410,9 +410,9 @@ describe('TestLoader', () => {
         variant12,
       ]);
       expect(testLoader.isLoading).toBeFalsy();
-      expect(testLoader.unfilteredUnexpectedVariantsCount).toStrictEqual(2);
+      expect(testLoader.unfilteredFailedVariantsCount).toStrictEqual(2);
       expect(
-        testLoader.unfilteredUnexpectedlySkippedVariantsCount,
+        testLoader.unfilteredExecutionErroredVariantsCount,
       ).toStrictEqual(1);
       expect(testLoader.unfilteredFlakyVariantsCount).toStrictEqual(2);
       expect(testLoader.stage).toStrictEqual(LoadingStage.Done);
@@ -455,15 +455,15 @@ describe('TestLoader', () => {
       testLoader.filter = (v) => v.testId === 'matched-id';
       await testLoader.loadNextTestVariants();
 
-      expect(testLoader.unexpectedTestVariants).toEqual([]);
-      expect(testLoader.nonExpectedTestVariants).toEqual([variant5]);
-      expect(testLoader.expectedTestVariants).toEqual([]);
+      expect(testLoader.failedTestVariants).toEqual([]);
+      expect(testLoader.nonPassedNorSkippedTestVariants).toEqual([variant5]);
+      expect(testLoader.passedAndSkippedTestVariants).toEqual([]);
 
       await testLoader.loadNextTestVariants();
 
-      expect(testLoader.unexpectedTestVariants).toEqual([]);
-      expect(testLoader.nonExpectedTestVariants).toEqual([variant5]);
-      expect(testLoader.expectedTestVariants).toEqual([variant12]);
+      expect(testLoader.failedTestVariants).toEqual([]);
+      expect(testLoader.nonPassedNorSkippedTestVariants).toEqual([variant5]);
+      expect(testLoader.passedAndSkippedTestVariants).toEqual([variant12]);
     });
 
     test('should stop loading at the final page when no test variants matches the filter', async () => {
@@ -520,9 +520,9 @@ describe('TestLoader', () => {
       expect(stub.mock.calls.length).toStrictEqual(0);
 
       await testLoader.loadNextTestVariants();
-      expect(testLoader.unexpectedTestVariants).toEqual([]);
-      expect(testLoader.nonExpectedTestVariants).toEqual([]);
-      expect(testLoader.expectedTestVariants).toEqual([variant8]);
+      expect(testLoader.failedTestVariants).toEqual([]);
+      expect(testLoader.nonPassedNorSkippedTestVariants).toEqual([]);
+      expect(testLoader.passedAndSkippedTestVariants).toEqual([variant8]);
       expect(testLoader.stage).toStrictEqual(LoadingStage.LoadingExpected);
     });
   });
@@ -561,7 +561,7 @@ describe('TestLoader', () => {
 
     test('should not return empty groups', async () => {
       // [] means there are no groups. [[]] means there is one empty group.
-      expect(testLoader.groupedNonExpectedVariants).toEqual([]);
+      expect(testLoader.groupedNonPassedNorSkippedVariants).toEqual([]);
     });
 
     test('should group test variants correctly', async () => {
@@ -569,13 +569,13 @@ describe('TestLoader', () => {
       await testLoader.loadNextTestVariants();
       await testLoader.loadNextTestVariants();
 
-      expect(testLoader.groupedNonExpectedVariants).toEqual([
+      expect(testLoader.groupedNonPassedNorSkippedVariants).toEqual([
         [variant1, variant2],
         [variant3],
         [variant4, variant5],
         [variant6, variant7],
       ]);
-      expect(testLoader.expectedTestVariants).toEqual([
+      expect(testLoader.passedAndSkippedTestVariants).toEqual([
         variant8,
         variant9,
         variant10,
@@ -592,7 +592,7 @@ describe('TestLoader', () => {
       await testLoader.loadNextTestVariants();
       await testLoader.loadNextTestVariants();
 
-      expect(testLoader.groupedNonExpectedVariants).toEqual([
+      expect(testLoader.groupedNonPassedNorSkippedVariants).toEqual([
         [variant1],
         [variant2],
         [variant3],
@@ -600,7 +600,7 @@ describe('TestLoader', () => {
         [variant6],
         [variant7],
       ]);
-      expect(testLoader.expectedTestVariants).toEqual([
+      expect(testLoader.passedAndSkippedTestVariants).toEqual([
         variant8,
         variant9,
         variant10,

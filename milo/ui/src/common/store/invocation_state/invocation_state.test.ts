@@ -101,47 +101,47 @@ describe('InvocationState', () => {
     test('should not filter out anything when search text is empty', () => {
       store.invocationPage.invocation.setSearchText('');
       expect(
-        store.invocationPage.invocation.testLoader!.unexpectedTestVariants,
+        store.invocationPage.invocation.testLoader!.failedTestVariants,
       ).toEqual([variant1, variant2]);
       expect(
-        store.invocationPage.invocation.testLoader!.expectedTestVariants,
+        store.invocationPage.invocation.testLoader!.passedAndSkippedTestVariants,
       ).toEqual([variant5]);
     });
 
     test("should filter out variants whose test ID doesn't match the search text", () => {
       store.invocationPage.invocation.setSearchText('test-suite-a');
       expect(
-        store.invocationPage.invocation.testLoader!.unexpectedTestVariants,
+        store.invocationPage.invocation.testLoader!.failedTestVariants,
       ).toEqual([variant1, variant2]);
       expect(
-        store.invocationPage.invocation.testLoader!.expectedTestVariants,
+        store.invocationPage.invocation.testLoader!.passedAndSkippedTestVariants,
       ).toEqual([]);
     });
 
     test('search text should be case insensitive', () => {
       store.invocationPage.invocation.setSearchText('test-suite-b');
       expect(
-        store.invocationPage.invocation.testLoader!.unexpectedTestVariants,
+        store.invocationPage.invocation.testLoader!.failedTestVariants,
       ).toEqual([]);
       expect(
-        store.invocationPage.invocation.testLoader!.expectedTestVariants,
+        store.invocationPage.invocation.testLoader!.passedAndSkippedTestVariants,
       ).toEqual([variant5]);
     });
 
     test('should preserve the last known valid filter', () => {
       store.invocationPage.invocation.setSearchText('test-suite-b');
       expect(
-        store.invocationPage.invocation.testLoader!.unexpectedTestVariants,
+        store.invocationPage.invocation.testLoader!.failedTestVariants,
       ).toEqual([]);
       expect(
-        store.invocationPage.invocation.testLoader!.expectedTestVariants,
+        store.invocationPage.invocation.testLoader!.passedAndSkippedTestVariants,
       ).toEqual([variant5]);
       store.invocationPage.invocation.setSearchText('invalid:filter');
       expect(
-        store.invocationPage.invocation.testLoader!.unexpectedTestVariants,
+        store.invocationPage.invocation.testLoader!.failedTestVariants,
       ).toEqual([]);
       expect(
-        store.invocationPage.invocation.testLoader!.expectedTestVariants,
+        store.invocationPage.invocation.testLoader!.passedAndSkippedTestVariants,
       ).toEqual([variant5]);
     });
   });

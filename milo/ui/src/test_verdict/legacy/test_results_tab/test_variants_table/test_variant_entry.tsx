@@ -31,14 +31,15 @@ import { useEffect, useRef } from 'react';
 
 import { MAY_REQUIRE_SIGNIN, OPTIONAL_RESOURCE } from '@/common/common_tags';
 import {
-  VARIANT_STATUS_CLASS_MAP,
-  VARIANT_STATUS_ICON_MAP,
+  VERDICT_STATUS_CLASS_MAP,
+  VERDICT_STATUS_ICON_MAP,
 } from '@/common/constants/legacy';
 import { Cluster } from '@/common/services/luci_analysis';
 import {
   RESULT_LIMIT,
   TestStatus,
   TestVariant,
+  TestVerdict_StatusOverride,
 } from '@/common/services/resultdb';
 import { consumeStore, StoreInstance } from '@/common/store';
 import { colorClasses, commonStyles } from '@/common/styles/stylesheets';
@@ -378,14 +379,18 @@ export class TestVariantEntryElement
   }
 
   protected render() {
+    const effectiveStatus =
+      this.variant.statusOverride === TestVerdict_StatusOverride.EXONERATED
+        ? this.variant.statusOverride
+        : this.variant.statusV2;
     return html`
       <milo-expandable-entry
         .expanded=${this.expanded}
         .onToggle=${(expanded: boolean) => (this.expanded = expanded)}
       >
         <div id="header" slot="header">
-          <mwc-icon class=${VARIANT_STATUS_CLASS_MAP[this.variant.status]}>
-            ${VARIANT_STATUS_ICON_MAP[this.variant.status]}
+          <mwc-icon class=${VERDICT_STATUS_CLASS_MAP[effectiveStatus]}>
+            ${VERDICT_STATUS_ICON_MAP[effectiveStatus]}
           </mwc-icon>
           ${this.columnValues.map((v) => html`<div title=${v}>${v}</div>`)}
           <div id="test-name">
