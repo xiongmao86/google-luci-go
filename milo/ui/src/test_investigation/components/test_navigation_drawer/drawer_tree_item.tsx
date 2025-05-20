@@ -27,7 +27,7 @@ import {
   ListItemIcon,
   ListItemText,
 } from '@mui/material';
-import React, { JSX } from 'react';
+import React from 'react';
 
 import {
   getStatusStyle,
@@ -58,7 +58,7 @@ export function DrawerTreeItem({
   currentVariantHash,
   onSelectTestVariant,
   closeDrawer,
-}: DrawerTreeItemProps): JSX.Element {
+}: DrawerTreeItemProps): React.ReactNode {
   const isExpanded = expandedNodes.has(node.id);
   const hasChildren = node.children && node.children.length > 0;
 
@@ -90,7 +90,7 @@ export function DrawerTreeItem({
   const itemStyle: StatusStyle = getStatusStyle(primarySemanticStatus);
   const ItemIconComponent = itemStyle.icon;
 
-  let nodeIconElement: JSX.Element | null = null;
+  let nodeIconElement: React.ReactNode | null = null;
 
   if (!node.isLeaf && hasChildren) {
     // Folder node

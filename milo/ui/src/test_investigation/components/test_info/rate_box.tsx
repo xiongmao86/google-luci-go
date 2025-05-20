@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import { Box, Typography } from '@mui/material';
-import { JSX } from 'react';
 
 import { getStatusStyle, StatusStyle } from '@/common/styles/status_styles';
 import { RateBoxDisplayInfo } from '@/test_investigation/utils/test_info_utils';
@@ -22,7 +21,7 @@ interface RateBoxProps {
   info: RateBoxDisplayInfo;
 }
 
-export function RateBox({ info }: RateBoxProps): JSX.Element {
+export function RateBox({ info }: RateBoxProps): React.ReactNode {
   const style: StatusStyle = getStatusStyle(info.statusType);
   const IconComponent = style.icon;
 

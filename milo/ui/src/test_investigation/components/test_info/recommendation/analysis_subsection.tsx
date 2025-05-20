@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import { Box, Link, Typography } from '@mui/material';
-import { createElement } from 'react';
 
 import { getStatusStyle } from '@/common/styles/status_styles';
 
@@ -34,7 +33,7 @@ export function AnalysisSubsection() {
     : getStatusStyle('unknown');
 
   const TransitionIconComponent = currentRateBoxStyle.icon;
-
+  const IconComponent = currentRateBoxStyle.icon;
   return (
     <Box sx={{ flex: 1 }}>
       <Typography
@@ -82,16 +81,14 @@ export function AnalysisSubsection() {
             variant="body2"
             sx={{ display: 'flex', alignItems: 'center', mb: 1 }}
           >
-            {currentRateBoxStyle.icon &&
-              createElement(currentRateBoxStyle.icon, {
-                sx: {
-                  fontSize: 18,
-                  mr: 1,
-                  color:
-                    currentRateBoxStyle.iconColor ||
-                    currentRateBoxStyle.textColor,
-                },
-              })}
+            {IconComponent && (
+              <IconComponent
+                sx={{
+                  fontSize: 16,
+                  color: currentRateBoxStyle.iconColor || 'inherit',
+                }}
+              />
+            )}
             Current <RateBox info={segmentAnalysis.currentRateBox} /> failure
             rate{' '}
             {segmentAnalysis.stabilitySinceText

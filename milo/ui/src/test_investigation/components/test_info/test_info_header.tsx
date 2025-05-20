@@ -16,14 +16,9 @@ import BuildIcon from '@mui/icons-material/Build';
 import CodeIcon from '@mui/icons-material/Code';
 import CommitIcon from '@mui/icons-material/Commit';
 import ComputerIcon from '@mui/icons-material/Computer';
-import { Box, ButtonBase, Link, Typography } from '@mui/material';
-import React, {
-  cloneElement,
-  Fragment,
-  useCallback,
-  useMemo,
-  useState,
-} from 'react';
+import { Box, Button, Link, Typography } from '@mui/material';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
+import React, { Fragment, useCallback, useMemo, useState } from 'react';
 
 import { CopyToClipboard } from '@/generic_libs/components/copy_to_clipboard';
 import { useInvocation, useTestVariant } from '@/test_investigation/context';
@@ -36,6 +31,15 @@ import {
 import { CLsPopover } from './cls_popver';
 import { useFormattedCLs } from './context';
 import { InfoLineItem, NO_CLS_TEXT } from './types';
+const theme = createTheme({
+  components: {
+    MuiSvgIcon: {
+      styleOverrides: {
+        root: { fontSize: '1rem' },
+      },
+    },
+  },
+});
 
 export function TestInfoHeader() {
   const testVariant = useTestVariant();
@@ -121,7 +125,7 @@ export function TestInfoHeader() {
               {firstCL.display}
             </Link>
             {allFormattedCLs.length > 1 && (
-              <ButtonBase
+              <Button
                 onClick={handleCLPopoverOpen}
                 aria-describedby={clPopoverId}
                 sx={{
@@ -133,7 +137,7 @@ export function TestInfoHeader() {
                 }}
               >
                 + {allFormattedCLs.length - 1} more
-              </ButtonBase>
+              </Button>
             )}
           </>
         );
@@ -154,104 +158,86 @@ export function TestInfoHeader() {
     testVariant?.testMetadata?.name || testVariant?.testId;
 
   return (
-    <Box sx={{ mb: 2 }}>
-      <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap' }}>
-        <Typography
-          variant="h5"
-          component="h1"
-          sx={{ color: 'var(--gm3-color-on-surface-strong)', mr: 0.5 }}
-        >
-          Test case:
-        </Typography>
-        <Typography
-          variant="h5"
-          component="span"
-          sx={{
-            color: 'var(--gm3-color-on-surface-strong)',
-            wordBreak: 'break-all',
-          }}
-        >
-          {testDisplayName}
-        </Typography>
-        <CopyToClipboard
-          textToCopy={testDisplayName}
-          aria-label="Copy test ID."
-          sx={{ ml: 0.5 }}
-        />
-      </Box>
-      {infoLineItems.length > 0 && (
-        <Typography
-          component="div"
-          variant="body2"
-          sx={{ mt: 0.5, display: 'flex', flexWrap: 'wrap', gap: '4px 0px' }}
-        >
-          {infoLineItems.map((item, index) => (
-            <Fragment key={item.label + index}>
-              {index > 0 && (
+    <ThemeProvider theme={theme}>
+      <Box sx={{ mb: 2 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap' }}>
+          <Typography
+            variant="h5"
+            component="h1"
+            sx={{ color: 'var(--gm3-color-on-surface-strong)', mr: 0.5 }}
+          >
+            Test case:
+          </Typography>
+          <Typography
+            variant="h5"
+            component="span"
+            sx={{
+              color: 'var(--gm3-color-on-surface-strong)',
+              wordBreak: 'break-all',
+            }}
+          >
+            {testDisplayName}
+          </Typography>
+          <CopyToClipboard
+            textToCopy={testDisplayName}
+            aria-label="Copy test ID."
+            sx={{ ml: 0.5 }}
+          />
+        </Box>
+        {infoLineItems.length > 0 && (
+          <Typography
+            component="div"
+            variant="body2"
+            sx={{ mt: 0.5, display: 'flex', flexWrap: 'wrap', gap: '4px 0px' }}
+          >
+            {infoLineItems.map((item, index) => (
+              <Fragment key={item.label + index}>
+                {index > 0 && (
+                  <Box
+                    component="span"
+                    sx={{
+                      mx: 0.75,
+                      color: 'text.disabled',
+                      alignSelf: 'center',
+                      lineHeight: 'initial',
+                    }}
+                  >
+                    |
+                  </Box>
+                )}
                 <Box
                   component="span"
-                  sx={{
-                    mx: 0.75,
-                    color: 'text.disabled',
-                    alignSelf: 'center',
-                    lineHeight: 'initial',
-                  }}
+                  sx={{ display: 'inline-flex', alignItems: 'center' }}
                 >
-                  |
-                </Box>
-              )}
-              <Box
-                component="span"
-                sx={{ display: 'inline-flex', alignItems: 'center' }}
-              >
-                {item.icon &&
-                  cloneElement(item.icon, {
-                    sx: { fontSize: '1rem', mr: 0.5, color: 'text.secondary' },
-                  })}
-                <Typography
-                  variant="body2"
-                  component="span"
-                  color="text.secondary"
-                >
-                  {item.label}:
-                </Typography>
-                {item.customRender ? (
-                  item.customRender()
-                ) : item.href && !item.isPlaceholder ? (
-                  <Link
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    underline="hover"
-                    variant="body2"
-                    color="text.primary"
-                    sx={{ ml: 0.5 }}
+                  <Box
+                    sx={{
+                      mr: 0.5,
+                      display: 'flex',
+                      alignItems: 'center',
+                      color: 'text.secondary',
+                    }}
                   >
-                    {item.value}
-                  </Link>
-                ) : (
+                    {item.icon}
+                  </Box>
                   <Typography
                     variant="body2"
                     component="span"
-                    color={
-                      item.isPlaceholder ? 'text.disabled' : 'text.primary'
-                    }
-                    sx={{ ml: 0.5 }}
+                    color="text.secondary"
                   >
-                    {item.value}
+                    {item.label}:
                   </Typography>
-                )}
-              </Box>
-            </Fragment>
-          ))}
-        </Typography>
-      )}
-      <CLsPopover
-        anchorEl={clPopoverAnchorEl}
-        open={clPopoverOpen}
-        onClose={handleCLPopoverClose}
-        id={clPopoverId}
-      />
-    </Box>
+                </Box>
+              </Fragment>
+            ))}
+          </Typography>
+        )}
+        <CLsPopover
+          anchorEl={clPopoverAnchorEl}
+          open={clPopoverOpen}
+          onClose={handleCLPopoverClose}
+          id={clPopoverId}
+        />
+      </Box>
+    </ThemeProvider>
   );
 }

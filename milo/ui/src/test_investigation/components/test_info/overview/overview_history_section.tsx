@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { Box, ButtonBase, Link, Typography } from '@mui/material';
 import { useCallback, useState } from 'react';
 
@@ -61,17 +62,7 @@ export function OverviewHistorySection() {
             <RateBox info={segmentAnalysis.currentRateBox} />
             {segmentAnalysis.previousRateBox && (
               <>
-                <Typography
-                  sx={{
-                    mx: 0.5,
-                    color: 'text.disabled',
-                    display: 'flex',
-                    alignItems: 'center',
-                  }}
-                  aria-label="to"
-                >
-                  {'➔'}
-                </Typography>
+                <ArrowForwardIcon color="action"></ArrowForwardIcon>
                 <RateBox info={segmentAnalysis.previousRateBox} />
               </>
             )}
