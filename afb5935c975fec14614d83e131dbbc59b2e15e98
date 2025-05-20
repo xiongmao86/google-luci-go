@@ -40,6 +40,30 @@
       ],
       "revId": "afb5935c975fec14614d83e131dbbc59b2e15e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b2e5d76_1ab50891",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-20T02:02:45Z",
+      "side": 1,
+      "message": "IMO, `schema.Relax()` (part of BigQuery package) should be preferred over `bq.RelaxSchema(schema)` (we defined) because BigQuery people can evolve this function as the package evolve. But update to `bq.RelaxSchema(schema)` might be delayed or not happen?",
+      "parentUuid": "4997b049_5bdd5fe0",
+      "range": {
+        "startLine": 112,
+        "startChar": 15,
+        "endLine": 112,
+        "endChar": 30
+      },
+      "revId": "afb5935c975fec14614d83e131dbbc59b2e15e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
