@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b09d098_76956688",
+        "filename": "analysis/proto/bq/legacy/ants_invocation_row.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-20T05:35:43Z",
+      "side": 1,
+      "message": "They really use ints for these (not timestamps?)",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7378086c_da465cbf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/bq/legacy/ants_invocation_row.proto",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "    google.protobuf.Timestamp creation_timestamp \u003d 1;\n"
+            },
+            {
+              "path": "analysis/proto/bq/legacy/ants_invocation_row.proto",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "    google.protobuf.Timestamp complete_timestamp \u003d 2;\n"
+            },
+            {
+              "path": "analysis/proto/bq/legacy/ants_invocation_row.proto",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 0
+              },
+              "replacement": "  // The completion time of the invocation.\n"
+            },
+            {
+              "path": "analysis/proto/bq/legacy/ants_invocation_row.proto",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "  // While this is approximately the same as the time the row became visible in\n  // the BigQuery table, it will not match exactly due factors such as:\n"
+            },
+            {
+              "path": "analysis/proto/bq/legacy/ants_invocation_row.proto",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4c1acec7b9e2df0826d2c515e2f19d7662cf8641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
