@@ -306,7 +306,7 @@ func (ck runCreateChecker) canCreateDryRun(ctx context.Context) (evalResult, err
 		return noWithReason(fmt.Sprintf(ownerNotDryRunner, ck.triggererEmail)), nil
 	}
 	if !ck.submittable && !ck.submitted {
-		return noWithReason(notSubmittableReason(ctx, ck.cl)), nil
+		return noWithReason(fmt.Sprintf(ownerNotDryRunner, ck.triggererEmail)), nil
 	}
 	return ck.canTrustDeps(ctx)
 }
