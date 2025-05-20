@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f5f936c_f07aed24",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-05-20T23:40:08Z",
+      "side": 1,
+      "message": "\u003e CV cannot start a Run for because the user is not a dry-runner\n\nThe above message is the new message. I\u0027m afraid that it can mislead the author. If the reviewer stamps the CL, CV allows the author to vote CQ+1. However, if CV simply tells \"I cannot start a dry-run for you because you are not a dry-runner\", then it sounds like the author is not allowed to trigger dry-runs unconditionally.\n\nI think it\u0027s better to tell them, like `you are not a dry-runner, and can trigger a dry-run only if the CL is submittable`",
+      "range": {
+        "startLine": 309,
+        "startChar": 34,
+        "endLine": 309,
+        "endChar": 51
+      },
+      "revId": "4ba77a44a02c52898fa4b1df8194ce436981c260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
