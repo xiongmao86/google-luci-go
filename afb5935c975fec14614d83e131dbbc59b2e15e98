@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4997b049_5bdd5fe0",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-20T01:49:37Z",
+      "side": 1,
+      "message": "Why not always  bq.RelaxSchema(schema) ?",
+      "range": {
+        "startLine": 112,
+        "startChar": 15,
+        "endLine": 112,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b375f262_699c5ac2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/bq/schemaapplyer.go",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "//\t\t   Schema: bq.RelaxSchema(schema),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "afb5935c975fec14614d83e131dbbc59b2e15e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
