@@ -16,6 +16,24 @@
       "message": "nit: is the part of QueryTestHistoryResponse important? can we just call GroupVerdictCounts",
       "revId": "b500752454109202ae6803d131638c384ab6b21d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b6b8202_7d4360cc",
+        "filename": "milo/ui/src/common/services/luci_analysis/luci_analysis.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-20T04:39:10Z",
+      "side": 1,
+      "message": "As the message is defined nested inside QueryTestHistoryStatsResponse, I followed the pattern which is to prefix the name of the child with the name of the parent.\n\nSee also: QueryTestHistoryStatsRequest, QueryTestHistoryStatsResponseGroup.",
+      "parentUuid": "38368de9_46c7a03b",
+      "revId": "b500752454109202ae6803d131638c384ab6b21d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
