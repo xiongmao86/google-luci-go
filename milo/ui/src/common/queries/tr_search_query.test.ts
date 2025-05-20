@@ -14,9 +14,10 @@
 
 import {
   TestResult,
-  TestStatus,
+  TestResult_Status,
   TestVariant,
-  TestVariantStatus,
+  TestVerdict_Status,
+  TestVerdict_StatusOverride,
 } from '@/common/services/resultdb';
 
 import {
@@ -32,25 +33,26 @@ const variant1: TestVariant = {
   testMetadata: {
     name: 'test-name-1',
   },
-  status: TestVariantStatus.UNEXPECTED,
+  statusV2: TestVerdict_Status.FAILED,
+  statusOverride: TestVerdict_StatusOverride.NOT_OVERRIDDEN,
   results: [
     {
       result: {
-        status: TestStatus.Fail,
+        statusV2: TestResult_Status.FAILED,
         tags: [{ key: 'tag-key-1', value: 'tag-val-1' }],
         duration: '10s',
       } as TestResult,
     },
     {
       result: {
-        status: TestStatus.Fail,
+        statusV2: TestResult_Status.FAILED,
         tags: [{ key: 'tag-key-1', value: 'tag-val-1=1' }],
         duration: '15s',
       } as TestResult,
     },
     {
       result: {
-        status: TestStatus.Skip,
+        statusV2: TestResult_Status.SKIPPED,
         tags: [{ key: 'tag-key-2', value: 'tag-val-2' }],
         duration: '20s',
       } as TestResult,
@@ -66,18 +68,19 @@ const variant2: TestVariant = {
   testMetadata: {
     name: 'test-name-2',
   },
-  status: TestVariantStatus.UNEXPECTED,
+  statusV2: TestVerdict_Status.FAILED,
+  statusOverride: TestVerdict_StatusOverride.NOT_OVERRIDDEN,
   results: [
     {
       result: {
         tags: [{ key: 'tag-key-1', value: 'unknown-val' }],
-        status: TestStatus.Fail,
+        statusV2: TestResult_Status.FAILED,
         duration: '30s',
       } as TestResult,
     },
     {
       result: {
-        status: TestStatus.Fail,
+        statusV2: TestResult_Status.FAILED,
         tags: [
           { key: 'duplicated-tag-key', value: 'first-tag-val' },
           { key: 'duplicated-tag-key', value: 'second-tag-val' },
@@ -95,16 +98,17 @@ const variant3: TestVariant = {
   testMetadata: {
     name: 'test',
   },
-  status: TestVariantStatus.FLAKY,
+  statusV2: TestVerdict_Status.FLAKY,
+  statusOverride: TestVerdict_StatusOverride.NOT_OVERRIDDEN,
   results: [
     {
       result: {
-        status: TestStatus.Pass,
+        statusV2: TestResult_Status.PASSED,
       } as TestResult,
     },
     {
       result: {
-        status: TestStatus.Fail,
+        statusV2: TestResult_Status.FAILED,
       } as TestResult,
     },
   ],
@@ -115,7 +119,8 @@ const variant4: TestVariant = {
   sourcesId: '1',
   variant: { def: { key1: 'val2' } },
   variantHash: 'key1:val2',
-  status: TestVariantStatus.EXONERATED,
+  statusV2: TestVerdict_Status.FAILED,
+  statusOverride: TestVerdict_StatusOverride.EXONERATED,
 };
 
 const variant5: TestVariant = {
@@ -123,11 +128,12 @@ const variant5: TestVariant = {
   sourcesId: '1',
   variant: { def: { key1: 'val2', key2: 'val1' } },
   variantHash: 'key1:val2|key2:val1',
-  status: TestVariantStatus.EXPECTED,
+  statusV2: TestVerdict_Status.PASSED,
+  statusOverride: TestVerdict_StatusOverride.NOT_OVERRIDDEN,
   results: [
     {
       result: {
-        status: TestStatus.Pass,
+        statusV2: TestResult_Status.PASSED,
       } as TestResult,
     },
   ],
@@ -141,11 +147,12 @@ const variant6: TestVariant = {
   testMetadata: {
     name: 'sub',
   },
-  status: TestVariantStatus.EXPECTED,
+  statusV2: TestVerdict_Status.PASSED,
+  statusOverride: TestVerdict_StatusOverride.NOT_OVERRIDDEN,
   results: [
     {
       result: {
-        status: TestStatus.Skip,
+        statusV2: TestResult_Status.SKIPPED,
       } as TestResult,
     },
   ],
@@ -156,11 +163,12 @@ const variant7: TestVariant = {
   sourcesId: '1',
   variant: { def: { key1: 'val2', key2: 'val3=val' } },
   variantHash: 'key1:val2|key2:val3=val',
-  status: TestVariantStatus.EXPECTED,
+  statusV2: TestVerdict_Status.PASSED,
+  statusOverride: TestVerdict_StatusOverride.NOT_OVERRIDDEN,
   results: [
     {
       result: {
-        status: TestStatus.Skip,
+        statusV2: TestResult_Status.SKIPPED,
       } as TestResult,
     },
   ],

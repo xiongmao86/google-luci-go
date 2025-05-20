@@ -15,7 +15,10 @@
 import { html } from 'lit';
 
 import { Suggestion } from '@/common/components/lit_auto_complete';
-import { TestVariant } from '@/common/services/resultdb';
+import {
+  TestVariant,
+  TestVerdict_StatusOverride,
+} from '@/common/services/resultdb';
 import { parseProtoDurationStr } from '@/common/tools/time_utils';
 import { highlight } from '@/generic_libs/tools/lit_utils';
 
@@ -48,14 +51,20 @@ export function parseTestResultSearchQuery(
       // Whether the test variant has the specified status.
       case 'STATUS': {
         const statuses = valueUpper.split(',');
-        return (v: TestVariant) => negate !== statuses.includes(v.status);
+        return (v: TestVariant) => {
+          const status =
+            v.statusOverride !== TestVerdict_StatusOverride.NOT_OVERRIDDEN
+              ? v.statusOverride
+              : v.statusV2;
+          return negate !== statuses.includes(status);
+        };
       }
       // Whether there's at least one a test result of the specified status.
       case 'RSTATUS': {
         const statuses = valueUpper.split(',');
         return (v: TestVariant) =>
           negate !==
-          (v.results || []).some((r) => statuses.includes(r.result.status));
+          (v.results || []).some((r) => statuses.includes(r.result.statusV2));
       }
       // Whether the test ID contains the query as a substring (case
       // insensitive).
