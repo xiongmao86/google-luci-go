@@ -27,7 +27,7 @@ import {
   ListItemIcon,
   ListItemText,
 } from '@mui/material';
-import React, { JSX } from 'react';
+import React from 'react';
 
 import {
   getStatusStyle,
@@ -35,6 +35,7 @@ import {
   StatusStyle,
 } from '@/common/styles/status_styles';
 import { TestResult_Status } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_result.pb';
+import { StatusIcon } from '@/test_investigation/components/status_icon';
 
 import { getSemanticStatusFromResultV2 } from '../../utils/drawer_tree_utils';
 
@@ -58,7 +59,7 @@ export function DrawerTreeItem({
   currentVariantHash,
   onSelectTestVariant,
   closeDrawer,
-}: DrawerTreeItemProps): JSX.Element {
+}: DrawerTreeItemProps): React.ReactNode {
   const isExpanded = expandedNodes.has(node.id);
   const hasChildren = node.children && node.children.length > 0;
 
@@ -88,9 +89,8 @@ export function DrawerTreeItem({
   }
 
   const itemStyle: StatusStyle = getStatusStyle(primarySemanticStatus);
-  const ItemIconComponent = itemStyle.icon;
 
-  let nodeIconElement: JSX.Element | null = null;
+  let nodeIconElement: React.ReactNode | null = null;
 
   if (!node.isLeaf && hasChildren) {
     // Folder node
@@ -103,10 +103,11 @@ export function DrawerTreeItem({
         }}
       />
     );
-  } else if (ItemIconComponent) {
+  } else if (itemStyle.icon) {
     // Leaf node with a status-derived icon
     nodeIconElement = (
-      <ItemIconComponent
+      <StatusIcon
+        iconType={itemStyle.icon}
         sx={{
           fontSize: '1.1rem',
           color: itemStyle.iconColor || itemStyle.textColor,

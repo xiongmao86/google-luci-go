@@ -13,9 +13,9 @@
 // limitations under the License.
 
 import { Box, Link, Typography } from '@mui/material';
-import { createElement } from 'react';
 
 import { getStatusStyle } from '@/common/styles/status_styles';
+import { StatusIcon } from '@/test_investigation/components/status_icon';
 
 import { useSegmentAnalysis } from '../context/context';
 import { RateBox } from '../rate_box';
@@ -32,8 +32,6 @@ export function AnalysisSubsection() {
   const currentRateBoxStyle = segmentAnalysis.currentRateBox
     ? getStatusStyle(segmentAnalysis.currentRateBox.statusType)
     : getStatusStyle('unknown');
-
-  const TransitionIconComponent = currentRateBoxStyle.icon;
 
   return (
     <Box sx={{ flex: 1 }}>
@@ -52,18 +50,16 @@ export function AnalysisSubsection() {
           variant="body2"
           sx={{ display: 'flex', alignItems: 'flex-start', mb: 1 }}
         >
-          {TransitionIconComponent && (
-            <TransitionIconComponent
-              sx={{
-                fontSize: 18,
-                mr: 0.5,
-                mt: '2px',
-                color:
-                  currentRateBoxStyle.iconColor ||
-                  currentRateBoxStyle.textColor,
-              }}
-            />
-          )}
+          <StatusIcon
+            iconType={currentRateBoxStyle.icon}
+            sx={{
+              fontSize: 18,
+              mr: 0.5,
+              mt: '2px',
+              color:
+                currentRateBoxStyle.iconColor || currentRateBoxStyle.textColor,
+            }}
+          />
           <span>{segmentAnalysis.transitionText}</span>
           {allTestHistoryLink && (
             <Link
@@ -82,16 +78,13 @@ export function AnalysisSubsection() {
             variant="body2"
             sx={{ display: 'flex', alignItems: 'center', mb: 1 }}
           >
-            {currentRateBoxStyle.icon &&
-              createElement(currentRateBoxStyle.icon, {
-                sx: {
-                  fontSize: 18,
-                  mr: 1,
-                  color:
-                    currentRateBoxStyle.iconColor ||
-                    currentRateBoxStyle.textColor,
-                },
-              })}
+            <StatusIcon
+              iconType={currentRateBoxStyle.icon}
+              sx={{
+                fontSize: 16,
+                color: currentRateBoxStyle.iconColor || 'inherit',
+              }}
+            />
             Current <RateBox info={segmentAnalysis.currentRateBox} /> failure
             rate{' '}
             {segmentAnalysis.stabilitySinceText
