@@ -32,13 +32,13 @@ import { AnalysisStatus as BisectionAnalysisStatus } from '@/proto/go.chromium.o
 import { TestVariantStatus } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_variant.pb';
 import { useProject, useTestVariant } from '@/test_investigation/context';
 
-import { useAssociatedBugs } from '../context';
-import { useTestVariantBranch } from '../context/context';
 import {
   NO_ASSOCIATED_BUGS_TEXT,
   BISECTION_NO_ANALYSIS_TEXT,
   BISECTION_DATA_INCOMPLETE_TEXT,
-} from '../types';
+} from '../constants';
+import { useAssociatedBugs } from '../context';
+import { useTestVariantBranch } from '../context/context';
 // Helper to map TestVariantStatus to SemanticStatusType
 function getSemanticStatusFromTestVariant(
   tvStatus: TestVariantStatus,
