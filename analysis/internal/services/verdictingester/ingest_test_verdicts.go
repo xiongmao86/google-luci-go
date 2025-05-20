@@ -42,7 +42,8 @@ import (
 
 	"go.chromium.org/luci/analysis/internal/analysis"
 	"go.chromium.org/luci/analysis/internal/analysis/clusteredfailures"
-	antsexporter "go.chromium.org/luci/analysis/internal/ants/testresults/exporter"
+	antsinvocationexporter "go.chromium.org/luci/analysis/internal/ants/invocations/exporter"
+	antstestresultsexporter "go.chromium.org/luci/analysis/internal/ants/testresults/exporter"
 	"go.chromium.org/luci/analysis/internal/changepoints"
 	tvbexporter "go.chromium.org/luci/analysis/internal/changepoints/bqexporter"
 	"go.chromium.org/luci/analysis/internal/checkpoints"
@@ -136,8 +137,10 @@ type verdictIngester struct {
 	verdictExporter *testverdicts.Exporter
 	// testVariantBranchExporter is use to export change point analysis results.
 	testVariantBranchExporter *tvbexporter.Exporter
-	// antsTestResultExporter is used to export android test result in AnTS format.
-	antsTestResultExporter *antsexporter.Exporter
+	// antsTestResultsExporter is used to export android test result in AnTS format.
+	antsTestResultsExporter *antstestresultsexporter.Exporter
+	// antsInvocationExporter is used to export android invocation in AnTS format.
+	antsInvocationExporter *antsinvocationexporter.Exporter
 }
 
 var verdictIngestion = tq.RegisterTaskClass(tq.TaskClass{
@@ -195,14 +198,25 @@ func RegisterTaskHandler(srv *server.Server) error {
 		}
 	})
 
-	antsBQClient, err := antsexporter.NewClient(ctx, srv.Options.CloudProject)
+	antsTestResultsBQClient, err := antstestresultsexporter.NewClient(ctx, srv.Options.CloudProject)
 	if err != nil {
 		return err
 	}
 	srv.RegisterCleanup(func(ctx context.Context) {
-		err := antsBQClient.Close()
+		err := antsTestResultsBQClient.Close()
 		if err != nil {
-			logging.Errorf(ctx, "Cleaning up AnTS BQ exporter client: %s", err)
+			logging.Errorf(ctx, "Cleaning up AnTS Test Results BQ exporter client: %s", err)
+		}
+	})
+
+	antsInvocationBQClient, err := antsinvocationexporter.NewClient(ctx, srv.Options.CloudProject)
+	if err != nil {
+		return err
+	}
+	srv.RegisterCleanup(func(ctx context.Context) {
+		err := antsInvocationBQClient.Close()
+		if err != nil {
+			logging.Errorf(ctx, "Cleaning up AnTS Invocation BQ exporter client: %s", err)
 		}
 	})
 
@@ -211,7 +225,8 @@ func RegisterTaskHandler(srv *server.Server) error {
 		clustering:                ingestion.New(chunkStore, analysis),
 		verdictExporter:           testverdicts.NewExporter(verdictClient),
 		testVariantBranchExporter: tvbexporter.NewExporter(tvbBQClient),
-		antsTestResultExporter:    antsexporter.NewExporter(antsBQClient),
+		antsTestResultsExporter:   antstestresultsexporter.NewExporter(antsTestResultsBQClient),
+		antsInvocationExporter:    antsinvocationexporter.NewExporter(antsInvocationBQClient),
 	}
 	verdictHandler := func(ctx context.Context, payload proto.Message) error {
 		task := payload.(*taskspb.IngestTestVerdicts)
@@ -362,12 +377,17 @@ func (i *verdictIngester) ingestTestVerdicts(ctx context.Context, payload *tasks
 		return errors.Annotate(err, "export verdicts").Err()
 	}
 
-	err = ingestForAnTSTestResultExport(ctx, i.antsTestResultExporter, rsp.TestVariants, inv, payload)
+	err = ingestForAnTSTestResultsExport(ctx, i.antsTestResultsExporter, rsp.TestVariants, inv, payload)
 	if err != nil {
 		return errors.Annotate(err, "ants test results export").Err()
 	}
 
 	if nextPageToken == "" {
+		// Export AnTS invocation to BigQuery after all test results are exported.
+		err = ingestForAnTSInvocationExport(ctx, i.antsInvocationExporter, inv, payload)
+		if err != nil {
+			return errors.Annotate(err, "ants invocation export").Err()
+		}
 		// In the last task.
 		taskCounter.Add(ctx, 1, payload.Project, "success")
 	}
@@ -617,23 +637,40 @@ func ingestForVerdictExport(ctx context.Context, verdictExporter *testverdicts.E
 	return nil
 }
 
-func ingestForAnTSTestResultExport(ctx context.Context, antsExporter *antsexporter.Exporter,
+func ingestForAnTSTestResultsExport(ctx context.Context, antsExporter *antstestresultsexporter.Exporter,
 	testVariants []*rdbpb.TestVariant, inv *rdbpb.Invocation, payload *taskspb.IngestTestVerdicts) (err error) {
 
-	ctx, s := tracing.Start(ctx, "go.chromium.org/luci/analysis/internal/services/verdictingester.ingestForAnTSTestResultExport")
+	ctx, s := tracing.Start(ctx, "go.chromium.org/luci/analysis/internal/services/verdictingester.ingestForAnTSTestResultsExport")
 	defer func() { tracing.End(s, err) }()
 
 	// only export Android project.
 	if payload.Project != "android" {
 		return nil
 	}
-	// Export test verdicts.
-	exportOptions := antsexporter.ExportOptions{
+
+	exportOptions := antstestresultsexporter.ExportOptions{
 		Invocation: inv,
 	}
 	err = antsExporter.Export(ctx, testVariants, exportOptions)
 	if err != nil {
-		return errors.Annotate(err, "export").Err()
+		return errors.Annotate(err, "export test_results").Err()
+	}
+	return nil
+}
+
+func ingestForAnTSInvocationExport(ctx context.Context, antsExporter *antsinvocationexporter.Exporter,
+	inv *rdbpb.Invocation, payload *taskspb.IngestTestVerdicts) (err error) {
+	ctx, s := tracing.Start(ctx, "go.chromium.org/luci/analysis/internal/services/verdictingester.ingestForAnTSInvocationExport")
+	defer func() { tracing.End(s, err) }()
+
+	// only export Android project.
+	if payload.Project != "android" {
+		return nil
+	}
+
+	err = antsExporter.Export(ctx, inv)
+	if err != nil {
+		return errors.Annotate(err, "export invocation").Err()
 	}
 	return nil
 }
