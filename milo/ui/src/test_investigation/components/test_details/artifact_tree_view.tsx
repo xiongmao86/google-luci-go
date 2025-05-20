@@ -25,7 +25,6 @@ import {
   ListItemIcon,
   ListItemText,
 } from '@mui/material';
-import { JSX } from 'react';
 
 import { CustomArtifactTreeNode } from './types';
 
@@ -43,7 +42,7 @@ export function ArtifactTreeView({
   onNodeSelect,
   expandedNodeIds,
   onNodeToggle,
-}: ArtifactTreeViewProps): JSX.Element {
+}: ArtifactTreeViewProps): React.ReactNode {
   const isExpandable = !!node.children && node.children.length > 0;
   const isExpanded = expandedNodeIds.has(node.id);
 
