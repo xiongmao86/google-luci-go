@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ae56ea9_9c87a0c1",
+        "filename": "common/proto/findings/findings.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2025-05-21T17:34:32Z",
+      "side": 1,
+      "message": "nit: \"that points to\"",
+      "range": {
+        "startLine": 52,
+        "startChar": 21,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d30829cb_d25d3fa9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/proto/findings/findings.proto",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "  // An optional URL that points to more detail about this finding.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "735265d7c1cbf4e32bf3159fe1d2b2c02563a877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
