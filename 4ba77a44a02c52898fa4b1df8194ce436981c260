@@ -22,6 +22,30 @@
       },
       "revId": "4ba77a44a02c52898fa4b1df8194ce436981c260",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a53799_8238460b",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-05-21T04:25:37Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "1f5f936c_f07aed24",
+      "range": {
+        "startLine": 309,
+        "startChar": 34,
+        "endLine": 309,
+        "endChar": 51
+      },
+      "revId": "4ba77a44a02c52898fa4b1df8194ce436981c260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
