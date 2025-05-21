@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64bf76d0_075d3b48",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-05-21T17:10:18Z",
+      "side": 1,
+      "message": "Imaging myself as an external contributor, I\u0027d prefer a more instructive or direct message. How about this?\n\n\u003e CV cannot start a Run for `%s` because the user is not a dry-runner.\n\u003e Get approvals first before triggering a CQ run.",
+      "range": {
+        "startLine": 39,
+        "startChar": 106,
+        "endLine": 39,
+        "endChar": 205
+      },
+      "revId": "1bd59187b6b57bd5485a7bea4781a242fb48f5bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
