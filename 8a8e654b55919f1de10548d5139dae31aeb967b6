@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88b9430e_0b6db5b3",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/overview_history_section.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-21T07:38:54Z",
+      "side": 1,
+      "message": "it has been simplified now (still needs tests though)",
+      "parentUuid": "6ceb77e2_2e1d9ad2",
+      "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7ba17f0_70e02c8f",
         "filename": "milo/ui/src/test_investigation/components/test_info/overview/overview_history_section.tsx",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2025-05-20T03:45:27Z",
       "side": 1,
       "message": "the vertical bar and the elipsis indicator are more like common components and should probably be moved to a common part of the page components.",
+      "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9a8e564_90a492f4",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/overview_history_section.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-21T07:38:54Z",
+      "side": 1,
+      "message": "Where else would we use them?  They seem highly customized to this context.  I will leave them here, feel free to move them later if you feel strongly.",
+      "parentUuid": "c7ba17f0_70e02c8f",
       "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5597c4e_cf8576df",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/overview_history_section.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-21T07:38:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f881a4a5_55f3169b",
+      "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e37efef6_96d9199e",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd0be672_47b29b2f",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/overview_history_section.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-21T07:38:54Z",
+      "side": 1,
+      "message": "code simplified so it is no longer necessay.",
+      "parentUuid": "e37efef6_96d9199e",
+      "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "038ae2b4_8360eb1e",
@@ -99,6 +171,24 @@
       "writtenOn": "2025-05-20T03:45:27Z",
       "side": 1,
       "message": "I am not a big fan on this visualItems way of displaying components, it hides the actual component structure.\nAll of those can just be normal { condition \u0026\u0026 (\u003cComponent /\u003e)} structure and can be just displayed immediately in the return, that would make it a lot easier to handle.",
+      "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af64fc7_0ab0bf94",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/overview_history_section.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-21T07:38:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "038ae2b4_8360eb1e",
       "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8baf62e_9f60e74b",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/overview_history_section.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-21T07:38:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d257f934_d45461cb",
+      "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf6afdaa_dc54a020",
@@ -151,6 +259,24 @@
       "writtenOn": "2025-05-20T03:45:27Z",
       "side": 1,
       "message": "q: it appears to me that the CLs section and the history section here are two distinct parts, they do not share data between each other and they do not need to be in the same component, if that\u0027s the case then they also probably do not share state and thus do not need to rerender/repaint together and we should separate them.",
+      "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "397a0e57_c58d931f",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/overview_history_section.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-21T07:38:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf6afdaa_dc54a020",
       "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -207,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f87935b_3bc81a55",
+        "filename": "milo/ui/src/test_investigation/components/test_info/recommendation/analysis_subsection.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-21T07:38:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67ff6083_27ac2e64",
+      "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ab2bd84_fb093230",
@@ -220,6 +364,24 @@
       "writtenOn": "2025-05-20T03:45:27Z",
       "side": 1,
       "message": "we should split these methods into `time_util` and `analysis_util`",
+      "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17cf1e26_f37f4943",
+        "filename": "milo/ui/src/test_investigation/components/test_info/recommendation/analysis_subsection.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-21T07:38:54Z",
+      "side": 1,
+      "message": "removed instead.",
+      "parentUuid": "7ab2bd84_fb093230",
       "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -241,6 +403,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57dd0c73_67ef3d25",
+        "filename": "milo/ui/src/test_investigation/components/test_info/recommendation/analysis_subsection.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-21T07:38:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e944d12_d7614a2d",
+      "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ead7c04_73fb12c4",
@@ -254,6 +434,24 @@
       "writtenOn": "2025-05-20T03:45:27Z",
       "side": 1,
       "message": "you can get rid of the `let` for `analysisResult` and just return early here and also remove the `else`. IT also used pretty far down, you should probably replace all of these with early returns.",
+      "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9675c625_48814769",
+        "filename": "milo/ui/src/test_investigation/components/test_info/recommendation/analysis_subsection.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-21T07:38:54Z",
+      "side": 1,
+      "message": "This function removed.",
+      "parentUuid": "7ead7c04_73fb12c4",
       "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -275,6 +473,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "607ca1e4_165f902c",
+        "filename": "milo/ui/src/test_investigation/components/test_info/recommendation/analysis_subsection.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-21T07:38:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dedc7dda_cb6cb84d",
+      "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd34517b_47abc171",
@@ -288,6 +504,24 @@
       "writtenOn": "2025-05-20T03:45:27Z",
       "side": 1,
       "message": "nit wrap in a memo()",
+      "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87475064_43de0abe",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-21T07:38:54Z",
+      "side": 1,
+      "message": "What should be wrapped in a memo?",
+      "parentUuid": "fd34517b_47abc171",
       "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
