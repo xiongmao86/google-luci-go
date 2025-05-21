@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9a8fec_3481ad83",
+        "filename": "analysis/proto/bq/legacy/ants_invocation_row.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-21T02:04:53Z",
+      "side": 1,
+      "message": "yes, you use int64\nhttps://screenshot.googleplex.com/6nwMBhkLWTcxkJs",
+      "parentUuid": "0b09d098_76956688",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 9
+      },
+      "revId": "4c1acec7b9e2df0826d2c515e2f19d7662cf8641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "495b82cd_d3d2cef4",
@@ -119,6 +143,30 @@
           ]
         }
       ],
+      "revId": "4c1acec7b9e2df0826d2c515e2f19d7662cf8641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d15414_c6a4c0bf",
+        "filename": "analysis/proto/bq/legacy/ants_invocation_row.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-21T02:04:53Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "495b82cd_d3d2cef4",
+      "range": {
+        "startLine": 128,
+        "startChar": 6,
+        "endLine": 128,
+        "endChar": 19
+      },
       "revId": "4c1acec7b9e2df0826d2c515e2f19d7662cf8641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
