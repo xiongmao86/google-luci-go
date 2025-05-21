@@ -25,11 +25,15 @@ import {
   useDeclarePageId,
   useEstablishProjectCtx,
 } from '@/common/components/page_meta';
-import { VERDICT_STATUS_DISPLAY_MAP } from '@/common/constants/test';
+import {
+  VERDICT_STATUS_DISPLAY_MAP,
+  VERDICT_STATUS_OVERRIDE_DISPLAY_MAP,
+} from '@/common/constants/test';
 import { UiPage } from '@/common/constants/view';
 import { useResultDbClient } from '@/common/hooks/prpc_clients';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
 import { BatchGetTestVariantsRequest } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
+import { TestVerdict_StatusOverride } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_verdict.pb';
 import { OutputTestVerdict } from '@/test_verdict/types';
 
 import { TestVerdictProvider } from './context';
@@ -97,8 +101,12 @@ export function TestVerdictPage() {
     >
       <Helmet>
         <title>
-          {upperFirst(VERDICT_STATUS_DISPLAY_MAP[verdict.status])} |{' '}
-          {verdict.testId}
+          {upperFirst(
+            verdict.statusOverride !== TestVerdict_StatusOverride.NOT_OVERRIDDEN
+              ? VERDICT_STATUS_OVERRIDE_DISPLAY_MAP[verdict.statusOverride]
+              : VERDICT_STATUS_DISPLAY_MAP[verdict.statusV2],
+          )}{' '}
+          | {verdict.testId}
         </title>
       </Helmet>
       <TestVerdictProvider
