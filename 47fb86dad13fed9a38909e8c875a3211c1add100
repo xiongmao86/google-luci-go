@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb9795c_aac9b454",
+        "filename": "lucichecker.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-22T22:56:42Z",
+      "side": 1,
+      "message": "nit: use cwd on subprocess calls instead",
+      "revId": "47fb86dad13fed9a38909e8c875a3211c1add100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc0839e2_078dcec3",
+        "filename": "lucichecker.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-22T22:56:42Z",
+      "side": 1,
+      "message": "how are there dupes?",
+      "revId": "47fb86dad13fed9a38909e8c875a3211c1add100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f69580_f38fce5b",
+        "filename": "lucichecker.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-22T22:56:42Z",
+      "side": 1,
+      "message": "nit: don\u0027t need list",
+      "revId": "47fb86dad13fed9a38909e8c875a3211c1add100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346a22d4_bc97f4ac",
+        "filename": "lucichecker.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-22T22:56:42Z",
+      "side": 1,
+      "message": "I forget - by default stdout/stderr are wired up to process stderr/stdout? I think so... Go has the other default (they go to dev/null)",
+      "revId": "47fb86dad13fed9a38909e8c875a3211c1add100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c15e2a0f_8cb5cf9e",
+        "filename": "lucichecker.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-22T22:56:42Z",
+      "side": 1,
+      "message": "nit: print full argument and then just do subprocess.check",
+      "revId": "47fb86dad13fed9a38909e8c875a3211c1add100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd6eb62_0f78a816",
+        "filename": "lucichecker.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-22T22:56:42Z",
+      "side": 1,
+      "message": "nit `if not patterns: raise blah` and dedent above",
+      "revId": "47fb86dad13fed9a38909e8c875a3211c1add100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
