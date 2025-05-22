@@ -15,6 +15,8 @@
 package buildbucket
 
 import (
+	"bytes"
+	"compress/zlib"
 	"context"
 	"fmt"
 	"testing"
@@ -32,6 +34,7 @@ import (
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
@@ -129,8 +132,10 @@ func TestPubSub(t *testing.T) {
 				},
 			}
 			buildExp.Output.Properties, _ = structpb.NewStruct(propertiesMap)
+			pubsubMsg, err := makeBuildsV2PpubsubMsg(buildExp)
+			assert.Loosely(t, err, should.BeNil)
 
-			err := PubSubHandler(c, pubsub.Message{}, &buildbucketpb.BuildsV2PubSub{Build: buildExp})
+			err = pubSubHandlerImpl(c, pubsub.Message{}, pubsubMsg)
 			assert.Loosely(t, err, should.ErrLike(nil))
 			datastore.GetTestable(c).CatchupIndexes()
 
@@ -173,8 +178,10 @@ func TestPubSub(t *testing.T) {
 				Id:      "8930f18245df678abc944376372c77ba5e2a658b",
 				Project: "angle/angle",
 			}
+			pubsubMsg, err := makeBuildsV2PpubsubMsg(buildExp)
+			assert.Loosely(t, err, should.BeNil)
 
-			err := PubSubHandler(c, pubsub.Message{}, &buildbucketpb.BuildsV2PubSub{Build: buildExp})
+			err = pubSubHandlerImpl(c, pubsub.Message{}, pubsubMsg)
 			assert.Loosely(t, err, should.ErrLike(nil))
 
 			t.Run("stores BuildSummary and BuilderSummary", func(t *ftt.Test) {
@@ -220,8 +227,10 @@ func TestPubSub(t *testing.T) {
 					UpdateTime: timestamppb.New(RefTime.Add(4 * time.Hour)),
 					Status:     buildbucketpb.Status_STARTED,
 				}
+				pubsubMsg, err := makeBuildsV2PpubsubMsg(eBuild)
+				assert.Loosely(t, err, should.BeNil)
 
-				err := PubSubHandler(c, pubsub.Message{}, &buildbucketpb.BuildsV2PubSub{Build: eBuild})
+				err = pubSubHandlerImpl(c, pubsub.Message{}, pubsubMsg)
 				assert.Loosely(t, err, should.ErrLike(nil))
 
 				buildAct := model.BuildSummary{BuildKey: bKey}
@@ -242,7 +251,116 @@ func TestPubSub(t *testing.T) {
 				assert.Loosely(t, blder.LastFinishedBuildID, should.Equal("buildbucket/2234"))
 			})
 		})
+
+		t.Run("need additional GetBuild call", func(t *ftt.Test) {
+			bKey := model.MakeBuildKey(c, "hostname", "1234")
+			buildExp := proto.Clone(buildBase).(*buildbucketpb.Build)
+			buildExp.Id = 1234
+			buildExp.Status = buildbucketpb.Status_STARTED
+			buildExp.CreateTime = timestamppb.New(RefTime.Add(2 * time.Hour))
+			buildExp.StartTime = timestamppb.New(RefTime.Add(3 * time.Hour))
+			buildExp.UpdateTime = timestamppb.New(RefTime.Add(5 * time.Hour))
+			buildExp.Input.Experimental = true
+			propertiesMap := map[string]any{
+				"$recipe_engine/milo/blamelist_pins": []any{
+					map[string]any{
+						"host":    "chromium.googlesource.com",
+						"id":      "8930f18245df678abc944376372c77ba5e2a658b",
+						"project": "angle/angle",
+					},
+					map[string]any{
+						"host":    "chromium.googlesource.com",
+						"id":      "07033c702f81a75dfc2d83888ba3f8b354d0e920",
+						"project": "chromium/src",
+					},
+				},
+			}
+			outProperties, _ := structpb.NewStruct(propertiesMap)
+			pubsubMsg, err := makeBuildsV2PpubsubMsg(buildExp)
+			assert.Loosely(t, err, should.BeNil)
+			pubsubMsg.BuildLargeFields = nil
+			pubsubMsg.BuildLargeFieldsDropped = true
+			// Set up buildbucket client.
+			c, ctrl, mbc := newMockClient(c, t.T)
+			defer ctrl.Finish()
+			mbc.EXPECT().GetBuild(gomock.Any(), gomock.Any()).Return(&buildbucketpb.Build{
+				Output: &buildbucketpb.Build_Output{
+					Properties: outProperties,
+				},
+			}, nil).AnyTimes()
+
+			err = pubSubHandlerImpl(c, pubsub.Message{}, pubsubMsg)
+			assert.Loosely(t, err, should.ErrLike(nil))
+			datastore.GetTestable(c).CatchupIndexes()
+
+			t.Run("stores BuildSummary and BuilderSummary", func(t *ftt.Test) {
+				buildAct := model.BuildSummary{BuildKey: bKey}
+				err := datastore.Get(c, &buildAct)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, buildAct.BuildKey.String(), should.Equal(bKey.String()))
+				assert.Loosely(t, buildAct.BuilderID, should.Equal("buildbucket/luci.fake.bucket/fake_builder"))
+				assert.Loosely(t, buildAct.Summary, should.Match(model.Summary{
+					Status: milostatus.Running,
+					Start:  RefTime.Add(3 * time.Hour),
+				}))
+				assert.Loosely(t, buildAct.Created, should.Match(RefTime.Add(2*time.Hour)))
+				assert.Loosely(t, buildAct.Experimental, should.BeTrue)
+				assert.Loosely(t, buildAct.BlamelistPins, should.Match([]string{
+					"commit/gitiles/chromium.googlesource.com/angle/angle/+/8930f18245df678abc944376372c77ba5e2a658b",
+					"commit/gitiles/chromium.googlesource.com/chromium/src/+/07033c702f81a75dfc2d83888ba3f8b354d0e920",
+				}))
+
+				blder := model.BuilderSummary{BuilderID: "buildbucket/luci.fake.bucket/fake_builder"}
+				err = datastore.Get(c, &blder)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, blder.LastFinishedStatus, should.Match(milostatus.NotRun))
+				assert.Loosely(t, blder.LastFinishedBuildID, should.BeEmpty)
+			})
+		})
 	})
+}
+
+func makeBuildsV2PpubsubMsg(b *buildbucketpb.Build) (*buildbucketpb.BuildsV2PubSub, error) {
+	copyB := proto.Clone(b).(*buildbucketpb.Build)
+	large := &buildbucketpb.Build{
+		Input: &buildbucketpb.Build_Input{
+			Properties: copyB.GetInput().GetProperties(),
+		},
+		Output: &buildbucketpb.Build_Output{
+			Properties: copyB.GetOutput().GetProperties(),
+		},
+		Steps: copyB.GetSteps(),
+	}
+	if copyB.Input != nil {
+		copyB.Input.Properties = nil
+	}
+	if copyB.Output != nil {
+		copyB.Output.Properties = nil
+	}
+	copyB.Steps = nil
+	compress := func(data []byte) ([]byte, error) {
+		buf := &bytes.Buffer{}
+		zw := zlib.NewWriter(buf)
+		if _, err := zw.Write(data); err != nil {
+			return nil, errors.Annotate(err, "failed to compress").Err()
+		}
+		if err := zw.Close(); err != nil {
+			return nil, errors.Annotate(err, "error closing zlib writer").Err()
+		}
+		return buf.Bytes(), nil
+	}
+	largeBytes, err := proto.Marshal(large)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to marshal large").Err()
+	}
+	compressedLarge, err := compress(largeBytes)
+	if err != nil {
+		return nil, err
+	}
+	return &buildbucketpb.BuildsV2PubSub{
+		Build:            copyB,
+		BuildLargeFields: compressedLarge,
+	}, nil
 }
 
 func TestShouldUpdateBuilderSummary(t *testing.T) {
