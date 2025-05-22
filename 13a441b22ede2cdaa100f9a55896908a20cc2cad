@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf0037f_f015cf8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-22T23:49:46Z",
+      "side": 1,
+      "message": "I am going to land this now.\n\nThe biggest problem that is left (when working with this thing locally) is that it modifies protobuf files as well.\n\nNot sure how to fix that, but this is still a massive improvement over what we had before from a fix-an-error-at-a-time perspective, so I will land it.\n\nFeel free to make whatever changes to the script. It will probably evolve a little until it stabilizes in a month or so.",
+      "revId": "13a441b22ede2cdaa100f9a55896908a20cc2cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
