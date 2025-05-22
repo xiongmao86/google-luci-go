@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ffb8ef5_3dad65b6",
+        "filename": "analysis/internal/services/verdictingester/ingest_test_verdicts.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-22T03:35:29Z",
+      "side": 1,
+      "message": "Optional: should we be checkpointing this (and possibly the verdict export, which used to be mostly checkpointed by being the last thing in the task but might now have a retry triggered if the AnTS export fails?) to reduce the risk we might export the same rows twice?\n\nIIRC, in the ingest-results task queue we do such a thing.",
+      "fixSuggestions": [
+        {
+          "fixId": "19db3e5f_53d905ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_test_verdicts.go",
+              "range": {
+                "startLine": 380,
+                "startChar": 0,
+                "endLine": 381,
+                "endChar": 0
+              },
+              "replacement": "\t// Only export AnTS test results if it is not a retry.\n\tisAnTSTestResultExported, err :\u003d isAnTSTestResultExported(ctx, payload)\n"
+            },
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_test_verdicts.go",
+              "range": {
+                "startLine": 382,
+                "startChar": 0,
+                "endLine": 383,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"check ants test result exported\").Err()\n\t}\n\tif !isAnTSTestResultExported {\n\t\terr \u003d ingestForAnTSTestResultExport(ctx, i.antsTestResultExporter, rsp.TestVariants, inv, payload)\n\t\tif err !\u003d nil {\n\t\t\treturn errors.Annotate(err, \"ants test results export\").Err()\n\t\t}\n\t\terr \u003d setAnTSTestResultExported(ctx, payload)\n\t\tif err !\u003d nil {\n\t\t\treturn errors.Annotate(err, \"set ants test result exported\").Err()\n\t\t}\n"
+            },
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_test_verdicts.go",
+              "range": {
+                "startLine": 389,
+                "startChar": 0,
+                "endLine": 390,
+                "endChar": 0
+              },
+              "replacement": "\t\tisAnTSInvocationExported, err :\u003d isAnTSInvocationExported(ctx, payload)\n"
+            },
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_test_verdicts.go",
+              "range": {
+                "startLine": 391,
+                "startChar": 0,
+                "endLine": 392,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn errors.Annotate(err, \"check ants invocation exported\").Err()\n\t\t}\n\t\tif !isAnTSInvocationExported {\n\t\t\terr \u003d ingestForAnTSInvocationExport(ctx, i.antsInvocationExporter, inv, payload)\n\t\t\tif err !\u003d nil {\n\t\t\t\treturn errors.Annotate(err, \"ants invocation export\").Err()\n\t\t\t}\n\t\t\terr \u003d setAnTSInvocationExported(ctx, payload)\n\t\t\tif err !\u003d nil {\n\t\t\t\treturn errors.Annotate(err, \"set ants invocation exported\").Err()\n\t\t\t}\n"
+            },
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_test_verdicts.go",
+              "range": {
+                "startLine": 679,
+                "startChar": 0,
+                "endLine": 679,
+                "endChar": 0
+              },
+              "replacement": "\nfunc isAnTSTestResultExported(ctx context.Context, payload *taskspb.IngestTestVerdicts) (bool, error) {\n\tkey :\u003d checkpoints.Key{\n\t\tProject:    payload.Project,\n\t\tResourceID: fmt.Sprintf(\"%s/%s\", payload.Invocation.ResultdbHost, payload.Invocation.InvocationId),\n\t\tProcessID:  \"verdict-ingestion/ants-test-result-export\",\n\t\tUniquifier: fmt.Sprintf(\"%v\", payload.TaskIndex),\n\t}\n\texists, err :\u003d checkpoints.Exists(ctx, key)\n\tif err !\u003d nil {\n\t\treturn false, errors.Annotate(err, \"test existance of checkpoint\").Err()\n\t}\n\treturn exists, nil\n}\n\nfunc setAnTSTestResultExported(ctx context.Context, payload *taskspb.IngestTestVerdicts) error {\n\tkey :\u003d checkpoints.Key{\n\t\tProject:    payload.Project,\n\t\tResourceID: fmt.Sprintf(\"%s/%s\", payload.Invocation.ResultdbHost, payload.Invocation.InvocationId),\n\t\tProcessID:  \"verdict-ingestion/ants-test-result-export\",\n\t\tUniquifier: fmt.Sprintf(\"%v\", payload.TaskIndex),\n\t}\n\tm :\u003d checkpoints.Insert(ctx, key, 30*24*time.Hour)\n\tspan.BufferWrite(ctx, m)\n\treturn nil\n}\n\nfunc isAnTSInvocationExported(ctx context.Context, payload *taskspb.IngestTestVerdicts) (bool, error) {\n\tkey :\u003d checkpoints.Key{\n\t\tProject:    payload.Project,\n\t\tResourceID: fmt.Sprintf(\"%s/%s\", payload.Invocation.ResultdbHost, payload.Invocation.InvocationId),\n\t\tProcessID:  \"verdict-ingestion/ants-invocation-export\",\n\t\tUniquifier: fmt.Sprintf(\"%v\", payload.TaskIndex),\n\t}\n\texists, err :\u003d checkpoints.Exists(ctx, key)\n\tif err !\u003d nil {\n\t\treturn false, errors.Annotate(err, \"test existance of checkpoint\").Err()\n\t}\n\treturn exists, nil\n}\n\nfunc setAnTSInvocationExported(ctx context.Context, payload *taskspb.IngestTestVerdicts) error {\n\tkey :\u003d checkpoints.Key{\n\t\tProject:    payload.Project,\n\t\tResourceID: fmt.Sprintf(\"%s/%s\", payload.Invocation.ResultdbHost, payload.Invocation.InvocationId),\n\t\tProcessID:  \"verdict-ingestion/ants-invocation-export\",\n\t\tUniquifier: fmt.Sprintf(\"%v\", payload.TaskIndex),\n\t}\n\tm :\u003d checkpoints.Insert(ctx, key, 30*24*time.Hour)\n\tspan.BufferWrite(ctx, m)\n\treturn nil\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "25dd3f8f4ab67f29a35dbfcbdfcef552122a340c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
