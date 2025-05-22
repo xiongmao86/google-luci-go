@@ -1,0 +1,100 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ddd4cb_58417fcc",
+        "filename": "milo/ui/src/common/styles/status_styles.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-22T06:29:16Z",
+      "side": 1,
+      "message": "there are no components in this file so it doesn\u0027t need to be a `.tsx` file, it can skip the React processing pipeline",
+      "revId": "bf89f9b4a995bd73dde8f200d4a5c93f66f710fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b25e720_4c8a0832",
+        "filename": "milo/ui/src/test_investigation/components/status_icon.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-22T06:29:16Z",
+      "side": 1,
+      "message": "there is no need state that it returns ReactElement.",
+      "revId": "bf89f9b4a995bd73dde8f200d4a5c93f66f710fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f70f3b5d_4dad3349",
+        "filename": "milo/ui/src/test_investigation/components/status_icon.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-22T06:29:16Z",
+      "side": 1,
+      "message": "returning null might be better, or better yet, make the icon type mandatory as there is no need to use the component if there is no icon type.",
+      "fixSuggestions": [
+        {
+          "fixId": "82d53281_5e896751",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/test_investigation/components/status_icon.tsx",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "  iconType: React.ElementType;\n"
+            },
+            {
+              "path": "milo/ui/src/test_investigation/components/status_icon.tsx",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "bf89f9b4a995bd73dde8f200d4a5c93f66f710fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec86178_e3da1c21",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifact_content_view.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-22T06:29:16Z",
+      "side": 1,
+      "message": "We need to remove the return altogether. Same for others.",
+      "revId": "bf89f9b4a995bd73dde8f200d4a5c93f66f710fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
