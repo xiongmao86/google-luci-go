@@ -33,6 +33,24 @@
       "message": "oh, wait... does this have to live at the repo root? I guess that\u0027s OK, but let\u0027s call it \"lint.py\" or something?",
       "revId": "988aec22125244865743b115a9e4d8b214c87fc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4427b92d_0029a704",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-22T23:29:11Z",
+      "side": 1,
+      "message": "Part of this thing is busted. I\u0027m not going to stop the land because I can fix it forward, but it isn\u0027t sorting the imports correctly.\n\nI think I need to launch many golangci-lint processes separately, in each of the subdirs, to get the right behavior.",
+      "parentUuid": "8de10bea_7f3860e4",
+      "revId": "988aec22125244865743b115a9e4d8b214c87fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
