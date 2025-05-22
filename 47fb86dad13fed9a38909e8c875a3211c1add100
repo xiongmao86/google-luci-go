@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0e3be9_bcc8ca51",
+        "filename": "lucichecker.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-22T23:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fb9795c_aac9b454",
+      "revId": "47fb86dad13fed9a38909e8c875a3211c1add100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc0839e2_078dcec3",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-22T22:56:42Z",
       "side": 1,
       "message": "how are there dupes?",
+      "revId": "47fb86dad13fed9a38909e8c875a3211c1add100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cc3e381_56e1ad2b",
+        "filename": "lucichecker.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-22T23:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc0839e2_078dcec3",
       "revId": "47fb86dad13fed9a38909e8c875a3211c1add100",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a68aded9_f4a4a5e5",
+        "filename": "lucichecker.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-22T23:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07f69580_f38fce5b",
+      "revId": "47fb86dad13fed9a38909e8c875a3211c1add100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "346a22d4_bc97f4ac",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-05-22T22:56:42Z",
       "side": 1,
       "message": "I forget - by default stdout/stderr are wired up to process stderr/stdout? I think so... Go has the other default (they go to dev/null)",
+      "revId": "47fb86dad13fed9a38909e8c875a3211c1add100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd4de21_61e5541c",
+        "filename": "lucichecker.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-22T23:12:48Z",
+      "side": 1,
+      "message": "They are indeed.",
+      "parentUuid": "346a22d4_bc97f4ac",
       "revId": "47fb86dad13fed9a38909e8c875a3211c1add100",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a85b60bd_91072071",
+        "filename": "lucichecker.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-22T23:12:48Z",
+      "side": 1,
+      "message": "I\u0027m printing the argument unconditionally now, but I will keep the subprocess.run and the try-catch.\n\nThe try-catch has some advantages, it is very, very likely that the subprocess will exit zero because of some error, and in that case we shouldn\u0027t see a Python stack trace, just a short message indicating a lack of success.\n\nOn the other hand, a FileNotFound exception because we can\u0027t find `golangci-lint` warrants a stack trace because the environment is set up wrong and we didn\u0027t get any signal.\n\nI think the visible Python stack trace --implies--\u003e weird environment problem and we didn\u0027t get any signal is pretty good from a usability standpoint.",
+      "parentUuid": "c15e2a0f_8cb5cf9e",
+      "revId": "47fb86dad13fed9a38909e8c875a3211c1add100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdd6eb62_0f78a816",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-05-22T22:56:42Z",
       "side": 1,
       "message": "nit `if not patterns: raise blah` and dedent above",
+      "revId": "47fb86dad13fed9a38909e8c875a3211c1add100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a2a7993_73963340",
+        "filename": "lucichecker.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-22T23:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdd6eb62_0f78a816",
       "revId": "47fb86dad13fed9a38909e8c875a3211c1add100",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
