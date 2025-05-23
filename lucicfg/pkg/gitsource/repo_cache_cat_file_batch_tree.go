@@ -80,7 +80,11 @@ func (b *batchProc) catFileTree(ctx context.Context, commit, path string) (tree,
 
 		kind := UnknownKind
 		if (mode & 040000) != 0 {
-			kind = TreeKind
+			if (mode & 160000) != 0 {
+				kind = LinkKind
+			} else {
+				kind = TreeKind
+			}
 		} else if (mode & 012000) != 0 {
 			kind = SymlinkKind
 		} else if (mode & 0100777) == mode {
