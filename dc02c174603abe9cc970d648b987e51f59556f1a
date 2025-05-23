@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d25ff68_d5d5557f",
+        "filename": "milo/ui/src/common/services/resultdb/resultdb.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-23T00:15:28Z",
+      "side": 1,
+      "message": "should all of these be zeros?",
+      "revId": "dc02c174603abe9cc970d648b987e51f59556f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
