@@ -1,4 +1,4 @@
-// Copyright 2024 The LUCI Authors.
+// Copyright 2025 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,13 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { deepOrange, lightBlue, yellow } from '@mui/material/colors';
+import { SvgIcon, SvgIconProps } from '@mui/material';
 
-// Default active selection background color
-export const ACTIVE_NODE_SELECTION_BACKGROUND_COLOR = deepOrange[300];
-
-// Default matched search background color
-export const SEARCH_MATCHED_BACKGROUND_COLOR = yellow[400];
-
-// Default selected background color
-export const SELECTED_NODE_BACKGROUND_COLOR = lightBlue[50];
+/**
+ * Renders an upward-pointing caret icon (expand less) based on the provided SVG path.
+ * Typically used to indicate an expanded tree node that can be collapsed.
+ */
+export const CustomExpandLessIcon = (props: SvgIconProps) => (
+  <SvgIcon {...props} viewBox="0 0 24 24">
+    <path
+      d="M18.59 16.41L20 15L12 7L4 15L5.41 16.41L12 9.83L18.59 16.41Z"
+      fill="#5F6368"
+    />
+  </SvgIcon>
+);
