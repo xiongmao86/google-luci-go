@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d07c5b5_52374833",
+        "filename": "gce/appengine/backend/instances_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-05-23T23:17:29Z",
+      "side": 1,
+      "message": "Asset both errors to be nil instead of this",
+      "range": {
+        "startLine": 680,
+        "startChar": 28,
+        "endLine": 680,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d4ecfb97_2642194d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gce/appengine/backend/instances_test.go",
+              "range": {
+                "startLine": 671,
+                "startChar": 0,
+                "endLine": 672,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\terr :\u003d datastore.Put(c, \u0026model.VM{\n"
+            },
+            {
+              "path": "gce/appengine/backend/instances_test.go",
+              "range": {
+                "startLine": 676,
+                "startChar": 0,
+                "endLine": 677,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tassert.Loosely(t, err, should.BeNil)\n\t\t\t\terr \u003d auditInstanceInZone(c, \u0026tasks.AuditProject{\n"
+            },
+            {
+              "path": "gce/appengine/backend/instances_test.go",
+              "range": {
+                "startLine": 680,
+                "startChar": 0,
+                "endLine": 681,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "629f8750569cdca4c1fafca9561530a7e2ebee42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
