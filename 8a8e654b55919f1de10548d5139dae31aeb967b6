@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af72a31e_54375ab2",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/overview_history_section.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-23T04:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88b9430e_0b6db5b3",
+      "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7ba17f0_70e02c8f",
@@ -294,6 +312,24 @@
       "writtenOn": "2025-05-20T03:45:27Z",
       "side": 1,
       "message": "this file and more specifically the functions require some testing to ensure they are working correctly and also what they should paint.",
+      "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00bc9e18_ee26a82b",
+        "filename": "milo/ui/src/test_investigation/components/test_info/recommendation/analysis_subsection.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-23T04:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "023c394e_a31bd92f",
       "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
