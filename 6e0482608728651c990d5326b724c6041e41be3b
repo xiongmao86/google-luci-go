@@ -16,6 +16,24 @@
       "message": "This config is intentionally quite weak.\n\nSubsequent CLs will strengthen it.",
       "revId": "6e0482608728651c990d5326b724c6041e41be3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3942217a_4cacea87",
+        "filename": "scripts/golangci/library.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-23T00:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1374dd3f_0a0903b5",
+      "revId": "6e0482608728651c990d5326b724c6041e41be3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
