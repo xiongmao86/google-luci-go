@@ -20,7 +20,6 @@ import {
   Tabs,
   Typography,
 } from '@mui/material';
-import { JSX } from 'react';
 
 import { DrawerTreeItem } from './drawer_tree_item';
 import { DrawerTreeNode } from './types';
@@ -51,7 +50,7 @@ export function DrawerContent({
   currentVariantHash,
   onSelectTestVariant,
   closeDrawer,
-}: DrawerContentProps): JSX.Element {
+}: DrawerContentProps) {
   return (
     <Box
       sx={{
