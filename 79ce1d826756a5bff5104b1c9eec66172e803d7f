@@ -60,6 +60,30 @@
       ],
       "revId": "79ce1d826756a5bff5104b1c9eec66172e803d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da0705f3_c0a2c510",
+        "filename": "milo/internal/buildsource/buildbucket/build_sync.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-23T01:32:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f102a239_9f048f75",
+      "range": {
+        "startLine": 270,
+        "startChar": 37,
+        "endLine": 270,
+        "endChar": 50
+      },
+      "revId": "79ce1d826756a5bff5104b1c9eec66172e803d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
