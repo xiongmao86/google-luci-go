@@ -668,15 +668,16 @@ func TestAuditInstanceInZone(t *testing.T) {
 						return http.StatusInternalServerError, nil
 					}
 				}
-				err := datastore.Put(c, &model.VM{
+				putErr := datastore.Put(c, &model.VM{
 					ID:       "double-11",
 					Hostname: "double-11-puts",
 					Prefix:   "double",
 				})
-				err = auditInstanceInZone(c, &tasks.AuditProject{
+				auditErr := auditInstanceInZone(c, &tasks.AuditProject{
 					Project: "libreboot",
 					Zone:    "us-mex-1",
 				})
+				err := errors.Join(putErr, auditErr)
 				assert.Loosely(t, count, should.Equal(2))
 				assert.Loosely(t, err, should.BeNil)
 				assert.Loosely(t, tqt.GetScheduledTasks(), should.BeEmpty)
