@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37e015c4_3f9618db",
+        "filename": "milo/ui/src/common/styles/status_styles.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-23T07:34:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08ddd4cb_58417fcc",
+      "revId": "bf89f9b4a995bd73dde8f200d4a5c93f66f710fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b25e720_4c8a0832",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-22T06:29:16Z",
       "side": 1,
       "message": "there is no need state that it returns ReactElement.",
+      "revId": "bf89f9b4a995bd73dde8f200d4a5c93f66f710fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4750d1e2_1a8ad66b",
+        "filename": "milo/ui/src/test_investigation/components/status_icon.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-23T07:34:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b25e720_4c8a0832",
       "revId": "bf89f9b4a995bd73dde8f200d4a5c93f66f710fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -80,6 +116,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f4e837_f20b883e",
+        "filename": "milo/ui/src/test_investigation/components/status_icon.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-23T07:34:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f70f3b5d_4dad3349",
+      "revId": "bf89f9b4a995bd73dde8f200d4a5c93f66f710fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ec86178_e3da1c21",
@@ -93,6 +147,24 @@
       "writtenOn": "2025-05-22T06:29:16Z",
       "side": 1,
       "message": "We need to remove the return altogether. Same for others.",
+      "revId": "bf89f9b4a995bd73dde8f200d4a5c93f66f710fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce904505_b4fe3ab3",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifact_content_view.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-23T07:34:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ec86178_e3da1c21",
       "revId": "bf89f9b4a995bd73dde8f200d4a5c93f66f710fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
