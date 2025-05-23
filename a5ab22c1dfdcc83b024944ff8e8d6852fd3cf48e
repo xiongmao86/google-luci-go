@@ -16,6 +16,24 @@
       "message": "Is it possible to avoid leaving blank lines like that? This formatting looks weird more often than not:\n\n```\nfor _, project :\u003d range projects {\n                                      \u003c--- WHY IS THERE EMPTY LINE HERE?\n  eg.Go(func() error {\n    ...\n  })\n}\n```",
       "revId": "a5ab22c1dfdcc83b024944ff8e8d6852fd3cf48e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b791f08d_0d1fbe98",
+        "filename": "auth_service/internal/realmsinternals/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-23T00:50:51Z",
+      "side": 1,
+      "message": "It\u0027s a bug in the fixer. I can go through and fix it up.",
+      "parentUuid": "11d7727f_b0fe4432",
+      "revId": "a5ab22c1dfdcc83b024944ff8e8d6852fd3cf48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
