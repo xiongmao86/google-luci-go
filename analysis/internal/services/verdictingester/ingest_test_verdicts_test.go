@@ -137,12 +137,12 @@ func TestIngestTestVerdicts(t *testing.T) {
 			}
 			t.Run(`too early`, func(t *ftt.Test) {
 				payload.PartitionTime = timestamppb.New(clock.Now(ctx).Add(25 * time.Hour))
-				err := ri.ingestTestVerdicts(ctx, payload)
+				err := ri.run(ctx, payload)
 				assert.Loosely(t, err, should.ErrLike("too far in the future"))
 			})
 			t.Run(`too late`, func(t *ftt.Test) {
 				payload.PartitionTime = timestamppb.New(clock.Now(ctx).Add(-91 * 24 * time.Hour))
-				err := ri.ingestTestVerdicts(ctx, payload)
+				err := ri.run(ctx, payload)
 				assert.Loosely(t, err, should.ErrLike("too long ago"))
 			})
 		})
@@ -309,7 +309,7 @@ func TestIngestTestVerdicts(t *testing.T) {
 				setupConfig(ctx, cfg)
 
 				// Act
-				err := ri.ingestTestVerdicts(ctx, payload)
+				err := ri.run(ctx, payload)
 				assert.Loosely(t, err, should.BeNil)
 
 				// Verify
@@ -349,7 +349,7 @@ func TestIngestTestVerdicts(t *testing.T) {
 				setupConfig(ctx, cfg)
 
 				// Act
-				err := ri.ingestTestVerdicts(ctx, payload)
+				err := ri.run(ctx, payload)
 				assert.Loosely(t, err, should.BeNil)
 
 				// Verify
@@ -375,7 +375,7 @@ func TestIngestTestVerdicts(t *testing.T) {
 				setupConfig(ctx, cfg)
 
 				// Act
-				err := ri.ingestTestVerdicts(ctx, payload)
+				err := ri.run(ctx, payload)
 				assert.Loosely(t, err, should.BeNil)
 
 				// Verify
@@ -403,7 +403,7 @@ func TestIngestTestVerdicts(t *testing.T) {
 					setupConfig(ctx, cfg)
 
 					// Act
-					err := ri.ingestTestVerdicts(ctx, payload)
+					err := ri.run(ctx, payload)
 					assert.Loosely(t, err, should.BeNil)
 
 					// Verify
@@ -424,7 +424,7 @@ func TestIngestTestVerdicts(t *testing.T) {
 					setupConfig(ctx, cfg)
 
 					// Act
-					err := ri.ingestTestVerdicts(ctx, payload)
+					err := ri.run(ctx, payload)
 					assert.Loosely(t, err, should.BeNil)
 
 					// Verify
@@ -452,7 +452,7 @@ func TestIngestTestVerdicts(t *testing.T) {
 				setupConfig(ctx, cfg)
 
 				// Act
-				err = ri.ingestTestVerdicts(ctx, payload)
+				err = ri.run(ctx, payload)
 				assert.Loosely(t, err, should.BeNil)
 
 				// Verify
@@ -479,7 +479,7 @@ func TestIngestTestVerdicts(t *testing.T) {
 				setupConfig(ctx, cfg)
 
 				// Act
-				err := ri.ingestTestVerdicts(ctx, payload)
+				err := ri.run(ctx, payload)
 				assert.Loosely(t, err, should.BeNil)
 
 				// Verify
@@ -502,7 +502,7 @@ func TestIngestTestVerdicts(t *testing.T) {
 				setupConfig(ctx, cfg)
 
 				// Act
-				err := ri.ingestTestVerdicts(ctx, payload)
+				err := ri.run(ctx, payload)
 				assert.Loosely(t, err, should.BeNil)
 
 				// Verify no test results ingested into test history.
@@ -519,7 +519,7 @@ func TestIngestTestVerdicts(t *testing.T) {
 				setupConfig(ctx, cfg)
 
 				// Act
-				err := ri.ingestTestVerdicts(ctx, payload)
+				err := ri.run(ctx, payload)
 				assert.Loosely(t, err, should.BeNil)
 
 				// Verify no test results ingested into test history.
@@ -539,7 +539,7 @@ func TestIngestTestVerdicts(t *testing.T) {
 				setupConfig(ctx, cfg)
 
 				// Act
-				err := ri.ingestTestVerdicts(ctx, payload)
+				err := ri.run(ctx, payload)
 				assert.Loosely(t, err, should.BeNil)
 
 				// Verify no test results ingested into test history.
