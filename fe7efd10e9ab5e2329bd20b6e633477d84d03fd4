@@ -16,6 +16,24 @@
       "message": "What unused variable?",
       "revId": "fe7efd10e9ab5e2329bd20b6e633477d84d03fd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f89146_bf5edf03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-23T20:07:46Z",
+      "side": 1,
+      "message": "I incorrectly assumed that this change was a change to fix an ineffective assignment. It is not, it is reordering imports.\n\nThe change is still correct though, the import that got moved is in the same project.",
+      "parentUuid": "8a29e441_4d1509b0",
+      "revId": "fe7efd10e9ab5e2329bd20b6e633477d84d03fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
