@@ -162,7 +162,7 @@ func UpdateSucceededBuild(c context.Context, bbid int64) error {
 	}
 
 	// Update analysis ShouldCancelFlag
-	err = datastore.RunInTransaction(c, func(c context.Context) error {
+	updateAnalaysisErr := datastore.RunInTransaction(c, func(c context.Context) error {
 		e := datastore.Get(c, analysis)
 		if e != nil {
 			return e
@@ -172,14 +172,14 @@ func UpdateSucceededBuild(c context.Context, bbid int64) error {
 	}, nil)
 
 	// Create a task to cancel all remaining runs
-	err = tq.AddTask(c, &tq.Task{
+	taskCreateErr := tq.AddTask(c, &tq.Task{
 		Title: fmt.Sprintf("cancel_analysis_%d", analysis.Id),
 		Payload: &tpb.CancelAnalysisTask{
 			AnalysisId: analysis.Id,
 		},
 	})
 
-	if err != nil {
+	if err := errors.Join(updateAnalaysisErr, taskCreateErr); err != nil {
 		return errors.Annotate(err, "couldn't set ShouldCancel flag").Err()
 	}
 
@@ -283,13 +283,13 @@ func analysisExists(c context.Context, refFailedBuild *buildbucketpb.Build, firs
 	logging.Infof(c, "check analysisExists for firstFailedBuild %d", firstFailedBuild.Id)
 
 	// Create a CompileFailure record in datastore if necessary
-	compileFailure, err := createCompileFailureModel(c, refFailedBuild)
+	compileFailure, compileFailureErr := createCompileFailureModel(c, refFailedBuild)
 
 	// Search in datastore if there is already an analysis with the first failed build.
 	// If not, trigger an analysis
-	analysis, err := searchAnalysis(c, firstFailedBuild.Id)
+	analysis, analysisErr := searchAnalysis(c, firstFailedBuild.Id)
 
-	if err != nil {
+	if err := errors.Join(compileFailureErr, analysisErr); err != nil {
 		return false, nil, err
 	}
 
