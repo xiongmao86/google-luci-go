@@ -74,6 +74,24 @@
       ],
       "revId": "25dd3f8f4ab67f29a35dbfcbdfcef552122a340c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8822ef94_91190e1f",
+        "filename": "analysis/internal/services/verdictingester/ingest_test_verdicts.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-05-23T03:19:20Z",
+      "side": 1,
+      "message": "sounds good. Will do this in another CL.",
+      "parentUuid": "4ffb8ef5_3dad65b6",
+      "revId": "25dd3f8f4ab67f29a35dbfcbdfcef552122a340c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
