@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb7a7cd_f8f2fd78",
+        "filename": "milo/ui/src/common/constants/test.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-23T00:31:53Z",
+      "side": 1,
+      "message": "why is this function capitalized? is that a component?",
+      "revId": "4c6be4d77215c771bc0e5a99fdcc582ef8e09eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b609498f_f6657218",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_verdict_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-23T00:31:53Z",
+      "side": 1,
+      "message": "tiny nit: precalculate this above to clean up the condition",
+      "revId": "4c6be4d77215c771bc0e5a99fdcc582ef8e09eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
