@@ -29,8 +29,11 @@ var _ datastore.PropertyConverter = &Config{}
 
 // FromProperty implements datastore.PropertyConverter.
 func (cfg *Config) FromProperty(p datastore.Property) error {
+	if cfg == nil {
+		panic("impossible: cfg cannot be nil")
+	}
 	if p.Value() == nil {
-		cfg = &Config{}
+		*cfg = Config{}
 		return nil
 	}
 	return proto.Unmarshal(p.Value().([]byte), cfg)
