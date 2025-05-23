@@ -34,6 +34,24 @@
       "parentUuid": "22c34e20_b8095f85",
       "revId": "eed7f352c8e64b28e5cdf6b034327a26b27123e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb9850cf_372b62b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-23T01:25:56Z",
+      "side": 1,
+      "message": "This change specifically is enforcing the `copyloopvar` lint check. I am removing unnecessary defensive copies of the loop variable. We insist on Go more recent than 1.21* so this is fine.\n\n\\* I don\u0027t remember the exact go version that this was fixed in.",
+      "parentUuid": "3be7f83b_1e901997",
+      "revId": "eed7f352c8e64b28e5cdf6b034327a26b27123e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
