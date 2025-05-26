@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d38cf0f_95d30abf",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/test_navigation_drawer.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-26T06:22:14Z",
+      "side": 1,
+      "message": "They are verdicts, but are named variants in the existing APIs (unfortunately).  I will leave moving to universal verdict terminology until we can migrate to the newer API once it is available.",
+      "parentUuid": "2f453530_4e19508b",
+      "revId": "72e53fea8cfa4b2ca7e10258793883805a1468a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ee6cf73_fbc9b77e",
@@ -86,6 +104,24 @@
           ]
         }
       ],
+      "revId": "72e53fea8cfa4b2ca7e10258793883805a1468a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "063cb2c6_20d38120",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/types.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-26T06:22:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2ee6cf73_fbc9b77e",
       "revId": "72e53fea8cfa4b2ca7e10258793883805a1468a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
