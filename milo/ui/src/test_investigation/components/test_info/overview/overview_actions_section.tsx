@@ -13,9 +13,10 @@
 // limitations under the License.
 
 import BugReportIcon from '@mui/icons-material/BugReport';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import SourceIcon from '@mui/icons-material/Source';
-import { Box, Button } from '@mui/material';
-import { useMemo } from 'react';
+import { Box, Button, Menu, MenuItem } from '@mui/material';
+import { useMemo, useRef, useState } from 'react';
 
 import { useInvocation, useTestVariant } from '@/test_investigation/context';
 
@@ -28,6 +29,12 @@ import {
 const compareLink = '#compare-todo';
 
 export function OverviewActionsSection() {
+  const [openRerunMenu, setOpenRerunMenu] = useState(false);
+  const [openComparisonMenu, setOpenComparisonMenu] = useState(false);
+
+  const rerunRef = useRef<HTMLButtonElement>(null);
+  const comparisonRef = useRef<HTMLButtonElement>(null);
+
   const testVariant = useTestVariant();
   const invocation = useInvocation();
   const builder = getVariantValue(testVariant.variant, 'builder');
@@ -48,6 +55,28 @@ export function OverviewActionsSection() {
     [testVariant.testMetadata?.location],
   );
 
+  const closeComparisonMenu = (event: Event | React.SyntheticEvent) => {
+    if (
+      comparisonRef.current &&
+      comparisonRef.current.contains(event.target as HTMLElement)
+    ) {
+      return;
+    }
+
+    setOpenComparisonMenu(false);
+  };
+
+  const closeRerunMenu = (event: Event | React.SyntheticEvent) => {
+    if (
+      rerunRef.current &&
+      rerunRef.current.contains(event.target as HTMLElement)
+    ) {
+      return;
+    }
+
+    setOpenRerunMenu(false);
+  };
+
   return (
     <Box
       sx={{
@@ -59,16 +88,59 @@ export function OverviewActionsSection() {
         justifyContent: 'flex-start',
       }}
     >
-      <Button variant="outlined" size="small" href={compareLink}>
-        Add comparison
-      </Button>
       <Button
         variant="outlined"
         size="small"
-        onClick={() => alert('Rerun functionality to be implemented')}
+        href={compareLink}
+        endIcon={<KeyboardArrowDownIcon />}
+        ref={comparisonRef}
+        onClick={() => {
+          setOpenComparisonMenu((prevOpen) => !prevOpen);
+        }}
+      >
+        Add comparison
+      </Button>
+      <Menu
+        anchorEl={comparisonRef.current}
+        open={openComparisonMenu}
+        onClose={closeComparisonMenu}
+      >
+        <MenuItem>Rerun test case with atest in ABTD</MenuItem>
+        <MenuItem>Rerun test case with atest in acloud</MenuItem>
+        <MenuItem>Rerun full module with atest</MenuItem>
+      </Menu>
+      <Button
+        variant="outlined"
+        size="small"
+        endIcon={<KeyboardArrowDownIcon />}
+        ref={rerunRef}
+        onClick={() => {
+          setOpenRerunMenu((prevOpen) => !prevOpen);
+        }}
       >
         Rerun
       </Button>
+      <Menu
+        anchorEl={rerunRef.current}
+        open={openRerunMenu}
+        onClose={closeRerunMenu}
+      >
+        <MenuItem
+          onClick={() => alert('Rerun functionality to be implemented')}
+        >
+          Rerun test case with atest in ABTD
+        </MenuItem>
+        <MenuItem
+          onClick={() => alert('Rerun functionality to be implemented')}
+        >
+          Rerun test case with atest in acloud
+        </MenuItem>
+        <MenuItem
+          onClick={() => alert('Rerun functionality to be implemented')}
+        >
+          Rerun full module with atest
+        </MenuItem>
+      </Menu>
       <Button
         variant="outlined"
         size="small"

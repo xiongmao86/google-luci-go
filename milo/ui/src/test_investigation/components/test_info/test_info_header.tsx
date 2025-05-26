@@ -31,6 +31,7 @@ import {
 import { CLsPopover } from './cls_popver';
 import { NO_CLS_TEXT } from './constants';
 import { useFormattedCLs } from './context';
+import { TestInfoBreadcrumbs } from './test_info_breadcrumbs';
 import { InfoLineItem } from './types';
 const theme = createTheme({
   components: {
@@ -161,6 +162,10 @@ export function TestInfoHeader() {
   return (
     <ThemeProvider theme={theme}>
       <Box sx={{ mb: 2 }}>
+        <TestInfoBreadcrumbs
+          invocation={invocation}
+          testSuiteName="hi"
+        ></TestInfoBreadcrumbs>
         <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap' }}>
           <Typography
             variant="h5"
