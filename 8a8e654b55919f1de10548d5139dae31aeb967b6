@@ -560,6 +560,24 @@
       "parentUuid": "fd34517b_47abc171",
       "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697f750d_4c225a60",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-26T01:36:11Z",
+      "side": 1,
+      "message": "The primaryFailureReason can be calculated in a memo(). but it\u0027s a nit so feel free to do that later.",
+      "parentUuid": "87475064_43de0abe",
+      "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
