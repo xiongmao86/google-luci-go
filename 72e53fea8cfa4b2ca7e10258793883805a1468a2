@@ -16,6 +16,78 @@
       "message": "Screenshots:\nhttps://screenshot.googleplex.com/5vjUqLQAjFVXqjk\nhttps://screenshot.googleplex.com/7w25FXqZ5JLBdSi",
       "revId": "72e53fea8cfa4b2ca7e10258793883805a1468a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f453530_4e19508b",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/test_navigation_drawer.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-26T05:00:19Z",
+      "side": 1,
+      "message": "Are those variants or verdicts?",
+      "revId": "72e53fea8cfa4b2ca7e10258793883805a1468a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee6cf73_fbc9b77e",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/types.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-26T05:00:19Z",
+      "side": 1,
+      "message": "there is a better method to do this that I intended to incorporate in the artifact tree nodes as well, which is to use a discriminating union and property isLeaf to discriminate.\nThe attached example is a good one.\nBut you can do that in a follow up CL",
+      "fixSuggestions": [
+        {
+          "fixId": "b1eea1d1_5c909bf9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/test_investigation/components/test_navigation_drawer/types.ts",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "export type TestNavigationTreeNode \u003d\n  | TestNavigationTreeNodeBranch\n  | TestNavigationTreeNodeLeaf;\n\ninterface TestNavigationTreeNodeBase {\n"
+            },
+            {
+              "path": "milo/ui/src/test_investigation/components/test_navigation_drawer/types.ts",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "milo/ui/src/test_investigation/components/test_navigation_drawer/types.ts",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "}\n\ninterface TestNavigationTreeNodeBranch extends TestNavigationTreeNodeBase {\n  children: TestNavigationTreeNode[];\n  isLeaf: false;\n}\n\ninterface TestNavigationTreeNodeLeaf extends TestNavigationTreeNodeBase {\n  testVariant: TestVariant;\n  isLeaf: true;\n}\n\nexport function isTestNavigationTreeNodeBranch(\n  node: TestNavigationTreeNode,\n): node is TestNavigationTreeNodeBranch {\n  return !node.isLeaf;\n}\n\nexport function isTestNavigationTreeNodeLeaf(\n  node: TestNavigationTreeNode,\n): node is TestNavigationTreeNodeLeaf {\n  return node.isLeaf;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "72e53fea8cfa4b2ca7e10258793883805a1468a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
