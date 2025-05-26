@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d24ed6_09345a96",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display_section.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-26T06:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57032923_2ae1aace",
+      "revId": "f483d74cb517ada57422c55ca5ef08651b96d76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "836f5d67_72c56f1e",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-26T01:36:11Z",
       "side": 1,
       "message": "Our convention is to name those files `*_utils`, so this would be analysis_utils",
+      "revId": "f483d74cb517ada57422c55ca5ef08651b96d76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "134ca05d_e0372d74",
+        "filename": "milo/ui/src/test_investigation/components/test_info/recommendation/analysis_logic.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-26T06:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "836f5d67_72c56f1e",
       "revId": "f483d74cb517ada57422c55ca5ef08651b96d76e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe39e5e4_14c8555a",
+        "filename": "milo/ui/src/test_investigation/components/test_info/recommendation/analysis_logic.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-26T06:36:54Z",
+      "side": 1,
+      "message": "It is checked on line 82 above.",
+      "parentUuid": "694bc1b4_00fcac30",
+      "revId": "f483d74cb517ada57422c55ca5ef08651b96d76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a58f0ed_a9f37a1f",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95cc62c4_59022444",
+        "filename": "milo/ui/src/test_investigation/components/test_info/recommendation/analysis_subsection.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-26T06:36:54Z",
+      "side": 1,
+      "message": "It is not in the index.  I asked you about this in your original CL, so I assumed this was WAI?",
+      "parentUuid": "8a58f0ed_a9f37a1f",
+      "revId": "f483d74cb517ada57422c55ca5ef08651b96d76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c55de65_025d61a9",
@@ -82,6 +154,24 @@
       "writtenOn": "2025-05-26T01:36:11Z",
       "side": 1,
       "message": "nit: unnecessary comment?",
+      "revId": "f483d74cb517ada57422c55ca5ef08651b96d76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe09900_f8c871ea",
+        "filename": "milo/ui/src/test_investigation/pages/test_investigate_page/test_investigate_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-26T06:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c55de65_025d61a9",
       "revId": "f483d74cb517ada57422c55ca5ef08651b96d76e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -578,6 +578,24 @@
       "parentUuid": "87475064_43de0abe",
       "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2c09e20_4092bf2d",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-26T06:36:54Z",
+      "side": 1,
+      "message": "this is only called from inside a useMemo, so it would be redundant?",
+      "parentUuid": "697f750d_4c225a60",
+      "revId": "8a8e654b55919f1de10548d5139dae31aeb967b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
