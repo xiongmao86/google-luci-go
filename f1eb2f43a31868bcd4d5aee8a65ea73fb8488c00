@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6463777c_86cf9f61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-26T04:00:30Z",
+      "side": 1,
+      "message": "There are a lot of deleted files in this CL as they copied from the Testhaus\u0027s virtual tree but is no longer in use.",
+      "revId": "f1eb2f43a31868bcd4d5aee8a65ea73fb8488c00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
