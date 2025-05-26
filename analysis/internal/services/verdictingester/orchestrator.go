@@ -22,12 +22,7 @@ import (
 	"fmt"
 	"time"
 
-	"google.golang.org/genproto/protobuf/field_mask"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
-	"google.golang.org/protobuf/proto"
-	"google.golang.org/protobuf/types/known/fieldmaskpb"
-
+	"cloud.google.com/go/spanner"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -39,6 +34,11 @@ import (
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/span"
 	"go.chromium.org/luci/server/tq"
+	"google.golang.org/genproto/protobuf/field_mask"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/known/fieldmaskpb"
 
 	"go.chromium.org/luci/analysis/internal/analysis"
 	"go.chromium.org/luci/analysis/internal/analysis/clusteredfailures"
@@ -79,6 +79,10 @@ const (
 	// This is an offset relative to the current time. It is designed to
 	// allow for clock drift.
 	ingestionLatest = 24 * time.Hour
+
+	// verdictIngestionCheckpointTTL is the time-to-live for checkpoints
+	// created by the verdict ingestion process.
+	verdictIngestionCheckpointTTL = 30 * 24 * time.Hour
 )
 
 var (
@@ -125,23 +129,6 @@ var (
 		Paths: []string{"builder", "infra.resultdb", "status", "input", "output", "ancestor_ids"},
 	}
 )
-
-// Options configures test result ingestion.
-type Options struct {
-}
-
-type verdictIngester struct {
-	// clustering is used to ingest test failures for clustering.
-	clustering *ingestion.Ingester
-	// verdictExporter is used to export test verdictExporter.
-	verdictExporter *testverdicts.Exporter
-	// testVariantBranchExporter is use to export change point analysis results.
-	testVariantBranchExporter *tvbexporter.Exporter
-	// antsTestResultExporter is used to export android test result in AnTS format.
-	antsTestResultExporter *antstestresultexporter.Exporter
-	// antsInvocationExporter is used to export android invocation in AnTS format.
-	antsInvocationExporter *antsinvocationexporter.Exporter
-}
 
 var verdictIngestion = tq.RegisterTaskClass(tq.TaskClass{
 	ID:        verdictIngestionTaskClass,
@@ -221,19 +208,28 @@ func RegisterTaskHandler(srv *server.Server) error {
 	})
 
 	analysis := analysis.NewClusteringHandler(cf)
-	ri := &verdictIngester{
-		clustering:                ingestion.New(chunkStore, analysis),
-		verdictExporter:           testverdicts.NewExporter(verdictClient),
-		testVariantBranchExporter: tvbexporter.NewExporter(tvbBQClient),
-		antsTestResultExporter:    antstestresultexporter.NewExporter(antsTestResultsBQClient),
-		antsInvocationExporter:    antsinvocationexporter.NewExporter(antsInvocationBQClient),
+	o := &orchestrator{
+		sinks: []IngestionSink{
+			// Record the test verdicts for test history.
+			&TestResultsRecorder{},
+			// Ingest for test variant analysis (change point analysis).
+			// Note that this is different from the ingestForTestVariantAnalysis below
+			// which should eventually be removed.
+			// See go/luci-test-variant-analysis-design for details.
+			&ChangePointExporter{exporter: tvbexporter.NewExporter(tvbBQClient)},
+			// Ingest the test verdicts for clustering. This should occur
+			// after test variant analysis ingestion as it queries the results of the
+			// above analysis.
+			&ClusteringExporter{clustering: ingestion.New(chunkStore, analysis)},
+			&VerdictExporter{exporter: testverdicts.NewExporter(verdictClient)},
+			&AnTSTestResultExporter{exporter: antstestresultexporter.NewExporter(antsTestResultsBQClient)},
+			&AnTSTInvocationExporter{exporter: antsinvocationexporter.NewExporter(antsInvocationBQClient)}},
 	}
 	verdictHandler := func(ctx context.Context, payload proto.Message) error {
 		task := payload.(*taskspb.IngestTestVerdicts)
-		return ri.ingestTestVerdicts(ctx, task)
+		return o.run(ctx, task)
 	}
 	verdictIngestion.AttachHandler(verdictHandler)
-
 	return nil
 }
 
@@ -245,7 +241,37 @@ func Schedule(ctx context.Context, task *taskspb.IngestTestVerdicts) {
 	})
 }
 
-func (i *verdictIngester) ingestTestVerdicts(ctx context.Context, payload *taskspb.IngestTestVerdicts) error {
+// Inputs captures all input into a test results analysis or export.
+type Inputs struct {
+	invocation *rdbpb.Invocation
+	// The page number we are ingesting.
+	pageNumber int
+	// The test verdicts to ingest.
+	verdicts    []*rdbpb.TestVariant
+	sourcesByID map[string]*pb.Sources
+
+	payload *taskspb.IngestTestVerdicts
+
+	lastPage bool
+}
+
+// IngestionSink is the interface implemented by consumers of test results
+// in the ingestion pipeline.
+type IngestionSink interface {
+	// A short identifier for the sink, for use in errors.
+	Name() string
+	// Ingest the test results.
+	Ingest(ctx context.Context, input Inputs) error
+}
+
+// orchestrator orchestrates the ingestion of test results to the
+// specified sinks.
+type orchestrator struct {
+	// The set of ingestion sinks to write to, in order.
+	sinks []IngestionSink
+}
+
+func (o *orchestrator) run(ctx context.Context, payload *taskspb.IngestTestVerdicts) error {
 	if err := validateRequest(ctx, payload); err != nil {
 		project := "(unknown)"
 		if payload.Project != "" {
@@ -309,12 +335,6 @@ func (i *verdictIngester) ingestTestVerdicts(ctx context.Context, payload *tasks
 		taskCounter.Add(ctx, 1, payload.Project, "ignored_not_export_root")
 		return nil
 	}
-
-	ingestion, err := extractIngestionContext(payload, inv)
-	if err != nil {
-		return err
-	}
-
 	// Query test variants from ResultDB.
 	req := &rdbpb.QueryTestVariantsRequest{
 		Invocations: []string{inv.Name},
@@ -344,52 +364,25 @@ func (i *verdictIngester) ingestTestVerdicts(ctx context.Context, payload *tasks
 			return transient.Tag.Apply(err)
 		}
 	}
-
-	// Record the test verdicts for test history.
-	err = recordTestResults(ctx, ingestion, rsp.TestVariants, sources)
-	if err != nil {
-		// If any transaction failed, the task will be retried and the tables will be
-		// eventual-consistent.
-		return errors.Annotate(err, "record test verdicts").Err()
-	}
-
 	nextPageToken := rsp.NextPageToken
 
-	// Ingest for test variant analysis (change point analysis).
-	// Note that this is different from the ingestForTestVariantAnalysis below
-	// which should eventually be removed.
-	// See go/luci-test-variant-analysis-design for details.
-	err = ingestForChangePointAnalysis(ctx, i.testVariantBranchExporter, rsp.TestVariants, sources, payload)
-	if err != nil {
-		return errors.Annotate(err, "change point analysis").Err()
+	input := Inputs{
+		invocation:  inv,
+		pageNumber:  int(payload.TaskIndex),
+		verdicts:    rsp.TestVariants,
+		sourcesByID: sources,
+		payload:     payload,
 	}
 
-	// Ingest the test verdicts for clustering. This should occur
-	// after test variant analysis ingestion as it queries the results of the
-	// above analysis.
-	err = ingestForClustering(ctx, i.clustering, payload, ingestion, rsp.TestVariants, sources)
-	if err != nil {
-		return err
-	}
-
-	err = ingestForVerdictExport(ctx, i.verdictExporter, rsp.TestVariants, sources, inv, payload)
-	if err != nil {
-		return errors.Annotate(err, "export verdicts").Err()
-	}
-
-	err = ingestForAnTSTestResultExport(ctx, i.antsTestResultExporter, rsp.TestVariants, inv, payload)
-	if err != nil {
-		return errors.Annotate(err, "ants test results export").Err()
-	}
-
-	if nextPageToken == "" {
-		// Export AnTS invocation to BigQuery after all test results are exported.
-		// This ordering is required by AnTS F1 users, to make sure test results are completed
-		// when joined with the invocation table.
-		err = ingestForAnTSInvocationExport(ctx, i.antsInvocationExporter, inv, payload)
-		if err != nil {
-			return errors.Annotate(err, "ants invocation export").Err()
+	// Only run ingestion sinks if there is something to ingest.
+	if len(input.verdicts) > 0 {
+		for _, sink := range o.sinks {
+			if err := sink.Ingest(ctx, input); err != nil {
+				return transient.Tag.Apply(errors.Annotate(err, "ingest: %q", sink.Name()).Err())
+			}
 		}
+	}
+	if nextPageToken == "" {
 		// In the last task.
 		taskCounter.Add(ctx, 1, payload.Project, "success")
 	}
@@ -460,7 +453,7 @@ func scheduleNextTask(ctx context.Context, task *taskspb.IngestTestVerdicts, nex
 			return nil
 		}
 		// Insert checkpoint.
-		m := checkpoints.Insert(ctx, key, 30*24*time.Hour)
+		m := checkpoints.Insert(ctx, key, verdictIngestionCheckpointTTL)
 		span.BufferWrite(ctx, m)
 
 		nextTaskIndex := task.TaskIndex + 1
@@ -480,6 +473,28 @@ func scheduleNextTask(ctx context.Context, task *taskspb.IngestTestVerdicts, nex
 		return nil
 	})
 	return err
+}
+
+// TestResultsRecorder is an ingestion stage that exports test results to BigQuery.
+// It implements IngestionSink.
+type ClusteringExporter struct {
+	clustering *ingestion.Ingester
+}
+
+// Name returns a unique name for the ingestion stage.
+func (ClusteringExporter) Name() string {
+	return "record-test-results"
+}
+
+// Ingest exports the provided test results to BigQuery.
+func (e *ClusteringExporter) Ingest(ctx context.Context, input Inputs) (err error) {
+
+	ingestion, err := extractIngestionContext(input.payload, input.invocation)
+	if err != nil {
+		return err
+	}
+
+	return ingestForClustering(ctx, e.clustering, input.payload, ingestion, input.verdicts, input.sourcesByID)
 }
 
 func ingestForClustering(ctx context.Context, clustering *ingestion.Ingester, payload *taskspb.IngestTestVerdicts, ing *IngestionContext, testVariants []*rdbpb.TestVariant, sources map[string]*pb.Sources) (err error) {
@@ -593,6 +608,22 @@ func queryTestVariantAnalysisForClustering(ctx context.Context, tvs []*rdbpb.Tes
 	return result, nil
 }
 
+// TestResultsRecorder is an ingestion stage that exports test results to BigQuery.
+// It implements IngestionSink.
+type ChangePointExporter struct {
+	exporter *tvbexporter.Exporter
+}
+
+// Name returns a unique name for the ingestion stage.
+func (ChangePointExporter) Name() string {
+	return "export-changepoints"
+}
+
+// Ingest exports the provided changepoints to BigQuery.
+func (e *ChangePointExporter) Ingest(ctx context.Context, input Inputs) (err error) {
+	return ingestForChangePointAnalysis(ctx, e.exporter, input.verdicts, input.sourcesByID, input.payload)
+}
+
 func ingestForChangePointAnalysis(ctx context.Context, exporter *tvbexporter.Exporter, testVariants []*rdbpb.TestVariant, sources map[string]*pb.Sources, payload *taskspb.IngestTestVerdicts) (err error) {
 	ctx, s := tracing.Start(ctx, "go.chromium.org/luci/analysis/internal/services/verdictingester.ingestForChangePointAnalysis")
 	defer func() { tracing.End(s, err) }()
@@ -612,6 +643,21 @@ func ingestForChangePointAnalysis(ctx context.Context, exporter *tvbexporter.Exp
 	return nil
 }
 
+// VerdictExporter is an ingestion stage that exports test verdicts to BigQuery
+// It implements IngestionSink.
+type VerdictExporter struct {
+	exporter *testverdicts.Exporter
+}
+
+// Name returns a unique name for the ingestion stage.
+func (VerdictExporter) Name() string {
+	return "export-test-verdicts"
+}
+
+func (e *VerdictExporter) Ingest(ctx context.Context, input Inputs) (err error) {
+	return ingestForVerdictExport(ctx, e.exporter, input.verdicts, input.sourcesByID, input.invocation, input.payload)
+}
+
 func ingestForVerdictExport(ctx context.Context, verdictExporter *testverdicts.Exporter,
 	testVariants []*rdbpb.TestVariant, sources map[string]*pb.Sources, inv *rdbpb.Invocation, payload *taskspb.IngestTestVerdicts) (err error) {
 
@@ -626,6 +672,23 @@ func ingestForVerdictExport(ctx context.Context, verdictExporter *testverdicts.E
 	if !enabled {
 		return nil
 	}
+
+	key := checkpoints.Key{
+		Project:    payload.Project,
+		ResourceID: fmt.Sprintf("%s/%s", payload.Invocation.ResultdbHost, payload.Invocation.InvocationId),
+		ProcessID:  "verdict-ingestion/export-test-verdicts",
+		Uniquifier: fmt.Sprintf("%v", payload.TaskIndex),
+	}
+	exists, err := checkpoints.Exists(span.Single(ctx), key)
+	if err != nil {
+		return transient.Tag.Apply(errors.Annotate(err, "test existance of checkpoint for verdict export").Err())
+	}
+	if exists {
+		// We already performed this export previously. Do not perform it
+		// again to avoid duplicate rows in the destination table.
+		return nil
+	}
+
 	// Export test verdicts.
 	exportOptions := testverdicts.ExportOptions{
 		Payload:     payload,
@@ -636,7 +699,28 @@ func ingestForVerdictExport(ctx context.Context, verdictExporter *testverdicts.E
 	if err != nil {
 		return errors.Annotate(err, "export").Err()
 	}
+
+	// Create the checkpoint.
+	ms := []*spanner.Mutation{checkpoints.Insert(ctx, key, verdictIngestionCheckpointTTL)}
+	if _, err := span.Apply(ctx, ms); err != nil {
+		return transient.Tag.Apply(errors.Annotate(err, "create checkpoint for verdict export").Err())
+	}
 	return nil
+}
+
+// AnTSTestResultExporter is an ingestion stage that exports Android test results to BigQuery.
+// It implements IngestionSink.
+type AnTSTestResultExporter struct {
+	exporter *antstestresultexporter.Exporter
+}
+
+// Name returns a unique name for the ingestion stage.
+func (AnTSTestResultExporter) Name() string {
+	return "export-ants-test-results"
+}
+
+func (e *AnTSTestResultExporter) Ingest(ctx context.Context, input Inputs) (err error) {
+	return ingestForAnTSTestResultExport(ctx, e.exporter, input.verdicts, input.invocation, input.payload)
 }
 
 func ingestForAnTSTestResultExport(ctx context.Context, antsExporter *antstestresultexporter.Exporter,
@@ -650,6 +734,22 @@ func ingestForAnTSTestResultExport(ctx context.Context, antsExporter *antstestre
 		return nil
 	}
 
+	key := checkpoints.Key{
+		Project:    payload.Project,
+		ResourceID: fmt.Sprintf("%s/%s", payload.Invocation.ResultdbHost, payload.Invocation.InvocationId),
+		ProcessID:  "verdict-ingestion/export-ants-test-results",
+		Uniquifier: fmt.Sprintf("%v", payload.TaskIndex),
+	}
+	exists, err := checkpoints.Exists(span.Single(ctx), key)
+	if err != nil {
+		return transient.Tag.Apply(errors.Annotate(err, "test existance of checkpoint for ants test result export").Err())
+	}
+	if exists {
+		// We already performed this export previously. Do not perform it
+		// again to avoid duplicate rows in the destination table.
+		return nil
+	}
+
 	exportOptions := antstestresultexporter.ExportOptions{
 		Invocation: inv,
 	}
@@ -657,7 +757,34 @@ func ingestForAnTSTestResultExport(ctx context.Context, antsExporter *antstestre
 	if err != nil {
 		return errors.Annotate(err, "export test_results").Err()
 	}
+
+	// Create the checkpoint.
+	ms := []*spanner.Mutation{checkpoints.Insert(ctx, key, verdictIngestionCheckpointTTL)}
+	if _, err := span.Apply(ctx, ms); err != nil {
+		return transient.Tag.Apply(errors.Annotate(err, "create checkpoint for ants test result export").Err())
+	}
 	return nil
+}
+
+// AnTSTInvocationExporter is an ingestion stage that exports Android invocations to BigQuery.
+// It implements IngestionSink.
+type AnTSTInvocationExporter struct {
+	exporter *antsinvocationexporter.Exporter
+}
+
+// Name returns a unique name for the ingestion stage.
+func (AnTSTInvocationExporter) Name() string {
+	return "export-ants-invocation"
+}
+
+func (e *AnTSTInvocationExporter) Ingest(ctx context.Context, input Inputs) (err error) {
+	// Export AnTS invocation to BigQuery after all test results are exported.
+	// This ordering is required by AnTS F1 users, to make sure test results are completed
+	// when joined with the invocation table.
+	if !input.lastPage {
+		return nil
+	}
+	return ingestForAnTSInvocationExport(ctx, e.exporter, input.invocation, input.payload)
 }
 
 func ingestForAnTSInvocationExport(ctx context.Context, antsExporter *antsinvocationexporter.Exporter,
@@ -669,7 +796,6 @@ func ingestForAnTSInvocationExport(ctx context.Context, antsExporter *antsinvoca
 	if payload.Project != "android" {
 		return nil
 	}
-
 	err = antsExporter.Export(ctx, inv)
 	if err != nil {
 		return errors.Annotate(err, "export invocation").Err()
