@@ -104,7 +104,9 @@ export const DeviceListPage = () => {
   const { devices = [], nextPageToken = '' } = devicesQuery.data || {};
   const columns = useMemo(
     () =>
-      dimensionsQuery.data
+      dimensionsQuery.data &&
+      dimensionsQuery.data.baseDimensions &&
+      dimensionsQuery.data.labels
         ? _.uniq(
             Object.keys(dimensionsQuery.data.baseDimensions).concat(
               Object.keys(dimensionsQuery.data.labels),
@@ -148,6 +150,8 @@ export const DeviceListPage = () => {
 
     const missingParamsFilters = Object.keys(selectedOptions.filters).filter(
       (filterKey) =>
+        dimensionsQuery.data.labels &&
+        dimensionsQuery.data.baseDimensions &&
         !dimensionsQuery.data.labels[filterKey.replace('labels.', '')] &&
         !dimensionsQuery.data.baseDimensions[filterKey],
     );
@@ -213,7 +217,9 @@ export const DeviceListPage = () => {
         ) : (
           <MultiSelectFilter
             filterOptions={
-              dimensionsQuery.data
+              dimensionsQuery.data &&
+              dimensionsQuery.data.baseDimensions &&
+              dimensionsQuery.data.labels
                 ? dimensionsToFilterOptions(dimensionsQuery.data)
                 : filterOptionsPlaceholder(selectedOptions.filters)
             }
