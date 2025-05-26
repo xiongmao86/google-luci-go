@@ -16,6 +16,40 @@
       "message": "There are a lot of deleted files in this CL as they copied from the Testhaus\u0027s virtual tree but is no longer in use.",
       "revId": "f1eb2f43a31868bcd4d5aee8a65ea73fb8488c00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc1882b4_014c1c4d",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/artifact_tree_node/custom_expand_icon.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-26T06:19:25Z",
+      "side": 1,
+      "message": "Eventually we should be consistent about our icons...",
+      "revId": "f1eb2f43a31868bcd4d5aee8a65ea73fb8488c00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d14d1634_6a443e06",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/artifacts_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-26T06:19:25Z",
+      "side": 1,
+      "message": "Add TODOs for paging the rest of the results.",
+      "revId": "f1eb2f43a31868bcd4d5aee8a65ea73fb8488c00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
