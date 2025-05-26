@@ -28,8 +28,6 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/proto/mask"
-	"go.chromium.org/luci/server/auth"
-
 	"go.chromium.org/luci/resultdb/internal/exonerations"
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/invocations/graph"
@@ -40,6 +38,7 @@ import (
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/resultdb/rdbperms"
+	"go.chromium.org/luci/server/auth"
 )
 
 const (
@@ -145,6 +144,13 @@ type Query struct {
 	// The level of access the user has to test results and test exoneration data.
 	AccessLevel AccessLevel
 	// The sort order of results.
+	// Note: except for the verdict status that the query is configured to sort by
+	// (e.g. verdict status v2 for SortOrderStatusV2Effective or verdict status v1
+	// for SortOrderLegacyStatus), the verdict statuses returned by the query may
+	// an approximation only (i.e. possibly inaccurate).
+	// This is because the non ordered-by verdict status is approximated based on
+	// the results returned by the query, which is subject to trucation according
+	// to the the `ResultLimit` parameter.
 	OrderBy SortOrder
 
 	decompressBuf []byte         // buffer for decompressing blobs
