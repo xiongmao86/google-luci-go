@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5186458_2f43ebf0",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/multiselect_filter.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-05-27T16:43:23Z",
+      "side": 1,
+      "message": "Does this not break with dates?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 70
+      },
+      "revId": "837d3de23c51d343a59f4619cc63863eceb6f564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4db391c_8bb427d3",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/use_rri_filters.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-05-27T16:43:23Z",
+      "side": 1,
+      "message": "Nit: not needed\n```suggestion\n    (el) \u003d\u003e ({ label: el, value: el }),\n```",
+      "range": {
+        "startLine": 262,
+        "startChar": 39,
+        "endLine": 262,
+        "endChar": 53
+      },
+      "revId": "837d3de23c51d343a59f4619cc63863eceb6f564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5719619_06c45926",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/use_rri_filters.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-05-27T16:43:23Z",
+      "side": 1,
+      "message": "We are giving up a lot of type safety with all these `as`. We are also ignoring all the undefined cases that are allowed in the type as well as other possible strings that could be passed to `fulfillment_status`.\n\nI imagine that it all works fine now but it might be easy to break with future changes. \n\nChanging the type to \n```typescript\nas const satisfies {\n    [Key in RriFilterKey]: (\n      filterValue: RriFilters[Key],\n    ) \u003d\u003e string;\n  }\n```\ngets us most of the way there.",
+      "range": {
+        "startLine": 349,
+        "startChar": 1,
+        "endLine": 370,
+        "endChar": 4
+      },
+      "revId": "837d3de23c51d343a59f4619cc63863eceb6f564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
