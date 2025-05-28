@@ -55,11 +55,11 @@ type ProxyParams struct {
 func Run(ctx context.Context, params ProxyParams) error {
 	path, err := filepath.Abs(params.UnixSocket)
 	if err != nil {
-		return errors.Annotate(err, "bad socket path").Err()
+		return errors.Fmt("bad socket path: %w", err)
 	}
 	listener, err := net.Listen("unix", path)
 	if err != nil {
-		return errors.Annotate(err, "failed to initialize unix socket").Err()
+		return errors.Fmt("failed to initialize unix socket: %w", err)
 	}
 
 	obfuscator := NewCASURLObfuscator()

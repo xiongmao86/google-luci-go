@@ -39,13 +39,13 @@ type ProxyAddr struct {
 func NewProxyTransport(proxyURL string) (http.RoundTripper, ProxyAddr, error) {
 	parsed, err := url.Parse(proxyURL)
 	if err != nil {
-		return nil, ProxyAddr{}, errors.Annotate(err, "malformed URL").Err()
+		return nil, ProxyAddr{}, errors.Fmt("malformed URL: %w", err)
 	}
 	if parsed.Scheme != "unix" {
-		return nil, ProxyAddr{}, errors.Reason("only unix:// scheme is supported").Err()
+		return nil, ProxyAddr{}, errors.New("only unix:// scheme is supported")
 	}
 	if parsed.Path == "" || parsed.Host != "" {
-		return nil, ProxyAddr{}, errors.Reason("unexpected path format in the URL").Err()
+		return nil, ProxyAddr{}, errors.New("unexpected path format in the URL")
 	}
 
 	proxyAddr := ProxyAddr{
@@ -54,7 +54,7 @@ func NewProxyTransport(proxyURL string) (http.RoundTripper, ProxyAddr, error) {
 	}
 	if !filepath.IsAbs(proxyAddr.Address) {
 		// This should not really be possible.
-		return nil, ProxyAddr{}, errors.Reason("not an absolute path").Err()
+		return nil, ProxyAddr{}, errors.New("not an absolute path")
 	}
 
 	dialer := &net.Dialer{Timeout: 15 * time.Second}
@@ -74,7 +74,7 @@ func NewProxyTransport(proxyURL string) (http.RoundTripper, ProxyAddr, error) {
 			return dialer.DialContext(ctx, proxyAddr.Network, proxyAddr.Address)
 		},
 		DialTLSContext: func(ctx context.Context, network string, addr string) (net.Conn, error) {
-			return nil, errors.Reason("TLS to the CIPD proxy is not supported").Err()
+			return nil, errors.New("TLS to the CIPD proxy is not supported")
 		},
 		// Disable compression as it just wastes CPU on the localhost.
 		DisableCompression: true,
