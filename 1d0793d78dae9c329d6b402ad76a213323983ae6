@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07c4ef38_ae612c59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-28T21:56:29Z",
+      "side": 1,
+      "message": "TIL - this is a good trick... We should probably use this for bbagent too...",
+      "revId": "1d0793d78dae9c329d6b402ad76a213323983ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9148020d_7e09ae73",
+        "filename": "common/system/unixsock/unixsock.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-28T21:56:29Z",
+      "side": 1,
+      "message": "so /tmp/unixXXXXXX/d/\u003cbasename\u003e where `d` is the symlink to the real parent of \u003cbasename\u003e",
+      "revId": "1d0793d78dae9c329d6b402ad76a213323983ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
