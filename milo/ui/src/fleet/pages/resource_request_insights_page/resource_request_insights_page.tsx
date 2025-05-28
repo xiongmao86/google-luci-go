@@ -241,6 +241,11 @@ export const ResourceRequestListPage = () => {
           borderRadius: 4,
         }}
       >
+        <FilterButton
+          filterOptions={filterCategoryDatas}
+          onApply={onApplyFilters}
+          isLoading={query.isLoading}
+        />
         {(
           Object.entries(filters ?? {}) as [
             RriFilterKey,
@@ -265,11 +270,14 @@ export const ResourceRequestListPage = () => {
               />
             ),
         )}
+<<<<<<< HEAD
         <FilterButton
           filterOptions={filterCategoryDatas}
           onApply={onApplyFilters}
           isLoading={query.isPending}
         />
+=======
+>>>>>>> bc07df724b (Fleet Console: Move filter button ahead of chips to prevent moving around when dchips are added.)
       </div>
     );
   };
