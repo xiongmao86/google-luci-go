@@ -84,21 +84,23 @@ func NewSubmitter(ctx context.Context, runID common.RunID, submission *run.Submi
 
 // ErrTransientSubmissionFailure indicates that the submission has failed
 // transiently and the same task should be retried.
-var ErrTransientSubmissionFailure = errors.New("submission failed transiently", transient.Tag)
+var ErrTransientSubmissionFailure = transient.Tag.Apply(
 
-// Submit tries to incrementally submits all CLs within deadline.
-//
-// Notifies RunManager whenever a CL is submitted successfully. Reports the
-// final submission result to RunManager and releases the submit queue at the
-// end.
-//
-// Submission is considered as failure if this Run no longer holds the submit
-// queue or can't submit all CLs within deadline.
-//
-// Returns `ErrTransientSubmissionFailure` or error that happened when reporting
-// final result to Run Manager, or releasing submit queue only. The rest of the
-// errors that happened during the submission will be reported to Run Manager as
-// part of the submission result.
+	// Submit tries to incrementally submits all CLs within deadline.
+	//
+	// Notifies RunManager whenever a CL is submitted successfully. Reports the
+	// final submission result to RunManager and releases the submit queue at the
+	// end.
+	//
+	// Submission is considered as failure if this Run no longer holds the submit
+	// queue or can't submit all CLs within deadline.
+	//
+	// Returns `ErrTransientSubmissionFailure` or error that happened when reporting
+	// final result to Run Manager, or releasing submit queue only. The rest of the
+	// errors that happened during the submission will be reported to Run Manager as
+	// part of the submission result.
+	errors.New("submission failed transiently"))
+
 func (s RunCLsSubmitter) Submit(ctx context.Context) error {
 	switch cur, err := CurrentRun(ctx, s.runID.LUCIProject()); {
 	case err != nil:
@@ -152,7 +154,7 @@ func (s RunCLsSubmitter) endSubmission(ctx context.Context, sc *eventpb.Submissi
 	case innerErr != nil:
 		return innerErr
 	case err != nil:
-		return errors.Annotate(err, "failed to release submit queue and notify RM").Tag(transient.Tag).Err()
+		return transient.Tag.Apply(errors.Fmt("failed to release submit queue and notify RM: %w", err))
 	}
 	return s.rm.Invoke(ctx, s.runID, time.Time{})
 }
