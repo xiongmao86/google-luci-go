@@ -12,8 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import ChevronRightIcon from '@mui/icons-material/ChevronRight';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import UnfoldMoreIcon from '@mui/icons-material/UnfoldMore';
 import {
   ListItem,
   ListItemText,
@@ -67,14 +66,7 @@ export const ExpandableListItem: React.FC<ExpandableListItemProps> = ({
       >
         {children ? (
           <IconButton size="small">
-            {isExpanded ? (
-              <ExpandMoreIcon fontSize="small" />
-            ) : (
-              <ChevronRightIcon
-                fontSize="small"
-                sx={{ transform: 'rotate(0deg)', color: 'text.secondary' }}
-              />
-            )}
+            <UnfoldMoreIcon fontSize="small" />
           </IconButton>
         ) : (
           iconElement && (
