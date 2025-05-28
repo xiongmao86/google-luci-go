@@ -337,6 +337,11 @@ export const ResourceRequestListPage = () => {
           borderRadius: 4,
         }}
       >
+        <FilterButton
+          filterOptions={filterCategoryDatas}
+          onApply={onApplyFilters}
+          isLoading={query.isLoading}
+        />
         {(
           Object.entries(filters ?? {}) as [
             RriFilterKey,
@@ -361,11 +366,6 @@ export const ResourceRequestListPage = () => {
               />
             ),
         )}
-        <FilterButton
-          filterOptions={filterCategoryDatas}
-          onApply={onApplyFilters}
-          isLoading={query.isLoading}
-        />
       </div>
     );
   };
