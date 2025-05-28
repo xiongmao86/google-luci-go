@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4da5f50d_7ee30a16",
+        "filename": "luci_notify/api/config/notify.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2025-05-28T16:39:42Z",
+      "side": 1,
+      "message": "This should have a comment like the other fields",
+      "revId": "4450a6acedc49ca000872492257c8dec4e541c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c59222d2_67c41d5d",
+        "filename": "luci_notify/api/config/notify.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2025-05-28T16:39:42Z",
+      "side": 1,
+      "message": "Do we need an entirely new message or can this be attached in the Notifier message above as another field like `repeated buildbucket.v2.Status on_occurrence \u003d 9;`? It looks like notifier already takes a repeated builder field",
+      "revId": "4450a6acedc49ca000872492257c8dec4e541c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3a5651f_50c43ce6",
+        "filename": "luci_notify/api/config/notify.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2025-05-28T16:39:42Z",
+      "side": 1,
+      "message": "This file needs reformatting and spaces not tabs",
+      "revId": "4450a6acedc49ca000872492257c8dec4e541c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
