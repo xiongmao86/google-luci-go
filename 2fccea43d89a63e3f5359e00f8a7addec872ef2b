@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9424d7c7_82173e60",
+        "filename": "auth_service/api/bqpb/realms.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-05-29T23:06:52Z",
+      "side": 1,
+      "message": "See TODO?",
+      "revId": "2fccea43d89a63e3f5359e00f8a7addec872ef2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be1ff928_9c3badd9",
+        "filename": "auth_service/api/bqpb/realms.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-05-29T23:06:52Z",
+      "side": 1,
+      "message": "the realms?",
+      "revId": "2fccea43d89a63e3f5359e00f8a7addec872ef2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25e229c0_65c38798",
+        "filename": "auth_service/impl/bqexport/realms.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-05-29T23:06:52Z",
+      "side": 1,
+      "message": "Assume this is happening in a future CL?",
+      "revId": "2fccea43d89a63e3f5359e00f8a7addec872ef2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
