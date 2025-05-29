@@ -87,6 +87,24 @@
       "parentUuid": "8dd67690_af3b1979",
       "revId": "879c2fb7bf8287c6740e56f860799414cb3772e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c81a8486_9116cb9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-29T21:45:12Z",
+      "side": 1,
+      "message": "Ah OK...\n\nChanged the approach to make the client get the long address instead.",
+      "parentUuid": "8dd67690_af3b1979",
+      "revId": "879c2fb7bf8287c6740e56f860799414cb3772e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
