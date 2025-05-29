@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7380a006_5a16ea8c",
+        "filename": "cv/internal/gerrit/errors.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-05-29T16:44:30Z",
+      "side": 1,
+      "message": "Gemini please move the comment at L33 to `UnhandledError` function and make ErrOutOfQuotadeclaration one line",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c952c8c8_106ba69c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/gerrit/errors.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "var ErrOutOfQuota \u003d transient.Tag.Apply(errors.New(\"out of Gerrit Quota\"))\n"
+            },
+            {
+              "path": "cv/internal/gerrit/errors.go",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "// UnhandledError is used to process and annotate Gerrit errors.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f889df2355cfb14423e606d6d3e09c5be5fa922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01167a17_10e568ee",
+        "filename": "cv/internal/gerrit/poller/poller.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-05-29T16:44:30Z",
+      "side": 1,
+      "message": "```suggestion\n\nvar errConcurrentStateUpdate \u003d transient.Tag.Apply(errors.New(\"concurrent change to poller state\"))\n\n// poll executes the next poll with the latest known to poller config.\n//\n// For each discovered CL, enqueues a task for CL updater to refresh CL state.\n// Automatically enqueues a new task to perform next poll.\nfunc (p *Poller) poll(ctx context.Context, luciProject string, eta time.Time) error {\n```",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 85
+      },
+      "revId": "9f889df2355cfb14423e606d6d3e09c5be5fa922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
