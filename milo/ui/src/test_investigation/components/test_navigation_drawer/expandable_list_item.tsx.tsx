@@ -12,14 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import ChevronRightIcon from '@mui/icons-material/ChevronRight';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import UnfoldMoreIcon from '@mui/icons-material/UnfoldMore';
 import {
   ListItem,
   ListItemText,
   Collapse,
   Box,
   IconButton,
+  Typography,
+  Chip,
 } from '@mui/material';
 import React from 'react';
 
@@ -46,7 +47,11 @@ export const ExpandableListItem: React.FC<ExpandableListItemProps> = ({
   iconElement,
   showBorder = false,
 }) => {
-  const paddingLeft = level * 3 + 1;
+  const paddingLeft = level * 10 + 1;
+
+  if (secondaryText?.startsWith('0 failed')) {
+    secondaryText = secondaryText.replace('0 failed', 'Passed');
+  }
 
   return (
     <Box
@@ -67,14 +72,7 @@ export const ExpandableListItem: React.FC<ExpandableListItemProps> = ({
       >
         {children ? (
           <IconButton size="small">
-            {isExpanded ? (
-              <ExpandMoreIcon fontSize="small" />
-            ) : (
-              <ChevronRightIcon
-                fontSize="small"
-                sx={{ transform: 'rotate(0deg)', color: 'text.secondary' }}
-              />
-            )}
+            <UnfoldMoreIcon fontSize="small" />
           </IconButton>
         ) : (
           iconElement && (
@@ -84,29 +82,49 @@ export const ExpandableListItem: React.FC<ExpandableListItemProps> = ({
           )
         )}
         <ListItemText
-          primary={label || 'Unknown'}
-          secondary={secondaryText}
+          primary={
+            <Typography
+              variant="subtitle1"
+              color="primary"
+              sx={{
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                fontStyle: label ? 'normal' : 'italic',
+                fontWeight: isSelected ? 'bold' : 'normal',
+                marginLeft: children || iconElement ? '8px' : undefined,
+              }}
+            >
+              {label || 'Unknown'}
+            </Typography>
+          }
+          secondary={
+            secondaryText && (
+              <Chip
+                label={
+                  <>
+                    <Typography variant="caption">
+                      {secondaryText.split('(')[0]}
+                    </Typography>
+                    <Typography
+                      variant="caption"
+                      sx={{ fontStyle: 'italic' }}
+                      color="grey"
+                    >
+                      {'(' + secondaryText.split('(')[1]}
+                    </Typography>
+                  </>
+                }
+                sx={{
+                  ml: children || iconElement ? '8px' : undefined,
+                }}
+                color={secondaryText.startsWith('Passed') ? 'success' : 'error'}
+              ></Chip>
+            )
+          }
           title={label}
           sx={{ m: '2px 0' }}
-          primaryTypographyProps={{
-            sx: {
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              fontStyle: label ? 'normal' : 'italic',
-              fontWeight: isSelected ? 'bold' : 'normal',
-              marginLeft: children || iconElement ? '8px' : undefined,
-            },
-          }}
-          secondaryTypographyProps={{
-            variant: 'caption',
-            sx: {
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              marginLeft: children || iconElement ? '8px' : undefined,
-            },
-          }}
+          disableTypography
         />
       </ListItem>
       {children && (
