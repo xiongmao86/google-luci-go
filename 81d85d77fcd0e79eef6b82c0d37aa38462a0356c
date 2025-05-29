@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff72b9a3_0e5ca6d5",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_content.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-29T05:50:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc25fa0f_1aebc82e",
+      "revId": "81d85d77fcd0e79eef6b82c0d37aa38462a0356c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "204ca120_7137e514",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-05-29T05:43:30Z",
       "side": 1,
       "message": "probably move this to a function or a memo that calculates it to make it easier to read",
+      "revId": "81d85d77fcd0e79eef6b82c0d37aa38462a0356c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b592d269_6fd7ecb2",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_tree_item.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-29T05:50:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "204ca120_7137e514",
       "revId": "81d85d77fcd0e79eef6b82c0d37aa38462a0356c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
