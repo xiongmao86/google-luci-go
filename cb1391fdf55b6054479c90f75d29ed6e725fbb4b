@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4dce904_405b7d67",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-29T08:33:15Z",
+      "side": 1,
+      "message": "This change looks strange. The comment should be kept at where it was?",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aa59a276_5725a4b6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/update_build_task.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn req, transient.Tag.Apply(errors.Fmt(\"failed to read the request body: %w\", err))\n"
+            },
+            {
+              "path": "buildbucket/appengine/tasks/update_build_task.go",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "\t\t// process pubsub message\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cb1391fdf55b6054479c90f75d29ed6e725fbb4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
