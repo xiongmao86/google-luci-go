@@ -33,6 +33,24 @@
       "message": "This looks like the listening side only. The same change will be needed for the client side that \"dials\" the socket.",
       "revId": "879c2fb7bf8287c6740e56f860799414cb3772e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc9acfca_ec13ffe5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-29T21:17:58Z",
+      "side": 1,
+      "message": "I think the client side would get the shortPath automatically.\n\nBecause the client [gets the address from `EnvStreamServerPath`](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/logdog/client/butlerlib/bootstrap/bootstrap.go;l\u003d66;drc\u003d507206de083252eaba2cd868270d0de783e81d7e), and the value of `EnvStreamServerPath` is set with [the streamserver\u0027s address](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/luciexe/host/butler.go;l\u003d61;drc\u003da6dbc653081c7d5ef245c6d7be6192cb3ae66319), which is already the short one.",
+      "parentUuid": "c9f02177_dba90bea",
+      "revId": "879c2fb7bf8287c6740e56f860799414cb3772e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
