@@ -27,7 +27,6 @@ import { ExpandableListItem } from './expandable_list_item.tsx';
 import { TestNavigationTreeNode } from './types';
 
 interface DrawerTreeItemProps {
-  indent: number;
   node: TestNavigationTreeNode;
   expandedNodes: Set<string>;
   toggleNodeExpansion: (nodeId: string) => void;
@@ -37,7 +36,6 @@ interface DrawerTreeItemProps {
 }
 
 export function DrawerTreeItem({
-  indent,
   node,
   expandedNodes,
   toggleNodeExpansion,
@@ -97,7 +95,7 @@ export function DrawerTreeItem({
         currentTestId === node.testVariant?.testId &&
         currentVariantHash === node.testVariant?.variantHash
       }
-      level={node.level + indent}
+      level={node.level}
       iconElement={
         !hasChildren && nodeIconElement ? nodeIconElement : undefined
       }
@@ -107,7 +105,6 @@ export function DrawerTreeItem({
           {node.children!.map((child) => (
             <DrawerTreeItem
               key={child.id}
-              indent={indent}
               node={child}
               expandedNodes={expandedNodes}
               toggleNodeExpansion={toggleNodeExpansion}
