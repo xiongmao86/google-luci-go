@@ -51,6 +51,24 @@
       "parentUuid": "c9f02177_dba90bea",
       "revId": "879c2fb7bf8287c6740e56f860799414cb3772e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd67690_af3b1979",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-29T21:20:25Z",
+      "side": 1,
+      "message": "It will not work then. https://pkg.go.dev/go.chromium.org/luci/common/system/unixsock#Shorten specifically calls out that\n\n\u003e Note the returned path is not safe to share across processes since it may be relying the \u0027/proc/self\u0027 symlink. Share the full \"long\" path and make the subprocess call Shorten(...) itself on it.",
+      "parentUuid": "cc9acfca_ec13ffe5",
+      "revId": "879c2fb7bf8287c6740e56f860799414cb3772e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
