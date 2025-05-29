@@ -16,6 +16,24 @@
       "message": "Please add a disabled state to any controls that don\u0027t do anything yet, and a tooltip or some other text that explains that this is not implemented yet.",
       "revId": "17db3255593d2fac44d01fcc6856b4e3c97fd834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae00b30_9b7baecd",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_content.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-05-29T04:55:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aff8c92b_4d4d2a70",
+      "revId": "17db3255593d2fac44d01fcc6856b4e3c97fd834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
