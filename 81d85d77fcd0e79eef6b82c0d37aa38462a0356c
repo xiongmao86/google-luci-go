@@ -16,6 +16,23 @@
       "message": "build: https://18315-20650df-tainted-heidichan-tree-dot-luci-milo-dev.appspot.com",
       "revId": "81d85d77fcd0e79eef6b82c0d37aa38462a0356c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "561d6743_19c2fa11",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_tree_item.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-05-29T05:39:52Z",
+      "side": 1,
+      "message": "This is misleading, but ok for now.  We will need to take it up with UX.",
+      "revId": "81d85d77fcd0e79eef6b82c0d37aa38462a0356c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
