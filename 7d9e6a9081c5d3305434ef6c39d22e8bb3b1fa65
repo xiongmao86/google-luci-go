@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38311473_6cd9eb79",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-05-29T22:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a371cdff_1683908d",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 4
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6b68324_20c45c06",
