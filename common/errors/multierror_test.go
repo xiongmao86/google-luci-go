@@ -28,7 +28,7 @@ func TestMultiError(t *testing.T) {
 	t.Parallel()
 	t.Run("works", func(t *testing.T) {
 		var me error = MultiError{errors.New("hello"), errors.New("bob")}
-		assert.That(t, me, should.ErrLikeString(`hello (and 1 other error)`))
+		assert.That(t, me, should.ErrLikeString(`hello, bob`))
 	})
 
 	t.Run("compatible with errors.Is and errors.As", func(t *testing.T) {
@@ -57,14 +57,28 @@ func TestUpstreamErrors(t *testing.T) {
 		})
 		t.Run("two", func(t *ftt.Test) {
 			me := MultiError{errors.New("sup"), errors.New("what")}
-			assert.Loosely(t, me.Error(), should.Equal("sup (and 1 other error)"))
+			assert.Loosely(t, me.Error(), should.Equal("sup, what (2 errors total)"))
 		})
 		t.Run("more", func(t *ftt.Test) {
 			me := MultiError{errors.New("sup"), errors.New("what"), errors.New("nerds")}
-			assert.Loosely(t, me.Error(), should.Equal("sup (and 2 other errors)"))
+			assert.Loosely(t, me.Error(), should.Equal("sup, what, nerds (3 errors total)"))
 
 			t.Run("single", func(t *ftt.Test) {
 				assert.Loosely(t, SingleError(error(me)), should.Resemble(errors.New("sup")))
+			})
+		})
+		t.Run("max", func(t *ftt.Test) {
+			me := MultiError{}
+			for i := range 20 {
+				me.MaybeAdd(errors.New(fmt.Sprint(i + 1)))
+			}
+			assert.Loosely(t, me.Error(), should.Equal(
+				"1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 (20 errors total)"))
+
+			t.Run("overflow", func(t *ftt.Test) {
+				me.MaybeAdd(errors.New("overflow"))
+				assert.Loosely(t, me.Error(), should.Equal(
+					"1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 (and 1 other errors) (21 errors total)"))
 			})
 		})
 	})

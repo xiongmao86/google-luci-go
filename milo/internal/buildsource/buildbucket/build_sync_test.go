@@ -541,7 +541,7 @@ func TestDeleteOldBuilds(t *testing.T) {
 			}
 			assert.Loosely(t, DeleteOldBuilds(ctx), should.BeNil)
 			assert.Loosely(t, datastore.Get(ctx, bs), should.ErrLike(
-				"datastore: no such entity (and 233 other errors)"))
+				"datastore: no such entity (and 214 other errors) (234 errors total)"))
 		})
 	})
 }

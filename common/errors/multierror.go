@@ -17,6 +17,11 @@ package errors
 import (
 	"errors"
 	"fmt"
+	"strings"
+)
+
+const (
+	maxErrors = 20
 )
 
 // MultiError is a simple `error` implementation which represents multiple
@@ -68,16 +73,34 @@ func (m *MultiError) MaybeAdd(err error) {
 }
 
 func (m MultiError) Error() string {
-	n, e := m.Summary()
-	switch n {
+	total, e := m.Summary()
+	switch total {
 	case 0:
 		return "(0 errors)"
 	case 1:
 		return e.Error()
-	case 2:
-		return e.Error() + " (and 1 other error)"
 	}
-	return fmt.Sprintf("%s (and %d other errors)", e, n-1)
+	var sb strings.Builder
+	var n int
+	for _, e := range m {
+		if e == nil {
+			continue
+		}
+		if n >= maxErrors {
+			sb.WriteString(fmt.Sprintf(" (and %d other errors)", total-n))
+			break
+		}
+		if n >= 1 {
+			sb.WriteString(", ")
+		}
+		sb.WriteString(e.Error())
+
+		n += 1
+	}
+
+	sb.WriteString(fmt.Sprintf(" (%d errors total)", total))
+
+	return sb.String()
 }
 
 // AsError returns an `error` interface for this MultiError only if it has >0
