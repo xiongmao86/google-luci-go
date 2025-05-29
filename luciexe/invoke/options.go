@@ -298,6 +298,7 @@ func (lo *launchOptions) prepStdio(ctx context.Context) error {
 	default:
 		return errors.Annotate(err, "bootstrapping logdog client").Err()
 	}
+	defer bs.Client.Close(ctx)
 
 	openStream := func(name string) (ret io.WriteCloser, err error) {
 		ret, err = bs.Client.NewStream(

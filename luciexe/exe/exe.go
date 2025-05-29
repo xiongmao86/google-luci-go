@@ -130,6 +130,7 @@ func mkBuildStream(ctx context.Context, build *bbpb.Build, zlibLevel int) (Build
 	if err != nil {
 		panic(errors.Annotate(err, "unable to make Logdog Client").Err())
 	}
+	defer bs.Client.Close(ctx)
 
 	cType := luciexe.BuildProtoContentType
 	if zlibLevel > 0 {

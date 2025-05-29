@@ -91,6 +91,8 @@ type winPipeDialer struct {
 	pipeName string
 }
 
+var _ dialer = (*winPipeDialer)(nil)
+
 func (u *winPipeDialer) conn(forProcess bool, f streamproto.Flags) (conn io.WriteCloser, err error) {
 	if forProcess {
 		if conn, err = dialFilePipe(u.pipeName); err != nil {
@@ -124,6 +126,7 @@ func (u *winPipeDialer) DialDgramStream(f streamproto.Flags) (DatagramStream, er
 	}
 	return &datagramStreamWriter{conn}, nil
 }
+func (u *winPipeDialer) Close() error { return nil }
 
 // newNamedPipeClient creates a new dialer instance bound to a named pipe stream
 // server.

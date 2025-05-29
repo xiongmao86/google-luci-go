@@ -257,6 +257,7 @@ func prepOptsFromLuciexeEnv(ctx context.Context, stdin io.Reader, lastBuild **bb
 	if err != nil {
 		return
 	}
+	defer bs.Client.Close(ctx)
 
 	buildStream, err := bs.Client.NewDatagramStream(
 		ctx, "build.proto",

@@ -54,25 +54,49 @@ func TestUNIXDomainSocketServer(t *testing.T) {
 
 		t.Run(`Will create a temporary name if given an empty path`, func(t *ftt.Test) {
 			s, err := newStreamServer(ctx, "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Address(), should.HavePrefix("unix:"+os.TempDir()))
 		})
 
-		t.Run(`Will refuse to create if longer than maximum length.`, func(t *ftt.Test) {
+		t.Run(`Will refuse to create if file name longer than maximum length`, func(t *ftt.Test) {
 			_, err := newStreamServer(ctx, strings.Repeat("A", maxPOSIXNamedSocketLength+1))
-			assert.Loosely(t, err, should.ErrLike("path exceeds maximum length"))
+			assert.Loosely(t, err, should.ErrLike("failed to prepare listening Unix socket path"))
 		})
 
-		t.Run(`When created and listening.`, func(t *ftt.Test) {
+		t.Run(`Will create a short symlink if path is too long`, func(t *ftt.Test) {
+			tmp := t.TempDir()
+
+			longDir := tmp
+			for i := 0; i < 20; i++ {
+				longDir = filepath.Join(longDir, "0123456789")
+			}
+			assert.NoErr(t, os.MkdirAll(longDir, 0777))
+			assert.That(t, len(longDir), should.BeGreaterThan(maxPOSIXNamedSocketLength))
+
+			f := filepath.Join(longDir, "butler.sock")
+			svr, err := newStreamServer(ctx, f)
+			assert.NoErr(t, err)
+			// To confirm that the svr's address is the long one.
+			assert.That(t, svr.address, should.Equal("unix:"+f))
+			assert.Loosely(t, svr.Listen(), should.BeNil)
+			defer svr.Close()
+
+			client, err := streamclient.New(svr.Address(), "")
+			assert.NoErr(t, err)
+
+			testClientServer(t, svr, client)
+		})
+
+		t.Run(`When created and listening`, func(t *ftt.Test) {
 			tdir := shortTempDir(t)
 			svr, err := newStreamServer(ctx, filepath.Join(tdir, "butler.sock"))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, svr.Listen(), should.BeNil)
 			defer svr.Close()
 
 			client, err := streamclient.New(svr.Address(), "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			testClientServer(t, svr, client)
 		})

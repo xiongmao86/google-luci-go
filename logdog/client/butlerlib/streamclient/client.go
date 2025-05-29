@@ -23,6 +23,7 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/clockflag"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 
 	"go.chromium.org/luci/logdog/api/logpb"
 	"go.chromium.org/luci/logdog/client/butlerlib/streamproto"
@@ -49,6 +50,7 @@ type dialer interface {
 	// a command's stdout/stderr.
 	DialStream(forProcess bool, f streamproto.Flags) (io.WriteCloser, error)
 	DialDgramStream(f streamproto.Flags) (DatagramStream, error)
+	Close() error
 }
 
 // Client is a client to a local LogDog Butler.
@@ -172,4 +174,10 @@ func (c *Client) GetNamespace() types.StreamName {
 		return types.StreamName("")
 	}
 	return c.ns
+}
+
+func (c *Client) Close(ctx context.Context) {
+	if err := c.dial.Close(); err != nil {
+		logging.Warningf(ctx, "Error closing the client: %s", err)
+	}
 }
