@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import SearchIcon from '@mui/icons-material/Search';
 import {
   Box,
   CircularProgress,
@@ -19,6 +21,9 @@ import {
   Typography,
   ToggleButtonGroup,
   ToggleButton,
+  TextField,
+  InputAdornment,
+  Button,
 } from '@mui/material';
 import { JSX, useState } from 'react';
 
@@ -78,42 +83,89 @@ export function DrawerContent({
         flexDirection: 'column',
       }}
     >
-      <Box
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-          padding: 1,
-          borderBottom: 1,
-          borderColor: 'divider',
-        }}
-      >
-        <Typography sx={{ mr: 1, fontSize: '0.875rem' }}>Group by:</Typography>
-        <ToggleButtonGroup
-          value={selectedTab}
-          exclusive
-          size="small"
-          onChange={handleTabChange}
-          aria-label="Grouping options"
+      <Box sx={{ paddingTop: 1 }}>
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            padding: 1,
+          }}
         >
-          <ToggleButton
-            value={0}
-            aria-label="Test hierarchy"
+          <TextField
+            id="outlined-basic"
+            label="Search test results"
+            variant="filled"
             size="small"
-            sx={{ textTransform: 'none', fontSize: '0.875rem' }}
+            style={{ width: '50%' }}
+            sx={{ borderRadius: '100px' }}
+            slotProps={{
+              input: {
+                disableUnderline: true,
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <SearchIcon></SearchIcon>
+                  </InputAdornment>
+                ),
+                style: {
+                  borderRadius: '100px',
+                },
+              },
+            }}
+          />
+          <Button
+            variant="outlined"
+            endIcon={<ArrowDropDownIcon style={{ color: 'grey' }} />}
+            sx={{
+              textTransform: 'none',
+              fontSize: '1rem',
+              minHeight: '45px',
+              color: 'grey',
+              ml: 1.5,
+            }}
           >
-            Test hierarchy
-          </ToggleButton>
-          <ToggleButton
-            value={1}
-            aria-label="Failure reason"
+            Test status
+          </Button>
+        </Box>
+
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            padding: 1.5,
+            borderBottom: 1,
+            borderColor: 'divider',
+          }}
+        >
+          <Typography variant="subtitle1" sx={{ mr: 1 }}>
+            Group by
+          </Typography>
+          <ToggleButtonGroup
+            color="primary"
+            value={selectedTab}
+            exclusive
             size="small"
-            sx={{ textTransform: 'none', fontSize: '0.875rem' }}
+            onChange={handleTabChange}
+            aria-label="Grouping options"
           >
-            Failure reason
-          </ToggleButton>
-        </ToggleButtonGroup>
+            <ToggleButton
+              value={0}
+              aria-label="Test hierarchy"
+              sx={{ textTransform: 'none', fontSize: '1rem' }}
+            >
+              Test hierarchy
+            </ToggleButton>
+            <ToggleButton
+              value={1}
+              aria-label="Failure reason"
+              sx={{ textTransform: 'none', fontSize: '1rem' }}
+            >
+              Failure reason
+            </ToggleButton>
+          </ToggleButtonGroup>
+        </Box>
       </Box>
-      <Box sx={{ flexGrow: 1, overflowY: 'auto' }}>
+
+      <Box sx={{ flexGrow: 1, overflowY: 'auto', padding: 1 }}>
         {isLoadingTestVariants ? (
           <Box
             sx={{
@@ -159,7 +211,6 @@ export function DrawerContent({
                     label={group.label}
                     secondaryText={`${group.failedTests} failed (${group.totalTests} total)`}
                     onClick={() => toggleGroup(group.id)}
-                    showBorder
                   >
                     <List dense component="div" disablePadding>
                       {group.nodes.map((node) => (
