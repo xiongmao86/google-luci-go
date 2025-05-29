@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc25fa0f_1aebc82e",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_content.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-29T05:43:30Z",
+      "side": 1,
+      "message": "since this will be shipped and people will start using it, probably remove the filters until they are fully implemented.",
+      "revId": "81d85d77fcd0e79eef6b82c0d37aa38462a0356c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "204ca120_7137e514",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_tree_item.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-29T05:43:30Z",
+      "side": 1,
+      "message": "probably move this to a function or a memo that calculates it to make it easier to read",
+      "revId": "81d85d77fcd0e79eef6b82c0d37aa38462a0356c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "561d6743_19c2fa11",
