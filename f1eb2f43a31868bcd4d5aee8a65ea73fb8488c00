@@ -50,6 +50,24 @@
       "message": "Add TODOs for paging the rest of the results.",
       "revId": "f1eb2f43a31868bcd4d5aee8a65ea73fb8488c00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52aa276f_e2c3e573",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/artifacts_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-30T06:47:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d14d1634_6a443e06",
+      "revId": "f1eb2f43a31868bcd4d5aee8a65ea73fb8488c00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
