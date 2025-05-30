@@ -35,6 +35,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "121a85ff_0ac30542",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-30T18:39:11Z",
+      "side": 1,
+      "message": "Good call. I\u0027ve updated the format to print the index and use newlines. I\u0027m quite happy with how it looks.",
+      "parentUuid": "7034e05b_3d13e936",
+      "revId": "93b68ba9b1a115390935addbb41ba3d62522e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14fb8636_9996169f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-30T18:39:11Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "33073566_9ca5c21e",
+      "revId": "93b68ba9b1a115390935addbb41ba3d62522e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8cd5d7f_d1048c49",
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b1491fb_9928f5b6",
+        "filename": "common/errors/multierror.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-30T18:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8cd5d7f_d1048c49",
+      "revId": "93b68ba9b1a115390935addbb41ba3d62522e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e12acb01_e35b4b19",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-05-30T00:02:30Z",
       "side": 1,
       "message": "Another thing to bikeshed here is the exact format of the errors.\n\nI think that most of the time the exact number of errors is of no diagnostic value, but unconditionally flattening everything will nonetheless hide it.\n\nI propose:\n\n`blah, blah, blah, blah (n errors total)`\n\nwith `n` being the number\n\nThe exact format is not important.",
+      "revId": "93b68ba9b1a115390935addbb41ba3d62522e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93c2ac07_4df82f10",
+        "filename": "common/errors/multierror.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-30T18:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e12acb01_e35b4b19",
       "revId": "93b68ba9b1a115390935addbb41ba3d62522e2b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
