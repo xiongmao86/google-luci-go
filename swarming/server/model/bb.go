@@ -100,7 +100,7 @@ func (bt *BuildTask) ToProto(result *TaskResultSummary, target string) *bbpb.Tas
 		},
 	}
 
-	SetBBTaskStatus(result.State, result.Failure, bbTask)
+	SetBBTaskStatus(result.State, result.Failure, result.InternalFailure, bbTask)
 	return bbTask
 }
 
@@ -108,7 +108,7 @@ func (bt *BuildTask) ToProto(result *TaskResultSummary, target string) *bbpb.Tas
 // status, updates StatusDetails and SummaryMarkdown accordingly.
 //
 // It Modifies the given *bbpb.Task in place.
-func SetBBTaskStatus(state apipb.TaskState, failure bool, bbTask *bbpb.Task) {
+func SetBBTaskStatus(state apipb.TaskState, failure, internalFailure bool, bbTask *bbpb.Task) {
 	bbTask.Status = bbpb.Status_STATUS_UNSPECIFIED
 	bbTask.SummaryMarkdown = ""
 
@@ -136,8 +136,15 @@ func SetBBTaskStatus(state apipb.TaskState, failure bool, bbTask *bbpb.Task) {
 	case apipb.TaskState_BOT_DIED:
 		bbTask.Status = bbpb.Status_INFRA_FAILURE
 		bbTask.SummaryMarkdown = "Task bot died."
-	case apipb.TaskState_CANCELED, apipb.TaskState_KILLED:
+	case apipb.TaskState_CANCELED:
 		bbTask.Status = bbpb.Status_CANCELED
+	case apipb.TaskState_KILLED:
+		if internalFailure {
+			bbTask.Status = bbpb.Status_INFRA_FAILURE
+			bbTask.SummaryMarkdown = "Task killed with internal failure"
+		} else {
+			bbTask.Status = bbpb.Status_CANCELED
+		}
 	case apipb.TaskState_NO_RESOURCE:
 		bbTask.Status = bbpb.Status_INFRA_FAILURE
 		bbTask.SummaryMarkdown = "Task did not start, no resource"

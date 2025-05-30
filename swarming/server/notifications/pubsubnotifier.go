@@ -214,7 +214,7 @@ func (ps *PubSubNotifier) handleBBNotifyTask(ctx context.Context, t *taskspb.Bui
 			},
 		},
 	}
-	model.SetBBTaskStatus(t.State, resultSummary.Failure, bbTask)
+	model.SetBBTaskStatus(t.State, resultSummary.Failure, resultSummary.InternalFailure, bbTask)
 
 	// send the update msg via PubSub
 	cloudProj, topicID, err := parsePubSubTopicName(buildTask.PubSubTopic)
