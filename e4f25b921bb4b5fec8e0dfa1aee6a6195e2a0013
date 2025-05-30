@@ -1,0 +1,330 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd004771_f6340786",
+        "filename": "analysis/internal/services/verdictingester/ingest_for_ants_invocation_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-30T04:23:30Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\n\nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint run --fix analysis/internal/services/verdictingester` to fix this.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "e4f25b921bb4b5fec8e0dfa1aee6a6195e2a0013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a280a4bd_f68e676d",
+        "filename": "analysis/internal/services/verdictingester/ingest_for_ants_invocation_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-30T04:23:30Z",
+      "side": 1,
+      "message": "optional: maybe inline with test cases above",
+      "range": {
+        "startLine": 82,
+        "startChar": 5,
+        "endLine": 82,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d0b651d2_60e8f42a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_for_ants_invocation_test.go",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tactualRow :\u003d antsInvocationClient.Insertion\n\t\t\texpectedRow :\u003d \u0026bqpblegacy.AntsInvocationRow{\n\t\t\t\tInvocationId: \"build-87654321\",\n\t\t\t\tTiming: \u0026bqpblegacy.AntsInvocationRow_Timing{\n\t\t\t\t\tCreationTimestamp: 0,\n\t\t\t\t\tCompleteTimestamp: 1744070400000,\n\t\t\t\t},\n\t\t\t\tCompletionTime: timestamppb.New(time.Date(2025, 4, 8, 0, 0, 0, 0, time.UTC)),\n\t\t\t}\n\t\t\tassert.Loosely(t, actualRow, should.Match(expectedRow), truth.LineContext())\n"
+            },
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_for_ants_invocation_test.go",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tactualRow :\u003d antsInvocationClient.Insertion\n\t\t\tassert.Loosely(t, actualRow, should.BeNil)\n"
+            },
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_for_ants_invocation_test.go",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e4f25b921bb4b5fec8e0dfa1aee6a6195e2a0013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e17e4b27_efd05eec",
+        "filename": "analysis/internal/services/verdictingester/ingest_for_ants_test_results_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-30T04:23:30Z",
+      "side": 1,
+      "message": "Maybe inline with test cases above (there are two cases up there, and two down here)",
+      "fixSuggestions": [
+        {
+          "fixId": "9ed90634_1e4f48bf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_for_ants_test_results_test.go",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tactualRows :\u003d antsTestResultsClient.Insertions\n\t\t\texpectedRows :\u003d []*bqpblegacy.AntsTestResultRow{\n\t\t\t\t{\n\t\t\t\t\tTestResultId: \"one\",\n\t\t\t\t\tInvocationId: invocationID,\n\t\t\t\t\tTestIdentifier: \u0026bqpblegacy.AntsTestResultRow_TestIdentifier{\n\t\t\t\t\t\tModule:      \"module\",\n\t\t\t\t\t\tTestClass:   \"package.class\",\n\t\t\t\t\t\tClassName:   \"class\",\n\t\t\t\t\t\tPackageName: \"package\",\n\t\t\t\t\t\tMethod:      \"test_consistent_failure\",\n\t\t\t\t\t},\n\t\t\t\t\tTestIdentifierHash: \"439715a66ee549703a54f6ba7fc6883bb29bc6485ea04ddeace09a3675e8c188\",\n\t\t\t\t\tTestStatus:         bqpblegacy.AntsTestResultRow_FAIL,\n\t\t\t\t\tDebugInfo: \u0026bqpblegacy.AntsTestResultRow_DebugInfo{\n\t\t\t\t\t\tErrorMessage: \"abc.def(123): unexpected nil-deference\",\n\t\t\t\t\t},\n\t\t\t\t\tTiming: \u0026bqpblegacy.AntsTestResultRow_Timing{\n\t\t\t\t\t\tCreationTimestamp: 1267401600000, // 2010-03-01 00:00:00 UTC\n\t\t\t\t\t\tCompleteTimestamp: 1267401603000, // Start + 3s\n\t\t\t\t\t\tCreationMonth:     \"2010-03\",     // From StartTime\n\t\t\t\t\t},\n\t\t\t\t\tTestId:         \":module!junit:package:class#test_consistent_failure\",\n\t\t\t\t\tCompletionTime: timestamppb.New(time.Date(2025, 4, 8, 0, 0, 0, 0, time.UTC)),\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\tTestResultId: \"one\",\n\t\t\t\t\tInvocationId: invocationID,\n\t\t\t\t\tTestIdentifier: \u0026bqpblegacy.AntsTestResultRow_TestIdentifier{\n\t\t\t\t\t\tModule:      \"module\",\n\t\t\t\t\t\tTestClass:   \"package.class\",\n\t\t\t\t\t\tClassName:   \"class\",\n\t\t\t\t\t\tPackageName: \"package\",\n\t\t\t\t\t\tMethod:      \"test_expected\",\n\t\t\t\t\t},\n\t\t\t\t\tTestIdentifierHash: \"c9b736b4fa95a9e2726cc1d54407a4b3cfef716b41932bf0b8764aa060d4cc30\",\n\t\t\t\t\tTestStatus:         bqpblegacy.AntsTestResultRow_PASS,\n\t\t\t\t\tTiming: \u0026bqpblegacy.AntsTestResultRow_Timing{\n\t\t\t\t\t\tCreationTimestamp: 1272672000000, // 2010-05-01 00:00:00 UTC\n\t\t\t\t\t\tCompleteTimestamp: 1272672005000, // Start + 5s\n\t\t\t\t\t\tCreationMonth:     \"2010-05\",\n\t\t\t\t\t},\n\t\t\t\t\tTestId:         \":module!junit:package:class#test_expected\",\n\t\t\t\t\tCompletionTime: timestamppb.New(time.Date(2025, 4, 8, 0, 0, 0, 0, time.UTC)),\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\tTestResultId: \"one\",\n\t\t\t\t\tInvocationId: invocationID,\n\t\t\t\t\tTestIdentifier: \u0026bqpblegacy.AntsTestResultRow_TestIdentifier{\n\t\t\t\t\t\tModule:      \"module\",\n\t\t\t\t\t\tTestClass:   \"package.class\",\n\t\t\t\t\t\tClassName:   \"class\",\n\t\t\t\t\t\tPackageName: \"package\",\n\t\t\t\t\t\tMethod:      \"test_filtering_event\",\n\t\t\t\t\t},\n\t\t\t\t\tTestIdentifierHash: \"e0c64cde6e07ab7e6056eab6904ac2dd7572955c2fa46f905df6240077821f1a\",\n\t\t\t\t\tTestStatus:         bqpblegacy.AntsTestResultRow_TEST_SKIPPED,\n\t\t\t\t\tTiming: \u0026bqpblegacy.AntsTestResultRow_Timing{\n\t\t\t\t\t\tCreationTimestamp: 1265068800000, // 2010-02-02 00:00:00 UTC\n\t\t\t\t\t\tCompleteTimestamp: 1265068800000, // Start + 0s\n\t\t\t\t\t\tCreationMonth:     \"2010-02\",\n\t\t\t\t\t},\n\t\t\t\t\tTestId:         \":module!junit:package:class#test_filtering_event\",\n\t\t\t\t\tCompletionTime: timestamppb.New(time.Date(2025, 4, 8, 0, 0, 0, 0, time.UTC)),\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\tTestResultId: \"one\",\n\t\t\t\t\tInvocationId: invocationID,\n\t\t\t\t\tTestIdentifier: \u0026bqpblegacy.AntsTestResultRow_TestIdentifier{\n\t\t\t\t\t\tModule:      \"module\",\n\t\t\t\t\t\tTestClass:   \"package.class\",\n\t\t\t\t\t\tClassName:   \"class\",\n\t\t\t\t\t\tPackageName: \"package\",\n\t\t\t\t\t\tMethod:      \"test_from_luci_bisection\",\n\t\t\t\t\t},\n\t\t\t\t\tTestIdentifierHash: \"7fbf857cd5260ec91627cd5b8558f57ed2079db286f75a94a73e279b777b372a\",\n\t\t\t\t\tTestStatus:         bqpblegacy.AntsTestResultRow_PASS,\n\t\t\t\t\tTiming: \u0026bqpblegacy.AntsTestResultRow_Timing{\n\t\t\t\t\t\tCreationTimestamp: 0,         // StartTime is nil in input\n\t\t\t\t\t\tCompleteTimestamp: 0,         // Start + 0s\n\t\t\t\t\t\tCreationMonth:     \"1970-01\", // Default from zero time\n\t\t\t\t\t},\n\t\t\t\t\tProperties: []*bqpblegacy.StringPair{\n\t\t\t\t\t\t{Name: \"is_luci_bisection\", Value: \"true\"},\n\t\t\t\t\t},\n\t\t\t\t\tTestId:         \":module!junit:package:class#test_from_luci_bisection\",\n\t\t\t\t\tCompletionTime: timestamppb.New(time.Date(2025, 4, 8, 0, 0, 0, 0, time.UTC)),\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\tTestResultId: \"one\",\n\t\t\t\t\tInvocationId: invocationID,\n\t\t\t\t\tTestIdentifier: \u0026bqpblegacy.AntsTestResultRow_TestIdentifier{\n\t\t\t\t\t\tModule:      \"module\",\n\t\t\t\t\t\tTestClass:   \"package.class\",\n\t\t\t\t\t\tClassName:   \"class\",\n\t\t\t\t\t\tPackageName: \"package\",\n\t\t\t\t\t\tMethod:      \"test_has_unexpected\",\n\t\t\t\t\t},\n\t\t\t\t\tTestIdentifierHash: \"02a1ce2dd211366074c1456e549acfe211c957090f2f55071c09c550c0a1e9d0\",\n\t\t\t\t\tTestStatus:         bqpblegacy.AntsTestResultRow_FAIL,\n\t\t\t\t\tTiming: \u0026bqpblegacy.AntsTestResultRow_Timing{\n\t\t\t\t\t\tCreationTimestamp: 1264982410000, // 2010-02-01 00:00:10 UTC\n\t\t\t\t\t\tCompleteTimestamp: 1264982410000, // Start + 0s\n\t\t\t\t\t\tCreationMonth:     \"2010-02\",\n\t\t\t\t\t},\n\t\t\t\t\tTestId:         \":module!junit:package:class#test_has_unexpected\",\n\t\t\t\t\tCompletionTime: timestamppb.New(time.Date(2025, 4, 8, 0, 0, 0, 0, time.UTC)),\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\tTestResultId: \"two\",\n\t\t\t\t\tInvocationId: invocationID,\n\t\t\t\t\tTestIdentifier: \u0026bqpblegacy.AntsTestResultRow_TestIdentifier{\n\t\t\t\t\t\tModule:      \"module\",\n\t\t\t\t\t\tTestClass:   \"package.class\",\n\t\t\t\t\t\tClassName:   \"class\",\n\t\t\t\t\t\tPackageName: \"package\",\n\t\t\t\t\t\tMethod:      \"test_has_unexpected\",\n\t\t\t\t\t},\n\t\t\t\t\tTestIdentifierHash: \"02a1ce2dd211366074c1456e549acfe211c957090f2f55071c09c550c0a1e9d0\",\n\t\t\t\t\tTestStatus:         bqpblegacy.AntsTestResultRow_PASS,\n\t\t\t\t\tTiming: \u0026bqpblegacy.AntsTestResultRow_Timing{\n\t\t\t\t\t\tCreationTimestamp: 1264982420000, // 2010-02-01 00:00:20 UTC\n\t\t\t\t\t\tCompleteTimestamp: 1264982420000, // Start + 0s\n\t\t\t\t\t\tCreationMonth:     \"2010-02\",\n\t\t\t\t\t},\n\t\t\t\t\tTestId:         \":module!junit:package:class#test_has_unexpected\",\n\t\t\t\t\tCompletionTime: timestamppb.New(time.Date(2025, 4, 8, 0, 0, 0, 0, time.UTC)),\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\tTestResultId: \"one\",\n\t\t\t\t\tInvocationId: invocationID,\n\t\t\t\t\tTestIdentifier: \u0026bqpblegacy.AntsTestResultRow_TestIdentifier{\n\t\t\t\t\t\tModule:      \"module\",\n\t\t\t\t\t\tTestClass:   \"package.class\",\n\t\t\t\t\t\tClassName:   \"class\",\n\t\t\t\t\t\tPackageName: \"package\",\n\t\t\t\t\t\tMethod:      \"test_known_flake\",\n\t\t\t\t\t},\n\t\t\t\t\tTestIdentifierHash: \"f244f7948ccfb0ff95f037103d6f1d935145a7a92277e3e0e12a77f4ad344e87\",\n\t\t\t\t\tTestStatus:         bqpblegacy.AntsTestResultRow_FAIL,\n\t\t\t\t\tTiming: \u0026bqpblegacy.AntsTestResultRow_Timing{\n\t\t\t\t\t\tCreationTimestamp: 1264982400000, // 2010-02-01 00:00:00 UTC\n\t\t\t\t\t\tCompleteTimestamp: 1264982402000, // Start + 2s\n\t\t\t\t\t\tCreationMonth:     \"2010-02\",\n\t\t\t\t\t},\n\t\t\t\t\tProperties: []*bqpblegacy.StringPair{\n\t\t\t\t\t\t{Name: \"os\", Value: \"Mac\"},\n\t\t\t\t\t\t{Name: \"monorail_component\", Value: \"Monorail\u003eComponent\"},\n\t\t\t\t\t},\n\t\t\t\t\tTestId:         \":module!junit:package:class#test_known_flake\",\n\t\t\t\t\tCompletionTime: timestamppb.New(time.Date(2025, 4, 8, 0, 0, 0, 0, time.UTC)),\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\tTestResultId: \"one\",\n\t\t\t\t\tInvocationId: invocationID,\n\t\t\t\t\tTestIdentifier: \u0026bqpblegacy.AntsTestResultRow_TestIdentifier{\n\t\t\t\t\t\tModule:      \"module\",\n\t\t\t\t\t\tTestClass:   \"package.class\",\n\t\t\t\t\t\tClassName:   \"class\",\n\t\t\t\t\t\tPackageName: \"package\",\n\t\t\t\t\t\tMethod:      \"test_new_failure\",\n\t\t\t\t\t},\n\t\t\t\t\tTestIdentifierHash: \"e121e340a729e3bc31f66b747e96577028c0c87a4c8c36f950a6e12b5d57bfe3\",\n\t\t\t\t\tTestStatus:         bqpblegacy.AntsTestResultRow_FAIL,\n\t\t\t\t\tTiming: \u0026bqpblegacy.AntsTestResultRow_Timing{\n\t\t\t\t\t\tCreationTimestamp: 1262304000000, // 2010-01-01 00:00:00 UTC\n\t\t\t\t\t\tCompleteTimestamp: 1262304001000, // Start + 1s\n\t\t\t\t\t\tCreationMonth:     \"2010-01\",\n\t\t\t\t\t},\n\t\t\t\t\tProperties: []*bqpblegacy.StringPair{\n\t\t\t\t\t\t{Name: \"random_tag\", Value: \"random_tag_value\"},\n\t\t\t\t\t\t{Name: \"public_buganizer_component\", Value: \"951951951\"},\n\t\t\t\t\t},\n\t\t\t\t\tTestId:         \":module!junit:package:class#test_new_failure\",\n\t\t\t\t\tCompletionTime: timestamppb.New(time.Date(2025, 4, 8, 0, 0, 0, 0, time.UTC)),\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\tTestResultId: \"two\",\n\t\t\t\t\tInvocationId: invocationID,\n\t\t\t\t\tTestIdentifier: \u0026bqpblegacy.AntsTestResultRow_TestIdentifier{\n\t\t\t\t\t\tModule:      \"module\",\n\t\t\t\t\t\tTestClass:   \"package.class\",\n\t\t\t\t\t\tClassName:   \"class\",\n\t\t\t\t\t\tPackageName: \"package\",\n\t\t\t\t\t\tMethod:      \"test_new_flake\",\n\t\t\t\t\t},\n\t\t\t\t\tTestIdentifierHash: \"c6b22f8616e1403c797c923d867e0ab9a970915218a2f04a58f058809aa1a180\",\n\t\t\t\t\tTestStatus:         bqpblegacy.AntsTestResultRow_FAIL,\n\t\t\t\t\tTiming: \u0026bqpblegacy.AntsTestResultRow_Timing{\n\t\t\t\t\t\tCreationTimestamp: 1262304020000, // 2010-01-01 00:00:20 UTC\n\t\t\t\t\t\tCompleteTimestamp: 1262304031000, // Start + 11s\n\t\t\t\t\t\tCreationMonth:     \"2010-01\",\n\t\t\t\t\t},\n\t\t\t\t\tTestId:         \":module!junit:package:class#test_new_flake\",\n\t\t\t\t\tCompletionTime: timestamppb.New(time.Date(2025, 4, 8, 0, 0, 0, 0, time.UTC)),\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\tTestResultId: \"one\",\n\t\t\t\t\tInvocationId: invocationID,\n\t\t\t\t\tTestIdentifier: \u0026bqpblegacy.AntsTestResultRow_TestIdentifier{\n\t\t\t\t\t\tModule:      \"module\",\n\t\t\t\t\t\tTestClass:   \"package.class\",\n\t\t\t\t\t\tClassName:   \"class\",\n\t\t\t\t\t\tPackageName: \"package\",\n\t\t\t\t\t\tMethod:      \"test_new_flake\",\n\t\t\t\t\t},\n\t\t\t\t\tTestIdentifierHash: \"c6b22f8616e1403c797c923d867e0ab9a970915218a2f04a58f058809aa1a180\",\n\t\t\t\t\tTestStatus:         bqpblegacy.AntsTestResultRow_FAIL,\n\t\t\t\t\tTiming: \u0026bqpblegacy.AntsTestResultRow_Timing{\n\t\t\t\t\t\tCreationTimestamp: 1262304010000, // 2010-01-01 00:00:10 UTC\n\t\t\t\t\t\tCompleteTimestamp: 1262304020000, // Start + 10s\n\t\t\t\t\t\tCreationMonth:     \"2010-01\",\n\t\t\t\t\t},\n\t\t\t\t\tTestId:         \":module!junit:package:class#test_new_flake\",\n\t\t\t\t\tCompletionTime: timestamppb.New(time.Date(2025, 4, 8, 0, 0, 0, 0, time.UTC)),\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\tTestResultId: \"three\",\n\t\t\t\t\tInvocationId: invocationID,\n\t\t\t\t\tTestIdentifier: \u0026bqpblegacy.AntsTestResultRow_TestIdentifier{\n\t\t\t\t\t\tModule:      \"module\",\n\t\t\t\t\t\tTestClass\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e4f25b921bb4b5fec8e0dfa1aee6a6195e2a0013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ae3c253_e25472e7",
+        "filename": "analysis/internal/services/verdictingester/ingest_for_clustering_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-30T04:23:30Z",
+      "side": 1,
+      "message": "Probably a bunch of this information is not necessary for the test case below as it only asserts the names of the results export for clustering.",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "57ba100d_e5ac87df",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_for_clustering_test.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_for_clustering_test.go",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_for_clustering_test.go",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_for_clustering_test.go",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tVerdicts:    mockedQueryTestVariantsRsp().TestVariants,\n\t\t\tPayload:     payload,\n\t\t\tSourcesByID: map[string]*pb.Sources{},\n"
+            },
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_for_clustering_test.go",
+              "range": {
+                "startLine": 188,
+                "startChar": 0,
+                "endLine": 189,
+                "endChar": 0
+              },
+              "replacement": "\t\tactualClusteredFailures[f.TestId]++\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e4f25b921bb4b5fec8e0dfa1aee6a6195e2a0013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abc425bd_6df5b7e8",
+        "filename": "analysis/internal/services/verdictingester/ingest_for_test_verdicts_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-30T04:23:30Z",
+      "side": 1,
+      "message": "This is common between a lot of test cases.\nI think we should either extract it somewhere and only list the differences, or cut out a lot of the details we don\u0027t actually end up asserting below.",
+      "revId": "e4f25b921bb4b5fec8e0dfa1aee6a6195e2a0013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "685cad08_aa73f709",
+        "filename": "analysis/internal/services/verdictingester/orchestrator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-30T04:23:30Z",
+      "side": 1,
+      "message": "Aside... I think we\u0027re using this mechanism to try to ensure the AnTS invocation record is only exported once all test results have been exported. But due to the design of this task queue, this is not actually guaranteed.\n\nTo improve ingestion speed, we allow multiple pages to ingest in parallel and there is no guarantee the earlier page will always complete before the later page.",
+      "range": {
+        "startLine": 246,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "273b41ac_6c185a7f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/services/verdictingester/orchestrator.go",
+              "range": {
+                "startLine": 246,
+                "startChar": 0,
+                "endLine": 247,
+                "endChar": 0
+              },
+              "replacement": "\tLastPage    bool // Whether this is the last page of test verdicts from ResultDB.\n"
+            },
+            {
+              "path": "analysis/internal/services/verdictingester/orchestrator.go",
+              "range": {
+                "startLine": 726,
+                "startChar": 0,
+                "endLine": 728,
+                "endChar": 0
+              },
+              "replacement": "\t// This ordering is required by AnTS F1 users, to make sure test results\n\t// are completed when joined with the invocation table.\n\t//\n\t// Note that this approach does not guarantee that the AnTS invocation\n\t// record is only exported once all test results have been exported,\n\t// because the task queue may retry the last page of test verdicts.\n\t// However, it is a good enough approximation for now.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e4f25b921bb4b5fec8e0dfa1aee6a6195e2a0013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45cc9ef6_bd632f39",
+        "filename": "analysis/internal/services/verdictingester/orchestrator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-30T04:23:30Z",
+      "side": 1,
+      "message": "insert: \u0027of test verdicts\u0027?",
+      "range": {
+        "startLine": 246,
+        "startChar": 50,
+        "endLine": 246,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b7b3de51_0d649c92",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/services/verdictingester/orchestrator.go",
+              "range": {
+                "startLine": 246,
+                "startChar": 0,
+                "endLine": 247,
+                "endChar": 0
+              },
+              "replacement": "\tLastPage    bool // Whether this is the last page of test verdicts.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e4f25b921bb4b5fec8e0dfa1aee6a6195e2a0013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "696cb9c3_95ba591d",
+        "filename": "analysis/internal/services/verdictingester/orchestrator_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-30T04:23:30Z",
+      "side": 1,
+      "message": "See earlier comment about the payloads... maybe we can extract some of this stuff and re-use it between tests?",
+      "revId": "e4f25b921bb4b5fec8e0dfa1aee6a6195e2a0013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
