@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfad7794_8384233b",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 43
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-30T00:13:53Z",
+      "side": 1,
+      "message": "please clear `r.HasValidRAPT` to make sure `cache.GetForProject` and `checkProjectReAuth` code paths return the same result",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 9
+      },
+      "revId": "fc7c42179c62ab80942033f200392af7ce58ef4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f063db15_977184cf",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 43
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-30T00:13:53Z",
+      "side": 1,
+      "message": "IMO better to make this check in `(c *ReAuthChecker) Check` and don\u0027t bother caching the result for unsupported hosts at all.\n\nThat way when we add more supported hosts, we\u0027ll just need to update the binary (we won\u0027t need to also wait 1 MONTH for the cache to expire).",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 2
+      },
+      "revId": "fc7c42179c62ab80942033f200392af7ce58ef4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306aa9ff_e04317bf",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 43
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-30T00:13:53Z",
+      "side": 1,
+      "message": "nit: a more idiomatic way to shut up the linter is\n\n```\ndefer func() { _ \u003d f.Close() }()\n```\n\nthis signals to all readers that \"yes, I\u0027m aware there\u0027s an error, I want to ignore it\".",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 35
+      },
+      "revId": "fc7c42179c62ab80942033f200392af7ce58ef4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad34782d_9e6f20dd",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 43
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-30T00:13:53Z",
+      "side": 1,
+      "message": "consider treating this as an empty cache otherwise cache corruption will require manual actions to fix it",
+      "range": {
+        "startLine": 233,
+        "startChar": 14,
+        "endLine": 233,
+        "endChar": 64
+      },
+      "revId": "fc7c42179c62ab80942033f200392af7ce58ef4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2c83abc_410a07aa",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 43
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-30T00:13:53Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure this will work correctly on Windows if the file is used concurrently. It may require a retry loop. Consider writing a stress test.",
+      "range": {
+        "startLine": 267,
+        "startChar": 11,
+        "endLine": 267,
+        "endChar": 20
+      },
+      "revId": "fc7c42179c62ab80942033f200392af7ce58ef4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e963eecb_4de5ff33",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 43
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-30T00:13:53Z",
+      "side": 1,
+      "message": "this will not be picking up changes to the cache made concurrently by other processes\n\nconsider either always reading the cache file (and getting rid of `c.store`), or re-reading it in case the result is absent in existing `c.store`",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 23
+      },
+      "revId": "fc7c42179c62ab80942033f200392af7ce58ef4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

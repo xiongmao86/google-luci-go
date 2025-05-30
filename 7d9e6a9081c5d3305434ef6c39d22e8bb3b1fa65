@@ -449,6 +449,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d25eba85_2f71b50c",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-30T00:13:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "edcf231f_a5ab9786",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 54
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5e5468f_c58744bf",
@@ -923,6 +947,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d29b6b47_5c92386d",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-30T00:13:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "57b56fe0_4f9ec823",
+      "range": {
+        "startLine": 130,
+        "startChar": 45,
+        "endLine": 130,
+        "endChar": 46
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b06df534_67762cde",
@@ -1064,6 +1112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95b25387_d5d21320",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-30T00:13:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2184b45a_00f5c88e",
+      "range": {
+        "startLine": 201,
+        "startChar": 28,
+        "endLine": 201,
+        "endChar": 47
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3244fbd_2ac4c322",
@@ -1148,6 +1220,30 @@
       "side": 1,
       "message": "Earlier one will expire at some point, latest entry takes priority.  I anticipate n will be manageably small though not 100% sure.  Refs support complicates defining a key for entries (for now, I\u0027m keeping the door open to supporting that in the future).",
       "parentUuid": "f230f67c_c05635ce",
+      "range": {
+        "startLine": 248,
+        "startChar": 1,
+        "endLine": 248,
+        "endChar": 34
+      },
+      "revId": "7d9e6a9081c5d3305434ef6c39d22e8bb3b1fa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a85dc3_224cf1ae",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-30T00:13:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6494ba95_c402ed8a",
       "range": {
         "startLine": 248,
         "startChar": 1,
