@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "1184f904594bb515a5a4e6f02d1dc8ffd1f1f49f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a47362f5_ee715b35",
+        "filename": "swarming/server/model/bb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-30T20:13:42Z",
+      "side": 1,
+      "message": "\"killed\" means someone canceled it while it was running\n\nis it what happens here?",
+      "range": {
+        "startLine": 117,
+        "startChar": 33,
+        "endLine": 117,
+        "endChar": 39
+      },
+      "revId": "1184f904594bb515a5a4e6f02d1dc8ffd1f1f49f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
