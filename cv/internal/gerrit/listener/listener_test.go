@@ -19,6 +19,7 @@ import (
 	"crypto/sha256"
 	"errors"
 	"fmt"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -57,8 +58,33 @@ func TestListener(t *testing.T) {
 			m := &config.Meta{ContentHash: fmt.Sprintf("%x", sha.Sum(nil))}
 			return srvcfg.SetTestListenerConfig(ctx, s, m)
 		}
+		waitOrDie := func(c chan struct{}) {
+			select {
+			// real time waiting is necessary here, as this is just to
+			// halt the unit test in case there is a bug. clock.After()
+			// won't work as expected, unless another goroutine calls
+			// clock.Add() to advance the time..
+			case <-time.After(10 * time.Second):
+				panic(errors.New("listener didnt't start in 10s"))
+			case <-c:
+			}
+		}
 
-		t.Run("Run stops if context cancelled", func(t *ftt.Test) {
+		waitForConfigCheck := func(beforeWait func()) bool {
+			var cfgReloaded atomic.Bool
+			done := make(chan struct{})
+			l.afterConfigCheck = func(isReloaded bool) {
+				close(done)
+				cfgReloaded.Store(isReloaded)
+			}
+			if beforeWait != nil {
+				beforeWait()
+			}
+			waitOrDie(done)
+			return cfgReloaded.Load()
+		}
+
+		t.Run("Run", func(t *ftt.Test) {
 			ctx, cancel := context.WithCancel(ctx)
 			defer cancel()
 			lCfg := &listenerpb.Settings{
@@ -67,32 +93,43 @@ func TestListener(t *testing.T) {
 				},
 			}
 			assert.NoErr(t, updateCfg(lCfg))
-
-			// launch and wait until the subscriber is up.
 			endC := make(chan struct{})
-			go func() {
-				l.Run(ctx)
-				close(endC)
-			}()
-			var sber *subscriber
-			for i := 0; i < 100; i++ {
-				sber = l.getSubscriber("a.example.org")
-				if sber != nil && !sber.isStopped() {
-					break
-				}
-				time.Sleep(100 * time.Millisecond)
-			}
-			assert.Loosely(t, sber, should.NotBeNil)
-			assert.Loosely(t, sber.isStopped(), should.BeFalse)
 
-			// cancel the context and wait until it terminates.
-			cancel()
-			select {
-			case <-endC:
-			case <-time.After(10 * time.Second):
-				panic(errors.New("listener didnt't end in 10s"))
-			}
-			// It's all good.
+			// wait until the initial config load.
+			isReloaded := waitForConfigCheck(func() {
+				// fire up the listener goroutine before waiting.
+				go func() {
+					l.Run(ctx)
+					close(endC)
+				}()
+			})
+			assert.That(t, isReloaded, should.BeTrue)
+
+			t.Run("stops if context cancelled", func(t *ftt.Test) {
+				cancel()
+				waitOrDie(endC)
+			})
+
+			t.Run("reloads the config, if new", func(t *ftt.Test) {
+				lCfg := &listenerpb.Settings{
+					GerritSubscriptions: []*listenerpb.Settings_GerritSubscription{
+						{Host: "a.example.org"},
+						{Host: "b.example.org"},
+					},
+				}
+				assert.NoErr(t, updateCfg(lCfg))
+				isReloaded := waitForConfigCheck(func() {
+					ct.Clock.Add(reloadInterval)
+				})
+				assert.That(t, isReloaded, should.BeTrue)
+			})
+
+			t.Run("skips reloading the config if not new", func(t *ftt.Test) {
+				isReloaded := waitForConfigCheck(func() {
+					ct.Clock.Add(reloadInterval)
+				})
+				assert.That(t, isReloaded, should.BeFalse)
+			})
 		})
 
 		t.Run("reload", func(t *ftt.Test) {
