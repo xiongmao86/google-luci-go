@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c5d215_c0962657",
+        "filename": "milo/ui/src/fleet/utils/survey.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-05-30T11:16:25Z",
+      "side": 1,
+      "message": "This likely won\u0027t work since auth.identity is an actual string. I\u0027ll look more into it.",
+      "fixSuggestions": [
+        {
+          "fixId": "a78ee3f3_67017fc0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/utils/survey.ts",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "      authuser: 0, // TODO(b/324948377): Use auth.identity when it\u0027s an index.\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/utils/survey.ts",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "    authuser: 0, // TODO(b/324948377): Use auth.identity when it\u0027s an index.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0c1d771d658cb7bccdf1827de7fc3638848a87e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
