@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33073566_9ca5c21e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-30T00:02:30Z",
+      "side": 1,
+      "message": "In my opinion, this is a weak point of the multierror library, so we shouldn\u0027t bikeshed too much in favor of doing *something*.\n\nI suspect that some tests will break, but no real code will break because of this change.\n\nI do a lot of code janitoring and I have not once seen an instance of someone literally inspecting the string contents of an error to determine what type of error it is or do some other kind of control flow (again, outside of tests).\n\nI am also okay with landing this change in LUCI and dealing with the consequences in infra with a roll, I think the total amount of work there is also quite low.",
+      "revId": "93b68ba9b1a115390935addbb41ba3d62522e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8cd5d7f_d1048c49",
+        "filename": "common/errors/multierror.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-30T00:02:30Z",
+      "side": 1,
+      "message": "My gut says that this could get huge.\n\nHow do you feel about setting a limit of, say, 20 errors (in a constant somewhere) and abbreviating it in the old way if there are more than 20.",
+      "revId": "93b68ba9b1a115390935addbb41ba3d62522e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e12acb01_e35b4b19",
+        "filename": "common/errors/multierror.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-30T00:02:30Z",
+      "side": 1,
+      "message": "Another thing to bikeshed here is the exact format of the errors.\n\nI think that most of the time the exact number of errors is of no diagnostic value, but unconditionally flattening everything will nonetheless hide it.\n\nI propose:\n\n`blah, blah, blah, blah (n errors total)`\n\nwith `n` being the number\n\nThe exact format is not important.",
+      "revId": "93b68ba9b1a115390935addbb41ba3d62522e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
