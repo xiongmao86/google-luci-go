@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6c7d277_19ad15ff",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/artifact_tree_node/custom_expand_icon.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-30T06:47:54Z",
+      "side": 1,
+      "message": "used the mui icon.",
+      "parentUuid": "fc1882b4_014c1c4d",
+      "revId": "f1eb2f43a31868bcd4d5aee8a65ea73fb8488c00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d14d1634_6a443e06",
