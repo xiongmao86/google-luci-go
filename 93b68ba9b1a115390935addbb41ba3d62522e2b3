@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7034e05b_3d13e936",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-30T07:57:01Z",
+      "side": 1,
+      "message": "This will probably require updating many tests. I also share the worry that the output could get enormous, which could cause a process to crash in a different way which masks the real error (e.g. some bug/failure could result in a 10,000 entry MultiError, but then rendering the MultiError causes the service process to crash).\n\nMOST of the time, most uses of MultiError were either:\n  * a handful of (usually similar) errors in a batch\n  * many copies of identical errors\n  \nIf this is a new use of MultiError, I would recommend using errors.Join from stdlib instead (in fact, the luci errors library re-exports this function, too). This will render all non-nil errors each on their own line, and returns nil if all joined errors were nil. I want to audit all uses of MultiError to see if any of them would be better served by errors.Join (I can think of a few). I think anything which is like a \u0027stream\u0027 of errors should use errors.Join instead, and MultiError should be explicitly reserved for \u0027structural\u0027 or \u0027batch\u0027 errors where retention of nil is important. I think I will want to change the implementation of MultiError as well to be a function like Join (maybe errors.Batch([]error)) which would also prevent the error of passing back MultiError(nil) in an `error` interface... which will then fail an `if err !\u003d nil` check. \n\nHowever, if you want to change MultiError anyway, and you want to change it now, I have some suggestions:\n\nI would suggest formatting each error on its own line (like stdlib errors.Join).\n\nI would also suggest showing `nil` in the output, or at least rendering the multierror index for each non-nil error. MultiError is used for APIs which process many things, for example:\n\n    var a A\n    var b B\n    err :\u003d datastore.Get(ctx, \u0026a, \u0026b)\n    fmt.Println(err)\n    // datastore: no such entity\n\nOops... Was that a or b which was missing? One of the following outputs would be unambiguously show that it was `b`:\n\n    // nil\n    // datastore: no such entity\n\nor\n\n    // err[1]: datastore: no such entity",
+      "revId": "93b68ba9b1a115390935addbb41ba3d62522e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8cd5d7f_d1048c49",
