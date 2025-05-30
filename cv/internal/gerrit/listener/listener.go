@@ -52,6 +52,9 @@ type Listener struct {
 	sch       scheduler
 	psClient  *pubsub.Client
 	prjFinder *projectFinder
+
+	// for testing only.
+	afterConfigCheck func(isReloaded bool)
 }
 
 // NewListener constructs a Listener.
@@ -67,20 +70,30 @@ func NewListener(psClient *pubsub.Client, sch scheduler) *Listener {
 // Run continuously evaluates the listener settings and manages workers
 // for each of the subscriptions configured.
 func (l *Listener) Run(ctx context.Context) {
-	var prevHash string
+	var currHash string
+	var isReloaded bool
 
 	for {
 		meta := &config.Meta{}
 		lcfg, err := srvcfg.GetListenerConfig(ctx, meta)
+		isReloaded = false
+
 		switch {
 		case err != nil:
 			logging.Errorf(ctx, "GetListenerConfig: %s", err)
-		case meta.ContentHash != prevHash:
+		case meta.ContentHash != currHash:
 			// new config?
 			logging.Infof(ctx, "Listener.Run: new settings.cfg found: %s", meta.ContentHash)
-			if err := l.reload(ctx, lcfg); err != nil {
+			err := l.reload(ctx, lcfg)
+			if err != nil {
 				logging.Errorf(ctx, "Listener.reload: %s", err.Error())
 			}
+			isReloaded = err == nil
+			currHash = meta.ContentHash
+		}
+
+		if cb := l.afterConfigCheck; cb != nil {
+			cb(isReloaded)
 		}
 
 		select {
