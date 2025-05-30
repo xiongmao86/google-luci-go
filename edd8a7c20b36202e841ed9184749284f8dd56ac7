@@ -16,6 +16,24 @@
       "message": "What we want to change the ordering? Does it make a difference to the ingestion?",
       "revId": "edd8a7c20b36202e841ed9184749284f8dd56ac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9054dcc9_8d85143b",
+        "filename": "analysis/internal/services/verdictingester/ingest_test_verdicts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-30T04:27:06Z",
+      "side": 1,
+      "message": "It ensures the status_v2 is always correct, and as that is our preferred measure of status, it should be...",
+      "parentUuid": "f64f83c1_645a7c39",
+      "revId": "edd8a7c20b36202e841ed9184749284f8dd56ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
