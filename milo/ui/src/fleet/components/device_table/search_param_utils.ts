@@ -16,12 +16,12 @@ import { GridColumnVisibilityModel } from '@mui/x-data-grid';
 
 export function getVisibilityModel(
   allColumns: string[],
-  visibileColums: string[],
+  visibleColumns: string[],
 ): GridColumnVisibilityModel {
   return allColumns.reduce(
     (acc, val) => ({
       ...acc,
-      [val]: visibileColums.includes(val),
+      [val]: visibleColumns.includes(val),
     }),
     {},
   );

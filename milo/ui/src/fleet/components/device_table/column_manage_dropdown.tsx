@@ -18,7 +18,6 @@ import {
   useGridApiContext,
 } from '@mui/x-data-grid';
 
-import { DEFAULT_DEVICE_COLUMNS } from '@/fleet/config/device_config';
 import { OptionValue } from '@/fleet/types/option';
 import { fuzzySort } from '@/fleet/utils/fuzzy_sort';
 
@@ -32,6 +31,7 @@ interface ColumnsButtonProps {
   isLoading?: boolean;
   anchorEl: HTMLElement | null;
   setAnchorEL: (newAnchorEl: HTMLElement | null) => void;
+  defaultColumns: string[];
 }
 
 /**
@@ -41,6 +41,7 @@ export function ColumnsManageDropDown({
   isLoading,
   anchorEl,
   setAnchorEL,
+  defaultColumns,
 }: ColumnsButtonProps) {
   const apiRef = useGridApiContext();
   const columnVisibilityModel = gridColumnVisibilityModelSelector(apiRef);
@@ -85,7 +86,7 @@ export function ColumnsManageDropDown({
         apiRef.current?.setColumnVisibilityModel(
           getVisibilityModel(
             columns.map((c) => c.value),
-            DEFAULT_DEVICE_COLUMNS,
+            defaultColumns,
           ),
         )
       }

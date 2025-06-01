@@ -19,6 +19,8 @@ import {
   GridToolbarDensitySelector,
 } from '@mui/x-data-grid';
 
+import { DEFAULT_DEVICE_COLUMNS } from '@/fleet/config/device_config';
+
 import { RunAutorepair } from '../actions/autorepair/run_autorepair';
 
 import { ColumnsButton } from './columns_button';
@@ -52,7 +54,10 @@ export function FleetToolbar({
       <ExportButton selectedRowIds={selectedRows.map((row) => `${row.id}`)} />
       <Box sx={{ flexGrow: 1 }} />
       <GridToolbarDensitySelector />
-      <ColumnsButton isLoading={isLoadingColumns} />
+      <ColumnsButton
+        isLoading={isLoadingColumns}
+        defaultColumns={DEFAULT_DEVICE_COLUMNS}
+      />
     </GridToolbarContainer>
   );
 }
