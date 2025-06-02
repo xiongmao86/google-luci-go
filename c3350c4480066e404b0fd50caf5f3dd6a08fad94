@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72ce38b8_30176fa4",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-06-02T21:38:43Z",
+      "side": 1,
+      "message": "nit; Thinking more, I think it could also a good option to have this with 1 to make the config visible in the generated config. This would be beneficial if we ever change the default event-listener type from PubSub to something else, as the change would appear in the generated config.\n\ni.e.,\n\n```\nenum GerritListenerType {\n   // DON\u0027T use.  The config validator will reject this.\n   GERRIT_LISTENER_UNPSECIFIED \u003d 0;\n   \n   // We make this as the default in the starlark library.\n   // i.e., no one would have to pass this as a parameter explicitly, unless\n   // they want to use the LEGACY poller. However, this enum will\n   // appear in the generate configs for readability purposes.\n   GERRIT_LISTENER_PUBSUB \u003d 1;\n\n   ...\n}\n```",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 36
+      },
+      "revId": "c3350c4480066e404b0fd50caf5f3dd6a08fad94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
