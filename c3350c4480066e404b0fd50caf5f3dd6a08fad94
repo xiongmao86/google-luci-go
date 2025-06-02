@@ -46,6 +46,30 @@
       },
       "revId": "c3350c4480066e404b0fd50caf5f3dd6a08fad94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af7e514_9494e26f",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-06-02T22:35:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c20589b_d4fa302d",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 36
+      },
+      "revId": "c3350c4480066e404b0fd50caf5f3dd6a08fad94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
