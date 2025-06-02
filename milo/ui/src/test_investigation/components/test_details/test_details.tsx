@@ -17,16 +17,18 @@ import { useState } from 'react';
 
 import { TestTabContent } from './test_tab_content'; // Correct path
 
+const placeholderInvocationDetails = `Invocation Details Placeholder (Realm: TODO)`;
+const placeholderPerformance = 'Performance Content Placeholder - TODO';
+const placeholderChanges = 'Changes Content Placeholder - TODO';
+const placeholderFeatureFlags = 'Feature Flags Content Placeholder - TODO';
+const placeHolderInvocationArtifacts =
+  'Invocation Artifacts Content Placeholder - TODO';
+
 export function TestDetails() {
   const [selectedTab, setSelectedTab] = useState(0);
 
   const handleTabChange = (_event: React.SyntheticEvent, newValue: number) =>
     setSelectedTab(newValue);
-
-  const placeholderInvocationDetails = `Invocation Details Placeholder (Realm: TODO)`;
-  const placeholderPerformance = 'Performance Content Placeholder - TODO';
-  const placeholderChanges = 'Changes Content Placeholder - TODO';
-  const placeholderFeatureFlags = 'Feature Flags Content Placeholder - TODO';
 
   return (
     <>
@@ -36,6 +38,7 @@ export function TestDetails() {
         aria-label="Test Details Sections"
       >
         <Tab label="Test" />
+        <Tab label="Invocation Artifacts" />
         <Tab label="Invocation details" />
         <Tab label="Performance" />
         <Tab label="Changes" />
@@ -45,11 +48,14 @@ export function TestDetails() {
       <Box sx={{ paddingTop: '24px' }}>
         {selectedTab === 0 && <TestTabContent />}
         {selectedTab === 1 && (
+          <Typography>{placeHolderInvocationArtifacts}</Typography>
+        )}
+        {selectedTab === 2 && (
           <Typography>{placeholderInvocationDetails}</Typography>
         )}
-        {selectedTab === 2 && <Typography>{placeholderPerformance}</Typography>}
-        {selectedTab === 3 && <Typography>{placeholderChanges}</Typography>}
-        {selectedTab === 4 && (
+        {selectedTab === 3 && <Typography>{placeholderPerformance}</Typography>}
+        {selectedTab === 4 && <Typography>{placeholderChanges}</Typography>}
+        {selectedTab === 5 && (
           <Typography>{placeholderFeatureFlags}</Typography>
         )}
       </Box>
