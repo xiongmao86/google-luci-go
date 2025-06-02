@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd9e3abf_fe47f2b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-06-02T21:13:46Z",
+      "side": 1,
+      "message": "had an offline chat; resolving",
+      "parentUuid": "6097476f_16287345",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "854f1567cd0fcaf9653593d3b22d22290160d62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f9c8fe5_0e01373d",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0f13d3c_037335ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-06-02T21:13:46Z",
+      "side": 1,
+      "message": "had an offline chat; resolving",
+      "parentUuid": "0ffe7cc3_ab24cf24",
+      "range": {
+        "startLine": 25,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 8
+      },
+      "revId": "854f1567cd0fcaf9653593d3b22d22290160d62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7dace50_634a9527",
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "It ~~should~~could be. I just find enum to be slightly more future proof after seeing the example of ayeaye moving from poller -\u003e git_watcher -\u003e gerrit pub/sub. So I\u0027m not sure if Cloud Pub/Sub would be the eventual state :P",
       "parentUuid": "e7dace50_634a9527",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 62
+      },
+      "revId": "854f1567cd0fcaf9653593d3b22d22290160d62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbaef9bd_cb4fe2c8",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-06-02T21:13:46Z",
+      "side": 1,
+      "message": "had an offline chat; could you rename the POLLER enum something, like GERRIT_LISTENER_LEGACY_POLLER, that CQ config writers would naturally feel that they would need to do something else (or at least question what it is) when they write a CL with the poller enum.",
+      "parentUuid": "4ab6fae1_5efb3c19",
       "range": {
         "startLine": 85,
         "startChar": 0,
