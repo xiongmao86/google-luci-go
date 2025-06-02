@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a97935_49e54e6d",
+        "filename": "milo/ui/src/fleet/components/resource_request_insights/rri_table_toolbar.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-02T09:46:26Z",
+      "side": 1,
+      "message": "this also should be moved to a shared folder",
+      "revId": "210b5b6e6c3edd37f35bf5dbd4a99fa94c356fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "875f89be_dd1e33cb",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-02T09:46:26Z",
+      "side": 1,
+      "message": "I guess these pieces should be moved into a shared folder",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 104
+      },
+      "revId": "210b5b6e6c3edd37f35bf5dbd4a99fa94c356fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
