@@ -36,8 +36,6 @@ export function RecommendationsSection() {
   const invocation = useInvocation();
   const associatedBugs = useAssociatedBugs();
 
-  const recommendationCount = associatedBugs?.length || 0;
-
   const now = useMemo(() => DateTime.now(), []);
   const lastUpdateTime = useMemo(() => {
     if (!invocation?.finalizeTime) {
@@ -66,31 +64,23 @@ export function RecommendationsSection() {
           height: '100%',
         }}
       >
-        <Box
-          sx={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
+        <Box>
           <Typography variant="h6" component="div">
-            Recommendation ({recommendationCount})
+            Suggested next steps
           </Typography>
           <Typography variant="caption" color="text.secondary">
             Last update: {lastUpdateTime}
           </Typography>
         </Box>
-        <Divider sx={{ mb: 0 }} />
         <Box
           sx={{
             display: 'flex',
             flexDirection: { xs: 'column', sm: 'row' },
             gap: { xs: 2, sm: 3 },
-            flexGrow: 1,
           }}
         >
-          <AnalysisSubsection currentTimeForAgoDt={now} />
           <NextStepsSubsection />
+          <AnalysisSubsection currentTimeForAgoDt={now} />
         </Box>
       </Card>
     </Box>

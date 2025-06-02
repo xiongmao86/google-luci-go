@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import { Box, Typography } from '@mui/material';
+import { Box, Card, Typography } from '@mui/material';
 import { DateTime } from 'luxon';
 import React, { useMemo, createElement } from 'react';
 
@@ -52,14 +52,18 @@ function AnalysisItem({ item }: AnalysisItemProps) {
 
   return (
     <Box
-      sx={{ display: 'flex', alignItems: 'flex-start', width: '100%', mb: 1 }}
+      sx={{ display: 'flex', alignItems: 'flex-start', width: '100%', mb: 2 }}
     >
       {iconElement && <Box sx={{ mr: 1, mt: '3px' }}>{iconElement}</Box>}
       <Box sx={{ flexGrow: 1 }}>
         <Typography
-          variant="body2"
+          variant="body1"
           component="div"
-          sx={{ '& > p': { margin: 0 }, whiteSpace: 'pre-line' }}
+          sx={{
+            '& > p': { margin: 0 },
+            whiteSpace: 'pre-line',
+            color: '#616161',
+          }}
         >
           {item.text}
         </Typography>
@@ -91,14 +95,14 @@ export function AnalysisSubsection({
   }, [invocation, testVariant, testVariantBranch, currentTimeForAgoDt]);
 
   return (
-    <Box sx={{ flex: 1 }}>
+    <Card sx={{ flex: 1, bgcolor: '#f5f5f5', p: 2, border: 'none' }}>
       <Typography
-        variant="subtitle1"
+        variant="h6"
         component="div"
+        color="text.secondary"
         gutterBottom
-        sx={{ fontWeight: 'medium' }}
       >
-        Analysis
+        Relevant analysis
       </Typography>
 
       {analysisItems.length > 0 ? (
@@ -110,6 +114,6 @@ export function AnalysisSubsection({
           There are no analysis findings.
         </Typography>
       )}
-    </Box>
+    </Card>
   );
 }
