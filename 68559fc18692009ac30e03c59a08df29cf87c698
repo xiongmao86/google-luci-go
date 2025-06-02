@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70ca5401_8f4acf94",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-06-02T23:57:21Z",
+      "side": 1,
+      "message": "This is to prevent lucicfg automatically write `gerrit_listner_type: pubsub`.  Because otherwise the bot will always generate this line since it\u0027s using the latest lucicfg. But for client, it may not use the latest lucicfg, therefore, causing a mismatch.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 98
+      },
+      "revId": "68559fc18692009ac30e03c59a08df29cf87c698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
