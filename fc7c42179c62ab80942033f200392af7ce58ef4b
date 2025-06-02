@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6337b22d_16c82626",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 43
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-06-02T23:54:53Z",
+      "side": 1,
+      "message": "punt on this pending bikeshedding offline",
+      "parentUuid": "306aa9ff_e04317bf",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 35
+      },
+      "revId": "fc7c42179c62ab80942033f200392af7ce58ef4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad34782d_9e6f20dd",
         "filename": "common/gerrit/reauth.go",
         "patchSetId": 43
