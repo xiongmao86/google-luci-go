@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d3b1e84_d43bef48",
+        "filename": "milo/ui/src/testing_tools/setup_after_env.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-06-02T12:34:07Z",
+      "side": 1,
+      "message": "This is basically the root cause of b/404534941, the `allowedHosts` wasn\u0027t properly set in tests. This would be better in its own CL but I made the changes here as it was affecting the tests here and I realized it later. I can still split it - it\u0027s a few lines change.",
+      "fixSuggestions": [
+        {
+          "fixId": "f78d3627_4bd40266",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/testing_tools/setup_after_env.ts",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "    // TODO(crbug/1498848): This is basically the root cause of b/404534941,\n    // the `allowedHosts` wasn\u0027t properly set in tests. This would be better\n    // in its own CL but I made the changes here as it was affecting the tests\n    // here and\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8e08e565b6e9bfc326d04af61a0efe85dc80e872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
