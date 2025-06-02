@@ -1,0 +1,74 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1469fcfe_e7d2a214",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/device_list_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-06-02T11:55:40Z",
+      "side": 1,
+      "message": "The pending value of the currentTasks query is ignored so that devices are rendered as soon as `ListDevices` completes. The current task column will be populated when its data is ready.",
+      "fixSuggestions": [
+        {
+          "fixId": "9217035c_19b57cf6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/pages/device_list_page/device_list_page.tsx",
+              "range": {
+                "startLine": 261,
+                "startChar": 0,
+                "endLine": 261,
+                "endChar": 0
+              },
+              "replacement": "          // The pending value of the currentTasks query is ignored so that devices are\n          // rendered as soon as `ListDevices` completes. The current task column will\n          // be populated when its data is ready.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9ddbbc2d0411f0f3dd2ceddcbaa49fef2dfbfd2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bfb883e_15dd7959",
+        "filename": "milo/ui/src/fleet/utils/swarming.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-06-02T11:55:40Z",
+      "side": 1,
+      "message": "The URL we\u0027ll generate here will be different from the one in tasks table. The latter uses additional information from task build tags to retrieve the correct build URL (in Milo). In the current implementation, we don\u0027t have access to those tags so this is the best we can do without additional requests. Considering that this is a temporary solution, I guess it may be fine for now. What are your thoughts?",
+      "fixSuggestions": [
+        {
+          "fixId": "1fd60526_7604a199",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/utils/swarming.ts",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": " *\n * Note: This URL will be different from the one in tasks table, as the latter\n * uses additional information from task build tags to retrieve the correct\n * build URL (in Milo).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9ddbbc2d0411f0f3dd2ceddcbaa49fef2dfbfd2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
