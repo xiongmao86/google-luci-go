@@ -204,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef39fa36_77207786",
+        "filename": "analysis/internal/services/verdictingester/ingest_for_ants_test_results_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-02T08:02:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "478bff90_422ac97e",
+      "revId": "e4f25b921bb4b5fec8e0dfa1aee6a6195e2a0013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ae3c253_e25472e7",
@@ -474,6 +492,30 @@
       "side": 1,
       "message": "true, good catch. To guarantee that the AnTS invocation record is only exported once all test results have been exported, I think we will need an extract spanner table to record, the total number of pages each exportRoot invocation has, (this is recorded at the last page). And at the end of each task, check whether (number of ants test result checkpoint \u003d total number of pages). WDYT? \n\nAlternatively, a best effort solution is to export ants test result first (before clustering, changepoint ...) ,  I think this will increase the chance that ants test result export in earlier page completed before the later page.",
       "parentUuid": "685cad08_aa73f709",
+      "range": {
+        "startLine": 246,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 9
+      },
+      "revId": "e4f25b921bb4b5fec8e0dfa1aee6a6195e2a0013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13240eb4_be81b3a5",
+        "filename": "analysis/internal/services/verdictingester/orchestrator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-02T08:02:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ad5fece5_b2987ae9",
       "range": {
         "startLine": 246,
         "startChar": 1,

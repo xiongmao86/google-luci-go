@@ -16,6 +16,24 @@
       "message": "This test case is removed. I think none of the sink uses project level config.",
       "revId": "d8dcb924e3b05d2c4ff346ddbad7e47e20280f64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76585016_3d65891c",
+        "filename": "analysis/internal/services/verdictingester/ingest_test_verdicts_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-02T08:02:02Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "ddb58e91_aedfe966",
+      "revId": "d8dcb924e3b05d2c4ff346ddbad7e47e20280f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
