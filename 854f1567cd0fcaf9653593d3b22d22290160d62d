@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd20b7b3_18515511",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-06-02T18:07:57Z",
+      "side": 1,
+      "message": "not sure if it\u0027d be noticeable. For instance, it could be an increase from 7 sec to 14 secs, but I doubt if anyone files a bug for that.",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "854f1567cd0fcaf9653593d3b22d22290160d62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f9c8fe5_0e01373d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-06-02T18:07:57Z",
+      "side": 1,
+      "message": "can you elaborate more on that? Also, it\u0027s a warning, not an error right? In my opinion, the CQ response time improvement would not be an interest of infra teams who would likely be the ones, setting the CQ configs.\n\nThe CQ response time overall has positive impacts to all in a slightly invisible way, and I think we should actively encourage them to enable it. From my experiences, most people who worked on onboarding a new host are not interested in this kind of UX improvement. I think we\u0027d need to ask them to give us an explicit reason for disabling it. Then, they would spend time to set it up.",
+      "range": {
+        "startLine": 25,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 8
+      },
+      "revId": "854f1567cd0fcaf9653593d3b22d22290160d62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7dace50_634a9527",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-06-02T18:07:57Z",
+      "side": 1,
+      "message": "I wonder if this should be just \"disable_pubsub\".",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 62
+      },
+      "revId": "854f1567cd0fcaf9653593d3b22d22290160d62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
