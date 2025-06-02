@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6097476f_16287345",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-06-02T18:25:51Z",
+      "side": 1,
+      "message": "It should be quite noticeable. Because if pubsub is not setup, LUCI CV will rely on full poll to learn Gerrit CL update, meaning that the maximum latency would be 30min. I would expect the average latency to be O(min) instead of O(sec). I\u0027m sure our customer would complain.",
+      "parentUuid": "fd20b7b3_18515511",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "854f1567cd0fcaf9653593d3b22d22290160d62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f9c8fe5_0e01373d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ffe7cc3_ab24cf24",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-06-02T18:25:51Z",
+      "side": 1,
+      "message": "\u003e can you elaborate more on that? Also, it\u0027s a warning, not an error right? \n\nI think the check would be extracting all Gerrit hosts from the incoming project config. Then, LUCI CV compare them with all Gerrit hosts from existing project config. If there turns out to be a new host, we add a validation warning to ask user to set up the subscription. This can\u0027t be an error because the service itself doesn\u0027t have a good way to know whether the subscription has been setup.\n\n\u003e The CQ response time overall has positive impacts to all in a slightly invisible way, and I think we should actively encourage them to enable it. From my experiences, most people who worked on onboarding a new host are not interested in this kind of UX improvement. I think we\u0027d need to ask them to give us an explicit reason for disabling it. Then, they would spend time to set it up.\n\nSure, I think we can simplify the check to be an allowlist of projects that can use non-pubsub listener type. WDYT?",
+      "parentUuid": "2f9c8fe5_0e01373d",
+      "range": {
+        "startLine": 25,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 8
+      },
+      "revId": "854f1567cd0fcaf9653593d3b22d22290160d62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7dace50_634a9527",
         "filename": "cv/api/config/v2/config.proto",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2025-06-02T18:07:57Z",
       "side": 1,
       "message": "I wonder if this should be just \"disable_pubsub\".",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 62
+      },
+      "revId": "854f1567cd0fcaf9653593d3b22d22290160d62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab6fae1_5efb3c19",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-06-02T18:25:51Z",
+      "side": 1,
+      "message": "It ~~should~~could be. I just find enum to be slightly more future proof after seeing the example of ayeaye moving from poller -\u003e git_watcher -\u003e gerrit pub/sub. So I\u0027m not sure if Cloud Pub/Sub would be the eventual state :P",
+      "parentUuid": "e7dace50_634a9527",
       "range": {
         "startLine": 85,
         "startChar": 0,
