@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "701c6341_74ff4cde",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 43
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-06-02T23:31:30Z",
+      "side": 1,
+      "message": "I\u0027d like that to be done in the cache implementation, as I plan on needing to expose `r.HasValidRAPT` for debugging purposes (e.g., with a `-skip-cache` or something).\n\nI added an explicit note in the interface documentation.",
+      "parentUuid": "cfad7794_8384233b",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 9
+      },
+      "revId": "fc7c42179c62ab80942033f200392af7ce58ef4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f063db15_977184cf",
         "filename": "common/gerrit/reauth.go",
         "patchSetId": 43
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-30T00:13:53Z",
       "side": 1,
       "message": "IMO better to make this check in `(c *ReAuthChecker) Check` and don\u0027t bother caching the result for unsupported hosts at all.\n\nThat way when we add more supported hosts, we\u0027ll just need to update the binary (we won\u0027t need to also wait 1 MONTH for the cache to expire).",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 2
+      },
+      "revId": "fc7c42179c62ab80942033f200392af7ce58ef4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d7e3e40_1fb2d466",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 43
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-06-02T23:31:30Z",
+      "side": 1,
+      "message": "Good catch, done",
+      "parentUuid": "f063db15_977184cf",
       "range": {
         "startLine": 136,
         "startChar": 0,
@@ -93,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34adc667_c0fe8e88",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 43
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-06-02T23:31:30Z",
+      "side": 1,
+      "message": "good idea, done",
+      "parentUuid": "ad34782d_9e6f20dd",
+      "range": {
+        "startLine": 233,
+        "startChar": 14,
+        "endLine": 233,
+        "endChar": 64
+      },
+      "revId": "fc7c42179c62ab80942033f200392af7ce58ef4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2c83abc_410a07aa",
@@ -118,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b333917_daf8fc60",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 43
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-06-02T23:31:30Z",
+      "side": 1,
+      "message": "I believe using `oscompat.OpenSharedDelete` for the readers gets us as close as possible to POSIX semantics.  I\u0027m ambivalent on whether we want to retry rename.  We do ignore and log write failures in `Check()`.  So I\u0027m leaning toward adding it later if Win users complain in practice.\n\n(FWIW I have a mandate to move fast and maybe break users a little :/)",
+      "parentUuid": "e2c83abc_410a07aa",
+      "range": {
+        "startLine": 267,
+        "startChar": 11,
+        "endLine": 267,
+        "endChar": 20
+      },
+      "revId": "fc7c42179c62ab80942033f200392af7ce58ef4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e963eecb_4de5ff33",
         "filename": "common/gerrit/reauth.go",
         "patchSetId": 43
@@ -129,6 +225,30 @@
       "writtenOn": "2025-05-30T00:13:53Z",
       "side": 1,
       "message": "this will not be picking up changes to the cache made concurrently by other processes\n\nconsider either always reading the cache file (and getting rid of `c.store`), or re-reading it in case the result is absent in existing `c.store`",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 23
+      },
+      "revId": "fc7c42179c62ab80942033f200392af7ce58ef4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e5ffc70_ef712a85",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 43
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-06-02T23:31:30Z",
+      "side": 1,
+      "message": "This is getting into territory where it\u0027s unclear what edge cases would be more prevalent/painful in practice... anyway, removed `c.store` since in the common case there will likely be only one operation per process.",
+      "parentUuid": "e963eecb_4de5ff33",
       "range": {
         "startLine": 277,
         "startChar": 0,
