@@ -1,0 +1,168 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7242a644_0bcd1782",
+        "filename": "server/tq/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-02T05:37:45Z",
+      "side": 1,
+      "message": "Why this comment is moved?",
+      "range": {
+        "startLine": 1158,
+        "startChar": 0,
+        "endLine": 1160,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0e093ca0_3a1acd78",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "server/tq/dispatcher.go",
+              "range": {
+                "startLine": 1158,
+                "startChar": 0,
+                "endLine": 1161,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "server/tq/dispatcher.go",
+              "range": {
+                "startLine": 1164,
+                "startChar": 0,
+                "endLine": 1164,
+                "endChar": 0
+              },
+              "replacement": "\t// Note: length of the generated ID here is different from the length of IDs\n\t// we generate when using DeduplicationKey, so there\u0027ll be no collisions\n\t// between two different sorts of named tasks.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7010d895fdfefb4344733e79371ec64d2efdea4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677e29d8_6d311966",
+        "filename": "server/tq/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-02T05:37:45Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "7010d895fdfefb4344733e79371ec64d2efdea4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d0b7b3c_0be8f02b",
+        "filename": "server/tq/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-02T05:37:45Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "7010d895fdfefb4344733e79371ec64d2efdea4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c827b77_c90b45c6",
+        "filename": "server/tq/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-02T05:37:45Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "7010d895fdfefb4344733e79371ec64d2efdea4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c211a47_b16dd95b",
+        "filename": "server/tq/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-02T05:37:45Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "7010d895fdfefb4344733e79371ec64d2efdea4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a84e9d_7736d821",
+        "filename": "server/tq/txn/datastore/lessor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-02T05:37:45Z",
+      "side": 1,
+      "message": "Ditto",
+      "fixSuggestions": [
+        {
+          "fixId": "870af575_95c0200b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "server/tq/txn/datastore/lessor.go",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, nil, transient.Tag.Apply(errors.Fmt(\"failed to fetch leases: %w\", err))\n"
+            },
+            {
+              "path": "server/tq/txn/datastore/lessor.go",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "\t// Partition active leases in the front and expired at the end of the slice.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7010d895fdfefb4344733e79371ec64d2efdea4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
