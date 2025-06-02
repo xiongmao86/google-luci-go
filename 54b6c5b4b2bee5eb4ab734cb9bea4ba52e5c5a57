@@ -16,6 +16,24 @@
       "message": "nit: there are two dot characters before test.tsx in the file name",
       "revId": "54b6c5b4b2bee5eb4ab734cb9bea4ba52e5c5a57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca7368a2_96980ee2",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/artifact_tree_view..test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-02T02:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bc48a3d_595c4b60",
+      "revId": "54b6c5b4b2bee5eb4ab734cb9bea4ba52e5c5a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
