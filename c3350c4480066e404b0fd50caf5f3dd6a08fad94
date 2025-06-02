@@ -22,6 +22,30 @@
       },
       "revId": "c3350c4480066e404b0fd50caf5f3dd6a08fad94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c20589b_d4fa302d",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-06-02T22:34:10Z",
+      "side": 1,
+      "message": "sure. but we will need to accept GERRIT_LISTENER_UNPSECIFIED for sometime until all project config gets regenerated.",
+      "parentUuid": "72ce38b8_30176fa4",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 36
+      },
+      "revId": "c3350c4480066e404b0fd50caf5f3dd6a08fad94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
