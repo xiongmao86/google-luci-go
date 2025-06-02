@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d4397d_27e1aba3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-06-02T10:22:16Z",
+      "side": 1,
+      "message": "As discussed keeping the column as it is.",
+      "parentUuid": "b51fa452_6a7300b0",
+      "revId": "210b5b6e6c3edd37f35bf5dbd4a99fa94c356fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1a97935_49e54e6d",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5173781e_6d3f012e",
+        "filename": "milo/ui/src/fleet/components/resource_request_insights/rri_table_toolbar.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-06-02T10:22:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1a97935_49e54e6d",
+      "revId": "210b5b6e6c3edd37f35bf5dbd4a99fa94c356fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "875f89be_dd1e33cb",
@@ -66,6 +102,30 @@
       "writtenOn": "2025-06-02T09:46:26Z",
       "side": 1,
       "message": "I guess these pieces should be moved into a shared folder",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 104
+      },
+      "revId": "210b5b6e6c3edd37f35bf5dbd4a99fa94c356fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba55b02_a09f97ba",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-06-02T10:22:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "875f89be_dd1e33cb",
       "range": {
         "startLine": 34,
         "startChar": 0,
