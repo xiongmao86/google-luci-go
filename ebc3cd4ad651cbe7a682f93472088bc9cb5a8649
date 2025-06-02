@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d4b4ef_cda9ae0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-02T19:20:07Z",
+      "side": 1,
+      "message": "@mdraz@google.com as an FYI on the changes in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6610938/5/milo/ui/src/testing_tools/setup_after_env.ts",
+      "revId": "ebc3cd4ad651cbe7a682f93472088bc9cb5a8649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5988980d_4c2ed8dd",
+        "filename": "milo/ui/src/fleet/components/device_table/use_current_tasks.test.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-02T19:20:07Z",
+      "side": 1,
+      "message": "Thanks for adding tests!",
+      "revId": "ebc3cd4ad651cbe7a682f93472088bc9cb5a8649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

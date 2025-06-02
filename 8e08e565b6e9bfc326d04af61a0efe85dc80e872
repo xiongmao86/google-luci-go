@@ -34,6 +34,24 @@
       ],
       "revId": "8e08e565b6e9bfc326d04af61a0efe85dc80e872",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5759ab7d_d744123b",
+        "filename": "milo/ui/src/testing_tools/setup_after_env.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-02T19:20:07Z",
+      "side": 1,
+      "message": "In the future, it\u0027d be a good idea to split this into its own CL since this change is separate from the other changes in this CL and needs to be reviewed by LUCI UI team.\n\nBut I\u0027m okay with leaving this combined for this time to keep the process simple for this particular CL.\n\n@mdraz@google.com as an FYI",
+      "parentUuid": "1d3b1e84_d43bef48",
+      "revId": "8e08e565b6e9bfc326d04af61a0efe85dc80e872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -69,6 +69,24 @@
       ],
       "revId": "9ddbbc2d0411f0f3dd2ceddcbaa49fef2dfbfd2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "320b4f9c_80112bef",
+        "filename": "milo/ui/src/fleet/utils/swarming.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-02T19:20:07Z",
+      "side": 1,
+      "message": "Thank you for highlighting this - I think this discrepancy is fine for now, especially since, as you mentioned, this is a temporary solution still.",
+      "parentUuid": "7bfb883e_15dd7959",
+      "revId": "9ddbbc2d0411f0f3dd2ceddcbaa49fef2dfbfd2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
