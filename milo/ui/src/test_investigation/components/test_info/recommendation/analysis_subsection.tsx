@@ -11,9 +11,8 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import { Box, Typography } from '@mui/material';
+import InfoIcon from '@mui/icons-material/Info';
+import { Box, Card, Typography } from '@mui/material';
 import { DateTime } from 'luxon';
 import React, { useMemo, createElement } from 'react';
 
@@ -41,25 +40,27 @@ function AnalysisItem({ item }: AnalysisItemProps) {
       });
     } else {
       iconElement = (
-        <InfoOutlinedIcon
-          sx={{ fontSize: 18, color: style.textColor || 'action' }}
-        />
+        <InfoIcon sx={{ fontSize: 18, color: style.textColor || 'action' }} />
       );
     }
   } else {
-    iconElement = <InfoOutlinedIcon sx={{ fontSize: 18 }} color="action" />;
+    iconElement = <InfoIcon sx={{ fontSize: 18 }} color="action" />;
   }
 
   return (
     <Box
-      sx={{ display: 'flex', alignItems: 'flex-start', width: '100%', mb: 1 }}
+      sx={{ display: 'flex', alignItems: 'flex-start', width: '100%', mb: 2 }}
     >
       {iconElement && <Box sx={{ mr: 1, mt: '3px' }}>{iconElement}</Box>}
       <Box sx={{ flexGrow: 1 }}>
         <Typography
-          variant="body2"
+          variant="body1"
           component="div"
-          sx={{ '& > p': { margin: 0 }, whiteSpace: 'pre-line' }}
+          sx={{
+            '& > p': { margin: 0 },
+            whiteSpace: 'pre-line',
+            color: '#616161',
+          }}
         >
           {item.text}
         </Typography>
@@ -91,14 +92,14 @@ export function AnalysisSubsection({
   }, [invocation, testVariant, testVariantBranch, currentTimeForAgoDt]);
 
   return (
-    <Box sx={{ flex: 1 }}>
+    <Card sx={{ flex: 1, bgcolor: '#f5f5f5', p: 2, border: 'none' }}>
       <Typography
-        variant="subtitle1"
+        variant="h6"
         component="div"
+        color="text.secondary"
         gutterBottom
-        sx={{ fontWeight: 'medium' }}
       >
-        Analysis
+        Relevant analysis
       </Typography>
 
       {analysisItems.length > 0 ? (
@@ -110,6 +111,6 @@ export function AnalysisSubsection({
           There are no analysis findings.
         </Typography>
       )}
-    </Box>
+    </Card>
   );
 }

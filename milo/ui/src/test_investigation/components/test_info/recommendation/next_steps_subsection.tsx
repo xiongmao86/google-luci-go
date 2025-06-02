@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import BugReportIcon from '@mui/icons-material/BugReport';
-import { Box, CircularProgress, Link, Typography } from '@mui/material';
+import { Card, CircularProgress, Link, Typography } from '@mui/material';
 
 import { StyledActionBlock } from '@/common/components/gm3_styled_components';
 
@@ -24,12 +24,20 @@ export function NextStepsSubsection() {
   const isLoadingAssociatedBugs = useIsLoadingAssociatedBugs();
 
   return (
-    <Box sx={{ flex: 1 }}>
+    <Card
+      sx={{
+        flex: 1,
+        bgcolor: '#e3f2fd',
+        p: 2,
+        border: 'none',
+        height: '100px',
+      }}
+    >
       <Typography
-        variant="subtitle1"
+        variant="h6"
         component="div"
+        color="text.secondary"
         gutterBottom
-        sx={{ fontWeight: 'medium' }}
       >
         Next steps
       </Typography>
@@ -60,6 +68,6 @@ export function NextStepsSubsection() {
           No associated bugs found for next steps.
         </Typography>
       )}
-    </Box>
+    </Card>
   );
 }

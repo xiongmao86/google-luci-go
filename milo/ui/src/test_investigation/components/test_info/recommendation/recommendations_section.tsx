@@ -12,14 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { Box, Card, Divider, Typography } from '@mui/material';
+import { Box, Card, Typography } from '@mui/material';
 import { DateTime } from 'luxon';
 import { useMemo } from 'react';
 
 import { displayApproxDuartion } from '@/common/tools/time_utils/time_utils';
 import { useInvocation } from '@/test_investigation/context';
-
-import { useAssociatedBugs } from '../context';
 
 import { AnalysisSubsection } from './analysis_subsection';
 import { NextStepsSubsection } from './next_steps_subsection';
@@ -34,9 +32,6 @@ function isoStringToLuxonDateTime(isoString?: string): DateTime | undefined {
 
 export function RecommendationsSection() {
   const invocation = useInvocation();
-  const associatedBugs = useAssociatedBugs();
-
-  const recommendationCount = associatedBugs?.length || 0;
 
   const now = useMemo(() => DateTime.now(), []);
   const lastUpdateTime = useMemo(() => {
@@ -62,35 +57,26 @@ export function RecommendationsSection() {
           display: 'flex',
           flexDirection: 'column',
           gap: 2,
-          p: 2,
           height: '100%',
         }}
       >
-        <Box
-          sx={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
+        <Box>
           <Typography variant="h6" component="div">
-            Recommendation ({recommendationCount})
+            Suggested next steps
           </Typography>
           <Typography variant="caption" color="text.secondary">
             Last update: {lastUpdateTime}
           </Typography>
         </Box>
-        <Divider sx={{ mb: 0 }} />
         <Box
           sx={{
             display: 'flex',
             flexDirection: { xs: 'column', sm: 'row' },
             gap: { xs: 2, sm: 3 },
-            flexGrow: 1,
           }}
         >
-          <AnalysisSubsection currentTimeForAgoDt={now} />
           <NextStepsSubsection />
+          <AnalysisSubsection currentTimeForAgoDt={now} />
         </Box>
       </Card>
     </Box>
