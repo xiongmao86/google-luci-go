@@ -188,6 +188,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "478bff90_422ac97e",
+        "filename": "analysis/internal/services/verdictingester/ingest_for_ants_test_results_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-02T06:39:57Z",
+      "side": 1,
+      "message": "We have two sets of expectations defined in this method. Which one is used is based on the value of shouldExport.\n\nAbove, we have two test cases \"baseline\" and \"no android project\", which are each exercising one of these two expectations.  I.E. we only take the branch in \"baseline\" and we don\u0027t take it with \"no android project\".\n\nThe suggestion is to move the expectations directly to test case that uses them.",
+      "parentUuid": "6d0e6df7_05ff69d6",
+      "revId": "e4f25b921bb4b5fec8e0dfa1aee6a6195e2a0013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ae3c253_e25472e7",
         "filename": "analysis/internal/services/verdictingester/ingest_for_clustering_test.go",
         "patchSetId": 5
