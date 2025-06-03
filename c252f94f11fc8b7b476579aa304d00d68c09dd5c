@@ -1,0 +1,223 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "653ffaae_f596060e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-03T03:18:20Z",
+      "side": 1,
+      "message": "Looks good, thanks for doing this refactoring!",
+      "revId": "c252f94f11fc8b7b476579aa304d00d68c09dd5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b1a2b03_ce285a77",
+        "filename": "analysis/internal/services/verdictingester/ingest_for_ants_invocation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-03T03:18:20Z",
+      "side": 1,
+      "message": "update to verdictingester.AnTSInvocationExporter.Ingest ?",
+      "range": {
+        "startLine": 41,
+        "startChar": 95,
+        "endLine": 41,
+        "endChar": 124
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "60a75b5d_c4c41a44",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_for_ants_invocation.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "\tctx, s :\u003d tracing.Start(ctx, \"go.chromium.org/luci/analysis/internal/services/verdictingester.AnTSInvocationExporter.Ingest\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c252f94f11fc8b7b476579aa304d00d68c09dd5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f27f12e_2281667c",
+        "filename": "analysis/internal/services/verdictingester/ingest_for_ants_test_results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-03T03:18:20Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 41,
+        "startChar": 80,
+        "endLine": 41,
+        "endChar": 126
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "009be8e8_f454a5ee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_for_ants_test_results.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "\tctx, s :\u003d tracing.Start(ctx, \"go.chromium.org/luci/analysis/internal/services/verdictingester.AnTSTestResultExporter.Ingest\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c252f94f11fc8b7b476579aa304d00d68c09dd5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9115e8d2_bafcbf54",
+        "filename": "analysis/internal/services/verdictingester/ingest_for_changepoint_analysis.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-03T03:18:20Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 44,
+        "startChar": 78,
+        "endLine": 44,
+        "endChar": 125
+      },
+      "revId": "c252f94f11fc8b7b476579aa304d00d68c09dd5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f995c3f9_dac43a3c",
+        "filename": "analysis/internal/services/verdictingester/ingest_for_clustering.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-03T03:18:20Z",
+      "side": 1,
+      "message": "maybe lift up to Ingest method and update to be consistent with the other ingesters?",
+      "range": {
+        "startLine": 60,
+        "startChar": 79,
+        "endLine": 60,
+        "endChar": 116
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "62100a3b_edf5d33d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_for_clustering.go",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "\tctx, s :\u003d tracing.Start(ctx, \"go.chromium.org/luci/analysis/internal/services/verdictingester.ingestForClustering\")\n\tdefer func() { tracing.End(s, err) }()\n\n"
+            },
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_for_clustering.go",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "c252f94f11fc8b7b476579aa304d00d68c09dd5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88834250_04cff4cc",
+        "filename": "analysis/internal/services/verdictingester/ingest_for_clustering.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-03T03:18:20Z",
+      "side": 1,
+      "message": "optional: action this now",
+      "range": {
+        "startLine": 102,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 8
+      },
+      "revId": "c252f94f11fc8b7b476579aa304d00d68c09dd5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7971f237_72971735",
+        "filename": "analysis/internal/services/verdictingester/ingest_for_test_verdicts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-03T03:18:20Z",
+      "side": 1,
+      "message": "update",
+      "range": {
+        "startLine": 42,
+        "startChar": 79,
+        "endLine": 42,
+        "endChar": 119
+      },
+      "revId": "c252f94f11fc8b7b476579aa304d00d68c09dd5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
