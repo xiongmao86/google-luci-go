@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00e9d815_44546b45",
+        "filename": "luci_notify/api/config/notify.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-06-03T15:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4da5f50d_7ee30a16",
+      "revId": "4450a6acedc49ca000872492257c8dec4e541c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c59222d2_67c41d5d",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5073d54_54499c62",
+        "filename": "luci_notify/api/config/notify.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-06-03T15:21:21Z",
+      "side": 1,
+      "message": "I think it should stay as a new message just because it gets confusing if we start tangling with Notifier. The objective of notifier is to be a set of notification configurations that listens to a bunch of builders. And for our case it\u0027s notification settings with builders that we own.\n\nThere could be a world where we reuse this and append if statements to transition to what we need but it feels weird given the current definitions.\n\n```\n// Notifier contains a set of notification configurations (which specify\n// triggers to send notifications on) and a set of builders that will be\n// watched for these triggers.\nmessage Notifier {\n// Builders is a list of buildbucket builders this Notifier should watch.\n  repeated Builder builders \u003d 3;\n}\n```\n\nAlso I think the generation code gets a bit weird too because we\u0027d be checking if an `on_condition` exists in this Notifiables object and then do different logic from there. It\u0027d also be easier to add other configurations for BHN in its own message for neatness imo?\n\nLMK if I\u0027m thinking about this incorrectly, though, I tried implementing it half way and it didn\u0027t make sense but I could be wrong.",
+      "parentUuid": "c59222d2_67c41d5d",
+      "revId": "4450a6acedc49ca000872492257c8dec4e541c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3a5651f_50c43ce6",
         "filename": "luci_notify/api/config/notify.proto",
         "patchSetId": 4
@@ -48,6 +84,24 @@
       "writtenOn": "2025-05-28T16:39:42Z",
       "side": 1,
       "message": "This file needs reformatting and spaces not tabs",
+      "revId": "4450a6acedc49ca000872492257c8dec4e541c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b49265a0_12e3ec14",
+        "filename": "luci_notify/api/config/notify.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-06-03T15:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3a5651f_50c43ce6",
       "revId": "4450a6acedc49ca000872492257c8dec4e541c46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
