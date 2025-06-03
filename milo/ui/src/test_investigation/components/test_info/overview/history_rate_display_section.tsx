@@ -13,11 +13,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import { Box, Link, Typography, Tooltip } from '@mui/material';
-import { DateTime } from 'luxon';
-import { memo, useMemo } from 'react';
-
 import {
   SemanticStatusType,
   getStatusStyle,
@@ -32,6 +27,10 @@ import {
   useTestVariant,
 } from '@/test_investigation/context';
 import { constructTestHistoryUrl } from '@/test_investigation/utils/test_info_utils';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import { Box, Link, Typography, Tooltip } from '@mui/material';
+import { DateTime } from 'luxon';
+import { memo, useMemo } from 'react';
 
 import { useTestVariantBranch } from '../context/context';
 
