@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ee0ad1_2cda827c",
+        "filename": "milo/ui/src/test_investigation/components/status_icon.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-03T05:12:55Z",
+      "side": 1,
+      "message": "why is this component needed? seems like a regular icon is just being displayed.",
+      "revId": "e2065ac8f1c6abcdcad9f7584193f14598fc5b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20bf31a8_b9816cb9",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifact_tree_view.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-03T05:12:55Z",
+      "side": 1,
+      "message": "this one is no longer needed.",
+      "revId": "e2065ac8f1c6abcdcad9f7584193f14598fc5b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c454491_7d77ba2b",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/associated_cls_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-03T05:12:55Z",
+      "side": 1,
+      "message": "remove these comments, and below line.",
+      "revId": "e2065ac8f1c6abcdcad9f7584193f14598fc5b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3d08056_e8e5362b",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/overview_status_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-03T05:12:55Z",
+      "side": 1,
+      "message": "nit add a new line after the import.",
+      "revId": "e2065ac8f1c6abcdcad9f7584193f14598fc5b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0028085_b8edc97b",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-03T05:12:55Z",
+      "side": 1,
+      "message": "why we need a custom theme here and not a styled(SvgIcon) component? I think since we are only overriding that, we probably just need a styled component.",
+      "revId": "e2065ac8f1c6abcdcad9f7584193f14598fc5b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
