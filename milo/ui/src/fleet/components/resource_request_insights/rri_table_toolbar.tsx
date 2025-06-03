@@ -17,7 +17,7 @@ import { GridToolbarContainer } from '@mui/x-data-grid';
 
 import { ColumnsButton } from '@/fleet/components/columns/columns_button';
 import {
-  ColumnDescriptor,
+  RriColumnDescriptor,
   rriColumns,
 } from '@/fleet/pages/resource_request_insights_page/rri_columns';
 
@@ -30,8 +30,8 @@ export function RriTableToolbar() {
       <Box sx={{ flexGrow: 1 }} />
       <ColumnsButton
         defaultColumns={rriColumns
-          .filter((column: ColumnDescriptor) => column.isDefault)
-          .map((column: ColumnDescriptor) => column.gridColDef.field)}
+          .filter((column: RriColumnDescriptor) => column.isDefault)
+          .map((column: RriColumnDescriptor) => column.gridColDef.field)}
       />
     </GridToolbarContainer>
   );
