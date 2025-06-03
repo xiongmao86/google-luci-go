@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6432a87_a2f3d1e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-03T16:08:09Z",
+      "side": 1,
+      "message": "Nice! I confirmed that some links that previously were broken now work after this change.",
+      "revId": "c9416e35e23aead376710d613e33e7e98488086b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
