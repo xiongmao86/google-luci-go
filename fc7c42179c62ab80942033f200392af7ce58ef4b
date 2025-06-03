@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7eed5a2_071ba2d8",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 43
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-06-03T23:50:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "701c6341_74ff4cde",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 9
+      },
+      "revId": "fc7c42179c62ab80942033f200392af7ce58ef4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f063db15_977184cf",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "punt on this pending bikeshedding offline",
       "parentUuid": "306aa9ff_e04317bf",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 35
+      },
+      "revId": "fc7c42179c62ab80942033f200392af7ce58ef4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19c473fa_93fb2dbd",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 43
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-06-03T23:50:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6337b22d_16c82626",
       "range": {
         "startLine": 229,
         "startChar": 1,
@@ -236,6 +284,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4cb5beb_53dd6ca7",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 43
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-06-03T23:50:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b333917_daf8fc60",
+      "range": {
+        "startLine": 267,
+        "startChar": 11,
+        "endLine": 267,
+        "endChar": 20
+      },
+      "revId": "fc7c42179c62ab80942033f200392af7ce58ef4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e963eecb_4de5ff33",
@@ -273,6 +345,30 @@
       "side": 1,
       "message": "This is getting into territory where it\u0027s unclear what edge cases would be more prevalent/painful in practice... anyway, removed `c.store` since in the common case there will likely be only one operation per process.",
       "parentUuid": "e963eecb_4de5ff33",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 23
+      },
+      "revId": "fc7c42179c62ab80942033f200392af7ce58ef4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d43ff24_384f9c97",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 43
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-06-03T23:50:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e5ffc70_ef712a85",
       "range": {
         "startLine": 277,
         "startChar": 0,
