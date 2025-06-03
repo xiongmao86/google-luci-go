@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d917a603_67865063",
+        "filename": "luci_notify/api/config/notify.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2025-06-03T23:02:29Z",
+      "side": 1,
+      "message": "\u003e The objective of notifier is to be a set of notification configurations that listens to a bunch of builders. And for our case it\u0027s notification settings with builders that we own.\n\nIsn\u0027t the builder health just a more specific case of listening to a bunch of builders? It sounds like all those definitions/descriptions apply to builder health. The main thing we want to do is aggregate the statuses of multiple builders which might mean we do want another message type but I\u0027m not convinced yet. @mwarton@google.com @meiring@google.com do either of you have an opinion on reusing the notifier message rather than creating a new one?",
+      "parentUuid": "b5073d54_54499c62",
+      "revId": "4450a6acedc49ca000872492257c8dec4e541c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3a5651f_50c43ce6",
         "filename": "luci_notify/api/config/notify.proto",
         "patchSetId": 4
