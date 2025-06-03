@@ -12,8 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { ORDERED_VARIANT_DEF_KEYS } from '@/common/constants/test';
-
 /**
  * Parses the test result name and get the individual components.
  */
@@ -31,21 +29,4 @@ export function parseTestResultName(name: string) {
     testId: decodeURIComponent(testId),
     resultId,
   };
-}
-
-export function getSortedTestVariantDef(def: { [key: string]: string }) {
-  const res: Array<[string, string]> = [];
-  const seen = new Set();
-  for (const key of ORDERED_VARIANT_DEF_KEYS) {
-    if (Object.prototype.hasOwnProperty.call(def, key)) {
-      res.push([key, def[key]]);
-      seen.add(key);
-    }
-  }
-  for (const [key, value] of Object.entries(def)) {
-    if (!seen.has(key)) {
-      res.push([key, value]);
-    }
-  }
-  return res;
 }
