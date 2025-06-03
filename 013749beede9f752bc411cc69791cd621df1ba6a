@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81d394a9_93396001",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-06-03T13:14:04Z",
+      "side": 1,
+      "message": "This ensures we use the correct tasks host.",
+      "fixSuggestions": [
+        {
+          "fixId": "342f68db_38835bef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": "                swarmingHost,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "013749beede9f752bc411cc69791cd621df1ba6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
