@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75293830_de861558",
+        "filename": "cv/internal/gerrit/subscriber/subscriber.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-06-04T16:34:11Z",
+      "side": 1,
+      "message": "Could you tag this log with the CL ID so that this log is searchable along with all the other CL related logs?",
+      "range": {
+        "startLine": 163,
+        "startChar": 3,
+        "endLine": 163,
+        "endChar": 69
+      },
+      "revId": "574ca4ddad834727ae70bf665625b474bff579c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
