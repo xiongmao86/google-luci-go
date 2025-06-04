@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dceb44c_0cf50b36",
+        "filename": "auth_service/api/bqpb/realms.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-06-04T06:56:36Z",
+      "side": 1,
+      "message": "Good catch. Copy-pasta from realms proto. I\u0027ve updated this desc.",
+      "parentUuid": "9424d7c7_82173e60",
+      "revId": "2fccea43d89a63e3f5359e00f8a7addec872ef2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be1ff928_9c3badd9",
@@ -37,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2384ea2c_0d5dcd49",
+        "filename": "auth_service/api/bqpb/realms.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-06-04T06:56:36Z",
+      "side": 1,
+      "message": "More copy-pasta. Rewritten to explain if a custom role is referenced in a project `realms.cfg`, then it must be defined in that same `realms.cfg`.",
+      "parentUuid": "be1ff928_9c3badd9",
+      "revId": "2fccea43d89a63e3f5359e00f8a7addec872ef2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "25e229c0_65c38798",
         "filename": "auth_service/impl/bqexport/realms.go",
         "patchSetId": 3
@@ -48,6 +84,24 @@
       "writtenOn": "2025-05-29T23:06:52Z",
       "side": 1,
       "message": "Assume this is happening in a future CL?",
+      "revId": "2fccea43d89a63e3f5359e00f8a7addec872ef2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7eb0a74_2ea80908",
+        "filename": "auth_service/impl/bqexport/realms.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-06-04T06:56:36Z",
+      "side": 1,
+      "message": "It was, but I got annoyed at the duplicate rows. So I\u0027ve now implemented it in this CL so I could eliminate duplicate rows (e.g. @root bindings showing n+1 times if a realm extends n existing realms).",
+      "parentUuid": "25e229c0_65c38798",
       "revId": "2fccea43d89a63e3f5359e00f8a7addec872ef2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
