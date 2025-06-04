@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3b68d542_09ecd855",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-06-04T00:30:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "786e3ccd_7584b492",
+      "range": {
+        "startLine": 568,
+        "startChar": 33,
+        "endLine": 568,
+        "endChar": 35
+      },
+      "revId": "68559fc18692009ac30e03c59a08df29cf87c698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "70ca5401_8f4acf94",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq.star",
         "patchSetId": 3
