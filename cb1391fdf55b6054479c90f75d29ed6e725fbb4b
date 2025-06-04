@@ -50,6 +50,30 @@
       ],
       "revId": "cb1391fdf55b6054479c90f75d29ed6e725fbb4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e3b247_8ad05a5e",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-06-04T16:02:43Z",
+      "side": 1,
+      "message": "Yes, sorry - the Go AST parser doesn\u0027t properly retain comment locations when refactoring :(.\n\nFixed.",
+      "parentUuid": "a4dce904_405b7d67",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 28
+      },
+      "revId": "cb1391fdf55b6054479c90f75d29ed6e725fbb4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
