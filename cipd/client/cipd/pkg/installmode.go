@@ -63,11 +63,13 @@ func ValidateInstallMode(mode InstallMode) error {
 	if mode == "" || mode == InstallModeCopy || mode == InstallModeSymlink {
 		return nil
 	}
-	return errors.Reason("invalid install mode %q", mode).Tag(cipderr.BadArgument).Err()
+	return cipderr.BadArgument.Apply(errors.
+
+		// PickInstallMode validates the install mode and picks the correct default
+		// for the platform if no install mode is given.
+		Fmt("invalid install mode %q", mode))
 }
 
-// PickInstallMode validates the install mode and picks the correct default
-// for the platform if no install mode is given.
 func PickInstallMode(im InstallMode) (InstallMode, error) {
 	switch {
 	case runtime.GOOS == "windows":
