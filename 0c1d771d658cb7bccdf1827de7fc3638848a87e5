@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05968425_99ff8e90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-04T22:28:10Z",
+      "side": 1,
+      "message": "LGTM for code we\u0027re checking in to help with setting up HaTS that will not yet launch a survey for users yet.",
+      "revId": "0c1d771d658cb7bccdf1827de7fc3638848a87e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39c5d215_c0962657",
