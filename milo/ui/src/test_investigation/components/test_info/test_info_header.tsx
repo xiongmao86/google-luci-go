@@ -12,26 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import BuildIcon from '@mui/icons-material/Build';
 import CodeIcon from '@mui/icons-material/Code';
 import CommitIcon from '@mui/icons-material/Commit';
-import ComputerIcon from '@mui/icons-material/Computer';
 import { Box, ButtonBase, Link, Typography } from '@mui/material';
-import React, {
-  cloneElement,
-  Fragment,
-  useCallback,
-  useMemo,
-  useState,
-} from 'react';
+import React, { Fragment, useCallback, useMemo, useState } from 'react';
 
+import { getSortedTestVariantDef } from '@/common/tools/test_utils/variant_utils';
 import { CopyToClipboard } from '@/generic_libs/components/copy_to_clipboard';
 import { useInvocation, useTestVariant } from '@/test_investigation/context';
-import {
-  getCommitInfoFromInvocation,
-  getInvocationTag,
-  getVariantValue,
-} from '@/test_investigation/utils/test_info_utils';
+import { getCommitInfoFromInvocation } from '@/test_investigation/utils/test_info_utils';
 
 import { CLsPopover } from './cls_popver';
 import { useFormattedCLs } from './context';
@@ -54,42 +43,29 @@ export function TestInfoHeader() {
 
   const clPopoverOpen = Boolean(clPopoverAnchorEl);
   const clPopoverId = clPopoverOpen ? 'cl-popover-main-test-info' : undefined;
-  const infoLineItems = useMemo((): InfoLineItem[] => {
-    // TODO: this is currently hardcoded to specific keys, it needs to be generic.
-    const items: InfoLineItem[] = [];
-    const builder = getVariantValue(testVariant?.variant, 'builder');
-    const testSuiteNameFromVariant = getVariantValue(
-      testVariant?.variant,
-      'test_suite',
-    );
-    const testSuiteNameFromTestId = testVariant.testId
-      ? testVariant.testId.split('.')[0]
-      : undefined;
-    const testSuiteNameFromInvTag = getInvocationTag(
-      invocation.tags,
-      'test_suite',
-    );
-    const testSuiteName =
-      testSuiteNameFromVariant ||
-      testSuiteNameFromTestId ||
-      testSuiteNameFromInvTag;
-    const osFromInvTag =
-      getInvocationTag(invocation.tags, 'os') ||
-      getInvocationTag(invocation.tags, 'os_family');
-    const osName = osFromInvTag || getVariantValue(testVariant.variant, 'os');
-    const commitInfo = getCommitInfoFromInvocation(invocation);
+  const formatLabel = (key: string): string => {
+    if (!key) return '';
+    const formatted = key.replace(/_/g, ' ');
+    return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+  };
 
-    if (builder)
-      items.push({ label: 'Builder', value: builder, icon: <BuildIcon /> });
-    if (testSuiteName)
+  const infoLineItems = useMemo((): InfoLineItem[] => {
+    const items: InfoLineItem[] = [];
+    const variantDef = testVariant?.variant?.def || {};
+    const sortedVariantEntries = getSortedTestVariantDef(variantDef);
+
+    for (const [key, value] of sortedVariantEntries) {
       items.push({
-        label: 'Test suite',
-        value: testSuiteName,
+        label: formatLabel(key),
+        value: value,
       });
-    if (osName)
-      items.push({ label: 'OS', value: osName, icon: <ComputerIcon /> });
-    if (commitInfo)
+    }
+
+    const commitInfo = getCommitInfoFromInvocation(invocation);
+    if (commitInfo) {
       items.push({ label: 'Commit', value: commitInfo, icon: <CommitIcon /> });
+    }
+
     items.push({
       label: 'CL',
       icon: <CodeIcon />,
@@ -139,11 +115,10 @@ export function TestInfoHeader() {
         );
       },
     });
-    return items.filter(
-      (item) => item.isPlaceholder === false || item.customRender || item.value,
-    );
+
+    return items;
   }, [
-    testVariant,
+    testVariant?.variant?.def,
     invocation,
     allFormattedCLs,
     handleCLPopoverOpen,
@@ -204,10 +179,20 @@ export function TestInfoHeader() {
                 component="span"
                 sx={{ display: 'inline-flex', alignItems: 'center' }}
               >
-                {item.icon &&
-                  cloneElement(item.icon, {
-                    sx: { fontSize: '1rem', mr: 0.5, color: 'text.secondary' },
-                  })}
+                {item.icon && (
+                  <Box
+                    component="span"
+                    sx={{
+                      fontSize: '1rem',
+                      mr: 0.5,
+                      color: 'text.secondary',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                    }}
+                  >
+                    {item.icon}
+                  </Box>
+                )}
                 <Typography
                   variant="body2"
                   component="span"
