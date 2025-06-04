@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1eaf834_e16939a3",
+        "filename": "cv/internal/gerrit/subscriber/subscriber.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-06-04T00:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4122d235_32ade807",
+      "range": {
+        "startLine": 42,
+        "startChar": 18,
+        "endLine": 42,
+        "endChar": 29
+      },
+      "revId": "9d31e2ad0605e533df0c82357a929b319ce72ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25cafb8d_051bd190",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-03T23:32:11Z",
       "side": 1,
       "message": "I\u0027d add `PUBSUB_PUSH` and pass it isntead",
+      "range": {
+        "startLine": 112,
+        "startChar": 29,
+        "endLine": 112,
+        "endChar": 53
+      },
+      "revId": "9d31e2ad0605e533df0c82357a929b319ce72ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48386a84_1504669e",
+        "filename": "cv/internal/gerrit/subscriber/subscriber.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-06-04T00:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25cafb8d_051bd190",
       "range": {
         "startLine": 112,
         "startChar": 29,
@@ -84,6 +132,30 @@
           ]
         }
       ],
+      "revId": "9d31e2ad0605e533df0c82357a929b319ce72ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7db80ca6_b101a784",
+        "filename": "cv/internal/gerrit/subscriber/subscriber.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-06-04T00:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ae0c9b6_7621157b",
+      "range": {
+        "startLine": 192,
+        "startChar": 1,
+        "endLine": 192,
+        "endChar": 40
+      },
       "revId": "9d31e2ad0605e533df0c82357a929b319ce72ba7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
