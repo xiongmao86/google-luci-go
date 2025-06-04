@@ -1,0 +1,127 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d46242bd_e257e7c7",
+        "filename": "luci_notify/api/config/notify.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-04T04:40:24Z",
+      "side": 1,
+      "message": "Maybe replace with:\n```\nE-mail address of the owner of the BuilderHealthNotifier.\nEach owner may only have one BuilderHealthNotifier per LUCI project.\nMessages about the monitored builders will be sent here.\n```\n(if that is indeed the restriction.)\n\nThis makes it clear that it will be used as an email address and will receive notifications.\nIt also makes it clear what the uniqueness is about.",
+      "range": {
+        "startLine": 248,
+        "startChar": 4,
+        "endLine": 248,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1e2fc4ed_997bab57",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luci_notify/api/config/notify.proto",
+              "range": {
+                "startLine": 248,
+                "startChar": 0,
+                "endLine": 249,
+                "endChar": 0
+              },
+              "replacement": "  // E-mail address of the owner of the BuilderHealthNotifier.\n  // Each owner may only have one BuilderHealthNotifier per LUCI project.\n  // Messages about the monitored builders will be sent to this email.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "69ebfa0a00f9e93dd65986121fef039f90811d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "016ad883_070c2a05",
+        "filename": "luci_notify/api/config/notify.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-04T04:40:24Z",
+      "side": 1,
+      "message": "nit: owner_email or just \u0027owner\u0027?",
+      "range": {
+        "startLine": 251,
+        "startChar": 9,
+        "endLine": 251,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dc229d6e_9ecafc50",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luci_notify/api/config/notify.proto",
+              "range": {
+                "startLine": 251,
+                "startChar": 0,
+                "endLine": 252,
+                "endChar": 0
+              },
+              "replacement": "  string owner \u003d 1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "69ebfa0a00f9e93dd65986121fef039f90811d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd895e0_b857aeb5",
+        "filename": "luci_notify/api/config/notify.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-04T04:40:24Z",
+      "side": 1,
+      "message": "+ By default only sends an email when builders are unhealthy?",
+      "range": {
+        "startLine": 270,
+        "startChar": 4,
+        "endLine": 270,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "faca7360_33797409",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luci_notify/api/config/notify.proto",
+              "range": {
+                "startLine": 270,
+                "startChar": 0,
+                "endLine": 271,
+                "endChar": 0
+              },
+              "replacement": "  // Default value is false, and by default only sends an email when builders\n  // are unhealthy.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "69ebfa0a00f9e93dd65986121fef039f90811d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
