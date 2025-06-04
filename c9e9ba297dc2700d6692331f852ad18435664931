@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f116be0_d37f7dcf",
+        "filename": "cv/internal/run/impl/submit/submitter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-06-04T16:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b10f4b64_6d771732",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 60
+      },
+      "revId": "c9e9ba297dc2700d6692331f852ad18435664931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffde5fef_9cd7d995",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-29T16:48:16Z",
       "side": 1,
       "message": "```suggestion\n\tif err :\u003d datastore.GetAll(ctx, b.BuildKeysOnly(ctx), \u0026keys); err !\u003d nil {\n\t\treturn nil, transient.Tag.Apply(errors.Fmt(\"failed to fetch RunCLs IDs: %w\", err))\n\t}\n\n\t// Replace each RunCL key with its parent (Run) key.\n```",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 2
+      },
+      "revId": "c9e9ba297dc2700d6692331f852ad18435664931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caa6b9f4_c37393c0",
+        "filename": "cv/internal/run/runquery/cl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-06-04T16:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffde5fef_9cd7d995",
       "range": {
         "startLine": 157,
         "startChar": 0,
