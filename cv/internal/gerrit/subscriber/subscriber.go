@@ -25,6 +25,7 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
@@ -181,6 +182,18 @@ func extractRepoFromEventName(eventName string) string {
 // LUCI projects.
 var listenerTypeCaches = caching.RegisterLRUCache[string, cfgpb.Config_GerritListenerType](200)
 
+// skippedProjects is a list of LUCI Projects that uses legacy poller model but
+// hasn't specified it in their project config. This is a hack to unblock
+// migration to Pub/Sub push model. It should be removed once all those projects
+// have gerrit_listener_type = cq.GERRIT_LISTENER_TYPE_LEGACY_POLLER specified.
+var skippedProjects = stringset.NewFromSlice(
+	"dawn",              // https://dawn-review.googlesource.com/c/dawn/+/245536
+	"swiftshader",       // https://swiftshader-review.googlesource.com/c/SwiftShader/+/75588
+	"gn",                // https://gn-review.googlesource.com/c/gn/+/19040
+	"quickoffice",       // https://quickoffice-internal-review.googlesource.com/c/html-office/+/43130
+	"widevine-security", // Can't upload CL in the repo, currently in talk with g/widevine-security-team
+)
+
 // look for projects that watch the provided host+repo and use pubsub as Gerrit
 // listener type.
 func findLUCIProjectsToNotify(ctx context.Context, host, repo string) ([]string, error) {
@@ -190,6 +203,9 @@ func findLUCIProjectsToNotify(ctx context.Context, host, repo string) ([]string,
 	}
 	var ret []string
 	for _, project := range projects {
+		if skippedProjects.Has(project) {
+			continue
+		}
 		cache := listenerTypeCaches.LRU(ctx)
 		if cache == nil {
 			return nil, errors.New("process cache data is missing")
