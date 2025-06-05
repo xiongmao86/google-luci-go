@@ -139,6 +139,57 @@
       ],
       "revId": "69ebfa0a00f9e93dd65986121fef039f90811d71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b81f2151_b3fb48f6",
+        "filename": "luci_notify/api/config/notify.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-05T04:07:13Z",
+      "side": 1,
+      "message": "As we don\u0027t like creating strings we have to parse, maybe define your own nested Builders message without the repo field here.\n\nThis will also create an easy path to extending the config if you want to add per-builder config in future.",
+      "range": {
+        "startLine": 278,
+        "startChar": 11,
+        "endLine": 278,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5d085570_093e4c7e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luci_notify/api/config/notify.proto",
+              "range": {
+                "startLine": 275,
+                "startChar": 0,
+                "endLine": 276,
+                "endChar": 0
+              },
+              "replacement": "  // Builder references a buildbucket builder in the current project.\n  message Builder {\n    // Bucket is the buildbucket bucket that the builder is a part of.\n    //\n    // Required.\n    string bucket \u003d 1;\n\n    // Name is the name of the buildbucket builder.\n    //\n    // Required.\n    string name \u003d 2;\n  }\n\n  // Builders is a list of builders that the owner is subscribed to.\n"
+            },
+            {
+              "path": "luci_notify/api/config/notify.proto",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "  repeated Builder builders \u003d 5;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "69ebfa0a00f9e93dd65986121fef039f90811d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

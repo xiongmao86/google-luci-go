@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62da012e_69036509",
+        "filename": "luci_notify/api/config/notify.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-05T04:07:13Z",
+      "side": 1,
+      "message": "I probably wouldn\u0027t put it in with the Notification message, that code is quite complex and will probably create more trouble than it is worth.\n\nApart from that, I don\u0027t feel strongly -- Riley has more context than me.\n\nIf you were to mix it in with Notifiers, you could put it as another top-level field under `message Notifier`. This would allow you to re-use the list of builders in that message without getting too tied into the notifier build change detection code.\n\nBut I\u0027m not sure to what extent the notifier groups line up with the BuilderHealthNotifier groups you want to define. If they are different groups, then seperate messages may make more sense.",
+      "parentUuid": "d917a603_67865063",
+      "revId": "4450a6acedc49ca000872492257c8dec4e541c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3a5651f_50c43ce6",
         "filename": "luci_notify/api/config/notify.proto",
         "patchSetId": 4
