@@ -12,11 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { Alert, Chip } from '@mui/material';
+import { Alert, Button, Chip } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import _ from 'lodash';
 import { useEffect, useMemo } from 'react';
 
+import { useAuthState } from '@/common/components/auth_state_provider';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import {
   emptyPageTokenUpdater,
@@ -40,6 +41,7 @@ import { useDevices } from '@/fleet/hooks/use_devices';
 import { FleetHelmet } from '@/fleet/layouts/fleet_helmet';
 import { MainMetrics } from '@/fleet/pages/device_list_page/main_metrics';
 import { SelectedOptions } from '@/fleet/types';
+import { requestSurvey } from '@/fleet/utils/survey';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 import {
@@ -184,6 +186,8 @@ export const DeviceListPage = () => {
     setSearchParams(filtersUpdater({}));
   }, [addWarning, selectedOptions.error, setSearchParams]);
 
+  const authState = useAuthState();
+
   return (
     <div
       css={{
@@ -204,6 +208,12 @@ export const DeviceListPage = () => {
           {message}
         </Alert>
       ))}
+
+      <Button
+        onClick={() => requestSurvey(SETTINGS.fleetConsole.hats, authState)}
+      >
+        Test Survey
+      </Button>
       <MainMetrics
         countQuery={countQuery}
         selectedFilters={selectedOptions.filters}
