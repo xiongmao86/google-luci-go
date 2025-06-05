@@ -61,6 +61,24 @@
       ],
       "revId": "0c1d771d658cb7bccdf1827de7fc3638848a87e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba5a71d_7a58f6ae",
+        "filename": "milo/ui/src/fleet/utils/survey.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-06-05T11:28:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "39c5d215_c0962657",
+      "revId": "0c1d771d658cb7bccdf1827de7fc3638848a87e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
