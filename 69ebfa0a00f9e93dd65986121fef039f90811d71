@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "034df3bb_77213c12",
+        "filename": "luci_notify/api/config/notify.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-06-05T15:44:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d46242bd_e257e7c7",
+      "range": {
+        "startLine": 248,
+        "startChar": 4,
+        "endLine": 248,
+        "endChar": 60
+      },
+      "revId": "69ebfa0a00f9e93dd65986121fef039f90811d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "016ad883_070c2a05",
@@ -117,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0e3b60d_b46755fa",
+        "filename": "luci_notify/api/config/notify.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-06-05T15:44:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "016ad883_070c2a05",
+      "range": {
+        "startLine": 251,
+        "startChar": 9,
+        "endLine": 251,
+        "endChar": 14
+      },
+      "revId": "69ebfa0a00f9e93dd65986121fef039f90811d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efd895e0_b857aeb5",
@@ -154,6 +202,30 @@
           ]
         }
       ],
+      "revId": "69ebfa0a00f9e93dd65986121fef039f90811d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8932070b_74966715",
+        "filename": "luci_notify/api/config/notify.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-06-05T15:44:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efd895e0_b857aeb5",
+      "range": {
+        "startLine": 270,
+        "startChar": 4,
+        "endLine": 270,
+        "endChar": 28
+      },
       "revId": "69ebfa0a00f9e93dd65986121fef039f90811d71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -205,6 +277,30 @@
           ]
         }
       ],
+      "revId": "69ebfa0a00f9e93dd65986121fef039f90811d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b24a9bd3_55a2ef3d",
+        "filename": "luci_notify/api/config/notify.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-06-05T15:44:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b81f2151_b3fb48f6",
+      "range": {
+        "startLine": 278,
+        "startChar": 11,
+        "endLine": 278,
+        "endChar": 17
+      },
       "revId": "69ebfa0a00f9e93dd65986121fef039f90811d71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
