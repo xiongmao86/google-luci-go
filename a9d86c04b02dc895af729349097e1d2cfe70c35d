@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0acb0f70_893c6b52",
+        "filename": "milo/ui/src/common/components/page_summary_line.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-05T06:50:11Z",
+      "side": 1,
+      "message": "All of these imports are not needed",
+      "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "122c8d7a_c80ed788",
+        "filename": "milo/ui/src/common/components/page_summary_line.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-05T06:50:11Z",
+      "side": 1,
+      "message": "you can probably implement those components without all those imports:\n\n```\nimport React from \u0027react\u0027;\n\ninterface PageSummaryLineProps {\n  children: React.ReactNode;\n}\n\n/**\n * Renders a line of summary items for a page, intended to be a line below the PageTitle component.\n * Each item is separated by dividers.\n */\nexport function PageSummaryLine({ children }: PageSummaryLineProps) {\n  const validChildren \u003d React.Children.toArray(children).filter(Boolean);\n\n  return (\n    \u003cTypography\n      component\u003d\"div\"\n      variant\u003d\"body2\"\n      sx\u003d{{\n        display: \u0027flex\u0027,\n        flexWrap: \u0027wrap\u0027,\n        alignItems: \u0027center\u0027,\n        rowGap: \u00274px\u0027,\n      }}\n    \u003e\n      {validChildren.map((child, index) \u003d\u003e (\n        \u003cReact.Fragment key\u003d{index}\u003e\n          {child}\n          {index \u003c validChildren.length - 1 \u0026\u0026 \u003cSummaryLineDivider /\u003e}\n        \u003c/React.Fragment\u003e\n      ))}\n    \u003c/Typography\u003e\n  );\n}\n```",
+      "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d7ebf3_0555dd91",
+        "filename": "milo/ui/src/common/components/page_summary_line.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-05T06:50:11Z",
+      "side": 1,
+      "message": "please use React.ReactNode",
+      "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "604cf42e_394ebe51",
+        "filename": "milo/ui/src/common/components/page_summary_line.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-05T06:50:11Z",
+      "side": 1,
+      "message": "we normally just add a `children: React.ReactNode` prop as it the common way with React.",
+      "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb598f48_919ee512",
+        "filename": "milo/ui/src/common/components/page_summary_line.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-05T06:50:11Z",
+      "side": 1,
+      "message": "please do not use cloneElement, this can be replaced with regular components if you accept a ReactNode and wrap it in a Box with those styles applied",
+      "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "435cdaf8_04f35f41",
+        "filename": "milo/ui/src/generic_libs/components/table/table_tree.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-05T06:50:11Z",
+      "side": 1,
+      "message": "jus export a regular function and no need for the React.FC",
+      "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1e3e1b0_501dd404",
+        "filename": "milo/ui/src/generic_libs/components/table/table_tree.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-05T06:50:11Z",
+      "side": 1,
+      "message": "those two Sxs should probably be moved to the place they are used as that is how we normally use them.",
+      "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8330f56c_195af9ae",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/invocation_counts.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-05T06:50:11Z",
+      "side": 1,
+      "message": "is this so that it auto-refetches?",
+      "fixSuggestions": [
+        {
+          "fixId": "ed106a3c_8cb89ed6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/test_investigation/components/invocation_page/invocation_counts.tsx",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "    // Auto-refetch every 5 minutes if the invocation is not finalized.\n    // If the invocation is finalized, we don\u0027t need to refetch.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76b1bf7_ccaa3b72",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/invocation_counts.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-05T06:50:11Z",
+      "side": 1,
+      "message": "why do we have those two result count boxes?",
+      "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
