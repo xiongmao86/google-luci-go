@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82749abb_0a842cda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-06-05T09:49:24Z",
+      "side": 1,
+      "message": "e. g. `@project` is before `@root` in https://chromium.googlesource.com/chromium/src/+/e69a0908262a257d2af2cc07d44fa54864a695e1/infra/config/generated/luci/realms-dev.cfg",
+      "revId": "bb9ba9b690f897f675f879af1c18552dae76ad1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
