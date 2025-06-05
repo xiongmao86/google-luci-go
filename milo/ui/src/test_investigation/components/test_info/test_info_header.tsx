@@ -26,7 +26,11 @@ import React, {
 } from 'react';
 
 import { CopyToClipboard } from '@/generic_libs/components/copy_to_clipboard';
-import { useInvocation, useTestVariant } from '@/test_investigation/context';
+import {
+  useInvocation,
+  useProject,
+  useTestVariant,
+} from '@/test_investigation/context';
 import {
   getCommitInfoFromInvocation,
   getInvocationTag,
@@ -35,11 +39,13 @@ import {
 
 import { CLsPopover } from './cls_popver';
 import { useFormattedCLs } from './context';
+import { TestInfoBreadcrumbs } from './test_info_breadcrumbs';
 import { InfoLineItem, NO_CLS_TEXT } from './types';
 
 export function TestInfoHeader() {
   const testVariant = useTestVariant();
   const invocation = useInvocation();
+  const project = useProject();
   const allFormattedCLs = useFormattedCLs();
   const [clPopoverAnchorEl, setClPopoverAnchorEl] =
     useState<HTMLElement | null>(null);
@@ -152,9 +158,13 @@ export function TestInfoHeader() {
 
   const testDisplayName =
     testVariant?.testMetadata?.name || testVariant?.testId;
-
   return (
     <Box sx={{ mb: 2 }}>
+      <TestInfoBreadcrumbs
+        invocation={`${project || ''}/${getVariantValue(testVariant?.variant, 'builder')}`}
+        module={testVariant?.testIdStructured?.moduleName || ''}
+        suite={testVariant?.testIdStructured?.moduleScheme || ''}
+      ></TestInfoBreadcrumbs>
       <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap' }}>
         <Typography
           variant="h5"
