@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be8f7d6_257fdd57",
+        "filename": "milo/ui/src/test_investigation/components/status_icon.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-06-05T06:45:08Z",
+      "side": 1,
+      "message": "It was to remove create/clone element when using statusStyle.icon \nI couldn\u0027t figure out how to do it otherwise without changing it by a lot, is there a better way?",
+      "parentUuid": "b8ee0ad1_2cda827c",
+      "revId": "e2065ac8f1c6abcdcad9f7584193f14598fc5b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20bf31a8_b9816cb9",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-03T05:12:55Z",
       "side": 1,
       "message": "this one is no longer needed.",
+      "revId": "e2065ac8f1c6abcdcad9f7584193f14598fc5b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f91bc5e_dcf32e99",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifact_tree_view.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-06-05T06:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20bf31a8_b9816cb9",
       "revId": "e2065ac8f1c6abcdcad9f7584193f14598fc5b77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bba2201_0d794103",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/associated_cls_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-06-05T06:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c454491_7d77ba2b",
+      "revId": "e2065ac8f1c6abcdcad9f7584193f14598fc5b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3d08056_e8e5362b",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38feb375_c746f1af",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/overview_status_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-06-05T06:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3d08056_e8e5362b",
+      "revId": "e2065ac8f1c6abcdcad9f7584193f14598fc5b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0028085_b8edc97b",
@@ -82,6 +154,24 @@
       "writtenOn": "2025-06-03T05:12:55Z",
       "side": 1,
       "message": "why we need a custom theme here and not a styled(SvgIcon) component? I think since we are only overriding that, we probably just need a styled component.",
+      "revId": "e2065ac8f1c6abcdcad9f7584193f14598fc5b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e39894b_5f3f5764",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-06-05T06:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0028085_b8edc97b",
       "revId": "e2065ac8f1c6abcdcad9f7584193f14598fc5b77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
