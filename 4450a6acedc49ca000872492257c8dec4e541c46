@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee420136_fbe8f1f1",
+        "filename": "luci_notify/api/config/notify.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2025-06-05T15:56:48Z",
+      "side": 1,
+      "message": "Ok sounds good to me then",
+      "parentUuid": "62da012e_69036509",
+      "revId": "4450a6acedc49ca000872492257c8dec4e541c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3a5651f_50c43ce6",

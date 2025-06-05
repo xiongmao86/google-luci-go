@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2688de0e_04ba65cb",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/common.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2025-06-05T15:56:48Z",
+      "side": 1,
+      "message": "nit: remove //",
+      "fixSuggestions": [
+        {
+          "fixId": "6d959232_afa563e3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "lucicfg/starlark/stdlib/internal/luci/common.star",
+              "range": {
+                "startLine": 600,
+                "startChar": 0,
+                "endLine": 601,
+                "endChar": 0
+              },
+              "replacement": "      owner_email: E-mail address of the owner of the BuilderHealthNotifier.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8c46c039aa6bc46bfcfc66bcfbef966aad620649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
