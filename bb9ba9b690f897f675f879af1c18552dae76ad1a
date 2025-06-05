@@ -16,6 +16,23 @@
       "message": "e. g. `@project` is before `@root` in https://chromium.googlesource.com/chromium/src/+/e69a0908262a257d2af2cc07d44fa54864a695e1/infra/config/generated/luci/realms-dev.cfg",
       "revId": "bb9ba9b690f897f675f879af1c18552dae76ad1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc466a77_bd0b3275",
+        "filename": "auth_service/impl/bqexport/realms.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-06-05T23:18:19Z",
+      "side": 1,
+      "message": "nit: because I missed this previously but it might be nice to add some explicit checks for `realms.Permissions` and `Realms.Conditions` not being nil in this function as a defensive measure. Though realms should be pretty heavily validated, so it\u0027s not a huge concern.",
+      "revId": "bb9ba9b690f897f675f879af1c18552dae76ad1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
