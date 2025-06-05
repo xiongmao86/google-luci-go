@@ -16,14 +16,8 @@ import BuildIcon from '@mui/icons-material/Build';
 import CodeIcon from '@mui/icons-material/Code';
 import CommitIcon from '@mui/icons-material/Commit';
 import ComputerIcon from '@mui/icons-material/Computer';
-import { Box, ButtonBase, Link, Typography } from '@mui/material';
-import React, {
-  cloneElement,
-  Fragment,
-  useCallback,
-  useMemo,
-  useState,
-} from 'react';
+import { Box, Button, Divider, Link, Typography } from '@mui/material';
+import React, { Fragment, useCallback, useMemo, useState } from 'react';
 
 import { CopyToClipboard } from '@/generic_libs/components/copy_to_clipboard';
 import { useInvocation, useTestVariant } from '@/test_investigation/context';
@@ -34,8 +28,9 @@ import {
 } from '@/test_investigation/utils/test_info_utils';
 
 import { CLsPopover } from './cls_popver';
+import { NO_CLS_TEXT } from './constants';
 import { useFormattedCLs } from './context';
-import { InfoLineItem, NO_CLS_TEXT } from './types';
+import { InfoLineItem } from './types';
 
 export function TestInfoHeader() {
   const testVariant = useTestVariant();
@@ -80,19 +75,31 @@ export function TestInfoHeader() {
     const commitInfo = getCommitInfoFromInvocation(invocation);
 
     if (builder)
-      items.push({ label: 'Builder', value: builder, icon: <BuildIcon /> });
+      items.push({
+        label: 'Builder',
+        value: builder,
+        icon: <BuildIcon fontSize="small" />,
+      });
     if (testSuiteName)
       items.push({
         label: 'Test suite',
         value: testSuiteName,
       });
     if (osName)
-      items.push({ label: 'OS', value: osName, icon: <ComputerIcon /> });
+      items.push({
+        label: 'OS',
+        value: osName,
+        icon: <ComputerIcon fontSize="small" />,
+      });
     if (commitInfo)
-      items.push({ label: 'Commit', value: commitInfo, icon: <CommitIcon /> });
+      items.push({
+        label: 'Commit',
+        value: commitInfo,
+        icon: <CommitIcon fontSize="small" />,
+      });
     items.push({
       label: 'CL',
-      icon: <CodeIcon />,
+      icon: <CodeIcon fontSize="small" />,
       customRender: () => {
         if (allFormattedCLs.length === 0) {
           return (
@@ -121,7 +128,7 @@ export function TestInfoHeader() {
               {firstCL.display}
             </Link>
             {allFormattedCLs.length > 1 && (
-              <ButtonBase
+              <Button
                 onClick={handleCLPopoverOpen}
                 aria-describedby={clPopoverId}
                 sx={{
@@ -133,7 +140,7 @@ export function TestInfoHeader() {
                 }}
               >
                 + {allFormattedCLs.length - 1} more
-              </ButtonBase>
+              </Button>
             )}
           </>
         );
@@ -188,26 +195,27 @@ export function TestInfoHeader() {
           {infoLineItems.map((item, index) => (
             <Fragment key={item.label + index}>
               {index > 0 && (
-                <Box
-                  component="span"
-                  sx={{
-                    mx: 0.75,
-                    color: 'text.disabled',
-                    alignSelf: 'center',
-                    lineHeight: 'initial',
-                  }}
-                >
-                  |
-                </Box>
+                <Divider
+                  orientation="vertical"
+                  flexItem
+                  sx={{ ml: 1, mr: 1 }}
+                />
               )}
               <Box
                 component="span"
                 sx={{ display: 'inline-flex', alignItems: 'center' }}
               >
-                {item.icon &&
-                  cloneElement(item.icon, {
-                    sx: { fontSize: '1rem', mr: 0.5, color: 'text.secondary' },
-                  })}
+                <Box
+                  sx={{
+                    mr: 0.5,
+                    display: 'flex',
+                    alignItems: 'center',
+                    color: 'text.secondary',
+                    fontSize: '1rem',
+                  }}
+                >
+                  {item.icon}
+                </Box>
                 <Typography
                   variant="body2"
                   component="span"
@@ -217,9 +225,9 @@ export function TestInfoHeader() {
                 </Typography>
                 {item.customRender ? (
                   item.customRender()
-                ) : item.href && !item.isPlaceholder ? (
+                ) : item.url && !item.isPlaceholder ? (
                   <Link
-                    href={item.href}
+                    href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     underline="hover"
