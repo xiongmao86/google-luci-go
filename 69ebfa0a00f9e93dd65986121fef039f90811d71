@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d656996_f7bb89eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-05T07:05:31Z",
+      "side": 1,
+      "message": "proto LGTM with Patricks comments addressed.\n\nI have no opinion on the starlark changes.",
+      "revId": "69ebfa0a00f9e93dd65986121fef039f90811d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d46242bd_e257e7c7",
