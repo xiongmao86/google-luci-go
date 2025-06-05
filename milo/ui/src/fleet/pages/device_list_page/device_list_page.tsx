@@ -204,6 +204,7 @@ export const DeviceListPage = () => {
           {message}
         </Alert>
       ))}
+
       <MainMetrics
         countQuery={countQuery}
         selectedFilters={selectedOptions.filters}
