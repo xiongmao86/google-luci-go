@@ -16,6 +16,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
 import { OptionComponent } from '@/fleet/components/filter_dropdown/filter_dropdown';
+import { FILTERS_PARAM_KEY } from '@/fleet/components/filter_dropdown/search_param_utils/search_param_utils';
 import { useFleetConsoleClient } from '@/fleet/hooks/prpc_clients';
 import { OptionValue } from '@/fleet/types/option';
 import { toIsoString } from '@/fleet/utils/dates';
@@ -36,7 +37,6 @@ import { FulfillmentStatusFilter } from './fulfillment_status_filter';
 import { MultiSelectFilter } from './multiselect_filter';
 import { ResourceRequestColumnKey, rriColumns } from './rri_columns';
 
-const FILTERS_PARAM_KEY = 'filters';
 const FILTER_SEPARATOR = '&';
 
 const MAX_SELECTED_CHIP_LABEL_LENGTH = 15;
@@ -46,7 +46,7 @@ export type DateFilterData = {
   max?: DateOnly;
 };
 
-export const filterDescriptors = {
+const FILTER_DESCRIPTORS = {
   rr_id: 'multi-select',
   resource_details: 'multi-select',
   fulfillment_status: 'multi-select',
@@ -66,15 +66,16 @@ export const filterDescriptors = {
   Record<ResourceRequestColumnKey, 'multi-select' | 'date-range'>
 >;
 
-export type RriFilterKey = keyof typeof filterDescriptors;
+export type RriFilterKey = keyof typeof FILTER_DESCRIPTORS;
 
-type MapDescriptorToType<T extends (typeof filterDescriptors)[RriFilterKey]> = {
-  'multi-select': string[];
-  'date-range': DateFilterData;
-}[T];
+type MapDescriptorToType<T extends (typeof FILTER_DESCRIPTORS)[RriFilterKey]> =
+  {
+    'multi-select': string[];
+    'date-range': DateFilterData;
+  }[T];
 
 export type RriFilters = {
-  [K in RriFilterKey]?: MapDescriptorToType<(typeof filterDescriptors)[K]>;
+  [K in RriFilterKey]?: MapDescriptorToType<(typeof FILTER_DESCRIPTORS)[K]>;
 };
 
 export interface RriFilterOption {
@@ -171,14 +172,15 @@ const getFiltersFromSearchParam = (
   } satisfies Record<RriFilterKey, unknown>;
 };
 
-const filtersToUrlString = (filters: RriFilters): string => {
+// TODO: b/421989100 - Combine this with similar code in search_param_utils.
+export const filtersToUrlString = (filters: RriFilters): string => {
   const parts: string[] = [];
-  for (const key of Object.keys(filterDescriptors) as RriFilterKey[]) {
+  for (const key of Object.keys(FILTER_DESCRIPTORS) as RriFilterKey[]) {
     if (!(key in filters)) {
       continue;
     }
 
-    const type = filterDescriptors[key];
+    const type = FILTER_DESCRIPTORS[key];
     if (type === 'date-range') {
       const filter = filters[key] as DateFilterData | undefined;
       if (filter?.min) {
@@ -200,12 +202,12 @@ const filtersToUrlString = (filters: RriFilters): string => {
 
 const filtersToAip = (filters: RriFilters): string => {
   const parts: string[] = [];
-  for (const key of Object.keys(filterDescriptors) as RriFilterKey[]) {
+  for (const key of Object.keys(FILTER_DESCRIPTORS) as RriFilterKey[]) {
     if (!(key in filters)) {
       continue;
     }
 
-    const type = filterDescriptors[key];
+    const type = FILTER_DESCRIPTORS[key];
 
     if (type === 'date-range') {
       const filter = filters[key] as DateFilterData | undefined;

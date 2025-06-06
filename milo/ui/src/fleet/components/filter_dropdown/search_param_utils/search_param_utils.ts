@@ -98,20 +98,21 @@ export const stringifyFilters = (filters: SelectedOptions): string =>
 /**
  * Get the filter parameter from the URLSearchParams.
  */
-export function getFilterValue(params: URLSearchParams) {
+export function getFilterValue(params: URLSearchParams): string {
   return params.get(FILTERS_PARAM_KEY) ?? '';
 }
 
 /**
  * Get the filter from the URLSearchParams.
  */
-export function getFilters(params: URLSearchParams) {
+export function getFilters(params: URLSearchParams): GetFiltersResult {
   const result = getFilterValue(params);
   return parseFilters(result);
 }
 
 /**
- * Update the URLSearchParams with the new filter.
+ * Generates a function that takes in a URLSearchParams and updates it with
+ * the new filter.
  */
 export function filtersUpdater(newFilters: SelectedOptions) {
   return (params: URLSearchParams) => {
@@ -126,10 +127,29 @@ export function filtersUpdater(newFilters: SelectedOptions) {
 }
 
 /**
- * Get URL query part with provided filters.
+ * Takes an existing URLSearchParams and appends a new filter query to it.
+ * @param params Existing URL params which may include parameters other than filters
+ * @param filterName The name of the filter we're adding
+ * @param filterValue The values of the filter we're adding
+ * @param stringify An optional function to specify how stringification should
+ *    work.
+ * @returns A new URLSearchParams object with the new filters added.
  */
-export function getFilterQuery(newFilters: SelectedOptions): URLSearchParams {
-  const searchParams = new URLSearchParams();
-  searchParams.set(FILTERS_PARAM_KEY, stringifyFilters(newFilters));
-  return searchParams;
+export function addNewFilterToParams(
+  params: URLSearchParams,
+  filterName: string,
+  filterValue: string[],
+  // TODO: b/421989100 - Remove the need for this parameter.
+  stringify = stringifyFilters,
+): URLSearchParams {
+  const existingFilters = getFilters(params).filters;
+  const newParams = new URLSearchParams(params);
+  newParams.set(
+    FILTERS_PARAM_KEY,
+    stringify({
+      ...existingFilters,
+      [filterName]: filterValue,
+    }),
+  );
+  return newParams;
 }
