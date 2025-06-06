@@ -16,6 +16,23 @@
       "message": "this will remove those unnecessarily repeated AppEngine listener logs.",
       "revId": "b4dd18e9a39559bbfbe0abab62086e4f6288dfe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9d367d6_c4d0da4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-06-06T05:27:39Z",
+      "side": 1,
+      "message": "This is no longer needed as listener code has been deleted: https://crrev.com/c/6618337",
+      "revId": "b4dd18e9a39559bbfbe0abab62086e4f6288dfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
