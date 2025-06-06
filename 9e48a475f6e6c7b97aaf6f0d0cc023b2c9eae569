@@ -16,6 +16,24 @@
       "message": "Awesome! Thank you for adding that!",
       "revId": "9e48a475f6e6c7b97aaf6f0d0cc023b2c9eae569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed3d91db_caf14029",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-06-06T07:03:03Z",
+      "side": 1,
+      "message": "And having tests for that error handling, as Tiff said would be very beneficial, thanks!",
+      "parentUuid": "a8c134eb_bec4567c",
+      "revId": "9e48a475f6e6c7b97aaf6f0d0cc023b2c9eae569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
