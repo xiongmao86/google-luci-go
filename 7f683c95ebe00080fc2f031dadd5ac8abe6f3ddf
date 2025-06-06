@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30dc39e0_44e08d8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-06T14:41:39Z",
+      "side": 1,
+      "message": "Might makes sense to add the same tooltip to the table header. Can be a future cl tho",
+      "revId": "7f683c95ebe00080fc2f031dadd5ac8abe6f3ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
