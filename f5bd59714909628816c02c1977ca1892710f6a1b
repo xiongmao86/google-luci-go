@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea4d735c_2da22abb",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-06T07:21:37Z",
+      "side": 1,
+      "message": "nit: move this to the breadcrumbs component",
+      "revId": "f5bd59714909628816c02c1977ca1892710f6a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a3a101_24c84985",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-06T07:21:37Z",
+      "side": 1,
+      "message": "tiny nit: make it an immediate closing component",
+      "fixSuggestions": [
+        {
+          "fixId": "0cfa29ab_2ee7ec97",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "      /\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f5bd59714909628816c02c1977ca1892710f6a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
