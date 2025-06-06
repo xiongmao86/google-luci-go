@@ -3,6 +3,64 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6cafbe1b_f45711b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-06T07:36:36Z",
+      "side": 1,
+      "message": "Please don\u0027t submit until the suite/coarse/fine thing is resolved.",
+      "revId": "f5bd59714909628816c02c1977ca1892710f6a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee70fd65_acaa00bb",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_breadcrumbs.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-06T07:36:36Z",
+      "side": 1,
+      "message": "I don\u0027t think there should be a trailing slash?",
+      "range": {
+        "startLine": 42,
+        "startChar": 65,
+        "endLine": 42,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "53c10620_7a757041",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/test_investigation/components/test_info/test_info_breadcrumbs.tsx",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "            href\u003d{`/ui/test-investigate/invocations/${invocation}`}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f5bd59714909628816c02c1977ca1892710f6a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea4d735c_2da22abb",
         "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
         "patchSetId": 5
@@ -49,6 +107,40 @@
           ]
         }
       ],
+      "revId": "f5bd59714909628816c02c1977ca1892710f6a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0280f5da_b8610770",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-06T07:36:36Z",
+      "side": 1,
+      "message": "if you are going to pass an invocation id, make sure the parameter is named invocationId. That said, here you should just pass the invocation and work out the details in the breadcrumb component.",
+      "revId": "f5bd59714909628816c02c1977ca1892710f6a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b024976c_76193ad5",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-06T07:36:36Z",
+      "side": 1,
+      "message": "module scheme is not the test suite, and it should not actually be displayed.  \n\nYou need to put the coarse name and the fine name if they exist, or nothing if they don\u0027t.\n\nIf you want to know what coarse and fine are (for tooltips, copy button captions, etc) you will need to fetch the module scheme configuration by RPC from ResultDB, although it is ok to omit it for now.\n\nAlso, the logic for this is complicated enough that you probably just want to pass the testIdStructured and work out the details in the component itself.",
       "revId": "f5bd59714909628816c02c1977ca1892710f6a1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
