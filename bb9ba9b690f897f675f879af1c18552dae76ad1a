@@ -33,6 +33,24 @@
       "message": "nit: because I missed this previously but it might be nice to add some explicit checks for `realms.Permissions` and `Realms.Conditions` not being nil in this function as a defensive measure. Though realms should be pretty heavily validated, so it\u0027s not a huge concern.",
       "revId": "bb9ba9b690f897f675f879af1c18552dae76ad1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0789a5d3_f7a7fbdd",
+        "filename": "auth_service/impl/bqexport/realms.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-06-06T08:19:26Z",
+      "side": 1,
+      "message": "I\u0027ve reviewed the existing code. A lot is covered because:\n* [len(nil) -\u003e 0](https://go.dev/ref/spec#Length_and_capacity)\n* [range nil -\u003e 0 iterations](https://go.dev/ref/spec#For_range)\n\nFor the parts that aren\u0027t, I have made tweaks in a follow-up CL https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6626701.",
+      "parentUuid": "bc466a77_bd0b3275",
+      "revId": "bb9ba9b690f897f675f879af1c18552dae76ad1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
