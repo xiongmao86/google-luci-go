@@ -12,16 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import Chip from '@mui/material/Chip';
-import Link from '@mui/material/Link';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableHead from '@mui/material/TableHead';
-import TableRow from '@mui/material/TableRow';
-import Typography from '@mui/material/Typography';
-import { DateTime } from 'luxon';
-
 import CLList from '@/clusters/components/cl_list/cl_list';
 import {
   ExoneratedTestVariant,
@@ -34,6 +24,15 @@ import {
 import { RelativeTimestamp } from '@/common/components/relative_timestamp';
 import { displayApproxDuartion } from '@/common/tools/time_utils';
 import { TestVariantFailureRateAnalysis_RecentVerdict } from '@/proto/go.chromium.org/luci/analysis/proto/v1/test_variants.pb';
+import Chip from '@mui/material/Chip';
+import Link from '@mui/material/Link';
+import Table from '@mui/material/Table';
+import TableBody from '@mui/material/TableBody';
+import TableCell from '@mui/material/TableCell';
+import TableHead from '@mui/material/TableHead';
+import TableRow from '@mui/material/TableRow';
+import Typography from '@mui/material/Typography';
+import { DateTime } from 'luxon';
 
 import { ExplanationChip } from '../explanation_chip/explanation_chip';
 
@@ -55,7 +54,7 @@ const FailureCriteriaSection = ({ criteria, testVariant }: Props) => {
         <ExplanationChip
           value={testVariant.recentVerdictsWithUnexpectedRuns}
           threshold={criteria.recentVerdictsWithUnexpectedRuns}
-          text="Recent verdicts with unexpected runs"
+          text="Recent verdicts with failing runs"
           testId="unexpected_verdict_count"
         />
         &nbsp;.
@@ -74,8 +73,9 @@ const FailureCriteriaSection = ({ criteria, testVariant }: Props) => {
             </ul>
           </li>
           <li>
-            <strong>Unexpected test run</strong>: A swarming task for which all
-            test results were unexpected (skips excluded).
+            <strong>Failing test run</strong>: A swarming task for which this
+            test only had failing results (skips, execution errors and precluded
+            results excepted).
           </li>
         </ul>
       </Typography>
@@ -117,8 +117,8 @@ const FailureCriteriaSection = ({ criteria, testVariant }: Props) => {
                       size="small"
                       label={
                         verdict.hasUnexpectedRuns
-                          ? 'Has unexpected run'
-                          : 'No unexpected run'
+                          ? 'Has failing run'
+                          : 'No failing run'
                       }
                     />
                   </TableCell>
