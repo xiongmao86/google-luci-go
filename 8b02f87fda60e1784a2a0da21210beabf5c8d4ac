@@ -16,6 +16,24 @@
       "message": "Thank you for adding this! Could we include a screenshot of what this tooltip looks like in the CL description?",
       "revId": "8b02f87fda60e1784a2a0da21210beabf5c8d4ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e923064c_629be9d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-06-06T14:37:39Z",
+      "side": 1,
+      "message": "I did take a screenshot and thought I updated the description!",
+      "parentUuid": "41dcb86a_3dc6b805",
+      "revId": "8b02f87fda60e1784a2a0da21210beabf5c8d4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
