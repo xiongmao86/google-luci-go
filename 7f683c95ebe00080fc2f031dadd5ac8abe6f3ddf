@@ -16,6 +16,59 @@
       "message": "Might makes sense to add the same tooltip to the table header. Can be a future cl tho",
       "revId": "7f683c95ebe00080fc2f031dadd5ac8abe6f3ddf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e739a899_35eb1146",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-06T14:57:41Z",
+      "side": 1,
+      "message": "Agree! I like the idea~",
+      "parentUuid": "30dc39e0_44e08d8a",
+      "revId": "7f683c95ebe00080fc2f031dadd5ac8abe6f3ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dad581b_9208b530",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/main_metrics.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-06T14:57:41Z",
+      "side": 1,
+      "message": "@guocb@chromium.org or @xianuowang@chromium.org Would one of you be willing to take a look at this description of the \"lease state\" concept in the Fleet Console and review it to see if it sounds accurate based on your understanding of Device Manager\u0027s leasing?",
+      "fixSuggestions": [
+        {
+          "fixId": "7a16b746_fec0cae2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/pages/device_list_page/main_metrics.tsx",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "                    A device is considered \u0026quot;\u003cb\u003eLeased\u003c/b\u003e\u0026quot; if it has an\n                    active Swarming task associated with it. Devices may be\n                    leased for usage in both automated and manual testing.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7f683c95ebe00080fc2f031dadd5ac8abe6f3ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

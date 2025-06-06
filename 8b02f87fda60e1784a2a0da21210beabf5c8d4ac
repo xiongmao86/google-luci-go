@@ -34,6 +34,24 @@
       "parentUuid": "41dcb86a_3dc6b805",
       "revId": "8b02f87fda60e1784a2a0da21210beabf5c8d4ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "526cb8d7_702e14a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-06T14:57:41Z",
+      "side": 1,
+      "message": "Thank you, Tidiane! The screenshot is helpful - I have a few usability thoughts: \n\n1. I think since this is a longer tooltip, I think the text will be more readable if we used a light background rather than a dark one, like the light sample in https://mui.com/material-ui/react-tooltip/#customization\n2. I think having a bit more whitespace between the caption and the main paragraph text will look better, so the sections are more separated. Maybe ~2 lines of spacing.\n3. If possible, I think we should link the word \"crosfleet\" to go/crosfleet-cli#dut-lease\n4. Increasing the padding around the tooltip will also improve readability for a longer tooltip.\n5. Overall, I\u0027m thinking that since this is a longer tooltip, I\u0027m thinking a style more similar to eg. these hovercards from Bugaznier might make sense: https://screenshot.googleplex.com/3VZUVS72p5NMNCQ",
+      "parentUuid": "e923064c_629be9d9",
+      "revId": "8b02f87fda60e1784a2a0da21210beabf5c8d4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
