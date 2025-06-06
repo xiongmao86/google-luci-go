@@ -22,7 +22,11 @@ import {
   SummaryLineItem,
 } from '@/common/components/page_summary_line';
 import { PageTitle } from '@/common/components/page_title';
-import { useInvocation, useTestVariant } from '@/test_investigation/context';
+import {
+  useInvocation,
+  useProject,
+  useTestVariant,
+} from '@/test_investigation/context';
 import {
   getCommitGitilesUrlFromInvocation,
   getCommitInfoFromInvocation,
@@ -30,11 +34,13 @@ import {
 
 import { CLsPopover } from './cls_popver';
 import { useFormattedCLs } from './context';
+import { TestInfoBreadcrumbs } from './test_info_breadcrumbs';
 import { NO_CLS_TEXT } from './types';
 
 export function TestInfoHeader() {
   const testVariant = useTestVariant();
   const invocation = useInvocation();
+  const project = useProject();
   const allFormattedCLs = useFormattedCLs();
   const [clPopoverAnchorEl, setClPopoverAnchorEl] =
     useState<HTMLElement | null>(null);
@@ -56,6 +62,11 @@ export function TestInfoHeader() {
 
   return (
     <Box sx={{ mb: 2 }}>
+      <TestInfoBreadcrumbs
+        invocation={`${project || ''}/${testVariant?.variant?.def.name}`}
+        module={testVariant?.testIdStructured?.moduleName || ''}
+        suite={testVariant?.testIdStructured?.moduleScheme || ''}
+      ></TestInfoBreadcrumbs>
       <PageTitle viewName="Test case" resourceName={testDisplayName} />
       <PageSummaryLine>
         {Object.entries(testVariant.variant?.def || {}).map(([key, value]) => (
