@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c6603b4_4f5c82a3",
+        "filename": "milo/ui/src/common/components/page_summary_line.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-06T00:19:36Z",
+      "side": 1,
+      "message": "some were needed, others removed.  Lint errors if I use the React.Children or React.Fragment forms.",
+      "parentUuid": "0acb0f70_893c6b52",
+      "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "122c8d7a_c80ed788",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-05T06:50:11Z",
       "side": 1,
       "message": "you can probably implement those components without all those imports:\n\n```\nimport React from \u0027react\u0027;\n\ninterface PageSummaryLineProps {\n  children: React.ReactNode;\n}\n\n/**\n * Renders a line of summary items for a page, intended to be a line below the PageTitle component.\n * Each item is separated by dividers.\n */\nexport function PageSummaryLine({ children }: PageSummaryLineProps) {\n  const validChildren \u003d React.Children.toArray(children).filter(Boolean);\n\n  return (\n    \u003cTypography\n      component\u003d\"div\"\n      variant\u003d\"body2\"\n      sx\u003d{{\n        display: \u0027flex\u0027,\n        flexWrap: \u0027wrap\u0027,\n        alignItems: \u0027center\u0027,\n        rowGap: \u00274px\u0027,\n      }}\n    \u003e\n      {validChildren.map((child, index) \u003d\u003e (\n        \u003cReact.Fragment key\u003d{index}\u003e\n          {child}\n          {index \u003c validChildren.length - 1 \u0026\u0026 \u003cSummaryLineDivider /\u003e}\n        \u003c/React.Fragment\u003e\n      ))}\n    \u003c/Typography\u003e\n  );\n}\n```",
+      "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd8fa839_00aed9e3",
+        "filename": "milo/ui/src/common/components/page_summary_line.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-06T00:19:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "122c8d7a_c80ed788",
       "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41b54ed6_0f8afc39",
+        "filename": "milo/ui/src/common/components/page_summary_line.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-06T00:19:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82d7ebf3_0555dd91",
+      "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "604cf42e_394ebe51",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-06-05T06:50:11Z",
       "side": 1,
       "message": "we normally just add a `children: React.ReactNode` prop as it the common way with React.",
+      "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e14ca3_7f864271",
+        "filename": "milo/ui/src/common/components/page_summary_line.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-06T00:19:36Z",
+      "side": 1,
+      "message": "Done.  Weirdly this didn\u0027t work for me when I was first doing this, hence the PropsWithChildren.  It does work now though, I\u0027m not sure what changed.",
+      "parentUuid": "604cf42e_394ebe51",
       "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3ea798_4d29e6ac",
+        "filename": "milo/ui/src/common/components/page_summary_line.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-06T00:19:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb598f48_919ee512",
+      "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "435cdaf8_04f35f41",
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2b8f88d_62e918d2",
+        "filename": "milo/ui/src/generic_libs/components/table/table_tree.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-06T00:19:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "435cdaf8_04f35f41",
+      "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1e3e1b0_501dd404",
@@ -116,6 +224,24 @@
       "writtenOn": "2025-06-05T06:50:11Z",
       "side": 1,
       "message": "those two Sxs should probably be moved to the place they are used as that is how we normally use them.",
+      "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de814af9_4a774cad",
+        "filename": "milo/ui/src/generic_libs/components/table/table_tree.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-06T00:19:36Z",
+      "side": 1,
+      "message": "I left bodyCellSx here as it is used twice and is quite long.\n\nOthers moved inline.",
+      "parentUuid": "b1e3e1b0_501dd404",
       "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +281,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae2a48d_b2d28579",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/invocation_counts.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-06T00:19:36Z",
+      "side": 1,
+      "message": "I don\u0027t think it will auto-refetch, but this at least makes it eligible for refetch if some other condition is met.",
+      "parentUuid": "8330f56c_195af9ae",
+      "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e76b1bf7_ccaa3b72",
@@ -168,6 +312,24 @@
       "writtenOn": "2025-06-05T06:50:11Z",
       "side": 1,
       "message": "why do we have those two result count boxes?",
+      "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "628ece8c_e82dad46",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/invocation_counts.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-06T00:19:36Z",
+      "side": 1,
+      "message": "One is for the verdicts of the various statuses, the other is for the total number of results.",
+      "parentUuid": "e76b1bf7_ccaa3b72",
       "revId": "a9d86c04b02dc895af729349097e1d2cfe70c35d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
