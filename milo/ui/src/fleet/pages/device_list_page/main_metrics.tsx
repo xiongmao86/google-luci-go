@@ -12,10 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { InfoOutlined } from '@mui/icons-material';
 import ErrorIcon from '@mui/icons-material/Error';
 import WarningIcon from '@mui/icons-material/Warning';
-import { Alert, Typography } from '@mui/material';
+import { Alert, Tooltip, Typography } from '@mui/material';
 import { UseQueryResult } from '@tanstack/react-query';
+import { Fragment } from 'react';
 
 import { MetricsContainer } from '@/fleet/constants/css_snippets';
 import { colors } from '@/fleet/theme/colors';
@@ -109,10 +111,32 @@ export function MainMetrics({ countQuery, selectedFilters }: MainMetricsProps) {
             flexGrow: 0.3,
           }}
         >
-          {/* Changed Task status to Lease state as it is what we show right now,
-          still confirming whether this matches with the Task state. Will be changed
-          accordingly we clear out everything about this */}
-          <Typography variant="subhead1">Lease state</Typography>
+          <div css={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <Typography variant="subhead1">Lease state</Typography>
+            <Tooltip
+              arrow
+              title={
+                <Fragment>
+                  <Typography variant="body2">
+                    A device is considered &quot;<b>Leased</b>&quot; if it is
+                    currently in use by a leasing client such as Swarming.
+                    Devices may be leased for usage in both automated and manual
+                    testing.
+                  </Typography>
+                  <Typography variant="caption" component="div" sx={{ mt: 1 }}>
+                    [1] Traditionally humans would lease ChromeOS devices
+                    through the <b>crosfleet</b>. The term &quot;lease&quot; as
+                    applied by <b>crosfleet</b> refers to the process of having
+                    a human lease a device while the Fleet Console&apos;s
+                    leasing concept is more generic and tracks whether a device
+                    has been leased by either a human or an automated client.
+                  </Typography>
+                </Fragment>
+              }
+            >
+              <InfoOutlined sx={{ fontSize: '1rem', color: 'action.active' }} />
+            </Tooltip>
+          </div>
           <div
             css={{
               display: 'flex',
