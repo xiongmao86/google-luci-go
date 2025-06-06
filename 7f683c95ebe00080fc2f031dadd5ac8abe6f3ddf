@@ -69,6 +69,24 @@
       ],
       "revId": "7f683c95ebe00080fc2f031dadd5ac8abe6f3ddf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf61e822_3accc6d2",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/main_metrics.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-06-06T22:52:01Z",
+      "side": 1,
+      "message": "The description SGTM",
+      "parentUuid": "4dad581b_9208b530",
+      "revId": "7f683c95ebe00080fc2f031dadd5ac8abe6f3ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
