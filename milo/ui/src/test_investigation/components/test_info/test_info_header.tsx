@@ -30,6 +30,7 @@ import {
 
 import { CLsPopover } from './cls_popver';
 import { useFormattedCLs } from './context';
+import { TestInfoBreadcrumbs } from './test_info_breadcrumbs';
 import { NO_CLS_TEXT } from './types';
 
 export function TestInfoHeader() {
@@ -54,8 +55,15 @@ export function TestInfoHeader() {
   const commitInfo = getCommitInfoFromInvocation(invocation);
   const commitLink = getCommitGitilesUrlFromInvocation(invocation);
 
+  const invID = invocation.name.split('/')[1] || '';
+
   return (
     <Box sx={{ mb: 2 }}>
+      <TestInfoBreadcrumbs
+        invocation={invID}
+        module={testVariant?.testIdStructured?.moduleName || ''}
+        suite={testVariant?.testIdStructured?.moduleScheme || ''}
+      ></TestInfoBreadcrumbs>
       <PageTitle viewName="Test case" resourceName={testDisplayName} />
       <PageSummaryLine>
         {Object.entries(testVariant.variant?.def || {}).map(([key, value]) => (
