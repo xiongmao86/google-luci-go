@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cea0f0f9_851ad775",
+        "filename": "cv/internal/buildbucket/subscriber/subscriber.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-06-06T17:38:20Z",
+      "side": 1,
+      "message": "I think the common strategy is to have an error message containing the information that are not known to the callsite. In this context, I\u0027d consider writing it as following.\n\n```\n\nfunc ProcessPubSubMessage(...) error {\n    switch ... {\n    default:\n        if err :\u003d recoverLargeFields(buildPubSub); err !\u003d nil {\n            return errors.Fmt(\"recovering large builds for build %d: %w\", buildID, err)\n    }\n    \nfunc recoverLargeFields(...) error {\n   ...\n   if err !\u003d nil {\n       return errors.Fmt(\"decompress failed: %w\", err)\n   }\n   if err :\u003d ...; err !\u003d nil {\n       return errors.Fmt(\"unmarshal failed: %w\", err)\n   }\n   return nil\n}\n```",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 2
+      },
+      "revId": "550052ec67ae85e863d83a75615dbeea03077a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
