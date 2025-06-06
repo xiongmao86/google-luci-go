@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1abf3334_9a6f270a",
+        "filename": "cv/internal/buildbucket/subscriber/subscriber.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-06-06T17:57:48Z",
+      "side": 1,
+      "message": "buildID",
+      "range": {
+        "startLine": 87,
+        "startChar": 72,
+        "endLine": 87,
+        "endChar": 102
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eafbd84c_94fa82a2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/buildbucket/subscriber/subscriber.go",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn errors.Fmt(\"failed to recover large fields for build %d: %w\", buildID, err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a186ba8421e4c32a63e4021089b9ce7e2c0f37ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
