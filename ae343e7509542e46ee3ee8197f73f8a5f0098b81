@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e45f86_6231cfd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-09T17:47:24Z",
+      "side": 1,
+      "message": "LGTM thanks for addressing the UX feedback! I think the new design looks a lot nicer!~",
+      "revId": "ae343e7509542e46ee3ee8197f73f8a5f0098b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
