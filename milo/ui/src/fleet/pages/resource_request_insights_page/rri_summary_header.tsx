@@ -14,18 +14,41 @@
 import { Typography } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 
+import { addNewFilterToParams } from '@/fleet/components/filter_dropdown/search_param_utils/search_param_utils';
 import { SingleMetric } from '@/fleet/components/summary_header/single_metric';
 import { MetricsContainer } from '@/fleet/constants/css_snippets';
 import { useFleetConsoleClient } from '@/fleet/hooks/prpc_clients';
+import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
+
+import { filtersToRriUrlString } from './use_rri_filters';
 
 export function RriSummaryHeader() {
   const client = useFleetConsoleClient();
+  const [searchParams, _] = useSyncedSearchParams();
 
   const { data, isLoading, isError } = useQuery(
     client.CountResourceRequests.query({
       filter: '', // TODO: b/396079336 add filtering
     }),
   );
+
+  /**
+   * @param filterName name of the filter, ex. state
+   * @param filterValue array of filter values, ex. DEVICE_STATE_LEASED
+   * @returns will return URL query part with filters and existing parameters, like sorting
+   */
+  // TODO: b/421989100 - share this code with other main metrics panel code.
+  const getFilterUrl = (filterName: string, filterValue: string[]) => {
+    return (
+      '?' +
+      addNewFilterToParams(
+        searchParams,
+        filterName,
+        filterValue,
+        filtersToRriUrlString,
+      ).toString()
+    );
+  };
 
   if (isError) {
     return <Typography variant="h4">Error</Typography>; // TODO: b/397421370 improve this
@@ -48,12 +71,14 @@ export function RriSummaryHeader() {
             value={data?.inProgress}
             total={data?.total}
             loading={isLoading}
+            filterUrl={getFilterUrl('fulfillment_status', ['IN_PROGRESS'])}
           />
           <SingleMetric
             name="Completed"
             value={data?.completed}
             total={data?.total}
             loading={isLoading}
+            filterUrl={getFilterUrl('fulfillment_status', ['COMPLETED'])}
           />
           <SingleMetric
             name="Material Sourcing"
