@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65cf792e_1b321516",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-09T11:27:40Z",
+      "side": 1,
+      "message": "Sorry meant to be unresolved",
+      "parentUuid": "b6254e63_9638d020",
+      "revId": "dece1c95a6a8761c3707f87dd27fe084c6355943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85c00843_31ed4b5f",
         "filename": "milo/ui/src/fleet/components/error_handling/unhandled_error_logger.tsx",
         "patchSetId": 2
