@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d79e53_95d79f22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-06-09T23:29:13Z",
+      "side": 1,
+      "message": "Thanks for this btw. I was looking at a siso OOM recently on https://ci.chromium.org/ui/p/chromium/builders/ci/Linux%20Builder/201673/infra, and was happy to see various bot/system logs continue to get collected into its post-OOM tear down.",
+      "revId": "c3590d79d8e82d5e9752b0cd644fc75a116d7e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
