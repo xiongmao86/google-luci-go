@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "390d2c18_58d7983d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-06-09T11:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65cf792e_1b321516",
+      "revId": "dece1c95a6a8761c3707f87dd27fe084c6355943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85c00843_31ed4b5f",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-06-09T11:25:27Z",
       "side": 1,
       "message": "I dont fully understand why we need both this and `RecoverableLoggerErrorBoundary`.\n\nDoes the `RecoverableLoggerErrorBoundary` prevent `window.addEventListener(\u0027error\u0027, handleError);` from firing?",
+      "revId": "dece1c95a6a8761c3707f87dd27fe084c6355943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f36fe85_b84cf65e",
+        "filename": "milo/ui/src/fleet/components/error_handling/unhandled_error_logger.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-06-09T11:51:18Z",
+      "side": 1,
+      "message": "There are some types of errors that the `ErrorBoundary` doesn\u0027t catch. E.g. errors that occur in asynchronous code or event handlers directly usually aren\u0027t being caught by `ErrorBoundary`, instead you handle them in `error` event. Similar `promise` rejections without a `catch` block is being caught by the `unhandledrejection`.",
+      "parentUuid": "85c00843_31ed4b5f",
       "revId": "dece1c95a6a8761c3707f87dd27fe084c6355943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
