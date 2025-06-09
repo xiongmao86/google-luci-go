@@ -105,6 +105,24 @@
       "parentUuid": "4f36fe85_b84cf65e",
       "revId": "dece1c95a6a8761c3707f87dd27fe084c6355943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "243e1c23_30ddc2a3",
+        "filename": "milo/ui/src/fleet/components/error_handling/unhandled_error_logger.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-09T12:41:54Z",
+      "side": 1,
+      "message": "Another question, what happens if the logger causes an error? Do we get an infinite loop?",
+      "parentUuid": "13fd1810_b4119f5d",
+      "revId": "dece1c95a6a8761c3707f87dd27fe084c6355943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
