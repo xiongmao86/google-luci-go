@@ -1,0 +1,82 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fbca26c_9ab658f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-09T19:41:15Z",
+      "side": 1,
+      "message": "Thanks for making this fix!",
+      "revId": "0caeab67176bdd73ceed6c1b54110939dbb620a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a61083_ba71ce2c",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_dimensions.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-09T19:41:15Z",
+      "side": 1,
+      "message": "Nit: substring(13) feels like a magic operation here that doesn\u0027t really explain why we area doing this. Now that this logic is happening in multiple places, could we create a shared helper someone that handles removing this prefix?\n\nAlso, I think rather than hardcoding the length of the string, I think it would be better to code in the prefix we\u0027re trying to strip and finding the length from that prefix for readability. \n\nEven though the helper would be more code, it should make the code more maintainable overall because it will mean that if we ever change this logic in the future, we\u0027d be able to change it in one place.",
+      "range": {
+        "startLine": 45,
+        "startChar": 32,
+        "endLine": 45,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b0e57c2e_e3061155",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/pages/device_details_page/device_dimensions.tsx",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "import { getDeviceStateString } from \u0027@/fleet/utils/device_utils\u0027;\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/pages/device_details_page/device_dimensions.tsx",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "milo/ui/src/fleet/pages/device_details_page/device_dimensions.tsx",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "    { id: \u0027lease_state\u0027, value: getDeviceStateString(device.state) },\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0caeab67176bdd73ceed6c1b54110939dbb620a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
