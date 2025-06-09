@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ae3022d_0c1826d1",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/search_param_utils/search_param_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-09T21:29:57Z",
+      "side": 1,
+      "message": "I think the logic is pretty similar. \n\nWe\u0027re trying to use AIP 160 in both cases, and there is a lot of of very similar code that seems to only be split up for customizations that are not fundamental to the nature of parsing \n\nMore generally, when I looked at this code, I kind of questioned why the RRI filters implemented what appeared to be a lot of nonfunctional differences from the device list page, which made sharing code difficult. \n\nie: There doesn\u0027t seem to be a strong reason to me to have differences in how our search query syntax functions between these two pages for use cases like separating search terms, supporting multivalue searches, etc. \n\nWhen I examined this code, it seemed like most of the forking in logic came from a few places:\n\n1. Syntactical differences in what characters are used to express the same concepts between RRI and the device list page (OR vs ,), wrapping values in quotes vs. not, space to separate terms vs. \u0026. These differences did not appear to serve a functional purpose, and I think we would benefit from simply either deciding on one syntax or supporting both set of syntaxes on both pages. In both cases, sharing code is preferable to splitting it up. \n2. RRI specific logic like adding the ability to filter by date range - I think we can split up this logic in a way that does not require us to write a completely separate set of syntax parsing and generation code only to support these additions. \n\nI am sympathetic towards not wanting to overshare code, but I really think this is a use case where we should be trying to make our code more similar rather than different, and I am rather questioning what value we are gaining by splitting up this code / differentiating it.",
+      "parentUuid": "ebcec26c_eda1a391",
+      "revId": "bb23ac9e8e143d055012a9d8b85c4d2cd2606484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bd5c3572_3ae528fb",
