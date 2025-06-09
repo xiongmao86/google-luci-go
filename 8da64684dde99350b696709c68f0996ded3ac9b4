@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f80f8fc1_6e62f57d",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/search_param_utils/search_param_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-09T21:11:17Z",
+      "side": 0,
+      "message": "Because RRI does not currently wrap values in quotes and because of http://b/422818146, it was necessary to update our parsing logic to support values that are not wrapped in parentheses.",
+      "revId": "8da64684dde99350b696709c68f0996ded3ac9b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3cb0fc_cc30c859",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/device_list_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-09T21:11:17Z",
+      "side": 0,
+      "message": "I changed the code to no longer require passing in selectedFilters because I found the fact that there were two separate sources of selected filters (this prop and URL params) to be confusing.",
+      "revId": "8da64684dde99350b696709c68f0996ded3ac9b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd5c3572_3ae528fb",
+        "filename": "milo/ui/src/fleet/components/summary_header/single_metric.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-09T21:11:17Z",
+      "side": 1,
+      "message": "This fixes a CLS bug that made elements shift around on the page when this data was loading.",
+      "fixSuggestions": [
+        {
+          "fixId": "3ecbc833_6d2865a7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/summary_header/single_metric.tsx",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "          // Prevent layout shift when loading data.\n          minHeight: \u002790px\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bb23ac9e8e143d055012a9d8b85c4d2cd2606484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
