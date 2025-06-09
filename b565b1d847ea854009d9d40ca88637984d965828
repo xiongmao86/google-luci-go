@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dcb21b6_a4d68069",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-06-09T20:27:54Z",
+      "side": 1,
+      "message": "Got it! edited the commit",
+      "parentUuid": "f3dce5e3_f384098d",
+      "revId": "b565b1d847ea854009d9d40ca88637984d965828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9ce17f8_59cdb8b1",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-09T04:03:15Z",
       "side": 1,
       "message": "Nit: This seems to not be linkified - I think the more common format is \"Bug:401486024\" - Try that and see if it works.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "b565b1d847ea854009d9d40ca88637984d965828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee889dea_ed5a06db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-06-09T20:27:54Z",
+      "side": 1,
+      "message": "Changed format. should be linked now!",
+      "parentUuid": "a9ce17f8_59cdb8b1",
       "range": {
         "startLine": 17,
         "startChar": 0,

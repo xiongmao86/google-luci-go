@@ -16,6 +16,24 @@
       "message": "Nice! This LGTM, and I appreciate how exhaustive you were in handling different codes - \n\nI think since this function is growing in complexity and now has many different cases being handled, it may make sense to add some tests - You should be able to add new tests by making a file like errors.test.ts - Here is a sample: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/utils/fuzzy_sort.test.ts",
       "revId": "c8e0226a4f53a1f54045a2eb15d1685a83920e64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2296cee8_48308c50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-06-09T20:27:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2c11ea3_c56c9e56",
+      "revId": "c8e0226a4f53a1f54045a2eb15d1685a83920e64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
