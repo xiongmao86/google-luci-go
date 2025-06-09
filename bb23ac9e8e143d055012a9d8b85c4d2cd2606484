@@ -86,6 +86,24 @@
       "message": "how does it work for range filters?",
       "revId": "bb23ac9e8e143d055012a9d8b85c4d2cd2606484",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e187c53_e50ed50c",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/use_rri_filters.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-09T21:33:30Z",
+      "side": 1,
+      "message": "rriFiltersToSelectedOptions() above handles this. \n\nThe core idea in this split is that I think we can handle RRI specific logic like range filters independently of how we generate the AIP filter string for all filters. \n\nMy opinion is that the original code was coupling too many concerns unnecessarily which made code sharing difficult. ie: I don\u0027t think there\u0027s an inherent reason why range filter support in the UI should be coupled to how we generate a filter string. By separating these concerns and maintaining a consistent shared interface for the input we put into an AIP filter string, it becomes easier to share code.",
+      "parentUuid": "185bfad4_69ff9855",
+      "revId": "bb23ac9e8e143d055012a9d8b85c4d2cd2606484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
