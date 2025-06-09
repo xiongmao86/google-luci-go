@@ -177,6 +177,24 @@
       "parentUuid": "0cdbef56_4c0c43cc",
       "revId": "dece1c95a6a8761c3707f87dd27fe084c6355943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21bd20fa_943ea910",
+        "filename": "milo/ui/src/fleet/components/error_handling/unhandled_error_logger.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-09T14:56:00Z",
+      "side": 1,
+      "message": "This is good feedback. I think as a nit it might be nice to include some of the context from this discussions as comment in the code, so that others looking at this code in the future understand which responsibilities this component is meant to handle vs. RecoverableErrorBoundary.",
+      "parentUuid": "6213e3cf_96afef80",
+      "revId": "dece1c95a6a8761c3707f87dd27fe084c6355943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
