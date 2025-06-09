@@ -16,8 +16,9 @@ import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
 import { OptionComponent } from '@/fleet/components/filter_dropdown/filter_dropdown';
+import { FILTERS_PARAM_KEY } from '@/fleet/components/filter_dropdown/search_param_utils/search_param_utils';
 import { useFleetConsoleClient } from '@/fleet/hooks/prpc_clients';
-import { OptionValue } from '@/fleet/types/option';
+import { OptionValue, SelectedOptions } from '@/fleet/types/option';
 import { toIsoString } from '@/fleet/utils/dates';
 import { fuzzySort } from '@/fleet/utils/fuzzy_sort';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
@@ -36,8 +37,10 @@ import { FulfillmentStatusFilter } from './fulfillment_status_filter';
 import { MultiSelectFilter } from './multiselect_filter';
 import { ResourceRequestColumnKey, rriColumns } from './rri_columns';
 
-const FILTERS_PARAM_KEY = 'filters';
-const FILTER_SEPARATOR = '&';
+const FILTER_SEPARATOR = ' ';
+
+// TODO: b/421989100 - Unifiy this with the device list page value separator.
+const MULTIVALUE_SEPARATOR = ',';
 
 const MAX_SELECTED_CHIP_LABEL_LENGTH = 15;
 
@@ -46,7 +49,7 @@ export type DateFilterData = {
   max?: DateOnly;
 };
 
-export const filterDescriptors = {
+const FILTER_DESCRIPTORS = {
   rr_id: 'multi-select',
   resource_details: 'multi-select',
   fulfillment_status: 'multi-select',
@@ -66,15 +69,16 @@ export const filterDescriptors = {
   Record<ResourceRequestColumnKey, 'multi-select' | 'date-range'>
 >;
 
-export type RriFilterKey = keyof typeof filterDescriptors;
+export type RriFilterKey = keyof typeof FILTER_DESCRIPTORS;
 
-type MapDescriptorToType<T extends (typeof filterDescriptors)[RriFilterKey]> = {
-  'multi-select': string[];
-  'date-range': DateFilterData;
-}[T];
+type MapDescriptorToType<T extends (typeof FILTER_DESCRIPTORS)[RriFilterKey]> =
+  {
+    'multi-select': string[];
+    'date-range': DateFilterData;
+  }[T];
 
 export type RriFilters = {
-  [K in RriFilterKey]?: MapDescriptorToType<(typeof filterDescriptors)[K]>;
+  [K in RriFilterKey]?: MapDescriptorToType<(typeof FILTER_DESCRIPTORS)[K]>;
 };
 
 export interface RriFilterOption {
@@ -141,8 +145,8 @@ const getFiltersFromSearchParam = (
   );
 
   return {
-    rr_id: rec['rr_id']?.split(','),
-    resource_details: rec['resource_details']?.split(','),
+    rr_id: rec['rr_id']?.split(MULTIVALUE_SEPARATOR),
+    resource_details: rec['resource_details']?.split(MULTIVALUE_SEPARATOR),
     expected_eta: parseDateOnlyFromUrl(rec, 'expected_eta'),
     material_sourcing_actual_delivery_date: parseDateOnlyFromUrl(
       rec,
@@ -160,52 +164,70 @@ const getFiltersFromSearchParam = (
       rec,
       'config_actual_delivery_date',
     ),
-    fulfillment_status: rec['fulfillment_status']?.split(','),
-    customer: rec['customer']?.split(','),
-    resource_name: rec['resource_name']?.split(','),
-    criticality: rec['criticality']?.split(','),
-    request_approval: rec['request_approval']?.split(','),
-    resource_pm: rec['resource_pm']?.split(','),
-    fulfillment_channel: rec['fulfillment_channel']?.split(','),
-    execution_status: rec['execution_status']?.split(','),
+    fulfillment_status: rec['fulfillment_status']?.split(MULTIVALUE_SEPARATOR),
+    customer: rec['customer']?.split(MULTIVALUE_SEPARATOR),
+    resource_name: rec['resource_name']?.split(MULTIVALUE_SEPARATOR),
+    criticality: rec['criticality']?.split(MULTIVALUE_SEPARATOR),
+    request_approval: rec['request_approval']?.split(MULTIVALUE_SEPARATOR),
+    resource_pm: rec['resource_pm']?.split(MULTIVALUE_SEPARATOR),
+    fulfillment_channel:
+      rec['fulfillment_channel']?.split(MULTIVALUE_SEPARATOR),
+    execution_status: rec['execution_status']?.split(MULTIVALUE_SEPARATOR),
   } satisfies Record<RriFilterKey, unknown>;
 };
 
-const filtersToUrlString = (filters: RriFilters): string => {
-  const parts: string[] = [];
-  for (const key of Object.keys(filterDescriptors) as RriFilterKey[]) {
+const rriFiltersToSelectedOptions = (filters: RriFilters): SelectedOptions => {
+  const parts: SelectedOptions = {};
+  for (const key of Object.keys(FILTER_DESCRIPTORS) as RriFilterKey[]) {
     if (!(key in filters)) {
       continue;
     }
 
-    const type = filterDescriptors[key];
+    const type = FILTER_DESCRIPTORS[key];
     if (type === 'date-range') {
       const filter = filters[key] as DateFilterData | undefined;
       if (filter?.min) {
-        parts.push(`${key}_min=${toIsoString(filter.min)}`);
+        parts[`${key}_min`] = [toIsoString(filter.min)];
       }
       if (filter?.max) {
-        parts.push(`${key}_max=${toIsoString(filter.max)}`);
+        parts[`${key}_max`] = [toIsoString(filter.max)];
       }
     }
     if (type === 'multi-select') {
       const values = filters[key] as string[] | undefined;
       if (values) {
-        parts.push(`${key}=${values.join(',')}`);
+        parts[key] = values;
       }
     }
   }
-  return parts.join(FILTER_SEPARATOR);
+  return parts;
+};
+
+// Formats a set of SelectedOptions into the specific string format used by
+// RRI.
+// TODO: b/421989100 - Combine with stringifyFilters in search_param_utils.
+export const filtersToRriUrlString = (filters: SelectedOptions): string =>
+  Object.entries(filters)
+    .filter(([_key, values]) => values && values[0])
+    .map(([key, values]) =>
+      values.length > 1
+        ? `${key}=${values.map((v) => v).join(MULTIVALUE_SEPARATOR)}`
+        : `${key}=${values[0]}`,
+    )
+    .join(FILTER_SEPARATOR);
+
+const filtersToUrlString = (filters: RriFilters): string => {
+  return filtersToRriUrlString(rriFiltersToSelectedOptions(filters));
 };
 
 const filtersToAip = (filters: RriFilters): string => {
   const parts: string[] = [];
-  for (const key of Object.keys(filterDescriptors) as RriFilterKey[]) {
+  for (const key of Object.keys(FILTER_DESCRIPTORS) as RriFilterKey[]) {
     if (!(key in filters)) {
       continue;
     }
 
-    const type = filterDescriptors[key];
+    const type = FILTER_DESCRIPTORS[key];
 
     if (type === 'date-range') {
       const filter = filters[key] as DateFilterData | undefined;

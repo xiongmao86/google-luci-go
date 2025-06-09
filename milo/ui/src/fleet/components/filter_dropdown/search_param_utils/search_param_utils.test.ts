@@ -93,6 +93,26 @@ const justParseCases: [SelectedOptions, string][] = [
   ],
   [
     {
+      key: ['value'],
+    },
+    'key=value',
+  ],
+  [
+    {
+      key1: ['value1'],
+      expected_eta_min: ['2025-06-08'],
+      expected_eta_max: ['2026-04-30'],
+    },
+    'key1=value1 expected_eta_min=2025-06-08 expected_eta_max=2026-04-30',
+  ],
+  [
+    {
+      key: ['value'],
+    },
+    'key= value',
+  ],
+  [
+    {
       'labels.key': ['value1'],
     },
     'labels.key="value1"',
@@ -137,9 +157,9 @@ describe('multi_select_search_param_utils', () => {
         parseFilters('labels.key = ( "value" OR )').error?.message,
       ).toEqual('Found a hanging ORs');
     });
-    it('throws on an unexpected character', () => {
-      expect(parseFilters('labels.key = value').error?.message).toEqual(
-        "Unexpected character 'v': should be one of '(\"'",
+    it('throws on hanging quotation mark', () => {
+      expect(parseFilters('labels.key = "value').error?.message).toEqual(
+        'Found hanging quotation mark.',
       );
     });
   });
