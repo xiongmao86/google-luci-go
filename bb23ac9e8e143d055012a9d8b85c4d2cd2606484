@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a454f934_81f69ebd",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/search_param_utils/search_param_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-09T21:59:27Z",
+      "side": 1,
+      "message": "As I thought about this more, maybe one way to summarize my PoV here is: \n\nI\u0027m not really looking to share logic on the semantics of how the different filters work but rather on the actual string parsing involved in translating filter selections to and from AIP 160. \n\nThe design I think we should for is one where we have shared logic for:\n\n1. Converting a generic set of filter selections into an AIP 160 compliant format\n2. Parsing a filter string into a consistent data structure of selected options. \n\nI don\u0027t think we should try to share code for customization for date ranges at this time - but I also believe this customization can be built on top of a base of shared code, which is a change I had made in this CL in order to make date range selection still work as we shared more code.\n\nIf we go with this direction, I see this CL as one step one a refactor that can eventually end up deleting some of our duplicated code by applying the principles above.",
+      "parentUuid": "5ae3022d_0c1826d1",
+      "revId": "bb23ac9e8e143d055012a9d8b85c4d2cd2606484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bd5c3572_3ae528fb",
