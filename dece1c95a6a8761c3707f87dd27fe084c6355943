@@ -123,6 +123,24 @@
       "parentUuid": "13fd1810_b4119f5d",
       "revId": "dece1c95a6a8761c3707f87dd27fe084c6355943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6213e3cf_96afef80",
+        "filename": "milo/ui/src/fleet/components/error_handling/unhandled_error_logger.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-06-09T14:00:18Z",
+      "side": 1,
+      "message": "Regarding the duplicates seems there is no any, cause anything caught by `ErrorBoundary` doesn\u0027t propagate anymore.\nAdded informative comments for the handlers, agree it would be helpful.\nNice catch regarding the infinite loop. Didn\u0027t thought about that. It was indeed getting into an one. I enclosed handlers\u0027 bodies inside a try catch so it can prevent that.",
+      "parentUuid": "243e1c23_30ddc2a3",
+      "revId": "dece1c95a6a8761c3707f87dd27fe084c6355943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
