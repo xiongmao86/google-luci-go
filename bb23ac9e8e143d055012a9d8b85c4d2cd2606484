@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebcec26c_eda1a391",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/search_param_utils/search_param_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-09T21:18:20Z",
+      "side": 1,
+      "message": "overall comment to the concept of sharing the code for filters. What value are we gaining from sharing this code? Is the logic underneath really the same thing? I\u0027m not really sure about that, as we are adding new types of filters for RRI and they might be extended in the future. I would suggest to [AHA](https://dev.to/cher/avoiding-hasty-abstractions-aha-programming-3d3b)",
+      "revId": "bb23ac9e8e143d055012a9d8b85c4d2cd2606484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bd5c3572_3ae528fb",
@@ -32,6 +49,23 @@
           ]
         }
       ],
+      "revId": "bb23ac9e8e143d055012a9d8b85c4d2cd2606484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "185bfad4_69ff9855",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/use_rri_filters.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-09T21:18:20Z",
+      "side": 1,
+      "message": "how does it work for range filters?",
       "revId": "bb23ac9e8e143d055012a9d8b85c4d2cd2606484",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
