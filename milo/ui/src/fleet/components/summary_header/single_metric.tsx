@@ -78,25 +78,33 @@ export function SingleMetric({
     </>
   );
 
+  const extraStyles = filterUrl ? {} : { cursor: 'default' };
+
   return (
     <>
-      {filterUrl && (
-        <Button
-          variant="text"
-          sx={{
-            marginRight: 'auto',
-            display: 'block',
-            textAlign: 'left',
-            color: theme.palette.text.primary,
-          }}
-          onClick={() => {
-            navigate(filterUrl);
-          }}
-        >
-          {content}
-        </Button>
-      )}
-      {!filterUrl && <div css={{ marginRight: 'auto' }}>{content}</div>}
+      <Button
+        variant="text"
+        sx={{
+          marginRight: 'auto',
+          display: 'flex',
+          flexDirection: 'column',
+          textAlign: 'left',
+          justifyContent: 'flex-start',
+          alignItems: 'flex-start',
+          minHeight: '90px', // Prevent layout shift when loading data.
+          color: theme.palette.text.primary,
+          ...extraStyles,
+        }}
+        onClick={
+          filterUrl
+            ? () => {
+                navigate(filterUrl);
+              }
+            : undefined
+        }
+      >
+        {content}
+      </Button>
     </>
   );
 }
