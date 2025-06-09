@@ -14,10 +14,11 @@
 
 import { SelectedOptions } from '@/fleet/types';
 
-// TODO: b/404269860 extract to a common location
+// TODO: b/404269860 - extract to a common location
 
 export const FILTERS_PARAM_KEY = 'filters';
 
+// TODO: Remove the need for this type by moving this code to use exceptions.
 export type GetFiltersResult =
   | { filters: SelectedOptions; error: undefined }
   | { filters: undefined; error: Error };
@@ -27,7 +28,7 @@ export type GetFiltersResult =
  *   'key1 = ("value1" OR "value2") key = "value"'.
  * Nested parentheses are not supported.
  * E.g.: 'fleet_labels.pool = ("default" OR "test")'
- * TODO: Consider moving this to a shared location
+ * TODO: b/404269860 - Consider moving this to a shared location
  */
 export const parseFilters = (
   str: string,
@@ -59,13 +60,19 @@ export const parseFilters = (
       return { filters: undefined, error: Error('Found a hanging ORs') };
     }
   } else if (rest[0] === '"') {
-    rhsEndIdx = rest.indexOf('"', 1) ?? rest.length;
+    rhsEndIdx = rest.indexOf('"', 1);
+    if (rhsEndIdx === -1) {
+      return {
+        filters: undefined,
+        error: Error('Found hanging quotation mark.'),
+      };
+    }
     values = [rest.substring(1, rhsEndIdx)];
   } else {
-    return {
-      filters: undefined,
-      error: Error(`Unexpected character '${rest[0]}': should be one of '("'`),
-    };
+    // If a value is not in quotes, we match everything until we hit a space.
+    rhsEndIdx = rest.indexOf(' ');
+    rhsEndIdx = rhsEndIdx > -1 ? rhsEndIdx : rest.length;
+    values = [rest.substring(0, rhsEndIdx)];
   }
 
   return parseFilters(rest.substring(rhsEndIdx + 1), {
@@ -98,20 +105,21 @@ export const stringifyFilters = (filters: SelectedOptions): string =>
 /**
  * Get the filter parameter from the URLSearchParams.
  */
-export function getFilterValue(params: URLSearchParams) {
+export function getFilterValue(params: URLSearchParams): string {
   return params.get(FILTERS_PARAM_KEY) ?? '';
 }
 
 /**
  * Get the filter from the URLSearchParams.
  */
-export function getFilters(params: URLSearchParams) {
+export function getFilters(params: URLSearchParams): GetFiltersResult {
   const result = getFilterValue(params);
   return parseFilters(result);
 }
 
 /**
- * Update the URLSearchParams with the new filter.
+ * Generates a function that takes in a URLSearchParams and updates it with
+ * the new filter.
  */
 export function filtersUpdater(newFilters: SelectedOptions) {
   return (params: URLSearchParams) => {
@@ -126,10 +134,28 @@ export function filtersUpdater(newFilters: SelectedOptions) {
 }
 
 /**
- * Get URL query part with provided filters.
+ * Takes an existing URLSearchParams and appends a new filter query to it.
+ * @param params Existing URL params which may include parameters other than filters
+ * @param filterName The name of the filter we're adding
+ * @param filterValue The values of the filter we're adding
+ * @param stringify An optional function to specify how stringification should
+ *    work.
+ * @returns A new URLSearchParams object with the new filters added.
  */
-export function getFilterQuery(newFilters: SelectedOptions): URLSearchParams {
-  const searchParams = new URLSearchParams();
-  searchParams.set(FILTERS_PARAM_KEY, stringifyFilters(newFilters));
-  return searchParams;
+export function addNewFilterToParams(
+  params: URLSearchParams,
+  filterName: string,
+  filterValue: string[],
+  // TODO: b/421989100 - Remove the need for this parameter by unifying RRI
+  // and device list page filters.
+  stringify = stringifyFilters,
+): URLSearchParams {
+  const existingFilters = getFilters(params).filters;
+  const newParams = new URLSearchParams(params);
+  const newFilters = stringify({
+    ...existingFilters,
+    [filterName]: filterValue,
+  });
+  newParams.set(FILTERS_PARAM_KEY, newFilters);
+  return newParams;
 }
