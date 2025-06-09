@@ -159,6 +159,24 @@
       "parentUuid": "6213e3cf_96afef80",
       "revId": "dece1c95a6a8761c3707f87dd27fe084c6355943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3c5a0ad_b08ffea4",
+        "filename": "milo/ui/src/fleet/components/error_handling/unhandled_error_logger.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-06-09T14:49:35Z",
+      "side": 1,
+      "message": "That\u0027s also true :) e.g. if it is a rejected promise inside the unhandledrejection handler it still goes into infinite loop. Will see what I can do about it.",
+      "parentUuid": "0cdbef56_4c0c43cc",
+      "revId": "dece1c95a6a8761c3707f87dd27fe084c6355943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
