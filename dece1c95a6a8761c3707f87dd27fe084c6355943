@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6254e63_9638d020",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-09T11:27:15Z",
+      "side": 1,
+      "message": "I think `RecoverableLoggerErrorBoundary` is missing from `fleet/pages/sandbox_page/`",
+      "revId": "dece1c95a6a8761c3707f87dd27fe084c6355943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85c00843_31ed4b5f",
