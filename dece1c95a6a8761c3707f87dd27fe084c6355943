@@ -87,6 +87,24 @@
       "parentUuid": "85c00843_31ed4b5f",
       "revId": "dece1c95a6a8761c3707f87dd27fe084c6355943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13fd1810_b4119f5d",
+        "filename": "milo/ui/src/fleet/components/error_handling/unhandled_error_logger.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-09T12:40:15Z",
+      "side": 1,
+      "message": "Ann ok that makes sense. Are we sure that we also don\u0027t get any duplicates?\nCould be good to add a comment here specifying what type of errors we are handling",
+      "parentUuid": "4f36fe85_b84cf65e",
+      "revId": "dece1c95a6a8761c3707f87dd27fe084c6355943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
