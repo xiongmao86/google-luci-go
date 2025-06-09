@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3dce5e3_f384098d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-09T04:03:15Z",
+      "side": 1,
+      "message": "Nit: I think we should make this the first line of the commit message. Also, usually I\u0027d name the commit something like \"[Fleet Console] Enhance error messages\" since we work in a big monorepo and commit messages for one area show up for everyone in the repo.",
+      "revId": "b565b1d847ea854009d9d40ca88637984d965828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9ce17f8_59cdb8b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-09T04:03:15Z",
+      "side": 1,
+      "message": "Nit: This seems to not be linkified - I think the more common format is \"Bug:401486024\" - Try that and see if it works.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "b565b1d847ea854009d9d40ca88637984d965828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "38688dfd_c258330f",
