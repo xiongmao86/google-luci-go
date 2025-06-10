@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c9ca650_9171db91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-10T08:38:20Z",
+      "side": 1,
+      "message": "This does not compile, `selectedFilters` is still passed to `\u003cMainMetrics /\u003e` in the device list page",
+      "revId": "ca2e7bee2b4d37b5870e32ae899616a6fa2c867c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
