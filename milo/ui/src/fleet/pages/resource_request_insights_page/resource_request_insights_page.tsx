@@ -200,7 +200,7 @@ export const ResourceRequestListPage = () => {
           onFiltersChange: setCurrentFilters,
           onClose: clearSelections,
         },
-      } satisfies FilterCategoryData<ResourceRequestInsightsOptionComponentProps>;
+      } as FilterCategoryData<ResourceRequestInsightsOptionComponentProps>;
     });
 
   const handleSortModelChange = (newSortModel: GridSortModel) => {
