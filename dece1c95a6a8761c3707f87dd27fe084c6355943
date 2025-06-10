@@ -195,6 +195,24 @@
       "parentUuid": "6213e3cf_96afef80",
       "revId": "dece1c95a6a8761c3707f87dd27fe084c6355943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c74afef_407aeaa5",
+        "filename": "milo/ui/src/fleet/components/error_handling/unhandled_error_logger.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-06-10T10:31:05Z",
+      "side": 1,
+      "message": "Added a description about the handlers, and await for the logger to not get into infinite loop",
+      "parentUuid": "21bd20fa_943ea910",
+      "revId": "dece1c95a6a8761c3707f87dd27fe084c6355943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
