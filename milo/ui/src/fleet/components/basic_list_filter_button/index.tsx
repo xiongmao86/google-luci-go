@@ -15,7 +15,6 @@
 import { MenuList } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
 
-import { COMMON_DEVICE_FILTERS } from '@/fleet/config/device_config';
 import { OptionCategory, SelectedOptions } from '@/fleet/types';
 import { fuzzySort, fuzzySubstring } from '@/fleet/utils/fuzzy_sort';
 
@@ -26,16 +25,18 @@ import {
 } from '../filter_dropdown/filter_dropdown';
 import { OptionsMenu } from '../filter_dropdown/options_menu';
 
-export function DeviceListFilterButton({
+export function BasicListFilterButton({
   filterOptions,
   selectedOptions,
   onSelectedOptionsChange,
   isLoading,
+  commonOptions,
 }: {
   filterOptions: OptionCategory[];
   selectedOptions: SelectedOptions;
   onSelectedOptionsChange: (newSelectedOptions: SelectedOptions) => void;
   isLoading?: boolean;
+  commonOptions?: string[];
 }) {
   const [tempSelectedOptions, setTempSelectedOptions] =
     useState<SelectedOptions>(selectedOptions);
@@ -48,7 +49,7 @@ export function DeviceListFilterButton({
     setTempSelectedOptions(selectedOptions);
   }, [setTempSelectedOptions, selectedOptions]);
 
-  const filterCategoryDatas: FilterCategoryData<DeviceListFilterOptionComponentProps>[] =
+  const filterCategoryDatas: FilterCategoryData<BasicListFilterOptionComponentProps>[] =
     filterOptions.map((option) => {
       return {
         label: option.label,
@@ -78,7 +79,7 @@ export function DeviceListFilterButton({
             }),
           onClose: clearSelections,
         },
-      } as FilterCategoryData<DeviceListFilterOptionComponentProps>;
+      } as FilterCategoryData<BasicListFilterOptionComponentProps>;
     });
 
   return (
@@ -88,12 +89,12 @@ export function DeviceListFilterButton({
       onApply={() => {
         onSelectedOptionsChange(tempSelectedOptions);
       }}
-      commonOptions={COMMON_DEVICE_FILTERS}
+      commonOptions={commonOptions}
     />
   );
 }
 
-interface DeviceListFilterOptionComponentProps {
+interface BasicListFilterOptionComponentProps {
   option: OptionCategory;
   selectedOptions: string[];
   onSelectedOptionsChange: (newSelectedOptions: string[]) => void;
@@ -108,7 +109,7 @@ const OptionComponent = ({
     onSelectedOptionsChange,
     onClose,
   },
-}: OptionComponentProps<DeviceListFilterOptionComponentProps>) => {
+}: OptionComponentProps<BasicListFilterOptionComponentProps>) => {
   useEffect(() => () => onClose(), [onClose]);
 
   const flipOption = (o2Value: string) => {
