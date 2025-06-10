@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c9f3c65_decf312e",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/rri_summary_header.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-10T11:18:03Z",
+      "side": 1,
+      "message": "would it be possible to call `useRriFilters()` instead? I think it  should be the single point of contact with the URL and AIP logic",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 4
+      },
+      "revId": "3a8703e00c8670b73e2f4e2beef5651fb2c175cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
