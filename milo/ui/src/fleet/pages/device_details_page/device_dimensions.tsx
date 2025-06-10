@@ -14,7 +14,7 @@
 
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 
-import { DeviceDataCell } from '@/fleet/components/device_table/device_data_cell';
+import { CellWithTooltip } from '@/fleet/components/table/cell_with_tooltip';
 import {
   COLUMN_OVERRIDES,
   labelValuesToString,
@@ -52,7 +52,7 @@ export const DeviceDimensions = ({ device }: DeviceDimensionsProps) => {
       flex: 3,
       renderCell: (props: GridRenderCellParams) =>
         COLUMN_OVERRIDES[props.id]?.renderCell?.(props) || (
-          <DeviceDataCell {...props}></DeviceDataCell>
+          <CellWithTooltip {...props}></CellWithTooltip>
         ),
     },
   ];
