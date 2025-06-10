@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c8743f6_52fafc0a",
+        "filename": "milo/ui/src/build/legacy/build_page/build_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-10T01:01:33Z",
+      "side": 1,
+      "message": "That is where I had it initially, but there were major problems trying to integrate with the MobX store.  It worked out much simpler here.",
+      "parentUuid": "4651e843_1e85dcfe",
+      "revId": "85cab5a1df87ea151add0622dcff7e32c154844d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25f0b01c_1ff15580",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-10T00:25:10Z",
       "side": 1,
       "message": "we should move this to a function so that when it\u0027s time to use the new URL format we only need to change one place. I think we already had one, or we don\u0027t?",
+      "revId": "85cab5a1df87ea151add0622dcff7e32c154844d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e96c135c_b4899138",
+        "filename": "milo/ui/src/build/legacy/build_page/build_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-10T01:01:33Z",
+      "side": 1,
+      "message": "Will fix in subsequent CL if required.",
+      "parentUuid": "25f0b01c_1ff15580",
       "revId": "85cab5a1df87ea151add0622dcff7e32c154844d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
