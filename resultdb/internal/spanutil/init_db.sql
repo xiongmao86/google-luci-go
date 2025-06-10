@@ -22,7 +22,17 @@ CREATE TABLE Invocations (
   -- Identifies an invocation.
   -- Format: "${hex(sha256(user_provided_id)[:8])}:${user_provided_id}".
   -- SQL query construction: "CONCAT(SUBSTR(TO_HEX(SHA256(${user_provided_id})), 0, 8), ':', ${user_provided_id})"
+  --
+  -- For root invocations and legacy invocations, the user_provided_id is the user-provided invocation / root invocation ID.
+  -- For work units, the user_provided_id is the '${parent_invocation_id}:${user_provided_work_unit_id}'.
   InvocationId STRING(MAX) NOT NULL,
+
+  -- The invocation type.
+  -- One of the following values:
+  -- - Root Invocation = 1
+  -- - Work Unit = 2
+  -- - Legacy (mixed) = 3
+  Type INT64,
 
   -- A random value in [0, Shards) where Shards constant is
   -- defined in code.
@@ -33,6 +43,16 @@ CREATE TABLE Invocations (
 
   -- Invocation state, see InvocationState in invocation.proto
   State INT64 NOT NULL,
+
+  -- ID of the parent (including invocation).
+  -- Only applicable for work unit invocations.
+  -- Format: "${hex(sha256(user_provided_id)[:8])}:${user_provided_id}".
+  RootInvocationId STRING(MAX),
+
+  -- ID of the parent work unit (if any).
+  -- Only applicable for work unit invocations.
+  -- Not prefixed with any hashes.
+  ParentWorkUnitId STRING(MAX),
 
   -- Security realm this invocation belongs to.
   -- Used to enforce ACLs.
