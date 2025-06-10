@@ -175,6 +175,24 @@
       "parentUuid": "185bfad4_69ff9855",
       "revId": "bb23ac9e8e143d055012a9d8b85c4d2cd2606484",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3198efa_22e62f60",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/use_rri_filters.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-10T11:32:41Z",
+      "side": 1,
+      "message": "I\u0027m not sure if it\u0027s possible to have AIP string generation independent for all filters. E.g. date filter has a different AIP representation than multiselect filter. And I believe any new filter type will likely have a separate translation. The solution that me and Pietro imagined is to have a set of helper methods for the translations and have each filter directly assigned this helper method",
+      "parentUuid": "0e187c53_e50ed50c",
+      "revId": "bb23ac9e8e143d055012a9d8b85c4d2cd2606484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
