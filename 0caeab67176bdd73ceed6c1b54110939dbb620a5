@@ -77,6 +77,30 @@
       ],
       "revId": "0caeab67176bdd73ceed6c1b54110939dbb620a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81e981a_20b5e54a",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/device_dimensions.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-06-10T10:33:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91a61083_ba71ce2c",
+      "range": {
+        "startLine": 45,
+        "startChar": 32,
+        "endLine": 45,
+        "endChar": 71
+      },
+      "revId": "0caeab67176bdd73ceed6c1b54110939dbb620a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
