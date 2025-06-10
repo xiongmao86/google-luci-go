@@ -58,6 +58,10 @@ import { useDeviceDimensions } from './use_device_dimensions';
 const DEFAULT_PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 const DEFAULT_PAGE_SIZE = 100;
 
+
+
+THIS IS NOT VALID JAVASCRIPT
+
 export const DeviceListPage = () => {
   const [searchParams, setSearchParams] = useSyncedSearchParams();
   const [orderByParam] = useOrderByParam();
