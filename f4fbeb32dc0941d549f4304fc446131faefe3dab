@@ -44,6 +44,24 @@
       ],
       "revId": "f4fbeb32dc0941d549f4304fc446131faefe3dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd89d378_b2035824",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/bot_data.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-10T14:53:39Z",
+      "side": 1,
+      "message": "Thank you, Tidiane! I think this is a great idea, and I like the UX you came up with!",
+      "parentUuid": "3418bee4_ba782ff9",
+      "revId": "f4fbeb32dc0941d549f4304fc446131faefe3dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

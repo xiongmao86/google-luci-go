@@ -1,0 +1,66 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "841688e6_573cc389",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-10T14:53:39Z",
+      "side": 1,
+      "message": "Nice!! The demo looks great. Just one nit~",
+      "revId": "bb32ec0a4194cc35a9163e08eff7db1fd4b31f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00619779_bfc1f340",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/bot_data.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-10T14:53:39Z",
+      "side": 1,
+      "message": "I have one style nit: https://screenshot.googleplex.com/AZdm5skf2qSuvAN\n\nThe drop shadows on the accordions feel different in style from the light gray 1px borders we use throughout the app. For consistency, we should use the same light grey border style. This style will also be more compliant with http://go/at\u0026d-spec",
+      "fixSuggestions": [
+        {
+          "fixId": "6194bc1b_a31cd392",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/pages/device_details_page/bot_data.tsx",
+              "range": {
+                "startLine": 182,
+                "startChar": 0,
+                "endLine": 183,
+                "endChar": 0
+              },
+              "replacement": "      \u003cAccordion variant\u003d\"outlined\" sx\u003d{{ mb: 2 }}\u003e\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/pages/device_details_page/bot_data.tsx",
+              "range": {
+                "startLine": 198,
+                "startChar": 0,
+                "endLine": 199,
+                "endChar": 0
+              },
+              "replacement": "      \u003cAccordion variant\u003d\"outlined\"\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bb32ec0a4194cc35a9163e08eff7db1fd4b31f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
