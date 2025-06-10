@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c7af4f_70182f1f",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/search_param_utils/search_param_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-10T11:14:05Z",
+      "side": 1,
+      "message": "Thank you for the explanation and for splitting the CL, I think that\u0027s a great approach. I agree that having the code similar between devices list and here is probably beneficial. To answer the point on what we are gaining by splitting up this code - it\u0027s more a matter of saving time. The more we think about sharing the code the more time we will spend on refactoring, trying to make the solution as flexible as possible, supporting both pages at the same time. That\u0027s why I\u0027m a bit sceptical towards spending time on trying to work that out, as these things are simple to implement separately by each page and I\u0027m not convinced that it would be a big benefit to have it use the same underlying implementations as it just adds another layer of abstraction.\n\nI\u0027m also a little bit confused, as you\u0027re mentioning the parsing/translating to AIP, but the code changes are related to the URL string only, unless I\u0027m missing something. Are you planning to abstract the AIP generation as well?\n\nAlso this part looks to me like a wrapper on top of stringify function and it does very little except for calling this stringify function. I don\u0027t really see a value in abstracting the `new URLSearchParams` and `newParams.set`, I believe it only adds complexity",
+      "parentUuid": "c3ebdaac_b98bdf2a",
+      "revId": "bb23ac9e8e143d055012a9d8b85c4d2cd2606484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bd5c3572_3ae528fb",
@@ -103,6 +121,23 @@
           ]
         }
       ],
+      "revId": "bb23ac9e8e143d055012a9d8b85c4d2cd2606484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a8402bf_818b1d5e",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/use_rri_filters.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-10T11:14:05Z",
+      "side": 1,
+      "message": "looking at the changes here it looks like there is more logic here now than there was before. Instead of having this function directly translate to the url string we are first converting it to SelectedOptions and then we have quite an abstract logic to translate SelectedOptions to url string.\n\nThen also I\u0027m not sure SelectedOptions is a correct representation of our filters. It forces us to use the `string: string[]` format which makes date range filters implicitly required to have always an array with one value. This seems like an unnecessary constraint which will make adding new types of filters more difficult. And the translation to AIP still cannot be generic, because we need to know that `A_min\u003dx` and `A_max\u003dy` needs to be translated to \"A \u003e\u003d x AND A \u003c\u003d y\"",
       "revId": "bb23ac9e8e143d055012a9d8b85c4d2cd2606484",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
