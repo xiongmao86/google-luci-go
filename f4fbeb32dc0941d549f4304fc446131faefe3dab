@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3418bee4_ba782ff9",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/bot_data.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-06-10T12:09:00Z",
+      "side": 1,
+      "message": "The original request was to add `drone_server` which is available inside the bot\u0027s dimensions. However, since we are only displaying the state currently, I can imagine users missing other information too. Therefore, I have added a new dimensions section but also some bot details to reduce the need to go to Swarming for the same info.",
+      "fixSuggestions": [
+        {
+          "fixId": "7c2e231e_7e01b20b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/pages/device_details_page/bot_data.tsx",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "  const droneServer \u003d\n    botData.info?.dimensions?.find((d) \u003d\u003e d.key \u003d\u003d\u003d \u0027drone_server\u0027)?.value[0] ||\n    \u0027\u0027;\n\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/pages/device_details_page/bot_data.tsx",
+              "range": {
+                "startLine": 177,
+                "startChar": 0,
+                "endLine": 177,
+                "endChar": 0
+              },
+              "replacement": "            /\u003e\n            \u003cInfoRow\n              label\u003d\"Drone Server\"\n              value\u003d{droneServer}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f4fbeb32dc0941d549f4304fc446131faefe3dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
