@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4651e843_1e85dcfe",
+        "filename": "milo/ui/src/build/legacy/build_page/build_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-10T00:25:10Z",
+      "side": 1,
+      "message": "Should this logic be moved to the `test_results_tab.tsx`? there is a component there where you can pretty much do everything being done here and simplify things because we know that this will only happen in the `test-results` tab route.",
+      "revId": "85cab5a1df87ea151add0622dcff7e32c154844d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25f0b01c_1ff15580",
+        "filename": "milo/ui/src/build/legacy/build_page/build_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-10T00:25:10Z",
+      "side": 1,
+      "message": "we should move this to a function so that when it\u0027s time to use the new URL format we only need to change one place. I think we already had one, or we don\u0027t?",
+      "revId": "85cab5a1df87ea151add0622dcff7e32c154844d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
