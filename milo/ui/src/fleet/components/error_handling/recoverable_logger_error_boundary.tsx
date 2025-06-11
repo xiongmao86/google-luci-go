@@ -43,7 +43,6 @@ export function RecoverableLoggerErrorBoundary({
   children,
 }: RecoverableLoggerErrorBoundaryProps) {
   const { logger } = useLogger();
-
   const handleError = (error: Error, info: ErrorInfo) => {
     logger({
       message: error.message,
