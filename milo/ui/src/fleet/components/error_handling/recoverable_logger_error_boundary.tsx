@@ -43,9 +43,8 @@ export function RecoverableLoggerErrorBoundary({
   children,
 }: RecoverableLoggerErrorBoundaryProps) {
   const { logger } = useLogger();
-
-  const handleError = (error: Error, info: ErrorInfo) => {
-    logger({
+  const handleError = async (error: Error, info: ErrorInfo) => {
+    await logger({
       message: error.message,
       source: '',
       lineno: -1,
