@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c898bd_4c73da60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-11T07:53:36Z",
+      "side": 1,
+      "message": "LGTM, but let Matthew to be the final approver.",
+      "revId": "a2f95ca079a7c465d8832fa79e0912867d3176b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ba5f6da_f06732b5",
