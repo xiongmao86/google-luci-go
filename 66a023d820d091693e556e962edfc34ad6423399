@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a7b5a4c_3c42290b",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/artifact_tree_node/artifact_tree_node.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-11T06:56:16Z",
+      "side": 1,
+      "message": "should it be global, or do we want to highlight only the first match?",
+      "range": {
+        "startLine": 52,
+        "startChar": 57,
+        "endLine": 52,
+        "endChar": 58
+      },
+      "revId": "66a023d820d091693e556e962edfc34ad6423399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac6220e_0638e48c",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/artifact_tree_view.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-11T06:56:16Z",
+      "side": 1,
+      "message": "optional: minor point, but isn\u0027t there a useDebounce in one of the libraries we use?\n\nhttps://github.com/streamich/react-use/blob/master/docs/useDebounce.md\n\nI\u0027m not sure it actually makes the code any clearer though.",
+      "revId": "66a023d820d091693e556e962edfc34ad6423399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d581ecd6_650741e9",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/artifact_tree_view.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-11T06:56:16Z",
+      "side": 1,
+      "message": "localeLowerCase?",
+      "range": {
+        "startLine": 158,
+        "startChar": 38,
+        "endLine": 158,
+        "endChar": 49
+      },
+      "revId": "66a023d820d091693e556e962edfc34ad6423399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
