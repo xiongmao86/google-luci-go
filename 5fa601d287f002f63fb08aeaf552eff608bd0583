@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f1aa4b9_867f18b3",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_breadcrumbs.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-11T01:59:21Z",
+      "side": 1,
+      "message": "There is also a module,\n\nIt should be invocation / module / coarse / fine / test case",
+      "revId": "5fa601d287f002f63fb08aeaf552eff608bd0583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "255370e1_3ec57879",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_breadcrumbs.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-11T01:59:21Z",
+      "side": 1,
+      "message": "Please don\u0027t call it suite, this is not accurate.  Either look up the correct names from the ResultDB Scheme RPC, or leave any description out for now.",
+      "revId": "5fa601d287f002f63fb08aeaf552eff608bd0583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
