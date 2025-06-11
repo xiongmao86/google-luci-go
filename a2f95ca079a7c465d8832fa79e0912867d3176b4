@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ba5f6da_f06732b5",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-11T07:52:52Z",
+      "side": 1,
+      "message": "nits: `${root_invocation_id}:${user_provided_work_unit_id}`",
+      "revId": "a2f95ca079a7c465d8832fa79e0912867d3176b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "399ae19b_521f2038",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-11T07:52:52Z",
+      "side": 1,
+      "message": "Empty value for this field should be interpreted as LEGACY?",
+      "revId": "a2f95ca079a7c465d8832fa79e0912867d3176b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "230fedc0_45a86c6e",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-11T07:52:52Z",
+      "side": 1,
+      "message": "nits: maybe `${hex(sha256(root_invocation_id)[:8])}:${root_invocation_id}` is clearer ?",
+      "revId": "a2f95ca079a7c465d8832fa79e0912867d3176b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b48fef0c_382c9632",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-11T07:52:52Z",
+      "side": 1,
+      "message": "What\u0027s the benefit of prefix the hash to this field?",
+      "revId": "a2f95ca079a7c465d8832fa79e0912867d3176b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c7c3b5_621efe99",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-11T07:52:52Z",
+      "side": 1,
+      "message": "We need a index on this",
+      "revId": "a2f95ca079a7c465d8832fa79e0912867d3176b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
