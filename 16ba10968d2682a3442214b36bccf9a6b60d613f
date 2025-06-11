@@ -63,6 +63,30 @@
       },
       "revId": "16ba10968d2682a3442214b36bccf9a6b60d613f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a8a716_da71a633",
+        "filename": "milo/ui/src/fleet/hooks/logger.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-06-11T10:50:02Z",
+      "side": 1,
+      "message": "That\u0027s actually about the backend. Here I wanna check whether frontend runs on the localhost.",
+      "parentUuid": "c36126a1_6801c462",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "16ba10968d2682a3442214b36bccf9a6b60d613f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
