@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db404ce9_7a014e3c",
+        "filename": "milo/ui/src/fleet/components/basic_filter_bar/index.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-06-11T13:48:53Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this component also be generalized?",
+      "fixSuggestions": [
+        {
+          "fixId": "8f28a74c_3df29107",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/basic_filter_bar/index.tsx",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "import { BasicListSelectedChip } from \u0027@/fleet/components/basic_list_selected_chip\u0027;\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/basic_filter_bar/index.tsx",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "            \u003cBasicListSelectedChip\n"
+            }
+          ]
+        }
+      ],
+      "revId": "34b9ffba143aa3499e55ebe17498a11911cf0e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e5fb079_384b1185",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-06-11T13:48:53Z",
+      "side": 1,
+      "message": "Nit: remove redundant comment",
+      "fixSuggestions": [
+        {
+          "fixId": "bb0837d1_a17a9b5e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "34b9ffba143aa3499e55ebe17498a11911cf0e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91c0f9e9_17ef12c1",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-06-11T13:48:53Z",
+      "side": 1,
+      "message": "One thing you might consider is https://mui.com/toolpad/core/react-use-notifications/ instead of manually handling warnings.\nIt is already used in here: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/components/device_table/export_button.tsx;l\u003d54\n\nThough this shouldn\u0027t be an obstacle for this CL, so you can resolve this.",
+      "revId": "34b9ffba143aa3499e55ebe17498a11911cf0e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3ef7329_d763ccda",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-06-11T13:48:53Z",
+      "side": 1,
+      "message": "please change the `contentGroup` and the `pageTitle` below.",
+      "fixSuggestions": [
+        {
+          "fixId": "af1ef563_43d0a5ab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+              "range": {
+                "startLine": 424,
+                "startChar": 0,
+                "endLine": 426,
+                "endChar": 0
+              },
+              "replacement": "    \u003cTrackLeafRoutePageView contentGroup\u003d\"fleet-console-repairs\"\u003e\n      \u003cFleetHelmet pageTitle\u003d\"Repairs\" /\u003e\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+              "range": {
+                "startLine": 429,
+                "startChar": 0,
+                "endLine": 430,
+                "endChar": 0
+              },
+              "replacement": "        key\u003d\"fleet-repairs-page\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "34b9ffba143aa3499e55ebe17498a11911cf0e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb031884_7618b62e",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-06-11T13:48:53Z",
+      "side": 1,
+      "message": "You can now use the `RecoverableLoggerErrorBoundary`",
+      "fixSuggestions": [
+        {
+          "fixId": "1bc64a5f_2fe210f6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "import { RecoverableLoggerErrorBoundary } from \u0027@/common/components/error_handling\u0027;\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+              "range": {
+                "startLine": 426,
+                "startChar": 0,
+                "endLine": 427,
+                "endChar": 0
+              },
+              "replacement": "      \u003cRecoverableLoggerErrorBoundary\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+              "range": {
+                "startLine": 433,
+                "startChar": 0,
+                "endLine": 435,
+                "endChar": 0
+              },
+              "replacement": "        \u003c/LoggedInBoundary\u003e      \n      \u003c/RecoverableLoggerErrorBoundary\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "34b9ffba143aa3499e55ebe17498a11911cf0e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72d0f9fc_77facdff",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-06-11T13:48:53Z",
+      "side": 1,
+      "message": "please change the key, also I guess the `DeviceListPage` component name ?",
+      "fixSuggestions": [
+        {
+          "fixId": "4e6f7bb1_a27231a5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "export const RepairsPageContent \u003d () \u003d\u003e {\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+              "range": {
+                "startLine": 429,
+                "startChar": 0,
+                "endLine": 430,
+                "endChar": 0
+              },
+              "replacement": "        key\u003d\"fleet-repairs-page\"\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+              "range": {
+                "startLine": 432,
+                "startChar": 0,
+                "endLine": 433,
+                "endChar": 0
+              },
+              "replacement": "          \u003cRepairsPageContent /\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "34b9ffba143aa3499e55ebe17498a11911cf0e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
