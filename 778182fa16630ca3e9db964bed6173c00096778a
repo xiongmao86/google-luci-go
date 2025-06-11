@@ -51,6 +51,24 @@
       ],
       "revId": "778182fa16630ca3e9db964bed6173c00096778a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b58f04_66d4eb86",
+        "filename": "milo/ui/src/fleet/hooks/logger.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-06-11T22:48:47Z",
+      "side": 1,
+      "message": "Will check if there is any in the luci ui repo.",
+      "parentUuid": "34c90e9b_d41253b6",
+      "revId": "778182fa16630ca3e9db964bed6173c00096778a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
