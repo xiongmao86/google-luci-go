@@ -46,6 +46,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f735f5d9_c0f4b37a",
+        "filename": "milo/ui/src/fleet/components/basic_filter_bar/index.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-11T16:28:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db404ce9_7a014e3c",
+      "revId": "34b9ffba143aa3499e55ebe17498a11911cf0e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e5fb079_384b1185",
@@ -81,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48898f44_4e3aef11",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-11T16:28:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e5fb079_384b1185",
+      "revId": "34b9ffba143aa3499e55ebe17498a11911cf0e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91c0f9e9_17ef12c1",
@@ -94,6 +130,24 @@
       "writtenOn": "2025-06-11T13:48:53Z",
       "side": 1,
       "message": "One thing you might consider is https://mui.com/toolpad/core/react-use-notifications/ instead of manually handling warnings.\nIt is already used in here: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/components/device_table/export_button.tsx;l\u003d54\n\nThough this shouldn\u0027t be an obstacle for this CL, so you can resolve this.",
+      "revId": "34b9ffba143aa3499e55ebe17498a11911cf0e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffaaa735_9cd0ec20",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-11T16:28:47Z",
+      "side": 1,
+      "message": "I have a vague memory of looking at this when implementing the alerts in the devices page but I don\u0027t remember why I chose against it. \nI think for now I\u0027ll keep it as is since its already working in the devices page but I\u0027ll definitely keep an eye out for a future refactor",
+      "parentUuid": "91c0f9e9_17ef12c1",
       "revId": "34b9ffba143aa3499e55ebe17498a11911cf0e3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +193,24 @@
           ]
         }
       ],
+      "revId": "34b9ffba143aa3499e55ebe17498a11911cf0e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc1cbac8_d908c803",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-11T16:28:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3ef7329_d763ccda",
       "revId": "34b9ffba143aa3499e55ebe17498a11911cf0e3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -198,6 +270,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81b55ce6_ef7825eb",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-11T16:28:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb031884_7618b62e",
+      "revId": "34b9ffba143aa3499e55ebe17498a11911cf0e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72d0f9fc_77facdff",
@@ -249,6 +339,24 @@
           ]
         }
       ],
+      "revId": "34b9ffba143aa3499e55ebe17498a11911cf0e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60ca5f74_e454e3f4",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-11T16:28:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72d0f9fc_77facdff",
       "revId": "34b9ffba143aa3499e55ebe17498a11911cf0e3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
