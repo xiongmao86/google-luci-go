@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "914b7e1f_439df815",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-11T08:59:14Z",
+      "side": 1,
+      "message": "Why this change? I generally prefer `satisfies` to `as`",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "947a8baf_576779bf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+              "range": {
+                "startLine": 203,
+                "startChar": 0,
+                "endLine": 204,
+                "endChar": 0
+              },
+              "replacement": "      } satisfies FilterCategoryData\u003cResourceRequestInsightsOptionComponentProps\u003e;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "89529c3bc196b37a923bcef5040728ffb2e98dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
