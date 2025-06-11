@@ -61,6 +61,24 @@
       ],
       "revId": "bb32ec0a4194cc35a9163e08eff7db1fd4b31f3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "618a7f2e_6082ca93",
+        "filename": "milo/ui/src/fleet/pages/device_details_page/bot_data.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-06-11T14:36:57Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "00619779_bfc1f340",
+      "revId": "bb32ec0a4194cc35a9163e08eff7db1fd4b31f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
