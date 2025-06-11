@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c90e9b_d41253b6",
+        "filename": "milo/ui/src/fleet/hooks/logger.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-11T16:58:23Z",
+      "side": 1,
+      "message": "No need to block this CL, but I suspect we probably have more standardized ways to check if we\u0027re in a dev environment or not. In the future, it could be good to standardize this logic a bit more since it\u0027s a common problem.",
+      "fixSuggestions": [
+        {
+          "fixId": "94efcf35_cd322539",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/hooks/logger.ts",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "// TODO(b/324948378): Standardize the way to check if we\u0027re in a dev environment\n"
+            }
+          ]
+        }
+      ],
+      "revId": "778182fa16630ca3e9db964bed6173c00096778a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
