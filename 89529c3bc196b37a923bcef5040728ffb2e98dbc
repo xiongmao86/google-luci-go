@@ -40,6 +40,30 @@
       ],
       "revId": "89529c3bc196b37a923bcef5040728ffb2e98dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9014bfaa_199a47c9",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_request_insights_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-11T11:08:30Z",
+      "side": 1,
+      "message": "the navigation didn\u0027t work for me when it was satisfies, it didn\u0027t recognize it as this object so it couldn\u0027t find references. But for some reason I can\u0027t reproduce it now. Changed it back and I\u0027ll keep an eye on it in the future",
+      "parentUuid": "914b7e1f_439df815",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 75
+      },
+      "revId": "89529c3bc196b37a923bcef5040728ffb2e98dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
