@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fff281e_0d4fa587",
+        "filename": "milo/ui/src/fleet/components/error_handling/recoverable_logger_error_boundary.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-06-11T11:06:08Z",
+      "side": 1,
+      "message": "Removed it as discussed",
+      "parentUuid": "b5a1f037_988a958c",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "16ba10968d2682a3442214b36bccf9a6b60d613f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c36126a1_6801c462",
