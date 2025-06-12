@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14fd2360_d0a14ce6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-12T11:09:16Z",
+      "side": 1,
+      "message": "I believe it\u0027s already called \"repairs\" do you mean removing the `/:platform` part?",
+      "parentUuid": "c4d28c3a_056e289a",
+      "revId": "11b6065c06e181a1b8ce9f0340e5280d1c4cca93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d59d7b5e_11c780bc",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-11T16:52:39Z",
       "side": 1,
       "message": "To me it feels like a regression to get rid of this shared constant because the purpose was to ensure that we were consistent in how we stringified and unstringified dimensions - is there context for this change that might help me understand?\n\nFrom a first read, it seems like we might have done this because DIMENSIONS_SEPARATOR was included in device_table as an export. I\u0027m wondering if it might make more sense to instead move DIMENSIONS_SEPARATOR into a new shared location that\u0027s not tied to the device table, in part because I think if possible, we want to avoid fragmenting how we approach stringifying and destringifying multiple values if we can help it.",
+      "revId": "11b6065c06e181a1b8ce9f0340e5280d1c4cca93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4810433d_ef5427f0",
+        "filename": "milo/ui/src/fleet/components/basic_list_selected_chip/index.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-12T11:09:16Z",
+      "side": 1,
+      "message": "All other uses of `DIMENSIONS_SEPARATOR` seemed to be strictly related to the devices grid so the use here for the selected filter chip felt different enough to be separate.\n\nThat being said it\u0027s a simple enough change to move `DIMENSIONS_SEPARATOR` to a shared location and share it if you think it\u0027s better.",
+      "parentUuid": "d59d7b5e_11c780bc",
       "revId": "11b6065c06e181a1b8ce9f0340e5280d1c4cca93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
