@@ -16,6 +16,46 @@
       "message": "This is more of a proof of concept rather than a real cl, so it shouldn\u0027t actually be pushed",
       "revId": "c53dbbd0da4f1bef9d1eff79d872c66d8f00a9bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4247f78_c33207bf",
+        "filename": "milo/ui/src/fleet/components/new_filter/index.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-12T15:41:10Z",
+      "side": 1,
+      "message": "The vast majority of this code is copied directly from the existing `FilterDropdown` component",
+      "revId": "c53dbbd0da4f1bef9d1eff79d872c66d8f00a9bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ff388e_62b7b091",
+        "filename": "milo/ui/src/fleet/components/new_filter/index.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-12T15:41:10Z",
+      "side": 1,
+      "message": "This is the main difference",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 0
+      },
+      "revId": "c53dbbd0da4f1bef9d1eff79d872c66d8f00a9bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
