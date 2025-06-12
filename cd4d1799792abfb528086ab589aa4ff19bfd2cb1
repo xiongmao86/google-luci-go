@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "212117a1_3b147e9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-12T17:50:37Z",
+      "side": 1,
+      "message": "Thank you! Overall, this looks great to me, and I\u0027m excited to see progress on this work, but I have a few nits / comments\n\nThree high level comments:\n\n1. Since this is a pretty big frontend change, could we include a demo and/or screenshot of the changes in the CL description?\n2. In the future, I think it would make sense to split up a CL like this into multiple CLs, especially things like the refactor that are  working towards a separate goal from the other changes in this CL. \n3. I post a few comments like this throughout the CL, but I think for for the Filter refactor, we can probably A) drop the \"Basic\" prefix pattern since it feels like the Basic prefix doesn\u0027t add much extra info here and B) I think it would be nice to try to move these different components related to the same multi filter use case into a single folder.",
+      "revId": "cd4d1799792abfb528086ab589aa4ff19bfd2cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "299a0a05_59f09d45",
         "filename": "milo/ui/src/fleet/components/basic_list_filter_button/index.tsx",
         "patchSetId": 9
@@ -31,6 +48,57 @@
       "writtenOn": "2025-06-12T15:30:11Z",
       "side": 1,
       "message": "Nit: With this rename, we should rename the file as well in addition to the component name.\n\nAlso, I propose the following naming / organization choices:\n\n1. We move this into the same folder as filter_dropdown to make it clear this is related shared code\n2. (optional, can be a later CL to avoid changing too much at once) We can rename \u0027filter_dropdown\u0027 to \u0027multifilter\u0027 to emphasize that the set of UI components is broader than just the dropdown\n3. We name this component `SelectedFilterChip` - I think a name like this is more descriptive of what the component does while also being shorter because it emphasizes the relationship of this chip to filtering. Also, the \"List\" part of the name can be dropped because this is  a reference to the device list page.",
+      "revId": "cd4d1799792abfb528086ab589aa4ff19bfd2cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbfdb7dc_85f9752c",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-12T17:50:37Z",
+      "side": 1,
+      "message": "Nit: I think it might be worth adding a TODO to our Tech improvements backlog ( http://b/398775902 ) to unify our code sharing patterns configuring column behaviors, defaults columns, etc across our tables. I think it\u0027s slightly confusing right now that we do this in different ways with our different similar table implementations.",
+      "revId": "cd4d1799792abfb528086ab589aa4ff19bfd2cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18a08078_b6e2cd70",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-12T17:50:37Z",
+      "side": 1,
+      "message": "Nit: This can be a future CL / a TODO for now but since erroring on columns that are not available is a pretty standard problems for our tables, I think it may make sense to share code for this. \n\nThis code to error on unavailable columns seems to be duplicative with a similar pattern we use in the device list page: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/pages/device_list_page/device_list_page.tsx;l\u003d136",
+      "revId": "cd4d1799792abfb528086ab589aa4ff19bfd2cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4137ceab_482cf35d",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-12T17:50:37Z",
+      "side": 1,
+      "message": "Nit: Remove console.log?",
       "revId": "cd4d1799792abfb528086ab589aa4ff19bfd2cb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
