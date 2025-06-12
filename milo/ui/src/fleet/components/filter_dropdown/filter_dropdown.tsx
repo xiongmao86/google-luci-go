@@ -365,7 +365,7 @@ export function FilterDropdown<T>({
   );
 }
 
-const getCardRefPosition = (anchorEl: HTMLElement | null) => {
+export const getCardRefPosition = (anchorEl: HTMLElement | null) => {
   const anchorRect = anchorEl?.getBoundingClientRect();
   const anchorParentRect = anchorEl?.parentElement?.getBoundingClientRect();
   if (!anchorRect || !anchorParentRect) return {};
@@ -376,7 +376,7 @@ const getCardRefPosition = (anchorEl: HTMLElement | null) => {
   };
 };
 
-const getInnerCardRefPositions = (
+export const getInnerCardRefPositions = (
   anchorEl: HTMLElement | null,
   anchorElInner: HTMLElement | undefined,
 ) => {
