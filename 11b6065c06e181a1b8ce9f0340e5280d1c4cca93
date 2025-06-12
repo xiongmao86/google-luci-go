@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aebfcf40_ae713cb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-12T15:30:11Z",
+      "side": 1,
+      "message": "Thank you! Yes, you\u0027re right. I got this wrong because I was reading the CL description which said \"/repair\"",
+      "parentUuid": "14fd2360_d0a14ce6",
+      "revId": "11b6065c06e181a1b8ce9f0340e5280d1c4cca93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d59d7b5e_11c780bc",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "All other uses of `DIMENSIONS_SEPARATOR` seemed to be strictly related to the devices grid so the use here for the selected filter chip felt different enough to be separate.\n\nThat being said it\u0027s a simple enough change to move `DIMENSIONS_SEPARATOR` to a shared location and share it if you think it\u0027s better.",
       "parentUuid": "d59d7b5e_11c780bc",
+      "revId": "11b6065c06e181a1b8ce9f0340e5280d1c4cca93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6feba4_fff445d1",
+        "filename": "milo/ui/src/fleet/components/basic_list_selected_chip/index.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-12T15:30:11Z",
+      "side": 1,
+      "message": "Thank you for explaining! I think I understand the goals better now. I have a proposal:\n\n1. We keep the prop to specify a custom separator in device_list_selected_chip\n2. We create a shared DIMENSIONS_SEPARATOR constant for the whole fleet console that\u0027s not specific to the device list page and use this constant in all places we are using device_list_selected_chip\n\nMy rationale for this proposal is that I think there are two layers here:\n\nA. The shared device_list_selected_chip component, which we\u0027re trying to code to be generic enough that maybe it could even theoretically be used outside of the Fleet Console one day. \nB. Fleet Console usages of device_list_selected_chip - RRI, device list, and this new repairs page. Within this layer and the Fleet Console itself, I think we want to try to unify how we separate dimensions to ensure code consistency and consistent UX within our own app. \n\nGiven the above, I think it makes sense for us to try to share our separator configuration at the layer of the overall Fleet Console while allowing room for customizations.",
+      "parentUuid": "4810433d_ef5427f0",
       "revId": "11b6065c06e181a1b8ce9f0340e5280d1c4cca93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

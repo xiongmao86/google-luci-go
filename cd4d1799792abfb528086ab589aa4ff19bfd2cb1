@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "299a0a05_59f09d45",
+        "filename": "milo/ui/src/fleet/components/basic_list_filter_button/index.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-12T15:30:11Z",
+      "side": 1,
+      "message": "Relate to my other naming feedback for the chips, I think we can just call this \"FilterButton\" - Basic doesn\u0027t add any extra info and \"List\" is a reference to \"DeviceList\" which can be removed.",
+      "revId": "cd4d1799792abfb528086ab589aa4ff19bfd2cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a51e9d38_223889b7",
+        "filename": "milo/ui/src/fleet/components/device_list_selected_chip/device_list_selected_chip.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-12T15:30:11Z",
+      "side": 1,
+      "message": "Nit: With this rename, we should rename the file as well in addition to the component name.\n\nAlso, I propose the following naming / organization choices:\n\n1. We move this into the same folder as filter_dropdown to make it clear this is related shared code\n2. (optional, can be a later CL to avoid changing too much at once) We can rename \u0027filter_dropdown\u0027 to \u0027multifilter\u0027 to emphasize that the set of UI components is broader than just the dropdown\n3. We name this component `SelectedFilterChip` - I think a name like this is more descriptive of what the component does while also being shorter because it emphasizes the relationship of this chip to filtering. Also, the \"List\" part of the name can be dropped because this is  a reference to the device list page.",
+      "revId": "cd4d1799792abfb528086ab589aa4ff19bfd2cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
