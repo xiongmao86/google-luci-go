@@ -105,6 +105,24 @@
       "parentUuid": "4810433d_ef5427f0",
       "revId": "11b6065c06e181a1b8ce9f0340e5280d1c4cca93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5e3a01_a46f552a",
+        "filename": "milo/ui/src/fleet/components/basic_list_selected_chip/index.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-13T14:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e6feba4_fff445d1",
+      "revId": "11b6065c06e181a1b8ce9f0340e5280d1c4cca93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a8450ad_97ff4850",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-13T14:55:10Z",
+      "side": 1,
+      "message": "1. Unfortunately I cannot upload a demo because the necessary endpoints in the backend have not been merged yet but I added a few screenshots in the description.\n\n2. Totally agreed on splitting cls, unfortunately I was blocked on the backend side for this changes so I couldn\u0027t really push anything before those changes were ready. I\u0027ll definitely keep it in mind for the future. \nAlso the scope of the changes is quite big but if you exclude protobuf changes the cl is 500 lines so hopefully its not too bad to review.\n\n3. Done.",
+      "parentUuid": "212117a1_3b147e9b",
+      "revId": "cd4d1799792abfb528086ab589aa4ff19bfd2cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "299a0a05_59f09d45",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-12T15:30:11Z",
       "side": 1,
       "message": "Relate to my other naming feedback for the chips, I think we can just call this \"FilterButton\" - Basic doesn\u0027t add any extra info and \"List\" is a reference to \"DeviceList\" which can be removed.",
+      "revId": "cd4d1799792abfb528086ab589aa4ff19bfd2cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25eaa715_be2eb18e",
+        "filename": "milo/ui/src/fleet/components/basic_list_filter_button/index.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-13T14:55:10Z",
+      "side": 1,
+      "message": "`FilterButton` already exist and in fact this is a wrapper around it to make it easier to use for basic, string only, filters. I changed the name to `StringOnlyFilterButton` and added a comment on the `FilterBar` component that uses it, hopefully that clear things up.",
+      "parentUuid": "299a0a05_59f09d45",
       "revId": "cd4d1799792abfb528086ab589aa4ff19bfd2cb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1add5373_bd4f52fb",
+        "filename": "milo/ui/src/fleet/components/device_list_selected_chip/device_list_selected_chip.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-13T14:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a51e9d38_223889b7",
+      "revId": "cd4d1799792abfb528086ab589aa4ff19bfd2cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbfdb7dc_85f9752c",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-06-12T17:50:37Z",
       "side": 1,
       "message": "Nit: I think it might be worth adding a TODO to our Tech improvements backlog ( http://b/398775902 ) to unify our code sharing patterns configuring column behaviors, defaults columns, etc across our tables. I think it\u0027s slightly confusing right now that we do this in different ways with our different similar table implementations.",
+      "revId": "cd4d1799792abfb528086ab589aa4ff19bfd2cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13e3a858_a3c66d68",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-13T14:55:10Z",
+      "side": 1,
+      "message": "To be honest I don\u0027t really see a big opportunity to unify the implementation, fundamentally all page use MUI\u0027s `GridColDef` they just get there in slightly different ways:\n* the repairs page has this record\n* the rri page uses a list of objects with some other information bundled together\n* and the devices pages generates the same `GridColDef` but has to do so dynamically because the backend decides what columns are available.\n\nThe differences seem to be relatively minor and I don\u0027t know if there is much value in unifying them.\n\nThere is definitely room for disagreement here so I\u0027ll create a bug so we can move the discussion there and try to find a consensus with the broader team. b/424726728",
+      "parentUuid": "fbfdb7dc_85f9752c",
       "revId": "cd4d1799792abfb528086ab589aa4ff19bfd2cb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7767db33_8b3de63b",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-13T14:55:10Z",
+      "side": 1,
+      "message": "Now that you mention this, there is no column selector here so this whole code section is not needed",
+      "parentUuid": "18a08078_b6e2cd70",
+      "revId": "cd4d1799792abfb528086ab589aa4ff19bfd2cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4137ceab_482cf35d",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-06-12T17:50:37Z",
       "side": 1,
       "message": "Nit: Remove console.log?",
+      "revId": "cd4d1799792abfb528086ab589aa4ff19bfd2cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb17345f_6b0eb29a",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-13T14:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4137ceab_482cf35d",
       "revId": "cd4d1799792abfb528086ab589aa4ff19bfd2cb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
