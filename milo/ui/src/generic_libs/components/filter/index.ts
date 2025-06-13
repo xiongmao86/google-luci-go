@@ -14,3 +14,4 @@
 
 export * from './multi_select_category_chip';
 export * from './filter_bar_container';
+export * from './applied_filter_chip';
