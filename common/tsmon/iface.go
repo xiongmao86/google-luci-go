@@ -27,8 +27,10 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/tsmon/monitor"
+	"go.chromium.org/luci/common/tsmon/registry"
 	"go.chromium.org/luci/common/tsmon/store"
 	"go.chromium.org/luci/common/tsmon/target"
+	"go.chromium.org/luci/common/tsmon/types"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 )
 
@@ -98,6 +100,11 @@ func InitializeFromFlags(ctx context.Context, fl *Flags) error {
 	state := GetState(ctx)
 	state.SetMonitor(mon)
 	state.SetStore(store.NewInMemory(t))
+	state.Registry().Iter(func(m types.Metric) {
+		if err != registry.ValidateMetricName(m.Info().Name) {
+			panic(err)
+		}
+	})
 
 	if state.flusher != nil {
 		logging.Infof(ctx, "Canceling previous tsmon auto flush")

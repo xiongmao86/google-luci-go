@@ -80,7 +80,7 @@ func buildMetricName(name string) string {
 	if strings.HasPrefix(name, "/") {
 		return name
 	}
-	return fmt.Sprintf("%s%s", MetricNamePrefix, name)
+	return fmt.Sprintf("%s%s", MetricNamePrefix.String(), name)
 }
 
 // SerializeDataSet creates a new MetricsDataSet without any data, but just with

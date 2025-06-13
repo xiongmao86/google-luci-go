@@ -112,11 +112,19 @@ func ValidateMetricName(name string) error {
 	if name == "" {
 		return fmt.Errorf("empty metric name")
 	}
-
+	// The code below checks if command line flag is set, if its not set
+	// Don't use any prefixes to validate the name.
+	if !monitor.MetricNamePrefix.IsSet() {
+		// Ensure the character at the beginning is '/'
+		if strings.HasPrefix(name, "/") {
+			return validateMetricName(name)
+		}
+		return validateMetricName("/" + name)
+	}
 	if strings.HasPrefix(name, "/") {
 		return validateMetricName(name)
 	}
-	return validateMetricName(monitor.MetricNamePrefix + name)
+	return validateMetricName(monitor.MetricNamePrefix.String() + name)
 }
 
 // ValidateMetricFieldName validates a metric field name.

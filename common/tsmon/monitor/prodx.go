@@ -14,9 +14,46 @@
 
 package monitor
 
+import "sync"
+
 const (
-	// MetricNamePrefix is the prefix for all tsmon metrics.
-	MetricNamePrefix = "/chrome/infra/"
 	// ProdXMonScope is an OAuth2 scope required by ProdX Mon API.
 	ProdXMonScope = "https://www.googleapis.com/auth/prodxmon"
 )
+
+// MetricPrefix is a cmdline flag that can only be set once
+type MetricPrefix struct {
+	once   sync.Once
+	prefix string
+	isSet  bool
+}
+
+var (
+	// MetricNamePrefix is the prefix for all tsmon metrics.
+	MetricNamePrefix = MetricPrefix{
+		prefix: "/chrome/infra/",
+		isSet:  false,
+	}
+)
+
+// Set sets the value for the flag once. All subsequent calls are nop
+func (m *MetricPrefix) Set(val string) error {
+	m.once.Do(func() {
+		m.prefix = val
+		m.isSet = true
+	})
+	return nil
+}
+
+// String returns the prefix that is set or default prefix
+func (m *MetricPrefix) String() string {
+	if m.prefix == "" {
+		return "/chrome/infra/"
+	}
+	return m.prefix
+}
+
+// IsSet helps determine if the flag is set from cmdline
+func (m *MetricPrefix) IsSet() bool {
+	return m.isSet
+}

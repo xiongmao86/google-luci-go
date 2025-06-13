@@ -18,6 +18,7 @@ import (
 	"flag"
 	"time"
 
+	"go.chromium.org/luci/common/tsmon/monitor"
 	"go.chromium.org/luci/common/tsmon/target"
 )
 
@@ -72,6 +73,7 @@ func (fl *Flags) Register(f *flag.FlagSet) {
 			"(send automatically every --ts-mon-flush-interval)")
 	f.DurationVar(&fl.FlushInterval, "ts-mon-flush-interval", fl.FlushInterval,
 		"automatically push metrics on this interval if --ts-mon-flush=auto")
+	f.Var(&monitor.MetricNamePrefix, "ts-mon-refix", "prefix added to all the metrics")
 
 	fl.Target.Register(f)
 }
