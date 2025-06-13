@@ -16,6 +16,121 @@
       "message": "I\u0027ve made some changes, PTAL. I haven\u0027t tested it by using it to build a binary yet. Will do that monday",
       "revId": "736eceb5e46ea48dae21496014519fc174bb7d35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c823a01a_fefe682d",
+        "filename": "common/tsmon/flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-06-13T23:18:02Z",
+      "side": 1,
+      "message": "the name prefix added if a metric name doesn\u0027t start with \u0027/\u0027",
+      "range": {
+        "startLine": 76,
+        "startChar": 51,
+        "endLine": 76,
+        "endChar": 82
+      },
+      "revId": "736eceb5e46ea48dae21496014519fc174bb7d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaec14a9_27381330",
+        "filename": "common/tsmon/flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-06-13T23:18:02Z",
+      "side": 1,
+      "message": "prefix",
+      "range": {
+        "startLine": 76,
+        "startChar": 42,
+        "endLine": 76,
+        "endChar": 47
+      },
+      "revId": "736eceb5e46ea48dae21496014519fc174bb7d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1639b3d_c26aa203",
+        "filename": "common/tsmon/monitor/prodx.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-06-13T23:18:02Z",
+      "side": 1,
+      "message": "It seems that the whole purpose of this `MetricPrefix` is to protect access to `prefix` with sync.Once. I don\u0027t see the benefits of doing so.\n\nIt\u0027s once. So, it only protects the initial set. It doesn\u0027t guarantee atomicity of L42 and L43 execution. For example, it\u0027s possible that String() returns a non-empty value() even if IsSet() returns false. If you want a strongly consistent state between those two vars, you also need to put a lock in the getter functions, which are String() and IsSet().\n\nThat said, I don\u0027t see any reason for use of these locks. The metric name prefixes are accessed in the following two places in the current implementation.\n- registry.Add()\n- monitor.flush()\n\nFlags are parsed in the main function. We don\u0027t expect that the flags are parsed and modified multiple times by multiple goroutines concurrently. It\u0027s just that we don\u0027t care. I don\u0027t think even the flags library is concurrency safe, as there is no reason to parse the command line flags multiple times by multiple goroutines concurrently.\n\nIf registry.Add() fails, the metric would not even be registered and monitor.flush() would not even see it. So, in order for this lock to be useful, tsmon libraries call Set() by business logic, but it should just be modified by the flags library. I don\u0027t see any reasons for opening the interface to allow the business logic to modify the prefix other than the flags library inside main().",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "736eceb5e46ea48dae21496014519fc174bb7d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b08e198_e6a3c7da",
+        "filename": "common/tsmon/monitor/prodx.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-06-13T23:18:02Z",
+      "side": 1,
+      "message": "this should be the default value set in the flag.",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "736eceb5e46ea48dae21496014519fc174bb7d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d725d1c_6df3360c",
+        "filename": "common/tsmon/registry/registry.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-06-13T23:18:02Z",
+      "side": 1,
+      "message": "L119-L121 are repeated codes to L124-L126.\n\n\nWhat about below\n```\nfunc VaidateMetricName(...) error {\n  if name \u003d\u003d \"\" {\n      ...\n  }\n  if name[0] \u003d\u003d \u0027/\u0027 {\n      return validateMetricName(name)\n  }\n  return validateMetricName(monitor.MetricNamePrefix.String() + name)\n  }\n```\n\nmonitor.MetricNamePrefix can be initialized with \u0027/\u0027 and then the flags can change it to the given value.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 2
+      },
+      "revId": "736eceb5e46ea48dae21496014519fc174bb7d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
