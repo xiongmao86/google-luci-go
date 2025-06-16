@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a30e22f7_9a609c9c",
+        "filename": "milo/ui/src/test_investigation/pages/test_investigate_page/test_investigate_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-16T06:47:29Z",
+      "side": 1,
+      "message": "I know this is the original code, but it should use statusv2 rather than the old status.",
+      "range": {
+        "startLine": 117,
+        "startChar": 60,
+        "endLine": 117,
+        "endChar": 66
+      },
+      "revId": "92e704503b93945e07724470208a6c92db0fca33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "331e3dc3_598b0c36",
+        "filename": "milo/ui/src/test_investigation/pages/test_investigate_page/test_investigate_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-16T06:47:29Z",
+      "side": 1,
+      "message": "Optional: Piping this all the way through context seems like a lot of complexity for what could be a simple shared utility function - this is not expensive to calculate, nor do we calculate it more than a few times.",
+      "revId": "92e704503b93945e07724470208a6c92db0fca33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
