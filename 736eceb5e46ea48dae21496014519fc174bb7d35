@@ -131,6 +131,30 @@
       },
       "revId": "736eceb5e46ea48dae21496014519fc174bb7d35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e0ed48_bc3538c3",
+        "filename": "common/tsmon/registry/registry.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-06-16T20:10:29Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the default be `/chrome/infra` to maintain backwards compatibility?",
+      "parentUuid": "5d725d1c_6df3360c",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 2
+      },
+      "revId": "736eceb5e46ea48dae21496014519fc174bb7d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
