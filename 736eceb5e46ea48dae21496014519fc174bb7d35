@@ -155,6 +155,30 @@
       },
       "revId": "736eceb5e46ea48dae21496014519fc174bb7d35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "265a8af9_4395e06f",
+        "filename": "common/tsmon/registry/registry.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-06-16T21:11:12Z",
+      "side": 1,
+      "message": "We can set the default value in the FLAGS. For those applications that don\u0027t use InitializeWithFlags(), they are required to set it by themselves.",
+      "parentUuid": "01e0ed48_bc3538c3",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 2
+      },
+      "revId": "736eceb5e46ea48dae21496014519fc174bb7d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
