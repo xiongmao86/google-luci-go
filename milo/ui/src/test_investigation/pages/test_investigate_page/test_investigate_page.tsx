@@ -37,7 +37,10 @@ import {
   GetInvocationRequest,
   BatchGetTestVariantsRequest,
 } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
-import { TestVariant } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_variant.pb';
+import {
+  TestVariant,
+  TestVariantStatus,
+} from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_variant.pb';
 import { RedirectBackBanner } from '@/test_investigation/components/redirect_back_banner';
 import { TestDetails } from '@/test_investigation/components/test_details';
 import { TestInfo } from '@/test_investigation/components/test_info';
@@ -107,6 +110,17 @@ export function TestInvestigatePage() {
     () => getProjectFromRealm(invocation?.realm),
     [invocation?.realm],
   );
+
+  // Prepare the display string, e.g., "Failed" instead of "UNEXPECTED"
+  const displayStatusString = useMemo(() => {
+    if (testVariant) {
+      const rawStatusString = TestVariantStatus[testVariant.status];
+      return rawStatusString
+        .replace('UNEXPECTEDLY_', '')
+        .replace('UNEXPECTED', 'Failed');
+    }
+    return '';
+  }, [testVariant]);
 
   useEstablishProjectCtx(project);
   useDeclarePageId(UiPage.TestInvestigation);
@@ -181,10 +195,17 @@ export function TestInvestigatePage() {
       project={project}
     >
       <Helmet>
-        {/** TODO: Add test status and favicon */}
-        <title>{testVariant.testId} - Test Investigation</title>
+        {/** TODO: Add favicon */}
+        <title>
+          {displayStatusString} -{' '}
+          {testVariant.testMetadata?.name || testVariant.testId} - Test
+          Investigation
+        </title>
       </Helmet>
-      <TestVariantProvider testVariant={testVariant}>
+      <TestVariantProvider
+        testVariant={testVariant}
+        displayStatusString={displayStatusString}
+      >
         <ThemeProvider theme={gm3PageTheme}>
           <RedirectBackBanner
             invocation={invocation}
