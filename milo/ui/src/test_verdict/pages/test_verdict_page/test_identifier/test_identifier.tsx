@@ -26,7 +26,7 @@ import { upperFirst } from 'lodash-es';
 import {
   VERDICT_STATUS_DISPLAY_MAP,
   VERDICT_STATUS_OVERRIDE_DISPLAY_MAP,
-} from '@/common/constants/test';
+} from '@/common/constants/verdict';
 import {
   TestVerdict_Status,
   TestVerdict_StatusOverride,
@@ -34,7 +34,7 @@ import {
 import {
   SpecifiedTestVerdictStatusOverride,
   SpecifiedTestVerdictStatus,
-} from '@/test_verdict/types';
+} from '@/common/types/verdict';
 
 import { useTestVerdict } from '../context';
 

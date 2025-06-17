@@ -24,7 +24,7 @@ import {
   ClusterResponse,
 } from '@/proto/go.chromium.org/luci/analysis/proto/v1/clusters.pb';
 import { TestStatus } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_result.pb';
-import { OutputTestVerdict } from '@/test_verdict/types';
+import { OutputTestVerdict } from '@/common/types/verdict';
 
 export interface VerdictAssociatedBugsBadgeProps {
   readonly project: string;

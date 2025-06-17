@@ -24,7 +24,7 @@ import { ArtifactMatchingContent_Match } from '@/proto/go.chromium.org/luci/resu
 import { TestStatus } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_result.pb';
 import { testStatusToJSON } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_result.pb';
 import { ResultStatusIcon } from '@/test_verdict/components/result_status_icon';
-import { OutputArtifactMatchingContent } from '@/test_verdict/types';
+import { OutputArtifactMatchingContent } from '@/common/types/verdict';
 
 const Container = styled(Box)`
   display: flex;

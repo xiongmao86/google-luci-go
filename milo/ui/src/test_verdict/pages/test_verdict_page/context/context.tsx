@@ -21,7 +21,7 @@ import {
 } from 'react';
 
 import { Sources } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/invocation.pb';
-import { OutputTestVerdict } from '@/test_verdict/types';
+import { OutputTestVerdict } from '@/common/types/verdict';
 
 interface TestVerdictContext {
   readonly invocationID: string;

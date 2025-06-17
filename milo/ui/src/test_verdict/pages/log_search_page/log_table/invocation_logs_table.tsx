@@ -26,7 +26,7 @@ import {
 import { useResultDbClient } from '@/common/hooks/prpc_clients';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 import { QueryInvocationVariantArtifactGroupsRequest } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
-import { OutputQueryInvocationVariantArtifactGroupsResponse } from '@/test_verdict/types';
+import { OutputQueryInvocationVariantArtifactGroupsResponse } from '@/common/types/verdict';
 
 import { SearchFilter, useInvocationLogPagerCtx } from '../context';
 import { FormData } from '../form_data';

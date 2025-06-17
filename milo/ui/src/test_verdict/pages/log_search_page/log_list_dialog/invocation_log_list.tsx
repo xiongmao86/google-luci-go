@@ -22,7 +22,7 @@ import {
   ArtifactContentMatcher,
   QueryInvocationVariantArtifactsRequest,
 } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
-import { OutputQueryInvocationVariantArtifactsResponse } from '@/test_verdict/types';
+import { OutputQueryInvocationVariantArtifactsResponse } from '@/common/types/verdict';
 
 import { LogSnippetRow } from '../log_snippet_row';
 import { InvocationLogGroupIdentifier } from '../reducer';
