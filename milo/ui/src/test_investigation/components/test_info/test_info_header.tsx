@@ -50,8 +50,7 @@ export function TestInfoHeader() {
 
   const clPopoverOpen = Boolean(clPopoverAnchorEl);
   const clPopoverId = clPopoverOpen ? 'cl-popover-main-test-info' : undefined;
-  const testDisplayName =
-    testVariant?.testMetadata?.name || testVariant?.testId;
+  const testDisplayName = testVariant.testMetadata?.name || testVariant.testId;
   const commitInfo = getCommitInfoFromInvocation(invocation);
   const commitLink = getCommitGitilesUrlFromInvocation(invocation);
 
