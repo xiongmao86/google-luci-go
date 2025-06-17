@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a99733_0a486176",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-17T09:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf0517f9_f9c3f17b",
+      "revId": "6cd4497083da1c00ed802c3c904679414b51b1e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "146b448a_c00bb880",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-17T03:47:37Z",
       "side": 1,
       "message": "tiny nit: remove unnecessary comment",
+      "revId": "6cd4497083da1c00ed802c3c904679414b51b1e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "385c6324_53dd50a2",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-17T09:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "146b448a_c00bb880",
       "revId": "6cd4497083da1c00ed802c3c904679414b51b1e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44f3d69a_012233fb",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-17T09:02:48Z",
+      "side": 1,
+      "message": "It already has been, I guess this just fits in the width.",
+      "parentUuid": "7339efcb_405f51f3",
+      "revId": "6cd4497083da1c00ed802c3c904679414b51b1e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "accedb3d_8f639735",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-06-17T03:47:37Z",
       "side": 1,
       "message": "q: what is this used for?",
+      "revId": "6cd4497083da1c00ed802c3c904679414b51b1e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c399f57b_c3ff4f5e",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-17T09:02:48Z",
+      "side": 1,
+      "message": "This is the \"now\" time to use when calculating \"ago\" durations (or anything else really).  In theory it makes all the timestamps/durations on the page consistent, although I\u0027m not sure how much it matters in practice (maybe when users switch tabs on the page or expand an accordian?).\n\nI think it could be better named, but I won\u0027t change it in this CL.",
+      "parentUuid": "accedb3d_8f639735",
       "revId": "6cd4497083da1c00ed802c3c904679414b51b1e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
