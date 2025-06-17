@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b1e8450_9724251f",
+        "filename": ".go.mod.current",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-17T21:13:07Z",
+      "side": 1,
+      "message": "Was this change intentional?",
+      "revId": "88a836c3b16c73a02fa8e255d0276c9c8484855f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb96b12d_2cadac0c",
+        "filename": ".go.sum.current",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-17T21:13:07Z",
+      "side": 1,
+      "message": "Was this change intentional?",
+      "revId": "88a836c3b16c73a02fa8e255d0276c9c8484855f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c6830d_49ac0793",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display_section.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-17T21:13:07Z",
+      "side": 1,
+      "message": "What are these \"Output\" types?",
+      "range": {
+        "startLine": 105,
+        "startChar": 31,
+        "endLine": 105,
+        "endChar": 48
+      },
+      "revId": "88a836c3b16c73a02fa8e255d0276c9c8484855f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
