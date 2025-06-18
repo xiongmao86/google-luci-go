@@ -217,7 +217,7 @@ export function TestInvestigatePage() {
                   padding: { xs: 1, sm: 2 },
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: { xs: '24px', md: '36px' },
+                  gap: 4,
                   maxWidth: '100%',
                   boxSizing: 'border-box',
                 }}
