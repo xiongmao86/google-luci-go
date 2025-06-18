@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf93f18b_9cb48026",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/artifacts_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-18T07:11:29Z",
+      "side": 1,
+      "message": "This is a bug.  leave a page open for an hour then try to click on an artifact, you will get a 403 error instead of the artifact loading.",
+      "parentUuid": "8d9538a8_a9d2dd46",
+      "revId": "9eff5b6a7ee55fb899185a3f19aa5d69da439d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16fe805a_2330a59c",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-18T06:11:56Z",
       "side": 1,
       "message": "nit: remove descriptive comments",
+      "revId": "9eff5b6a7ee55fb899185a3f19aa5d69da439d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "376f5c09_f2b2752f",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/collapsible_artifact_summary_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-18T07:11:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16fe805a_2330a59c",
       "revId": "9eff5b6a7ee55fb899185a3f19aa5d69da439d82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
