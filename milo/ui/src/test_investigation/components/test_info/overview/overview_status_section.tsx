@@ -28,10 +28,13 @@ import {
   BatchGetTestAnalysesRequest,
 } from '@/proto/go.chromium.org/luci/bisection/proto/v1/analyses.pb';
 import { AnalysisStatus as BisectionAnalysisStatus } from '@/proto/go.chromium.org/luci/bisection/proto/v1/common.pb';
-import { TestVariantStatus } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_variant.pb';
+import { TestVariant } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_variant.pb';
+import {
+  TestVerdict_Status,
+  TestVerdict_StatusOverride,
+} from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_verdict.pb';
 import { StatusIcon } from '@/test_investigation/components/status_icon';
 import { useProject, useTestVariant } from '@/test_investigation/context';
-import { useDisplayStatusString } from '@/test_investigation/context/context';
 
 import {
   NO_ASSOCIATED_BUGS_TEXT,
@@ -40,24 +43,34 @@ import {
 } from '../constants';
 import { useAssociatedBugs, useTestVariantBranch } from '../context';
 
-// Helper to map TestVariantStatus to SemanticStatusType
-function getSemanticStatusFromTestVariant(
-  tvStatus: TestVariantStatus,
-): SemanticStatusType {
-  switch (tvStatus) {
-    case TestVariantStatus.EXPECTED:
-      return 'expected';
-    case TestVariantStatus.UNEXPECTED:
-      return 'failed';
-    case TestVariantStatus.UNEXPECTEDLY_SKIPPED:
-      return 'unexpectedly_skipped';
-    case TestVariantStatus.FLAKY:
-      return 'flaky';
-    case TestVariantStatus.EXONERATED:
-      return 'exonerated';
-    case TestVariantStatus.TEST_VARIANT_STATUS_UNSPECIFIED:
+// Derives the semantic status type and display string from TestVariant's statusV2 and statusOverride.
+function getVariantDisplayStatus(testVariant: TestVariant): {
+  semanticType: SemanticStatusType;
+  displayString: string;
+} {
+  if (testVariant.statusOverride === TestVerdict_StatusOverride.EXONERATED) {
+    return { semanticType: 'exonerated', displayString: 'Exonerated' };
+  }
+
+  switch (testVariant.statusV2) {
+    case TestVerdict_Status.PASSED:
+      return { semanticType: 'passed', displayString: 'Passed' };
+    case TestVerdict_Status.FAILED:
+      return { semanticType: 'failed', displayString: 'Failed' };
+    case TestVerdict_Status.EXECUTION_ERRORED:
+      return {
+        semanticType: 'execution_errored',
+        displayString: 'Execution Error',
+      };
+    case TestVerdict_Status.PRECLUDED:
+      return { semanticType: 'precluded', displayString: 'Precluded' };
+    case TestVerdict_Status.SKIPPED:
+      return { semanticType: 'unexpectedly_skipped', displayString: 'Skipped' };
+    case TestVerdict_Status.FLAKY:
+      return { semanticType: 'flaky', displayString: 'Flaky' };
+    case TestVerdict_Status.STATUS_UNSPECIFIED:
     default:
-      return 'unknown';
+      return { semanticType: 'unknown', displayString: 'Unknown' };
   }
 }
 
@@ -67,7 +80,6 @@ export function OverviewStatusSection() {
   const project = useProject();
   const associatedBugs = useAssociatedBugs();
   const testVariantBranch = useTestVariantBranch();
-  const displayStatusString = useDisplayStatusString();
 
   const bisectionAnalysisQueryEnabled = !!(
     project &&
@@ -107,10 +119,11 @@ export function OverviewStatusSection() {
       },
     });
 
-  const mainStatusSemanticType = useMemo(
-    () => getSemanticStatusFromTestVariant(testVariant.status),
-    [testVariant.status],
-  );
+  const {
+    semanticType: mainStatusSemanticType,
+    displayString: statusDisplayString,
+  } = useMemo(() => getVariantDisplayStatus(testVariant), [testVariant]);
+
   const mainStatusStyle: StatusStyle = useMemo(
     () => getStatusStyle(mainStatusSemanticType),
     [mainStatusSemanticType],
@@ -228,7 +241,7 @@ export function OverviewStatusSection() {
             variant="body1"
             sx={{ fontWeight: '400', fontSize: '24px' }}
           >
-            {displayStatusString}
+            {statusDisplayString}
           </Typography>
         </Box>
       </Box>
