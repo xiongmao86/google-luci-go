@@ -12,7 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import BugReportIcon from '@mui/icons-material/BugReport';
 import { Box, CircularProgress, Link, Typography } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import React, { useMemo } from 'react';
@@ -202,47 +201,53 @@ export function OverviewStatusSection() {
   return (
     <>
       <Box>
-        <Box>
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 1,
+          }}
+        >
           <Typography
             component="div"
-            sx={{ mb: 0.5, fontSize: '20px', fontWeight: '400' }}
+            sx={{ fontSize: '20px', fontWeight: '400' }}
           >
             Overview
           </Typography>
           <Typography variant="body2" color="text.secondary">
             Test Result
           </Typography>
-        </Box>
 
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-          {mainStatusStyle.icon && (
-            <StatusIcon
-              iconType={mainStatusStyle.icon}
-              sx={{
-                fontSize: 24,
-                color: mainStatusStyle.iconColor || mainStatusStyle.textColor,
-              }}
-            />
-          )}
-          <Typography
-            variant="body1"
-            sx={{ fontWeight: '400', fontSize: '24px' }}
-          >
-            {displayStatusString}
-          </Typography>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            {mainStatusStyle.icon && (
+              <StatusIcon
+                iconType={mainStatusStyle.icon}
+                sx={{
+                  fontSize: 24,
+                  color: mainStatusStyle.iconColor || mainStatusStyle.textColor,
+                }}
+              />
+            )}
+            <Typography
+              variant="body1"
+              sx={{ fontWeight: '400', fontSize: '24px' }}
+            >
+              {displayStatusString}
+            </Typography>
+          </Box>
         </Box>
       </Box>
       <Box
         sx={{
           display: 'flex',
           flexDirection: 'row',
+          gap: 3,
         }}
       >
         <Box
           sx={{
             display: 'flex',
             flexDirection: 'column',
-            flexGrow: 1,
           }}
         >
           <Typography variant="body2" color="text.secondary">
@@ -252,21 +257,24 @@ export function OverviewStatusSection() {
             associatedBugs.map((bug, index) => (
               <React.Fragment key={`${bug.system}-${bug.id}`}>
                 {index > 0 && <Typography component="span">, </Typography>}
-                <Link
-                  href={bug.url || `https://${bug.system}.com/${bug.id}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  sx={{ display: 'inline-flex', alignItems: 'center' }}
+                <Box
+                  sx={{
+                    padding: '2px 8px 2px 8px',
+                    borderRadius: '4px',
+                    backgroundColor: '#E8F0FE',
+                  }}
                 >
-                  <BugReportIcon
-                    sx={{
-                      fontSize: 18,
-                      mr: 0.25,
-                      color: 'var(--gm3-color-primary)',
-                    }}
-                  />
-                  {bug.linkText || `${bug.system}/${bug.id}`}
-                </Link>
+                  <Link
+                    href={bug.url || `https://${bug.system}.com/${bug.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="caption"
+                    color="#3C4043"
+                    sx={{ textDecoration: 'none' }}
+                  >
+                    {bug.linkText || `${bug.system}/${bug.id}`}
+                  </Link>
+                </Box>
               </React.Fragment>
             ))
           ) : (
