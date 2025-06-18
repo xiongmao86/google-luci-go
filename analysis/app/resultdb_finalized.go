@@ -75,3 +75,15 @@ func (h *InvocationFinalizedHandler) Handle(ctx context.Context, message pubsub.
 	status = errStatus(err)
 	return err
 }
+
+func handleInvocationImpl(ctx context.Context, notification *rdbpb.InvocationFinalizedNotification) (processed bool, err error) {
+	project, _ := realms.Split(notification.Realm)
+	if
+
+	return join.JoinInvocation(ctx, notification)
+}
+
+func scheduleAnTSArtifactExport(ctx context.Context, notification *rdbpb.InvocationFinalizedNotification){
+	project, _ := realms.Split(notification.Realm)
+	if
+}
