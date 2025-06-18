@@ -17,6 +17,7 @@ package main
 import (
 	"context"
 	"net/http"
+	"fmt"
 
 	"github.com/golang/protobuf/proto"
 	"google.golang.org/grpc/codes"
@@ -73,8 +74,10 @@ func main() {
 
 	luciserver.Main(nil, modules, func(srv *luciserver.Server) error {
 		// Cron endpoints.
+		fmt.Println("hello")
 		cron.RegisterHandler("update-config", config.UpdateHandler)
 		cron.RegisterHandler("update-tree-status", notify.UpdateTreeStatus)
+		cron.RegisterHandler("builder-health-notifier", notify.NotifyOwners)
 
 		// Buildbucket Pub/Sub endpoint.
 		pubsub.RegisterJSONPBHandler("buildbucket", notify.BuildbucketPubSubHandler)
