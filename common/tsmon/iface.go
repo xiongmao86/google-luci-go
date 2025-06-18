@@ -98,6 +98,7 @@ func InitializeFromFlags(ctx context.Context, fl *Flags) error {
 	state := GetState(ctx)
 	state.SetMonitor(mon)
 	state.SetStore(store.NewInMemory(t))
+	state.Registry().Validate()
 
 	if state.flusher != nil {
 		logging.Infof(ctx, "Canceling previous tsmon auto flush")

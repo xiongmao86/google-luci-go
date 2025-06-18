@@ -24,6 +24,7 @@ import (
 	"strings"
 	"sync"
 
+	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/monitor"
 	"go.chromium.org/luci/common/tsmon/types"
 )
@@ -70,8 +71,14 @@ func (registry *Registry) Add(m types.Metric) {
 	if err := ValidateMetricName(key.MetricName); err != nil {
 		panic(err)
 	}
+	registry.validateInMap(registry.metrics, key, fields)
 
-	switch _, exist := registry.metrics[key]; {
+	registry.metrics[key] = m
+}
+
+// validateInMap ensures that the key is unique in the mmap and the fields are valid
+func (registry *Registry) validateInMap(mmap map[metricRegistryKey]types.Metric, key metricRegistryKey, fields []field.Field) {
+	switch _, exist := mmap[key]; {
 	case exist:
 		panic(fmt.Errorf("duplicate metric name: metric %q with target %q is registered already",
 			key.MetricName, key.TargetType.Name))
@@ -82,8 +89,30 @@ func (registry *Registry) Add(m types.Metric) {
 			}
 		}
 	}
+}
 
-	registry.metrics[key] = m
+// Validate runs validation on all the registered metrics. Meant to be run
+// once the prefixes are assigned to validate that the metric names are still
+// unique and valid.
+func (registry *Registry) Validate() {
+	// use another map to ensure the uniqueness of the metric stream
+	metricMap := make(map[metricRegistryKey]types.Metric, len(registry.metrics))
+	registry.Iter(func(m types.Metric) {
+		// generate key with the correct prefix applied
+		name := m.Info().Name
+		if !strings.HasPrefix(name, "/") {
+			name = monitor.MetricNamePrefix.String() + name
+		}
+		key := metricRegistryKey{
+			MetricName: name,
+			TargetType: m.Info().TargetType,
+		}
+		fields := m.Info().Fields
+		// validate the generated key
+		registry.validateInMap(metricMap, key, fields)
+		// store the metric in the new map to help with the validation
+		metricMap[key] = m
+	})
 }
 
 // Iter calls a callback for each registered metric.
@@ -112,11 +141,10 @@ func ValidateMetricName(name string) error {
 	if name == "" {
 		return fmt.Errorf("empty metric name")
 	}
-
-	if strings.HasPrefix(name, "/") {
-		return validateMetricName(name)
+	if !strings.HasPrefix(name, "/") {
+		return validateMetricName(monitor.MetricNamePrefix.String() + name)
 	}
-	return validateMetricName(monitor.MetricNamePrefix + name)
+	return validateMetricName(name)
 }
 
 // ValidateMetricFieldName validates a metric field name.

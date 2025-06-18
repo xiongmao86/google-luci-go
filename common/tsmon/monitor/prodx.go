@@ -14,9 +14,34 @@
 
 package monitor
 
+import (
+	"strings"
+
+	"go.chromium.org/luci/common/errors"
+)
+
 const (
-	// MetricNamePrefix is the prefix for all tsmon metrics.
-	MetricNamePrefix = "/chrome/infra/"
 	// ProdXMonScope is an OAuth2 scope required by ProdX Mon API.
 	ProdXMonScope = "https://www.googleapis.com/auth/prodxmon"
 )
+
+type MetricNamePrefixType string
+
+var (
+	MetricNamePrefix = MetricNamePrefixType("/chrome/infra/")
+)
+
+func (m MetricNamePrefixType) Set(val string) error {
+	if !strings.HasPrefix(val, "/") {
+		return errors.Reason("metric names begin with '/'").Err()
+	}
+	if !strings.HasSuffix(val, "/") {
+		return errors.Reason("metric prefixes end with '/'").Err()
+	}
+	m = MetricNamePrefixType(val)
+	return nil
+}
+
+func (m MetricNamePrefixType) String() string {
+	return string(m)
+}
