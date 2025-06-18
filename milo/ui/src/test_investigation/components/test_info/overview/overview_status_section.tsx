@@ -202,34 +202,40 @@ export function OverviewStatusSection() {
   return (
     <>
       <Box>
-        <Box>
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 1,
+          }}
+        >
           <Typography
             component="div"
-            sx={{ mb: 0.5, fontSize: '20px', fontWeight: '400' }}
+            sx={{ fontSize: '20px', fontWeight: '400' }}
           >
             Overview
           </Typography>
           <Typography variant="body2" color="text.secondary">
             Test Result
           </Typography>
-        </Box>
 
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-          {mainStatusStyle.icon && (
-            <StatusIcon
-              iconType={mainStatusStyle.icon}
-              sx={{
-                fontSize: 24,
-                color: mainStatusStyle.iconColor || mainStatusStyle.textColor,
-              }}
-            />
-          )}
-          <Typography
-            variant="body1"
-            sx={{ fontWeight: '400', fontSize: '24px' }}
-          >
-            {displayStatusString}
-          </Typography>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            {mainStatusStyle.icon && (
+              <StatusIcon
+                iconType={mainStatusStyle.icon}
+                sx={{
+                  fontSize: 24,
+                  color: mainStatusStyle.iconColor || mainStatusStyle.textColor,
+                }}
+              />
+            )}
+            <Typography
+              variant="body1"
+              sx={{ fontWeight: '400', fontSize: '24px' }}
+            >
+              {displayStatusString}
+            </Typography>
+          </Box>
         </Box>
       </Box>
       <Box
