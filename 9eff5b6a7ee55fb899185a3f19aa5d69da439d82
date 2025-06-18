@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d9538a8_a9d2dd46",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/artifacts_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-18T06:11:56Z",
+      "side": 1,
+      "message": "q: would this be necessary? if we cache the contents indefinitely it might be easier right as the contents shown never change?",
+      "revId": "9eff5b6a7ee55fb899185a3f19aa5d69da439d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16fe805a_2330a59c",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/collapsible_artifact_summary_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-18T06:11:56Z",
+      "side": 1,
+      "message": "nit: remove descriptive comments",
+      "revId": "9eff5b6a7ee55fb899185a3f19aa5d69da439d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
