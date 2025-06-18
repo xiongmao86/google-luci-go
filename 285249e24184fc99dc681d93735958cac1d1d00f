@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4237524_12e5464b",
+        "filename": "common/tsmon/registry/registry.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-06-18T22:46:48Z",
+      "side": 1,
+      "message": "L97 actually modifies the map and key. If it\u0027s to validate, it\u0027s better to give it no side effects. i.e., it shouldn\u0027t modify given params. How about keeping validate functions just to perform validation?\n\nFor example,\n\n```\nfunc addPrefix(name string) string {\n    if !strings.HasPrefix(name, \"/\")\n        return monitor.MetricNamePrefix.String() + name\n    }\n    return name\n}\n\nfunc (registry *Registry) Add(..) {\n   key :\u003d metricRegistryKey{\n       MetricName: addPrefix(m.Info().Name),\n       Target type: ...,\n   }\n   fields :\u003d ...\n   if err :\u003d validateMetric(key, fields); err !\u003d nil {\n       panic(err)\n   }\n   registry.metrics[key] \u003d m\n}\n\nfunc validateMetric(k metricRegistryKey, fields []field.Field) error {\n    // check the metric name\n    if err :\u003d validateMetricName(k.MetricName); err !\u003d nil {\n        return err\n    }\n    // check the field names\n    for _, f :\u003d range fields {\n        if err !\u003d ValidateMetricFieldName(f.Name); err !\u003d nil {\n            return err\n        }\n    }\n    // check the same (name, type) already exists.\n    if _, yes :\u003d registry.metrics[key]; yes {\n        return fmt.Errorf(\"duplicate metric name: ...\")\n    }\n    \n    // good\n    return nil\n}\n```",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 23
+      },
+      "revId": "285249e24184fc99dc681d93735958cac1d1d00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
