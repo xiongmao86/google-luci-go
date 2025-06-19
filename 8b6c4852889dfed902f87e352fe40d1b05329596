@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bb048fd_24f47e19",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/artifact_summary_view.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-19T07:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d473216c_2ed3efba",
+      "revId": "8b6c4852889dfed902f87e352fe40d1b05329596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5efc92a_be59989c",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-19T05:52:35Z",
       "side": 1,
       "message": "nit: do you need to run eslint on this one?",
+      "revId": "8b6c4852889dfed902f87e352fe40d1b05329596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b667923_0bdd5c8f",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/artifact_summary_view.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-19T07:52:41Z",
+      "side": 1,
+      "message": "eslint does that itself - I agree it is not very nice",
+      "parentUuid": "d5efc92a_be59989c",
       "revId": "8b6c4852889dfed902f87e352fe40d1b05329596",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c683ca_5223817f",
+        "filename": "milo/ui/src/test_investigation/components/test_details/clustering_controls.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-19T07:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9303d91_ccf82c6c",
+      "revId": "8b6c4852889dfed902f87e352fe40d1b05329596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a86b86cc_8da71008",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cfc0304_ce3e5794",
+        "filename": "milo/ui/src/test_investigation/components/test_details/clustering_controls.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-19T07:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a86b86cc_8da71008",
+      "revId": "8b6c4852889dfed902f87e352fe40d1b05329596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a8cdfd0_5e1cefcf",
@@ -82,6 +154,24 @@
       "writtenOn": "2025-06-19T05:52:35Z",
       "side": 1,
       "message": "hmm, is this just moving back the tabs? I removed the tabs and this is now inlined in the test details page.",
+      "revId": "8b6c4852889dfed902f87e352fe40d1b05329596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f125951a_a51dfe9a",
+        "filename": "milo/ui/src/test_investigation/components/test_details/test_tab_content.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-19T07:52:41Z",
+      "side": 1,
+      "message": "this file was deleted in the merge, and the content put into test_details.  I have no idea why that was lost, fixed now.",
+      "parentUuid": "4a8cdfd0_5e1cefcf",
       "revId": "8b6c4852889dfed902f87e352fe40d1b05329596",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
