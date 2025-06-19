@@ -24,8 +24,12 @@ import {
   BatchGetTestAnalysesRequest,
 } from '@/proto/go.chromium.org/luci/bisection/proto/v1/analyses.pb';
 import { AnalysisStatus as BisectionAnalysisStatus } from '@/proto/go.chromium.org/luci/bisection/proto/v1/common.pb';
+import { TestVariant } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_variant.pb';
+import {
+  TestVerdict_Status,
+  TestVerdict_StatusOverride,
+} from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_verdict.pb';
 import { useProject, useTestVariant } from '@/test_investigation/context';
-import { useDisplayStatusString } from '@/test_investigation/context/context';
 
 import {
   NO_ASSOCIATED_BUGS_TEXT,
@@ -34,13 +38,37 @@ import {
 } from '../constants';
 import { useAssociatedBugs, useTestVariantBranch } from '../context';
 
+// Derives the semantic status type and display string from TestVariant's statusV2 and statusOverride.
+function getVariantDisplayString(testVariant: TestVariant): string {
+  if (testVariant.statusOverride === TestVerdict_StatusOverride.EXONERATED) {
+    return 'Exonerated';
+  }
+
+  switch (testVariant.statusV2) {
+    case TestVerdict_Status.PASSED:
+      return 'Passed';
+    case TestVerdict_Status.FAILED:
+      return 'Failed';
+    case TestVerdict_Status.EXECUTION_ERRORED:
+      return 'Execution Error';
+    case TestVerdict_Status.PRECLUDED:
+      return 'Precluded';
+    case TestVerdict_Status.SKIPPED:
+      return 'Skipped';
+    case TestVerdict_Status.FLAKY:
+      return 'Flaky';
+    case TestVerdict_Status.STATUS_UNSPECIFIED:
+    default:
+      return 'Unknown';
+  }
+}
+
 export function OverviewStatusSection() {
   const bisectionClient = useLuciBisectionClient();
   const testVariant = useTestVariant();
   const project = useProject();
   const associatedBugs = useAssociatedBugs();
   const testVariantBranch = useTestVariantBranch();
-  const displayStatusString = useDisplayStatusString();
 
   const bisectionAnalysisQueryEnabled = !!(
     project &&
@@ -79,6 +107,11 @@ export function OverviewStatusSection() {
           : null;
       },
     });
+
+  const statusDisplayString = useMemo(
+    () => getVariantDisplayString(testVariant),
+    [testVariant],
+  );
 
   // Bisection display logic (text and link)
   const bisectionDisplayInfo = useMemo(() => {
@@ -187,7 +220,7 @@ export function OverviewStatusSection() {
             variant="body1"
             sx={{ fontWeight: '400', fontSize: '24px' }}
           >
-            {displayStatusString}
+            {statusDisplayString}
           </Typography>
         </Box>
       </Box>
