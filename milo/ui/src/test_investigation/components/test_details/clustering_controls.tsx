@@ -18,13 +18,23 @@ import {
   FormControl,
   MenuItem,
   Select,
+  Typography,
   SelectChangeEvent,
 } from '@mui/material';
 
 import {
-  TestResult,
+  getStatusStyle,
+  SemanticStatusType,
+} from '@/common/styles/status_styles';
+import {
+  FailureReason_Kind,
+  failureReason_KindToJSON,
+} from '@/proto/go.chromium.org/luci/resultdb/proto/v1/failure_reason.pb';
+import {
+  SkippedReason_Kind,
   TestResult_Status,
   testResult_StatusToJSON,
+  skippedReason_KindToJSON,
 } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_result.pb';
 import { TestResultBundle } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_variant.pb';
 
@@ -37,7 +47,6 @@ interface ClusteringControlsProps {
   currentAttempts: readonly TestResultBundle[];
   selectedAttemptIndex: number;
   onAttemptChange: (event: SelectChangeEvent<number>) => void;
-  currentResult?: TestResult;
   currentCluster?: ClusteredResult;
 }
 
@@ -61,6 +70,44 @@ function getResultStatusV2DisplayText(statusV2?: TestResult_Status): string {
   }
 }
 
+function getSemanticStatus(statusV2?: TestResult_Status): SemanticStatusType {
+  if (
+    statusV2 === undefined ||
+    statusV2 === TestResult_Status.STATUS_UNSPECIFIED
+  ) {
+    return 'unknown';
+  }
+  return testResult_StatusToJSON(statusV2).toLowerCase() as SemanticStatusType;
+}
+
+function getFailureReasonKindDisplayText(
+  kind?: FailureReason_Kind,
+): string | undefined {
+  if (
+    kind === undefined ||
+    kind === FailureReason_Kind.KIND_UNSPECIFIED ||
+    kind === FailureReason_Kind.ORDINARY
+  ) {
+    return undefined;
+  }
+  return failureReason_KindToJSON(kind)
+    .split('_')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(' ');
+}
+
+function getSkippedReasonKindDisplayText(
+  kind?: SkippedReason_Kind,
+): string | undefined {
+  if (kind === undefined || kind === SkippedReason_Kind.KIND_UNSPECIFIED) {
+    return undefined;
+  }
+  return skippedReason_KindToJSON(kind)
+    .split('_')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(' ');
+}
+
 export function ClusteringControls({
   clusteredFailures,
   selectedClusterIndex,
@@ -68,13 +115,17 @@ export function ClusteringControls({
   currentAttempts,
   selectedAttemptIndex,
   onAttemptChange,
-  currentResult,
   currentCluster,
 }: ClusteringControlsProps) {
   if (!currentCluster) {
     // No cluster means no controls to show
     return null;
   }
+
+  const clusterStatusSemantic = getSemanticStatus(
+    currentAttempts[0]?.result?.statusV2,
+  );
+  const clusterStatusStyle = getStatusStyle(clusterStatusSemantic);
 
   return (
     <Box
@@ -92,27 +143,117 @@ export function ClusteringControls({
           onChange={onClusterChange}
           aria-label="Select Failure Cluster"
           variant="outlined"
-          renderValue={(value) => (
-            // Use statusV2 from the first attempt's result in the current cluster
-            <>
-              <Chip
-                label={getResultStatusV2DisplayText(
-                  currentAttempts[0]?.result?.statusV2,
-                )}
-              />
-              {` Cluster ${value + 1} of ${clusteredFailures.length}`}
-            </>
-          )}
+          renderValue={(value) => {
+            const statusDisplay = getResultStatusV2DisplayText(
+              currentAttempts[0]?.result?.statusV2,
+            );
+            const failureKindDisplay = getFailureReasonKindDisplayText(
+              currentCluster.failureKindKeyPart,
+            );
+            const skippedKindDisplay = getSkippedReasonKindDisplayText(
+              currentCluster.skippedKindKeyPart,
+            );
+            let combinedLabel = statusDisplay;
+            if (failureKindDisplay) {
+              combinedLabel = `${statusDisplay} - ${failureKindDisplay}`;
+            } else if (skippedKindDisplay) {
+              combinedLabel = `${statusDisplay} - ${skippedKindDisplay}`;
+            }
+            return (
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                <Chip
+                  size="small"
+                  label={combinedLabel}
+                  sx={{
+                    backgroundColor: clusterStatusStyle.backgroundColor,
+                    color: clusterStatusStyle.textColor,
+                  }}
+                />
+                {` Cluster ${value + 1} of ${clusteredFailures.length}`}
+              </Box>
+            );
+          }}
           sx={{
             fontSize: '0.875rem',
             '.MuiSelect-icon': { fontSize: '1.2rem' },
           }}
         >
           {clusteredFailures.map((cluster, index) => (
-            <MenuItem key={cluster.clusterKey + index} value={index}>
-              Cluster {index + 1}: {cluster.clusterKey.substring(0, 50)}
-              {cluster.clusterKey.length > 50 ? '...' : ''} (
-              {cluster.results.length} attempts)
+            <MenuItem
+              key={cluster.clusterKey + index}
+              value={index}
+              sx={{ display: 'block' }}
+            >
+              <Box
+                sx={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'flex-start',
+                }}
+              >
+                <Box
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 1,
+                    mb: 0.5,
+                  }}
+                >
+                  <Typography variant="body2" sx={{ fontWeight: 'medium' }}>
+                    Cluster {index + 1}
+                  </Typography>
+                  {(() => {
+                    const statusV2Display = getResultStatusV2DisplayText(
+                      cluster.results[0]?.result?.statusV2,
+                    );
+                    const failureKindDisplay = getFailureReasonKindDisplayText(
+                      cluster.failureKindKeyPart,
+                    );
+                    const skippedKindDisplay = getSkippedReasonKindDisplayText(
+                      cluster.skippedKindKeyPart,
+                    );
+                    let combinedLabel = statusV2Display;
+                    if (failureKindDisplay) {
+                      combinedLabel = `${statusV2Display} - ${failureKindDisplay}`;
+                    } else if (skippedKindDisplay) {
+                      combinedLabel = `${statusV2Display} - ${skippedKindDisplay}`;
+                    }
+                    const semanticStatus = getSemanticStatus(
+                      cluster.results[0]?.result?.statusV2,
+                    );
+                    const style = getStatusStyle(semanticStatus);
+
+                    return (
+                      <Chip
+                        size="small"
+                        label={combinedLabel}
+                        sx={{
+                          backgroundColor: style.backgroundColor,
+                          color: style.textColor,
+                        }}
+                      />
+                    );
+                  })()}
+                </Box>
+                <Typography
+                  variant="caption"
+                  sx={{ color: 'text.secondary', textAlign: 'left' }}
+                >
+                  {cluster.originalFailureReason && (
+                    <>
+                      Reason: {cluster.originalFailureReason.substring(0, 140)}
+                    </>
+                  )}
+                  {cluster.originalFailureReason.length > 140 ? '...' : ''}
+                </Typography>
+                <Typography
+                  variant="caption"
+                  sx={{ color: 'text.secondary', textAlign: 'left' }}
+                >
+                  ({cluster.results.length} attempt
+                  {cluster.results.length > 1 ? 's' : ''})
+                </Typography>
+              </Box>
             </MenuItem>
           ))}
         </Select>
@@ -123,14 +264,9 @@ export function ClusteringControls({
           onChange={onAttemptChange}
           aria-label="Select Attempt"
           variant="outlined"
-          renderValue={(value) => (
-            <>
-              <Chip
-                label={getResultStatusV2DisplayText(currentResult?.statusV2)}
-              />
-              {` Attempt ${value + 1} of ${currentAttempts.length}`}
-            </>
-          )}
+          renderValue={(value) =>
+            `Attempt ${value + 1} of ${currentAttempts.length}`
+          }
           sx={{
             fontSize: '0.875rem',
             '.MuiSelect-icon': { fontSize: '1.2rem' },
