@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d473216c_2ed3efba",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/artifact_summary_view.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-19T05:52:35Z",
+      "side": 1,
+      "message": "nit: wrap in useMemo",
+      "revId": "8b6c4852889dfed902f87e352fe40d1b05329596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5efc92a_be59989c",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/artifact_summary_view.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-19T05:52:35Z",
+      "side": 1,
+      "message": "nit: do you need to run eslint on this one?",
+      "revId": "8b6c4852889dfed902f87e352fe40d1b05329596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9303d91_ccf82c6c",
+        "filename": "milo/ui/src/test_investigation/components/test_details/clustering_controls.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-19T05:52:35Z",
+      "side": 1,
+      "message": "nit: this can be a component",
+      "revId": "8b6c4852889dfed902f87e352fe40d1b05329596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a86b86cc_8da71008",
+        "filename": "milo/ui/src/test_investigation/components/test_details/clustering_controls.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-19T05:52:35Z",
+      "side": 1,
+      "message": "nit: to make it more readable, make this a component as we usually do used IIFEs.",
+      "revId": "8b6c4852889dfed902f87e352fe40d1b05329596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a8cdfd0_5e1cefcf",
+        "filename": "milo/ui/src/test_investigation/components/test_details/test_tab_content.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-19T05:52:35Z",
+      "side": 1,
+      "message": "hmm, is this just moving back the tabs? I removed the tabs and this is now inlined in the test details page.",
+      "revId": "8b6c4852889dfed902f87e352fe40d1b05329596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
