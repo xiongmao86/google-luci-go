@@ -22,6 +22,30 @@
       },
       "revId": "950d54678d897ccd7bb624743c9d2300704c2223",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca257c1b_6eccbf51",
+        "filename": "analysis/proto/bq/legacy/ants_test_result_row.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-20T05:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5f27233_1bd67e33",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 2
+      },
+      "revId": "950d54678d897ccd7bb624743c9d2300704c2223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
