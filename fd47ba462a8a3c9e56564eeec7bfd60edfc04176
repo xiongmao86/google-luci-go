@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc5f681_5ab2fda5",
+        "filename": "bisection/compilefailureanalysis/cancelanalysis/cancel_analysis.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-06-20T21:45:31Z",
+      "side": 0,
+      "message": "note that this (and most other calls in this CL) were bugs - this doesn\u0027t return an error, but instead returns an Annotator object.",
+      "revId": "fd47ba462a8a3c9e56564eeec7bfd60edfc04176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
