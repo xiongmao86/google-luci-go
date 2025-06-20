@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d1fbf12_017748ab",
+        "filename": "analysis/internal/services/artifactingester/ingest_artifact.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-20T07:18:14Z",
+      "side": 1,
+      "message": "I think the maximum allowed page size is 1000 for QueryArtifacts. \nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/proto/v1/resultdb.proto;l\u003d483?q\u003dresultdb\u0026ss\u003dchromium\n\nI think it should mostly just need one page https://screenshot.googleplex.com/36CmasST9hgTd2L",
+      "parentUuid": "45a0d9f2_c0fd02e6",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 33
+      },
+      "revId": "0de8a91e3e34698c8d1e2c621874096aaf9c43df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99b74345_309392b9",
         "filename": "analysis/internal/tasks/taskspb/tasks.proto",
         "patchSetId": 6
