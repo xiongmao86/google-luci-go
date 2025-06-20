@@ -20,6 +20,7 @@ import {
   Typography,
 } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
+import { startCase } from 'lodash-es';
 import { useMemo } from 'react';
 import { Helmet } from 'react-helmet';
 import { useParams } from 'react-router';
@@ -29,15 +30,20 @@ import {
   useDeclarePageId,
   useEstablishProjectCtx,
 } from '@/common/components/page_meta';
+import {
+  VERDICT_STATUS_DISPLAY_MAP,
+  VERDICT_STATUS_OVERRIDE_DISPLAY_MAP,
+} from '@/common/constants/verdict';
 import { UiPage } from '@/common/constants/view';
 import { useResultDbClient } from '@/common/hooks/prpc_clients';
 import { gm3PageTheme } from '@/common/themes/gm3_theme';
+import { OutputTestVerdict } from '@/common/types/verdict';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
 import {
   GetInvocationRequest,
   BatchGetTestVariantsRequest,
 } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
-import { TestVariant } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_variant.pb';
+import { TestVerdict_StatusOverride } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_verdict.pb';
 import { RedirectBackBanner } from '@/test_investigation/components/redirect_back_banner';
 import { TestDetails } from '@/test_investigation/components/test_details';
 import { TestInfo } from '@/test_investigation/components/test_info';
@@ -95,11 +101,11 @@ export function TestInvestigatePage() {
       }),
     ),
     staleTime: Infinity, // TestVariant data for a specific inv and hash is usually immutable
-    select: (data): TestVariant | null => {
+    select: (data): OutputTestVerdict | null => {
       if (!data || !data.testVariants || data.testVariants.length === 0) {
         return null;
       }
-      return data.testVariants[0];
+      return data.testVariants[0] as OutputTestVerdict;
     },
   });
 
@@ -107,6 +113,18 @@ export function TestInvestigatePage() {
     () => getProjectFromRealm(invocation?.realm),
     [invocation?.realm],
   );
+
+  // Prepare the display string, e.g., "Failed" instead of "UNEXPECTED"
+  const displayStatusString = useMemo(() => {
+    if (testVariant) {
+      const statusString =
+        testVariant.statusOverride !== TestVerdict_StatusOverride.NOT_OVERRIDDEN
+          ? VERDICT_STATUS_OVERRIDE_DISPLAY_MAP[testVariant.statusOverride]
+          : VERDICT_STATUS_DISPLAY_MAP[testVariant.statusV2];
+      return startCase(statusString);
+    }
+    return '';
+  }, [testVariant]);
 
   useEstablishProjectCtx(project);
   useDeclarePageId(UiPage.TestInvestigation);
@@ -181,32 +199,35 @@ export function TestInvestigatePage() {
       project={project}
     >
       <Helmet>
-        {/** TODO: Add test status and favicon */}
-        <title>{testVariant.testId} - Test Investigation</title>
+        {/** TODO: Add favicon */}
+        <title>
+          {displayStatusString} -{' '}
+          {testVariant.testMetadata?.name || testVariant.testId} - Test
+          Investigation
+        </title>
       </Helmet>
-      <TestVariantProvider testVariant={testVariant}>
+      <TestVariantProvider
+        testVariant={testVariant}
+        displayStatusString={displayStatusString}
+      >
         <ThemeProvider theme={gm3PageTheme}>
           <RedirectBackBanner
             invocation={invocation}
             testVariant={testVariant}
           />
-          <Box
-            sx={{ position: 'relative', height: '100vh', overflowY: 'auto' }}
-          >
-            <Box component="main" sx={{ height: '100%' }}>
-              <Box
-                sx={{
-                  padding: { xs: 1, sm: 2 },
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: { xs: '24px', md: '36px' },
-                  maxWidth: '100%',
-                  boxSizing: 'border-box',
-                }}
-              >
-                <TestInfo />
-                <TestDetails />
-              </Box>
+          <Box component="main" sx={{ height: '100%' }}>
+            <Box
+              sx={{
+                padding: { xs: 1, sm: 2 },
+                display: 'flex',
+                flexDirection: 'column',
+                gap: { xs: '24px', md: '36px' },
+                maxWidth: '100%',
+                boxSizing: 'border-box',
+              }}
+            >
+              <TestInfo />
+              <TestDetails />
             </Box>
             <TestNavigationDrawer />
           </Box>

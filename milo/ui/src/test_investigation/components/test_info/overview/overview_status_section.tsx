@@ -13,52 +13,26 @@
 // limitations under the License.
 
 import BugReportIcon from '@mui/icons-material/BugReport';
-import TroubleshootIcon from '@mui/icons-material/Troubleshoot';
 import { Box, CircularProgress, Link, Typography } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import React, { useMemo } from 'react';
 
+import { VerdictStatusIcon } from '@/common/components/verdict_status_icon';
 import { useAnalysesClient as useLuciBisectionClient } from '@/common/hooks/prpc_clients';
-import {
-  getStatusStyle,
-  SemanticStatusType,
-  StatusStyle,
-} from '@/common/styles/status_styles';
 import {
   AnalysisRunStatus,
   BatchGetTestAnalysesRequest,
 } from '@/proto/go.chromium.org/luci/bisection/proto/v1/analyses.pb';
 import { AnalysisStatus as BisectionAnalysisStatus } from '@/proto/go.chromium.org/luci/bisection/proto/v1/common.pb';
-import { TestVariantStatus } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_variant.pb';
 import { useProject, useTestVariant } from '@/test_investigation/context';
+import { useDisplayStatusString } from '@/test_investigation/context/context';
 
-import { useAssociatedBugs } from '../context';
-import { useTestVariantBranch } from '../context/context';
 import {
   NO_ASSOCIATED_BUGS_TEXT,
   BISECTION_NO_ANALYSIS_TEXT,
   BISECTION_DATA_INCOMPLETE_TEXT,
-} from '../types';
-// Helper to map TestVariantStatus to SemanticStatusType
-function getSemanticStatusFromTestVariant(
-  tvStatus: TestVariantStatus,
-): SemanticStatusType {
-  switch (tvStatus) {
-    case TestVariantStatus.EXPECTED:
-      return 'expected';
-    case TestVariantStatus.UNEXPECTED:
-      return 'failed';
-    case TestVariantStatus.UNEXPECTEDLY_SKIPPED:
-      return 'unexpectedly_skipped';
-    case TestVariantStatus.FLAKY:
-      return 'flaky';
-    case TestVariantStatus.EXONERATED:
-      return 'exonerated';
-    case TestVariantStatus.TEST_VARIANT_STATUS_UNSPECIFIED:
-    default:
-      return 'unknown';
-  }
-}
+} from '../constants';
+import { useAssociatedBugs, useTestVariantBranch } from '../context';
 
 export function OverviewStatusSection() {
   const bisectionClient = useLuciBisectionClient();
@@ -66,6 +40,7 @@ export function OverviewStatusSection() {
   const project = useProject();
   const associatedBugs = useAssociatedBugs();
   const testVariantBranch = useTestVariantBranch();
+  const displayStatusString = useDisplayStatusString();
 
   const bisectionAnalysisQueryEnabled = !!(
     project &&
@@ -104,16 +79,6 @@ export function OverviewStatusSection() {
           : null;
       },
     });
-
-  const mainStatusSemanticType = useMemo(
-    () => getSemanticStatusFromTestVariant(testVariant.status),
-    [testVariant.status],
-  );
-  const mainStatusStyle: StatusStyle = useMemo(
-    () => getStatusStyle(mainStatusSemanticType),
-    [mainStatusSemanticType],
-  );
-  const MainStatusIconComponent = mainStatusStyle.icon;
 
   // Bisection display logic (text and link)
   const bisectionDisplayInfo = useMemo(() => {
@@ -198,82 +163,88 @@ export function OverviewStatusSection() {
     return { textElement, link: bisectionLink };
   }, [bisectionAnalysis, project]);
 
-  // Prepare the display string, e.g., "Failed" instead of "UNEXPECTED"
-  const displayStatusString = useMemo(() => {
-    const rawStatusString = TestVariantStatus[testVariant.status];
-    return rawStatusString
-      .replace('UNEXPECTEDLY_', '')
-      .replace('UNEXPECTED', 'Failed');
-  }, [testVariant.status]);
-
   return (
     <>
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-        {MainStatusIconComponent && (
-          <MainStatusIconComponent
-            sx={{
-              fontSize: 24,
-              color: mainStatusStyle.iconColor || mainStatusStyle.textColor,
-            }}
+      <Box>
+        <Box>
+          <Typography
+            component="div"
+            sx={{ mb: 0.5, fontSize: '20px', fontWeight: '400' }}
+          >
+            Overview
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            Test Result
+          </Typography>
+        </Box>
+
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+          <VerdictStatusIcon
+            statusV2={testVariant.statusV2}
+            statusOverride={testVariant.statusOverride}
           />
-        )}
-        <Typography
-          variant="body1"
-          sx={{ fontWeight: '400', fontSize: '24px' }}
-        >
-          {displayStatusString}
-        </Typography>
+          <Typography
+            variant="body1"
+            sx={{ fontWeight: '400', fontSize: '24px' }}
+          >
+            {displayStatusString}
+          </Typography>
+        </Box>
       </Box>
       <Box
         sx={{
           display: 'flex',
-          flexDirection: 'column',
+          flexDirection: 'row',
         }}
       >
-        <Typography variant="body2" color="text.secondary" component="div">
-          Related bug(s):{' '}
-        </Typography>
-        {associatedBugs && associatedBugs.length > 0 ? (
-          associatedBugs.map((bug, index) => (
-            <React.Fragment key={`${bug.system}-${bug.id}`}>
-              {index > 0 && <Typography component="span">, </Typography>}
-              <Link
-                href={bug.url || `https://${bug.system}.com/${bug.id}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                sx={{ display: 'inline-flex', alignItems: 'center' }}
-              >
-                <BugReportIcon
-                  sx={{
-                    fontSize: 18,
-                    mr: 0.25,
-                    color: 'var(--gm3-color-primary)',
-                  }}
-                />
-                {bug.linkText || `${bug.system}/${bug.id}`}
-              </Link>
-            </React.Fragment>
-          ))
-        ) : (
-          <Typography component="span" color="text.disabled">
-            {NO_ASSOCIATED_BUGS_TEXT}
-          </Typography>
-        )}
-      </Box>
-
-      <Typography variant="body2" color="text.secondary" component="div">
         <Box
-          component="span"
-          sx={{ display: 'inline-flex', alignItems: 'center' }}
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            flexGrow: 1,
+          }}
         >
-          <TroubleshootIcon
-            sx={{
-              fontSize: 18,
-              mr: 0.5,
-              color: 'var(--gm3-color-on-surface-variant)',
-            }}
-          />{' '}
-          Culprit Searching: {bisectionDisplayInfo.textElement}
+          <Typography variant="body2" color="text.secondary">
+            Related bug(s)
+          </Typography>
+          {associatedBugs && associatedBugs.length > 0 ? (
+            associatedBugs.map((bug, index) => (
+              <React.Fragment key={`${bug.system}-${bug.id}`}>
+                {index > 0 && <Typography component="span">, </Typography>}
+                <Link
+                  href={bug.url || `https://${bug.system}.com/${bug.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  sx={{ display: 'inline-flex', alignItems: 'center' }}
+                >
+                  <BugReportIcon
+                    sx={{
+                      fontSize: 18,
+                      mr: 0.25,
+                      color: 'var(--gm3-color-primary)',
+                    }}
+                  />
+                  {bug.linkText || `${bug.system}/${bug.id}`}
+                </Link>
+              </React.Fragment>
+            ))
+          ) : (
+            <Typography component="span" color="text.disabled">
+              {NO_ASSOCIATED_BUGS_TEXT}
+            </Typography>
+          )}
+        </Box>
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            flexGrow: 1,
+          }}
+        >
+          <Typography variant="body2" color="text.secondary">
+            Culprit Searching
+          </Typography>
+          <Typography>{bisectionDisplayInfo.textElement}</Typography>
           {isLoadingBisectionAnalysis && <CircularProgress />}
           {bisectionDisplayInfo.link && (
             <Link
@@ -287,7 +258,7 @@ export function OverviewStatusSection() {
             </Link>
           )}
         </Box>
-      </Typography>
+      </Box>
     </>
   );
 }
