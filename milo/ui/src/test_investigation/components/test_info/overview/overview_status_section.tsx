@@ -26,7 +26,10 @@ import {
 } from '@/proto/go.chromium.org/luci/bisection/proto/v1/analyses.pb';
 import { AnalysisStatus as BisectionAnalysisStatus } from '@/proto/go.chromium.org/luci/bisection/proto/v1/common.pb';
 import { useProject, useTestVariant } from '@/test_investigation/context';
-import { useDisplayStatusString } from '@/test_investigation/context/context';
+import {
+  useDisplayStatusString,
+  useInvocation,
+} from '@/test_investigation/context/context';
 
 import {
   NO_ASSOCIATED_BUGS_TEXT,
@@ -34,8 +37,10 @@ import {
   BISECTION_DATA_INCOMPLETE_TEXT,
 } from '../constants';
 import { useAssociatedBugs, useTestVariantBranch } from '../context';
+import { isPresubmitRun } from '../recommendation/analysis_utils';
 
 export function OverviewStatusSection() {
+  const invocation = useInvocation();
   const bisectionClient = useLuciBisectionClient();
   const testVariant = useTestVariant();
   const project = useProject();
@@ -255,30 +260,32 @@ export function OverviewStatusSection() {
               </Typography>
             )}
           </Box>
-          <Box
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              flexGrow: 1,
-            }}
-          >
-            <Typography variant="body2" color="text.secondary">
-              Culprit Searching
-            </Typography>
-            <Typography>{bisectionDisplayInfo.textElement}</Typography>
-            {isLoadingBisectionAnalysis && <CircularProgress />}
-            {bisectionDisplayInfo.link && (
-              <Link
-                href={bisectionDisplayInfo.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="caption"
-                sx={{ ml: 0.5 }}
-              >
-                (View Bisection)
-              </Link>
-            )}
-          </Box>
+          {!isPresubmitRun(invocation) && (
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                flexGrow: 1,
+              }}
+            >
+              <Typography variant="body2" color="text.secondary">
+                Culprit Searching
+              </Typography>
+              <Typography>{bisectionDisplayInfo.textElement}</Typography>
+              {isLoadingBisectionAnalysis && <CircularProgress />}
+              {bisectionDisplayInfo.link && (
+                <Link
+                  href={bisectionDisplayInfo.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="caption"
+                  sx={{ ml: 0.5 }}
+                >
+                  (View Bisection)
+                </Link>
+              )}
+            </Box>
+          )}
         </Box>
       </Box>
     </>
