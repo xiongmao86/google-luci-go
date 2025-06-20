@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5f27233_1bd67e33",
+        "filename": "analysis/proto/bq/legacy/ants_test_result_row.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-20T05:29:17Z",
+      "side": 1,
+      "message": "nit: indentation is a bit weird, fix?",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 2
+      },
+      "revId": "950d54678d897ccd7bb624743c9d2300704c2223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
