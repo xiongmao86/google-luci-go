@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3cfb9eb_32c89000",
+        "filename": "luci_notify/notify/builder_health_notifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-20T01:58:33Z",
+      "side": 1,
+      "message": "LUCI Notify should not authenticate as itself to buildbucket, it should use project-scoped auth (this will require a seperate client for each LUCI Project...).\n\n(Background: We standardised on project-scoped auth for LUCI to LUCI to avoid confused deputy issues. LUCI services in the same deployment also recognise and trust each other when in project-scoped auth mode; this will avoid Chrome needing to authorise the LUCI Notify service account to access its data.)\n\nExample:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/bisection/analysis/client.go;l\u003d50?q\u003dauth.AsProject\u0026type\u003dcs",
+      "range": {
+        "startLine": 45,
+        "startChar": 35,
+        "endLine": 45,
+        "endChar": 46
+      },
+      "revId": "695133984d2b0a335f8592c479287ce273ddd355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e74a3be_8d8e43c2",
+        "filename": "luci_notify/notify/builder_health_notifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-20T01:58:33Z",
+      "side": 1,
+      "message": "FYI - Refering to loop variable from a goroutine like this used to be error-prone: https://github.com/golang/go/issues/60078\nand required something like this in the loop:\ncfg :\u003d cfg // https://github.com/golang/go/issues/60078\n\nBut I think we\u0027re on go 1.23 now so it\u0027s okay.",
+      "range": {
+        "startLine": 75,
+        "startChar": 17,
+        "endLine": 75,
+        "endChar": 20
+      },
+      "revId": "695133984d2b0a335f8592c479287ce273ddd355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7972a5_33d8d56c",
+        "filename": "luci_notify/notify/builder_health_notifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-20T01:58:33Z",
+      "side": 1,
+      "message": "Can we refactor this unmarshalling logic and the fetching of the configs above into a separate function that lives in the config package?\n\nSomething like this fetchProjects method:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/bisection/internal/config/project_config.go;l\u003d271\n\n(there\u0027s also a Projects method in the example above but it has a process-level cache which is probably more than what we need for this...)",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "695133984d2b0a335f8592c479287ce273ddd355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd09bc7c_4c9e9e43",
+        "filename": "luci_notify/notify/builder_health_notifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-20T01:58:33Z",
+      "side": 1,
+      "message": "clar: What is this about, I don\u0027t think we want to validate config here, it should be validated going into the store?",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 24
+      },
+      "revId": "695133984d2b0a335f8592c479287ce273ddd355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e5bbacc_32653145",
+        "filename": "luci_notify/notify/builder_health_notifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-20T01:58:33Z",
+      "side": 1,
+      "message": "Can we extract the body into a separate function?\n\nCan we ensure all error paths out of this body annotate the project name so we can track down problems when they happen in production? I can see at least one path that does not do this.\n\n(if we extract out the body this should be easy to do as there will be only one path for errors to surface through)",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 14
+      },
+      "revId": "695133984d2b0a335f8592c479287ce273ddd355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a20f374_cedf8e49",
+        "filename": "luci_notify/notify/builder_health_notifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-20T01:58:33Z",
+      "side": 1,
+      "message": "optional: Using a library like:\nhttps://github.com/google/safehtml or\nhttps://pkg.go.dev/html/template\n\nshould allow making the template a bit more readable because you use meaningful names in the template instead of \"%[4]s\". It also handles all HTML escaping for punctuation and special characters (including protecting against code injection vulnerabilities if any inputs are untrusted).",
+      "revId": "695133984d2b0a335f8592c479287ce273ddd355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2642234_48c16e46",
+        "filename": "luci_notify/notify/builder_health_notifier_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-20T01:58:33Z",
+      "side": 1,
+      "message": "optional: It\u0027s a bit hard to read and check this, I wonder if using string literals and writing it out without escaping (with new lines and tabs) would be clearer?\n\n```\nexpectedBody: \u003d `\n\t\u003chtml\u003e\n\t\u003chead\u003e\n\t...\n`\n```",
+      "revId": "695133984d2b0a335f8592c479287ce273ddd355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
