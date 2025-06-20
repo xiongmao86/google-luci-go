@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45a0d9f2_c0fd02e6",
+        "filename": "analysis/internal/services/artifactingester/ingest_artifact.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-20T07:02:17Z",
+      "side": 1,
+      "message": "What is the maximum number of artifacts per invocation (that we know of?)\n\nIf there are a lot of artifacts, chunking through at 10K/page and having the server side be mindful of response size limits^ (like QueryTestVariants) would perform better and put less load on RDB.\n\n^ so as not to choke if the 10K artifacts exceed the response size limit.",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 33
+      },
+      "revId": "0de8a91e3e34698c8d1e2c621874096aaf9c43df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99b74345_309392b9",
+        "filename": "analysis/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-20T07:02:17Z",
+      "side": 1,
+      "message": "nit: spacing",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 1
+      },
+      "revId": "0de8a91e3e34698c8d1e2c621874096aaf9c43df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
