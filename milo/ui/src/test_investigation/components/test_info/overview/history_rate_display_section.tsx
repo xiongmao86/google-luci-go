@@ -48,7 +48,10 @@ const FailureRate = memo(function FailureRateView({
   isMostRecentSegment,
 }: FailureRateProps) {
   const formattedRate = getFormattedFailureRateFromSegment(segment);
-  const style = getStatusStyle(getFailureRateStatusTypeFromSegment(segment));
+  const style = getStatusStyle(
+    getFailureRateStatusTypeFromSegment(segment),
+    'outlined',
+  );
   const IconComponent = style.icon;
 
   const startHourDisplay = formatSegmentTimestampForDisplay(

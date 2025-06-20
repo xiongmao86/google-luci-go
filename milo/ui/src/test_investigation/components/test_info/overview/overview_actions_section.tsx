@@ -70,6 +70,7 @@ export function OverviewActionsSection() {
         size="small"
         href={fileBugUrl}
         rel="noopener noreferrer"
+        target="_blank"
       >
         File bug
       </Button>
@@ -79,6 +80,7 @@ export function OverviewActionsSection() {
           size="small"
           href={codesearchUrl}
           rel="noopener noreferrer"
+          target="_blank"
         >
           View source file
         </Button>
