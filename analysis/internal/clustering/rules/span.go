@@ -208,6 +208,20 @@ func ReadActive(ctx context.Context, project string) ([]*Entry, error) {
 	return rs, nil
 }
 
+// ReadActive reads all active LUCI Analysis failure association rules in
+// the given LUCI project.
+func ReadActive(ctx context.Context, project string) ([]*Entry, error) {
+	whereClause := `Project = @project AND IsActive`
+	params := map[string]any{
+		"project": project,
+	}
+	rs, err := readWhere(ctx, whereClause, params)
+	if err != nil {
+		return nil, errors.Annotate(err, "query active rules").Err()
+	}
+	return rs, nil
+}
+
 // ReadWithMonorailForProject reads all LUCI Analysis failure association rules
 // using monorail in the given LUCI Project.
 //

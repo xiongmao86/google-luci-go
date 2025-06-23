@@ -304,9 +304,16 @@ func (bm *BugManager) Update(ctx context.Context, requests []bugs.BugUpdateReque
 	return responses, nil
 }
 
+// func (issueStatus issuetracker.Issue_Status) isClosed() {
+// 	if issueStatus
+// }
+
 // updateIssue updates the given issue, adjusting its priority,
 // and verify or unverifying it.
 func (bm *BugManager) updateIssue(ctx context.Context, request bugs.BugUpdateRequest, issue *issuetracker.Issue) bugs.BugUpdateResponse {
+	if issue.GetIssueState().GetStatus() == issuetracker.Issue_FIXED {
+
+	}
 	var response bugs.BugUpdateResponse
 	response.PolicyActivationsNotified = map[bugs.PolicyID]struct{}{}
 

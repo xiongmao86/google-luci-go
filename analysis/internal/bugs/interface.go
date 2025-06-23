@@ -152,6 +152,9 @@ type BugCreateRequest struct {
 	// The bug management policies which activated for this
 	// cluster and are triggering the filing of this bug.
 	ActivePolicyIDs map[PolicyID]struct{}
+	// The thresholds per time interval that were met. This data is used to
+	// falsify bug closures.
+	ThresholdsMet ThresholdsMetPerTimeInterval
 }
 
 type BugCreateResponse struct {
