@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea4c9ff_57bb5960",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display/history_changepoint.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-23T03:05:56Z",
+      "side": 1,
+      "message": "please add tests for how this should work, as it has different ways of showing duration and text.",
+      "revId": "421707b92e55db29d012675364ef5471a143d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ec1036b_bd9e16a7",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display/history_rate_display_section.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-23T03:05:56Z",
+      "side": 1,
+      "message": "nit: same here for importing from the context directly.",
+      "revId": "421707b92e55db29d012675364ef5471a143d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b5f32e9_24063090",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display/history_rate_display_section.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-23T03:05:56Z",
+      "side": 1,
+      "message": "why is this a regex?",
+      "revId": "421707b92e55db29d012675364ef5471a143d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54c5de6e_4493edeb",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display/history_rate_display_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-23T03:05:56Z",
+      "side": 1,
+      "message": "nit: this import should be just `../../context`, if this doesn\u0027t work, please export it in the index.ts file",
+      "revId": "421707b92e55db29d012675364ef5471a143d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1523f05_35f6a0a4",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display/history_rate_display_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-23T03:05:56Z",
+      "side": 1,
+      "message": "q: why do we use this prop? If this is for testing, then it is better to set the current time in jest using fake timers.",
+      "revId": "421707b92e55db29d012675364ef5471a143d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "691127c2_62927ce1",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display/history_rate_display_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-23T03:05:56Z",
+      "side": 1,
+      "message": "nit: Typo, should be HistoryChangepoint",
+      "revId": "421707b92e55db29d012675364ef5471a143d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e39fd9a5_8c9b5bde",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display/history_rate_display_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-23T03:05:56Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have discouraged expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `alint -- -c CheckContents`\n\nFor more information, see go/alint.",
+      "range": {
+        "startLine": 164,
+        "startChar": 61,
+        "endLine": 164,
+        "endChar": 62
+      },
+      "revId": "421707b92e55db29d012675364ef5471a143d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ebfee20_662d6934",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display/history_segment.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-23T03:05:56Z",
+      "side": 1,
+      "message": "I know it is probably an existing function, but we should remove the `Display` from the name as it is implied.",
+      "revId": "421707b92e55db29d012675364ef5471a143d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06313639_4771ef9d",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/overview_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-23T03:05:56Z",
+      "side": 1,
+      "message": "nit: why did this change? we usually export directly from index.ts not from component files.",
+      "revId": "421707b92e55db29d012675364ef5471a143d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
