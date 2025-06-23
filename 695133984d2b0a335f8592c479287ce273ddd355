@@ -167,6 +167,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27b8db27_7c4bac1b",
+        "filename": "luci_notify/notify/builder_health_notifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2025-06-23T16:50:08Z",
+      "side": 1,
+      "message": "Please fix this INFO reported by Tip Prediction: AI Readability\n\nAnalyzer Description: Runs go/tip-prediction tool on the commit.\nOwner: peeps-genai-team@google.com\n\nAI Readability\n\nReview [go/go-style/decisions#indent-error-flow](http://go/go-style/decisions#indent-error-flow) - it may improve this code:\n\nHandle errors before proceeding with the rest of your code. Put the non-error code after the `if` block, and not indented in the `else` clause.\nThis guidance applies to any block which tests a condition then ends in a terminal condition (e.g., `return`, `panic`, `log.Fatal`).\n\nWas this tip helpful? [Yes 👍](http://go/gerrit-tip-prediction-thumbs-up?title\u003d[Yes%20👍]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Fluci%2Fluci-go%2F%2B%2F6653450%2F4) / [No 👎](http://go/gerrit-tip-prediction-thumbs-down?title\u003d[No%20👎]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Fluci%2Fluci-go%2F%2B%2F6653450%2F4)\nWould you like to provide additional [feedback](http://go/gerrit-tip-prediction-feedback?title\u003d[Feedback]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Fluci%2Fluci-go%2F%2B%2F6653450%2F4)?\nWant to opt out of Tip Predictions completely? [Opt out](http://go/gerrit-tip-prediction-optout)\nOther questions? Check out the [FAQs](http://go/gerrit-tip-prediction-faqs).",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 12
+      },
+      "revId": "695133984d2b0a335f8592c479287ce273ddd355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e5bbacc_32653145",
         "filename": "luci_notify/notify/builder_health_notifier.go",
         "patchSetId": 4
@@ -232,6 +255,23 @@
         "endLine": 97,
         "endChar": 14
       },
+      "revId": "695133984d2b0a335f8592c479287ce273ddd355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de0380ac_47890ffd",
+        "filename": "luci_notify/notify/builder_health_notifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2025-06-23T16:50:08Z",
+      "side": 1,
+      "message": "nit: This if is unnecessary",
       "revId": "695133984d2b0a335f8592c479287ce273ddd355",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
