@@ -19,4 +19,5 @@ export {
   useAssociatedBugs,
   useIsLoadingAssociatedBugs,
   useTestVariantBranch,
+  TestInfoContext,
 } from './context';
