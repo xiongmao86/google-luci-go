@@ -380,10 +380,12 @@ func (b *BugUpdater) updateBugManagementStateBatch(ctx context.Context, rulesAnd
 			// Fetches the corresponding metrics for a rule.
 			clusterMetrics := rulesAndMetrics[i].Metrics
 
+			thresholdsMetForFalsifyingBugClosures := bugs.ThresholdsMetPerTimeInterval{OneDay: false, ThreeDay: false, SevenDay: false}
 			// If metrics data is valid (e.g. no reclustering in progress).
 			if clusterMetrics != nil {
 				// Update which policies are active.
-				updatedBugManagementState, changed := bugs.UpdatePolicyActivations(r.BugManagementState, b.projectCfg.Config.BugManagement.GetPolicies(), clusterMetrics, b.RunTimestamp)
+				updatedBugManagementState, changed, thresholdsMet := bugs.UpdatePolicyActivations(r.BugManagementState, b.projectCfg.Config.BugManagement.GetPolicies(), clusterMetrics, b.RunTimestamp)
+				thresholdsMetForFalsifyingBugClosures = thresholdsMet
 				if changed {
 					// Only update the rule if a policy has activated or
 					// deactivated, to avoid unnecessary writes and rule
@@ -405,6 +407,7 @@ func (b *BugUpdater) updateBugManagementStateBatch(ctx context.Context, rulesAnd
 				IsManagingBugPriority:            r.IsManagingBugPriority,
 				IsManagingBugPriorityLastUpdated: r.IsManagingBugPriorityLastUpdateTime,
 				RuleID:                           r.RuleID,
+				ThresholdsMet:                    thresholdsMetForFalsifyingBugClosures,
 			}
 			updateRequest.BugManagementState = r.BugManagementState
 			result = append(result, updateRequest)
@@ -542,7 +545,6 @@ func (b *BugUpdater) fileNewBugs(ctx context.Context, clusters []*analysis.Clust
 
 		for _, cluster := range clusters {
 			if cluster.ClusterID.IsBugCluster() {
-				// Never file another bug for a bug cluster.
 				continue
 			}
 
