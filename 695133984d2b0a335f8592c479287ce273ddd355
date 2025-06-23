@@ -212,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "929ab478_f985a351",
+        "filename": "luci_notify/notify/builder_health_notifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-23T00:27:40Z",
+      "side": 1,
+      "message": "I meant the contents of\n```\nwork \u003c- func() error {\n    ...\n}\n```\n\n(other than what is needed to annotate the error returned with the project ID)",
+      "parentUuid": "c0acaaea_55beeee6",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 14
+      },
+      "revId": "695133984d2b0a335f8592c479287ce273ddd355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a20f374_cedf8e49",

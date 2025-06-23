@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8cfce70_f0efeb89",
+        "filename": "luci_notify/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-23T00:27:40Z",
+      "side": 1,
+      "message": "delete surplus newline? (here and line 150)",
+      "revId": "ff88985b141cd529bfec77bab13e29e4e0c03a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
