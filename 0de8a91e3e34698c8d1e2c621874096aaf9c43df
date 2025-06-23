@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6aff7a0_0ad45431",
+        "filename": "analysis/internal/services/artifactingester/ingest_artifact.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-23T00:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d1fbf12_017748ab",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 33
+      },
+      "revId": "0de8a91e3e34698c8d1e2c621874096aaf9c43df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99b74345_309392b9",
@@ -61,6 +85,30 @@
       "writtenOn": "2025-06-20T07:02:17Z",
       "side": 1,
       "message": "nit: spacing",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 1
+      },
+      "revId": "0de8a91e3e34698c8d1e2c621874096aaf9c43df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1318a97b_b12882ec",
+        "filename": "analysis/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-23T00:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99b74345_309392b9",
       "range": {
         "startLine": 87,
         "startChar": 0,
