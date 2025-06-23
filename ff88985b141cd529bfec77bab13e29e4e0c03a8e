@@ -16,6 +16,24 @@
       "message": "delete surplus newline? (here and line 150)",
       "revId": "ff88985b141cd529bfec77bab13e29e4e0c03a8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "681f0431_b59c7495",
+        "filename": "luci_notify/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-06-23T21:34:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8cfce70_f0efeb89",
+      "revId": "ff88985b141cd529bfec77bab13e29e4e0c03a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

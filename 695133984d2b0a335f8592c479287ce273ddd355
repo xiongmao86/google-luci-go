@@ -188,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c325f222_74b81e98",
+        "filename": "luci_notify/notify/builder_health_notifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-06-23T21:34:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27b8db27_7c4bac1b",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 12
+      },
+      "revId": "695133984d2b0a335f8592c479287ce273ddd355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e5bbacc_32653145",
@@ -272,6 +296,24 @@
       "writtenOn": "2025-06-23T16:50:08Z",
       "side": 1,
       "message": "nit: This if is unnecessary",
+      "revId": "695133984d2b0a335f8592c479287ce273ddd355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8af596e_f045746c",
+        "filename": "luci_notify/notify/builder_health_notifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-06-23T21:34:05Z",
+      "side": 1,
+      "message": "Ah right, we could just return err. If it\u0027s nil it\u0027ll show up as that.",
+      "parentUuid": "de0380ac_47890ffd",
       "revId": "695133984d2b0a335f8592c479287ce273ddd355",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
