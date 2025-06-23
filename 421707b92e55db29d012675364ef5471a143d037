@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "196a7311_63002ff0",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display/history_changepoint.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-23T04:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fea4c9ff_57bb5960",
+      "revId": "421707b92e55db29d012675364ef5471a143d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ec1036b_bd9e16a7",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-23T03:05:56Z",
       "side": 1,
       "message": "nit: same here for importing from the context directly.",
+      "revId": "421707b92e55db29d012675364ef5471a143d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf3862fe_55a05e1a",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display/history_rate_display_section.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-23T04:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ec1036b_bd9e16a7",
       "revId": "421707b92e55db29d012675364ef5471a143d037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe6e66c_5d7a2c8e",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display/history_rate_display_section.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-23T04:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b5f32e9_24063090",
+      "revId": "421707b92e55db29d012675364ef5471a143d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54c5de6e_4493edeb",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-06-23T03:05:56Z",
       "side": 1,
       "message": "nit: this import should be just `../../context`, if this doesn\u0027t work, please export it in the index.ts file",
+      "revId": "421707b92e55db29d012675364ef5471a143d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2054c37a_c412d481",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display/history_rate_display_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-23T04:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54c5de6e_4493edeb",
       "revId": "421707b92e55db29d012675364ef5471a143d037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d6b5c36_14d082d3",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display/history_rate_display_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-23T04:03:22Z",
+      "side": 1,
+      "message": "I guess it is so that we can have a common time to calculate durations against for the whole page?  I\u0027m fine with removing it, but if we want to do that it should be from everywhere, and in a separate CL.",
+      "parentUuid": "c1523f05_35f6a0a4",
+      "revId": "421707b92e55db29d012675364ef5471a143d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "691127c2_62927ce1",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-06-23T03:05:56Z",
       "side": 1,
       "message": "nit: Typo, should be HistoryChangepoint",
+      "revId": "421707b92e55db29d012675364ef5471a143d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ddfab0_82724d23",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display/history_rate_display_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-23T04:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "691127c2_62927ce1",
       "revId": "421707b92e55db29d012675364ef5471a143d037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b8a6fe4_de1e90d4",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display/history_rate_display_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-23T04:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e39fd9a5_8c9b5bde",
+      "range": {
+        "startLine": 164,
+        "startChar": 61,
+        "endLine": 164,
+        "endChar": 62
+      },
+      "revId": "421707b92e55db29d012675364ef5471a143d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ebfee20_662d6934",
@@ -143,6 +275,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "330aa504_902011b5",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display/history_segment.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-23T04:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ebfee20_662d6934",
+      "revId": "421707b92e55db29d012675364ef5471a143d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06313639_4771ef9d",
@@ -156,6 +306,24 @@
       "writtenOn": "2025-06-23T03:05:56Z",
       "side": 1,
       "message": "nit: why did this change? we usually export directly from index.ts not from component files.",
+      "revId": "421707b92e55db29d012675364ef5471a143d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b64581fe_2e96e0d2",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/overview_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-23T04:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06313639_4771ef9d",
       "revId": "421707b92e55db29d012675364ef5471a143d037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
