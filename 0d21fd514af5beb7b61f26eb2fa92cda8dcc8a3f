@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea5e74a_89463778",
+        "filename": "milo/ui/src/fleet/components/platform_selector.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-24T11:00:57Z",
+      "side": 1,
+      "message": "I cant seem to find a nice way to get a list of all the possible values of an enums so this is a hardcoded list.\n\nIf you know of a better way let me know",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 68
+      },
+      "revId": "0d21fd514af5beb7b61f26eb2fa92cda8dcc8a3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
