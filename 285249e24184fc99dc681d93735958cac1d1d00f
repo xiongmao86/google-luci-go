@@ -22,6 +22,30 @@
       },
       "revId": "285249e24184fc99dc681d93735958cac1d1d00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "770669a3_a1170aec",
+        "filename": "common/tsmon/registry/registry.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-06-24T16:47:36Z",
+      "side": 1,
+      "message": "L97 Validate: Does not modify any given params?\n\nThe map it uses is created in L99\nThe name string is duplicated in L102. [https://go.dev/play/p/jg3B0BUrstU]\n\nSo, this validation function should not have any side effects.",
+      "parentUuid": "d4237524_12e5464b",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 23
+      },
+      "revId": "285249e24184fc99dc681d93735958cac1d1d00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
