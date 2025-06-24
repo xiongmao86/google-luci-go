@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152c4e87_35ca6d4c",
+        "filename": "analysis/internal/services/artifactingester/ingest_artifact.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-24T03:52:06Z",
+      "side": 1,
+      "message": "tiny nit/optional: capitalise the first letter of log messages (here and below)",
+      "range": {
+        "startLine": 128,
+        "startChar": 25,
+        "endLine": 128,
+        "endChar": 35
+      },
+      "revId": "a8a000f1f79f590750ba9ede3e5cd1cf149610e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
