@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec45143b_ba6ba913",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/overview_status_section.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-06-24T06:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40316e33_b2507562",
+      "revId": "ec6ee825c9a69eda492e0ba3e5c33da11a7b0103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7011583_cfcfc07a",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-23T03:08:59Z",
       "side": 1,
       "message": "if this function is common between the overview and the recommendation, then extract it to a common location in the parent directory.",
+      "revId": "ec6ee825c9a69eda492e0ba3e5c33da11a7b0103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed1e2217_6aba39fe",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/overview_status_section.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-06-24T06:25:54Z",
+      "side": 1,
+      "message": "put it in test info utils",
+      "parentUuid": "d7011583_cfcfc07a",
       "revId": "ec6ee825c9a69eda492e0ba3e5c33da11a7b0103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
