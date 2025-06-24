@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2391eb8_8e05c225",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-24T11:19:44Z",
+      "side": 1,
+      "message": "I feel like it should be possible to set `elevation: 2` somewhere without manually changing the css but this works too",
+      "revId": "21d2b4cab56ce1d9fab5e26a180786776ec1efa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
