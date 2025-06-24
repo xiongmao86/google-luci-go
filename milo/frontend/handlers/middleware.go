@@ -602,3 +602,14 @@ func ProjectLinks(c context.Context, project, group string) []ui.LinkGroup {
 	}
 	return links
 }
+
+// securityHeadersMiddleware adds security headers which preveng Clickjacking attacks.
+func securityHeadersMiddleware(c *router.Context, next router.Handler) {
+	// Set Content-Security-Policy to prevent framing on other domains.
+	c.Writer.Header().Set("Content-Security-Policy", "frame-ancestors 'self'")
+
+	// Set X-Frame-Options for legacy browser support.
+	c.Writer.Header().Set("X-Frame-Options", "SAMEORIGIN")
+
+	next(c)
+}

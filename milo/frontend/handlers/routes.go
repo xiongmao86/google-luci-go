@@ -39,7 +39,7 @@ func Run(srv *server.Server, templatePath string) {
 	// Register plain ol' http handlers.
 	r := srv.Routes
 
-	baseMW := router.NewMiddlewareChain()
+	baseMW := router.NewMiddlewareChain(securityHeadersMiddleware)
 	baseAuthMW := baseMW.Extend(
 		middleware.WithContextTimeout(time.Minute),
 		auth.Authenticate(srv.CookieAuth),
