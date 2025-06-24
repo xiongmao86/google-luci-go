@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9a988ac_d354d542",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-24T04:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ba5f6da_f06732b5",
+      "revId": "a2f95ca079a7c465d8832fa79e0912867d3176b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "399ae19b_521f2038",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-06-11T07:52:52Z",
       "side": 1,
       "message": "Empty value for this field should be interpreted as LEGACY?",
+      "revId": "a2f95ca079a7c465d8832fa79e0912867d3176b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc3c87f_b703e50e",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-24T04:01:26Z",
+      "side": 1,
+      "message": "I plan to backfill the table, I don\u0027t like NULLs. Realised I could use DEFAULT (3) to do this. Closing.",
+      "parentUuid": "399ae19b_521f2038",
       "revId": "a2f95ca079a7c465d8832fa79e0912867d3176b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cc19463_374bb6ce",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-24T04:01:26Z",
+      "side": 1,
+      "message": "Good point, but no longer applicable here",
+      "parentUuid": "230fedc0_45a86c6e",
+      "revId": "a2f95ca079a7c465d8832fa79e0912867d3176b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3f770f_3f25dd8e",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-24T04:01:26Z",
+      "side": 1,
+      "message": "Significant schema changes make this point obsolete I think.",
+      "parentUuid": "b48fef0c_382c9632",
+      "revId": "a2f95ca079a7c465d8832fa79e0912867d3176b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2c7c3b5_621efe99",
@@ -99,6 +171,24 @@
       "writtenOn": "2025-06-11T07:52:52Z",
       "side": 1,
       "message": "We need a index on this",
+      "revId": "a2f95ca079a7c465d8832fa79e0912867d3176b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e5befa_d4c7e5f7",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-24T04:01:26Z",
+      "side": 1,
+      "message": "To find children? I assumed IncludedInvocations table would still handle this.",
+      "parentUuid": "d2c7c3b5_621efe99",
       "revId": "a2f95ca079a7c465d8832fa79e0912867d3176b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
