@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9cf3258_a0c1a401",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-25T06:58:28Z",
+      "side": 1,
+      "message": "I suspect this will break Sheriff-o-matic\u0027s inspect functionality, not that it matters at this point.",
+      "revId": "a2be97e93e75cf879c8aa3496daee52bd2ad15c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
