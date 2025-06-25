@@ -128,6 +128,30 @@
       },
       "revId": "53dbc55568f27baf87f672ed091743c077a1595b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bcc12cc_f7bb6156",
+        "filename": "milo/ui/src/fleet/utils/utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-25T14:40:18Z",
+      "side": 1,
+      "message": "Ah true, I forgot that switch statements are kinda weird when it comes to scoping. I think doing something like:\n```\nswitch (e.key) {\n  case ...: {\n  const nextIndex \u003d ...\n  }\n``` \nand adding `{}` should work but honestly even what you did with let its fine.",
+      "parentUuid": "922a1611_31221894",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 0
+      },
+      "revId": "53dbc55568f27baf87f672ed091743c077a1595b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
