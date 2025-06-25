@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f08eb9d_f7e431db",
+        "filename": "milo/ui/src/fleet/utils/utils.test.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-25T14:03:20Z",
+      "side": 1,
+      "message": "I dont really like that we are manually creating dom elements here instead of using react. I think we could render a react component here instead and use `data-testid` to access the individual elements.",
+      "revId": "53dbc55568f27baf87f672ed091743c077a1595b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea7ab5d_4e7d020d",
+        "filename": "milo/ui/src/fleet/utils/utils.test.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-25T14:03:20Z",
+      "side": 1,
+      "message": "Could be nice to add a test with nested menu items to properly test the new functionality.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 5
+      },
+      "revId": "53dbc55568f27baf87f672ed091743c077a1595b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f7caa6_77799c54",
+        "filename": "milo/ui/src/fleet/utils/utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-25T14:03:20Z",
+      "side": 1,
+      "message": "Nit: Why do we need to declare nextIndex before the switch statement?\n```suggestion\n  switch (e.key) {\n    case e.ctrlKey \u0026\u0026 \u0027j\u0027:\n    case \u0027ArrowDown\u0027:\n      const nextIndex \u003d (currentIndex + 1) % navigableItems.length;\n      navigableItems[nextIndex]?.focus();\n      e.preventDefault();\n      e.stopPropagation();\n      break;\n    case e.ctrlKey \u0026\u0026 \u0027k\u0027:\n    case \u0027ArrowUp\u0027:\n      const nextIndex \u003d\n        (currentIndex - 1 + navigableItems.length) % navigableItems.length;\n      navigableItems[nextIndex]?.focus();\n      e.preventDefault();\n```",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 0
+      },
+      "revId": "53dbc55568f27baf87f672ed091743c077a1595b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
