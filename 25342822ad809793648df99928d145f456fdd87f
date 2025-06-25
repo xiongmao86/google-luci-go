@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6282995_745e692b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-25T01:36:33Z",
+      "side": 1,
+      "message": "Thank you, Pietro!! \n\nSome high level UX thoughts:\n\n- For the \"Platform not available\" page, I think it might be good to also add info on which page the platform isn\u0027t available on because we plan to support different platforms for different pages initially. ie: we will support the manual repair page for Android and the device details page for ChromeOS. That way users know that it isn\u0027t that the Fleet Console just doesn\u0027t support eg. ChromeOS devices.\n- It can be in a follow up CL, but I think it would also be great if the Platform not available page could also guide users to what features are available for the platform they selected. ie: if someone selects ChromeOS on the manual repair page, maybe there can be some indicator like \"These pages are available for ChromeOS: Device Details\" \n- I think the visual style of the selector feels a bit more emphasized than I think might make sense for the UX. The grey background and the top level placement of the UI widget makes the menu immediately draw my eye in the page, and I think that given that platform switching will probably be a somewhat uncommon UX interaction, I think this is too much emphasis. I might suggest trying to use a white background for the selector instead to make it stand out less visually and potentially using whitespace or maybe alight grey border to visually separate it from the rest of the header.\n- Typography nit: https://screenshot.googleplex.com/4VsrV2xJC3LLz2t - The fonts would look better if the baselines of the text in the header were aligned.",
+      "revId": "25342822ad809793648df99928d145f456fdd87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
