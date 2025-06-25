@@ -216,7 +216,8 @@ export interface Bug {
   labels: string[];
 }
 
-export const bugFromJson = (issue: IssueJson): Bug => {
+export const bugFromJson = (issue: IssueJson): Bug | null => {
+  if (!issue) return null;
   const number = issue.issueId;
   return {
     number: number,
