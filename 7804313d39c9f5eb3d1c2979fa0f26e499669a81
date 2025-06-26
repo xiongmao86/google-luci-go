@@ -34,6 +34,24 @@
       "parentUuid": "0a6b2e3a_0be33e87",
       "revId": "7804313d39c9f5eb3d1c2979fa0f26e499669a81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29290b08_ce1d7569",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-06-26T10:00:58Z",
+      "side": 1,
+      "message": "Thanks Pietro. I ran the `make release` command in the `server/ui2` directory. Command looked like it succeeded but there are no files changed. Is it expected?",
+      "parentUuid": "1629f6f1_60490c33",
+      "revId": "7804313d39c9f5eb3d1c2979fa0f26e499669a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
