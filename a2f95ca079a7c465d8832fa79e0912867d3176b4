@@ -191,6 +191,24 @@
       "parentUuid": "d2c7c3b5_621efe99",
       "revId": "a2f95ca079a7c465d8832fa79e0912867d3176b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b470102e_3a05a77a",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-26T06:26:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e4e5befa_d4c7e5f7",
+      "revId": "a2f95ca079a7c465d8832fa79e0912867d3176b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

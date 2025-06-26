@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb2b70f_179b65c4",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-26T06:26:04Z",
+      "side": 1,
+      "message": "Are we deprecating the `ExpectedTestResultsExpirationTime` in the legacy invocation table? - discussed offline yes, we want to replace  `ExpectedTestResultsExpirationTime` with this.",
+      "revId": "ef150fba273d0c03f1071d5c593f6b459655f048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f2ded0_c0b37a95",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-26T06:26:04Z",
+      "side": 1,
+      "message": "why do we need this table? - discussed offline this controls the TTL of the work unit table.",
+      "revId": "ef150fba273d0c03f1071d5c593f6b459655f048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
