@@ -52,6 +52,24 @@
       "parentUuid": "1629f6f1_60490c33",
       "revId": "7804313d39c9f5eb3d1c2979fa0f26e499669a81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26dc78f4_e2dbc0ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-26T10:05:04Z",
+      "side": 1,
+      "message": "I dont know enough to say for sure but I would expect `swarming/ui2/dist/public_botlist_index-bundle.js` file to change",
+      "parentUuid": "29290b08_ce1d7569",
+      "revId": "7804313d39c9f5eb3d1c2979fa0f26e499669a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
