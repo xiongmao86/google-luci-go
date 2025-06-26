@@ -67,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da02cefb_d5f4ea0a",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-26T08:09:48Z",
+      "side": 1,
+      "message": "See BatchCreateWorkUnitsRequest.requests. In short, yes you can do this.\n\nI require the caller to specify the work units in order to make it easier to validate (as otherwise I have to do cycle checks in a DAG which is a pain.)",
+      "parentUuid": "27dc8b2f_4f6ccc83",
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dbb7b0ee_d4f83ffe",
         "filename": "resultdb/proto/v1/recorder.proto",
         "patchSetId": 1
