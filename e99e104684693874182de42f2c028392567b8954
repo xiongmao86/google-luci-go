@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c0d395_752ec5d6",
+        "filename": "web/rpcexplorer/src/data/testdata/descriptor.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 3355,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-26T05:33:49Z",
+      "side": 1,
+      "message": "Just wanted to note this part of the generated output has changed as a result of this change, is this property used anywhere? I\u0027m not familiar with RPC Explorer implementation.",
+      "range": {
+        "startLine": 3355,
+        "startChar": 16,
+        "endLine": 3355,
+        "endChar": 26
+      },
+      "revId": "e99e104684693874182de42f2c028392567b8954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
