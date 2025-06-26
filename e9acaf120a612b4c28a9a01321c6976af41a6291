@@ -152,6 +152,23 @@
       "message": "6666844",
       "revId": "e9acaf120a612b4c28a9a01321c6976af41a6291",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e03fa8bd_04f20d93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4172304
+      },
+      "writtenOn": "2025-06-26T03:54:28Z",
+      "side": 1,
+      "message": "git fetch https://gerrit.googlesource.com/plugins/checks refs/changes/63/486063/4 \u0026\u0026 git checkout -b change-486063 FETCH_HEAD",
+      "revId": "e9acaf120a612b4c28a9a01321c6976af41a6291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
