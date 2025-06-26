@@ -14,14 +14,45 @@
 
 import BugReportIcon from '@mui/icons-material/BugReport';
 import { Box, CircularProgress, Link, Typography } from '@mui/material';
+import { useQuery } from '@tanstack/react-query';
 
 import { StyledActionBlock } from '@/common/components/gm3_styled_components';
+import { useTestVariantsClient } from '@/common/hooks/prpc_clients';
+import { Sources } from '@/proto/go.chromium.org/luci/analysis/proto/v1/sources.pb';
+import { QueryTestVariantStabilityRequest_TestVariantPosition } from '@/proto/go.chromium.org/luci/analysis/proto/v1/test_variants.pb';
+import {
+  useInvocation,
+  useProject,
+  useTestVariant,
+} from '@/test_investigation/context';
 
 import { useAssociatedBugs, useIsLoadingAssociatedBugs } from '../context';
 
 export function NextStepsSubsection() {
   const associatedBugs = useAssociatedBugs();
   const isLoadingAssociatedBugs = useIsLoadingAssociatedBugs();
+  const testVariant = useTestVariant();
+  const project = useProject();
+  const client = useTestVariantsClient();
+  const invocation = useInvocation();
+
+  const testVariantReq =
+    QueryTestVariantStabilityRequest_TestVariantPosition.fromPartial({
+      testId: testVariant.testId,
+      variant: {
+        def: testVariant.variant?.def || {},
+      },
+      sources: Sources.fromPartial(invocation?.sourceSpec?.sources || {}),
+    });
+  const { data } = useQuery({
+    ...client.QueryStability.query({
+      project: project || '',
+      testVariants: [testVariantReq],
+    }),
+  });
+
+  const isBroken = data?.testVariants[0]?.failureRate?.isMet || false;
+  const isFlaky = data?.testVariants[0]?.flakeRate?.isMet || false;
 
   return (
     <Box
@@ -32,6 +63,18 @@ export function NextStepsSubsection() {
         background: 'var(--blue-50, #E8F0FE)',
       }}
     >
+      {isBroken && (
+        <Typography variant="body2" sx={{ padding: 1 }}>
+          This test failure appears ti be broken due to other code submitted to
+          presubmit.
+        </Typography>
+      )}
+      {isFlaky && (
+        <Typography variant="body2" sx={{ padding: 1 }}>
+          This test failure appears to be flaky due to other code submitted to
+          presubmit.
+        </Typography>
+      )}
       {associatedBugs && associatedBugs.length > 0 ? (
         associatedBugs.map((bug) => (
           <StyledActionBlock
