@@ -24,6 +24,8 @@ import {
 import { Invocation } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/invocation.pb';
 import { TestVariant } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_variant.pb';
 
+import { isPresubmitRun } from '../../../utils/test_info_utils';
+
 export interface AnalysisItemContent {
   status?: SemanticStatusType;
   text: string;
@@ -43,14 +45,6 @@ export type AnalysisPointGenerator = (
 ) => AnalysisItemContent[];
 
 // Helper functions.
-/**
- * Checks if the current invocation is for a presubmit (CL) run.
- */
-export function isPresubmitRun(invocation: Invocation | null): boolean {
-  if (!invocation) return false;
-  return (invocation.sourceSpec?.sources?.changelists?.length || 0) > 0;
-}
-
 /**
  * Finds the segment corresponding to the invocation's commit position.
  * Returns the segment's index in the segments array.
