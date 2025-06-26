@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b45d15_078f893b",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-06-26T05:27:42Z",
+      "side": 1,
+      "message": "Actually what is the reason for returning the update token in header instead of in the response (Besides the reason AIP-compliance)?",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 57
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb7b0ee_d4f83ffe",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-06-26T05:27:42Z",
+      "side": 1,
+      "message": "non-finalized non-finalizing?",
+      "range": {
+        "startLine": 82,
+        "startChar": 25,
+        "endLine": 82,
+        "endChar": 38
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b31bdf_2401ed2e",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-06-26T05:27:42Z",
+      "side": 1,
+      "message": "FINALIZING?",
+      "range": {
+        "startLine": 89,
+        "startChar": 49,
+        "endLine": 89,
+        "endChar": 58
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76342d8b_de5bbd55",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-06-26T05:27:42Z",
+      "side": 1,
+      "message": "The parent may be root invocation too?",
+      "range": {
+        "startLine": 199,
+        "startChar": 9,
+        "endLine": 199,
+        "endChar": 26
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea07ece9_4c5ca78f",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-06-26T05:27:42Z",
+      "side": 1,
+      "message": "Does the base_id here need to be the same as the parent work unit, or are they 2 different things?",
+      "range": {
+        "startLine": 216,
+        "startChar": 14,
+        "endLine": 216,
+        "endChar": 23
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "326fd5e4_404303ed",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-06-26T05:27:42Z",
+      "side": 1,
+      "message": "Is it atomic (what is the behavior if one fails)?",
+      "range": {
+        "startLine": 298,
+        "startChar": 8,
+        "endLine": 298,
+        "endChar": 35
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a19facb_a904fb2c",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-06-26T05:27:42Z",
+      "side": 1,
+      "message": "I think we should define more properly about the \"mutability\". (e.g. we cannot attach TR/Artifact/child work units to it...)",
+      "range": {
+        "startLine": 54,
+        "startChar": 46,
+        "endLine": 54,
+        "endChar": 55
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ff8cae4_d374fa75",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-06-26T05:27:42Z",
+      "side": 1,
+      "message": "work unit?",
+      "range": {
+        "startLine": 58,
+        "startChar": 11,
+        "endLine": 58,
+        "endChar": 21
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e57f5f41_a86aa631",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-06-26T05:27:42Z",
+      "side": 1,
+      "message": "work units, same for others below.",
+      "range": {
+        "startLine": 105,
+        "startChar": 27,
+        "endLine": 105,
+        "endChar": 37
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe3311f_068883e7",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-06-26T05:27:42Z",
+      "side": 1,
+      "message": "Unrelated, but do we have default value for this field?",
+      "range": {
+        "startLine": 123,
+        "startChar": 28,
+        "endLine": 123,
+        "endChar": 36
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63f5ef5a_c05b3ed4",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-06-26T05:27:42Z",
+      "side": 1,
+      "message": "Do we need a field for child legacy invocations?",
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6707590e_ae4feb23",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-06-26T05:27:42Z",
+      "side": 1,
+      "message": "Work unit? (same as below)",
+      "range": {
+        "startLine": 152,
+        "startChar": 5,
+        "endLine": 152,
+        "endChar": 26
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
