@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "179b333d_edd7080f",
+        "filename": "milo/ui/src/test_investigation/components/test_info/recommendation/next_steps_subsection.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-26T06:50:03Z",
+      "side": 1,
+      "message": "The box styles are repeated, you should make this conditional rendering inside the box using {condition ? () : ()} or perhaps gather the display text in an object then use that to extract the info since the structure is the same with only the test changed and the color.",
+      "revId": "f8d8116d1386e57896721ab0f4b65400174e228f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbf662e3_f9fed8a0",
         "filename": "milo/ui/src/test_investigation/components/test_info/recommendation/next_steps_subsection.tsx",
         "patchSetId": 5
