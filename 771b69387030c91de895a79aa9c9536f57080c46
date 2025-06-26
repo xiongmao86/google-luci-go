@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "200a3aed_94d907da",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-26T23:24:25Z",
+      "side": 1,
+      "message": "What about this structure? Can all the work units below created in the same call? This BatchCreate call should have a list of updates token in its header? \nwu0\n  |_ wu1\n  |_ wu2\nwu3\n  |_ wu4\n  \nOr only possible when all highest level work unit have a common base ? So just only one update token in the request header. \n\nbase: wu0\n  |_ wu1\n  |_ wu2\nbase:wu3\n  |_ wu4",
+      "parentUuid": "da02cefb_d5f4ea0a",
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dbb7b0ee_d4f83ffe",
         "filename": "resultdb/proto/v1/recorder.proto",
         "patchSetId": 1

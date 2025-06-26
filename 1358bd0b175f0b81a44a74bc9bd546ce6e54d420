@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3d933aa_16603c12",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-26T23:24:25Z",
+      "side": 1,
+      "message": "Add \"requests[i].parent must belong to the same root invocation\"",
+      "revId": "1358bd0b175f0b81a44a74bc9bd546ce6e54d420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
