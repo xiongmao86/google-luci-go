@@ -804,6 +804,7 @@ func TestUpdate(t *testing.T) {
 						assert.Loosely(t, verifyRulesResemble(ctx, t, expectedRules), should.BeNil)
 					})
 					t.Run("policy activates if activation threshold met", func(t *ftt.Test) {
+						fmt.Printf("NOTICE ME: first failing test - policy_activates_if_activation_threshold_met\n\n")
 						// The policy should be inactive from previous setup.
 						expectedPolicyState := expectedRules[1].BugManagementState.PolicyState["cls-rejected-policy"]
 						assert.Loosely(t, expectedPolicyState.IsActive, should.BeFalse)
@@ -936,6 +937,90 @@ func TestUpdate(t *testing.T) {
 						assert.Loosely(t, err, should.BeNil)
 						assert.Loosely(t, verifyRulesResemble(ctx, t, expectedRules), should.BeNil)
 						assert.Loosely(t, issue.Comments, should.HaveLength(originalCommentCount+1))
+					})
+				})
+				t.Run("falsified user bug closures", func(t *ftt.Test) {
+					// sourceClusterID := reasonClusterID(t, compiledCfg, "Failed to connect to 100.1.1.99.")
+					// suggestedClusters[1].ClusterID = sourceClusterID
+					// suggestedClusters[1].ExampleFailureReason = bigquery.NullString{StringVal: "Failed to connect to 100.1.1.105.", Valid: true}
+					// suggestedClusters[1].TopTestIDs = []analysis.TopCount{
+					// 	{Value: "network-test-1", Count: 10},
+					// 	{Value: "network-test-2", Count: 10},
+					// }
+					// // Meets failure dispersion thresholds.
+					// suggestedClusters[1].DistinctUserCLsWithFailures7d.Residual = 3
+
+					// expectedRule := &rules.Entry{
+					// 	Project:                 "chromeos",
+					// 	RuleDefinition:          `reason LIKE "Failed to connect to %.%.%.%."`,
+					// 	BugID:                   bugs.BugID{System: bugs.BuganizerSystem, ID: "1"},
+					// 	IsActive:                true,
+					// 	IsManagingBug:           true,
+					// 	IsManagingBugPriority:   true,
+					// 	SourceCluster:           sourceClusterID,
+					// 	CreateUser:              rules.LUCIAnalysisSystem,
+					// 	LastAuditableUpdateUser: rules.LUCIAnalysisSystem,
+					// 	BugManagementState: &bugspb.BugManagementState{
+					// 		RuleAssociationNotified: true,
+					// 		PolicyState: map[string]*bugspb.BugManagementState_PolicyState{
+					// 			"exoneration-policy": {
+					// 				IsActive:           true,
+					// 				LastActivationTime: timestamppb.New(opts.RunTimestamp),
+					// 				ActivationNotified: true,
+					// 			},
+					// 			"cls-rejected-policy": {},
+					// 		},
+					// 	},
+					// }
+					// expectedRules := []*rules.Entry{expectedRule}
+
+					// expectedBuganizerBug := buganizerBug{
+					// 	ID:            2,
+					// 	Component:     projectCfg.BugManagement.Buganizer.DefaultComponent.Id,
+					// 	ExpectedTitle: "Failed to connect to 100.1.1.105.",
+					// 	// Expect the bug description to contain the top tests.
+					// 	ExpectedContent: []string{
+					// 		"https://luci-analysis-test.appspot.com/p/chromeos/rules/", // Rule ID randomly generated.
+					// 		"network-test-1",
+					// 		"network-test-2",
+					// 	},
+					// 	ExpectedPolicyIDsActivated: []string{
+					// 		"exoneration-policy",
+					// 	},
+					// }
+
+					// issueCount := func() int {
+					// 	return len(buganizerStore.Issues)
+					// }
+
+					t.Run("buganizer", func(t *ftt.Test) {
+						// Select a Buganizer issue.
+						// assert.NoErr(t, fmt.Errorf("%v", buganizerStore))
+						// t.Fatalf("%v", buganizerStore)
+						// Get the corresponding rule, confirming we got the right one.
+						// Set the status of the issue to Fixed.
+
+						t.Run("create new bug if bug closure is falsified", func(t *ftt.Test) {
+							// assert.NoErr(t, fmt.Errorf("%v", buganizerStore))
+							err = UpdateBugsForProject(ctx, opts)
+
+							// Verify
+							// assert.Loosely(t, err, should.BeNil)
+
+							// assert.Loosely(t, verifyRulesResemble(ctx, t, expectedRules), should.BeNil)
+							// assert.Loosely(t, expectBuganizerBug(buganizerStore, expectedBuganizerBug), should.BeNil)
+							// assert.Loosely(t, issueCount(), should.Equal(1))
+
+							// Further updates do nothing.
+							// err = UpdateBugsForProject(ctx, opts)
+
+							// Verify
+							// assert.Loosely(t, err, should.BeNil)
+
+							// assert.Loosely(t, verifyRulesResemble(ctx, t, expectedRules), should.BeNil)
+							// assert.Loosely(t, expectBuganizerBug(buganizerStore, expectedBuganizerBug), should.BeNil)
+							// assert.Loosely(t, issueCount(), should.Equal(5))
+						})
 					})
 				})
 				t.Run("priority updates and auto-closure", func(t *ftt.Test) {
@@ -1401,6 +1486,7 @@ func TestUpdate(t *testing.T) {
 				})
 				t.Run("bug marked as archived should archive rule", func(t *ftt.Test) {
 					t.Run("buganizer", func(t *ftt.Test) {
+						fmt.Printf("NOTICE ME: in test of note\n\n")
 						issueOne := buganizerStore.Issues[1].Issue
 						issueOne.IsArchived = true
 
@@ -1569,31 +1655,31 @@ type buganizerBug struct {
 func expectBuganizerBug(buganizerStore *buganizer.FakeIssueStore, bug buganizerBug) error {
 	issue := buganizerStore.Issues[bug.ID].Issue
 	if issue == nil {
-		return errors.Fmt("buganizer issue %v not found", bug.ID)
+		return errors.Reason("buganizer issue %v not found", bug.ID).Err()
 	}
 	if issue.IssueId != bug.ID {
-		return errors.Fmt("issue ID: got %v, want %v", issue.IssueId, bug.ID)
+		return errors.Reason("issue ID: got %v, want %v", issue.IssueId, bug.ID).Err()
 	}
 	if !strings.Contains(issue.IssueState.Title, bug.ExpectedTitle) {
-		return errors.Fmt("issue title: got %q, expected it to contain %q", issue.IssueState.Title, bug.ExpectedTitle)
+		return errors.Reason("issue title: got %q, expected it to contain %q", issue.IssueState.Title, bug.ExpectedTitle).Err()
 	}
 	if issue.IssueState.ComponentId != bug.Component {
-		return errors.Fmt("component: got %v; want %v", issue.IssueState.ComponentId, bug.Component)
+		return errors.Reason("component: got %v; want %v", issue.IssueState.ComponentId, bug.Component).Err()
 	}
 
 	for _, expectedContent := range bug.ExpectedContent {
 		if !strings.Contains(issue.Description.Comment, expectedContent) {
-			return errors.Fmt("issue description: got %q, expected it to contain %q", issue.Description.Comment, expectedContent)
+			return errors.Reason("issue description: got %q, expected it to contain %q", issue.Description.Comment, expectedContent).Err()
 		}
 	}
 	comments := buganizerStore.Issues[bug.ID].Comments
 	if len(comments) != 1+len(bug.ExpectedPolicyIDsActivated) {
-		return errors.Fmt("issue comments: got %v want %v", len(comments), 1+len(bug.ExpectedPolicyIDsActivated))
+		return errors.Reason("issue comments: got %v want %v", len(comments), 1+len(bug.ExpectedPolicyIDsActivated)).Err()
 	}
 	for i, activatedPolicyID := range bug.ExpectedPolicyIDsActivated {
 		expectedContent := fmt.Sprintf("(Policy ID: %s)", activatedPolicyID)
 		if !strings.Contains(comments[1+i].Comment, expectedContent) {
-			return errors.Fmt("issue comment %v: got %q, expected it to contain %q", i+1, comments[i+1].Comment, expectedContent)
+			return errors.Reason("issue comment %v: got %q, expected it to contain %q", i+1, comments[i+1].Comment, expectedContent).Err()
 		}
 	}
 	return nil

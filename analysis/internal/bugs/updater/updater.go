@@ -173,6 +173,7 @@ func NewBugUpdater(project string, mgrs map[string]BugManager, ac AnalysisClient
 // The passed progress should reflect the progress of re-clustering as captured
 // in the latest analysis.
 func (b *BugUpdater) Run(ctx context.Context, reclusteringProgress *runs.ReclusteringProgress) error {
+	fmt.Println("Run")
 	// Verify we are not currently reclustering to a new version of
 	// algorithms or project configuration. If we are, we should
 	// suspend bug creation, priority updates and auto-closure
@@ -185,6 +186,7 @@ func (b *BugUpdater) Run(ctx context.Context, reclusteringProgress *runs.Reclust
 	}
 
 	metricsByRuleID := make(map[string]bugs.ClusterMetrics)
+	clusterByRuleID := make(map[string]*analysis.Cluster)
 	if metricsValid {
 		var thresholds []*configpb.ImpactMetricThreshold
 		for _, p := range b.projectCfg.Config.BugManagement.GetPolicies() {
@@ -234,11 +236,13 @@ func (b *BugUpdater) Run(ctx context.Context, reclusteringProgress *runs.Reclust
 				// Use only impact from latest algorithm version.
 				ruleID := cluster.ClusterID.ID
 				metricsByRuleID[ruleID] = ExtractResidualMetrics(cluster)
+				clusterByRuleID[ruleID] = cluster
 			}
 		}
 	}
 
 	var rms []ruleWithMetrics
+	fmt.Printf("Number of active rules: %d\n\n", len(activeRules))
 	for _, rule := range activeRules {
 		var metrics bugs.ClusterMetrics
 
@@ -261,36 +265,61 @@ func (b *BugUpdater) Run(ctx context.Context, reclusteringProgress *runs.Reclust
 		// indication valid metrics are not available and will not attempt
 		// priority updates/auto-closure.
 
+		cluster, found := clusterByRuleID[rule.RuleID]
+		if !found {
+			cluster = nil
+		}
 		rms = append(rms, ruleWithMetrics{
 			RuleID:  rule.RuleID,
 			Metrics: metrics,
+			Cluster: cluster,
 		})
+		// if found {
+		// 	rms = append(rms, ruleWithMetrics{
+		// 		RuleID:  rule.RuleID,
+		// 		Metrics: metrics,
+		// 		Cluster: cluster,
+		// 	})
+		// }
 	}
 
 	// Update bug management state (i.e. policy activations) for existing
 	// rules based on current cluster metrics. Prepare the bug update requests
 	// based on this state.
+	fmt.Printf("before calling updateBugManagementState\n\n")
 	bugsToUpdate, err := b.updateBugManagementState(ctx, rms)
+	fmt.Printf("is bugsToUpdate nil: %v\n", bugsToUpdate == nil)
+	fmt.Printf("bugsToUpdate: %v\n", bugsToUpdate)
+	fmt.Printf("after calling updateBugManagementState\n\n")
 	if err != nil {
+		fmt.Printf("NOTICE ME: error updating bug management state\n\n")
 		return errors.Fmt("update bug management state: %w", err)
 	}
 
+	fmt.Println("breakpoint 1")
 	// Break bug updates down by bug system.
+	fmt.Printf("number of bugs to update: %d\n\n", len(bugsToUpdate))
 	bugUpdatesBySystem := make(map[string][]bugs.BugUpdateRequest)
 	for _, bug := range bugsToUpdate {
 		bugUpdates := bugUpdatesBySystem[bug.Bug.System]
 		bugUpdates = append(bugUpdates, bug)
 		bugUpdatesBySystem[bug.Bug.System] = bugUpdates
 	}
+	fmt.Println("breakpoint 2")
 
 	// Perform bug updates.
 	var errs []error
+	fmt.Println("breakpoint 3")
+	fmt.Printf("number of systems: %d\n\n", len(bugUpdatesBySystem))
 	for system, systemBugsToUpdate := range bugUpdatesBySystem {
+		fmt.Printf("before calling updateBugsForSystem\n\n")
 		err := b.updateBugsForSystem(ctx, system, systemBugsToUpdate)
+		fmt.Printf("after calling updateBugsForSystem\n\n")
 		if err != nil {
 			errs = append(errs, errors.Fmt("updating bugs in %s: %w", system, err))
 		}
 	}
+	fmt.Println("breakpoint 4")
 	// Returns nil if len(errs) == 0.
 	return errors.Append(errs...)
 }
@@ -301,6 +330,8 @@ type ruleWithMetrics struct {
 	// The bug cluster metrics. May be nil if no reliable metrics
 	// are available because reclustering is in progress.
 	Metrics bugs.ClusterMetrics
+	// Cluster
+	Cluster *analysis.Cluster
 }
 
 // updateBugManagementState updates policy activations for the
@@ -355,8 +386,10 @@ func batch[K any](items []K, batchSize int) [][]K {
 // will be in 1:1 correspondance to the specified rules.
 func (b *BugUpdater) updateBugManagementStateBatch(ctx context.Context, rulesAndMetrics []ruleWithMetrics) ([]bugs.BugUpdateRequest, error) {
 	ruleIDs := make([]string, 0, len(rulesAndMetrics))
+	ruleMap := make(map[string]ruleWithMetrics)
 	for _, rule := range rulesAndMetrics {
 		ruleIDs = append(ruleIDs, rule.RuleID)
+		ruleMap[rule.RuleID] = rule
 	}
 
 	var result []bugs.BugUpdateRequest
@@ -376,14 +409,17 @@ func (b *BugUpdater) updateBugManagementStateBatch(ctx context.Context, rulesAnd
 			return errors.Fmt("read rules: %w", err)
 		}
 
+		fmt.Printf("number of rs: %d\n", len(rs))
 		for i, r := range rs {
 			// Fetches the corresponding metrics for a rule.
 			clusterMetrics := rulesAndMetrics[i].Metrics
 
+			thresholdsMetForFalsifyingBugClosures := bugs.ThresholdsMetPerTimeInterval{OneDay: false, ThreeDay: false, SevenDay: false}
 			// If metrics data is valid (e.g. no reclustering in progress).
 			if clusterMetrics != nil {
 				// Update which policies are active.
-				updatedBugManagementState, changed := bugs.UpdatePolicyActivations(r.BugManagementState, b.projectCfg.Config.BugManagement.GetPolicies(), clusterMetrics, b.RunTimestamp)
+				updatedBugManagementState, changed, thresholdsMet := bugs.UpdatePolicyActivations(r.BugManagementState, b.projectCfg.Config.BugManagement.GetPolicies(), clusterMetrics, b.RunTimestamp)
+				thresholdsMetForFalsifyingBugClosures = thresholdsMet
 				if changed {
 					// Only update the rule if a policy has activated or
 					// deactivated, to avoid unnecessary writes and rule
@@ -398,6 +434,20 @@ func (b *BugUpdater) updateBugManagementStateBatch(ctx context.Context, rulesAnd
 					span.BufferWrite(ctx, ms)
 				}
 			}
+			cluster := ruleMap[r.RuleID].Cluster
+			createRequest := bugs.BugCreateRequest{
+				RuleID: r.RuleID,
+			}
+			fmt.Printf("is cluster nil: %v\n", cluster == nil)
+			if cluster != nil {
+				createRequest.Description = &clustering.ClusterDescription{
+					Title:       "Falsifying bug closure",
+					Description: "The data does not support the bug closure yet. Please check that this bug is actually fixed",
+				}
+
+				addActivePolicyIDsToBugCreateRequest(r.BugManagementState, &createRequest)
+				addComponentToBugCreateRequest(b, ruleMap[r.RuleID].Cluster, &createRequest)
+			}
 
 			updateRequest := bugs.BugUpdateRequest{
 				Bug:                              r.BugID,
@@ -405,6 +455,8 @@ func (b *BugUpdater) updateBugManagementStateBatch(ctx context.Context, rulesAnd
 				IsManagingBugPriority:            r.IsManagingBugPriority,
 				IsManagingBugPriorityLastUpdated: r.IsManagingBugPriorityLastUpdateTime,
 				RuleID:                           r.RuleID,
+				ThresholdsMet:                    thresholdsMetForFalsifyingBugClosures,
+				CreateRequest:                    createRequest,
 			}
 			updateRequest.BugManagementState = r.BugManagementState
 			result = append(result, updateRequest)
@@ -412,6 +464,7 @@ func (b *BugUpdater) updateBugManagementStateBatch(ctx context.Context, rulesAnd
 		return nil
 	}
 	if _, err := span.ReadWriteTransaction(ctx, f); err != nil {
+		fmt.Println("error in updateBugManagementStateBatch")
 		return nil, err
 	}
 	return result, nil
@@ -421,6 +474,7 @@ func (b *BugUpdater) updateBugsForSystem(ctx context.Context, system string, bug
 	manager, ok := b.managers[system]
 	if !ok {
 		logging.Warningf(ctx, "Encountered bug(s) with an unrecognised manager: %q", system)
+		fmt.Printf("NOTICE ME: error updating bugs - unrecognized manager\n\n")
 		return nil
 	}
 
@@ -437,6 +491,7 @@ func (b *BugUpdater) updateBugsForSystem(ctx context.Context, system string, bug
 	responses, err := manager.Update(mgrCtx, bugsToUpdate)
 	if err != nil {
 		// Catastrophic error, exit immediately.
+		fmt.Printf("NOTICE ME: error updating bugs\n\n")
 		return errors.Fmt("update bugs: %w", err)
 	}
 
@@ -447,8 +502,11 @@ func (b *BugUpdater) updateBugsForSystem(ctx context.Context, system string, bug
 	// The updates to failure association rules required.
 	var updateRuleRequests []updateRuleRequest
 
+	fmt.Printf("NOTICE ME: number of responses -> %d\n\n", len(responses))
 	for i, rsp := range responses {
+		fmt.Printf("bugUpdateResponse shouldArchive: %v\n", rsp.ShouldArchive)
 		if rsp.Error != nil {
+			fmt.Println("Error in updateBugsForSystem - rsp.Error")
 			// Capture the error, but continue processing this bug
 			// and other bugs, as partial success is possible
 			// and pending rule updates must be applied.
@@ -464,6 +522,7 @@ func (b *BugUpdater) updateBugsForSystem(ctx context.Context, system string, bug
 				IsAssigned: rsp.IsDuplicateAndAssigned,
 			})
 			// Inhibit archiving if rules are duplicates.
+			fmt.Println("Inhibiting archiving due to duplicates")
 			rsp.ShouldArchive = false
 		}
 		if rsp.ShouldArchive || rsp.DisableRulePriorityUpdates || rsp.RuleAssociationNotified || len(rsp.PolicyActivationsNotified) > 0 {
@@ -477,7 +536,8 @@ func (b *BugUpdater) updateBugsForSystem(ctx context.Context, system string, bug
 			}.Debugf(ctx, "Preparing rule update for bug %s", bugsToUpdate[i].Bug.String())
 
 			updateRuleRequests = append(updateRuleRequests, updateRuleRequest{
-				RuleID:                     bugsToUpdate[i].RuleID,
+				RuleID: bugsToUpdate[i].RuleID,
+				// BugID:                      bugs.BugID{System: system, ID: rsp.ID},
 				BugID:                      bugsToUpdate[i].Bug,
 				Archive:                    rsp.ShouldArchive,
 				DisableRulePriorityUpdates: rsp.DisableRulePriorityUpdates,
@@ -542,7 +602,6 @@ func (b *BugUpdater) fileNewBugs(ctx context.Context, clusters []*analysis.Clust
 
 		for _, cluster := range clusters {
 			if cluster.ClusterID.IsBugCluster() {
-				// Never file another bug for a bug cluster.
 				continue
 			}
 
@@ -654,6 +713,7 @@ func (b *BugUpdater) updateRules(ctx context.Context, requests []updateRuleReque
 }
 
 func (b *BugUpdater) updateRulesBatch(ctx context.Context, requests []updateRuleRequest) error {
+	fmt.Println("updating rules")
 	ruleIDs := make([]string, 0, len(requests))
 	for _, req := range requests {
 		ruleIDs = append(ruleIDs, req.RuleID)
@@ -670,17 +730,20 @@ func (b *BugUpdater) updateRulesBatch(ctx context.Context, requests []updateRule
 			if rule.RuleID != updateRequest.RuleID {
 				// ReadMany's response should be in 1:1 correspondance
 				// to the request.
+				fmt.Println("skipped updating rule - mismatched rule ids")
 				panic("logic error")
 			}
 			if rule.BugID != updateRequest.BugID {
 				// A data race has occured: the rule has been modified while
 				// we were updating bugs, and now the update to the rule no
 				// longer makes sense. This should only occur rarely.
+				fmt.Println("skipped updating rule - mismatched bug ids")
 				logging.Warningf(ctx, "Bug associated with rule %v changed during bug-filing run, skipping updates to rule.")
 				continue
 			}
 			updateOptions := rules.UpdateOptions{}
 			if updateRequest.Archive {
+				fmt.Println("setting isActive as false due to archive")
 				rule.IsActive = false
 				updateOptions.IsAuditableUpdate = true
 				updateOptions.PredicateUpdated = true
@@ -1069,36 +1132,19 @@ func (b *BugUpdater) createBug(ctx context.Context, cs *analysis.Cluster) (creat
 	// Set policy activations starting from a state where no policies
 	// are active.
 	impact := ExtractResidualMetrics(cs)
-	bugManagementState, _ := bugs.UpdatePolicyActivations(&bugspb.BugManagementState{}, b.projectCfg.Config.BugManagement.GetPolicies(), impact, b.RunTimestamp)
+	// bugManagementState, _, shouldFalsifyBugClosureThresholds := bugs.UpdatePolicyActivations(&bugspb.BugManagementState{}, b.projectCfg.Config.BugManagement.GetPolicies(), impact, b.RunTimestamp)
+	bugManagementState, _, _ := bugs.UpdatePolicyActivations(&bugspb.BugManagementState{}, b.projectCfg.Config.BugManagement.GetPolicies(), impact, b.RunTimestamp)
 
 	request := bugs.BugCreateRequest{
 		RuleID:      ruleID,
 		Description: description,
 	}
-
-	activePolicyIDs := make(map[bugs.PolicyID]struct{})
-	for policyID, state := range bugManagementState.PolicyState {
-		if state.IsActive {
-			activePolicyIDs[bugs.PolicyID(policyID)] = struct{}{}
-		}
-	}
-	request.ActivePolicyIDs = activePolicyIDs
-
+	addActivePolicyIDsToBugCreateRequest(bugManagementState, &request)
 	system, err := b.routeToBugSystem(cs)
 	if err != nil {
 		return false, errors.Fmt("extracting bug system: %w", err)
 	}
-
-	if system == bugs.BuganizerSystem {
-		var err error
-		request.BuganizerComponent, err = extractBuganizerComponent(cs)
-		if err != nil {
-			return false, errors.Fmt("extracting buganizer component: %w", err)
-		}
-	} else {
-		request.MonorailComponents = extractMonorailComponents(cs)
-	}
-
+	addComponentToBugCreateRequest(b, cs, &request)
 	manager := b.managers[system]
 	response := manager.Create(ctx, request)
 
@@ -1148,6 +1194,34 @@ func (b *BugUpdater) createBug(ctx context.Context, cs *analysis.Cluster) (creat
 	}
 
 	return true, nil
+}
+
+func addActivePolicyIDsToBugCreateRequest(bugManagementState *bugspb.BugManagementState, request *bugs.BugCreateRequest) {
+	activePolicyIDs := make(map[bugs.PolicyID]struct{})
+	for policyID, state := range bugManagementState.PolicyState {
+		if state.IsActive {
+			activePolicyIDs[bugs.PolicyID(policyID)] = struct{}{}
+		}
+	}
+	request.ActivePolicyIDs = activePolicyIDs
+}
+
+func addComponentToBugCreateRequest(b *BugUpdater, cs *analysis.Cluster, request *bugs.BugCreateRequest) error {
+	system, err := b.routeToBugSystem(cs)
+	if err != nil {
+		return errors.Fmt("extracting bug system %w", err)
+	}
+
+	if system == bugs.BuganizerSystem {
+		var err error
+		request.BuganizerComponent, err = extractBuganizerComponent(cs)
+		if err != nil {
+			return errors.Fmt("extracting buganizer component %w", err)
+		}
+	} else {
+		request.MonorailComponents = extractMonorailComponents(cs)
+	}
+	return nil
 }
 
 func (b *BugUpdater) routeToBugSystem(cs *analysis.Cluster) (string, error) {

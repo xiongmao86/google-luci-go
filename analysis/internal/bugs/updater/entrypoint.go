@@ -16,6 +16,7 @@ package updater
 
 import (
 	"context"
+	"fmt"
 	"runtime/debug"
 	"time"
 
@@ -51,6 +52,7 @@ type UpdateOptions struct {
 
 // UpdateBugsForProject updates LUCI Analysis-managed bugs for a particular LUCI project.
 func UpdateBugsForProject(ctx context.Context, opts UpdateOptions) (retErr error) {
+	fmt.Println("UpdateBugsForProject")
 	defer func() {
 		// Catch panics, to avoid panics in one project from affecting
 		// analysis and bug-filing in another.

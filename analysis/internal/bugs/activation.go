@@ -25,6 +25,16 @@ import (
 	configpb "go.chromium.org/luci/analysis/proto/config"
 )
 
+type ThresholdsMetPerTimeInterval struct {
+	OneDay   bool
+	ThreeDay bool
+	SevenDay bool
+}
+
+func (t ThresholdsMetPerTimeInterval) ThresholdMetForAnyTimeInterval() bool {
+	return t.OneDay || t.ThreeDay || t.SevenDay
+}
+
 // ActivationThresholds returns the set of thresholds that result
 // in a policy activating. The returned thresholds should be treated as
 // an 'OR', i.e. any of the given metric thresholds can result in a policy
@@ -51,7 +61,7 @@ func ActivationThresholds(policy *configpb.BugManagementPolicy) []*configpb.Impa
 // If any updates need to be made, changed will be true and a new
 // *bugspb.BugManagementState is returned. Otherwise, the original
 // state is returned.
-func UpdatePolicyActivations(state *bugspb.BugManagementState, policies []*configpb.BugManagementPolicy, clusterMetrics ClusterMetrics, now time.Time) (updatedState *bugspb.BugManagementState, changed bool) {
+func UpdatePolicyActivations(state *bugspb.BugManagementState, policies []*configpb.BugManagementPolicy, clusterMetrics ClusterMetrics, now time.Time) (updatedState *bugspb.BugManagementState, changed bool, shouldFalsifyBugClosureThresholds ThresholdsMetPerTimeInterval) {
 	// Proto3 serializes nil and empty maps to exactly the same bytes.
 	// For the implementation here, we prefer to deal with the empty
 	// maps, so we coerce them, but it does not represent a semantic
@@ -64,6 +74,7 @@ func UpdatePolicyActivations(state *bugspb.BugManagementState, policies []*confi
 	newPolicyState := make(map[string]*bugspb.BugManagementState_PolicyState)
 
 	changed = false
+	shouldFalsifyBugClosureThresholds = ThresholdsMetPerTimeInterval{OneDay: false, ThreeDay: false, SevenDay: false}
 	for _, policy := range policies {
 		state, ok := policyState[string(policy.Id)]
 		if !ok {
@@ -74,7 +85,10 @@ func UpdatePolicyActivations(state *bugspb.BugManagementState, policies []*confi
 		// Only update policy activation if cluster metrics are reliable.
 		// During re-clustering, this may not be the case and clusterMetrics will be nil.
 		if clusterMetrics != nil {
-			evaluation := evaluatePolicy(policy, clusterMetrics)
+			evaluation, thresholdsMet := evaluatePolicy(policy, clusterMetrics)
+			if !shouldFalsifyBugClosureThresholds.ThresholdMetForAnyTimeInterval() {
+				shouldFalsifyBugClosureThresholds = thresholdsMet
+			}
 			if !state.IsActive && evaluation == policyEvaluationActivate {
 				// Transition the policy to active.
 				// Make updates to a copied proto so that the side-effects
@@ -107,9 +121,9 @@ func UpdatePolicyActivations(state *bugspb.BugManagementState, policies []*confi
 		return &bugspb.BugManagementState{
 			RuleAssociationNotified: state.RuleAssociationNotified,
 			PolicyState:             newPolicyState,
-		}, true
+		}, true, shouldFalsifyBugClosureThresholds
 	}
-	return state, false
+	return state, false, shouldFalsifyBugClosureThresholds
 }
 
 // ActivePoliciesPendingNotification returns the set of policies which
@@ -138,15 +152,17 @@ const (
 
 // evaluatePolicy determines whether the policy activation criteria, deactivation criteria or
 // neither are met. To use this method, clusterMetrics must be non-nil.
-func evaluatePolicy(policy *configpb.BugManagementPolicy, clusterMetrics ClusterMetrics) policyEvaluation {
+func evaluatePolicy(policy *configpb.BugManagementPolicy, clusterMetrics ClusterMetrics) (policyEvaluation, ThresholdsMetPerTimeInterval) {
 	isDeactivationCriteriaMet := true
 	for _, metric := range policy.Metrics {
-		if clusterMetrics.MeetsThreshold(metrics.ID(metric.MetricId), metric.ActivationThreshold) {
+		activationThresholdsMet := clusterMetrics.MeetsThreshold(metrics.ID(metric.MetricId), metric.ActivationThreshold)
+		if activationThresholdsMet.ThresholdMetForAnyTimeInterval() {
 			// The activation criteria is met on one of the metrics.
 			// The policy should activate.
-			return policyEvaluationActivate
+			return policyEvaluationActivate, activationThresholdsMet
 		}
-		if clusterMetrics.MeetsThreshold(metrics.ID(metric.MetricId), metric.DeactivationThreshold) {
+		deactivationThresholdsMet := clusterMetrics.MeetsThreshold(metrics.ID(metric.MetricId), metric.DeactivationThreshold)
+		if deactivationThresholdsMet.ThresholdMetForAnyTimeInterval() {
 			// If the deactivation threshold is met on any metric,
 			// deactivation is inhibited. Deactivation only occurs
 			// once all thresholds are unmet.
@@ -154,10 +170,10 @@ func evaluatePolicy(policy *configpb.BugManagementPolicy, clusterMetrics Cluster
 		}
 	}
 	if isDeactivationCriteriaMet {
-		return policyEvaluationDeactivate
+		return policyEvaluationDeactivate, ThresholdsMetPerTimeInterval{OneDay: false, ThreeDay: false, SevenDay: false}
 	} else {
 		// Apply hysteresis: keep active policies active, and inactive policies inactive.
-		return policyEvaluationUnchanged
+		return policyEvaluationUnchanged, ThresholdsMetPerTimeInterval{OneDay: false, ThreeDay: false, SevenDay: false}
 	}
 }
 
