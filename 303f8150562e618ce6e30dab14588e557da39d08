@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bee9dab_cd298211",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-06-26T05:27:55Z",
+      "side": 1,
+      "message": "sorry this took a while as I got stuck on some of the query stuff.\n\nThis is what I\u0027ve done from what i understand with the basic recommendations. \nIf text is exonerated -\u003e no investigation \nIf not -\u003e check if failure/flaky is met using query stability and suggest to contact someone or retry? \n\nhappy to be corrected, i\u0027m not completely sure.",
+      "revId": "303f8150562e618ce6e30dab14588e557da39d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
