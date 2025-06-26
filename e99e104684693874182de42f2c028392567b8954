@@ -22,6 +22,30 @@
       },
       "revId": "e99e104684693874182de42f2c028392567b8954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2798c63d_49f08ef2",
+        "filename": "web/rpcexplorer/src/data/testdata/descriptor.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 3355,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-26T05:46:28Z",
+      "side": 1,
+      "message": "I\u0027m not sure too, but as this file is in testdata directory, I think we don\u0027t need to take care of this kind of change if unittest passed.",
+      "parentUuid": "22c0d395_752ec5d6",
+      "range": {
+        "startLine": 3355,
+        "startChar": 16,
+        "endLine": 3355,
+        "endChar": 26
+      },
+      "revId": "e99e104684693874182de42f2c028392567b8954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
