@@ -16,6 +16,24 @@
       "message": "I think you also need to re build the project and push the `dist/` folder results. `make release` should do that for you",
       "revId": "7804313d39c9f5eb3d1c2979fa0f26e499669a81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1629f6f1_60490c33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-26T09:57:26Z",
+      "side": 1,
+      "message": "Marked as unresolved.",
+      "parentUuid": "0a6b2e3a_0be33e87",
+      "revId": "7804313d39c9f5eb3d1c2979fa0f26e499669a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
