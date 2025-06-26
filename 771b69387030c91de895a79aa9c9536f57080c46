@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48097a7f_16560a02",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-26T08:06:24Z",
+      "side": 1,
+      "message": "I\u0027m not sure why it was done originally, but a key reason I\u0027m continuing with it is that it\u0027s secret data^ and should not be logged. In buildbucket at least, a lot of requests and responses are logged in recipe output automatically.\n\n^ update tokens function similarly to OAuth tokens - disclosure allows total write access to the given root invocation/work unit including uploading false results thus compromising the integrity of the test results in a given realm.",
+      "parentUuid": "36b45d15_078f893b",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 57
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27dc8b2f_4f6ccc83",
         "filename": "resultdb/proto/v1/recorder.proto",
         "patchSetId": 1
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bdfd5bb_82fdecc4",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-26T08:06:24Z",
+      "side": 1,
+      "message": "I finessed the wording a bit (originally taken from UpdateInvocation), let me know what you think.\nAt this level I am trying to convey the meaning without getting too deep into the weeds.",
+      "parentUuid": "dbb7b0ee_d4f83ffe",
+      "range": {
+        "startLine": 82,
+        "startChar": 25,
+        "endLine": 82,
+        "endChar": 38
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5b31bdf_2401ed2e",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-06-26T05:27:42Z",
       "side": 1,
       "message": "FINALIZING?",
+      "range": {
+        "startLine": 89,
+        "startChar": 49,
+        "endLine": 89,
+        "endChar": 58
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01ea9ed5_6045deda",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-26T08:06:24Z",
+      "side": 1,
+      "message": "Finessed a bit, let me know what you think.",
+      "parentUuid": "b5b31bdf_2401ed2e",
       "range": {
         "startLine": 89,
         "startChar": 49,
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4d044f_6b01e3ed",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-26T08:06:24Z",
+      "side": 1,
+      "message": "This is not possible. The root work unit is created automatically when you create the root invocation and no other work units may be created inside the root invocation.",
+      "parentUuid": "76342d8b_de5bbd55",
+      "range": {
+        "startLine": 199,
+        "startChar": 9,
+        "endLine": 199,
+        "endChar": 26
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea07ece9_4c5ca78f",
@@ -123,6 +219,30 @@
       "writtenOn": "2025-06-26T05:27:42Z",
       "side": 1,
       "message": "Does the base_id here need to be the same as the parent work unit, or are they 2 different things?",
+      "range": {
+        "startLine": 216,
+        "startChar": 14,
+        "endLine": 216,
+        "endChar": 23
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92318a57_58bf5cce",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-26T08:06:24Z",
+      "side": 1,
+      "message": "Clarified.",
+      "parentUuid": "ea07ece9_4c5ca78f",
       "range": {
         "startLine": 216,
         "startChar": 14,
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a824ff2_97d3ea0b",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-26T08:06:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "326fd5e4_404303ed",
+      "range": {
+        "startLine": 298,
+        "startChar": 8,
+        "endLine": 298,
+        "endChar": 35
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a19facb_a904fb2c",
@@ -169,6 +313,30 @@
       "writtenOn": "2025-06-26T05:27:42Z",
       "side": 1,
       "message": "I think we should define more properly about the \"mutability\". (e.g. we cannot attach TR/Artifact/child work units to it...)",
+      "range": {
+        "startLine": 54,
+        "startChar": 46,
+        "endLine": 54,
+        "endChar": 55
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35194c66_464e3a75",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-26T08:06:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a19facb_a904fb2c",
       "range": {
         "startLine": 54,
         "startChar": 46,
@@ -202,6 +370,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b20aad1_34af0cf9",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-26T08:06:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ff8cae4_d374fa75",
+      "range": {
+        "startLine": 58,
+        "startChar": 11,
+        "endLine": 58,
+        "endChar": 21
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e57f5f41_a86aa631",
@@ -215,6 +407,30 @@
       "writtenOn": "2025-06-26T05:27:42Z",
       "side": 1,
       "message": "work units, same for others below.",
+      "range": {
+        "startLine": 105,
+        "startChar": 27,
+        "endLine": 105,
+        "endChar": 37
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7273ca1e_c2ebedc3",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-26T08:06:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e57f5f41_a86aa631",
       "range": {
         "startLine": 105,
         "startChar": 27,
@@ -248,6 +464,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a3f4475_d143b39f",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-26T08:06:24Z",
+      "side": 1,
+      "message": "Yes, I think it is 7 days.",
+      "parentUuid": "4fe3311f_068883e7",
+      "range": {
+        "startLine": 123,
+        "startChar": 28,
+        "endLine": 123,
+        "endChar": 36
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63f5ef5a_c05b3ed4",
@@ -265,6 +505,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e48e3d3_d620a3ac",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-26T08:06:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63f5ef5a_c05b3ed4",
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6707590e_ae4feb23",
@@ -278,6 +536,30 @@
       "writtenOn": "2025-06-26T05:27:42Z",
       "side": 1,
       "message": "Work unit? (same as below)",
+      "range": {
+        "startLine": 152,
+        "startChar": 5,
+        "endLine": 152,
+        "endChar": 26
+      },
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ca5c3e_7da2f48a",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-26T08:06:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6707590e_ae4feb23",
       "range": {
         "startLine": 152,
         "startChar": 5,
