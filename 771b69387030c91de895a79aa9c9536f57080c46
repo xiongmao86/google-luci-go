@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27dc8b2f_4f6ccc83",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-26T07:23:22Z",
+      "side": 1,
+      "message": "For example I have a work unit structure like this \nwu0  \n |_ wu1\n |_ wu2\n \nCan I batch create wu0, wu1, wu2 together? But the update token for wu1 and wu2 coming from wu0 (which is unknown yet) .\n\nCan we enforce all work unit in the same BathCreateWorkUnits call have the same prefix (same update token)? This probably make above eaiser.",
+      "revId": "771b69387030c91de895a79aa9c9536f57080c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dbb7b0ee_d4f83ffe",
         "filename": "resultdb/proto/v1/recorder.proto",
         "patchSetId": 1
