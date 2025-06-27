@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "585d1b08_251409cb",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-06-27T03:57:39Z",
+      "side": 1,
+      "message": "Does it mean the root invocation and the root WU have the same update token? I think yes, but we\u0027d better be explicit about this.",
+      "revId": "0a0bfb09af01e23724e002641d74329986d352be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e36efaaf_6934df24",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-06-27T03:57:39Z",
+      "side": 1,
+      "message": "Just FYI, there are 2 possible ways, either that permission, or from a trustedGroup that we control.\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/internal/services/recorder/create_invocation.go;l\u003d201",
+      "range": {
+        "startLine": 174,
+        "startChar": 30,
+        "endLine": 174,
+        "endChar": 50
+      },
+      "revId": "0a0bfb09af01e23724e002641d74329986d352be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73641b92_4a69e19e",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-06-27T03:57:39Z",
+      "side": 1,
+      "message": "At my first scan, I misunderstood this. Maybe we can clarify that the update token here is the token for the parent work unit?",
+      "range": {
+        "startLine": 313,
+        "startChar": 5,
+        "endLine": 314,
+        "endChar": 22
+      },
+      "revId": "0a0bfb09af01e23724e002641d74329986d352be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec283b7b_dba40f2a",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-06-27T03:57:39Z",
+      "side": 1,
+      "message": "I don\u0027t understand. Why is this not valid? Why is the below structure valid, but this one is not?\n```\n  //   wu0\n  //     |- wu1\n  //     |- wu2\n  //        |- wu21\n```\n\nIt your example, is \"wu0\" and \"wu20\" existed before, or created in the same batch?",
+      "range": {
+        "startLine": 350,
+        "startChar": 0,
+        "endLine": 354,
+        "endChar": 15
+      },
+      "revId": "0a0bfb09af01e23724e002641d74329986d352be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
