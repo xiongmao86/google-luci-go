@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1457fc0_3d6652df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-27T06:18:09Z",
+      "side": 1,
+      "message": "Hi Mostafa, I am not sure if this is a good practice but it works on my browser.",
+      "revId": "709eb085585bd62ccceacb7c1e4101813ec6792e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
