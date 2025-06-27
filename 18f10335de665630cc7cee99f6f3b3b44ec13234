@@ -16,6 +16,23 @@
       "message": "Note that I\u0027ve run into bugs with modernize rangeint before: https://github.com/golang/go/issues/73009\n\nI\u0027ll review this though and see if any look problematic.",
       "revId": "18f10335de665630cc7cee99f6f3b3b44ec13234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2641484_58c4ac44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-06-27T17:23:36Z",
+      "side": 1,
+      "message": "lgtm - I pulled the CL locally and it looks like all loop locations are using `for ? :\u003d ...` which should always be a safe transformation.",
+      "revId": "18f10335de665630cc7cee99f6f3b3b44ec13234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
