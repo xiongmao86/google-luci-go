@@ -16,6 +16,24 @@
       "message": "Add \"requests[i].parent must belong to the same root invocation\"",
       "revId": "1358bd0b175f0b81a44a74bc9bd546ce6e54d420",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "795b0692_49a1258b",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-27T01:40:19Z",
+      "side": 1,
+      "message": "I think this is implicit from the one update token requirement and the new explanation. Everything must descend from a work unit with the same update token, this is more restrictive than just that they must be from the same root invocation.",
+      "parentUuid": "a3d933aa_16603c12",
+      "revId": "1358bd0b175f0b81a44a74bc9bd546ce6e54d420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
