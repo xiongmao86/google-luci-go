@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f5ecc88_0944622e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-06-27T17:07:28Z",
+      "side": 1,
+      "message": "Note that I\u0027ve run into bugs with modernize rangeint before: https://github.com/golang/go/issues/73009\n\nI\u0027ll review this though and see if any look problematic.",
+      "revId": "18f10335de665630cc7cee99f6f3b3b44ec13234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
