@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2cebc0f_65aa22c5",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/artifact_tree_view.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-27T04:29:59Z",
+      "side": 1,
+      "message": "perhaps just no failures to cluster, the v2 status thing is an implementation detail",
+      "revId": "6a015d96a47cac249f2dba5d09d39967cfbe3574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "125be77d_cb444660",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/artifacts_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-27T04:29:59Z",
+      "side": 1,
+      "message": "this is a very big useEffect, please extract it into a separate function.",
+      "revId": "6a015d96a47cac249f2dba5d09d39967cfbe3574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "875d5ee3_54f58205",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/properties_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-06-27T04:29:59Z",
+      "side": 1,
+      "message": "are these only for modules?",
+      "revId": "6a015d96a47cac249f2dba5d09d39967cfbe3574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
