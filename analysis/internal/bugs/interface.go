@@ -42,6 +42,11 @@ type BugUpdateRequest struct {
 	// The bug management state of the rule. Only set if policy-based bug
 	// management should be used; see Metrics field otherwise.
 	BugManagementState *bugspb.BugManagementState
+	// The thresholds per time interval that were met. This data is used to
+	// falsify bug closures.
+	ThresholdsMet ThresholdsMetPerTimeInterval
+	// BugCreateRequest to create a new bug if a closed bug is falsified.
+	CreateRequest BugCreateRequest
 }
 
 type BugUpdateResponse struct {
@@ -105,6 +110,13 @@ type BugUpdateResponse struct {
 	// BugManagementState.Policies[<policyID>].ActivationNotified will be
 	// set to true on the rule.
 	PolicyActivationsNotified map[PolicyID]struct{}
+	// The system-specific bug ID for the bug that was updated or created.
+	// See BugID.ID.
+	// If we failed to update or create a bug, set to "" (empty).
+	ID string
+	// ShouldFalsifyBugClosure indicates if the bug was marked as fixed by
+	// the user but the activation threshold was crossed after bug closure.
+	ShouldFalsifyBugClosure bool
 }
 
 // DuplicateBugDetails holds the data of a duplicate bug, this includes it's bug id,
@@ -152,6 +164,9 @@ type BugCreateRequest struct {
 	// The bug management policies which activated for this
 	// cluster and are triggering the filing of this bug.
 	ActivePolicyIDs map[PolicyID]struct{}
+	// The thresholds per time interval that were met. This data is used to
+	// falsify bug closures.
+	ThresholdsMet ThresholdsMetPerTimeInterval
 }
 
 type BugCreateResponse struct {
