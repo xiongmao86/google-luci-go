@@ -117,7 +117,10 @@ export function TextArtifact({
   }
 
   return (
-    <pre data-testid="text-artifact-content" style={{ whiteSpace: 'pre-wrap' }}>
+    <pre
+      data-testid="text-artifact-content"
+      style={{ whiteSpace: 'pre-wrap', width: '90vw' }}
+    >
       {experimentalANSISupport && contentType === 'text/x-ansi' ? (
         <ANSIText content={content} />
       ) : (
