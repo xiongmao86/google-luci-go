@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35d81719_32aa516b",
+        "filename": "analysis/app/resultdb_finalized_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-30T05:32:44Z",
+      "side": 1,
+      "message": "need blank line here?",
+      "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dd9b677_b2e98e6e",
+        "filename": "analysis/internal/services/artifactingester/ingest_artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-30T05:32:44Z",
+      "side": 1,
+      "message": "need blank line here?",
+      "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a734f5cf_eedc4f3e",
+        "filename": "analysis/internal/testverdicts/schema.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-30T05:32:44Z",
+      "side": 1,
+      "message": "need blank line here?",
+      "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab4a3890_1872aea7",
+        "filename": "analysis/pbutil/resultdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-30T05:32:44Z",
+      "side": 1,
+      "message": "need to separate luci imports?",
+      "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd9a744c_10907843",
+        "filename": "analysis/pbutil/resultdb_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-30T05:32:44Z",
+      "side": 1,
+      "message": "need to separate luci imports?",
+      "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f04078e_6b19aad7",
+        "filename": "luci_notify/notify/builder_health_notifier_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-30T05:32:44Z",
+      "side": 1,
+      "message": "need blank line here?",
+      "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78e208a4_ab1c730f",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-30T05:32:44Z",
+      "side": 1,
+      "message": "need to separate luci import?",
+      "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea4be0d_c3851a66",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-30T05:32:44Z",
+      "side": 1,
+      "message": "need to separate luci import?",
+      "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "022f04c9_2fbdb49c",
+        "filename": "resultdb/internal/testvariants/query_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-30T05:32:44Z",
+      "side": 1,
+      "message": "need to separate luci import?",
+      "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
