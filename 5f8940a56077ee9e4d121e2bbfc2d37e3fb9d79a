@@ -16,6 +16,24 @@
       "message": "Is moving this function to common.go intentional in this CL?",
       "revId": "5f8940a56077ee9e4d121e2bbfc2d37e3fb9d79a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c16bf99_d4bd0bfa",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-30T05:51:22Z",
+      "side": 1,
+      "message": "Yes, in the proto CL I moved the Sources message to common.proto so this keeps them in sync.",
+      "parentUuid": "61b7ec68_d201c47e",
+      "revId": "5f8940a56077ee9e4d121e2bbfc2d37e3fb9d79a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
