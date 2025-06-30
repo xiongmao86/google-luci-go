@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "478bd44f_ec470e37",
+        "filename": "milo/ui/src/build/tools/redirect_utils.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-30T00:32:36Z",
+      "side": 1,
+      "message": "This doesn\u0027t make a lot of sense, but I don\u0027t think it will ever occur in practice",
+      "revId": "9566aa213816373683c90e87315159bf0e0f60fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
