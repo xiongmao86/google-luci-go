@@ -16,6 +16,24 @@
       "message": "put this in common.go?",
       "revId": "2fcdeabbb192563e1e6b4dfcb469b1423cb3fcd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dd90274_5266db7c",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-30T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6807edd_b92a4440",
+      "revId": "2fcdeabbb192563e1e6b4dfcb469b1423cb3fcd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

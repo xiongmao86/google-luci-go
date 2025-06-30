@@ -22,6 +22,30 @@
       },
       "revId": "2246130c8acaddd195c822b388745d3fbcf0897d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db3d2b8_73a1f7d4",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-30T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd938165_7d2486c9",
+      "range": {
+        "startLine": 509,
+        "startChar": 67,
+        "endLine": 509,
+        "endChar": 77
+      },
+      "revId": "2246130c8acaddd195c822b388745d3fbcf0897d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
