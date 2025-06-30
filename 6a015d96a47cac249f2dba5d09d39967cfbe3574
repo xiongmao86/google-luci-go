@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "064955bd_86cc5a2f",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/artifact_tree_view.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-30T02:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2cebc0f_65aa22c5",
+      "revId": "6a015d96a47cac249f2dba5d09d39967cfbe3574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "125be77d_cb444660",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59503a5f_9bf12ce7",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/artifacts_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-30T02:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "125be77d_cb444660",
+      "revId": "6a015d96a47cac249f2dba5d09d39967cfbe3574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "875d5ee3_54f58205",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-06-27T04:29:59Z",
       "side": 1,
       "message": "are these only for modules?",
+      "revId": "6a015d96a47cac249f2dba5d09d39967cfbe3574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b174c64d_3692d912",
+        "filename": "milo/ui/src/test_investigation/components/test_details/artifacts/properties_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-30T02:02:15Z",
+      "side": 1,
+      "message": "Yes, variant can now only be set on a per module basis, they are called module variant in the new test id structure.  This gives us a convenient way to separate these in the UI too, we may need to refine the wording here later though.",
+      "parentUuid": "875d5ee3_54f58205",
       "revId": "6a015d96a47cac249f2dba5d09d39967cfbe3574",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
