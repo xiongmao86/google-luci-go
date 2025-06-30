@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "932147a8_db97ee16",
+        "filename": "milo/ui/src/test_investigation/components/test_info/recommendation/next_steps_utills.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-30T21:06:00Z",
+      "side": 1,
+      "message": "if it is flakiness, trying again now may yield a different result",
+      "range": {
+        "startLine": 59,
+        "startChar": 50,
+        "endLine": 59,
+        "endChar": 55
+      },
+      "revId": "2f60e1529406b867c20811cd0984a493d2814981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8ef0292_589eb26f",
+        "filename": "milo/ui/src/test_investigation/components/test_info/recommendation/next_steps_utills.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-06-30T21:06:00Z",
+      "side": 1,
+      "message": "maybe mention flakiness here?",
+      "revId": "2f60e1529406b867c20811cd0984a493d2814981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
