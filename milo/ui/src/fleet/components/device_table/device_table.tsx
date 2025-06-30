@@ -18,6 +18,7 @@ import {
   GridRowModel,
   GridRowSelectionModel,
   GridSortModel,
+  useGridApiRef,
 } from '@mui/x-data-grid';
 import _ from 'lodash';
 import { useState, useMemo } from 'react';
@@ -121,6 +122,7 @@ export function DeviceTable({
   const [searchParams, setSearchParams] = useSyncedSearchParams();
   const [sortModel, setSortModel] = useState<GridSortModel>([]);
   const [, setOrderByParam] = useOrderByParam();
+  const apiRef = useGridApiRef();
 
   const [visibleColumns, setVisibleColumns] = useParamsAndLocalStorage(
     COLUMNS_PARAM_KEY,
@@ -171,6 +173,7 @@ export function DeviceTable({
 
   return (
     <StyledGrid
+      apiRef={apiRef}
       slots={{
         pagination: Pagination,
         columnMenu: ColumnMenu,
@@ -183,6 +186,7 @@ export function DeviceTable({
           totalRowCount: totalRowCount,
         },
         toolbar: {
+          apiRef: apiRef,
           selectedRows: computeSelectedRows(rowSelectionModel, rows),
           isLoadingColumns: isLoadingColumns,
         },
