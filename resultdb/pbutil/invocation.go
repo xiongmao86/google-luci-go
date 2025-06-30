@@ -15,9 +15,6 @@
 package pbutil
 
 import (
-	"net/url"
-	"strings"
-
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
 
@@ -110,10 +107,7 @@ func ValidateInvocationExtendedProperties(extendedProperties map[string]*structp
 		if err := ValidateInvocationExtendedPropertyKey(key); err != nil {
 			return errors.Fmt("key %q: %w", key, err)
 		}
-		if err := validateProperties(value, MaxSizeInvocationExtendedPropertyValue); err != nil {
-			return errors.Fmt("[%q]: %w", key, err)
-		}
-		if err := validateInvocationExtendedPropertyTypeField(value); err != nil {
+		if err := validateProperties(value, MaxSizeInvocationExtendedPropertyValue, true /* requiresType */); err != nil {
 			return errors.Fmt("[%q]: %w", key, err)
 		}
 	}
@@ -122,26 +116,6 @@ func ValidateInvocationExtendedProperties(extendedProperties map[string]*structp
 	}
 	if proto.Size(internalExtendedProperties) > MaxSizeInvocationExtendedProperties {
 		return errors.Fmt("exceeds the maximum size of %d bytes", MaxSizeInvocationExtendedProperties)
-	}
-	return nil
-}
-
-func validateInvocationExtendedPropertyTypeField(value *structpb.Struct) error {
-	typeVal, typeExist := value.Fields["@type"]
-	if !typeExist {
-		return errors.New(`must have a field "@type"`)
-	}
-	typeStr := typeVal.GetStringValue()
-	slashIndex := strings.LastIndex(typeStr, "/")
-	if slashIndex == -1 {
-		return errors.Fmt(`"@type" value %q must contain at least one "/" character`, typeStr)
-	}
-	if _, err := url.Parse(typeStr); err != nil {
-		return errors.Fmt(`"@type" value %q: %w`, typeStr, err)
-	}
-	typeName := typeStr[slashIndex+1:]
-	if err := validate.SpecifiedWithRe(invocationExtendedPropertyTypeNameRe, typeName); err != nil {
-		return errors.Fmt(`"@type" type name %q: %w`, typeName, err)
 	}
 	return nil
 }

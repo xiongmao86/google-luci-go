@@ -17,12 +17,14 @@ package pbutil
 import (
 	"crypto/sha256"
 	"fmt"
+	"net/url"
 	"regexp"
 	"sort"
 	"strings"
 	"time"
 
 	structpb "github.com/golang/protobuf/ptypes/struct"
+	"golang.org/x/text/unicode/norm"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/known/durationpb"
@@ -63,6 +65,11 @@ const MaxDependencyStepTagKeySize = 256
 const MaxDependencyStepTagValSize = 1024
 
 const MaxInstructionNameSize = 100
+
+// maxResourceNameLength is the maximum length of a full resource name.
+// Selected as 2000 bytes here as some browsers and load balancers have
+// trouble for URLs above 2,083 characters.
+const maxResourceNameLength = 2000
 
 var requestIDRe = regexp.MustCompile(`^[[:ascii:]]{0,36}$`)
 
@@ -148,27 +155,69 @@ func MustMarshal(m protoreflect.ProtoMessage) []byte {
 }
 
 // validateProperties returns a non-nil error if properties is invalid.
-func validateProperties(properties *structpb.Struct, maxSize int) error {
+func validateProperties(properties *structpb.Struct, maxSize int, requiresType bool) error {
 	size := proto.Size(properties)
 	if size > maxSize {
 		return errors.Fmt("the size of properties (%d) exceeds the maximum size of %d bytes", size, maxSize)
+	}
+	if err := validatePropertiesTypeField(properties, requiresType); err != nil {
+		return err
+	}
+	return nil
+}
+
+func validatePropertiesTypeField(value *structpb.Struct, required bool) error {
+	typeVal, typeExist := value.Fields["@type"]
+	// Ensure @type is specified if it is required.
+	if !typeExist {
+		if required {
+			return errors.New(`must have a field "@type"`)
+		}
+		return nil
+	}
+	// Ensure the @type, if specified, is valid.
+	typeStr := typeVal.GetStringValue()
+	slashIndex := strings.LastIndex(typeStr, "/")
+	if slashIndex == -1 {
+		return errors.Fmt(`"@type" value %q must contain at least one "/" character`, typeStr)
+	}
+	if _, err := url.Parse(typeStr); err != nil {
+		return errors.Fmt(`"@type" value %q: %w`, typeStr, err)
+	}
+	typeName := typeStr[slashIndex+1:]
+	if err := validate.SpecifiedWithRe(invocationExtendedPropertyTypeNameRe, typeName); err != nil {
+		return errors.Fmt(`"@type" type name %q: %w`, typeName, err)
 	}
 	return nil
 }
 
 // ValidateInvocationProperties returns a non-nil error if properties is invalid.
 func ValidateInvocationProperties(properties *structpb.Struct) error {
-	return validateProperties(properties, MaxSizeInvocationProperties)
+	return validateProperties(properties, MaxSizeInvocationProperties, false)
 }
 
 // ValidateTestResultProperties returns a non-nil error if properties is invalid.
 func ValidateTestResultProperties(properties *structpb.Struct) error {
-	return validateProperties(properties, MaxSizeTestResultProperties)
+	return validateProperties(properties, MaxSizeTestResultProperties, false)
 }
 
 // ValidateTestMetadataProperties returns a non-nil error if properties is invalid.
 func ValidateTestMetadataProperties(properties *structpb.Struct) error {
-	return validateProperties(properties, MaxSizeTestMetadataProperties)
+	// Type changed to required since June 27, 2025 as no metadata properties were
+	// being uploaded yet.
+	return validateProperties(properties, MaxSizeTestMetadataProperties, true)
+}
+
+// ValidateWorkUnitProperties returns a non-nil error if properties is invalid
+// for a work unit.
+func ValidateWorkUnitProperties(properties *structpb.Struct) error {
+	return validateProperties(properties, MaxSizeInvocationProperties, true)
+}
+
+// ValidateWorkUnitProperties returns a non-nil error if properties is invalid
+// for a root invocation.
+func ValidateRootInvocationProperties(properties *structpb.Struct) error {
+	return validateProperties(properties, MaxSizeInvocationProperties, true)
 }
 
 // ValidateGitilesCommit validates a gitiles commit.
@@ -452,5 +501,42 @@ func ValidateSources(sources *pb.Sources) error {
 		}
 		clToIndex[cl] = i
 	}
+	return nil
+}
+
+// ValidateFullResourceName validates that the given resource name statisfies requirements
+// of AIP-122 Full Resource Names (https://google.aip.dev/122#full-resource-names).
+func ValidateFullResourceName(name string) error {
+	if !strings.HasPrefix(name, "//") {
+		return fmt.Errorf("resource name %q does not start with '//'", name)
+	}
+	if len(name) > maxResourceNameLength {
+		return fmt.Errorf("resource name exceeds %d characters", maxResourceNameLength)
+	}
+
+	parsed, err := url.Parse("https:" + name)
+	if err != nil {
+		return fmt.Errorf("could not parse resource name %q: %w", name, err)
+	}
+
+	// The "host" part of the URL corresponds to the service name.
+	// A full resource name requires a service name.
+	if parsed.Host == "" {
+		return fmt.Errorf("resource name %q is missing a service name", name)
+	}
+
+	// The "path" part of the URL corresponds to the resource path.
+	// For a resource name, this must be non-empty.
+	// This check could be enhanced to check the path is sensible (non-empty
+	// segments between slashes).
+	if parsed.Path == "" || parsed.Path == "/" {
+		return fmt.Errorf("resource name %q is missing a resource path", name)
+	}
+
+	// AIP-122 requires that resource names be in Unicode Normalization Form C.
+	if !norm.NFC.IsNormalString(name) {
+		return fmt.Errorf("resource name %q is not in Unicode Normal Form C", name)
+	}
+
 	return nil
 }
