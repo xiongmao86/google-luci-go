@@ -14,19 +14,23 @@
 
 import { Box } from '@mui/material';
 import {
+  GridApi,
   GridRowModel,
   GridToolbarContainer,
   GridToolbarDensitySelector,
 } from '@mui/x-data-grid';
+import { RefObject } from 'react';
 
 import { DEFAULT_DEVICE_COLUMNS } from '@/fleet/config/device_config';
 
 import { RunAutorepair } from '../actions/autorepair/run_autorepair';
 import { ColumnsButton } from '../columns/columns_button';
 
+import { CopyButton } from './copy_button';
 import { ExportButton } from './export_button';
 
 export interface FleetToolbarProps {
+  apiRef?: RefObject<GridApi>;
   selectedRows: GridRowModel[];
   isLoadingColumns?: boolean;
 }
@@ -35,6 +39,7 @@ export interface FleetToolbarProps {
  * Custom data table toolbar styled for Fleet's expected usage.
  */
 export function FleetToolbar({
+  apiRef,
   selectedRows = [],
   isLoadingColumns,
 }: FleetToolbarProps) {
@@ -47,7 +52,10 @@ export function FleetToolbar({
   return (
     <GridToolbarContainer>
       {selectedRows.length ? (
-        <RunAutorepair selectedDuts={selectedDuts} />
+        <>
+          <RunAutorepair selectedDuts={selectedDuts} />
+          <CopyButton apiRef={apiRef} />
+        </>
       ) : (
         <></>
       )}
