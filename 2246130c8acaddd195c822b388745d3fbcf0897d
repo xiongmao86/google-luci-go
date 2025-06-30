@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd938165_7d2486c9",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-30T06:50:58Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"statisfies\" is a possible misspelling of \"satisfies\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"statisfies\" is a possible misspelling of \"satisfies\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 509,
+        "startChar": 67,
+        "endLine": 509,
+        "endChar": 77
+      },
+      "revId": "2246130c8acaddd195c822b388745d3fbcf0897d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6807edd_b92a4440",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-06-30T06:50:58Z",
+      "side": 1,
+      "message": "put this in common.go?",
+      "revId": "2fcdeabbb192563e1e6b4dfcb469b1423cb3fcd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
