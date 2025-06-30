@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a4e1e10_1780d230",
+        "filename": "milo/ui/src/test_investigation/components/test_info/recommendation/next_steps_subsection.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-06-30T05:48:11Z",
+      "side": 1,
+      "message": "moved to new file \u0026 used semantic status styles for styling",
+      "parentUuid": "38a58302_538bb9ca",
+      "revId": "f8d8116d1386e57896721ab0f4b65400174e228f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "179b333d_edd7080f",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70fe4663_168bf7b5",
+        "filename": "milo/ui/src/test_investigation/components/test_info/recommendation/next_steps_subsection.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-06-30T05:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "179b333d_edd7080f",
+      "revId": "f8d8116d1386e57896721ab0f4b65400174e228f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbf662e3_f9fed8a0",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-06-26T05:40:20Z",
       "side": 1,
       "message": "why is this an optional value?  whilst the analysis may be coming from presubmit data, isPresubmitRun(invocation) says whether this test result comes from presubmit, not whether the analysis comes from presubmit.  It would be better to rephrase to avoid this ambiguity.  Are you working from a reference?  If not, just \"due to other submitted code\" is fine.",
+      "revId": "f8d8116d1386e57896721ab0f4b65400174e228f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f75a13ed_7b6ef53f",
+        "filename": "milo/ui/src/test_investigation/components/test_info/recommendation/next_steps_subsection.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-06-30T05:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbf662e3_f9fed8a0",
       "revId": "f8d8116d1386e57896721ab0f4b65400174e228f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
