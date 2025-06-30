@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86457610_94e49eba",
+        "filename": "analysis/app/resultdb_finalized_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-30T05:44:55Z",
+      "side": 1,
+      "message": "That is intentional per\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/analysis/.golangci.yaml;l\u003d37;drc\u003dcd7e05c9e8e44b4dbbc791bb602046274015a228",
+      "parentUuid": "35d81719_32aa516b",
+      "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dd9b677_b2e98e6e",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-30T05:32:44Z",
       "side": 1,
       "message": "need blank line here?",
+      "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1499c0e8_de8d8adf",
+        "filename": "analysis/internal/services/artifactingester/ingest_artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-30T05:44:55Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "5dd9b677_b2e98e6e",
       "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71e147ef_e5b8a72c",
+        "filename": "analysis/internal/testverdicts/schema.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-30T05:44:55Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "a734f5cf_eedc4f3e",
+      "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab4a3890_1872aea7",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-06-30T05:32:44Z",
       "side": 1,
       "message": "need to separate luci imports?",
+      "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70dbb3b0_e63c367a",
+        "filename": "analysis/pbutil/resultdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-30T05:44:55Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "ab4a3890_1872aea7",
       "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aaa7503_f2624387",
+        "filename": "analysis/pbutil/resultdb_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-30T05:44:55Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "dd9a744c_10907843",
+      "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f04078e_6b19aad7",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-06-30T05:32:44Z",
       "side": 1,
       "message": "need blank line here?",
+      "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "653b9bf0_e3a059c0",
+        "filename": "luci_notify/notify/builder_health_notifier_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-30T05:44:55Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "6f04078e_6b19aad7",
       "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1072c917_9db222eb",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-30T05:44:55Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "78e208a4_ab1c730f",
+      "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ea4be0d_c3851a66",
@@ -137,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c95ae060_b4487ef4",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-30T05:44:55Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "6ea4be0d_c3851a66",
+      "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "022f04c9_2fbdb49c",
@@ -150,6 +294,24 @@
       "writtenOn": "2025-06-30T05:32:44Z",
       "side": 1,
       "message": "need to separate luci import?",
+      "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae87b6d2_38e982b7",
+        "filename": "resultdb/internal/testvariants/query_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-30T05:44:55Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "022f04c9_2fbdb49c",
       "revId": "0de901b7cc663a4d805f462d61e915fb427ef46a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
