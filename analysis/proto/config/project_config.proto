@@ -73,7 +73,10 @@ message ProjectConfig {
   // compatibility only. Use bug_management.policies instead.
   repeated ImpactMetricThreshold bug_filing_thresholds = 10;
 
-  // Next ID: 13
+  // Configure how the bug closures initiated by the user should be validated.
+  BugClosureValidation bug_closure_validation = 13;
+
+  // Next ID: 14
 }
 
 
@@ -629,6 +632,15 @@ enum BuganizerPriority {
   P2 = 3;
   P3 = 4;
   P4 = 5;
+}
+
+// This enum represents how bug closure validation is configured.
+enum BugClosureValidation {
+  // Unspecified bug closure validation. Do not use this value.
+  BUG_CLOSURE_VALIDATION_UNSPECIFIED = 0;
+  NO_VALIDATION = 1;
+  REOPEN_BUGS = 2;
+  FILE_NEW_BUGS = 3;
 }
 
 // Defines the required details for a Buganizer component.
