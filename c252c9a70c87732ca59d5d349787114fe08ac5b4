@@ -16,6 +16,24 @@
       "message": "Minor point, but the one in the legacy invocations table will already cover this right?  Any reason for the second index?",
       "revId": "c252c9a70c87732ca59d5d349787114fe08ac5b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff5b06d7_0e64eecf",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-30T01:28:37Z",
+      "side": 1,
+      "message": "I guess it is currently premature, but we will need to setup a deletion process for the new test results aggregations table when we add it.",
+      "parentUuid": "c69561a5_9b8c16bc",
+      "revId": "c252c9a70c87732ca59d5d349787114fe08ac5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
