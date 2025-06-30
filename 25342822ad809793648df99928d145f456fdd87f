@@ -34,6 +34,24 @@
       "parentUuid": "b6282995_745e692b",
       "revId": "25342822ad809793648df99928d145f456fdd87f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "647932d8_ef37a9ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-30T16:37:51Z",
+      "side": 1,
+      "message": "Thank you! \n\nRe: making the design of the platform page less busy - I\u0027m okay with submitting the UX as is - I don\u0027t think we have to be too nitpicky here, but I think it would be okay if the subheader text was regular body text instead. ie: it doesn\u0027t need to be super big. Alternatively, adding more whitespace between the header and subheader might make the design feel less busy.",
+      "parentUuid": "d1cbea0a_0e5afca5",
+      "revId": "25342822ad809793648df99928d145f456fdd87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
