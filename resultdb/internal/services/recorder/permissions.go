@@ -19,6 +19,12 @@ import (
 )
 
 var (
+	permCreateRootInvocation     = realms.RegisterPermission("resultdb.rootInvocations.create")
+	permCreateRootWithReservedID = realms.RegisterPermission("resultdb.rootInvocations.createWithReservedID")
+	permSetRootProducerResource  = realms.RegisterPermission("resultdb.rootInvocations.setProducerResource")
+
+	permCreateWorkUnit = realms.RegisterPermission("resultdb.workUnits.create")
+
 	permPutBaseline = realms.RegisterPermission("resultdb.baselines.put")
 
 	permCreateInvocation       = realms.RegisterPermission("resultdb.invocations.create")
