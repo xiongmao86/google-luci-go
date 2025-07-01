@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d9e9fd7_4784b226",
+        "filename": "common/proto/protocgengo/protocgengo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-07-01T21:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85359ea3_7c1b4238",
+      "revId": "5698276c499943dc40561977f66d7e2732108fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ad6cb91_b7103a5c",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-01T21:52:40Z",
       "side": 1,
       "message": "```suggestion\n\t\treturn \"\", fmt.Errorf(\"not supported on Windows because this relies on #!shebang.\")\n```\n\n(it wasn\u0027t obvious to me)",
+      "revId": "5698276c499943dc40561977f66d7e2732108fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "147320d1_c5a8b61c",
+        "filename": "common/proto/protocgengo/protocgengo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-07-01T21:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ad6cb91_b7103a5c",
       "revId": "5698276c499943dc40561977f66d7e2732108fa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
