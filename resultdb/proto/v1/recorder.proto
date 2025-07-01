@@ -295,7 +295,8 @@ message CreateWorkUnitRequest {
 
   // A unique identifier for this request. Restricted to 36 ASCII characters.
   // A random UUID is recommended.
-  // This request is only idempotent if a `request_id` is provided.
+  // If the same request is replayed, the request_id guarantees idempotence.
+  // Required.
   string request_id = 4;
 }
 
@@ -372,8 +373,8 @@ message BatchCreateWorkUnitsRequest {
 
   // A unique identifier for this request. Restricted to 36 ASCII characters.
   // A random UUID is recommended.
-  // This request is only idempotent if a `request_id` is provided, so it is
-  // strongly recommended to populate this field.
+  // If the same request is replayed, the request_id guarantees idempotence.
+  // Required.
   string request_id = 2;
 }
 
