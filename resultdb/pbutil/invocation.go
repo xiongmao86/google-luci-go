@@ -99,6 +99,14 @@ func NormalizeInvocation(inv *pb.Invocation) {
 	SortGerritChanges(changelists)
 }
 
+// NormalizeRootInvocation converts root inv to the canonical form.
+func NormalizeRootInvocation(inv *pb.RootInvocation) {
+	SortStringPairs(inv.Tags)
+
+	changelists := inv.Sources.GetChangelists()
+	SortGerritChanges(changelists)
+}
+
 // ValidateSourceSpec validates a source specification.
 func ValidateSourceSpec(sourceSpec *pb.SourceSpec) error {
 	// Treat nil sourceSpec message as empty message.
