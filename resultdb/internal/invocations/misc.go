@@ -26,6 +26,23 @@ import (
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 )
 
+// Type represents the type of an invocation record in the Invocations table.
+type Type int
+
+const (
+	// TypeUnspecified is the default zero value.
+	TypeUnspecified Type = 0
+
+	// Root is a root invocation. It is the top-level container for results.
+	Root Type = 1
+
+	// WorkUnit is a work unit, a step inside a root invocation.
+	WorkUnit Type = 2
+
+	// Legacy is a legacy invocation that is not a root or work unit.
+	Legacy Type = 3
+)
+
 // Shards is the sharding level for the Invocations table.
 // Column Invocations.ShardId is a value in range [0, Shards).
 const Shards = 100

@@ -18,6 +18,7 @@ import (
 	"fmt"
 
 	"go.chromium.org/luci/common/validate"
+	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
 const (
@@ -83,4 +84,12 @@ func TryParseRootInvocationName(name string) (id string, ok bool) {
 // Does not validate id; use ValidateInvocationID to do so.
 func RootInvocationName(id string) string {
 	return "rootInvocations/" + id
+}
+
+// NormalizeRootInvocation converts root inv to the canonical form.
+func NormalizeRootInvocation(inv *pb.RootInvocation) {
+	SortStringPairs(inv.Tags)
+
+	changelists := inv.Sources.GetChangelists()
+	SortGerritChanges(changelists)
 }
