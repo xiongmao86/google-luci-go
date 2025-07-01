@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a97117_0a5445c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-01T07:59:20Z",
+      "side": 1,
+      "message": "Thanks for sharing! Looks like you are making good progress. A few comments on the approach below.",
+      "revId": "9d049554b0a0178601bf7b6a8960e5abe2843df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "604ae964_2fee6756",
+        "filename": "analysis/internal/bugs/activation.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-01T07:59:20Z",
+      "side": 1,
+      "message": "Per comment below about the high-level structure, I think it would be clearer to have two methods returning one return value each.",
+      "revId": "9d049554b0a0178601bf7b6a8960e5abe2843df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a9376c_202d8754",
+        "filename": "analysis/internal/bugs/activation.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-01T07:59:20Z",
+      "side": 1,
+      "message": "logic: I think we want to \u0027OR\u0027 the results from evaluating the Metrics here.\n\nE.g. if one metric can invalidate a fix with age \u003e7 days and one a fix with age \u003e1 day, then we want to the logical as it will be more powerful. We shouldn\u0027t bail on the first metric.",
+      "range": {
+        "startLine": 162,
+        "startChar": 36,
+        "endLine": 162,
+        "endChar": 59
+      },
+      "revId": "9d049554b0a0178601bf7b6a8960e5abe2843df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a12b35d_2e375ddd",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-01T07:59:20Z",
+      "side": 1,
+      "message": "Haven\u0027t read this yet, running out of time before finishing up for today...",
+      "revId": "9d049554b0a0178601bf7b6a8960e5abe2843df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c1949e_d6feaca5",
+        "filename": "analysis/internal/bugs/interface.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-01T07:59:20Z",
+      "side": 1,
+      "message": "top of my head: I think it would probably be cleaner to have the BugUpdateResponse return whether a fix was in fact falsified, and then to trigger the new bug creation at the top-level (e.g. using the existing create method).\n\nI\u0027m not 100% sure how it will look yet though. One complication is that IIRC we have limits on the number of newly created bugs per run to avoid runaway bug creation situations.",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "9d049554b0a0178601bf7b6a8960e5abe2843df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d01c479c_42af44ef",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-01T07:59:20Z",
+      "side": 1,
+      "message": "feedback on high-level approach here:\n\nI think it would be better to avoid entangling the getting the intervals over which fixes have been falsified with the computation of the policy state. I\u0027d suggest creating a separate method that takes the clusterMetrics and Bug management policies and returns something like:\n\n```\ntype FixInvalidationStatus struct {\n   // Whether we have data to invalidate a fix landed at least 1 day ago. \n   OneDay FixInvalidationResult\n   // Whether we have data to invalidate a fix landed at least 3 days ago.\n   ThreeDay FixInvalidationResult\n   // Whether we have data to invalidate a fix landed at least 7 days ago.\n   SevenDay FixInvalidationResult\n}\n\ntype FixInvalidationResult struct {\n   // Whether we are able to invalidate the fix.\n   IsInvalidated bool\n   // A human readable reason that describes why the fix was invalidated, e.g. to include in a bug comment.\n   Reason string   \n}\n```\n\n(this is similar to the current struct you have but with a reason for each item so that we can explain on a bug why we took a certain action)",
+      "range": {
+        "startLine": 398,
+        "startChar": 40,
+        "endLine": 398,
+        "endChar": 53
+      },
+      "revId": "9d049554b0a0178601bf7b6a8960e5abe2843df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c56834_fc06c5ec",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-01T07:59:20Z",
+      "side": 1,
+      "message": "nit: Please move this into message BugManagement so that it is grouped with the other bug management settings. We previously had bug management settings at the top level but all those have been deprecated to allow us to organize the config a bit more.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 51
+      },
+      "revId": "9d049554b0a0178601bf7b6a8960e5abe2843df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd69c15_2bfe8449",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-01T07:59:20Z",
+      "side": 1,
+      "message": "maybe move this enum into BugManagement message.\n\n```\nmessage BugManagement {\n  ...\n  \n  // Describes the behaviour LUCI Analysis should follow when\n  // LUCI Analysis identifies a bug marked as fixed or verified\n  // is not fixed (or no longer fixed).\n  enum FixInvalidatedAction {\n    // No fix validation action was specified. Do not use this value.\n    // If no fix validation action is specified, we will default to\n    // re-opening the bug.\n    FIX_INVALIDATED_ACTION_UNSPECIFIED \u003d 0,\n    // Do nothing.\n    NONE \u003d 1,\n    // Re-open the existing bug, if the rule is not archived.\n    REOPEN_BUG \u003d 2,\n    // Re-open as a new bug.\n    FILE_NEW_BUG \u003d 3,\n  }\n  FixInvalidatedAction fix_invalidated_action \u003d ...;\n}\n```\n\nWith that said, I\u0027m also thinking it might make sense to make this a one_of, as it will be more extensible (by allowing us to specify configuration with respect to the selected invalidation action should we need it.)\n\n```\n\nmessage BugManagement {\n  one_of fix_invalidated_action {\n   google.protobuf.Empty none \u003d 1;\n   ReopenBugFixInvalidationAction reopen_bug \u003d 2;\n   FileNewBugFixInvalidationAction file_new_bugs \u003d 3;\n  }\n}\n\nmessage ReopenBugFixInvalidationAction {\n  // Any options we need to control how bugs are re-opened. Can be blank for now.\n}\n\nmessage FileNewBugFixInvalidationAction {\n  // Any options we need to control how bugs are re-filed. Can be blank for now.\n}\n```\n\nIf we don\u0027t have any config for either action it might be overkill though.",
+      "range": {
+        "startLine": 638,
+        "startChar": 5,
+        "endLine": 638,
+        "endChar": 25
+      },
+      "revId": "9d049554b0a0178601bf7b6a8960e5abe2843df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
