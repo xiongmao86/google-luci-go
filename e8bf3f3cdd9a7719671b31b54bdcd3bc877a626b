@@ -16,6 +16,69 @@
       "message": "ayatane, jsca: wdyt of this working prototype ?\n\n// local_handler is based on ayatane\u0027s patch: https://crrev.com/c/6427211\n// i intend for the ssh agent part can be split and landed on its own. Local SK handlers can be conveniently registered in `extensionDispatcher` in luci_ssh_agent_server.go",
       "revId": "e8bf3f3cdd9a7719671b31b54bdcd3bc877a626b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f3753f_48ecda53",
+        "filename": "auth/reauth/luci_ssh_agent_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-01T22:26:44Z",
+      "side": 1,
+      "message": "s/Ssh/SSH/\n\nGo style",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 12
+      },
+      "revId": "e8bf3f3cdd9a7719671b31b54bdcd3bc877a626b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b68c8a0_3c241f8b",
+        "filename": "auth/reauth/luci_ssh_agent_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-01T22:26:44Z",
+      "side": 1,
+      "message": "Better to attach a Close (or Shutdown, etc) method to the returned obj than a separate cleanup func",
+      "range": {
+        "startLine": 38,
+        "startChar": 65,
+        "endLine": 38,
+        "endChar": 69
+      },
+      "revId": "e8bf3f3cdd9a7719671b31b54bdcd3bc877a626b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76b202ff_5fb21e1b",
+        "filename": "auth/reauth/ssh_agent.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-01T22:26:44Z",
+      "side": 1,
+      "message": "suggest moving the ssh agent protocol stuff to a separate package, e.g., `common/sshagent` (vadimsh requested that I do the same for the Gerrit stuff previously)",
+      "revId": "e8bf3f3cdd9a7719671b31b54bdcd3bc877a626b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
