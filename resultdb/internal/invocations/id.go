@@ -75,7 +75,7 @@ func (id ID) RowID() string {
 	if id == "" {
 		return ""
 	}
-	return prefixWithHash(string(id))
+	return PrefixWithHash(string(id))
 }
 
 // Key returns a invocation spanner key.
@@ -264,7 +264,7 @@ func (s IDSet) Batch(batchSize int) []IDSet {
 // to achieve even distribution.
 const hashPrefixBytes = 4
 
-func prefixWithHash(s string) string {
+func PrefixWithHash(s string) string {
 	h := sha256.Sum256([]byte(s))
 	prefix := hex.EncodeToString(h[:hashPrefixBytes])
 	return fmt.Sprintf("%s:%s", prefix, s)
