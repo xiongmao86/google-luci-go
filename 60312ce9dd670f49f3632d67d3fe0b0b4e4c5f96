@@ -16,6 +16,23 @@
       "message": "LGTM, thanks for adding this~",
       "revId": "60312ce9dd670f49f3632d67d3fe0b0b4e4c5f96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7559d25f_39e2306d",
+        "filename": "milo/ui/src/fleet/components/copy/copy_button.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-01T19:59:42Z",
+      "side": 1,
+      "message": "Nit: I think it may make sense to move this /copy folder into the components/actions alongside the autorepair integration - \n\nThis is because I think this component is a bit specific to be a top level component, and it is another action bar item like the autorepair action.",
+      "revId": "60312ce9dd670f49f3632d67d3fe0b0b4e4c5f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
