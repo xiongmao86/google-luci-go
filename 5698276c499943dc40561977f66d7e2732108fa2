@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85359ea3_7c1b4238",
+        "filename": "common/proto/protocgengo/protocgengo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-01T21:52:40Z",
+      "side": 1,
+      "message": "```suggestion\n// Package protocgengo allows to bootstrap a relatively hermetic protoc-gen-go.\n//\n// Does not support Windows due to reliance on #!shebang.\n```",
+      "revId": "5698276c499943dc40561977f66d7e2732108fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad6cb91_b7103a5c",
+        "filename": "common/proto/protocgengo/protocgengo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-01T21:52:40Z",
+      "side": 1,
+      "message": "```suggestion\n\t\treturn \"\", fmt.Errorf(\"not supported on Windows because this relies on #!shebang.\")\n```\n\n(it wasn\u0027t obvious to me)",
+      "revId": "5698276c499943dc40561977f66d7e2732108fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
