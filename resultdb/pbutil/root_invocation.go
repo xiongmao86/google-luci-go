@@ -81,6 +81,16 @@ func TryParseRootInvocationName(name string) (id string, ok bool) {
 
 // RootInvocationName constructs a root invocation resource name from an id.
 // Does not validate id; use ValidateInvocationID to do so.
+// RootInvocationName synthesizes a root invocation name from an id.
+// Does not validate id.
 func RootInvocationName(id string) string {
 	return "rootInvocations/" + id
+}
+
+// NormalizeRootInvocation converts root inv to the canonical form.
+func NormalizeRootInvocation(inv *pb.RootInvocation) {
+	SortStringPairs(inv.Tags)
+
+	changelists := inv.Sources.GetChangelists()
+	SortGerritChanges(changelists)
 }
