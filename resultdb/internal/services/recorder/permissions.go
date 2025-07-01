@@ -19,11 +19,14 @@ import (
 )
 
 var (
-	permCreateRootInvocation     = realms.RegisterPermission("resultdb.rootInvocations.create")
-	permCreateRootWithReservedID = realms.RegisterPermission("resultdb.rootInvocations.createWithReservedID")
-	permSetRootProducerResource  = realms.RegisterPermission("resultdb.rootInvocations.setProducerResource")
+	permCreateRootInvocation               = realms.RegisterPermission("resultdb.rootInvocations.create")
+	permCreateRootInvocationWithReservedID = realms.RegisterPermission("resultdb.rootInvocations.createWithReservedID")
+	permSetRootInvocationProducerResource  = realms.RegisterPermission("resultdb.rootInvocations.setProducerResource")
 
-	permCreateWorkUnit = realms.RegisterPermission("resultdb.workUnits.create")
+	permCreateWorkUnit               = realms.RegisterPermission("resultdb.workUnits.create")
+	permIncludeWorkUnit              = realms.RegisterPermission("resultdb.workUnits.include")
+	permCreateWorkUnitWithReservedID = realms.RegisterPermission("resultdb.workUnits.createWithReservedID")
+	permSetWorkUnitProducerResource  = realms.RegisterPermission("resultdb.workUnits.setProducerResource")
 
 	permPutBaseline = realms.RegisterPermission("resultdb.baselines.put")
 
