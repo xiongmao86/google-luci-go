@@ -25,6 +25,8 @@ func challengeHandlers(facetID string) map[string]challengeHandler {
 		"SECURITY_KEY": chainHandler{
 			handlers: []challengeHandler{
 				newCustomSKHandler(facetID),
+				sshAgentHandler{}, // Takes precedence over local SK handler.
+				localSKHandler{facetID: facetID},
 			},
 		},
 	}
