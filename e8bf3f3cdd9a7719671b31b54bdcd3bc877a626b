@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de0b684a_61496f34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-01T07:50:08Z",
+      "side": 1,
+      "message": "ayatane, jsca: wdyt of this working prototype ?\n\n// local_handler is based on ayatane\u0027s patch: https://crrev.com/c/6427211\n// i intend for the ssh agent part can be split and landed on its own. Local SK handlers can be conveniently registered in `extensionDispatcher` in luci_ssh_agent_server.go",
+      "revId": "e8bf3f3cdd9a7719671b31b54bdcd3bc877a626b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
