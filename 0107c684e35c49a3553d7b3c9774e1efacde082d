@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbae96bb_0311b164",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2025-07-02T19:02:43Z",
+      "side": 1,
+      "message": "It seems inappropriate to have lucicfg have hard-coded bucket names to ignore, having a bucket named \"try\" is specific to chromium other projects might have different names for a bucket that has the same functionality. It would be better to enable configuring an allowlist or blocklist of buckets.",
+      "range": {
+        "startLine": 1479,
+        "startChar": 0,
+        "endLine": 1480,
+        "endChar": 24
+      },
+      "revId": "0107c684e35c49a3553d7b3c9774e1efacde082d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
