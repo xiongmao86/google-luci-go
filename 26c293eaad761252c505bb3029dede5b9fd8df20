@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9ec6192_207d8813",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-02T00:34:07Z",
+      "side": 1,
+      "message": "duplicate with L203?",
+      "revId": "26c293eaad761252c505bb3029dede5b9fd8df20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3421fc7_3853577f",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-02T00:34:07Z",
+      "side": 1,
+      "message": "Maybe nil is ok in this case?",
+      "revId": "26c293eaad761252c505bb3029dede5b9fd8df20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242c25bb_c0646f8b",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-02T00:34:07Z",
+      "side": 1,
+      "message": "parent, childWorkUnits and ChildInvocations are all marked output only in the work unit proto, as per https://google.aip.dev/203, we shouldn\u0027t validate against them here?",
+      "revId": "26c293eaad761252c505bb3029dede5b9fd8df20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
