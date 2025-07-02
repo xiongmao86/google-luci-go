@@ -27,9 +27,9 @@ import (
 
 	"go.chromium.org/luci/common/data/aip132"
 	"go.chromium.org/luci/common/data/aip160"
+	"go.chromium.org/luci/common/data/aip160/aip160sql"
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/luci/analysis/internal/aip"
 	"go.chromium.org/luci/analysis/internal/analysis/metrics"
 	"go.chromium.org/luci/analysis/internal/bqutil"
 	"go.chromium.org/luci/analysis/internal/clustering"
@@ -39,20 +39,20 @@ import (
 	pb "go.chromium.org/luci/analysis/proto/v1"
 )
 
-var ClusteredFailuresTable = aip.NewTable().WithColumns(
-	aip.NewColumn().WithFieldPath("test_id").WithDatabaseName("test_id").FilterableImplicitly().Build(),
-	aip.NewColumn().WithFieldPath("failure_reason").WithDatabaseName("failure_reason.primary_error_message").FilterableImplicitly().Build(),
-	aip.NewColumn().WithFieldPath("realm").WithDatabaseName("realm").Filterable().Build(),
-	aip.NewColumn().WithFieldPath("ingested_invocation_id").WithDatabaseName("ingested_invocation_id").Filterable().Build(),
-	aip.NewColumn().WithFieldPath("cluster_algorithm").WithDatabaseName("cluster_algorithm").Filterable().WithArgumentSubstitutor(resolveAlgorithm).Build(),
-	aip.NewColumn().WithFieldPath("cluster_id").WithDatabaseName("cluster_id").Filterable().Build(),
-	aip.NewColumn().WithFieldPath("variant_hash").WithDatabaseName("variant_hash").Filterable().Build(),
-	aip.NewColumn().WithFieldPath("test_run_id").WithDatabaseName("test_run_id").Filterable().Build(),
-	aip.NewColumn().WithFieldPath("variant").WithDatabaseName("variant").KeyValue().Filterable().Build(),
-	aip.NewColumn().WithFieldPath("tags").WithDatabaseName("tags").KeyValue().Filterable().Build(),
-	aip.NewColumn().WithFieldPath("is_test_run_blocked").WithDatabaseName("is_test_run_blocked").Bool().Filterable().Build(),
-	aip.NewColumn().WithFieldPath("is_ingested_invocation_blocked").WithDatabaseName("is_ingested_invocation_blocked").Bool().Filterable().Build(),
-	aip.NewColumn().WithFieldPath("build_gardener_rotations").WithDatabaseName("build_gardener_rotations").Array().Filterable().Build(),
+var ClusteredFailuresTable = aip160sql.NewTable().WithColumns(
+	aip160sql.NewColumn().WithFieldPath("test_id").WithDatabaseName("test_id").FilterableImplicitly().Build(),
+	aip160sql.NewColumn().WithFieldPath("failure_reason").WithDatabaseName("failure_reason.primary_error_message").FilterableImplicitly().Build(),
+	aip160sql.NewColumn().WithFieldPath("realm").WithDatabaseName("realm").Filterable().Build(),
+	aip160sql.NewColumn().WithFieldPath("ingested_invocation_id").WithDatabaseName("ingested_invocation_id").Filterable().Build(),
+	aip160sql.NewColumn().WithFieldPath("cluster_algorithm").WithDatabaseName("cluster_algorithm").Filterable().WithArgumentSubstitutor(resolveAlgorithm).Build(),
+	aip160sql.NewColumn().WithFieldPath("cluster_id").WithDatabaseName("cluster_id").Filterable().Build(),
+	aip160sql.NewColumn().WithFieldPath("variant_hash").WithDatabaseName("variant_hash").Filterable().Build(),
+	aip160sql.NewColumn().WithFieldPath("test_run_id").WithDatabaseName("test_run_id").Filterable().Build(),
+	aip160sql.NewColumn().WithFieldPath("variant").WithDatabaseName("variant").KeyValue().Filterable().Build(),
+	aip160sql.NewColumn().WithFieldPath("tags").WithDatabaseName("tags").KeyValue().Filterable().Build(),
+	aip160sql.NewColumn().WithFieldPath("is_test_run_blocked").WithDatabaseName("is_test_run_blocked").Bool().Filterable().Build(),
+	aip160sql.NewColumn().WithFieldPath("is_ingested_invocation_blocked").WithDatabaseName("is_ingested_invocation_blocked").Bool().Filterable().Build(),
+	aip160sql.NewColumn().WithFieldPath("build_gardener_rotations").WithDatabaseName("build_gardener_rotations").Array().Filterable().Build(),
 ).Build()
 
 func resolveAlgorithm(algorithm string) string {
@@ -160,13 +160,13 @@ func defaultOrder(ms []metrics.Definition) []aip132.OrderBy {
 // ClusterSummariesTable returns the schema of the table returned by
 // the cluster summaries query. This can be used to generate and
 // validate the order by clause.
-func ClusterSummariesTable(queriedMetrics []metrics.Definition) *aip.Table {
-	var columns []*aip.Column
+func ClusterSummariesTable(queriedMetrics []metrics.Definition) *aip160sql.Table {
+	var columns []*aip160sql.Column
 	for _, metric := range queriedMetrics {
 		metricColumnName := metric.ColumnName(MetricValueColumnSuffix)
-		columns = append(columns, aip.NewColumn().WithFieldPath("metrics", string(metric.ID), "value").WithDatabaseName(metricColumnName).Sortable().Build())
+		columns = append(columns, aip160sql.NewColumn().WithFieldPath("metrics", string(metric.ID), "value").WithDatabaseName(metricColumnName).Sortable().Build())
 	}
-	return aip.NewTable().WithColumns(columns...).Build()
+	return aip160sql.NewTable().WithColumns(columns...).Build()
 }
 
 // QueryClusterSummaries queries a summary of clusters in the project.
@@ -200,7 +200,7 @@ func (c *Client) QueryClusterSummaries(ctx context.Context, luciProject string, 
 
 	resultTable := ClusterSummariesTable(options.Metrics)
 
-	order := aip.MergeWithDefaultOrder(defaultOrder(options.Metrics), options.OrderBy)
+	order := aip160sql.MergeWithDefaultOrder(defaultOrder(options.Metrics), options.OrderBy)
 	orderByClause, err := resultTable.OrderByClause(order)
 	if err != nil {
 		return nil, InvalidArgumentTag.Apply(errors.Fmt("order_by: %w", err))
@@ -274,7 +274,7 @@ func (c *Client) QueryClusterSummaries(ctx context.Context, luciProject string, 
 	return clusters, nil
 }
 
-func toBigQueryParameters(pars []aip.QueryParameter) []bigquery.QueryParameter {
+func toBigQueryParameters(pars []aip160sql.QueryParameter) []bigquery.QueryParameter {
 	result := make([]bigquery.QueryParameter, 0, len(pars))
 	for _, p := range pars {
 		result = append(result, bigquery.QueryParameter{
