@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e77176ba_22440dba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-02T23:08:40Z",
+      "side": 1,
+      "message": "(Removing reviewers for now as I need to do more work to ensure these dependency changes are safe)",
+      "revId": "ff0e64fd9f07937452694d64fcecaaca5fcec689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
