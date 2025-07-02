@@ -700,9 +700,13 @@ func (sa *stagedArchival) stage() (err error) {
 		)
 	}
 
-	if err = archive.Archive(m); err != nil {
+	truncated, err := archive.Archive(m)
+	if err != nil {
 		logging.WithError(err).Errorf(sa.ctx, "Failed to archive log stream.")
 		return err
+	}
+	if truncated {
+		logging.Warningf(sa.ctx, "Log file was truncated because it exceeded %v bytes.", archive.MaxLogContentSize)
 	}
 
 	if ss.logEntryCount == 0 {
