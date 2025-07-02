@@ -104,6 +104,7 @@ func (h customSKHandler) IsAvailable() bool {
 func (h customSKHandler) send(ctx context.Context, d []byte) ([]byte, error) {
 	cmd := exec.CommandContext(ctx, h.pluginCmd())
 	cmd.Stdin = bytes.NewReader(d)
+	cmd.Stderr = os.Stderr
 	out, err := cmd.Output()
 	if err != nil {
 		var exitErr *exec.ExitError
@@ -150,7 +151,7 @@ func (h pluginHandler) Handle(ctx context.Context, c challenge) (*proposalReply,
 		LocalAlways: true,
 	}
 	var resp *pluginResponse
-	resp, err := h.authWithPlugin(ctx, req)
+	resp, err := h.AuthWithPlugin(ctx, req)
 	if err != nil {
 		return nil, errors.Fmt("pluginHandler: %w", err)
 	}
@@ -184,7 +185,7 @@ func (h pluginHandler) Handle(ctx context.Context, c challenge) (*proposalReply,
 	return nil, errors.Fmt("pluginHandler: could not find request associated with KeyHandle %q and ChallengeHash %q", rd.KeyHandle, rd.ChallengeHash)
 }
 
-func (h pluginHandler) authWithPlugin(ctx context.Context, req *pluginRequest) (*pluginResponse, error) {
+func (h pluginHandler) AuthWithPlugin(ctx context.Context, req *pluginRequest) (*pluginResponse, error) {
 	ctx, cancel := context.WithTimeout(ctx, 25*time.Second)
 	defer cancel()
 	logging.Debugf(ctx, "Attempting signing plugin auth with request: %+v", req)
@@ -299,6 +300,7 @@ type pluginResultCode int
 
 const (
 	noError       pluginResultCode = 0
+	unknownError  pluginResultCode = -127
 	touchRequired pluginResultCode = 0x6985
 )
 
@@ -377,7 +379,7 @@ func pluginDecode(d []byte) (*pluginResponse, error) {
 		panic(fmt.Sprintf("read unexpected number of header bytes %d", n))
 	}
 	if int64(bodyLen) != int64(len(d)-4) {
-		return nil, errors.Fmt("pluginDecide: message declared %d length, but actual length is %d (with 4 bytes header)", bodyLen, len(d))
+		return nil, errors.Fmt("pluginDecode: message declared %d length, but actual length is %d (with 4 bytes header)", bodyLen, len(d))
 	}
 	var resp pluginResponse
 	if err := json.Unmarshal(d[4:], &resp); err != nil {
