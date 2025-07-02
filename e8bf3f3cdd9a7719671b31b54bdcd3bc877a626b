@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3a50df_c8dced17",
+        "filename": "auth/reauth/luci_ssh_agent_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-02T06:44:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9f3753f_48ecda53",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 12
+      },
+      "revId": "e8bf3f3cdd9a7719671b31b54bdcd3bc877a626b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b68c8a0_3c241f8b",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1edbc04_3e22bda8",
+        "filename": "auth/reauth/luci_ssh_agent_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-02T06:44:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b68c8a0_3c241f8b",
+      "range": {
+        "startLine": 38,
+        "startChar": 65,
+        "endLine": 38,
+        "endChar": 69
+      },
+      "revId": "e8bf3f3cdd9a7719671b31b54bdcd3bc877a626b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76b202ff_5fb21e1b",
@@ -77,6 +125,24 @@
       "writtenOn": "2025-07-01T22:26:44Z",
       "side": 1,
       "message": "suggest moving the ssh agent protocol stuff to a separate package, e.g., `common/sshagent` (vadimsh requested that I do the same for the Gerrit stuff previously)",
+      "revId": "e8bf3f3cdd9a7719671b31b54bdcd3bc877a626b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "788cd437_303c5c2b",
+        "filename": "auth/reauth/ssh_agent.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-02T06:44:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76b202ff_5fb21e1b",
       "revId": "e8bf3f3cdd9a7719671b31b54bdcd3bc877a626b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
