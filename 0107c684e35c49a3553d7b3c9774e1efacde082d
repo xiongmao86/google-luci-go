@@ -22,6 +22,30 @@
       },
       "revId": "0107c684e35c49a3553d7b3c9774e1efacde082d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd0e34c7_9ee321b3",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-07-02T20:17:08Z",
+      "side": 1,
+      "message": "Ah good point, I made it into a customizable block list.",
+      "parentUuid": "cbae96bb_0311b164",
+      "range": {
+        "startLine": 1479,
+        "startChar": 0,
+        "endLine": 1480,
+        "endChar": 24
+      },
+      "revId": "0107c684e35c49a3553d7b3c9774e1efacde082d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
