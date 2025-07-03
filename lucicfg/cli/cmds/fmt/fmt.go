@@ -19,6 +19,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"sync"
@@ -56,6 +57,9 @@ to just check formatting without overwriting files.
 			fr.Flags.BoolVar(&fr.dryRun, "dry-run", false,
 				"If set, just check the formatting without rewriting files and "+
 					"return non-zero exit code if some files need to be formatted")
+			fr.Flags.BoolVar(&fr.stdio, "stdio", false,
+				"If set, file content will be read from stdin and output to "+
+					"stdout. Exactly one filename is required when using stdio.")
 			return fr
 		},
 	}
@@ -65,6 +69,7 @@ type fmtRun struct {
 	base.Subcommand
 
 	dryRun bool
+	stdio  bool
 }
 
 // fmtResult is returned as JSON output.
@@ -93,6 +98,45 @@ func (fr *fmtRun) run(ctx context.Context, inputs []string) (*fmtResult, error) 
 	roots, err := pkg.ScanForRoots(inputs)
 	if err != nil {
 		return nil, err
+	}
+
+	if fr.stdio {
+		if len(inputs) != 1 {
+			return nil, fmt.Errorf("-stdin requires exactly one file containing the name of the file being formatted")
+		}
+		if len(roots) != 1 {
+			return nil, fmt.Errorf("should have precisely one root when you have a single file")
+		}
+		local, err := pkg.PackageOnDisk(ctx, roots[0].Root)
+		if err == nil && local.Formatter != nil {
+			err = local.Formatter.CheckValid(ctx)
+		}
+		if err != nil {
+			return nil, err
+		}
+
+		unformatted, err := io.ReadAll(os.Stdin)
+		if err != nil {
+			return nil, err
+		}
+		buildFile, err := build.ParseDefault(inputs[0], unformatted)
+		if err != nil {
+			return nil, err
+		}
+		formatted, err := buildifier.Format(ctx, buildFile, local.Formatter)
+		if err != nil {
+			return nil, err
+		}
+
+		for len(formatted) > 0 {
+			n, err := os.Stdout.Write(formatted)
+			if n == 0 {
+				return nil, err
+			}
+			formatted = formatted[n:]
+		}
+		// No need to distinguish, since it's being written to stdout regardless.
+		return &fmtResult{Formatted: inputs}, nil
 	}
 
 	outcomes := outcomesCollector{
