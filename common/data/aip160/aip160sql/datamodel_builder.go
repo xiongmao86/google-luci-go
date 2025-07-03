@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package aip
+package aip160sql
 
 import (
 	"go.chromium.org/luci/common/data/aip132"
@@ -55,6 +55,14 @@ func (c *ColumnBuilder) WithDatabaseName(name string) *ColumnBuilder {
 // Example query: tag.key=value
 func (c *ColumnBuilder) KeyValue() *ColumnBuilder {
 	c.column.keyValue = true
+	return c
+}
+
+// StringArrayKeyValue specifies this column is an array of "key:value" strings.
+// The key is exposed as a field on the column name, the value can be queried with :, = and !=
+// Example query: variant.os=Mac-13
+func (c *ColumnBuilder) StringArrayKeyValue() *ColumnBuilder {
+	c.column.stringArrayKeyValue = true
 	return c
 }
 

@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package aip
+package aip160sql
 
 import (
 	"testing"
@@ -37,6 +37,7 @@ func TestWhereClause(t *testing.T) {
 			NewColumn().WithFieldPath("baz").WithDatabaseName("db_baz").Filterable().Build(),
 			NewColumn().WithFieldPath("kv").WithDatabaseName("db_kv").KeyValue().Filterable().Build(),
 			NewColumn().WithFieldPath("array").WithDatabaseName("db_array").Array().Filterable().Build(),
+			NewColumn().WithFieldPath("sakv").WithDatabaseName("db_sakv").StringArrayKeyValue().Filterable().Build(),
 			NewColumn().WithFieldPath("bool").WithDatabaseName("db_bool").Bool().Filterable().Build(),
 			NewColumn().WithFieldPath("unfilterable").WithDatabaseName("unfilterable").Build(),
 			NewColumn().WithFieldPath("qux").WithDatabaseName("db_qux").WithArgumentSubstitutor(subFunc).Filterable().Build(),
@@ -193,8 +194,7 @@ func TestWhereClause(t *testing.T) {
 				assert.Loosely(t, err, should.BeNil)
 				assert.Loosely(t, pars, should.Match([]QueryParameter{
 					{
-						Name:  "p_0",
-						Value: "somevalue",
+						Name: "p_0", Value: "%somevalue%",
 					},
 				}))
 				assert.Loosely(t, result, should.Equal("(EXISTS (SELECT value FROM UNNEST(db_array) as value WHERE value LIKE @p_0))"))
@@ -205,6 +205,55 @@ func TestWhereClause(t *testing.T) {
 
 				_, _, err = table.WhereClause(filter, "p_")
 				assert.Loosely(t, err, should.ErrLike("composite expressions are not allowed as RHS to has (:) operator"))
+			})
+			t.Run("string array key value contains operator", func(t *ftt.Test) {
+				filter, err := aip160.ParseFilter("sakv.key:somevalue")
+				assert.Loosely(t, err, should.BeNil)
+
+				result, pars, err := table.WhereClause(filter, "p_")
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, pars, should.Match([]QueryParameter{
+					{
+						Name:  "p_0",
+						Value: "key:%somevalue%",
+					},
+				}))
+				assert.Loosely(t, result, should.Equal("(EXISTS (SELECT 1 FROM UNNEST(db_sakv) as v WHERE v LIKE @p_0))"))
+			})
+			t.Run("string array key value equal operator", func(t *ftt.Test) {
+				filter, err := aip160.ParseFilter("sakv.key=somevalue")
+				assert.Loosely(t, err, should.BeNil)
+
+				result, pars, err := table.WhereClause(filter, "p_")
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, pars, should.Match([]QueryParameter{
+					{
+						Name:  "p_0",
+						Value: "key:somevalue",
+					},
+				}))
+				assert.Loosely(t, result, should.Equal("(@p_0 IN UNNEST(db_sakv))"))
+			})
+			t.Run("string array key value not equal operator", func(t *ftt.Test) {
+				filter, err := aip160.ParseFilter("sakv.key!=somevalue")
+				assert.Loosely(t, err, should.BeNil)
+
+				result, pars, err := table.WhereClause(filter, "p_")
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, pars, should.Match([]QueryParameter{
+					{
+						Name:  "p_0",
+						Value: "key:somevalue",
+					},
+				}))
+				assert.Loosely(t, result, should.Equal("(NOT (@p_0 IN UNNEST(db_sakv)))"))
+			})
+			t.Run("string array key value missing key contains operator", func(t *ftt.Test) {
+				filter, err := aip160.ParseFilter("sakv:somevalue")
+				assert.Loosely(t, err, should.BeNil)
+
+				_, _, err = table.WhereClause(filter, "p_")
+				assert.Loosely(t, err, should.ErrLike("key value columns must specify the key to search on"))
 			})
 			t.Run("unsupported composite to equals", func(t *ftt.Test) {
 				filter, err := aip160.ParseFilter("foo=(somevalue)")

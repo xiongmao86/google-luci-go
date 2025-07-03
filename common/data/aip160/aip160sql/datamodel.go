@@ -16,7 +16,7 @@
 // Proposals (AIPs) from https://google.aip.dev/. This includes
 // an AIP-160 filter parser and SQL generator and AIP-132 order by
 // clause parser and SQL generator.
-package aip
+package aip160sql
 
 import (
 	"fmt"
@@ -71,6 +71,9 @@ type Column struct {
 
 	// Whether this column is an array of structs with two string members: key and value.
 	keyValue bool
+
+	// Whether this column is an array of "key:value" strings.
+	stringArrayKeyValue bool
 
 	// Whether this column is an array.
 	array bool
