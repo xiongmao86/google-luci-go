@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3718fa7d_db9e446c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-03T05:38:40Z",
+      "side": 1,
+      "message": "LGTM, but I am not super familiar with the aip160 package, maybe let Patrick take a look as well.",
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "877c9f98_7bd556b9",
+        "filename": "common/data/aip160/aip160sql/filter_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-03T05:38:40Z",
+      "side": 1,
+      "message": "nits: maybe note that the return value is not injection-safe SQL",
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f144f764_14c919d8",
+        "filename": "common/data/aip160/aip160sql/filter_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-03T05:38:40Z",
+      "side": 1,
+      "message": "Is this change needed? It seems columnType of stringArrayKeyValue is always ColumnTypeString?",
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eeb9d18_21d0b7e2",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-03T05:38:40Z",
+      "side": 1,
+      "message": "nits: different indentation?",
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
