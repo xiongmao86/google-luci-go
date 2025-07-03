@@ -24,11 +24,19 @@ import (
 	"go.chromium.org/luci/logdog/common/types"
 )
 
+const (
+	maxStreamBytes = 5 * 1024 * 1024 * 1024 // 5 GiB.
+	truncationMsg  = "\n*** LOG TRUNCATED: Log stream exceeded 5GiB limit. ***\n"
+)
+
 type stream struct {
 	log logging.Logger
 	now func() time.Time
 
 	name types.StreamName
+	size int64
+	// Set for testing, override the maxStreamBytes.
+	maxStreamBytesOverride int64
 
 	r  io.Reader
 	c  io.Closer
@@ -39,6 +47,25 @@ func (s *stream) readChunk() bool {
 	d := s.bs.LeaseData()
 
 	amount, err := s.r.Read(d.Bytes())
+
+	streamBytesLimit := int64(maxStreamBytes)
+	if s.maxStreamBytesOverride > 0 {
+		streamBytesLimit = s.maxStreamBytesOverride
+	}
+	if s.size+int64(amount) > streamBytesLimit {
+		d.Release() // The data we just read is being discarded.
+		s.log.Warningf("Stream size limit of %d bytes reached. Truncating.", streamBytesLimit)
+
+		msgData := s.bs.LeaseData()
+		n := copy(msgData.Bytes(), truncationMsg)
+		msgData.Bind(n, s.now())
+		if appendErr := s.bs.Append(msgData); appendErr != nil {
+			s.log.Errorf("Failed to Append truncation message to the stream: %s", appendErr)
+		}
+		return false
+	}
+
+	s.size += int64(amount)
 	if amount > 0 {
 		d.Bind(amount, s.now())
 
@@ -79,7 +106,7 @@ func (s *stream) readChunk() bool {
 
 func (s *stream) closeStream() {
 	if err := s.c.Close(); err != nil {
-		s.log.Warningf("Error closing stream: ", err)
+		s.log.Warningf("Error closing stream: %s", err)
 	}
 	s.bs.Close()
 }

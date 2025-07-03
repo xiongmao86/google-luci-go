@@ -18,6 +18,7 @@ import (
 	"context"
 	"errors"
 	"io"
+	"strings"
 	"testing"
 	"time"
 
@@ -190,6 +191,29 @@ func TestStream(t *testing.T) {
 
 		t.Run(`Will close Bundler Stream even if Closer returns an error.`, func(t *ftt.Test) {
 			rc.err = errors.New("test error")
+			s.closeStream()
+			assert.Loosely(t, bs.closedAndReleased(), should.BeTrue)
+		})
+
+		t.Run(`Will truncate stream when it exceeds maxStreamBytes.`, func(t *ftt.Test) {
+			s.maxStreamBytesOverride = 256
+			rc.data = []byte(strings.Repeat("a", 128))
+			assert.Loosely(t, s.readChunk(), should.BeTrue)
+
+			tc.Add(time.Second)
+			assert.Loosely(t, s.readChunk(), should.BeTrue)
+
+			assert.Loosely(t, s.size, should.Equal(256))
+			// This read should trigger truncation.
+			assert.Loosely(t, s.readChunk(), should.BeFalse)
+
+			// Verify the content. The last chunk should not have been appended.
+			// The truncation message should have been appended.
+			expectedLen := 256 + int64(len(truncationMsg))
+			assert.Loosely(t, int64(len(bs.appended)), should.Equal(expectedLen))
+			assert.Loosely(t, string(bs.appended[256:]), should.Equal(truncationMsg))
+
+			// The stream should be considered finished by readChunk.
 			s.closeStream()
 			assert.Loosely(t, bs.closedAndReleased(), should.BeTrue)
 		})
