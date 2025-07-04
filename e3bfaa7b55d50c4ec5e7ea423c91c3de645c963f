@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "057f662c_0e3a1b7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T04:41:51Z",
+      "side": 1,
+      "message": "Thanks for doing this!",
+      "revId": "e3bfaa7b55d50c4ec5e7ea423c91c3de645c963f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9347d33e_e6f2303c",
+        "filename": "logdog/client/butler/stream.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T04:41:51Z",
+      "side": 1,
+      "message": "A comment explaining what this is about and pointing out that Logdog backend also imposes a limit might be useful lest anyone wants to change this...",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 15
+      },
+      "revId": "e3bfaa7b55d50c4ec5e7ea423c91c3de645c963f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d48c0e4_fb290f6a",
+        "filename": "logdog/client/butler/stream.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T04:41:51Z",
+      "side": 1,
+      "message": "can we make this four? I bumped archiver up from 4 to 5 as:\n- I wanted to truncate the logical contents of the stream at 4 GiB\n- The archiver was truncating a series of proto records, not the stream itself, which has an overhead above the logical stream contents\n- The archiver was to be the truncator of last resort as it does not do a good job (doesn\u0027t include a message, because it was hard to do so in the architecture)",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "e3bfaa7b55d50c4ec5e7ea423c91c3de645c963f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e9e3aec_d591a203",
+        "filename": "logdog/client/butler/stream.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T04:41:51Z",
+      "side": 1,
+      "message": "maybe: \"LogDog\u0027s 4 GiB limit\" (so folks know who to complain to if they are unhappy...)?",
+      "range": {
+        "startLine": 29,
+        "startChar": 60,
+        "endLine": 29,
+        "endChar": 70
+      },
+      "revId": "e3bfaa7b55d50c4ec5e7ea423c91c3de645c963f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b36f401_99396a1f",
+        "filename": "logdog/client/butler/stream.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T04:41:51Z",
+      "side": 1,
+      "message": "does false indicate end of stream? pre-existing but maybe we could comment readChunk() with that information",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 14
+      },
+      "revId": "e3bfaa7b55d50c4ec5e7ea423c91c3de645c963f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c585c1_3173e6b8",
+        "filename": "logdog/client/butler/stream.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T04:41:51Z",
+      "side": 1,
+      "message": ":)",
+      "range": {
+        "startLine": 109,
+        "startChar": 39,
+        "endLine": 109,
+        "endChar": 40
+      },
+      "revId": "e3bfaa7b55d50c4ec5e7ea423c91c3de645c963f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
