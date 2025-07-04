@@ -1,0 +1,434 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b535eb14_d0870757",
+        "filename": "resultdb/internal/invocations/misc.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T01:09:16Z",
+      "side": 1,
+      "message": "maybe make this an int64 so you don\u0027t have to cast it below when writing to Spanner? or is that not sufficient (if so, consider adding to support spanutil?)?",
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3203204_28962c28",
+        "filename": "resultdb/internal/rootinvocations/read.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T01:09:16Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\n\nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint run --fix resultdb/internal/rootinvocations` to fix this.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c2803c1_32ef8df7",
+        "filename": "resultdb/internal/rootinvocations/read.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T01:09:16Z",
+      "side": 1,
+      "message": "define rootinvocations.IDSet ?",
+      "range": {
+        "startLine": 58,
+        "startChar": 52,
+        "endLine": 58,
+        "endChar": 57
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "924f30e2_72cabcd4",
+        "filename": "resultdb/internal/rootinvocations/read.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T01:09:16Z",
+      "side": 1,
+      "message": "nit: keep in same order as database schema or proto, currently Realm occurs after state in both proto and db schema.",
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0387d95_498652cc",
+        "filename": "resultdb/internal/rootinvocations/read.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T01:09:16Z",
+      "side": 1,
+      "message": "Spanner offers `span.Read(ctx, \"RootInvocations\", keySet, cols)` which is designed for this use case as we are simply performing point row lookups, it might be more efficient than SQL.",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 41
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8bfca67_28279e33",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T01:09:16Z",
+      "side": 1,
+      "message": "naming: prefer \"Uninteresting\" (to match the column name in the new table?)\n\nor if you believe expected is the better term let\u0027s rename the column in Spanner?",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 9
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5780f036_1fd6ef12",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T01:09:16Z",
+      "side": 1,
+      "message": "naming: maybe just name `Create`. The package is rootinvocations, so it is not necessary to repeat that in the name here.  go/go-style/decisions#repetition",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc999b0e_3ebc81fe",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T01:09:16Z",
+      "side": 1,
+      "message": "There are quite a few parameters here, some suggestions to reduce:\n- rather than passing in the context here, can we pass in the uninterestingTestVerdictsExpiration time only (maybe in that WriteOptions message)?\n(see below, we will not need the RNG generation which is the other reason the context is currently needed)\n- requestID can be shuffled over to WriteOptions or we might define a seperate type that better maps to our storage format and then we can delete WriteOptions entirely and have everything in inv.",
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea10f63a_e6815ec2",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T01:09:16Z",
+      "side": 1,
+      "message": "update to: rootInvocationID, make of type rootinvocations.ID ?",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "808a3eb2_3e996146",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T01:09:16Z",
+      "side": 1,
+      "message": "I note we are using protos in our data access layer.\n\nAs you probably realised, not all fields which we store in the table are matched with fields in the proto. This leads to needing some other ways of passing in/reading this data.\n\nI believe this doc roughly discusses the trade-off in this area:\ngo/apidosdonts#use-different-messages\n\nHaving a seperate message we use for storage to the one we expose to clients is sort of the standard solution here, although it does necessitate defining a translation method. I don\u0027t want to be a purist and force us to do this, but I think it is worth considering as I think it will clean up the code (and avoid needing side-messages for fields not mapped to the proto). (You can use Gemini to write the translation for you? :) )",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "990d7ba3_38b76b24",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T01:09:16Z",
+      "side": 1,
+      "message": "optional: I wouldn\u0027t mind a little bit of extra validation here, particularly on:\n- ID is not empty\n- creator is set to something valid\n\nThis is mostly to pick up programming errors and ensure we don\u0027t have corrupt data in important fields.",
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8334a22_568f629f",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T01:09:16Z",
+      "side": 1,
+      "message": "nit: Can we lift this up to the caller (and maybe just panic if it not set?). This disentangles request processing logic from the storage logic.",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 42
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfdbe569_12fd5f88",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T01:09:16Z",
+      "side": 1,
+      "message": "nit: Can we lift this up to the caller (and maybe just panic if it not set?). This disentangles business logic from storage logic.",
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6960db7c_bba14a30",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T01:09:16Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 31
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3309c4d_7313b445",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T01:09:16Z",
+      "side": 1,
+      "message": "maybe return the spanner mutations and let the caller do this?\n\nI generally find it more readable to see the span.BufferWrite calls in the same place that the transaction is opened/closed, it makes the data flows nice and clear.",
+      "range": {
+        "startLine": 113,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 36
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5271f3ad_927daeb4",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T01:09:16Z",
+      "side": 1,
+      "message": "naming: maybe: prepare(Create|Insert)Mutation?",
+      "range": {
+        "startLine": 116,
+        "startChar": 12,
+        "endLine": 116,
+        "endChar": 27
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1953ef1b_ca3a0e83",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T01:09:16Z",
+      "side": 1,
+      "message": "Can we derive this deterministically from the RootInvocationId instead (i.e. by hash)?",
+      "range": {
+        "startLine": 126,
+        "startChar": 22,
+        "endLine": 126,
+        "endChar": 55
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a20850a4_3950c149",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T01:09:16Z",
+      "side": 1,
+      "message": "ditto here",
+      "range": {
+        "startLine": 161,
+        "startChar": 39,
+        "endLine": 161,
+        "endChar": 78
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61d0e296_a2821b9d",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T01:09:16Z",
+      "side": 1,
+      "message": "```\nvar shardKeyBytes [4]byte\n```\n\nthen using it as\n\nshardKeyBytes[:] should do the trick I think.",
+      "range": {
+        "startLine": 221,
+        "startChar": 1,
+        "endLine": 221,
+        "endChar": 33
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db85398_a387a459",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T01:09:16Z",
+      "side": 1,
+      "message": "I think using \"%x\" as a format specifier in the fmt.Sprintf(...) also works",
+      "range": {
+        "startLine": 223,
+        "startChar": 13,
+        "endLine": 223,
+        "endChar": 47
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
