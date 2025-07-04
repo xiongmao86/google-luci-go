@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8112a0a6_275871f8",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T06:33:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9ec6192_207d8813",
+      "revId": "26c293eaad761252c505bb3029dede5b9fd8df20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3421fc7_3853577f",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fde1a0e_e3a6210a",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T06:33:57Z",
+      "side": 1,
+      "message": "In create requests the resource to be created usually needs to be set, so I\u0027ve tried to follow that convention for this unusual case of a dual-creation. While we could try treat an unset work unit to be equal to \u0026pb.WorkUnit{}, this adds more variability to the set of requests we need to handle and test for.\n\nI added \"Required.\" in the proto to make it explicit this must be set.",
+      "parentUuid": "e3421fc7_3853577f",
+      "revId": "26c293eaad761252c505bb3029dede5b9fd8df20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "242c25bb_c0646f8b",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-07-02T00:34:07Z",
       "side": 1,
       "message": "parent, childWorkUnits and ChildInvocations are all marked output only in the work unit proto, as per https://google.aip.dev/203, we shouldn\u0027t validate against them here?",
+      "revId": "26c293eaad761252c505bb3029dede5b9fd8df20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de504ba_a5ed5002",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T06:33:57Z",
+      "side": 1,
+      "message": "Good spot. Done.",
+      "parentUuid": "242c25bb_c0646f8b",
       "revId": "26c293eaad761252c505bb3029dede5b9fd8df20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
