@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce01b85_17cdd381",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-04T06:38:34Z",
+      "side": 1,
+      "message": "Parent is also output only in work unit proto, should we remove it here as well?",
+      "revId": "806330566b89618c59d1f47e4a93ca24e17f461b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
