@@ -34,6 +34,23 @@
       "parentUuid": "abb95a1f_78cbd35c",
       "revId": "23716d7afad1e7441c0162f2f3b6fda5c3ab96d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "696f9b3f_1af5630b",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/associated_cls_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-04T00:31:02Z",
+      "side": 1,
+      "message": "This should only display if there is more than 1 CL",
+      "revId": "23716d7afad1e7441c0162f2f3b6fda5c3ab96d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
