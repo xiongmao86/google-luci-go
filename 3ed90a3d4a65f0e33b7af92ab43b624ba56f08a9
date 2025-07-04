@@ -20,6 +20,92 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4a7dbeb_e81278ce",
+        "filename": "common/data/aip160/aip160sql/datamodel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T03:44:02Z",
+      "side": 1,
+      "message": "clar: is there a conflict with the types in the aip160 package? any way we can deconflict this?\n\naip160/aip160sql feels a bit repetitive, perhaps aip160/sql if we must...",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2acff848_33c0b55c",
+        "filename": "common/data/aip160/aip160sql/filter_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T03:44:02Z",
+      "side": 1,
+      "message": "Maybe add a note here about the handling of boolean types, either that these could be supported in future for equality comparisons (but not has \u0027:\u0027) or that there is some semantic issue...",
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b748587_43ebbc6b",
+        "filename": "common/data/aip160/aip160sql/filter_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T03:44:02Z",
+      "side": 1,
+      "message": "maybe name valStrUnsafe as this is not a string that can safely go into the SQL expression and add comment describing it is unsafe to go into SQL (not that it is called \u0027unsafe\u0027 because it is using memory unsafe programming or something)",
+      "range": {
+        "startLine": 203,
+        "startChar": 3,
+        "endLine": 203,
+        "endChar": 9
+      },
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d121f28b_5460e229",
+        "filename": "common/data/aip160/aip160sql/filter_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T03:44:02Z",
+      "side": 1,
+      "message": "semantics pedantics: The type is called key value pairs which suggests this code also covers tags.\n\nReading https://google.aip.dev/160#traversal-operator, I see a couple points that seem related:\n\u003e a.b.c \u003d \"foo\" ... True if a.b has a string c field that is \"foo\"\n...\n\u003e If a user attempts to traverse to a field that is not defined on the message, the service should return an error with INVALID_ARGUMENT. A service may permit traversal to undefined keys on maps and structs, and should document how it behaves in this situation.\n...\n\u003e Important: The . operator must not be used to traverse through a repeated field or list, except for specific use with the : operator.\n\n...\n\nFrom https://google.aip.dev/160#has-operator:\n\u003e r.foo:42\tTrue if r contains an element e such that e.foo \u003d 42 \n\nMy take away is that we probably should treat tags as a repeated field and not as a message, and thus only support the has (:) operator.\n\nIf we go with this path, the has (:) operator would no longer perform partial matches on the value but be treated as \u0027\u003d\u0027 is in the code. E.g. tags.key:value searches for \"key:value\" exactly. With the exception that tags.key:* checks for presence of the key \"key\".\n\nI note that key-value pairs can have repeated keys and it is not very clear to the user whether the results of the \u0027\u003d\u0027 and \u0027\u003c\u003e\u0027 operators results will be combined via existential (OR) or forall (AND) quantifiers.\n\nObviously combining the \u0027\u003c\u003e\u0027 operator via an OR quantifier and the \u0027\u003d\u0027 with an AND quantifier is pretty useless if the key is repeated with more than one value (as it the former will always be true and the latter will always by false), although this is exactly what we do for the \u0027\u003c\u003e\u0027 case on line 196.\n\nWith all that said, if we want to persist with the implementation on the basis of supporting variants only and the logical data model being of a map or a message:\n\n1. document the logical data model we are expecting the key-value pairs to conform to in the doc or the column configuration... i.e. map/message with no duplicate keys, not tags.\n2. This check could pass if the key is not present at all. This is inconsistent with line 196 above, where we require the key to be present. I\u0027ll let you determine which to change.",
+      "range": {
+        "startLine": 217,
+        "startChar": 24,
+        "endLine": 217,
+        "endChar": 48
+      },
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "877c9f98_7bd556b9",
         "filename": "common/data/aip160/aip160sql/filter_generator.go",
         "patchSetId": 2
@@ -37,6 +123,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c1cb53b_2f0041f5",
+        "filename": "common/data/aip160/aip160sql/filter_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T03:44:02Z",
+      "side": 1,
+      "message": "methods should not start with \u0027get\u0027 except if the underlying concept relates to \"get\", e.g. \"HTTP GET\"). go/go-style/decisions#getters\n\nmaybe name \u0027argString(Dangerous|Unsafe)\u0027",
+      "range": {
+        "startLine": 262,
+        "startChar": 22,
+        "endLine": 262,
+        "endChar": 34
+      },
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f144f764_14c919d8",
         "filename": "common/data/aip160/aip160sql/filter_generator.go",
         "patchSetId": 2
@@ -48,6 +157,23 @@
       "writtenOn": "2025-07-03T05:38:40Z",
       "side": 1,
       "message": "Is this change needed? It seems columnType of stringArrayKeyValue is always ColumnTypeString?",
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02b3a674_17e2ea10",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-04T03:44:02Z",
+      "side": 1,
+      "message": "tiny  nit: Move under HasTestIds for consistency with query above?",
       "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
