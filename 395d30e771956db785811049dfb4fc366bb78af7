@@ -190,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "015352b8_9c0dfd55",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-04T01:55:09Z",
+      "side": 1,
+      "message": "Sounds good. \nI was thinking about making the rootInvocations.ID type, decide not to do it as I think it will have the exactly same methods as the invocations.ID type at least for now. But I guess create  rootinvocations.ID  help readability.",
+      "parentUuid": "ea10f63a_e6815ec2",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "808a3eb2_3e996146",
@@ -203,6 +227,30 @@
       "writtenOn": "2025-07-04T01:09:16Z",
       "side": 1,
       "message": "I note we are using protos in our data access layer.\n\nAs you probably realised, not all fields which we store in the table are matched with fields in the proto. This leads to needing some other ways of passing in/reading this data.\n\nI believe this doc roughly discusses the trade-off in this area:\ngo/apidosdonts#use-different-messages\n\nHaving a seperate message we use for storage to the one we expose to clients is sort of the standard solution here, although it does necessitate defining a translation method. I don\u0027t want to be a purist and force us to do this, but I think it is worth considering as I think it will clean up the code (and avoid needing side-messages for fields not mapped to the proto). (You can use Gemini to write the translation for you? :) )",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2763830f_82e9edf1",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-04T01:55:09Z",
+      "side": 1,
+      "message": "I think this is a really good idea. Thanks for bringing this up. I will make this change.",
+      "parentUuid": "808a3eb2_3e996146",
       "range": {
         "startLine": 69,
         "startChar": 5,
