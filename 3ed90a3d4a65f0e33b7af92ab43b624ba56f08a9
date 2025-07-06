@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bffe1f94_112fed5e",
+        "filename": "common/data/aip160/aip160sql/datamodel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-06T23:25:03Z",
+      "side": 1,
+      "message": "no conflict, just that it waas originally separate from the generic parsing code, and the expectation that there could be multiple backends eventually (e.g. one filtering a raw array of protos).  I went aith aip160sql instead of /sql because it seems misleading, e.g. I would not expect sql.NewTable to have anything to do with filtering.\n\nHappy to change it, what do you think works best?",
+      "parentUuid": "b4a7dbeb_e81278ce",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2acff848_33c0b55c",
         "filename": "common/data/aip160/aip160sql/filter_generator.go",
         "patchSetId": 2
@@ -60,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54e2c444_85143024",
+        "filename": "common/data/aip160/aip160sql/filter_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-06T23:25:03Z",
+      "side": 1,
+      "message": "Since the underlying format is a \"key:value\" string, I don\u0027t think boolean makes sense here?  Am I missing something?",
+      "parentUuid": "2acff848_33c0b55c",
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b748587_43ebbc6b",
         "filename": "common/data/aip160/aip160sql/filter_generator.go",
         "patchSetId": 2
@@ -71,6 +113,30 @@
       "writtenOn": "2025-07-04T03:44:02Z",
       "side": 1,
       "message": "maybe name valStrUnsafe as this is not a string that can safely go into the SQL expression and add comment describing it is unsafe to go into SQL (not that it is called \u0027unsafe\u0027 because it is using memory unsafe programming or something)",
+      "range": {
+        "startLine": 203,
+        "startChar": 3,
+        "endLine": 203,
+        "endChar": 9
+      },
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f1a4e1d_b9132792",
+        "filename": "common/data/aip160/aip160sql/filter_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-06T23:25:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b748587_43ebbc6b",
       "range": {
         "startLine": 203,
         "startChar": 3,
@@ -106,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b0b7347_6f004e16",
+        "filename": "common/data/aip160/aip160sql/filter_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-06T23:25:03Z",
+      "side": 1,
+      "message": "Lets stick with repeated keys being unsupported here.  I have added to the documentation.  Were there any other changes required?",
+      "parentUuid": "d121f28b_5460e229",
+      "range": {
+        "startLine": 217,
+        "startChar": 24,
+        "endLine": 217,
+        "endChar": 48
+      },
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "877c9f98_7bd556b9",
         "filename": "common/data/aip160/aip160sql/filter_generator.go",
         "patchSetId": 2
@@ -117,6 +207,24 @@
       "writtenOn": "2025-07-03T05:38:40Z",
       "side": 1,
       "message": "nits: maybe note that the return value is not injection-safe SQL",
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b9e870_e22c5ca8",
+        "filename": "common/data/aip160/aip160sql/filter_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-06T23:25:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "877c9f98_7bd556b9",
       "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "338ad28d_d4a634e1",
+        "filename": "common/data/aip160/aip160sql/filter_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-06T23:25:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c1cb53b_2f0041f5",
+      "range": {
+        "startLine": 262,
+        "startChar": 22,
+        "endLine": 262,
+        "endChar": 34
+      },
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f144f764_14c919d8",
@@ -157,6 +289,24 @@
       "writtenOn": "2025-07-03T05:38:40Z",
       "side": 1,
       "message": "Is this change needed? It seems columnType of stringArrayKeyValue is always ColumnTypeString?",
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4096e87c_b854c609",
+        "filename": "common/data/aip160/aip160sql/filter_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-06T23:25:03Z",
+      "side": 1,
+      "message": "I added a type check to the builder and removed this check from here.",
+      "parentUuid": "f144f764_14c919d8",
       "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -178,6 +328,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "836ce99c_9aa4cdf0",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-06T23:25:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02b3a674_17e2ea10",
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8eeb9d18_21d0b7e2",
@@ -191,6 +359,24 @@
       "writtenOn": "2025-07-03T05:38:40Z",
       "side": 1,
       "message": "nits: different indentation?",
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "059c84be_7fe2800b",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-06T23:25:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eeb9d18_21d0b7e2",
       "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
