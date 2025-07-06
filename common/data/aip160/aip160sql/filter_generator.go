@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package aip
+package aip160sql
 
 import (
 	"fmt"
@@ -22,8 +22,6 @@ import (
 	"go.chromium.org/luci/common/data/aip132"
 	"go.chromium.org/luci/common/data/aip160"
 	"go.chromium.org/luci/common/errors"
-
-	spanutil "go.chromium.org/luci/analysis/internal/span"
 )
 
 // whereClause constructs Standard SQL WHERE clause parts from
@@ -172,40 +170,68 @@ func (w *whereClause) restrictionQuery(restriction *aip160.Restriction) (string,
 		return "", err
 	}
 	if len(restriction.Comparable.Member.Fields) > 0 {
-		if !column.keyValue {
+		if !column.keyValue && !column.stringArrayKeyValue {
 			return "", fmt.Errorf("fields are only supported for key value columns.  Try removing the '.' from after your column named %q", column.fieldPath.String())
 		}
 		if len(restriction.Comparable.Member.Fields) > 1 {
 			return "", fmt.Errorf("expected only a single '.' in keyvalue column named %q", column.fieldPath.String())
 		}
-		key := w.bind(restriction.Comparable.Member.Fields[0])
-		if restriction.Comparator == ":" {
-			value, err := w.likeArgValue(restriction.Arg, column)
+
+		if column.keyValue {
+			key := w.bind(restriction.Comparable.Member.Fields[0])
+			if restriction.Comparator == ":" {
+				value, err := w.likeArgValue(restriction.Arg, column)
+				if err != nil {
+					return "", errors.Fmt("argument for field %s: %w", column.fieldPath.String(), err)
+				}
+				return fmt.Sprintf("(EXISTS (SELECT key, value FROM UNNEST(%s) WHERE key = %s AND value LIKE %s))", column.databaseName, key, value), nil
+			}
+			value, err := w.argValue(restriction.Arg, column)
 			if err != nil {
 				return "", errors.Fmt("argument for field %s: %w", column.fieldPath.String(), err)
 			}
-			return fmt.Sprintf("(EXISTS (SELECT key, value FROM UNNEST(%s) WHERE key = %s AND value LIKE %s))", column.databaseName, key, value), nil
+			if restriction.Comparator == "=" {
+				return fmt.Sprintf("(EXISTS (SELECT key, value FROM UNNEST(%s) WHERE key = %s AND value = %s))", column.databaseName, key, value), nil
+			} else if restriction.Comparator == "!=" {
+				return fmt.Sprintf("(EXISTS (SELECT key, value FROM UNNEST(%s) WHERE key = %s AND value <> %s))", column.databaseName, key, value), nil
+			}
+			return "", fmt.Errorf("comparator operator not implemented for fields yet")
 		}
-		value, err := w.argValue(restriction.Arg, column)
-		if err != nil {
-			return "", errors.Fmt("argument for field %s: %w", column.fieldPath.String(), err)
+
+		if column.stringArrayKeyValue {
+			key := restriction.Comparable.Member.Fields[0]
+			// valStrUnsafe is user provided input and can only be used in bind parameters, never in the raw SQL string.
+			valStrUnsafe, err := w.argStringUnsafe(restriction.Arg, column)
+			if err != nil {
+				return "", err
+			}
+
+			if restriction.Comparator == ":" {
+				boundVal := w.bind(key + ":" + "%" + quoteLike(valStrUnsafe) + "%")
+				return fmt.Sprintf("(EXISTS (SELECT 1 FROM UNNEST(%s) as v WHERE v LIKE %s))", column.databaseName, boundVal), nil
+			}
+
+			boundVal := w.bind(key + ":" + valStrUnsafe)
+			if restriction.Comparator == "=" {
+				return fmt.Sprintf("(%s IN UNNEST(%s))", boundVal, column.databaseName), nil
+			} else if restriction.Comparator == "!=" {
+				return fmt.Sprintf("(NOT (%s IN UNNEST(%s)))", boundVal, column.databaseName), nil
+			}
+			return "", fmt.Errorf("comparator operator %q not implemented for string array key value columns", restriction.Comparator)
 		}
-		if restriction.Comparator == "=" {
-			return fmt.Sprintf("(EXISTS (SELECT key, value FROM UNNEST(%s) WHERE key = %s AND value = %s))", column.databaseName, key, value), nil
-		} else if restriction.Comparator == "!=" {
-			return fmt.Sprintf("(EXISTS (SELECT key, value FROM UNNEST(%s) WHERE key = %s AND value <> %s))", column.databaseName, key, value), nil
-		}
-		return "", fmt.Errorf("comparator operator not implemented for fields yet")
-	} else if column.keyValue {
+		// Should be unreachable.
+		panic("unreachable")
+	} else if column.keyValue || column.stringArrayKeyValue {
 		// TODO: AIP-160 specifies the has operator on maps will check for the presence of a key.
 		return "", fmt.Errorf("key value columns must specify the key to search on.  Instead of '%s%s' try '%s.key%s'", column.fieldPath.String(), restriction.Comparator, column.fieldPath.String(), restriction.Comparator)
 	}
 	if column.array {
-		value, err := w.argValue(restriction.Arg, column)
-		if err != nil {
-			return "", errors.Fmt("argument for field %s: %w", column.fieldPath.String(), err)
-		}
 		if restriction.Comparator == ":" {
+			// For array contains, we want to do a substring match on the elements.
+			value, err := w.likeArgValue(restriction.Arg, column)
+			if err != nil {
+				return "", errors.Fmt("argument for field %s: %w", column.fieldPath.String(), err)
+			}
 			return fmt.Sprintf("(EXISTS (SELECT value FROM UNNEST(%s) as value WHERE value LIKE %s))", column.databaseName, value), nil
 		}
 		return "", fmt.Errorf("comparator operator not implemented for arrays yet")
@@ -231,6 +257,29 @@ func (w *whereClause) restrictionQuery(restriction *aip160.Restriction) (string,
 	} else {
 		return "", fmt.Errorf("comparator operator not implemented yet")
 	}
+}
+
+// argStringUnsafe returns the string value of an argument.
+// The return valus is user provided content and can only be used in bind parameters,
+// never directly in raw SQL strings.
+func (w *whereClause) argStringUnsafe(arg *aip160.Arg, column *Column) (string, error) {
+	if arg.Composite != nil {
+		return "", fmt.Errorf("composite expressions in arguments not implemented yet")
+	}
+	if arg.Comparable == nil {
+		return "", fmt.Errorf("missing comparable in argument")
+	}
+	if arg.Comparable.Member == nil {
+		return "", fmt.Errorf("invalid comparable")
+	}
+	if len(arg.Comparable.Member.Fields) > 0 {
+		return "", fmt.Errorf("fields not implemented yet")
+	}
+	value := arg.Comparable.Member.Value
+	if column.argSubstitute != nil {
+		value = column.argSubstitute(value)
+	}
+	return value, nil
 }
 
 // argValue returns a SQL expression representing the value of the specified
@@ -307,7 +356,7 @@ func (w *whereClause) likeComparableValue(comparable *aip160.Comparable) (string
 		return "", fmt.Errorf("fields are not allowed on the RHS of has (:) operator")
 	}
 	// Bind unsanitised user input to a parameter to protect against SQL injection.
-	return w.bind("%" + spanutil.QuoteLike(comparable.Member.Value) + "%"), nil
+	return w.bind("%" + quoteLike(comparable.Member.Value) + "%"), nil
 }
 
 // bind binds a new query parameter with the given value, and returns
@@ -318,4 +367,14 @@ func (w *whereClause) bind(value string) string {
 	w.nextValueName += 1
 	w.parameters = append(w.parameters, QueryParameter{Name: name, Value: value})
 	return "@" + name
+}
+
+// quoteLike turns a literal string into an escaped like expression.
+// This means strings like test_name will only match as expected, rather than
+// also matching test3name.
+func quoteLike(value string) string {
+	value = strings.ReplaceAll(value, "\\", "\\\\")
+	value = strings.ReplaceAll(value, "%", "\\%")
+	value = strings.ReplaceAll(value, "_", "\\_")
+	return value
 }
