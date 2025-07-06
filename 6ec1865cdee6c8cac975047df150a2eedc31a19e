@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8667686_551d6735",
+        "filename": "common/data/aip160/aip160sql/datamodel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-06T23:54:52Z",
+      "side": 1,
+      "message": "Also add the note about undefined filtering behaviour in case of repeated keys here.",
+      "revId": "6ec1865cdee6c8cac975047df150a2eedc31a19e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "689d34c4_ee8a2c69",
+        "filename": "common/data/aip160/aip160sql/datamodel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-06T23:54:52Z",
+      "side": 1,
+      "message": "Maybe add: // If you use this option, columnType represents the type of the values associated with each key and must be ColumnType_STRING.",
+      "revId": "6ec1865cdee6c8cac975047df150a2eedc31a19e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c787590e_f726447d",
+        "filename": "common/data/aip160/aip160sql/datamodel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-06T23:54:52Z",
+      "side": 1,
+      "message": "Maybe add: // If you use this option, columnType represents the type of the values associated with each key and must be ColumnType_STRING.",
+      "revId": "6ec1865cdee6c8cac975047df150a2eedc31a19e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
