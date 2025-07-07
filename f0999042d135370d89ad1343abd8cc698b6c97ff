@@ -1,0 +1,343 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f46814f8_d920736a",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T07:38:41Z",
+      "side": 1,
+      "message": "aside: I feel a bit nervous it is easy to confuse these two sharding schemes, any ideas how we can make this clearer?",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "f0999042d135370d89ad1343abd8cc698b6c97ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "019886a8_0c9e3cae",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T07:38:41Z",
+      "side": 1,
+      "message": "it would be good to have some tests for this method to pin it down to particular results, as any changes that mapped a work unit to a different shard would be a breaking change.",
+      "range": {
+        "startLine": 214,
+        "startChar": 5,
+        "endLine": 214,
+        "endChar": 37
+      },
+      "revId": "f0999042d135370d89ad1343abd8cc698b6c97ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e3a2eb0_1be7534e",
+        "filename": "resultdb/internal/testutil/insert/insert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T07:38:41Z",
+      "side": 1,
+      "message": "I think this be just: `RootInvocationShard` as it is including one of the many shards. Or it should create all of them.",
+      "range": {
+        "startLine": 490,
+        "startChar": 5,
+        "endLine": 490,
+        "endChar": 25
+      },
+      "revId": "f0999042d135370d89ad1343abd8cc698b6c97ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad630b95_6549d4cd",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T07:38:41Z",
+      "side": 1,
+      "message": "I think `rootInvocationShardID` would be clearer to disambiguate from the various other shard IDs we have around the place...",
+      "range": {
+        "startLine": 39,
+        "startChar": 27,
+        "endLine": 39,
+        "endChar": 34
+      },
+      "revId": "f0999042d135370d89ad1343abd8cc698b6c97ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09cb0456_dcab2734",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T07:38:41Z",
+      "side": 1,
+      "message": "naming: parseRootInvocationShardID ?",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 26
+      },
+      "revId": "f0999042d135370d89ad1343abd8cc698b6c97ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b0baa7e_0fe08c5f",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T07:38:41Z",
+      "side": 1,
+      "message": "can this return a rootinvocation.ID (ideally we should use that type consistently wherever we return a root invocation ID?)",
+      "range": {
+        "startLine": 39,
+        "startChar": 44,
+        "endLine": 39,
+        "endChar": 50
+      },
+      "revId": "f0999042d135370d89ad1343abd8cc698b6c97ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c9a564c_f3e2311a",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T07:38:41Z",
+      "side": 1,
+      "message": "naming: rootInvocationShardID (to disambiguate from the ShardID field which is a different value?)",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 8
+      },
+      "revId": "f0999042d135370d89ad1343abd8cc698b6c97ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5629513e_ae34d702",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T07:38:41Z",
+      "side": 1,
+      "message": "Maybe a brief comment here explaining would be nice...\n\nE.g. \"// Determine which root invocation shard this work unit is stored in.",
+      "revId": "f0999042d135370d89ad1343abd8cc698b6c97ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3a7fffb_6ac23695",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T07:38:41Z",
+      "side": 1,
+      "message": "optional: can we drop the \"failed to\" from this error (and other errors defined in this CL). We can use a form like \"fetching %s\".\n\nIt\u0027s a personal preference, but I find intermediate level errors including this text usually just adds visual noise. Compare \"Read failed: failed to X: failed to Y: failed to Z: actual interesting error\" with \"Read failed: X: Y: Z: actual interesting error\".",
+      "range": {
+        "startLine": 67,
+        "startChar": 21,
+        "endLine": 67,
+        "endChar": 36
+      },
+      "revId": "f0999042d135370d89ad1343abd8cc698b6c97ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b2070b7_e1c5ee39",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T07:38:41Z",
+      "side": 1,
+      "message": "ditto here",
+      "range": {
+        "startLine": 168,
+        "startChar": 23,
+        "endLine": 168,
+        "endChar": 31
+      },
+      "revId": "f0999042d135370d89ad1343abd8cc698b6c97ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f9b7aeb_a83c1195",
+        "filename": "resultdb/internal/workunits/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T07:38:41Z",
+      "side": 1,
+      "message": "maybe: would it be neater to wrap this composite key into a single value:\n\n```\n// Represents a fully-qualified work unit ID.\ntype ID struct {\n   RootInvocationID rootinvocation.ID\n   WorkUnitID string\n}\n\nfunc (id ID) Key() spanner.Key {\n   // Contents of RootInvocationShardIDForWorkUnit goes in here?\n   ....\n}\n\n// Return the resource name of a work unit.\nfunc (id ID) Name() string {\n\n}\n\n// IDFromRowID converts a Spanner-level row ID to an ID.\nfunc IDFromRowID(rootInvocationShardID string, workUnitID string) ID {\n\n}\n\n... etc.\n```\n\nWhich we can use in any Read(...) method and here?",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 26
+      },
+      "revId": "f0999042d135370d89ad1343abd8cc698b6c97ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "666abbf3_853a8f55",
+        "filename": "resultdb/internal/workunits/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T07:38:41Z",
+      "side": 1,
+      "message": "style guide nit: this should be \u0027ID\u0027 not \u0027Id\u0027 \ngo/go-style/decisions#initialisms\n\nditto cases below\n\n(if we did this in rootinvocations package, can we also fix up?)",
+      "range": {
+        "startLine": 84,
+        "startChar": 15,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "f0999042d135370d89ad1343abd8cc698b6c97ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d25ec39_a37b7d18",
+        "filename": "resultdb/internal/workunits/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T07:38:41Z",
+      "side": 1,
+      "message": "can we make the derivation use %q:%q? if we ever let these invocation IDs use colons it\u0027s nice if the input to the hashing is unique.",
+      "range": {
+        "startLine": 108,
+        "startChar": 57,
+        "endLine": 108,
+        "endChar": 62
+      },
+      "revId": "f0999042d135370d89ad1343abd8cc698b6c97ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fefff499_b35f0986",
+        "filename": "resultdb/internal/workunits/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T07:38:41Z",
+      "side": 1,
+      "message": "ditto, %q:%q",
+      "range": {
+        "startLine": 139,
+        "startChar": 69,
+        "endLine": 139,
+        "endChar": 74
+      },
+      "revId": "f0999042d135370d89ad1343abd8cc698b6c97ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a13ab2_77a31622",
+        "filename": "resultdb/internal/workunits/span_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T07:38:41Z",
+      "side": 1,
+      "message": "optional: What changing this helper method to create a whole root invocation (inclusive of all shards)?\n\nI think it would lead to generally more robust tests if we made it easy to create the whole root invocation structure rather than forcing tests to make small pieces of the structure (which would generally not exist in isolation?).",
+      "range": {
+        "startLine": 99,
+        "startChar": 10,
+        "endLine": 99,
+        "endChar": 30
+      },
+      "revId": "f0999042d135370d89ad1343abd8cc698b6c97ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
