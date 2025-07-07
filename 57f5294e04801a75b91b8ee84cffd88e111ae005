@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b175383f_a44fdbd8",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-07-07T23:43:02Z",
+      "side": 1,
+      "message": "Any reason why we provide option WorkUnitView for work unit, but not for root invocation?",
+      "revId": "57f5294e04801a75b91b8ee84cffd88e111ae005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d36c2335_90639a4c",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-07-07T23:43:02Z",
+      "side": 1,
+      "message": "Should we default to basic?",
+      "revId": "57f5294e04801a75b91b8ee84cffd88e111ae005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55920ad7_810ee4e7",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-07-07T23:43:02Z",
+      "side": 1,
+      "message": "Nits: Default",
+      "range": {
+        "startLine": 266,
+        "startChar": 45,
+        "endLine": 266,
+        "endChar": 52
+      },
+      "revId": "57f5294e04801a75b91b8ee84cffd88e111ae005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "473d7ebb_36dbc6ba",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-07-07T23:43:02Z",
+      "side": 1,
+      "message": "Typo: UNSPECIFIED",
+      "range": {
+        "startLine": 267,
+        "startChar": 2,
+        "endLine": 267,
+        "endChar": 27
+      },
+      "revId": "57f5294e04801a75b91b8ee84cffd88e111ae005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14bef8cb_0961d843",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-07-07T23:43:02Z",
+      "side": 1,
+      "message": "Tiny nits: Exclude (without \"s\")",
+      "range": {
+        "startLine": 269,
+        "startChar": 52,
+        "endLine": 269,
+        "endChar": 60
+      },
+      "revId": "57f5294e04801a75b91b8ee84cffd88e111ae005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d2aee4e_79b35261",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-07-07T23:43:02Z",
+      "side": 1,
+      "message": "What if a work unit is not found?",
+      "revId": "57f5294e04801a75b91b8ee84cffd88e111ae005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
