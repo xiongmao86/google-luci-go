@@ -66,6 +66,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2d165aa_a0f83771",
+        "filename": "resultdb/internal/rootinvocations/id.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T00:16:37Z",
+      "side": 1,
+      "message": "it would be good to have a few test cases for this function",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 20
+      },
+      "revId": "492efc99f14086de2343bee681dd2bd450dd2443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fdbae897_79b9156f",
         "filename": "resultdb/internal/rootinvocations/id.go",
         "patchSetId": 10
