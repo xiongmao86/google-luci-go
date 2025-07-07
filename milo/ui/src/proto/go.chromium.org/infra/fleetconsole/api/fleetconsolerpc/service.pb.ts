@@ -89,6 +89,7 @@ export function deviceStateToJSON(object: DeviceState): string {
 
 export enum Platform {
   ANDROID = 0,
+  CHROMEOS = 1,
 }
 
 export function platformFromJSON(object: any): Platform {
@@ -96,6 +97,9 @@ export function platformFromJSON(object: any): Platform {
     case 0:
     case "ANDROID":
       return Platform.ANDROID;
+    case 1:
+    case "CHROMEOS":
+      return Platform.CHROMEOS;
     default:
       throw new globalThis.Error("Unrecognized enum value " + object + " for enum Platform");
   }
@@ -105,6 +109,8 @@ export function platformToJSON(object: Platform): string {
   switch (object) {
     case Platform.ANDROID:
       return "ANDROID";
+    case Platform.CHROMEOS:
+      return "CHROMEOS";
     default:
       throw new globalThis.Error("Unrecognized enum value " + object + " for enum Platform");
   }
@@ -415,6 +421,7 @@ export interface ResourceRequest {
   readonly executionStatus?: string | undefined;
   readonly resourceGroups: readonly string[];
   readonly resourceRequestBugId?: string | undefined;
+  readonly resourceRequestStatus?: ResourceRequest_Status | undefined;
 }
 
 export enum ResourceRequest_Status {
@@ -585,6 +592,10 @@ export interface CountRepairMetricsResponse {
   readonly offlineHosts: number;
   readonly totalDevices: number;
   readonly offlineDevices: number;
+}
+
+export interface GetRepairMetricsDimensionsRequest {
+  readonly platform: Platform;
 }
 
 export interface GetRepairMetricsDimensionsResponse {
@@ -3125,6 +3136,7 @@ function createBaseResourceRequest(): ResourceRequest {
     executionStatus: undefined,
     resourceGroups: [],
     resourceRequestBugId: undefined,
+    resourceRequestStatus: undefined,
   };
 }
 
@@ -3237,6 +3249,9 @@ export const ResourceRequest: MessageFns<ResourceRequest> = {
     }
     if (message.resourceRequestBugId !== undefined) {
       writer.uint32(322).string(message.resourceRequestBugId);
+    }
+    if (message.resourceRequestStatus !== undefined) {
+      writer.uint32(328).int32(message.resourceRequestStatus);
     }
     return writer;
   },
@@ -3536,6 +3551,14 @@ export const ResourceRequest: MessageFns<ResourceRequest> = {
           message.resourceRequestBugId = reader.string();
           continue;
         }
+        case 41: {
+          if (tag !== 328) {
+            break;
+          }
+
+          message.resourceRequestStatus = reader.int32() as any;
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -3618,6 +3641,9 @@ export const ResourceRequest: MessageFns<ResourceRequest> = {
         : [],
       resourceRequestBugId: isSet(object.resourceRequestBugId)
         ? globalThis.String(object.resourceRequestBugId)
+        : undefined,
+      resourceRequestStatus: isSet(object.resourceRequestStatus)
+        ? resourceRequest_StatusFromJSON(object.resourceRequestStatus)
         : undefined,
     };
   },
@@ -3732,6 +3758,9 @@ export const ResourceRequest: MessageFns<ResourceRequest> = {
     if (message.resourceRequestBugId !== undefined) {
       obj.resourceRequestBugId = message.resourceRequestBugId;
     }
+    if (message.resourceRequestStatus !== undefined) {
+      obj.resourceRequestStatus = resourceRequest_StatusToJSON(message.resourceRequestStatus);
+    }
     return obj;
   },
 
@@ -3820,6 +3849,7 @@ export const ResourceRequest: MessageFns<ResourceRequest> = {
     message.executionStatus = object.executionStatus ?? undefined;
     message.resourceGroups = object.resourceGroups?.map((e) => e) || [];
     message.resourceRequestBugId = object.resourceRequestBugId ?? undefined;
+    message.resourceRequestStatus = object.resourceRequestStatus ?? undefined;
     return message;
   },
 };
@@ -5088,6 +5118,64 @@ export const CountRepairMetricsResponse: MessageFns<CountRepairMetricsResponse> 
   },
 };
 
+function createBaseGetRepairMetricsDimensionsRequest(): GetRepairMetricsDimensionsRequest {
+  return { platform: 0 };
+}
+
+export const GetRepairMetricsDimensionsRequest: MessageFns<GetRepairMetricsDimensionsRequest> = {
+  encode(message: GetRepairMetricsDimensionsRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.platform !== 0) {
+      writer.uint32(8).int32(message.platform);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GetRepairMetricsDimensionsRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGetRepairMetricsDimensionsRequest() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.platform = reader.int32() as any;
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): GetRepairMetricsDimensionsRequest {
+    return { platform: isSet(object.platform) ? platformFromJSON(object.platform) : 0 };
+  },
+
+  toJSON(message: GetRepairMetricsDimensionsRequest): unknown {
+    const obj: any = {};
+    if (message.platform !== 0) {
+      obj.platform = platformToJSON(message.platform);
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<GetRepairMetricsDimensionsRequest>): GetRepairMetricsDimensionsRequest {
+    return GetRepairMetricsDimensionsRequest.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<GetRepairMetricsDimensionsRequest>): GetRepairMetricsDimensionsRequest {
+    const message = createBaseGetRepairMetricsDimensionsRequest() as any;
+    message.platform = object.platform ?? 0;
+    return message;
+  },
+};
+
 function createBaseGetRepairMetricsDimensionsResponse(): GetRepairMetricsDimensionsResponse {
   return { dimensions: {} };
 }
@@ -5363,7 +5451,7 @@ export interface FleetConsole {
   UpdateAndroidDevices(request: UpdateAndroidDevicesRequest): Promise<UpdateAndroidDevicesResponse>;
   ListRepairMetrics(request: ListRepairMetricsRequest): Promise<ListRepairMetricsResponse>;
   CountRepairMetrics(request: CountRepairMetricsRequest): Promise<CountRepairMetricsResponse>;
-  GetRepairMetricsDimensions(request: Empty): Promise<GetRepairMetricsDimensionsResponse>;
+  GetRepairMetricsDimensions(request: GetRepairMetricsDimensionsRequest): Promise<GetRepairMetricsDimensionsResponse>;
 }
 
 export const FleetConsoleServiceName = "fleetconsole.FleetConsole";
@@ -5504,8 +5592,8 @@ export class FleetConsoleClientImpl implements FleetConsole {
     return promise.then((data) => CountRepairMetricsResponse.fromJSON(data));
   }
 
-  GetRepairMetricsDimensions(request: Empty): Promise<GetRepairMetricsDimensionsResponse> {
-    const data = Empty.toJSON(request);
+  GetRepairMetricsDimensions(request: GetRepairMetricsDimensionsRequest): Promise<GetRepairMetricsDimensionsResponse> {
+    const data = GetRepairMetricsDimensionsRequest.toJSON(request);
     const promise = this.rpc.request(this.service, "GetRepairMetricsDimensions", data);
     return promise.then((data) => GetRepairMetricsDimensionsResponse.fromJSON(data));
   }
