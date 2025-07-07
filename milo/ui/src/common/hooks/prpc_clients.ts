@@ -49,6 +49,7 @@ export function useTreesClient() {
 export function useResultDbClient() {
   return usePrpcServiceClient({
     host: SETTINGS.resultdb.host,
+    insecure: true,
     ClientImpl: ResultDBClientImpl,
   });
 }
