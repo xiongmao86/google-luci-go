@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec65d134_e634a33e",
+        "filename": "resultdb/internal/invocations/misc.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T00:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b535eb14_d0870757",
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3203204_28962c28",
@@ -64,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ea857e_17ec80cb",
+        "filename": "resultdb/internal/rootinvocations/read.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T00:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c2803c1_32ef8df7",
+      "range": {
+        "startLine": 58,
+        "startChar": 52,
+        "endLine": 58,
+        "endChar": 57
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "924f30e2_72cabcd4",
@@ -81,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc5d57c_af30cb7a",
+        "filename": "resultdb/internal/rootinvocations/read.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T00:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "924f30e2_72cabcd4",
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0387d95_498652cc",
@@ -94,6 +154,30 @@
       "writtenOn": "2025-07-04T01:09:16Z",
       "side": 1,
       "message": "Spanner offers `span.Read(ctx, \"RootInvocations\", keySet, cols)` which is designed for this use case as we are simply performing point row lookups, it might be more efficient than SQL.",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 41
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf41103_7c6cc3dd",
+        "filename": "resultdb/internal/rootinvocations/read.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T00:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0387d95_498652cc",
       "range": {
         "startLine": 80,
         "startChar": 6,
@@ -127,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a6d2cea_f4702289",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T00:14:05Z",
+      "side": 1,
+      "message": "Closing",
+      "parentUuid": "e8bfca67_28279e33",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 9
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5780f036_1fd6ef12",
@@ -150,6 +258,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c9f8f7_c3fe44a1",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T00:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5780f036_1fd6ef12",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc999b0e_3ebc81fe",
@@ -163,6 +295,24 @@
       "writtenOn": "2025-07-04T01:09:16Z",
       "side": 1,
       "message": "There are quite a few parameters here, some suggestions to reduce:\n- rather than passing in the context here, can we pass in the uninterestingTestVerdictsExpiration time only (maybe in that WriteOptions message)?\n(see below, we will not need the RNG generation which is the other reason the context is currently needed)\n- requestID can be shuffled over to WriteOptions or we might define a seperate type that better maps to our storage format and then we can delete WriteOptions entirely and have everything in inv.",
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e45bee_902dd948",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T00:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc999b0e_3ebc81fe",
       "revId": "395d30e771956db785811049dfb4fc366bb78af7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -278,6 +428,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d783c9ed_373b89d9",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T00:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "990d7ba3_38b76b24",
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8334a22_568f629f",
@@ -301,6 +469,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd00a4d0_831823e0",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T00:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8334a22_568f629f",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 42
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfdbe569_12fd5f88",
@@ -314,6 +506,24 @@
       "writtenOn": "2025-07-04T01:09:16Z",
       "side": 1,
       "message": "nit: Can we lift this up to the caller (and maybe just panic if it not set?). This disentangles business logic from storage logic.",
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "183646dc_90e44fd5",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T00:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfdbe569_12fd5f88",
       "revId": "395d30e771956db785811049dfb4fc366bb78af7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -354,6 +564,30 @@
       "writtenOn": "2025-07-04T01:09:16Z",
       "side": 1,
       "message": "maybe return the spanner mutations and let the caller do this?\n\nI generally find it more readable to see the span.BufferWrite calls in the same place that the transaction is opened/closed, it makes the data flows nice and clear.",
+      "range": {
+        "startLine": 113,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 36
+      },
+      "revId": "395d30e771956db785811049dfb4fc366bb78af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd368d8_797b4657",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T00:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3309c4d_7313b445",
       "range": {
         "startLine": 113,
         "startChar": 1,

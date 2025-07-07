@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c0a3a8d_fcec7d20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T00:14:05Z",
+      "side": 1,
+      "message": "Looks beautiful :) Thank you! Only a few small comments.",
+      "revId": "492efc99f14086de2343bee681dd2bd450dd2443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da0c976c_244ecf11",
+        "filename": "resultdb/internal/rootinvocations/id.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T00:14:05Z",
+      "side": 1,
+      "message": "maybe: \"represents a Root Invocation identifier. It implements spanutil.Value and spanutil.Ptr.\"",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 54
+      },
+      "revId": "492efc99f14086de2343bee681dd2bd450dd2443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a18240c3_7fbd9850",
+        "filename": "resultdb/internal/rootinvocations/id.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T00:14:05Z",
+      "side": 1,
+      "message": "spanutil, not span, see:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/internal/spanutil/buffer.go?q\u003dFromSpanner\u0026type\u003dcs\n(here and below)",
+      "range": {
+        "startLine": 31,
+        "startChar": 24,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "492efc99f14086de2343bee681dd2bd450dd2443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdbae897_79b9156f",
+        "filename": "resultdb/internal/rootinvocations/id.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T00:14:05Z",
+      "side": 1,
+      "message": "root invocation (please do control+F and replace all, there are 4 or 5 other occurances in this file that need fixing)",
+      "range": {
+        "startLine": 61,
+        "startChar": 19,
+        "endLine": 61,
+        "endChar": 29
+      },
+      "revId": "492efc99f14086de2343bee681dd2bd450dd2443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4f6994b_3f71d560",
+        "filename": "resultdb/internal/rootinvocations/read.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-07T00:14:05Z",
+      "side": 1,
+      "message": "abstraction/design: This method breaks the abstraction provided by this package a bit (this package is a data access layer and abstracts away database accesses), as one provides the database column names and reads database values instead of those on RootInvocationRow.\n\nSome ideas/options:\n1. Leave it in, the above is mostly a pedantic point\n2. Make it private and write a lightweight public wrapper method (e.g. ReadRealm, ReadXYZFields) whenever we have a set of fields we need that calls into this method.",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 75
+      },
+      "revId": "492efc99f14086de2343bee681dd2bd450dd2443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
