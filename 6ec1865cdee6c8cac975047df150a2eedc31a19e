@@ -35,6 +35,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88d2dd6_e6a78cea",
+        "filename": "common/data/aip160/aip160sql/datamodel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-07T02:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8667686_551d6735",
+      "revId": "6ec1865cdee6c8cac975047df150a2eedc31a19e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0145319_36df04ff",
+        "filename": "common/data/aip160/aip160sql/datamodel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-07T02:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "689d34c4_ee8a2c69",
+      "revId": "6ec1865cdee6c8cac975047df150a2eedc31a19e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c787590e_f726447d",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-07-06T23:54:52Z",
       "side": 1,
       "message": "Maybe add: // If you use this option, columnType represents the type of the values associated with each key and must be ColumnType_STRING.",
+      "revId": "6ec1865cdee6c8cac975047df150a2eedc31a19e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60177385_b4e0061a",
+        "filename": "common/data/aip160/aip160sql/datamodel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-07T02:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c787590e_f726447d",
       "revId": "6ec1865cdee6c8cac975047df150a2eedc31a19e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7794e175_281a689f",
+        "filename": "common/data/aip160/aip160sql/datamodel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-07T02:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "817ae054_5a3734bc",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2acff848_33c0b55c",
@@ -138,6 +162,24 @@
       "side": 1,
       "message": "I was tripped up by the column.keyValue case seemingly allowing boolean comparator values (it is handled in w.argValue). However, the SQL generated on line 194 or 196 would blow up if the SQL value (return on line 189) is \"TRUE\" or \"FALSE\".",
       "parentUuid": "54e2c444_85143024",
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "084f71f8_6f7ea021",
+        "filename": "common/data/aip160/aip160sql/filter_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-07T02:15:02Z",
+      "side": 1,
+      "message": "I think it is easiest to just add a restriction that KeyValue columns must be string as well, as this is our only existing use case.  If we have another use case in the future we can test it at that time.",
+      "parentUuid": "df5f3880_a6401504",
       "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -250,6 +292,30 @@
       "side": 1,
       "message": "Yes, point 2 about the handling of \"key not present\" (vs \"key present with different value\"). It is inconsistent with the semantics we implemented on line 196. We should pick how we want to deal with such cases, and either update this line or line 196.\n\nI.E. should variant.key \u003c\u003e \"blah\" be true or false if \".key\" is not specified in the variant?",
       "parentUuid": "1b0b7347_6f004e16",
+      "range": {
+        "startLine": 217,
+        "startChar": 24,
+        "endLine": 217,
+        "endChar": 48
+      },
+      "revId": "3ed90a3d4a65f0e33b7af92ab43b624ba56f08a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ea8db6_2cc04e6c",
+        "filename": "common/data/aip160/aip160sql/filter_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-07T02:15:02Z",
+      "side": 1,
+      "message": "I feel like for the user in the query variant.gpu !\u003d \"nvidia\" should only show results with other gpus defined, not just all test results that didn\u0027t define a gpu.  This also appears to be what the AIP is saying (although it is very confusingly stated).\n\nI have updated the code accordingly.",
+      "parentUuid": "d9752702_26d1bac9",
       "range": {
         "startLine": 217,
         "startChar": 24,
