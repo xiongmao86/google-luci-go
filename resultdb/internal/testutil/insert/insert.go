@@ -35,6 +35,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 
 	"go.chromium.org/luci/resultdb/internal/invocations"
+	"go.chromium.org/luci/resultdb/internal/rootinvocations"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/internal/testmetadata"
 	"go.chromium.org/luci/resultdb/pbutil"
@@ -484,4 +485,13 @@ func Checkpoint(ctx context.Context, project, resourceID, processID, uniquifier 
 		"CreationTime": spanner.CommitTimestamp,
 	}
 	return spanutil.InsertMap("Checkpoints", values)
+}
+
+func RootInvocationShards(rootInvocationShardId string) *spanner.Mutation {
+	return spanutil.InsertMap("RootInvocationShards", map[string]any{
+		"RootInvocationShardId": rootInvocationShardId,
+		"ShardIndex":            0,
+		"RootInvocationId":      rootinvocations.ID("root-inv-id"),
+		"CreateTime":            spanner.CommitTimestamp,
+	})
 }

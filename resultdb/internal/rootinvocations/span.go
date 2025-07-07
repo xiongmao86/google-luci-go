@@ -208,3 +208,10 @@ func computeRootInvocationShardID(id ID, shardIndex int) string {
 	// Final Format: "${hex(shard_key)}:${user_provided_invocation_id}"
 	return fmt.Sprintf("%x:%s", shardKeyBytes, id)
 }
+
+func RootInvocationShardIDForWorkUnit(rootInvocationID, workUnitID string) string {
+	hash := sha256.Sum256([]byte(workUnitID))
+	val := binary.BigEndian.Uint32(hash[:4])
+	shardIdx := val % uint32(numShards)
+	return computeRootInvocationShardID(ID(rootInvocationID), int(shardIdx))
+}
