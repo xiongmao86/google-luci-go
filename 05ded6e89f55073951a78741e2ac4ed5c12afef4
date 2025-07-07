@@ -22,6 +22,30 @@
       },
       "revId": "05ded6e89f55073951a78741e2ac4ed5c12afef4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54eaa22e_de1bcf1b",
+        "filename": "resultdb/internal/rootinvocations/span_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-07T04:19:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ce19d88_d5fc8df6",
+      "range": {
+        "startLine": 143,
+        "startChar": 7,
+        "endLine": 143,
+        "endChar": 17
+      },
+      "revId": "05ded6e89f55073951a78741e2ac4ed5c12afef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
