@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3394f12_66b88672",
+        "filename": "resultdb/internal/rootinvocations/id.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-07T01:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da0c976c_244ecf11",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 54
+      },
+      "revId": "492efc99f14086de2343bee681dd2bd450dd2443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a18240c3_7fbd9850",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-07T00:14:05Z",
       "side": 1,
       "message": "spanutil, not span, see:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/internal/spanutil/buffer.go?q\u003dFromSpanner\u0026type\u003dcs\n(here and below)",
+      "range": {
+        "startLine": 31,
+        "startChar": 24,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "492efc99f14086de2343bee681dd2bd450dd2443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a11413d_2a23b1c8",
+        "filename": "resultdb/internal/rootinvocations/id.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-07T01:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a18240c3_7fbd9850",
       "range": {
         "startLine": 31,
         "startChar": 24,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71665b42_8ed9d891",
+        "filename": "resultdb/internal/rootinvocations/id.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-07T01:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2d165aa_a0f83771",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 20
+      },
+      "revId": "492efc99f14086de2343bee681dd2bd450dd2443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdbae897_79b9156f",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aceee947_c62cd77e",
+        "filename": "resultdb/internal/rootinvocations/id.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-07T01:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdbae897_79b9156f",
+      "range": {
+        "startLine": 61,
+        "startChar": 19,
+        "endLine": 61,
+        "endChar": 29
+      },
+      "revId": "492efc99f14086de2343bee681dd2bd450dd2443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4f6994b_3f71d560",
@@ -123,6 +219,30 @@
       "writtenOn": "2025-07-07T00:14:05Z",
       "side": 1,
       "message": "abstraction/design: This method breaks the abstraction provided by this package a bit (this package is a data access layer and abstracts away database accesses), as one provides the database column names and reads database values instead of those on RootInvocationRow.\n\nSome ideas/options:\n1. Leave it in, the above is mostly a pedantic point\n2. Make it private and write a lightweight public wrapper method (e.g. ReadRealm, ReadXYZFields) whenever we have a set of fields we need that calls into this method.",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 75
+      },
+      "revId": "492efc99f14086de2343bee681dd2bd450dd2443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3cc3a36_cdbf1f63",
+        "filename": "resultdb/internal/rootinvocations/read.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-07T01:10:35Z",
+      "side": 1,
+      "message": "sounds good. made it private.",
+      "parentUuid": "b4f6994b_3f71d560",
       "range": {
         "startLine": 38,
         "startChar": 5,
