@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b98b36a_578c1e29",
+        "filename": "resultdb/internal/services/recorder/create_work_unit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-07T07:43:06Z",
+      "side": 1,
+      "message": "child_work_units and child_invocations are output only field and should be ignored",
+      "revId": "206ee2b7a1fd8f5043ff0a6e60e42ee5cdf4ba0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
