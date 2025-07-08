@@ -16,6 +16,235 @@
       "message": "+ayatane for a first pass",
       "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c945f3d_4adc84c0",
+        "filename": "common/ssh/lengthprefix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-08T00:01:16Z",
+      "side": 1,
+      "message": "nit: use a package level internal const for the endian mode, prolly can be shared for other SSH agent funcs",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 43
+      },
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f64eb634_0dbeeb21",
+        "filename": "common/ssh/lengthprefix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-08T00:01:16Z",
+      "side": 1,
+      "message": "might want an error for uncorrect length?",
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d202047_b3a828df",
+        "filename": "common/ssh/lengthprefix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-08T00:01:16Z",
+      "side": 1,
+      "message": "s//messages/\n\n?",
+      "range": {
+        "startLine": 48,
+        "startChar": 46,
+        "endLine": 48,
+        "endChar": 47
+      },
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f78ac21_b2e49970",
+        "filename": "common/ssh/lengthprefix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-08T00:01:16Z",
+      "side": 1,
+      "message": "I think you can write this as a generic for `[~str | ~[]byes]`",
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cca3df0_4146f871",
+        "filename": "common/ssh/lengthprefix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-08T00:01:16Z",
+      "side": 1,
+      "message": "Use `any` instead of `interface{}`",
+      "range": {
+        "startLine": 91,
+        "startChar": 42,
+        "endLine": 91,
+        "endChar": 53
+      },
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e947afc_322e29ed",
+        "filename": "common/ssh/sshagent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-08T00:01:16Z",
+      "side": 1,
+      "message": "go style: don\u0027t need SSH in front of all of the names.  Assume the package name is prefixed in the relevant context, e.g. `ssh.AgentcExtension` not `ssh.SSHAgentcExtension`.",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 4
+      },
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c33d3321_2905c4ed",
+        "filename": "common/ssh/sshagent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-08T00:01:16Z",
+      "side": 1,
+      "message": "recommend defining a named type for the message codes",
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f99d8af_04b466b5",
+        "filename": "common/ssh/sshagent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-08T00:01:16Z",
+      "side": 1,
+      "message": "s/form/from/",
+      "range": {
+        "startLine": 50,
+        "startChar": 48,
+        "endLine": 50,
+        "endChar": 52
+      },
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f02b887f_dd3c6fef",
+        "filename": "common/ssh/sshagent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-08T00:01:16Z",
+      "side": 1,
+      "message": "should this be using the prefix len helpers?  (Does it make sense for callers to handle the len or is it easier for us to do it transparently?)",
+      "range": {
+        "startLine": 81,
+        "startChar": 18,
+        "endLine": 81,
+        "endChar": 22
+      },
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7bbec1b_a7c83cdb",
+        "filename": "common/ssh/sshagent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-08T00:01:16Z",
+      "side": 1,
+      "message": "go style: convention is to return the concrete type, not the interface.  Rely on regular visibility rules to limit the API, not the interface.\n\n(Clients/consumers define the interfaces as needed)",
+      "range": {
+        "startLine": 134,
+        "startChar": 39,
+        "endLine": 134,
+        "endChar": 54
+      },
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "779e0f71_25ad32cd",
+        "filename": "common/ssh/sshagent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-08T00:01:16Z",
+      "side": 1,
+      "message": "I assume this is for tests?  suggest breaking it into a separate sub-package (e.g., `/sshtest`)  I think there\u0027s some other precedents in luci-go to copy",
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
