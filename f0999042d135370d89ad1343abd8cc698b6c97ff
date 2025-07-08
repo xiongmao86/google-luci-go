@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eba549bb_3d3b6703",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-08T06:58:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d5e7324_4eaa9da2",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "f0999042d135370d89ad1343abd8cc698b6c97ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "019886a8_0c9e3cae",
