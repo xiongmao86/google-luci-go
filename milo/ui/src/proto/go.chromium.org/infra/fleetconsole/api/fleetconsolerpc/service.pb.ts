@@ -421,6 +421,8 @@ export interface ResourceRequest {
   readonly executionStatus?: string | undefined;
   readonly resourceGroups: readonly string[];
   readonly resourceRequestBugId?: string | undefined;
+  readonly resourceRequestActualDeliveryDate?: DateOnly | undefined;
+  readonly resourceRequestTargetDeliveryDate?: DateOnly | undefined;
 }
 
 export enum ResourceRequest_Status {
@@ -3135,6 +3137,8 @@ function createBaseResourceRequest(): ResourceRequest {
     executionStatus: undefined,
     resourceGroups: [],
     resourceRequestBugId: undefined,
+    resourceRequestActualDeliveryDate: undefined,
+    resourceRequestTargetDeliveryDate: undefined,
   };
 }
 
@@ -3247,6 +3251,12 @@ export const ResourceRequest: MessageFns<ResourceRequest> = {
     }
     if (message.resourceRequestBugId !== undefined) {
       writer.uint32(322).string(message.resourceRequestBugId);
+    }
+    if (message.resourceRequestActualDeliveryDate !== undefined) {
+      DateOnly.encode(message.resourceRequestActualDeliveryDate, writer.uint32(330).fork()).join();
+    }
+    if (message.resourceRequestTargetDeliveryDate !== undefined) {
+      DateOnly.encode(message.resourceRequestTargetDeliveryDate, writer.uint32(338).fork()).join();
     }
     return writer;
   },
@@ -3546,6 +3556,22 @@ export const ResourceRequest: MessageFns<ResourceRequest> = {
           message.resourceRequestBugId = reader.string();
           continue;
         }
+        case 41: {
+          if (tag !== 330) {
+            break;
+          }
+
+          message.resourceRequestActualDeliveryDate = DateOnly.decode(reader, reader.uint32());
+          continue;
+        }
+        case 42: {
+          if (tag !== 338) {
+            break;
+          }
+
+          message.resourceRequestTargetDeliveryDate = DateOnly.decode(reader, reader.uint32());
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -3628,6 +3654,12 @@ export const ResourceRequest: MessageFns<ResourceRequest> = {
         : [],
       resourceRequestBugId: isSet(object.resourceRequestBugId)
         ? globalThis.String(object.resourceRequestBugId)
+        : undefined,
+      resourceRequestActualDeliveryDate: isSet(object.resourceRequestActualDeliveryDate)
+        ? DateOnly.fromJSON(object.resourceRequestActualDeliveryDate)
+        : undefined,
+      resourceRequestTargetDeliveryDate: isSet(object.resourceRequestTargetDeliveryDate)
+        ? DateOnly.fromJSON(object.resourceRequestTargetDeliveryDate)
         : undefined,
     };
   },
@@ -3742,6 +3774,12 @@ export const ResourceRequest: MessageFns<ResourceRequest> = {
     if (message.resourceRequestBugId !== undefined) {
       obj.resourceRequestBugId = message.resourceRequestBugId;
     }
+    if (message.resourceRequestActualDeliveryDate !== undefined) {
+      obj.resourceRequestActualDeliveryDate = DateOnly.toJSON(message.resourceRequestActualDeliveryDate);
+    }
+    if (message.resourceRequestTargetDeliveryDate !== undefined) {
+      obj.resourceRequestTargetDeliveryDate = DateOnly.toJSON(message.resourceRequestTargetDeliveryDate);
+    }
     return obj;
   },
 
@@ -3830,6 +3868,14 @@ export const ResourceRequest: MessageFns<ResourceRequest> = {
     message.executionStatus = object.executionStatus ?? undefined;
     message.resourceGroups = object.resourceGroups?.map((e) => e) || [];
     message.resourceRequestBugId = object.resourceRequestBugId ?? undefined;
+    message.resourceRequestActualDeliveryDate =
+      (object.resourceRequestActualDeliveryDate !== undefined && object.resourceRequestActualDeliveryDate !== null)
+        ? DateOnly.fromPartial(object.resourceRequestActualDeliveryDate)
+        : undefined;
+    message.resourceRequestTargetDeliveryDate =
+      (object.resourceRequestTargetDeliveryDate !== undefined && object.resourceRequestTargetDeliveryDate !== null)
+        ? DateOnly.fromPartial(object.resourceRequestTargetDeliveryDate)
+        : undefined;
     return message;
   },
 };
