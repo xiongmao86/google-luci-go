@@ -60,6 +60,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23ba080a_9fb2ef1b",
+        "filename": "auth/reauth/luci_ssh_agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-08T01:51:26Z",
+      "side": 1,
+      "message": "LUCI has its own logging thing, which is attached to the context (grep for the logging package in luci-go)",
+      "revId": "2615cf3d5184b11ed5d8c414c168fcf1bd711ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b0cee19_5a828755",
         "filename": "auth/reauth/luci_ssh_agent.go",
         "patchSetId": 2
