@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ac16f0_a1a85de4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-07-08T20:15:28Z",
+      "side": 1,
+      "message": "Nit: Please use b/ or b: format for buganizer bugs. Otherwise, it will link to https://issues.chromium.org/home",
+      "revId": "ac49ee051824319c0f6e746c9a3f13913402f731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
