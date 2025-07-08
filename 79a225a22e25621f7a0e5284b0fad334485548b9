@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89e0961d_5bb96174",
+        "filename": "common/ssh/lengthprefix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-08T22:00:27Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "063b13a4_d5175385",
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d202047_b3a828df",
@@ -178,6 +196,24 @@
       "side": 1,
       "message": "Not quite sure what you mean here?\n\n`v` needs to be a struct that contains fields that are `string` or `[]byte`.\n\nI don\u0027t think there\u0027s a way to write that in go?",
       "parentUuid": "8f78ac21_b2e49970",
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a744e10_ccc76657",
+        "filename": "common/ssh/lengthprefix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-08T22:00:27Z",
+      "side": 1,
+      "message": "tl;dr remove LengthPrefix from these func names, and update the doc comments to refer to these as generic SSH message marshalling funcs.\n\nI see, I assumed this was just appending a length prefix on a bytes/string, which I think makes more sense than marshaling a struct that contains (multiple?) fields?\n\nUsually the way it goes is, you have a struct/whatever that gets encoded into bytes, and then the bytes gets enveloped with a length prefix/whatever envelope format is needed (hence that was what I expected when I glossed over the details of the reflection).\n\nEdit: So I went and skimmed the agent/SSH spec and realized that it uses length delimited string fields in addition to length delimited messages (obvious in hindsight)\n\nSo I think these funcs should just be called `(Un)Marshal` for marshalling SSH messages.  Length prefixing is simply how one type of message field is encoded, so putting it in the name really confused me.  In theory this would support all of the other message field types in the future, which would make the name even less suitable.",
+      "parentUuid": "fa08aaa9_9e2fa699",
       "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
