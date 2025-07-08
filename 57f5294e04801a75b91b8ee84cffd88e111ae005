@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6b27eef_33df1436",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-08T06:18:21Z",
+      "side": 1,
+      "message": "We have a BatchGet for work units, but do not have one for root invocations.\nWork units could have up to 2 MB of extended properties, this would lead to BatchGet failing rather quickly if multiple work units were queried.",
+      "parentUuid": "b175383f_a44fdbd8",
+      "revId": "57f5294e04801a75b91b8ee84cffd88e111ae005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d36c2335_90639a4c",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf318e1d_79aec07c",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-08T06:18:21Z",
+      "side": 1,
+      "message": "We do! See WorkUnitView. Added comment here too.",
+      "parentUuid": "d36c2335_90639a4c",
+      "revId": "57f5294e04801a75b91b8ee84cffd88e111ae005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55920ad7_810ee4e7",
@@ -48,6 +84,30 @@
       "writtenOn": "2025-07-07T23:43:02Z",
       "side": 1,
       "message": "Nits: Default",
+      "range": {
+        "startLine": 266,
+        "startChar": 45,
+        "endLine": 266,
+        "endChar": 52
+      },
+      "revId": "57f5294e04801a75b91b8ee84cffd88e111ae005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24e526b4_02bad94b",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-08T06:18:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55920ad7_810ee4e7",
       "range": {
         "startLine": 266,
         "startChar": 45,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec066c3_c51242b8",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-08T06:18:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "473d7ebb_36dbc6ba",
+      "range": {
+        "startLine": 267,
+        "startChar": 2,
+        "endLine": 267,
+        "endChar": 27
+      },
+      "revId": "57f5294e04801a75b91b8ee84cffd88e111ae005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14bef8cb_0961d843",
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c611460_f4ffffb7",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-08T06:18:21Z",
+      "side": 1,
+      "message": "Excludes is correct English grammar... (it\u0027s used even when excluding a single thing)",
+      "parentUuid": "14bef8cb_0961d843",
+      "range": {
+        "startLine": 269,
+        "startChar": 52,
+        "endLine": 269,
+        "endChar": 60
+      },
+      "revId": "57f5294e04801a75b91b8ee84cffd88e111ae005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d2aee4e_79b35261",
@@ -117,6 +225,24 @@
       "writtenOn": "2025-07-07T23:43:02Z",
       "side": 1,
       "message": "What if a work unit is not found?",
+      "revId": "57f5294e04801a75b91b8ee84cffd88e111ae005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a126290e_1403f034",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-08T06:18:21Z",
+      "side": 1,
+      "message": "We follow https://google.aip.dev/231, \n\"The operation must be atomic: it must fail for all resources or succeed for all resources (no partial success). For situations requiring partial failures, List (AIP-132) methods should be used.\"\n\nAdded comment to BatchGetWorkUnitsRequest.",
+      "parentUuid": "1d2aee4e_79b35261",
       "revId": "57f5294e04801a75b91b8ee84cffd88e111ae005",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
