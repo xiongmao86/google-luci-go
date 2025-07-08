@@ -31,10 +31,9 @@ import (
 )
 
 const (
-	// numShards is the fixed number of shards for RootInvocationShards.
+	// NumShards is the fixed number of shards for RootInvocationShards.
 	// As per the schema, this is currently 16.
-	numShards = 16
-
+	NumShards = 16
 	// shardIdRange is the range for the ShardId column in the RootInvocations table
 	// used for preventing hotspots in global secondary indexes.
 	shardIdRange = 100
@@ -170,10 +169,10 @@ func (r *RootInvocationRow) toLegacyInvocationMutation() *spanner.Mutation {
 }
 
 func (r *RootInvocationRow) toShardsMutations() []*spanner.Mutation {
-	mutations := make([]*spanner.Mutation, numShards)
-	for i := 0; i < numShards; i++ {
+	mutations := make([]*spanner.Mutation, NumShards)
+	for i := 0; i < NumShards; i++ {
 		row := map[string]interface{}{
-			"RootInvocationShardId": computeRootInvocationShardID(r.RootInvocationId, i),
+			"RootInvocationShardId": ComputeRootInvocationShardID(r.RootInvocationId, i),
 			"ShardIndex":            i,
 			"RootInvocationId":      r.RootInvocationId,
 			"CreateTime":            spanner.CommitTimestamp,
@@ -183,15 +182,15 @@ func (r *RootInvocationRow) toShardsMutations() []*spanner.Mutation {
 	return mutations
 }
 
-// computeRootInvocationShardID implements the shard ID generation logic
+// ComputeRootInvocationShardID implements the shard ID generation logic
 // described in the RootInvocationShards schema.
-func computeRootInvocationShardID(id ID, shardIndex int) string {
-	if shardIndex < 0 || shardIndex >= numShards {
-		panic(fmt.Sprintf("shardIndex %d out of range [0, %d)", shardIndex, numShards))
+func ComputeRootInvocationShardID(id ID, shardIndex int) string {
+	if shardIndex < 0 || shardIndex >= NumShards {
+		panic(fmt.Sprintf("shardIndex %d out of range [0, %d)", shardIndex, NumShards))
 	}
 
 	// shard_step is (2^32 / N)
-	const shardStep = uint32(1 << 32 / numShards)
+	const shardStep = uint32(1 << 32 / NumShards)
 
 	// shard_base is Mod(ToIntBigEndian(sha256(invocation_id)[:4]), shard_step).
 	h := sha256.Sum256([]byte(id))
