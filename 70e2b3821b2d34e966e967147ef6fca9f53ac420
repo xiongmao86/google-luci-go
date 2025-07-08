@@ -70,6 +70,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ba5b0b2_dead73aa",
+        "filename": "logdog/client/butler/stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-08T07:22:40Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b268f6ad_45a457f3",
+      "revId": "70e2b3821b2d34e966e967147ef6fca9f53ac420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9220dfd6_cd8396ef",
+        "filename": "logdog/client/butler/stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-08T07:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25e6037e_82672d03",
+      "revId": "70e2b3821b2d34e966e967147ef6fca9f53ac420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f0edf21_043c5fc4",
@@ -83,6 +119,24 @@
       "writtenOn": "2025-07-07T18:39:38Z",
       "side": 1,
       "message": "strongly recommend formatting this with the amount of dropped data if possible.\n\nedit: I see - you\u0027re terminating the stream immediately. This probably will result in an EOF to the producer of the stream which may terminate the producing process.\n\nI think this is a defensible behavior change (specifically: any execution that happens after 4GB of logs will be unviewable, which is potentially perilous), but I would definitely:\n  * validate this behavior by hooking up a real external process to butler with an artifically low stream size limit. This should be doable as a test in stream_test.go.\n  * send a PSA letting folks know about the new limit as well as the new behavior.",
+      "revId": "70e2b3821b2d34e966e967147ef6fca9f53ac420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcac6faf_88b4ff4e",
+        "filename": "logdog/client/butler/stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-08T07:22:40Z",
+      "side": 1,
+      "message": "Thanks for the feedback! To clarify, the implementation which count the amount of dropped data, is that  when the size limit is reached, it simply stops appending new data to the butler stream while allowing the original process to continue running? In this case, how the full log can be view?  This approach seems safer to me, I would probably go this this.  \n\nAlso, do you mind provide more detail on testing butler with real external process? How can this be done?",
+      "parentUuid": "0f0edf21_043c5fc4",
       "revId": "70e2b3821b2d34e966e967147ef6fca9f53ac420",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
