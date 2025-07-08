@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "584cb40e_9b3640d2",
+        "filename": "common/ssh/lengthprefix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-08T05:30:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c945f3d_4adc84c0",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 43
+      },
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f64eb634_0dbeeb21",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "063b13a4_d5175385",
+        "filename": "common/ssh/lengthprefix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-08T05:30:54Z",
+      "side": 1,
+      "message": "eh. Do you mean `length \u003e r.availableBytes()`?\n\nThat\u0027s handled by io.ReadFull already: https://pkg.go.dev/io#ReadFull:~:text\u003dr%20into%20buf.-,It%20returns%20the%20number%20of%20bytes%20copied%20and%20an%20error%20if%20fewer%20bytes%20were%20read,-.%20The%20error%20is",
+      "parentUuid": "f64eb634_0dbeeb21",
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d202047_b3a828df",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-07-08T00:01:16Z",
       "side": 1,
       "message": "s//messages/\n\n?",
+      "range": {
+        "startLine": 48,
+        "startChar": 46,
+        "endLine": 48,
+        "endChar": 47
+      },
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85d35f4a_12a96767",
+        "filename": "common/ssh/lengthprefix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-08T05:30:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d202047_b3a828df",
       "range": {
         "startLine": 48,
         "startChar": 46,
@@ -100,6 +166,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa08aaa9_9e2fa699",
+        "filename": "common/ssh/lengthprefix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-08T05:30:54Z",
+      "side": 1,
+      "message": "Not quite sure what you mean here?\n\n`v` needs to be a struct that contains fields that are `string` or `[]byte`.\n\nI don\u0027t think there\u0027s a way to write that in go?",
+      "parentUuid": "8f78ac21_b2e49970",
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7cca3df0_4146f871",
         "filename": "common/ssh/lengthprefix.go",
         "patchSetId": 2
@@ -111,6 +195,30 @@
       "writtenOn": "2025-07-08T00:01:16Z",
       "side": 1,
       "message": "Use `any` instead of `interface{}`",
+      "range": {
+        "startLine": 91,
+        "startChar": 42,
+        "endLine": 91,
+        "endChar": 53
+      },
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a34eb7f0_df243f49",
+        "filename": "common/ssh/lengthprefix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-08T05:30:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cca3df0_4146f871",
       "range": {
         "startLine": 91,
         "startChar": 42,
@@ -161,6 +269,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61698ce9_38f9314a",
+        "filename": "common/ssh/sshagent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-08T05:30:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e947afc_322e29ed",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 4
+      },
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5d8bb63_b53e2fab",
+        "filename": "common/ssh/sshagent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-08T05:30:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c33d3321_2905c4ed",
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f99d8af_04b466b5",
@@ -174,6 +324,30 @@
       "writtenOn": "2025-07-08T00:01:16Z",
       "side": 1,
       "message": "s/form/from/",
+      "range": {
+        "startLine": 50,
+        "startChar": 48,
+        "endLine": 50,
+        "endChar": 52
+      },
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc432ede_0e46cc2c",
+        "filename": "common/ssh/sshagent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-08T05:30:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f99d8af_04b466b5",
       "range": {
         "startLine": 50,
         "startChar": 48,
@@ -207,6 +381,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f0af462_bba64c6c",
+        "filename": "common/ssh/sshagent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-08T05:30:54Z",
+      "side": 1,
+      "message": "Done, using readLengthPrefixBytes\n\nCaller shouldn\u0027t worry about message length. The prefix here is for delimiting SSH Agent message boundaries.\n\nIf the payload contains multiple variable length fields (e.g. a struct), then each field has its own length prefix.\n\nIf the payload is a single field, then the length is already determined by the message boundary.",
+      "parentUuid": "f02b887f_dd3c6fef",
+      "range": {
+        "startLine": 81,
+        "startChar": 18,
+        "endLine": 81,
+        "endChar": 22
+      },
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7bbec1b_a7c83cdb",
@@ -230,6 +428,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2038ef7f_100d687e",
+        "filename": "common/ssh/sshagent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-08T05:30:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7bbec1b_a7c83cdb",
+      "range": {
+        "startLine": 134,
+        "startChar": 39,
+        "endLine": 134,
+        "endChar": 54
+      },
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "779e0f71_25ad32cd",
@@ -243,6 +465,24 @@
       "writtenOn": "2025-07-08T00:01:16Z",
       "side": 1,
       "message": "I assume this is for tests?  suggest breaking it into a separate sub-package (e.g., `/sshtest`)  I think there\u0027s some other precedents in luci-go to copy",
+      "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a61b8648_7ea6d658",
+        "filename": "common/ssh/sshagent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-08T05:30:54Z",
+      "side": 1,
+      "message": "Nah. It\u0027s for future CLs (the proxy to upstream agent thing). Removed this for now.",
+      "parentUuid": "779e0f71_25ad32cd",
       "revId": "79a225a22e25621f7a0e5284b0fad334485548b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
