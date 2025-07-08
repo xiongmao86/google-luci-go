@@ -59,7 +59,7 @@ func readMulti(ctx context.Context, ids IDSet, f func(inv *RootInvocationRow) er
 	}
 	cols := []string{
 		"RootInvocationId",
-		"ShardId",
+		"GlobalIndexShardId",
 		"State",
 		"Realm",
 		"CreateTime",
@@ -87,7 +87,7 @@ func readMulti(ctx context.Context, ids IDSet, f func(inv *RootInvocationRow) er
 
 		dest := []any{
 			&inv.RootInvocationId,
-			&inv.ShardId,
+			&inv.GlobalIndexShardId,
 			&inv.State,
 			&inv.Realm,
 			&inv.CreateTime,
