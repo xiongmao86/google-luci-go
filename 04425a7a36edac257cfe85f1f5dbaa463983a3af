@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97726f9_ec84cd87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-08T15:25:42Z",
+      "side": 1,
+      "message": "Nice! Adding the comment as we need to first promote backend to prod before this change is merged",
+      "revId": "04425a7a36edac257cfe85f1f5dbaa463983a3af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
