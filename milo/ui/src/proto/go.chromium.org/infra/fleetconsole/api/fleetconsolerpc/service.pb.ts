@@ -421,6 +421,7 @@ export interface ResourceRequest {
   readonly executionStatus?: string | undefined;
   readonly resourceGroups: readonly string[];
   readonly resourceRequestBugId?: string | undefined;
+  readonly resourceRequestStatus?: ResourceRequest_Status | undefined;
 }
 
 export enum ResourceRequest_Status {
@@ -3135,6 +3136,7 @@ function createBaseResourceRequest(): ResourceRequest {
     executionStatus: undefined,
     resourceGroups: [],
     resourceRequestBugId: undefined,
+    resourceRequestStatus: undefined,
   };
 }
 
@@ -3247,6 +3249,9 @@ export const ResourceRequest: MessageFns<ResourceRequest> = {
     }
     if (message.resourceRequestBugId !== undefined) {
       writer.uint32(322).string(message.resourceRequestBugId);
+    }
+    if (message.resourceRequestStatus !== undefined) {
+      writer.uint32(328).int32(message.resourceRequestStatus);
     }
     return writer;
   },
@@ -3546,6 +3551,14 @@ export const ResourceRequest: MessageFns<ResourceRequest> = {
           message.resourceRequestBugId = reader.string();
           continue;
         }
+        case 41: {
+          if (tag !== 328) {
+            break;
+          }
+
+          message.resourceRequestStatus = reader.int32() as any;
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -3628,6 +3641,9 @@ export const ResourceRequest: MessageFns<ResourceRequest> = {
         : [],
       resourceRequestBugId: isSet(object.resourceRequestBugId)
         ? globalThis.String(object.resourceRequestBugId)
+        : undefined,
+      resourceRequestStatus: isSet(object.resourceRequestStatus)
+        ? resourceRequest_StatusFromJSON(object.resourceRequestStatus)
         : undefined,
     };
   },
@@ -3742,6 +3758,9 @@ export const ResourceRequest: MessageFns<ResourceRequest> = {
     if (message.resourceRequestBugId !== undefined) {
       obj.resourceRequestBugId = message.resourceRequestBugId;
     }
+    if (message.resourceRequestStatus !== undefined) {
+      obj.resourceRequestStatus = resourceRequest_StatusToJSON(message.resourceRequestStatus);
+    }
     return obj;
   },
 
@@ -3830,6 +3849,7 @@ export const ResourceRequest: MessageFns<ResourceRequest> = {
     message.executionStatus = object.executionStatus ?? undefined;
     message.resourceGroups = object.resourceGroups?.map((e) => e) || [];
     message.resourceRequestBugId = object.resourceRequestBugId ?? undefined;
+    message.resourceRequestStatus = object.resourceRequestStatus ?? undefined;
     return message;
   },
 };
