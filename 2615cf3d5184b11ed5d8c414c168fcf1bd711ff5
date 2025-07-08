@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f5b8270_8ca83488",
+        "filename": "auth/reauth/luci_ssh_agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-08T08:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30fc60c3_7e7a4061",
+      "revId": "2615cf3d5184b11ed5d8c414c168fcf1bd711ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd86580c_3df19f86",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-07-08T01:49:29Z",
       "side": 1,
       "message": "I think this should also go into the ssh package.  (only the extension handler for reauth should be here, and maybe a convenience constructor that creates an agent with the reauth handler pre-registered)",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 17
+      },
+      "revId": "2615cf3d5184b11ed5d8c414c168fcf1bd711ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1564696b_44d877f1",
+        "filename": "auth/reauth/luci_ssh_agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-08T08:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd86580c_3df19f86",
       "range": {
         "startLine": 79,
         "startChar": 5,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "267e8168_246c56ad",
+        "filename": "auth/reauth/luci_ssh_agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-08T08:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23ba080a_9fb2ef1b",
+      "revId": "2615cf3d5184b11ed5d8c414c168fcf1bd711ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b0cee19_5a828755",
@@ -88,6 +148,24 @@
       "writtenOn": "2025-07-08T01:49:29Z",
       "side": 1,
       "message": "We should track the goroutines so they don\u0027t get orphaned (and have both safe and force shutdown methods, the safe one waits for existing requests to complete while denying new requests, the force one cancels ongoing requests (this can probably be done by just closing the underlying conn).",
+      "revId": "2615cf3d5184b11ed5d8c414c168fcf1bd711ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bbf79e7_62f69725",
+        "filename": "auth/reauth/luci_ssh_agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-08T08:14:10Z",
+      "side": 1,
+      "message": "Done. I don\u0027t think there\u0027s a use case for graceful shutdown. the agent should outlive whichever SSH connections that relies on it.\n\nClose() can force close all connections and wait for goroutine to exit (I think ctx.WithCancel() is a simple way to achieve this).",
+      "parentUuid": "6b0cee19_5a828755",
       "revId": "2615cf3d5184b11ed5d8c414c168fcf1bd711ff5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
