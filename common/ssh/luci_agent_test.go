@@ -1,0 +1,224 @@
+// Copyright 2025 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package ssh
+
+import (
+	"context"
+	"net"
+	"testing"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
+	"golang.org/x/net/nettest"
+)
+
+type fallbackDialer struct{}
+
+func (_ fallbackDialer) Dial(ctx context.Context) AgentChannel {
+	return NewFallbackAgent()
+}
+
+type proxyDialer struct {
+	connections chan AgentChannel
+}
+
+func (p proxyDialer) Dial(ctx context.Context) AgentChannel {
+	s, c := net.Pipe()
+	p.connections <- NewAgentChannel(s)
+	return NewAgentChannel(c)
+}
+
+func (p proxyDialer) getConnection() AgentChannel {
+	return <-p.connections
+}
+
+func newProxyDialer() proxyDialer {
+	return proxyDialer{
+		connections: make(chan AgentChannel, 1),
+	}
+}
+
+type testUpstreamDialer interface {
+	Dial(context.Context) AgentChannel
+}
+
+// Caller is responsible for calling Close() on the returned agent and client.
+func newTestAgentAndClient(
+	t *testing.T,
+	dispatcher LuciSSHAgentExtensionDispatcher,
+	upstream testUpstreamDialer,
+) (*LuciSSHAgent, AgentChannel) {
+	listener, err := nettest.NewLocalListener("tcp")
+	if err != nil {
+		t.Fatal(err)
+	}
+	agent := LuciSSHAgent{
+		dispatcher:     dispatcher,
+		listener:       listener,
+		upstreamDialer: upstream,
+	}
+	go agent.ListenLoop(context.Background())
+
+	client, err := net.Dial(listener.Addr().Network(), listener.Addr().String())
+	if err != nil {
+		t.Fatal(err)
+	}
+	return &agent, NewAgentChannel(client)
+}
+
+func TestHandleClient(t *testing.T) {
+	const (
+		succeedExtension = "echo@go.chromium.org"
+		failExtension    = "fail@go.chromium.org"
+		otherExtension   = "other@example.com"
+	)
+
+	dispatcher := LuciSSHAgentExtensionDispatcher{
+		succeedExtension: func(p []byte) (AgentMessageCode, []byte) {
+			return AgentSuccess, p
+		},
+		failExtension: func(p []byte) (AgentMessageCode, []byte) {
+			return AgentExtensionFailure, []byte(failExtension)
+		},
+	}
+
+	t.Run("Extension dispatch", func(t *testing.T) {
+		t.Parallel()
+		t.Run("succeed response", func(t *testing.T) {
+			t.Parallel()
+			agent, client := newTestAgentAndClient(t, dispatcher, fallbackDialer{})
+			defer agent.Close()
+			defer client.Close()
+
+			err := client.WriteMessageStruct(AgentcExtension, AgentExtensionRequest{
+				ExtensionType: succeedExtension,
+				ExtensionData: []byte("echo"),
+			})
+			assert.NoErr(t, err)
+
+			code, resp, err := client.ReadMessage()
+			assert.NoErr(t, err)
+			assert.Loosely(t, code, should.Equal(AgentSuccess))
+			assert.Loosely(t, resp, should.Match("echo"))
+		})
+
+		t.Run("extension failure response", func(t *testing.T) {
+			t.Parallel()
+			agent, client := newTestAgentAndClient(t, dispatcher, fallbackDialer{})
+			defer agent.Close()
+			defer client.Close()
+
+			err := client.WriteMessageStruct(AgentcExtension, AgentExtensionRequest{
+				ExtensionType: failExtension,
+				ExtensionData: []byte("echo"),
+			})
+			assert.NoErr(t, err)
+
+			code, resp, err := client.ReadMessage()
+			assert.NoErr(t, err)
+			assert.Loosely(t, code, should.Equal(AgentExtensionFailure))
+			assert.Loosely(t, resp, should.Match(failExtension))
+		})
+
+		t.Run("upstream failure", func(t *testing.T) {
+			t.Parallel()
+			agent, client := newTestAgentAndClient(t, dispatcher, fallbackDialer{})
+			defer agent.Close()
+			defer client.Close()
+
+			err := client.WriteMessageStruct(AgentcExtension, AgentExtensionRequest{
+				ExtensionType: otherExtension,
+				ExtensionData: []byte("other extension's message"),
+			})
+			assert.NoErr(t, err)
+
+			code, resp, err := client.ReadMessage()
+			assert.NoErr(t, err)
+			assert.Loosely(t, code, should.Equal(AgentFailure))
+			assert.Loosely(t, resp, should.Match([]byte{}))
+		})
+	})
+
+	t.Run("Proxy other messages", func(t *testing.T) {
+		t.Parallel()
+		const testSSHAgentcRequest = 11
+		const testSSHAgentResponse = 12
+
+		t.Run("proxy non-extension messages", func(t *testing.T) {
+			t.Parallel()
+			upstream := newProxyDialer()
+			agent, client := newTestAgentAndClient(t, dispatcher, upstream)
+			defer agent.Close()
+			defer client.Close()
+
+			go func() {
+				conn := upstream.getConnection()
+				code, payload, err := conn.ReadMessage()
+				assert.NoErr(t, err)
+				assert.Loosely(t, code, should.Equal(testSSHAgentcRequest))
+				assert.Loosely(t, payload, should.Match("upstream"))
+
+				err = conn.WriteMessage(testSSHAgentResponse, []byte("resp"))
+				assert.NoErr(t, err)
+			}()
+
+			err := client.WriteMessage(testSSHAgentcRequest, []byte("upstream"))
+			assert.NoErr(t, err)
+
+			// Read reply from upstream
+			code, resp, err := client.ReadMessage()
+			assert.NoErr(t, err)
+			assert.Loosely(t, code, should.Equal(testSSHAgentResponse))
+			assert.Loosely(t, resp, should.Match("resp"))
+		})
+
+		t.Run("proxy extension message not registered to dispatcher", func(t *testing.T) {
+			t.Parallel()
+			upstream := newProxyDialer()
+			agent, client := newTestAgentAndClient(t, dispatcher, upstream)
+			defer agent.Close()
+			defer client.Close()
+
+			testReq := AgentExtensionRequest{
+				ExtensionType: "test@example.com",
+				ExtensionData: []byte("abcd"),
+			}
+
+			go func() {
+				conn := upstream.getConnection()
+				code, payload, err := conn.ReadMessage()
+				assert.NoErr(t, err)
+				assert.Loosely(t, code, should.Equal(AgentcExtension))
+
+				var gotReq AgentExtensionRequest
+				err = LengthPrefixUnmarshal(payload, &gotReq)
+				assert.NoErr(t, err)
+				assert.Loosely(t, gotReq, should.Match(testReq))
+
+				err = conn.WriteMessage(AgentSuccess, []byte("resp"))
+				assert.NoErr(t, err)
+			}()
+
+			err := client.WriteMessageStruct(AgentcExtension, testReq)
+			assert.NoErr(t, err)
+
+			// Read reply from upstream
+			code, resp, err := client.ReadMessage()
+			assert.NoErr(t, err)
+			assert.Loosely(t, code, should.Equal(AgentSuccess))
+			assert.Loosely(t, resp, should.Match("resp"))
+		})
+	})
+}
