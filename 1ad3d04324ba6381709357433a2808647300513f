@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec162628_647491e2",
+        "filename": "common/ssh/agent.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-08T22:11:31Z",
+      "side": 1,
+      "message": "I see this is used by the next CL, so I suggest the following changes:\n\n`NewAgentChannel` returns the concrete type.\n\nRename `AgentChannel` to `AgentConn` (since channel types are a thing in Go)\n\nRename `AgentChannelNetConn` to `AgentNetConn`\n\n(Rename other things to match the above names as appropriate)",
+      "parentUuid": "76c4eb07_bd82bfd8",
+      "revId": "1ad3d04324ba6381709357433a2808647300513f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e50f07b_4a1170f1",
         "filename": "common/ssh/agent.go",
         "patchSetId": 6
