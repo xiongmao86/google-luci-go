@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0318f986_873f73b0",
+        "filename": "milo/ui/src/test_investigation/components/redirect_back_banner/redirect_to_new_page_banner.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-07-08T06:42:52Z",
+      "side": 1,
+      "message": "Should this change based on if opted in or not? It seems a bit confusing if it says \u0027view is deprecated - please opt in\u0027 when already opted in \u0026 the button says to opt out.",
+      "range": {
+        "startLine": 76,
+        "startChar": 6,
+        "endLine": 76,
+        "endChar": 15
+      },
+      "revId": "fccddf003c04c0f2bcf16e51fe95ead4f6c884b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a64791_d121409e",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display/history_rate_display_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-07-08T06:42:52Z",
+      "side": 1,
+      "message": "from the spec I think if its not expanded it should say \u0027view full postsubmit history\u0027 so might have to pass in expanded as a prop? \n Not sure how important this is though, can fix later.",
+      "range": {
+        "startLine": 203,
+        "startChar": 16,
+        "endLine": 203,
+        "endChar": 20
+      },
+      "revId": "fccddf003c04c0f2bcf16e51fe95ead4f6c884b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
