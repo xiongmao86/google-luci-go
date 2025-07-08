@@ -16,6 +16,69 @@
       "message": "Vadim, PTAL",
       "revId": "87786a065c2e2257774930e91ec6da8c3a10ea53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "501ef604_249b73e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-07-08T18:16:49Z",
+      "side": 1,
+      "message": "Please bump https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/version.go#31 to 1.45.7.\n\nNote that this will have huge overhead when formatting lots of files one by one like that (compared to calling `lucicfg fmt` once for all of them).",
+      "revId": "87786a065c2e2257774930e91ec6da8c3a10ea53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b482311c_281899c7",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-07-08T18:16:49Z",
+      "side": 1,
+      "message": "nit: \"... It will be assumed the stdin content belongs to this file. The file doesn\u0027t need to exist.\" Or does it? Does it work with non-existing files? I suspect pkg.ScanForRoots may fail.",
+      "range": {
+        "startLine": 62,
+        "startChar": 14,
+        "endLine": 62,
+        "endChar": 64
+      },
+      "revId": "87786a065c2e2257774930e91ec6da8c3a10ea53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2dff732_722c6833",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-07-08T18:16:49Z",
+      "side": 1,
+      "message": "a single Write is sufficient: Write must writes all of the buffer to succeed (to return nil error)",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 3
+      },
+      "revId": "87786a065c2e2257774930e91ec6da8c3a10ea53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
