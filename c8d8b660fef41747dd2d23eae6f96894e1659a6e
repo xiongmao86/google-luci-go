@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e591af8_60f01088",
+        "filename": "resultdb/internal/workunits/identifier.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-08T07:19:27Z",
+      "side": 1,
+      "message": "naming: ID for consistency with other packages? (ID means Identifier)\n\nGiven it is used so much, I\u0027d prefer keeping everything ID rather than changing the other packages to Identifier.",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 15
+      },
+      "revId": "c8d8b660fef41747dd2d23eae6f96894e1659a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55119fa1_d111d649",
+        "filename": "resultdb/internal/workunits/identifier.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-08T07:19:27Z",
+      "side": 1,
+      "message": "given the description, maybe we can drop this parameter and refer to the constant for the number of shards in the secondary index?",
+      "range": {
+        "startLine": 44,
+        "startChar": 29,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "c8d8b660fef41747dd2d23eae6f96894e1659a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4488155d_6cbe0fe7",
+        "filename": "resultdb/internal/workunits/identifier.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-08T07:19:27Z",
+      "side": 1,
+      "message": "naming: maybe: LegacyInvocationID (WorkUnit is repetitive with context)",
+      "range": {
+        "startLine": 51,
+        "startChar": 21,
+        "endLine": 51,
+        "endChar": 47
+      },
+      "revId": "c8d8b660fef41747dd2d23eae6f96894e1659a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c50c42ce_0b6b86b4",
+        "filename": "resultdb/internal/workunits/identifier.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-08T07:19:27Z",
+      "side": 1,
+      "message": "small nit: it would be slightly better base the shard index based on the full work unit ID, not just the uniqifier. Otherwise if work units which are named consistently (e.g. \"root\") will always end up in the same part of the keyspace.\n\n(replace with `fmt.Sprintf(\"%q:%q\", id.RootInvocationId, id.WorkUnitID)`)",
+      "range": {
+        "startLine": 59,
+        "startChar": 30,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "c8d8b660fef41747dd2d23eae6f96894e1659a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
