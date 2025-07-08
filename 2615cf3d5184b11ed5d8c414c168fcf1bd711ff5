@@ -16,6 +16,63 @@
       "message": "ayatane: ptal",
       "revId": "2615cf3d5184b11ed5d8c414c168fcf1bd711ff5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30fc60c3_7e7a4061",
+        "filename": "auth/reauth/luci_ssh_agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-08T01:49:29Z",
+      "side": 1,
+      "message": "I think this handler class should go into the ssh package.",
+      "revId": "2615cf3d5184b11ed5d8c414c168fcf1bd711ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd86580c_3df19f86",
+        "filename": "auth/reauth/luci_ssh_agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-08T01:49:29Z",
+      "side": 1,
+      "message": "I think this should also go into the ssh package.  (only the extension handler for reauth should be here, and maybe a convenience constructor that creates an agent with the reauth handler pre-registered)",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 17
+      },
+      "revId": "2615cf3d5184b11ed5d8c414c168fcf1bd711ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0cee19_5a828755",
+        "filename": "auth/reauth/luci_ssh_agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-08T01:49:29Z",
+      "side": 1,
+      "message": "We should track the goroutines so they don\u0027t get orphaned (and have both safe and force shutdown methods, the safe one waits for existing requests to complete while denying new requests, the force one cancels ongoing requests (this can probably be done by just closing the underlying conn).",
+      "revId": "2615cf3d5184b11ed5d8c414c168fcf1bd711ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
