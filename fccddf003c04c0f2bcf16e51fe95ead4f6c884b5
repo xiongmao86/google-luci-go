@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cb5421e_606371c9",
+        "filename": "milo/ui/src/test_investigation/components/redirect_back_banner/redirect_to_new_page_banner.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-08T06:50:10Z",
+      "side": 1,
+      "message": "You generally wouldn\u0027t see this page when opted in to the new test results page, unless you are looking at the legacy view link.  I have updated it to better cater to this case.",
+      "parentUuid": "0318f986_873f73b0",
+      "range": {
+        "startLine": 76,
+        "startChar": 6,
+        "endLine": 76,
+        "endChar": 15
+      },
+      "revId": "fccddf003c04c0f2bcf16e51fe95ead4f6c884b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8a64791_d121409e",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-08T06:42:52Z",
       "side": 1,
       "message": "from the spec I think if its not expanded it should say \u0027view full postsubmit history\u0027 so might have to pass in expanded as a prop? \n Not sure how important this is though, can fix later.",
+      "range": {
+        "startLine": 203,
+        "startChar": 16,
+        "endLine": 203,
+        "endChar": 20
+      },
+      "revId": "fccddf003c04c0f2bcf16e51fe95ead4f6c884b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd91e6ff_03037175",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display/history_rate_display_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-08T06:50:10Z",
+      "side": 1,
+      "message": "No, this was brought up in user feedback as being confusing, so it needs to be dropped in all cases (until we implement the new history view).",
+      "parentUuid": "f8a64791_d121409e",
       "range": {
         "startLine": 203,
         "startChar": 16,
