@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f076c81_88dade09",
+        "filename": "common/ssh/agent.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-09T07:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "515f6c53_15dd54fa",
+      "range": {
+        "startLine": 24,
+        "startChar": 23,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "1ad3d04324ba6381709357433a2808647300513f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76c4eb07_bd82bfd8",
@@ -59,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4093e495_d274c120",
+        "filename": "common/ssh/agent.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-09T07:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec162628_647491e2",
+      "revId": "1ad3d04324ba6381709357433a2808647300513f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e50f07b_4a1170f1",
@@ -72,6 +114,30 @@
       "writtenOn": "2025-07-08T22:00:27Z",
       "side": 1,
       "message": "(after removing the interface) I think you can just name this `AgentConn` (I think `Channel` is suboptimal since channel types are a thing in Go).",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "revId": "1ad3d04324ba6381709357433a2808647300513f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75a875be_eccd753f",
+        "filename": "common/ssh/agent.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-09T07:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e50f07b_4a1170f1",
       "range": {
         "startLine": 74,
         "startChar": 5,
@@ -105,6 +171,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2cafcca_a719760c",
+        "filename": "common/ssh/agent.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-09T07:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b623ed96_2de5fb13",
+      "range": {
+        "startLine": 79,
+        "startChar": 44,
+        "endLine": 79,
+        "endChar": 68
+      },
+      "revId": "1ad3d04324ba6381709357433a2808647300513f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f021336_7ce1565e",
@@ -118,6 +208,30 @@
       "writtenOn": "2025-07-08T22:00:27Z",
       "side": 1,
       "message": "Probably worth it to surface the error so a caller may log it as needed?",
+      "range": {
+        "startLine": 115,
+        "startChar": 35,
+        "endLine": 115,
+        "endChar": 37
+      },
+      "revId": "1ad3d04324ba6381709357433a2808647300513f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d87e43bf_99e51521",
+        "filename": "common/ssh/agent.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-09T07:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f021336_7ce1565e",
       "range": {
         "startLine": 115,
         "startChar": 35,
@@ -151,6 +265,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acc224c4_95cb17a0",
+        "filename": "common/ssh/agent.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-09T07:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f32efea8_f1948be0",
+      "range": {
+        "startLine": 119,
+        "startChar": 29,
+        "endLine": 119,
+        "endChar": 33
+      },
+      "revId": "1ad3d04324ba6381709357433a2808647300513f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b898ef02_dc997623",
@@ -168,6 +306,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bc23af9_2d78bbfc",
+        "filename": "common/ssh/lengthprefix.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-09T07:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b898ef02_dc997623",
+      "revId": "1ad3d04324ba6381709357433a2808647300513f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c130732_f56c33a2",
@@ -181,6 +337,30 @@
       "writtenOn": "2025-07-08T22:00:27Z",
       "side": 1,
       "message": "nit:  remove `agent`, IIUC this is used by the SSH protocol, not just the agent protocol.",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "1ad3d04324ba6381709357433a2808647300513f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd4d1bd0_b8cc1ab0",
+        "filename": "common/ssh/lengthprefix.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-09T07:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c130732_f56c33a2",
       "range": {
         "startLine": 25,
         "startChar": 4,
