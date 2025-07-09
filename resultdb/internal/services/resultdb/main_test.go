@@ -25,6 +25,8 @@ import (
 	artifactcontenttest "go.chromium.org/luci/resultdb/internal/artifactcontent/testutil"
 	"go.chromium.org/luci/resultdb/internal/testutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/server/auth/authtest"
+	"go.chromium.org/luci/server/auth/realms"
 )
 
 func TestMain(m *testing.M) {
@@ -61,4 +63,14 @@ func newTestResultDBServiceWithCASReader(casReader *artifactcontenttest.FakeCASR
 		Service:  svr,
 		Postlude: internal.CommonPostlude,
 	}
+}
+
+func removePermission(perms []authtest.RealmPermission, permission realms.Permission) []authtest.RealmPermission {
+	var result []authtest.RealmPermission
+	for _, p := range perms {
+		if p.Permission != permission {
+			result = append(result, p)
+		}
+	}
+	return result
 }
