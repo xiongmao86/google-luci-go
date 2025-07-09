@@ -14,6 +14,8 @@
 
 import { List } from '@mui/material';
 
+import { semanticStatusForTestVariant } from '@/common/styles/status_styles.js';
+
 import { ExpandableListItem } from './expandable_list_item.tsx';
 import { TestNavigationTreeNode } from './types';
 
@@ -48,26 +50,22 @@ export function DrawerTreeItem({
     }
   };
 
-  const getSecondaryText = () => {
-    if (node.failedTests === undefined || node.totalTests === undefined) {
+  const getSemanticStatusType = () => {
+    if (
+      node.failedTests === undefined ||
+      node.totalTests === undefined ||
+      node.testVariant === undefined
+    ) {
       return undefined;
     }
-    if (hasChildren) {
-      return `${node.failedTests || 0} failed (${node.totalTests || 0} total)`;
-    } else {
-      if (node.failedTests === 0) {
-        return 'Passed';
-      } else {
-        return 'Failed';
-      }
-    }
+    return semanticStatusForTestVariant(node.testVariant);
   };
 
   return (
     <ExpandableListItem
       isExpanded={isExpanded}
       label={node.label}
-      secondaryText={getSecondaryText()}
+      status={getSemanticStatusType()}
       onClick={handleItemClick}
       isSelected={
         currentTestId === node.testVariant?.testId &&
