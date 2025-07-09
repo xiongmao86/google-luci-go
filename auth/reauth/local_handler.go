@@ -50,10 +50,10 @@ func (h localSKHandler) Handle(ctx context.Context, c challenge) (*proposalReply
 	reqs := make([]u2fhost.AuthenticateRequest, len(dc))
 	for i := range dc {
 		reqs[i] = u2fhost.AuthenticateRequest{
-			Challenge: u2fEncoding.EncodeToString(dc[i].Challenge),
+			Challenge: dc[i].Challenge,
 			Facet:     h.facetID,
 			AppId:     c.SecurityKey.AppID,
-			KeyHandle: u2fEncoding.EncodeToString(dc[i].KeyHandle),
+			KeyHandle: dc[i].KeyHandle,
 		}
 	}
 	d := u2fhost.Devices()
@@ -77,38 +77,14 @@ func (h localSKHandler) Handle(ctx context.Context, c challenge) (*proposalReply
 			logging.Warningf(ctx, "Error authenticating U2F device: %s", err)
 			continue
 		}
-		var clientData []byte
-		var signatureData []byte
-		var keyHandle []byte
-		var authenticatorData []byte
-		clientData, err = u2fEncoding.DecodeString(resp.ClientData)
-		if err != nil {
-			logging.Warningf(ctx, "Error decoding data: %s", err)
-			continue
-		}
-		signatureData, err = u2fEncoding.DecodeString(resp.SignatureData)
-		if err != nil {
-			logging.Warningf(ctx, "Error decoding data: %s", err)
-			continue
-		}
-		keyHandle, err = u2fEncoding.DecodeString(resp.KeyHandle)
-		if err != nil {
-			logging.Warningf(ctx, "Error decoding data: %s", err)
-			continue
-		}
-		authenticatorData, err = u2fEncoding.DecodeString(resp.AuthenticatorData)
-		if err != nil {
-			logging.Warningf(ctx, "Error decoding data: %s", err)
-			continue
-		}
 		return &proposalReply{
 			SecurityKey: skReply{
 				AppID:             req.AppId,
-				ClientData:        clientData,
-				SignatureData:     signatureData,
-				KeyHandle:         keyHandle,
-				ReplyType:         "U2F",
-				AuthenticatorData: authenticatorData,
+				ClientData:        resp.ClientData,
+				SignatureData:     resp.SignatureData,
+				KeyHandle:         resp.KeyHandle,
+				ReplyType:         skU2F,
+				AuthenticatorData: resp.AuthenticatorData,
 			},
 		}, nil
 	}
