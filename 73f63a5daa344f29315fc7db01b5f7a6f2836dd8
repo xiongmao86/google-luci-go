@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f485d3f_a0824ae0",
+        "filename": "resultdb/internal/rootinvocations/shard_id.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-09T05:46:30Z",
+      "side": 1,
+      "message": "nits: optimise write throughput needs more spanner participant? This comments sounds like the opposite.",
+      "revId": "73f63a5daa344f29315fc7db01b5f7a6f2836dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a94d4d4_6e3aab0d",
+        "filename": "resultdb/internal/rootinvocations/shard_id.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-09T05:46:30Z",
+      "side": 1,
+      "message": "nits: update this comment.",
+      "revId": "73f63a5daa344f29315fc7db01b5f7a6f2836dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13283ef6_56f8af4a",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-09T05:46:30Z",
+      "side": 1,
+      "message": "nits: See RootInvocations.Realm for more information.",
+      "revId": "73f63a5daa344f29315fc7db01b5f7a6f2836dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ea1d2e5_0880f8b8",
+        "filename": "resultdb/internal/workunits/id.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-09T05:46:30Z",
+      "side": 1,
+      "message": "This method can be replaced with rootinvocations.ShardIDFromRowID, and use the ShardID type in workunits.readMulti?",
+      "revId": "73f63a5daa344f29315fc7db01b5f7a6f2836dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
