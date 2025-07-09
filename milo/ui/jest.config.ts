@@ -33,7 +33,7 @@ const config: Config = {
   testMatch: ['**/__tests__/**/*.[jt]s?(x)', '**/*.test.[jt]s?(x)'],
   // Some modules use `es6` modules, which is not compatible with jest, so we
   // need to transform them.
-  transformIgnorePatterns: ['/node_modules/?!(lodash-es|lit)'],
+  transformIgnorePatterns: ['/node_modules/(?!lodash-es|lit|markdown-it)/'],
   globalSetup: './src/testing_tools/global_setup.ts',
   setupFilesAfterEnv: ['./src/testing_tools/setup_after_env.ts'],
 
