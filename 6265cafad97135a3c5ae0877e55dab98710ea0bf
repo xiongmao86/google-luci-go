@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61d47ca_e33dcf6a",
+        "filename": "lucicfg/pkg/scan.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-09T01:10:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6287788e_589fc1ad",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 149,
+        "endChar": 20
+      },
+      "revId": "6265cafad97135a3c5ae0877e55dab98710ea0bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2cd2795_85222ffd",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-09T00:51:52Z",
       "side": 1,
       "message": "`nil` (to make it use default `unsyncStatCache()` which is more appropriate here because it is not used concurrently)",
+      "range": {
+        "startLine": 150,
+        "startChar": 58,
+        "endLine": 150,
+        "endChar": 73
+      },
+      "revId": "6265cafad97135a3c5ae0877e55dab98710ea0bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72b1bf34_38e0eb62",
+        "filename": "lucicfg/pkg/scan.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-09T01:10:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2cd2795_85222ffd",
       "range": {
         "startLine": 150,
         "startChar": 58,
