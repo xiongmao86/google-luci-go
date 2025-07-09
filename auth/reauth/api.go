@@ -178,10 +178,17 @@ type proposalReply struct {
 }
 
 type skReply struct {
-	AppID             string `json:"applicationId"`
-	ClientData        []byte `json:"clientData"`
-	SignatureData     []byte `json:"signatureData"`
-	KeyHandle         []byte `json:"keyHandle"`
-	ReplyType         string `json:"securityKeyReplyType"`
-	AuthenticatorData []byte `json:"authenticatorData"`
+	AppID             string      `json:"applicationId"`
+	ClientData        []byte      `json:"clientData"`
+	SignatureData     []byte      `json:"signatureData"`
+	KeyHandle         []byte      `json:"keyHandle"`
+	ReplyType         skReplyType `json:"securityKeyReplyType"`
+	AuthenticatorData []byte      `json:"authenticatorData"`
 }
+
+type skReplyType int
+
+const (
+	skU2F      skReplyType = 1
+	skWebAuthn skReplyType = 2
+)
