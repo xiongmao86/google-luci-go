@@ -107,7 +107,7 @@ func (h localSKHandler) Handle(ctx context.Context, c challenge) (*proposalReply
 				ClientData:        clientData,
 				SignatureData:     signatureData,
 				KeyHandle:         keyHandle,
-				ReplyType:         "U2F",
+				ReplyType:         skU2F,
 				AuthenticatorData: authenticatorData,
 			},
 		}, nil
