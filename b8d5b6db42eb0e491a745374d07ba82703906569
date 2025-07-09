@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a9fd6af_14b225c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-07-09T15:10:40Z",
+      "side": 1,
+      "message": "One high level thought I have is if its already not AIP-160 why not just use json? \nSomething like a singer \"filter\" query param with the stringified json as the value.\n\nAnyway this LGTM as a temporary solution until the unification with the devices page",
+      "revId": "b8d5b6db42eb0e491a745374d07ba82703906569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
