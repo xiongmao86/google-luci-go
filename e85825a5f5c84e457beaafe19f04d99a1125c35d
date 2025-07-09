@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "956b9aa8_53296b07",
+        "filename": "milo/ui/src/test_investigation/components/test_info/recommendation/next_steps_utills.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-09T02:59:25Z",
+      "side": 1,
+      "message": "Flip these around.  The action should be the title, and the explanation should be the subtitle.\n\nConsider the case when the section is collapsed and only the title is shown.  Which piece of information is more useful to the user?",
+      "revId": "e85825a5f5c84e457beaafe19f04d99a1125c35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3e7975b5_7f753845",
@@ -14,6 +31,30 @@
       "writtenOn": "2025-07-07T08:05:58Z",
       "side": 1,
       "message": "from what I understand this is what I should be doing? Or should I have ea different message if only the latest is failing. Please let me know if i\u0027ve interpreted this logic correctly :)",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 13
+      },
+      "revId": "e85825a5f5c84e457beaafe19f04d99a1125c35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a6d6fe_d98548da",
+        "filename": "milo/ui/src/test_investigation/components/test_info/recommendation/next_steps_utills.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-09T02:59:25Z",
+      "side": 1,
+      "message": "There are a couple of cases.\n\nThis is the most important - if it is now passing, just run it again.\n\nThere is another case where the history looks like:\nF \u003c- P -\u003c F (where the current test result is in the 3rd segment)\n\nIn this case we would need a message something like \"This test failure was already fixed, but the test is now failing for a different reason.\"\n\nHappy for this to be submitted as is, as it is already better than what was there before.",
+      "parentUuid": "3e7975b5_7f753845",
       "range": {
         "startLine": 96,
         "startChar": 4,
