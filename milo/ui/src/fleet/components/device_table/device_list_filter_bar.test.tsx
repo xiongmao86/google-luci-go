@@ -55,16 +55,58 @@ function keyDown(key: object) {
 // we are using virtualized list, measuring height of each element in a DOM
 // which doesn't exist in the scope of tests, so we can mock it instead
 const mockMenuItemDomProperties = () => {
-  Element.prototype.getBoundingClientRect = jest.fn(() => {
-    return {
-      width: 120,
-      height: 32,
-      top: 0,
-      left: 0,
-      bottom: 0,
-      right: 0,
-    } as DOMRect;
+  const originalOffsetHeight = Object.getOwnPropertyDescriptor(
+    HTMLElement.prototype,
+    'offsetHeight',
+  );
+  const originalOffsetWidth = Object.getOwnPropertyDescriptor(
+    HTMLElement.prototype,
+    'offsetWidth',
+  );
+  const originalGetBoundingClientRect = Element.prototype.getBoundingClientRect;
+
+  Object.defineProperties(HTMLElement.prototype, {
+    offsetHeight: {
+      get() {
+        return 32;
+      },
+    },
+    offsetWidth: {
+      get() {
+        return 120;
+      },
+    },
   });
+  Element.prototype.getBoundingClientRect = jest.fn(() => ({
+    width: 120,
+    height: 32,
+    top: 0,
+    left: 0,
+    bottom: 0,
+    right: 0,
+    x: 0,
+    y: 0,
+    toJSON: () => ({}),
+  }));
+
+  // Return a cleanup function to prevent affecting other tests.
+  return () => {
+    if (originalOffsetHeight) {
+      Object.defineProperty(
+        HTMLElement.prototype,
+        'offsetHeight',
+        originalOffsetHeight,
+      );
+    }
+    if (originalOffsetWidth) {
+      Object.defineProperty(
+        HTMLElement.prototype,
+        'offsetWidth',
+        originalOffsetWidth,
+      );
+    }
+    Element.prototype.getBoundingClientRect = originalGetBoundingClientRect;
+  };
 };
 
 const DOWN_KEY = {
@@ -108,15 +150,18 @@ const CTRL_K_KEY = {
 };
 
 describe('<DeviceListFilterBar />', () => {
+  let cleanupDomMocks: () => void;
+
   beforeEach(() => {
     jest.useFakeTimers();
-    mockMenuItemDomProperties();
+    cleanupDomMocks = mockMenuItemDomProperties();
   });
 
   afterEach(() => {
     jest.useRealTimers();
     cleanup();
     mockSelectedOptions.mockClear();
+    cleanupDomMocks();
   });
 
   it('should be able to select options', async () => {
