@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72127b91_e58b1171",
+        "filename": "milo/ui/jest.config.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-09T16:02:41Z",
+      "side": 1,
+      "message": "This fixes a warning from jest-slow-test-reporter that resulted from mock imports not resolving properly. Fixing this error should theoretically make our tests run a bit faster.",
+      "revId": "d59c9677a5aec9df34fc842ad43f1c27a97adf27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
