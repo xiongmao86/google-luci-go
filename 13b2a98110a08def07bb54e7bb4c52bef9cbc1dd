@@ -16,6 +16,24 @@
       "message": "missing deadline check?",
       "revId": "13b2a98110a08def07bb54e7bb4c52bef9cbc1dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb0b891_08622adc",
+        "filename": "resultdb/internal/services/resultdb/get_root_invocation_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-09T05:54:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c50ee8c_6135f152",
+      "revId": "13b2a98110a08def07bb54e7bb4c52bef9cbc1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
