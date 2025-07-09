@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "154a76e8_5fe8dcf1",
+        "filename": "common/ssh/fallback_agent.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-09T07:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "793a6f24_eb5ae058",
+      "revId": "65b87bb1630f98bd3f355578aa821f8b98e9e653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9e10609_d74326a3",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-08T22:47:40Z",
       "side": 1,
       "message": "You can type assert the interface like:\n\n```\ntype _ AgentChannel \u003d (*fallbackAgent)(nil}\n```\n\n(the compiler should optimize it out, but still type check it)\n\nto prevent them falling out of sync.  Also to document that it should implement the interface.",
+      "revId": "65b87bb1630f98bd3f355578aa821f8b98e9e653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c16316_40b0c42d",
+        "filename": "common/ssh/fallback_agent.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-09T07:30:30Z",
+      "side": 1,
+      "message": "Done. I assume you meant `var _ Agent \u003d (*fallbackAgent)(nil)` ?",
+      "parentUuid": "f9e10609_d74326a3",
       "revId": "65b87bb1630f98bd3f355578aa821f8b98e9e653",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f148f8_d6405fe7",
+        "filename": "common/ssh/fallback_agent.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-09T07:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a80de34_39851808",
+      "range": {
+        "startLine": 57,
+        "startChar": 13,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "65b87bb1630f98bd3f355578aa821f8b98e9e653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d51d388f_856960c8",
@@ -71,6 +131,30 @@
       "writtenOn": "2025-07-08T22:47:40Z",
       "side": 1,
       "message": "Return concrete type instead of interface.\n\n(FWIW you can return a private type on a public function, if it comes to that.  I think you can make this func private as well though)",
+      "range": {
+        "startLine": 70,
+        "startChar": 24,
+        "endLine": 70,
+        "endChar": 36
+      },
+      "revId": "65b87bb1630f98bd3f355578aa821f8b98e9e653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1c452b0_5f360f58",
+        "filename": "common/ssh/fallback_agent.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-09T07:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d51d388f_856960c8",
       "range": {
         "startLine": 70,
         "startChar": 24,
@@ -106,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12818858_ef58026f",
+        "filename": "common/ssh/luci_agent.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-09T07:30:30Z",
+      "side": 1,
+      "message": "Do you also want me to move everything here into agent.go?\n\nI split to keep generic SSH stuff in `agent.go` and LUCI specific handling in `luci_agent.go`.",
+      "parentUuid": "cb922984_875bc578",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "65b87bb1630f98bd3f355578aa821f8b98e9e653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c87ec59_8e6c5330",
         "filename": "common/ssh/luci_agent.go",
         "patchSetId": 5
@@ -117,6 +225,30 @@
       "writtenOn": "2025-07-08T22:47:40Z",
       "side": 1,
       "message": "rather than \"forwards requests\", I think this simply sends requests to an SSH agent (the client sends requests to the server/service).  The \"forwarding\" depends on what the caller does.",
+      "range": {
+        "startLine": 41,
+        "startChar": 22,
+        "endLine": 41,
+        "endChar": 39
+      },
+      "revId": "65b87bb1630f98bd3f355578aa821f8b98e9e653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d91ae89_de5e1fb0",
+        "filename": "common/ssh/luci_agent.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-09T07:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c87ec59_8e6c5330",
       "range": {
         "startLine": 41,
         "startChar": 22,
@@ -150,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "311e6f12_29872066",
+        "filename": "common/ssh/luci_agent.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-09T07:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74af6144_fde4989a",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "65b87bb1630f98bd3f355578aa821f8b98e9e653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "734bb24a_c9f3e8d5",
@@ -163,6 +319,30 @@
       "writtenOn": "2025-07-08T22:47:40Z",
       "side": 1,
       "message": "er, am I blind or are you missing a constructor for `LuciSSHAgent`?",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 17
+      },
+      "revId": "65b87bb1630f98bd3f355578aa821f8b98e9e653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "292f76ab_e72c8db7",
+        "filename": "common/ssh/luci_agent.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-09T07:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "734bb24a_c9f3e8d5",
       "range": {
         "startLine": 79,
         "startChar": 5,
@@ -196,6 +376,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7838598f_e17ef1d4",
+        "filename": "common/ssh/luci_agent.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-09T07:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7fa8ae3_cb7e108c",
+      "range": {
+        "startLine": 87,
+        "startChar": 29,
+        "endLine": 87,
+        "endChar": 31
+      },
+      "revId": "65b87bb1630f98bd3f355578aa821f8b98e9e653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f486e002_6bcb1084",
@@ -209,6 +413,24 @@
       "writtenOn": "2025-07-08T22:47:40Z",
       "side": 1,
       "message": "recommend keeping a type and its methods together.\n\ne.g., not:\n\n```\nLuciSSHAgent type\nLuciSSHAgent methods\nupstreamWithFallback type\nupstreamWithFallback methods\nLuciSSHAgent more methods\n```\n\ninstead do:\n\n```\nLuciSSHAgent type\nLuciSSHAgent methods\nupstreamWithFallback type\nupstreamWithFallback methods\n```\n\n(don\u0027t care much which type you do first, I think it\u0027s better to do the public ones first, but some people do the helpers first, even though declaration order doesn\u0027t matter in Go)\n\nAnother style thing, conventional to do\n\n```\ntype\nconstructor\nmethods\n```\n\nlooks like you have \n\n```\ntype\nmethods\n...\nconstructor\n```\n\nnot a huge problem, but it\u0027s less conventional",
+      "revId": "65b87bb1630f98bd3f355578aa821f8b98e9e653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "677de58f_01cd328f",
+        "filename": "common/ssh/luci_agent.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-09T07:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f486e002_6bcb1084",
       "revId": "65b87bb1630f98bd3f355578aa821f8b98e9e653",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -230,6 +452,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d48e086_5e87eb53",
+        "filename": "common/ssh/luci_agent.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-09T07:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "362ecfd2_4608e14a",
+      "revId": "65b87bb1630f98bd3f355578aa821f8b98e9e653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2014cfe_b51b18cb",
@@ -243,6 +483,30 @@
       "writtenOn": "2025-07-08T22:47:40Z",
       "side": 1,
       "message": "minor suggestion, but I think you could make this a dispatcher rather than `LuciSSHAgentExtensionDispatcher`\n\nMore specifically, you could have a list of handlers, and pass the message to each of them in sequence, and then each handler can say whether or not they want to handle/intercept the message based on the msgcode or perhaps even the body.\n\nMight be over-generalizing too early, leave it up to you.",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 31
+      },
+      "revId": "65b87bb1630f98bd3f355578aa821f8b98e9e653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "639fdcdc_99de3e5f",
+        "filename": "common/ssh/luci_agent.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-09T07:30:30Z",
+      "side": 1,
+      "message": "Re: pass message in sequence.\n\nI don\u0027t think that\u0027s necessary. SSH Agent extension is identified by ExtensionType in the extension request, so there should just be one caller (there\u0027s no point asking a extension handler to parse data intended for a different extension).",
+      "parentUuid": "e2014cfe_b51b18cb",
       "range": {
         "startLine": 151,
         "startChar": 5,
