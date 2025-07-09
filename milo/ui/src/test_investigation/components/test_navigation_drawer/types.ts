@@ -29,5 +29,10 @@ export interface TestNavigationTreeNode {
   children?: TestNavigationTreeNode[]; // undefined for leaf nodes.
   totalTests: number;
   failedTests: number;
+  flakyTests: number;
+  skippedTests: number;
+  errorTests: number;
+  precludedTests: number;
+  unknownTests: number;
   testVariant?: TestVariant; // present on leaf nodes only.
 }

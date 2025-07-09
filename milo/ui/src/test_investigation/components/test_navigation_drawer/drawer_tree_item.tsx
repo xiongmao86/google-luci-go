@@ -48,26 +48,11 @@ export function DrawerTreeItem({
     }
   };
 
-  const getSecondaryText = () => {
-    if (node.failedTests === undefined || node.totalTests === undefined) {
-      return undefined;
-    }
-    if (hasChildren) {
-      return `${node.failedTests || 0} failed (${node.totalTests || 0} total)`;
-    } else {
-      if (node.failedTests === 0) {
-        return 'Passed';
-      } else {
-        return 'Failed';
-      }
-    }
-  };
-
   return (
     <ExpandableListItem
       isExpanded={isExpanded}
       label={node.label}
-      secondaryText={getSecondaryText()}
+      status={node.testVariant.statusV2}
       onClick={handleItemClick}
       isSelected={
         currentTestId === node.testVariant?.testId &&

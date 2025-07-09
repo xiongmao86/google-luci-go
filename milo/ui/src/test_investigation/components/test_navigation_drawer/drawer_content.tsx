@@ -160,7 +160,6 @@ export function DrawerContent({
                     key={group.id}
                     isExpanded={!!openGroups[group.id]}
                     label={group.label}
-                    secondaryText={`${group.failedTests} failed (${group.totalTests} total)`}
                     onClick={() => toggleGroup(group.id)}
                   >
                     <List dense component="div" disablePadding>
