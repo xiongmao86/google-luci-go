@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46dd3ba5_53f9d1de",
+        "filename": "resultdb/internal/rootinvocations/shard_id.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-09T06:17:24Z",
+      "side": 1,
+      "message": "Tweaked wording a bit. Write throughput achieved by spreading data over multiple shards, but in any given write not using too many Spanner participants.",
+      "parentUuid": "8f485d3f_a0824ae0",
+      "revId": "73f63a5daa344f29315fc7db01b5f7a6f2836dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a94d4d4_6e3aab0d",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-09T05:46:30Z",
       "side": 1,
       "message": "nits: update this comment.",
+      "revId": "73f63a5daa344f29315fc7db01b5f7a6f2836dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e32349_75e3f8e4",
+        "filename": "resultdb/internal/rootinvocations/shard_id.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-09T06:17:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a94d4d4_6e3aab0d",
       "revId": "73f63a5daa344f29315fc7db01b5f7a6f2836dd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e940cc8_44f4c562",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-09T06:17:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13283ef6_56f8af4a",
+      "revId": "73f63a5daa344f29315fc7db01b5f7a6f2836dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ea1d2e5_0880f8b8",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-07-09T05:46:30Z",
       "side": 1,
       "message": "This method can be replaced with rootinvocations.ShardIDFromRowID, and use the ShardID type in workunits.readMulti?",
+      "revId": "73f63a5daa344f29315fc7db01b5f7a6f2836dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d92c5e3a_271d03f6",
+        "filename": "resultdb/internal/workunits/id.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-09T06:17:24Z",
+      "side": 1,
+      "message": "Updated the implementation to leverage rootinvocations.ShardIDFromRowID. I have left this method in place as I think it still makes sense (as the inverse of Key()).",
+      "parentUuid": "0ea1d2e5_0880f8b8",
       "revId": "73f63a5daa344f29315fc7db01b5f7a6f2836dd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
