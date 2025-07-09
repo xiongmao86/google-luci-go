@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4491994d_d7de0d65",
+        "filename": "lucicfg/pkg/scan_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-07-09T01:22:01Z",
+      "side": 1,
+      "message": "this may fail on Windows, we\u0027ll see",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 40
+      },
+      "revId": "542aacab7052a35465bbd566dcd758d3f68efaf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
