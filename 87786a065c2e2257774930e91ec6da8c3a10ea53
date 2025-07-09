@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "720a6d40_12bff1c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-09T00:37:36Z",
+      "side": 1,
+      "message": "When you say that this will have huge overhead, are you referring to the implementation of `ScanForRoots` doing a full tree walk? If that\u0027s what you were referring to, I just fixed that in the new patchset. If it\u0027s not, could you elaborate further?",
+      "parentUuid": "501ef604_249b73e0",
+      "revId": "87786a065c2e2257774930e91ec6da8c3a10ea53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b482311c_281899c7",
         "filename": "lucicfg/cli/cmds/fmt/fmt.go",
         "patchSetId": 3
@@ -48,6 +66,30 @@
       "writtenOn": "2025-07-08T18:16:49Z",
       "side": 1,
       "message": "nit: \"... It will be assumed the stdin content belongs to this file. The file doesn\u0027t need to exist.\" Or does it? Does it work with non-existing files? I suspect pkg.ScanForRoots may fail.",
+      "range": {
+        "startLine": 62,
+        "startChar": 14,
+        "endLine": 62,
+        "endChar": 64
+      },
+      "revId": "87786a065c2e2257774930e91ec6da8c3a10ea53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40d068c5_12364c35",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-09T00:37:36Z",
+      "side": 1,
+      "message": "Ah, good catch, it did fail for nonexistent files, but it wasn\u0027t supposed to. I\u0027ve now fixed that.",
+      "parentUuid": "b482311c_281899c7",
       "range": {
         "startLine": 62,
         "startChar": 14,
@@ -71,6 +113,30 @@
       "writtenOn": "2025-07-08T18:16:49Z",
       "side": 1,
       "message": "a single Write is sufficient: Write must writes all of the buffer to succeed (to return nil error)",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 3
+      },
+      "revId": "87786a065c2e2257774930e91ec6da8c3a10ea53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc65958b_d2bb54ba",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-09T00:37:36Z",
+      "side": 1,
+      "message": "Write must write all of the buffer to return nil error, but if it returns a non-nil error, that doesn\u0027t mean it\u0027s unrecoverable. If it\u0027s done a short write, you can recover by performing additional writes.",
+      "parentUuid": "c2dff732_722c6833",
       "range": {
         "startLine": 131,
         "startChar": 2,
