@@ -26,9 +26,6 @@ import (
 	"go.chromium.org/luci/common/logging"
 )
 
-// u2fEncoding is the encoding used by [u2fhost].
-var u2fEncoding = base64.RawURLEncoding
-
 // A localSKHandler implements local security key challenge.
 // Supports U2F USB HID.
 type localSKHandler struct {
@@ -45,20 +42,28 @@ func (h localSKHandler) Handle(ctx context.Context, c challenge) (*proposalReply
 	logging.Debugf(ctx, "Reauth localSKHandler.Handle: Got AppId %q", c.SecurityKey.AppID)
 	dc := c.SecurityKey.DeviceChallenges
 	if len(dc) == 0 {
-		return nil, errors.Reason("handle security key challenge: no device challenges available").Err()
+		return nil, errors.New("handle security key challenge: no device challenges available")
 	}
 	reqs := make([]u2fhost.AuthenticateRequest, len(dc))
 	for i := range dc {
+		challenge, err := u2fFromReAuth(dc[i].Challenge)
+		if err != nil {
+			return nil, errors.Fmt("handle security key challenge: encode challenge for device %d: %s", i, err)
+		}
+		keyHandle, err := u2fFromReAuth(dc[i].KeyHandle)
+		if err != nil {
+			return nil, errors.Fmt("handle security key challenge: encode key handle for device %d: %s", i, err)
+		}
 		reqs[i] = u2fhost.AuthenticateRequest{
-			Challenge: u2fEncoding.EncodeToString(dc[i].Challenge),
+			Challenge: challenge,
 			Facet:     h.facetID,
 			AppId:     c.SecurityKey.AppID,
-			KeyHandle: u2fEncoding.EncodeToString(dc[i].KeyHandle),
+			KeyHandle: keyHandle,
 		}
 	}
 	d := u2fhost.Devices()
 	if len(d) == 0 {
-		return nil, errors.Reason("handle security key challenge: no devices available").Err()
+		return nil, errors.New("handle security key challenge: no devices available")
 	}
 	var openDevices []u2fhost.Device
 	for _, d := range d {
@@ -77,43 +82,37 @@ func (h localSKHandler) Handle(ctx context.Context, c challenge) (*proposalReply
 			logging.Warningf(ctx, "Error authenticating U2F device: %s", err)
 			continue
 		}
-		var clientData []byte
-		var signatureData []byte
-		var keyHandle []byte
-		var authenticatorData []byte
-		clientData, err = u2fEncoding.DecodeString(resp.ClientData)
+
+		clientData, err := reAuthFromU2F(resp.ClientData)
 		if err != nil {
-			logging.Warningf(ctx, "Error decoding data: %s", err)
-			continue
+			return nil, errors.Fmt("handle security key challenge: encode client data: %s", err)
 		}
-		signatureData, err = u2fEncoding.DecodeString(resp.SignatureData)
+		signatureData, err := reAuthFromU2F(resp.SignatureData)
 		if err != nil {
-			logging.Warningf(ctx, "Error decoding data: %s", err)
-			continue
+			return nil, errors.Fmt("handle security key challenge: encode signature data: %s", err)
 		}
-		keyHandle, err = u2fEncoding.DecodeString(resp.KeyHandle)
+		keyHandle, err := reAuthFromU2F(resp.KeyHandle)
 		if err != nil {
-			logging.Warningf(ctx, "Error decoding data: %s", err)
-			continue
+			return nil, errors.Fmt("handle security key challenge: encode key handle: %s", err)
 		}
-		authenticatorData, err = u2fEncoding.DecodeString(resp.AuthenticatorData)
+		authenticatorData, err := reAuthFromU2F(resp.AuthenticatorData)
 		if err != nil {
-			logging.Warningf(ctx, "Error decoding data: %s", err)
-			continue
+			return nil, errors.Fmt("handle security key challenge: encode authenticator data: %s", err)
 		}
+
 		return &proposalReply{
 			SecurityKey: skReply{
 				AppID:             req.AppId,
 				ClientData:        clientData,
 				SignatureData:     signatureData,
 				KeyHandle:         keyHandle,
-				ReplyType:         "U2F",
+				ReplyType:         skU2F,
 				AuthenticatorData: authenticatorData,
 			},
 		}, nil
 	}
 	// Use error from last request
-	return nil, errors.Annotate(err, "localSKHandler.Handle").Err()
+	return nil, errors.Fmt("localSKHandler.Handle: %s", err)
 }
 
 // authWithDevices attempts to authenticate the request with the given devices.
@@ -179,4 +178,38 @@ func authWithDevices(ctx context.Context, d []u2fhost.Device, req *u2fhost.Authe
 		errs = append(errs, err)
 	}
 	return nil, errs.AsError()
+}
+
+// u2fEncoding is the encoding used by [u2fhost].
+var u2fEncoding = base64.RawURLEncoding
+
+// u2fFromReAuth converts ReAuth base64 to [u2fhost].
+func u2fFromReAuth(s string) (string, error) {
+	s2, err := transcodeBasee64(u2fEncoding, reauthEncoding, s)
+	if err != nil {
+		return "", errors.Fmt("u2fFromReAuth: %s", err)
+	}
+	return s2, nil
+}
+
+// reAuthFromU2f converts a [u2fhost] base64 string to ReAuth.
+func reAuthFromU2F(s string) (string, error) {
+	s2, err := transcodeBasee64(reauthEncoding, u2fEncoding, s)
+	if err != nil {
+		return "", errors.Fmt("reAuthFromU2F: %s", err)
+	}
+	return s2, nil
+}
+
+type base64Encoding interface {
+	DecodeString(string) ([]byte, error)
+	EncodeToString([]byte) string
+}
+
+func transcodeBasee64(to, from base64Encoding, s string) (string, error) {
+	d, err := from.DecodeString(s)
+	if err != nil {
+		return "", err
+	}
+	return to.EncodeToString(d), nil
 }
