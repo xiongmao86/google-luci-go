@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eab59df8_40936f37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-09T15:30:35Z",
+      "side": 1,
+      "message": "Nit: I believe the bug id mentioned in the commit message points to a wrong bug.",
+      "revId": "c89e1c2dc56a01f061882b007feecbdfc3335c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
