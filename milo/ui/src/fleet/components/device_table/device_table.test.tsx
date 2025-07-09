@@ -18,6 +18,7 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
   within,
 } from '@testing-library/react';
 
@@ -238,34 +239,29 @@ const getPrevPageButton = () => {
   return screen.getByLabelText('Go to previous page');
 };
 
-const goToNextPage = async () => {
-  await act(async () => fireEvent.click(getNextPageButton()));
+const goToNextPage = () => {
+  fireEvent.click(getNextPageButton());
 };
 
-const goToPrevPage = async () => {
-  await act(async () => fireEvent.click(getPrevPageButton()));
+const goToPrevPage = () => {
+  fireEvent.click(getPrevPageButton());
 };
 
-const changePageSize = async (size: number) => {
-  await act(async () =>
-    fireEvent.mouseDown(screen.getByLabelText('Rows per page:')),
-  );
-
+const changePageSize = (size: number) => {
+  fireEvent.mouseDown(screen.getByLabelText('Rows per page:'));
   const newSizeOption = screen
     .getAllByRole('option')
     .find((option) => option.getAttribute('data-value') === String(size))!;
-  await act(async () => fireEvent.click(newSizeOption));
+  fireEvent.click(newSizeOption);
 };
 
-const openExportMenu = async () => {
-  await act(async () =>
-    fireEvent.click(screen.getByRole('button', { name: 'Export' })),
-  );
+const openExportMenu = () => {
+  fireEvent.click(screen.getByRole('button', { name: 'Export' }));
 };
 
-const selectNthRow = async (index: number) => {
+const selectNthRow = (index: number) => {
   const checkBox = within(getNthRow(index)!).getByLabelText('Select row');
-  await act(async () => fireEvent.click(checkBox));
+  fireEvent.click(checkBox);
 };
 
 describe('<DeviceTable />', () => {
@@ -286,10 +282,10 @@ describe('<DeviceTable />', () => {
       </FakeContextProvider>,
     );
 
-    await act(() => jest.runAllTimersAsync());
-
-    expect(getTableVisibleColumns()).toEqual(
-      expect.arrayContaining(DEFAULT_COLUMNS),
+    await waitFor(() =>
+      expect(getTableVisibleColumns()).toEqual(
+        expect.arrayContaining(DEFAULT_COLUMNS),
+      ),
     );
   });
 
@@ -302,10 +298,10 @@ describe('<DeviceTable />', () => {
       </FakeContextProvider>,
     );
 
-    await act(() => jest.runAllTimersAsync());
-
-    expect(getTableVisibleColumns()).toEqual(
-      expect.arrayContaining(['id', 'dut_id']),
+    await waitFor(() =>
+      expect(getTableVisibleColumns()).toEqual(
+        expect.arrayContaining(['id', 'dut_id']),
+      ),
     );
   });
 
@@ -316,19 +312,18 @@ describe('<DeviceTable />', () => {
       </FakeContextProvider>,
     );
 
-    await act(() => jest.runAllTimersAsync());
+    await screen.findByText('1-5 of more than 5');
 
     expect(getNthRow(0)).toHaveAttribute('data-id', '1');
     expect(getPageRowCount()).toBe(5);
-    expect(screen.getByText('1-5 of more than 5')).toBeInTheDocument();
     expect(getNextPageButton()).toBeEnabled();
     expect(getPrevPageButton()).toBeDisabled();
 
-    await changePageSize(10);
+    changePageSize(10);
+    await screen.findByText('1-10 of more than 10');
 
     expect(getNthRow(0)).toHaveAttribute('data-id', '1');
     expect(getPageRowCount()).toBe(10);
-    expect(screen.getByText('1-10 of more than 10')).toBeInTheDocument();
     expect(getNextPageButton()).toBeEnabled();
     expect(getPrevPageButton()).toBeDisabled();
   });
@@ -340,36 +335,35 @@ describe('<DeviceTable />', () => {
       </FakeContextProvider>,
     );
 
-    await act(() => jest.runAllTimersAsync());
+    await screen.findByText('1-5 of more than 5');
 
     expect(getNthRow(0)).toHaveAttribute('data-id', '1');
     expect(getPageRowCount()).toBe(5);
-    expect(screen.getByText('1-5 of more than 5')).toBeInTheDocument();
     expect(getNextPageButton()).toBeEnabled();
     expect(getPrevPageButton()).toBeDisabled();
 
-    await goToNextPage();
+    goToNextPage();
+    await screen.findByText('6-10 of more than 10');
 
     expect(getNthRow(0)).toHaveAttribute('data-id', '6');
     expect(getPageRowCount()).toBe(5);
-    expect(screen.getByText('6-10 of more than 10')).toBeInTheDocument();
     expect(getNextPageButton()).toBeEnabled();
     expect(getPrevPageButton()).toBeEnabled();
 
     // Last page
-    await goToNextPage();
+    goToNextPage();
+    await screen.findByText('11-13 of 13');
 
     expect(getNthRow(0)).toHaveAttribute('data-id', '11');
     expect(getPageRowCount()).toBe(3);
-    expect(screen.getByText('11-13 of 13')).toBeInTheDocument();
     expect(getNextPageButton()).toBeDisabled();
     expect(getPrevPageButton()).toBeEnabled();
 
-    await goToPrevPage();
+    goToPrevPage();
+    await screen.findByText('6-10 of more than 10');
 
     expect(getNthRow(0)).toHaveAttribute('data-id', '6');
     expect(getPageRowCount()).toBe(5);
-    expect(screen.getByText('6-10 of more than 10')).toBeInTheDocument();
     expect(getNextPageButton()).toBeEnabled();
     expect(getPrevPageButton()).toBeEnabled();
   });
@@ -381,47 +375,46 @@ describe('<DeviceTable />', () => {
       </FakeContextProvider>,
     );
 
-    await act(() => jest.runAllTimersAsync());
+    await screen.findByText('1-5 of more than 5');
 
     expect(getNthRow(0)).toHaveAttribute('data-id', '1');
     expect(getPageRowCount()).toBe(5);
-    expect(screen.getByText('1-5 of more than 5')).toBeInTheDocument();
     expect(getNextPageButton()).toBeEnabled();
     expect(getPrevPageButton()).toBeDisabled();
 
-    await goToNextPage();
+    goToNextPage();
+    await screen.findByText('6-10 of more than 10');
 
     expect(getNthRow(0)).toHaveAttribute('data-id', '6');
     expect(getPageRowCount()).toBe(5);
-    expect(screen.getByText('6-10 of more than 10')).toBeInTheDocument();
     expect(getNextPageButton()).toBeEnabled();
     expect(getPrevPageButton()).toBeEnabled();
 
     // Last page
-    await goToNextPage();
+    goToNextPage();
+    await screen.findByText('11-13 of 13');
 
     expect(getNthRow(0)).toHaveAttribute('data-id', '11');
     expect(getPageRowCount()).toBe(3);
+    expect(getNextPageButton()).toBeDisabled();
+    expect(getPrevPageButton()).toBeEnabled();
+
+    changePageSize(3);
+    await waitFor(() => expect(getPageRowCount()).toBe(3));
+
+    expect(getNthRow(0)).toHaveAttribute('data-id', '11');
     expect(screen.getByText('11-13 of 13')).toBeInTheDocument();
     expect(getNextPageButton()).toBeDisabled();
     expect(getPrevPageButton()).toBeEnabled();
 
-    await changePageSize(3);
-
-    expect(getNthRow(0)).toHaveAttribute('data-id', '11');
-    expect(getPageRowCount()).toBe(3);
-    expect(screen.getByText('11-13 of 13')).toBeInTheDocument();
-    expect(getNextPageButton()).toBeDisabled();
-    expect(getPrevPageButton()).toBeEnabled();
-
-    await goToPrevPage();
+    goToPrevPage();
+    await screen.findByText('6-8 of more than 8');
 
     expect(getNthRow(0)).toHaveAttribute('data-id', '6');
     expect(getPageRowCount()).toBe(3);
-    expect(screen.getByText('6-8 of more than 8')).toBeInTheDocument();
     expect(getNextPageButton()).toBeEnabled();
     expect(getPrevPageButton()).toBeEnabled();
-  }, 6000);
+  });
 
   it('should show total row count in pagination when it is provided', async () => {
     render(
@@ -443,10 +436,9 @@ describe('<DeviceTable />', () => {
       </FakeContextProvider>,
     );
 
-    await act(() => jest.runAllTimersAsync());
+    openExportMenu();
 
-    await openExportMenu();
-
+    await screen.findByRole('menuitem', { name: 'Export all (CSV)' });
     expect(
       screen.getByRole('menuitem', {
         name: 'Export all (CSV)',
@@ -500,10 +492,10 @@ describe('<DeviceTable />', () => {
       </FakeContextProvider>,
     );
 
-    await act(() => jest.runAllTimersAsync());
-
-    await selectNthRow(4);
-    await openExportMenu();
+    await screen.findByText('1-5 of more than 5');
+    selectNthRow(4);
+    openExportMenu();
+    await screen.findByRole('menuitem', { name: 'Export selected (CSV)' });
 
     expect(
       screen.getByRole('menuitem', {

@@ -1,4 +1,4 @@
-// Copyright 2025 The LUCI Authors.
+// Copyright 2024 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,326 +18,524 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
   within,
 } from '@testing-library/react';
-import { useEffect, useState } from 'react';
 
-import { SelectedOptions } from '@/fleet/types';
+import {
+  getPageSize,
+  getPageToken,
+  getPrevFullRowCount,
+  usePagerContext,
+} from '@/common/components/params_pager';
+import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
+import {
+  Device,
+  DeviceState,
+  DeviceType,
+  ExportDevicesToCSVRequest,
+} from '@/proto/go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/service.pb';
+import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider';
 
-import { DeviceListFilterBar } from './device_list_filter_bar';
-import { TEST_FILTER_OPTIONS } from './mock_data';
+import { DeviceTable } from './device_table';
 
-const mockSelectedOptions = jest.fn();
+const COLUMNS: string[] = ['id', 'dut_id', 'state', 'type'];
 
-const TestComponent = () => {
-  const [selectedOptions, setSelectedOptions] = useState<SelectedOptions>({});
-  useEffect(() => {
-    mockSelectedOptions(selectedOptions);
-  }, [selectedOptions]);
+const DEFAULT_COLUMNS: string[] = ['id', 'dut_id', 'state'];
 
+const MOCK_DEVICES: Device[] = [
+  {
+    id: '1',
+    dutId: 'dut-1',
+    type: DeviceType.DEVICE_TYPE_PHYSICAL,
+    state: DeviceState.DEVICE_STATE_AVAILABLE,
+    address: undefined,
+    deviceSpec: undefined,
+  },
+  {
+    id: '2',
+    dutId: 'dut-2',
+    type: DeviceType.DEVICE_TYPE_VIRTUAL,
+    state: DeviceState.DEVICE_STATE_LEASED,
+    address: undefined,
+    deviceSpec: undefined,
+  },
+  {
+    id: '3',
+    dutId: 'dut-3',
+    type: DeviceType.DEVICE_TYPE_PHYSICAL,
+    state: DeviceState.DEVICE_STATE_AVAILABLE,
+    address: undefined,
+    deviceSpec: undefined,
+  },
+  {
+    id: '4',
+    dutId: 'dut-4',
+    type: DeviceType.DEVICE_TYPE_VIRTUAL,
+    state: DeviceState.DEVICE_STATE_LEASED,
+    address: undefined,
+    deviceSpec: undefined,
+  },
+  {
+    id: '5',
+    dutId: 'dut-5',
+    type: DeviceType.DEVICE_TYPE_PHYSICAL,
+    state: DeviceState.DEVICE_STATE_AVAILABLE,
+    address: undefined,
+    deviceSpec: undefined,
+  },
+  {
+    id: '6',
+    dutId: 'dut-6',
+    type: DeviceType.DEVICE_TYPE_VIRTUAL,
+    state: DeviceState.DEVICE_STATE_LEASED,
+    address: undefined,
+    deviceSpec: undefined,
+  },
+  {
+    id: '7',
+    dutId: 'dut-7',
+    type: DeviceType.DEVICE_TYPE_PHYSICAL,
+    state: DeviceState.DEVICE_STATE_AVAILABLE,
+    address: undefined,
+    deviceSpec: undefined,
+  },
+  {
+    id: '8',
+    dutId: 'dut-8',
+    type: DeviceType.DEVICE_TYPE_VIRTUAL,
+    state: DeviceState.DEVICE_STATE_LEASED,
+    address: undefined,
+    deviceSpec: undefined,
+  },
+  {
+    id: '9',
+    dutId: 'dut-9',
+    type: DeviceType.DEVICE_TYPE_PHYSICAL,
+    state: DeviceState.DEVICE_STATE_AVAILABLE,
+    address: undefined,
+    deviceSpec: undefined,
+  },
+  {
+    id: '10',
+    dutId: 'dut-10',
+    type: DeviceType.DEVICE_TYPE_VIRTUAL,
+    state: DeviceState.DEVICE_STATE_LEASED,
+    address: undefined,
+    deviceSpec: undefined,
+  },
+  {
+    id: '11',
+    dutId: 'dut-11',
+    type: DeviceType.DEVICE_TYPE_PHYSICAL,
+    state: DeviceState.DEVICE_STATE_AVAILABLE,
+    address: undefined,
+    deviceSpec: undefined,
+  },
+  {
+    id: '12',
+    dutId: 'dut-12',
+    type: DeviceType.DEVICE_TYPE_VIRTUAL,
+    state: DeviceState.DEVICE_STATE_LEASED,
+    address: undefined,
+    deviceSpec: undefined,
+  },
+  {
+    id: '13',
+    dutId: 'dut-13',
+    type: DeviceType.DEVICE_TYPE_PHYSICAL,
+    state: DeviceState.DEVICE_STATE_AVAILABLE,
+    address: undefined,
+    deviceSpec: undefined,
+  },
+];
+
+function TestComponent({
+  withKnownTotalRowCount = false,
+}: {
+  withKnownTotalRowCount?: boolean;
+}) {
+  const pagerCtx = usePagerContext({
+    pageSizeOptions: [3, 5, 10],
+    defaultPageSize: 5,
+  });
+
+  const totalRowCount = MOCK_DEVICES.length;
+
+  const [searchParams] = useSyncedSearchParams();
+  const pageToken = getPageToken(pagerCtx, searchParams);
+  const pageSize = getPageSize(pagerCtx, searchParams);
+
+  // Consider pageToken is simply page's first element index in MOCK_ROWS
+  const currentIndex = Number(pageToken);
+  const currentDevices = MOCK_DEVICES.slice(
+    currentIndex,
+    currentIndex + pageSize,
+  );
+  const currentRowCount = getPrevFullRowCount(pagerCtx) + currentDevices.length;
+  const nextPageToken =
+    currentRowCount < totalRowCount ? String(currentRowCount) : '';
   return (
-    <DeviceListFilterBar
-      filterOptions={TEST_FILTER_OPTIONS}
-      selectedOptions={selectedOptions}
-      onSelectedOptionsChange={setSelectedOptions}
+    <DeviceTable
+      devices={currentDevices}
+      columnIds={COLUMNS}
+      nextPageToken={nextPageToken}
+      pagerCtx={pagerCtx}
+      isError={false}
+      error={undefined}
+      isLoading={false}
+      isLoadingColumns={false}
+      totalRowCount={withKnownTotalRowCount ? totalRowCount : undefined}
+      currentTaskMap={new Map<string, string>()}
     />
+  );
+}
+
+jest.mock('@toolpad/core/useNotifications', () => ({
+  useNotifications: () => ({
+    show: jest.fn(),
+  }),
+}));
+
+const mockFleetConsoleClient = {
+  ExportDevicesToCSV: {
+    query: jest.fn().mockReturnValue({
+      queryKey: ['todos'],
+      queryFn: jest.fn(),
+    }),
+  },
+};
+
+jest.mock('@/fleet/hooks/prpc_clients', () => ({
+  useFleetConsoleClient: () => mockFleetConsoleClient,
+}));
+
+const getTableVisibleColumns = () => {
+  const grid = screen.getByRole('grid');
+  grid.focus();
+  return screen
+    .getAllByRole('columnheader')
+    .map((element) => element.getAttribute('data-field'))
+    .filter((column) => column !== null);
+};
+
+const getNthRow = (index: number) => {
+  return screen
+    .getAllByRole('row')
+    .find((row) => row.getAttribute('data-rowindex') === String(index));
+};
+
+const getPageRowCount = () => {
+  return screen
+    .getAllByRole('row')
+    .filter((row) => row.hasAttribute('data-rowindex')).length;
+};
+
+const getNextPageButton = () => {
+  return screen.getByLabelText('Go to next page');
+};
+
+const getPrevPageButton = () => {
+  return screen.getByLabelText('Go to previous page');
+};
+
+const goToNextPage = () => {
+  fireEvent.click(getNextPageButton());
+};
+
+const goToPrevPage = () => {
+  fireEvent.click(getPrevPageButton());
+};
+
+const changePageSize = (size: number) => {
+  fireEvent.mouseDown(screen.getByLabelText('Rows per page:'));
+  const newSizeOption = screen
+    .getAllByRole('option')
+    .find((option) => option.getAttribute('data-value') === String(size))!;
+  fireEvent.click(newSizeOption);
+};
+
+const openExportMenu = async () => {
+  await act(async () =>
+    fireEvent.click(screen.getByRole('button', { name: 'Export' })),
   );
 };
 
-function click(texts: string[]) {
-  texts.forEach((txt) => fireEvent.click(screen.getByText(txt)));
-}
-function keyDown(key: object) {
-  fireEvent.keyDown(document.activeElement!, key);
-}
-
-// following https://github.com/TanStack/virtual/issues/641
-// we are using virtualized list, measuring height of each element in a DOM
-// which doesn't exist in the scope of tests, so we can mock it instead
-const mockMenuItemDomProperties = () => {
-  Element.prototype.getBoundingClientRect = jest.fn(() => {
-    return {
-      width: 120,
-      height: 32,
-      top: 0,
-      left: 0,
-      bottom: 0,
-      right: 0,
-    } as DOMRect;
-  });
+const selectNthRow = async (index: number) => {
+  const checkBox = within(getNthRow(index)!).getByLabelText('Select row');
+  fireEvent.click(checkBox);
 };
 
-const DOWN_KEY = {
-  key: 'ArrowDown',
-  code: 'ArrowDown',
-};
-const RIGHT_KEY = {
-  key: 'ArrowRight',
-  code: 'ArrowRight',
-};
-const SPACE_KEY = {
-  key: ' ',
-  code: 'Space',
-};
-const ENTER_KEY = {
-  key: 'Enter',
-  code: 'Enter',
-};
-const CTRL_ENTER_KEY = {
-  key: 'Enter',
-  code: 'Enter',
-  ctrlKey: true,
-};
-const BACKSPACE_KEY = {
-  key: 'Backspace',
-  code: 'Backspace',
-};
-const A_KEY = {
-  key: 'a',
-  code: 'KeyA',
-};
-const CTRL_J_KEY = {
-  key: 'j',
-  code: 'KeyJ',
-  ctrlKey: true,
-};
-const CTRL_K_KEY = {
-  key: 'k',
-  code: 'KeyK',
-  ctrlKey: true,
-};
-
-describe('<DeviceListFilterBar />', () => {
+describe('<DeviceTable />', () => {
   beforeEach(() => {
     jest.useFakeTimers();
-    mockMenuItemDomProperties();
   });
 
   afterEach(() => {
     jest.useRealTimers();
+    jest.clearAllMocks();
     cleanup();
-    mockSelectedOptions.mockClear();
   });
 
-  it('should be able to select options', async () => {
-    render(<TestComponent />);
+  it('should start with default columns when no specified columns in the url', async () => {
+    render(
+      <FakeContextProvider>
+        <TestComponent />
+      </FakeContextProvider>,
+    );
 
-    click(['Add filter', 'Option 1', 'The first option', 'Apply']);
-    expect(
-      screen.queryByText('1 | [ Option 1 ]: The first option'),
-    ).toBeInTheDocument();
-    expect(mockSelectedOptions).toHaveBeenLastCalledWith({
-      'val-1': ['o11'],
-    } as SelectedOptions);
+    await waitFor(() =>
+      expect(getTableVisibleColumns()).toEqual(
+        expect.arrayContaining(DEFAULT_COLUMNS),
+      ),
+    );
+  });
+
+  it('should start with columns specified in the url', async () => {
+    render(
+      <FakeContextProvider
+        routerOptions={{ initialEntries: ['?c=id&c=dut_id'] }}
+      >
+        <TestComponent />
+      </FakeContextProvider>,
+    );
+
+    await waitFor(() =>
+      expect(getTableVisibleColumns()).toEqual(
+        expect.arrayContaining(['id', 'dut_id']),
+      ),
+    );
+  });
+
+  it('should reflect page size change properly', async () => {
+    render(
+      <FakeContextProvider>
+        <TestComponent />
+      </FakeContextProvider>,
+    );
+
+    await screen.findByText('1-5 of more than 5');
+
+    expect(getNthRow(0)).toHaveAttribute('data-id', '1');
+    expect(getPageRowCount()).toBe(5);
+    expect(getNextPageButton()).toBeEnabled();
+    expect(getPrevPageButton()).toBeDisabled();
+
+    changePageSize(10);
+    await screen.findByText('1-10 of more than 10');
+
+    expect(getNthRow(0)).toHaveAttribute('data-id', '1');
+    expect(getPageRowCount()).toBe(10);
+    expect(getNextPageButton()).toBeEnabled();
+    expect(getPrevPageButton()).toBeDisabled();
+  });
+
+  it('should navigate between pages properly', async () => {
+    render(
+      <FakeContextProvider>
+        <TestComponent />
+      </FakeContextProvider>,
+    );
+
+    await screen.findByText('1-5 of more than 5');
+
+    expect(getNthRow(0)).toHaveAttribute('data-id', '1');
+    expect(getPageRowCount()).toBe(5);
+    expect(getNextPageButton()).toBeEnabled();
+    expect(getPrevPageButton()).toBeDisabled();
+
+    goToNextPage();
+    await screen.findByText('6-10 of more than 10');
+
+    expect(getNthRow(0)).toHaveAttribute('data-id', '6');
+    expect(getPageRowCount()).toBe(5);
+    expect(getNextPageButton()).toBeEnabled();
+    expect(getPrevPageButton()).toBeEnabled();
+
+    // Last page
+    goToNextPage();
+    await screen.findByText('11-13 of 13');
+
+    expect(getNthRow(0)).toHaveAttribute('data-id', '11');
+    expect(getPageRowCount()).toBe(3);
+    expect(getNextPageButton()).toBeDisabled();
+    expect(getPrevPageButton()).toBeEnabled();
+
+    goToPrevPage();
+    await screen.findByText('6-10 of more than 10');
+
+    expect(getNthRow(0)).toHaveAttribute('data-id', '6');
+    expect(getPageRowCount()).toBe(5);
+    expect(getNextPageButton()).toBeEnabled();
+    expect(getPrevPageButton()).toBeEnabled();
+  });
+
+  it('should preserve the current pagination state and honor new page size for the subsequent pages if the page size changes', async () => {
+    render(
+      <FakeContextProvider>
+        <TestComponent />
+      </FakeContextProvider>,
+    );
+
+    await screen.findByText('1-5 of more than 5');
+
+    expect(getNthRow(0)).toHaveAttribute('data-id', '1');
+    expect(getPageRowCount()).toBe(5);
+    expect(getNextPageButton()).toBeEnabled();
+    expect(getPrevPageButton()).toBeDisabled();
+
+    goToNextPage();
+    await screen.findByText('6-10 of more than 10');
+
+    expect(getNthRow(0)).toHaveAttribute('data-id', '6');
+    expect(getPageRowCount()).toBe(5);
+    expect(getNextPageButton()).toBeEnabled();
+    expect(getPrevPageButton()).toBeEnabled();
+
+    // Last page
+    goToNextPage();
+    await screen.findByText('11-13 of 13');
+
+    expect(getNthRow(0)).toHaveAttribute('data-id', '11');
+    expect(getPageRowCount()).toBe(3);
+    expect(getNextPageButton()).toBeDisabled();
+    expect(getPrevPageButton()).toBeEnabled();
+
+    changePageSize(3);
+    await waitFor(() => expect(getPageRowCount()).toBe(3));
+
+    expect(getNthRow(0)).toHaveAttribute('data-id', '11');
+    expect(screen.getByText('11-13 of 13')).toBeInTheDocument();
+    expect(getNextPageButton()).toBeDisabled();
+    expect(getPrevPageButton()).toBeEnabled();
+
+    goToPrevPage();
+    await screen.findByText('6-8 of more than 8');
+
+    expect(getNthRow(0)).toHaveAttribute('data-id', '6');
+    expect(getPageRowCount()).toBe(3);
+    expect(getNextPageButton()).toBeEnabled();
+    expect(getPrevPageButton()).toBeEnabled();
+  });
+
+  it('should show total row count in pagination when it is provided', async () => {
+    render(
+      <FakeContextProvider>
+        <TestComponent withKnownTotalRowCount={true} />
+      </FakeContextProvider>,
+    );
+
     await act(() => jest.runAllTimersAsync());
 
-    click(['1 | [ Option 1 ]: The first option', 'The second option', 'Apply']);
-    expect(
-      screen.queryByText(
-        '2 | [ Option 1 ]: The first option, The second option',
-      ),
-    ).toBeInTheDocument();
-    expect(mockSelectedOptions).toHaveBeenLastCalledWith({
-      'val-1': ['o11', 'o12'],
-    });
-    await act(() => jest.runAllTimersAsync());
-
-    click(['Add filter', 'Option 2', 'The second option', 'Apply']);
-    expect(
-      screen.queryByText(
-        '2 | [ Option 1 ]: The first option, The second option',
-      ),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByText('1 | [ Option 2 ]: The second option'),
-    ).toBeInTheDocument();
-    expect(mockSelectedOptions).toHaveBeenLastCalledWith({
-      'val-1': ['o11', 'o12'],
-      'val-2': ['o22'],
-    });
+    expect(getPageRowCount()).toBe(5);
+    expect(screen.getByText('1-5 of 13')).toBeInTheDocument();
   });
 
-  it('should work correctly with filtered values', async () => {
-    render(<TestComponent />);
+  it('should have export csv buttons properly set up', async () => {
+    render(
+      <FakeContextProvider>
+        <TestComponent />
+      </FakeContextProvider>,
+    );
 
-    click(['Add filter']);
-
-    const search = screen.getByPlaceholderText('search');
-
-    const searchQuery = 'third';
-    fireEvent.change(search, { target: { value: searchQuery } });
-    expect(search).toHaveValue(searchQuery);
-
-    expect(screen.queryByText('Option 1')).not.toBeInTheDocument();
-    expect(screen.queryByText('Option 4')).toBeInTheDocument();
-
-    click(['Option 4']);
-
-    const thirdOption = screen.getAllByText(
-      // this search is agnostic to our highlighting mechanism
-      (_, element) => element?.textContent === 'The third option',
-    )[0];
-
-    expect(thirdOption).toBeInTheDocument();
-
-    fireEvent.click(thirdOption);
-    click(['Apply']);
+    await act(() => openExportMenu());
 
     expect(
-      screen.queryByText('1 | [ Option 4 ]: The third option'),
+      screen.getByRole('menuitem', {
+        name: 'Export all (CSV)',
+      }),
     ).toBeInTheDocument();
-  });
-
-  it('should cancel the selection when clicking on cancel', () => {
-    render(<TestComponent />);
-
-    click(['Add filter', 'Option 1', 'The first option', 'Cancel']);
     expect(
-      screen.queryByText('1 | [ Option 1 ]: The first option'),
-    ).not.toBeInTheDocument();
-    expect(mockSelectedOptions).not.toHaveBeenLastCalledWith({
-      'val-1': { o11: true },
-    });
-    expect(mockSelectedOptions).not.toHaveBeenLastCalledWith({
-      'val-1': ['o11'],
-    });
-  });
-
-  it('should clear the selection when changing the open category', () => {
-    render(<TestComponent />);
-
-    click(['Add filter', 'Option 1', 'The first option']);
-    expect(
-      within(screen.getByText('The first option').closest('li')!).getByRole(
-        'checkbox',
-      ),
-    ).toBeChecked();
-
-    click(['Option 2', 'Option 1']);
-
-    expect(
-      within(screen.getByText('The first option').closest('li')!).getByRole(
-        'checkbox',
-      ),
-    ).not.toBeChecked();
-  });
-
-  it('should remove a filter when clicking on the x', () => {
-    render(<TestComponent />);
-
-    click(['Add filter', 'Option 1', 'The first option', 'Apply']);
-    expect(
-      screen.queryByText('1 | [ Option 1 ]: The first option'),
+      screen.getByRole('menuitem', {
+        name: 'Export current page (CSV)',
+      }),
     ).toBeInTheDocument();
-    expect(mockSelectedOptions).toHaveBeenLastCalledWith({
-      'val-1': ['o11'],
-    });
 
-    fireEvent.click(screen.getByTestId('CancelIcon'));
     expect(
-      screen.queryByText('1 | [ Option 1 ]: The first option'),
-    ).not.toBeInTheDocument();
-    expect(mockSelectedOptions).toHaveBeenLastCalledWith({
-      'val-1': [],
-    });
+      mockFleetConsoleClient.ExportDevicesToCSV.query,
+    ).toHaveBeenCalledTimes(2);
+    expect(
+      mockFleetConsoleClient.ExportDevicesToCSV.query.mock.calls[0][0],
+    ).toEqual(
+      ExportDevicesToCSVRequest.fromPartial({
+        columns: [
+          { name: 'id', displayName: 'ID' },
+          { name: 'dut_id', displayName: 'Dut ID' },
+          { name: 'state', displayName: 'Lease state' },
+        ],
+        orderBy: '',
+        filter: '',
+        ids: undefined,
+      }),
+    );
+    expect(
+      mockFleetConsoleClient.ExportDevicesToCSV.query.mock.calls[1][0],
+    ).toEqual(
+      ExportDevicesToCSVRequest.fromPartial({
+        columns: [
+          { name: 'id', displayName: 'ID' },
+          { name: 'dut_id', displayName: 'Dut ID' },
+          { name: 'state', displayName: 'Lease state' },
+        ],
+        orderBy: '',
+        filter: '',
+        ids: ['1', '2', '3', '4', '5'],
+      }),
+    );
   });
 
-  describe('should work with a keyboard', () => {
-    it('should be able to select options with keyboard', async () => {
-      render(<TestComponent />);
+  it('should enable export selected csv if any row is selected and export only visible columns', async () => {
+    render(
+      <FakeContextProvider
+        routerOptions={{ initialEntries: ['?c=id&c=dut_id'] }}
+      >
+        <TestComponent />
+      </FakeContextProvider>,
+    );
 
-      act(() => screen.getByText('Add filter').parentElement!.focus());
-      keyDown(ENTER_KEY);
-      expect(document.activeElement).toContainHTML('search');
+    await screen.findByText('1-5 of more than 5');
+    selectNthRow(4);
+    await act(() => openExportMenu());
 
-      keyDown(DOWN_KEY);
-      keyDown(DOWN_KEY);
-      keyDown(RIGHT_KEY);
-      expect(document.activeElement!.nodeName.toLowerCase()).toBe('li');
-      expect(document.activeElement).toContainHTML('The first option');
+    expect(
+      screen.getByRole('menuitem', {
+        name: 'Export all (CSV)',
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('menuitem', {
+        name: 'Export selected (CSV)',
+      }),
+    ).toBeInTheDocument();
 
-      fireEvent.keyDown(document.activeElement!, SPACE_KEY);
-      expect(
-        within(document.activeElement! as HTMLElement).getByRole('checkbox'),
-      ).toBeChecked();
-
-      fireEvent.keyDown(document.activeElement!, SPACE_KEY);
-      expect(
-        within(document.activeElement! as HTMLElement).getByRole('checkbox'),
-      ).not.toBeChecked();
-
-      keyDown(DOWN_KEY);
-      expect(document.activeElement!.nodeName.toLowerCase()).toBe('li');
-      expect(document.activeElement).toContainHTML('The second option');
-
-      // You can use both enter and space to select options
-      fireEvent.keyDown(document.activeElement!, ENTER_KEY);
-      expect(
-        within(document.activeElement! as HTMLElement).getByRole('checkbox'),
-      ).toBeChecked();
-
-      act(() => keyDown(CTRL_ENTER_KEY));
-      expect(
-        screen.queryByText('1 | [ Option 1 ]: The second option'),
-      ).toBeInTheDocument();
-      expect(mockSelectedOptions).toHaveBeenLastCalledWith({
-        'val-1': ['o12'],
-      });
-    });
-
-    it('should clear the search on backspace', async () => {
-      render(<TestComponent />);
-      act(() => screen.getByText('Add filter').click());
-
-      const search = screen.getByPlaceholderText('search');
-
-      const searchQuery = 'Opt';
-      fireEvent.change(search, { target: { value: searchQuery } });
-      expect(search).toHaveValue(searchQuery);
-
-      await act(async () =>
-        fireEvent.keyDown(screen.getAllByRole('menu')[0], BACKSPACE_KEY),
-      );
-      expect(screen.getByPlaceholderText('search')).toHaveFocus();
-      expect(screen.getByPlaceholderText('search')).toHaveValue('');
-    });
-
-    it('should focus on search when typing', () => {
-      render(<TestComponent />);
-      act(() => screen.getByText('Add filter').click());
-
-      const search = screen.getByPlaceholderText('search');
-
-      fireEvent.keyDown(screen.getByText('Option 1'), A_KEY);
-      expect(search).toHaveValue('a');
-      expect(search).toHaveFocus();
-    });
-
-    it('should go up and down with ctrl+j/k', () => {
-      render(<TestComponent />);
-      act(() => screen.getByText('Add filter').click());
-
-      act(() => fireEvent.keyDown(document.activeElement!, CTRL_J_KEY));
-      act(() => fireEvent.keyDown(document.activeElement!, CTRL_J_KEY));
-      // fireEvent.keyDown(document.activeElement!, CTRL_J_KEY);
-      expect(document.activeElement!.nodeName.toLowerCase()).toBe('li');
-      expect(document.activeElement).toContainHTML('Option 1');
-
-      act(() => fireEvent.keyDown(document.activeElement!, CTRL_J_KEY));
-      expect(document.activeElement!.nodeName.toLowerCase()).toBe('li');
-      expect(document.activeElement).toContainHTML('Option 2');
-
-      act(() => fireEvent.keyDown(document.activeElement!, CTRL_K_KEY));
-      expect(document.activeElement!.nodeName.toLowerCase()).toBe('li');
-      expect(document.activeElement).toContainHTML('Option 1');
-
-      act(() => fireEvent.keyDown(document.activeElement!, CTRL_K_KEY));
-      expect(document.activeElement!).toContainElement(
-        screen.getByPlaceholderText('search'),
-      );
-
-      act(() => fireEvent.keyDown(document.activeElement!, SPACE_KEY));
-      expect(screen.getByPlaceholderText('search')).toHaveFocus();
-    });
+    expect(
+      mockFleetConsoleClient.ExportDevicesToCSV.query,
+    ).toHaveBeenCalledTimes(2);
+    expect(
+      mockFleetConsoleClient.ExportDevicesToCSV.query.mock.calls[0][0],
+    ).toEqual(
+      ExportDevicesToCSVRequest.fromPartial({
+        columns: [
+          { name: 'id', displayName: 'ID' },
+          { name: 'dut_id', displayName: 'Dut ID' },
+        ],
+        orderBy: '',
+        filter: '',
+        ids: undefined,
+      }),
+    );
+    expect(
+      mockFleetConsoleClient.ExportDevicesToCSV.query.mock.calls[1][0],
+    ).toEqual(
+      ExportDevicesToCSVRequest.fromPartial({
+        columns: [
+          { name: 'id', displayName: 'ID' },
+          { name: 'dut_id', displayName: 'Dut ID' },
+        ],
+        orderBy: '',
+        filter: '',
+        ids: ['5'],
+      }),
+    );
   });
 });

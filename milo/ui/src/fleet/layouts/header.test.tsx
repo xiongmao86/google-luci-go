@@ -25,7 +25,8 @@ jest.mock('@/common/components/auth_state_provider');
 describe('Header', () => {
   it('When not logged in should display login button', async () => {
     (useAuthState as jest.Mock).mockReturnValue({
-      identity: '',
+      identity: ANONYMOUS_IDENTITY,
+      picture: undefined,
     });
     const { rerender } = render(
       <FakeContextProvider>
@@ -35,9 +36,6 @@ describe('Header', () => {
 
     expect(screen.getByText('Login')).toBeInTheDocument();
 
-    (useAuthState as jest.Mock).mockReturnValue({
-      identity: ANONYMOUS_IDENTITY,
-    });
     rerender(
       <FakeContextProvider>
         <Header sidebarOpen={false} setSidebarOpen={() => {}} />,
@@ -50,7 +48,7 @@ describe('Header', () => {
     (useAuthState as jest.Mock).mockReturnValue({
       email: 'googler@google.com',
       identity: 'id:123456',
-      picture: 'avatar_url',
+      picture: 'http://example.com/avatar.png',
     });
     render(
       <FakeContextProvider>

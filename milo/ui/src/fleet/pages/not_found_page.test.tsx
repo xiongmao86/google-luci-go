@@ -14,11 +14,27 @@
 
 import { render, screen } from '@testing-library/react';
 
+import { useAuthState } from '@/common/components/auth_state_provider';
+import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider';
+
 import { PageNotFoundPage } from './not_found_page';
 
+jest.mock('@/common/components/auth_state_provider');
+
 describe('<PageNotFoundPage />', () => {
+  beforeEach(() => {
+    (useAuthState as jest.Mock).mockReturnValue({
+      identity: 'anonymous:anonymous',
+      picture: undefined,
+    });
+  });
+
   it('should render', async () => {
-    render(<PageNotFoundPage />);
+    render(
+      <FakeContextProvider>
+        <PageNotFoundPage />
+      </FakeContextProvider>,
+    );
 
     expect(screen.getByText(/Page not found/)).toBeVisible();
   });

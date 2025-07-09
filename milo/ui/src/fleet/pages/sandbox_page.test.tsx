@@ -23,6 +23,13 @@ import { SandboxPage } from './sandbox_page';
 describe('<SandboxPage />', () => {
   beforeEach(() => {
     mockFetchAuthState();
+    fetchMock.post(
+      'https://staging.ufs.api.cr.dev/prpc/unifiedfleet.api.v1.rpc.Fleet/ListMachines',
+      {
+        headers: { 'X-Prpc-Grpc-Code': '0' },
+        body: `)]}'\n{}`,
+      },
+    );
   });
 
   afterEach(() => {
