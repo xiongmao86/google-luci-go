@@ -236,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b3002bd_b45461ab",
+        "filename": "common/ssh/luci_agent.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-10T05:24:45Z",
+      "side": 1,
+      "message": "Done. yep split into conn.go is cleaner, given conn.go will soon-ish have more code to deal with tcp / ....",
+      "parentUuid": "88e29392_c9c8fbfa",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "65b87bb1630f98bd3f355578aa821f8b98e9e653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c87ec59_8e6c5330",
