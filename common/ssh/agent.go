@@ -84,9 +84,13 @@ func (c *AgentClient) SendExtensionRequest(req AgentExtensionRequest) ([]byte, e
 	}
 }
 
-type agentDialer interface {
+func (c *AgentClient) Close() error {
+	return c.conn.Close()
+}
+
+type AgentDialer interface {
 	// Dial returns a AgentConn to an SSH agent.
-	Dial(context.Context) AgentConn
+	Dial(context.Context) (AgentConn, error)
 }
 
 // AgentExtensionHandler defines the function signature of a SSH agent
@@ -105,7 +109,7 @@ type AgentExtensionDispatcher map[string]AgentExtensionHandler
 // registered in `dispatcher`, and sends all other messages to an upstream SSH
 // agent (dialed by `upstreamDialer`).
 type ExtensionAgent struct {
-	upstreamDialer agentDialer
+	upstreamDialer AgentDialer
 	listener       net.Listener
 	dispatcher     AgentExtensionDispatcher
 	wg             sync.WaitGroup
@@ -113,7 +117,7 @@ type ExtensionAgent struct {
 
 func NewExtensionAgent(
 	listener net.Listener,
-	upstreamDialer agentDialer,
+	upstreamDialer AgentDialer,
 	dispatcher AgentExtensionDispatcher,
 ) *ExtensionAgent {
 	return &ExtensionAgent{
@@ -145,7 +149,11 @@ func (a *ExtensionAgent) handleClient(ctx context.Context, conn net.Conn) {
 	client := NewAgentConn(conn)
 	defer client.Close()
 
-	upstream := a.upstreamDialer.Dial(ctx)
+	upstream, err := a.upstreamDialer.Dial(ctx)
+	if err != nil {
+		logging.Warningf(ctx, "Failed to dial upstream SSH agent: %v", err)
+		return
+	}
 	defer upstream.Close()
 
 	go func() {
@@ -177,7 +185,8 @@ func (a *ExtensionAgent) handleClient(ctx context.Context, conn net.Conn) {
 			logging.Infof(ctx, "Received SSH Agent extension: %v, payload len: %v", req.ExtensionType, len(req.ExtensionData))
 			if handler, ok := a.dispatcher[req.ExtensionType]; ok {
 				logging.Infof(ctx, "Dispatching LUCI SSH extension: %s", req.ExtensionType)
-				if err := client.Write(handler(req.ExtensionData)); err != nil {
+				resp := handler(req.ExtensionData)
+				if err := client.Write(resp); err != nil {
 					if !errors.Is(err, net.ErrClosed) {
 						logging.Warningf(ctx, "Failed to write message to client: %v", err)
 					}
@@ -244,15 +253,17 @@ type upstreamWithFallback struct {
 	upstream string
 }
 
-var _ agentDialer = (*upstreamWithFallback)(nil)
+var _ AgentDialer = (*upstreamWithFallback)(nil)
 
 // Dial connects to an upstream SSH_AUTH_SOCK. On failure, it returns a
 // fallback channel.
-func (u upstreamWithFallback) Dial(ctx context.Context) AgentConn {
+//
+// Note, this method never returns an error.
+func (u upstreamWithFallback) Dial(ctx context.Context) (AgentConn, error) {
 	if u.upstream == "" {
 		logging.Warningf(ctx, "No upstream SSH_AUTH_SOCK.")
 		logging.Warningf(ctx, "Will proceeed without an upstream, the first SSH authentication will likely fail.")
-		return newFallbackAgent()
+		return newFallbackAgent(), nil
 	}
 
 	var d net.Dialer
@@ -260,9 +271,9 @@ func (u upstreamWithFallback) Dial(ctx context.Context) AgentConn {
 	if err != nil {
 		logging.Warningf(ctx, "Failed to dial upstream SSH_AUTH_SOCK, %v", err)
 		logging.Warningf(ctx, "Will proceeed without an upstream, the first SSH authentication will likely fail.")
-		return newFallbackAgent()
+		return newFallbackAgent(), nil
 	}
 
 	logging.Infof(ctx, "Upstream socket dialed: %v", upConn.RemoteAddr())
-	return NewAgentConn(upConn)
+	return NewAgentConn(upConn), nil
 }
