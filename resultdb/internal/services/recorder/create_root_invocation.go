@@ -16,25 +16,39 @@ package recorder
 
 import (
 	"context"
+	"fmt"
 	"strings"
 	"time"
 
+	"cloud.google.com/go/spanner"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
+	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/realms"
+	"go.chromium.org/luci/server/span"
+	"go.chromium.org/luci/server/tokens"
 
 	"go.chromium.org/luci/resultdb/internal"
+	"go.chromium.org/luci/resultdb/internal/rootinvocations"
+	"go.chromium.org/luci/resultdb/internal/workunits"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
-// maxDeadlineDuration is the maximum amount of time a root invocation or
-// work unit can spend in the ACTIVE state before it should be finalized.
-const maxDeadlineDuration = 5 * 24 * time.Hour // 5 days
+const (
+	// maxDeadlineDuration is the maximum amount of time a root invocation or
+	// work unit can spend in the ACTIVE state before it should be finalized.
+	maxDeadlineDuration = 5 * 24 * time.Hour // 5 days
+
+	// By default, finalize the root invocation 2d after creation if it is still
+	// not finalized.
+	defaultDeadlineDuration = 2 * 24 * time.Hour // 2 days
+)
 
 // CreateRootInvocation implements pb.RecorderServer.
 func (s *recorderServer) CreateRootInvocation(ctx context.Context, in *pb.CreateRootInvocationRequest) (*pb.CreateRootInvocationResponse, error) {
@@ -47,7 +61,170 @@ func (s *recorderServer) CreateRootInvocation(ctx context.Context, in *pb.Create
 		return nil, appstatus.BadRequest(err)
 	}
 
-	return nil, appstatus.Error(codes.Unimplemented, "not yet implemented")
+	if err := createIdempotentRootInvocation(ctx, in, s.ExpectedResultsExpiration); err != nil {
+		return nil, err
+	}
+
+	// read back the inv
+	row, err := rootinvocations.Read(span.Single(ctx), rootinvocations.ID(in.RootInvocationId))
+	if err != nil {
+		// Error is already annotated with NotFound appstatus if record is not found.
+		// Otherwise it is an internal error.
+		return nil, err
+	}
+	// read back the root wu
+	workUnitID := workunits.ID{
+		RootInvocationID: row.RootInvocationID,
+		WorkUnitID:       "root",
+	}
+	workUnitRow, err := workunits.Read(span.Single(ctx), workUnitID)
+	if err != nil {
+		return nil, err
+	}
+
+	// RootInvocation and root work unit share the same update token.
+	// Use the update token generated from root work unit id.
+	token, err := generateWorkUnitToken(ctx, workUnitID)
+	if err != nil {
+		return nil, err
+	}
+
+	md := metadata.MD{}
+	md.Set(pb.UpdateTokenMetadataKey, token)
+	prpc.SetHeader(ctx, md)
+	return &pb.CreateRootInvocationResponse{
+		RootInvocation: row.ToRootInvocationProto(),
+		RootWorkUnit:   workUnitRow.ToWorkUnitProto(),
+	}, nil
+}
+
+func createIdempotentRootInvocation(
+	ctx context.Context,
+	req *pb.CreateRootInvocationRequest,
+	UninterestingTestVerdictsExpirationTime time.Duration,
+) error {
+	now := time.Now()
+	createdBy := string(auth.CurrentIdentity(ctx))
+
+	_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+		// read dup
+		id := rootinvocations.ID(req.RootInvocationId)
+		exist, err := checkExistIdempotentRootInvocation(ctx, id, req.RequestId, createdBy)
+		if err != nil {
+			return err
+		}
+		if exist {
+			return nil
+		}
+		// Not exist create
+		state := req.RootInvocation.State
+		if state == pb.RootInvocation_STATE_UNSPECIFIED {
+			state = pb.RootInvocation_ACTIVE
+		}
+		deadline := req.RootInvocation.Deadline.AsTime()
+		if req.RootInvocation.Deadline == nil {
+			deadline = now.Add(defaultDeadlineDuration)
+		}
+
+		row := &rootinvocations.RootInvocationRow{
+			RootInvocationID:                        rootinvocations.ID(req.RootInvocationId),
+			State:                                   state,
+			Realm:                                   req.RootInvocation.Realm,
+			CreatedBy:                               createdBy,
+			Deadline:                                deadline,
+			UninterestingTestVerdictsExpirationTime: spanner.NullTime{Valid: true, Time: now.Add(UninterestingTestVerdictsExpirationTime)},
+			CreateRequestID:                         req.RequestId,
+			ProducerResource:                        req.RootInvocation.ProducerResource,
+			Tags:                                    req.RootInvocation.Tags,
+			Properties:                              req.RootInvocation.Properties,
+			Sources:                                 req.RootInvocation.Sources,
+			IsSourcesFinal:                          req.RootInvocation.SourcesFinal,
+			BaselineID:                              req.RootInvocation.BaselineId,
+		}
+		span.BufferWrite(ctx, rootinvocations.Create(row)...)
+
+		// create root work unit
+		wuRow := &workunits.WorkUnitRow{
+			ID: workunits.ID{
+				RootInvocationID: rootinvocations.ID(req.RootInvocationId),
+				WorkUnitID:       "root",
+			},
+			State:              rootInvocationStateToWorkUnitState(row.State),
+			Realm:              row.Realm,
+			CreatedBy:          createdBy,
+			Deadline:           row.Deadline,
+			ProducerResource:   row.ProducerResource,
+			Tags:               req.RootWorkUnit.Tags,
+			Properties:         req.RootWorkUnit.Properties,
+			Instructions:       req.RootWorkUnit.Instructions,
+			ExtendedProperties: req.RootWorkUnit.ExtendedProperties,
+		}
+		legacyCreateOpts := workunits.LegacyCreateOptions{
+			ExpectedTestResultsExpirationTime: now.Add(UninterestingTestVerdictsExpirationTime),
+		}
+		span.BufferWrite(ctx, workunits.Create(wuRow, legacyCreateOpts)...)
+		return nil
+	})
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+func checkExistIdempotentRootInvocation(ctx context.Context, id rootinvocations.ID, requestID, createdBy string) (bool, error) {
+	curRequestID, curCreatedBy, err := rootinvocations.ReadRequestIDAndCreatedBy(ctx, id)
+	// continue if appstatus err is not found
+	if err != nil {
+		st, ok := appstatus.Get(err)
+		if ok && st.Code() == codes.NotFound {
+			// not found, create new
+			return false, nil
+		}
+		return false, err
+	}
+	if requestID != curRequestID || curCreatedBy != createdBy {
+		// Root invocation with the same id exist, and is not created with the same requestID and creator.
+		return false, appstatus.Errorf(codes.AlreadyExists, "%s already exists", id.Name())
+	}
+	return true, nil
+}
+
+func rootInvocationStateToWorkUnitState(state pb.RootInvocation_State) pb.WorkUnit_State {
+	switch state {
+	case pb.RootInvocation_ACTIVE:
+		return pb.WorkUnit_ACTIVE
+	case pb.RootInvocation_FINALIZING:
+		return pb.WorkUnit_FINALIZING
+	case pb.RootInvocation_FINALIZED:
+		return pb.WorkUnit_FINALIZED
+	default:
+		return pb.WorkUnit_STATE_UNSPECIFIED
+	}
+}
+
+// workUnitTokenKind generates and validates tokens issued to authorize
+// updating a given invocation.
+var workUnitTokenKind = tokens.TokenKind{
+	Algo:      tokens.TokenAlgoHmacSHA256,
+	SecretKey: "work_unit_tokens_secret",
+	Version:   1,
+}
+
+// generateWorkUnitToken generates an update token for a given work unit.
+func generateWorkUnitToken(ctx context.Context, id workunits.ID) (string, error) {
+	state := fmt.Sprintf("rootInvocation:%q:%q", id.RootInvocationID, id.WorkUnitID)
+	// The token should last as long as a build is allowed to run.
+	// Buildbucket has a max of 2 days, so one week should be enough even
+	// for other use cases.
+	return workUnitTokenKind.Generate(ctx, []byte(state), nil, 7*day) // One week.
+}
+
+// validateWorkUnitToken validates an update token for a given work unit,
+// returning an error if the token is invalid, nil otherwise.
+func validateWorkUnitToken(ctx context.Context, token string, id workunits.ID) error {
+	state := fmt.Sprintf("rootInvocation:%q:%q", id.RootInvocationID, id.WorkUnitID)
+	_, err := workUnitTokenKind.Validate(ctx, token, []byte(state))
+	return err
 }
 
 func verifyCreateRootInvocationPermissions(ctx context.Context, req *pb.CreateRootInvocationRequest) error {

@@ -66,6 +66,22 @@ func ReadRealm(ctx context.Context, id ID) (string, error) {
 	return realm, nil
 }
 
+// ReadRealm reads the request id and createdBy of the given root invocation. If the root invocation
+// is not found, returns a NotFound appstatus error. Otherwise returns the internal
+// error.
+func ReadRequestIDAndCreatedBy(ctx context.Context, id ID) (string, string, error) {
+	var requestID string
+	var createdBy string
+	err := readColumns(ctx, id, map[string]any{
+		"CreateRequestId": &requestID,
+		"CreatedBy":       &createdBy,
+	})
+	if err != nil {
+		return "", "", err
+	}
+	return requestID, createdBy, nil
+}
+
 // readMulti reads multiple root invocations from Spanner.
 func readMulti(ctx context.Context, ids IDSet, f func(inv *RootInvocationRow) error) error {
 	if len(ids) == 0 {

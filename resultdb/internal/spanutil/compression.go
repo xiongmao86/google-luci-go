@@ -50,10 +50,6 @@ type Compressed []byte
 
 // ToSpanner implements Value.
 func (c Compressed) ToSpanner() any {
-	if len(c) == 0 {
-		// Do not store empty bytes.
-		return []byte(nil)
-	}
 	return Compress(c)
 }
 

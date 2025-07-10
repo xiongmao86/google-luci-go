@@ -106,6 +106,16 @@ func (r *RootInvocationRow) Normalize() {
 }
 
 func (r *RootInvocationRow) toMutation() *spanner.Mutation {
+	properties := r.Properties
+	if properties == nil {
+		properties = &structpb.Struct{}
+	}
+
+	sources := r.Sources
+	if sources == nil {
+		sources = &pb.Sources{}
+	}
+
 	row := map[string]interface{}{
 		"RootInvocationId":      r.RootInvocationID,
 		"SecondaryIndexShardId": r.RootInvocationID.shardID(secondaryIndexShardCount),
@@ -118,8 +128,8 @@ func (r *RootInvocationRow) toMutation() *spanner.Mutation {
 		"CreateRequestId":                         r.CreateRequestID,
 		"ProducerResource":                        r.ProducerResource,
 		"Tags":                                    r.Tags,
-		"Properties":                              spanutil.Compressed(pbutil.MustMarshal(r.Properties)),
-		"Sources":                                 spanutil.Compressed(pbutil.MustMarshal(r.Sources)),
+		"Properties":                              spanutil.Compressed(pbutil.MustMarshal(properties)),
+		"Sources":                                 spanutil.Compressed(pbutil.MustMarshal(sources)),
 		"IsSourcesFinal":                          r.IsSourcesFinal,
 		"BaselineId":                              r.BaselineID,
 		"Submitted":                               r.Submitted,
@@ -179,4 +189,29 @@ func (r *RootInvocationRow) toShardsMutations() []*spanner.Mutation {
 		mutations[i] = spanutil.InsertMap("RootInvocationShards", row)
 	}
 	return mutations
+}
+
+func (r *RootInvocationRow) ToRootInvocationProto() *pb.RootInvocation {
+	result := &pb.RootInvocation{
+		Name:             r.RootInvocationID.Name(),
+		RootInvocationId: string(r.RootInvocationID),
+		State:            r.State,
+		Realm:            r.Realm,
+		CreateTime:       pbutil.MustTimestampProto(r.CreateTime),
+		Creator:          r.CreatedBy,
+		Deadline:         pbutil.MustTimestampProto(r.Deadline),
+		ProducerResource: r.ProducerResource,
+		Sources:          r.Sources,
+		SourcesFinal:     r.IsSourcesFinal,
+		Tags:             r.Tags,
+		Properties:       r.Properties,
+		BaselineId:       r.BaselineID,
+	}
+	if r.FinalizeStartTime.Valid {
+		result.FinalizeStartTime = pbutil.MustTimestampProto(r.FinalizeStartTime.Time)
+	}
+	if r.FinalizeTime.Valid {
+		result.FinalizeTime = pbutil.MustTimestampProto(r.FinalizeTime.Time)
+	}
+	return result
 }
