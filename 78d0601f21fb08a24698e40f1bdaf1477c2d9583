@@ -22,6 +22,30 @@
       },
       "revId": "78d0601f21fb08a24698e40f1bdaf1477c2d9583",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f78406_a913a9ef",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/main_metrics.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-10T19:41:01Z",
+      "side": 1,
+      "message": "Before, if you selected an option like \"needs_repair\" then it would override the \"needs_deploy\" option, which meant \"needs_deploy\" would show a number that was actually matches for \"needs_repair\". \n\nI think keeping \"needs_deploy\" at the end is slightly better because in that case, the number shown is always \"needs_deploy\" devices, even if it\u0027s not properly AND\u0027ed with \"needs_repair\".",
+      "parentUuid": "9176a4d3_b18d2dc0",
+      "range": {
+        "startLine": 305,
+        "startChar": 8,
+        "endLine": 305,
+        "endChar": 45
+      },
+      "revId": "78d0601f21fb08a24698e40f1bdaf1477c2d9583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
