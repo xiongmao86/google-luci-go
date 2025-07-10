@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9176a4d3_b18d2dc0",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/main_metrics.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-07-10T19:36:14Z",
+      "side": 1,
+      "message": "curious how/if moving it from first to last changes the result?",
+      "range": {
+        "startLine": 305,
+        "startChar": 8,
+        "endLine": 305,
+        "endChar": 45
+      },
+      "revId": "78d0601f21fb08a24698e40f1bdaf1477c2d9583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
