@@ -16,6 +16,24 @@
       "message": "Nice! Adding the comment as we need to first promote backend to prod before this change is merged",
       "revId": "04425a7a36edac257cfe85f1f5dbaa463983a3af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45975685_8f1b6198",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-10T16:37:15Z",
+      "side": 1,
+      "message": "backend has been promoted, you can proceed with merge",
+      "parentUuid": "d97726f9_ec84cd87",
+      "revId": "04425a7a36edac257cfe85f1f5dbaa463983a3af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
