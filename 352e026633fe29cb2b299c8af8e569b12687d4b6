@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a00bc10_b7209210",
+        "filename": "resultdb/internal/permissions/permissions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-10T07:21:00Z",
+      "side": 1,
+      "message": "For test results, artifacts, etc. we will need to do similar sorts of access checks, but with different permissions, so that was the motivation...\nE.g. if testresults.listLimited on the root, test result is masked unless user has testresults.get on the work unit.\n\nAlso for ListWorkUnits, we will need to check workunits.list instead of workunits.get on the root invocation.",
+      "parentUuid": "e1d25a4d_4561f63a",
+      "revId": "352e026633fe29cb2b299c8af8e569b12687d4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b6ed340_1fb30ac2",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef10027d_537e7d27",
+        "filename": "resultdb/internal/permissions/permissions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-10T07:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b6ed340_1fb30ac2",
+      "revId": "352e026633fe29cb2b299c8af8e569b12687d4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d66e84f_b3eefb9f",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-07-10T07:07:09Z",
       "side": 1,
       "message": "nits: string is not needed.",
+      "revId": "352e026633fe29cb2b299c8af8e569b12687d4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb4f320_dafccdb1",
+        "filename": "resultdb/internal/services/resultdb/get_work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-10T07:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d66e84f_b3eefb9f",
       "revId": "352e026633fe29cb2b299c8af8e569b12687d4b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
