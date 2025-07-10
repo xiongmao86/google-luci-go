@@ -16,6 +16,24 @@
       "message": "nits: keep this todo?",
       "revId": "352e026633fe29cb2b299c8af8e569b12687d4b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b59560dd_6438a3e7",
+        "filename": "resultdb/internal/services/resultdb/get_work_unit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-10T08:06:28Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "5c0afd47_505da334",
+      "revId": "352e026633fe29cb2b299c8af8e569b12687d4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
