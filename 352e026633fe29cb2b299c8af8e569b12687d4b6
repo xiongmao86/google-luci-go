@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1d25a4d_4561f63a",
+        "filename": "resultdb/internal/permissions/permissions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-10T07:07:09Z",
+      "side": 1,
+      "message": "nits: This function feel like the permission required for query work unit is variable, given that QueryWorkUnitAccessOptions is a parameter of this function. I thought the permission required for query work unit is fixed ?",
+      "revId": "352e026633fe29cb2b299c8af8e569b12687d4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b6ed340_1fb30ac2",
+        "filename": "resultdb/internal/permissions/permissions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-10T07:07:09Z",
+      "side": 1,
+      "message": "nits: change to resultdb.permissions.QueryWorkUnitAccess to match the function name.",
+      "revId": "352e026633fe29cb2b299c8af8e569b12687d4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d66e84f_b3eefb9f",
+        "filename": "resultdb/internal/services/resultdb/get_work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-10T07:07:09Z",
+      "side": 1,
+      "message": "nits: string is not needed.",
+      "revId": "352e026633fe29cb2b299c8af8e569b12687d4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
