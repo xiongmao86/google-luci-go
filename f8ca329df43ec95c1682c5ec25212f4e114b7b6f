@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0506cdc_aa4b1d76",
+        "filename": "resultdb/internal/spanutil/compression.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-10T05:17:15Z",
+      "side": 0,
+      "message": "FYI, I need to get rid of this to pass the spanner schema validation, to set a empty value on compressed NOT NULL fields eg. properties.",
+      "revId": "f8ca329df43ec95c1682c5ec25212f4e114b7b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
