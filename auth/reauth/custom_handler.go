@@ -298,7 +298,12 @@ type pluginResponse struct {
 type pluginResultCode int
 
 const (
-	noError       pluginResultCode = 0
+	noError pluginResultCode = 0
+
+	// Plugin understood the request, but failed to complete it.
+	// The plugin should return an explanation of the failure in ErrorDetail.
+	pluginError pluginResultCode = -64
+
 	touchRequired pluginResultCode = 0x6985
 )
 
@@ -377,7 +382,7 @@ func pluginDecode(d []byte) (*pluginResponse, error) {
 		panic(fmt.Sprintf("read unexpected number of header bytes %d", n))
 	}
 	if int64(bodyLen) != int64(len(d)-4) {
-		return nil, errors.Fmt("pluginDecide: message declared %d length, but actual length is %d (with 4 bytes header)", bodyLen, len(d))
+		return nil, errors.Fmt("pluginDecode: message declared %d length, but actual length is %d (with 4 bytes header)", bodyLen, len(d))
 	}
 	var resp pluginResponse
 	if err := json.Unmarshal(d[4:], &resp); err != nil {
