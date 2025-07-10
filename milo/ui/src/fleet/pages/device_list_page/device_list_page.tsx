@@ -39,7 +39,7 @@ import { useOrderByParam } from '@/fleet/hooks/order_by';
 import { useFleetConsoleClient } from '@/fleet/hooks/prpc_clients';
 import { useDevices } from '@/fleet/hooks/use_devices';
 import { FleetHelmet } from '@/fleet/layouts/fleet_helmet';
-import { MainMetrics } from '@/fleet/pages/device_list_page/main_metrics';
+import { MainMetricsContainer } from '@/fleet/pages/device_list_page/main_metrics';
 import { SelectedOptions } from '@/fleet/types';
 import { getWrongColumnsFromParams } from '@/fleet/utils/get_wrong_columns_from_params';
 import { useWarnings, WarningNotifications } from '@/fleet/utils/use_warnings';
@@ -85,12 +85,6 @@ export const DeviceListPage = () => {
   const client = useFleetConsoleClient();
   const dimensionsQuery = useDeviceDimensions();
 
-  // TODO: b/419764393, b/420287987 - In local storage REACT_QUERY_OFFLINE_CACHE can contain empty data object which causes app to crash.
-  const isDimensionsQueryProperlyLoaded =
-    dimensionsQuery.data &&
-    dimensionsQuery.data.baseDimensions &&
-    dimensionsQuery.data.labels;
-
   const countQuery = useQuery({
     ...client.CountDevices.query(
       CountDevicesRequest.fromPartial({
@@ -98,6 +92,12 @@ export const DeviceListPage = () => {
       }),
     ),
   });
+
+  // TODO: b/419764393, b/420287987 - In local storage REACT_QUERY_OFFLINE_CACHE can contain empty data object which causes app to crash.
+  const isDimensionsQueryProperlyLoaded =
+    dimensionsQuery.data &&
+    dimensionsQuery.data.baseDimensions &&
+    dimensionsQuery.data.labels;
   const request = ListDevicesRequest.fromPartial({
     pageSize: getPageSize(pagerCtx, searchParams),
     pageToken: getPageToken(pagerCtx, searchParams),
@@ -190,7 +190,7 @@ export const DeviceListPage = () => {
       }}
     >
       <WarningNotifications warnings={warnings} />
-      <MainMetrics countQuery={countQuery} />
+      <MainMetricsContainer selectedOptions={selectedOptions.filters || {}} />
       <div
         css={{
           marginTop: 24,
