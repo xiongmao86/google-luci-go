@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10cd2135_cc0b355b",
+        "filename": "milo/ui/src/fleet/layouts/fleet_layout.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-10T15:49:27Z",
+      "side": 1,
+      "message": "are we sure we want to force locale for the whole page? like number format, date format etc. Or maybe do it more locally for the overdue request indicators only?\nI\u0027m fine with both, just let\u0027s keep it in mind",
+      "revId": "44022f05f8b5833824cffdf83f304c4a1dcc99f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
