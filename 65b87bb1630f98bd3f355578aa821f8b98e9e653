@@ -214,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88e29392_c9c8fbfa",
+        "filename": "common/ssh/luci_agent.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-10T00:57:09Z",
+      "side": 1,
+      "message": "I think the stuff current in `agent.go` could be `conn.go`. Or you can keep what\u0027s in `agent.go` now and move this stuff into `agent.go`.  Bikeshedding.",
+      "parentUuid": "12818858_ef58026f",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "65b87bb1630f98bd3f355578aa821f8b98e9e653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c87ec59_8e6c5330",
         "filename": "common/ssh/luci_agent.go",
         "patchSetId": 5

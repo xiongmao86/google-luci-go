@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d54477_5a70c15e",
+        "filename": "common/ssh/luci_agent.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-10T00:57:09Z",
+      "side": 1,
+      "message": "s/Send/SendExtensionRequest/",
+      "range": {
+        "startLine": 66,
+        "startChar": 22,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "revId": "323e7b7468b625c7cb7241735562a97637dd13b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbbafcde_05fe2928",
+        "filename": "common/ssh/luci_agent.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-10T00:57:09Z",
+      "side": 1,
+      "message": "s//unknown agent response code/",
+      "range": {
+        "startLine": 94,
+        "startChar": 26,
+        "endLine": 94,
+        "endChar": 66
+      },
+      "revId": "323e7b7468b625c7cb7241735562a97637dd13b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd36675c_3602ef65",
+        "filename": "common/ssh/luci_agent.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-10T00:57:09Z",
+      "side": 1,
+      "message": "Maybe call it `ExtensionAgent`?  Since the main functionality that it provides is being about to intercept extension calls.  I think it\u0027s a more accurate name than \"LUCI Agent\"",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 10
+      },
+      "revId": "323e7b7468b625c7cb7241735562a97637dd13b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
