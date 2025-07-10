@@ -20,18 +20,29 @@ import (
 	"testing"
 	"time"
 
+	"github.com/golang/protobuf/proto"
+	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/types/known/structpb"
 
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/testing/ftt"
+	"go.chromium.org/luci/common/testing/prpctest"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/grpc/appstatus"
+	"go.chromium.org/luci/grpc/grpcutil/testing/grpccode"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
+	"go.chromium.org/luci/server/span"
+	"go.chromium.org/luci/server/tq"
 
+	"go.chromium.org/luci/resultdb/internal/rootinvocations"
 	"go.chromium.org/luci/resultdb/internal/testutil"
+	"go.chromium.org/luci/resultdb/internal/testutil/insert"
+	"go.chromium.org/luci/resultdb/internal/workunits"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
@@ -574,6 +585,210 @@ func TestValidateDeadline(t *testing.T) {
 			deadline := pbutil.MustTimestampProto(now.Add(time.Hour))
 			err := validateDeadline(deadline, now)
 			assert.Loosely(t, err, should.BeNil)
+		})
+	})
+}
+
+func TestCreateRootInvocation(t *testing.T) {
+	ftt.Run(`TestCreateRootInvocation`, t, func(t *ftt.Test) {
+		ctx := testutil.SpannerTestContext(t)
+		ctx, sched := tq.TestingContext(ctx, nil)
+		ctx = auth.WithState(ctx, &authtest.FakeState{
+			Identity: "user:someone@example.com",
+			IdentityPermissions: []authtest.RealmPermission{
+				{Realm: "testproject:testrealm", Permission: permCreateRootInvocation},
+				{Realm: "testproject:testrealm", Permission: permCreateWorkUnit},
+				{Realm: "testproject:@root", Permission: permCreateRootInvocationWithReservedID},
+				{Realm: "testproject:@project", Permission: permPutBaseline},
+				{Realm: "testproject:@root", Permission: permSetRootInvocationProducerResource},
+			},
+		})
+
+		start := clock.Now(ctx).UTC()
+
+		// Setup a full HTTP server in order to retrieve response headers.
+		server := &prpctest.Server{}
+		pb.RegisterRecorderServer(server, newTestRecorderServer())
+		server.Start(ctx)
+		defer server.Close()
+		client, err := server.NewClient()
+		assert.Loosely(t, err, should.BeNil)
+		recorder := pb.NewRecorderPRPCClient(client)
+
+		t.Run("empty request", func(t *ftt.Test) {
+			_, err := recorder.CreateRootInvocation(ctx, &pb.CreateRootInvocationRequest{})
+			assert.That(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+			assert.That(t, err, should.ErrLike("root_invocation: unspecified"))
+		})
+
+		t.Run("invalid root invocation id", func(t *ftt.Test) {
+			req := &pb.CreateRootInvocationRequest{
+				RootInvocationId: "invalid id",
+				RootInvocation:   &pb.RootInvocation{Realm: "testproject:testrealm"},
+				RequestId:        "request id",
+			}
+			_, err := recorder.CreateRootInvocation(ctx, req)
+			assert.That(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+			assert.That(t, err, should.ErrLike("root_invocation_id: does not match"))
+		})
+
+		t.Run("missing realm", func(t *ftt.Test) {
+			req := &pb.CreateRootInvocationRequest{
+				RootInvocationId: "u-inv",
+				RootInvocation:   &pb.RootInvocation{},
+				RequestId:        "request id",
+			}
+			_, err := recorder.CreateRootInvocation(ctx, req)
+			assert.That(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+			assert.That(t, err, should.ErrLike("realm: unspecified"))
+		})
+
+		t.Run("permission denied for create", func(t *ftt.Test) {
+			req := &pb.CreateRootInvocationRequest{
+				RootInvocationId: "u-inv",
+				RootInvocation:   &pb.RootInvocation{Realm: "secretproject:testrealm"},
+				RequestId:        "request id",
+			}
+			_, err := recorder.CreateRootInvocation(ctx, req)
+			assert.That(t, err, grpccode.ShouldBe(codes.PermissionDenied))
+			assert.That(t, err, should.ErrLike("caller does not have permission \"resultdb.rootInvocations.create\" in realm \"secretproject:testrealm\""))
+		})
+
+		t.Run("root work unit invalid", func(t *ftt.Test) {
+			existing := insert.MakeRootInvocation("u-already-exists", pb.RootInvocation_ACTIVE)
+			testutil.MustApply(ctx, t, insert.RootInvocation(existing)...)
+			req := &pb.CreateRootInvocationRequest{
+				RootInvocationId: "u-already-exists",
+				RootInvocation:   &pb.RootInvocation{Realm: "testproject:testrealm"},
+				RootWorkUnit:     &pb.WorkUnit{Realm: "secretproject:testrealm"},
+				RequestId:        "new request id",
+			}
+			_, err := recorder.CreateRootInvocation(ctx, req)
+			assert.That(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+			assert.That(t, err, should.ErrLike("root_work_unit: realm: must not be set; always inherited from root invocation"))
+		})
+
+		t.Run("already exists with different request id", func(t *ftt.Test) {
+			existing := insert.MakeRootInvocation("u-already-exists", pb.RootInvocation_ACTIVE)
+			testutil.MustApply(ctx, t, insert.RootInvocation(existing)...)
+			req := &pb.CreateRootInvocationRequest{
+				RootInvocationId: "u-already-exists",
+				RootInvocation:   &pb.RootInvocation{Realm: "testproject:testrealm"},
+				RootWorkUnit:     &pb.WorkUnit{},
+				RequestId:        "new request id",
+			}
+			_, err := recorder.CreateRootInvocation(ctx, req)
+			assert.That(t, err, grpccode.ShouldBe(codes.AlreadyExists))
+			assert.That(t, err, should.ErrLike("rootInvocations/u-already-exists already exists"))
+		})
+
+		t.Run("retry idempotent", func(t *ftt.Test) {
+			existing := insert.MakeRootInvocation("u-idempotents", pb.RootInvocation_ACTIVE)
+			testutil.MustApply(ctx, t, insert.RootInvocation(existing)...)
+			req := &pb.CreateRootInvocationRequest{
+				RootInvocationId: "u-idempotent",
+				RootInvocation:   &pb.RootInvocation{Realm: "testproject:testrealm"},
+				RootWorkUnit:     &pb.WorkUnit{},
+				RequestId:        "idempotent-request",
+			}
+			res1, err := recorder.CreateRootInvocation(ctx, req)
+			assert.Loosely(t, err, should.BeNil)
+
+			// Send the exact same request again.
+			res2, err := recorder.CreateRootInvocation(ctx, req)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, res2, should.Resemble(res1))
+			assert.Loosely(t, sched.Tasks(), should.HaveLength(0)) // No new tasks should be scheduled.
+		})
+
+		t.Run("end to end success", func(t *ftt.Test) {
+			deadline := pbutil.MustTimestampProto(start.Add(time.Hour))
+			properties := &structpb.Struct{
+				Fields: map[string]*structpb.Value{
+					"@type": structpb.NewStringValue("foo.bar.com/x/some.package.MyMessage"),
+					"key":   structpb.NewStringValue("value"),
+				},
+			}
+			tags := pbutil.StringPairs("tag_key", "tag_value")
+			req := &pb.CreateRootInvocationRequest{
+				RootInvocationId: "u-e2e-success",
+				RequestId:        "e2e-request",
+				RootInvocation: &pb.RootInvocation{
+					Realm:            "testproject:testrealm",
+					Deadline:         deadline,
+					Tags:             tags,
+					Properties:       properties,
+					ProducerResource: "//builds.example.com/builds/1",
+					BaselineId:       "testrealm:test-builder",
+				},
+				RootWorkUnit: &pb.WorkUnit{
+					Tags:       pbutil.StringPairs("wu_key", "wu_value"),
+					Properties: properties,
+				},
+			}
+
+			var headers metadata.MD
+			res, err := recorder.CreateRootInvocation(ctx, req, grpc.Header(&headers))
+			assert.Loosely(t, err, should.BeNil)
+
+			// Check the response.
+			expectedInv := proto.Clone(req.RootInvocation).(*pb.RootInvocation)
+			proto.Merge(expectedInv, &pb.RootInvocation{
+				Name:             "rootInvocations/u-e2e-success",
+				RootInvocationId: "u-e2e-success",
+				State:            pb.RootInvocation_ACTIVE, // State is overridden to ACTIVE.
+				Creator:          "user:someone@example.com",
+				CreateTime:       res.RootInvocation.CreateTime, // Commit time is unpredictable.
+			})
+			assert.Loosely(t, res.RootInvocation, should.Match(expectedInv))
+
+			expectedWU := proto.Clone(req.RootWorkUnit).(*pb.WorkUnit)
+			proto.Merge(expectedWU, &pb.WorkUnit{
+				Name:             "rootInvocations/u-e2e-success/workUnits/root",
+				WorkUnitId:       "root",
+				State:            pb.WorkUnit_ACTIVE,
+				Realm:            "testproject:testrealm",
+				Creator:          "user:someone@example.com",
+				CreateTime:       res.RootWorkUnit.CreateTime,
+				Deadline:         deadline,
+				ProducerResource: "//builds.example.com/builds/1",
+			})
+			assert.Loosely(t, res.RootWorkUnit, should.Match(expectedWU))
+
+			// Check the update token in headers.
+			token := headers.Get(pb.UpdateTokenMetadataKey)
+			assert.Loosely(t, token, should.HaveLength(1))
+			assert.Loosely(t, token[0], should.NotBeEmpty)
+
+			// Check the database directly.
+			ctx, cancel := span.ReadOnlyTransaction(ctx)
+			defer cancel()
+
+			row, err := rootinvocations.Read(ctx, rootinvocations.ID("u-e2e-success"))
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, row.RootInvocationID, should.Equal("u-e2e-success"))
+			assert.Loosely(t, row.State, should.Equal(pb.RootInvocation_ACTIVE))
+			assert.Loosely(t, row.Realm, should.Equal("testproject:testrealm"))
+			assert.Loosely(t, row.CreatedBy, should.Equal("user:someone@example.com"))
+			assert.Loosely(t, row.Deadline.Sub(start), should.BeBetween(time.Hour-time.Second, time.Hour+time.Second))
+			assert.Loosely(t, row.CreateRequestID, should.Equal("e2e-request"))
+			assert.Loosely(t, row.ProducerResource, should.Equal("//builds.example.com/builds/1"))
+			assert.Loosely(t, row.Tags, should.Resemble(tags))
+			assert.Loosely(t, row.Properties, should.Resemble(properties))
+			assert.Loosely(t, row.BaselineID, should.Equal("testrealm:test-builder"))
+
+			wuID := workunits.ID{
+				RootInvocationID: "u-e2e-success",
+				WorkUnitID:       "root",
+			}
+			wuRow, err := workunits.Read(ctx, wuID)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, wuRow.ID, should.Resemble(wuID))
+			assert.Loosely(t, wuRow.State, should.Equal(pb.WorkUnit_ACTIVE))
+			assert.Loosely(t, wuRow.Realm, should.Equal("testproject:testrealm"))
+			assert.Loosely(t, wuRow.CreatedBy, should.Equal("user:someone@example.com"))
+			assert.Loosely(t, wuRow.Deadline.Sub(start), should.BeBetween(time.Hour-time.Second, time.Hour+time.Second))
+			assert.Loosely(t, wuRow.ProducerResource, should.Equal("//builds.example.com/builds/1"))
 		})
 	})
 }

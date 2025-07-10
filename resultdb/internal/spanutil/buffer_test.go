@@ -103,7 +103,7 @@ func TestTypeConversion(t *testing.T) {
 
 	ftt.Run(`Compressed`, t, func(t *ftt.Test) {
 		t.Run(`Empty`, func(t *ftt.Test) {
-			test(Compressed(nil), []byte(nil))
+			test(Compressed(nil), []byte("ztd\n"))
 		})
 		t.Run(`non-Empty`, func(t *ftt.Test) {
 			test(
