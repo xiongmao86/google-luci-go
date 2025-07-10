@@ -161,3 +161,30 @@ func (w *WorkUnitRow) toLegacyInvocationMutation(opts LegacyCreateOptions) *span
 	}
 	return spanutil.InsertMap("Invocations", row)
 }
+
+func (w *WorkUnitRow) ToProto() *pb.WorkUnit {
+	result := &pb.WorkUnit{
+		Name:               w.ID.Name(),
+		WorkUnitId:         w.ID.WorkUnitID,
+		State:              w.State,
+		Realm:              w.Realm,
+		CreateTime:         pbutil.MustTimestampProto(w.CreateTime),
+		Creator:            w.CreatedBy,
+		Deadline:           pbutil.MustTimestampProto(w.Deadline),
+		Parent:             w.ParentWorkUnitID.StringVal,
+		ChildWorkUnits:     nil, // TODO: populate this.
+		ChildInvocations:   nil, // TODO: populate this.
+		ProducerResource:   w.ProducerResource,
+		Tags:               w.Tags,
+		Properties:         w.Properties,
+		ExtendedProperties: w.ExtendedProperties,
+		Instructions:       w.Instructions,
+	}
+	if w.FinalizeStartTime.Valid {
+		result.FinalizeStartTime = pbutil.MustTimestampProto(w.FinalizeStartTime.Time)
+	}
+	if w.FinalizeTime.Valid {
+		result.FinalizeTime = pbutil.MustTimestampProto(w.FinalizeTime.Time)
+	}
+	return result
+}
