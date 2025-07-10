@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a2d454e_f749e101",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/main_metrics.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-10T09:46:05Z",
+      "side": 1,
+      "message": "Nit: Is this all possible labstations? If not, why do we just list these? Do you think it\u0027s worth having a comment telling a bit more about the logic?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 2
+      },
+      "revId": "7ade083e279f8f65be6f59728d13a923444d3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
