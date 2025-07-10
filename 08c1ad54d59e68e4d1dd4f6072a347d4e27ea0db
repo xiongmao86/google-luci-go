@@ -1,0 +1,204 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9a43700_19cb89b7",
+        "filename": "resultdb/internal/rootinvocations/read.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-10T06:10:37Z",
+      "side": 1,
+      "message": "optional: define a test case for this in read_test.go (Gemini can help you...)",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 30
+      },
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7afd5fb_a8113a7f",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-10T06:10:37Z",
+      "side": 1,
+      "message": "design: doing reads in seperate transaction to the create raises the risk that the request may not be processed atomically. Can we do these reads in the same transaction as the create (or maybe better yet, eliminate the reads and use the written rows + the commit timestamp to infer what was written?)\n\nThis might be simpler if the transaction is pulled up to this level, e.g.\n\n```\nnow :\u003d clock.Now(ctx)\ncreatedBy :\u003d string(auth.CurrentIdentity(ctx))\nrootInvocationRow :\u003d createRootInvocationRow(req.RootInvocation, createdBy)\nworkUnitRow :\u003d createWorkUnitRow(req.WorkUnit, createdBy)\n\ncommitTime, err :\u003d span.ReadWriteTransaction(ctx, func(ctx context.Context) error {\n    exist, err :\u003d checkExistIdempotentRootInvocation(ctx, rootInvocationID, req.RequestId, createdBy)\n    if err !\u003d nil {\n        return err\n    }\n    if exist {\n        return nil\n    }\n    span.BufferWrite(ctx, rootinvocations.Create(rootInvocationRow)...)\n    span.BufferWrite(ctx, rootinvocations.Create(workUnitRow)...)\n}\n\n// Maybe move this logic to workunits / rootinvocations packages as\n// those packages know what they wrote to Spanner and thus which values are\n// dependent on the commit timestamp. This keeps related things together...\nrootInvocationRow.CreateTime \u003d commitTime.In(time.UTC)\nworkUnitRow.CreateTime \u003d commitTime.In(time.UTC)\nif (state \u003d\u003d Finalizing) {\n    rootInvocationRow.FinalizeStartTime \u003d commitTime.In(time.UTC)\n    workUnitRow.FinalizeStartTime  \u003d commitTime.In(time.UTC)\n}\n\n```",
+      "range": {
+        "startLine": 72,
+        "startChar": 45,
+        "endLine": 72,
+        "endChar": 61
+      },
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ba5f52d_ce164aa6",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-10T06:10:37Z",
+      "side": 1,
+      "message": "naming: maybe: `deduplicateCreateRootInvocations` returns `deduped, err :\u003d ...`",
+      "range": {
+        "startLine": 115,
+        "startChar": 16,
+        "endLine": 115,
+        "endChar": 50
+      },
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f393018_45ebd0d4",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-10T06:10:37Z",
+      "side": 1,
+      "message": "Maybe move this to another file, seems a bit odd to be here as this file is for root invocations.",
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e7e06d5_7dbdffdb",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-10T06:10:37Z",
+      "side": 1,
+      "message": "can be done later: Nominally we should use the prefix of the work unit ID here, this will matter for CreateWorkUnit.",
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ca965dd_3e47ea64",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-10T06:10:37Z",
+      "side": 1,
+      "message": "maybe group these under `t.Run(\"invalid request\", func(t *ftt.Test) { ` and add a comment ```// Request validation exhaustively tested in test cases for validateCreateRootInvocationRequest; these tests only exist to ensure that method is called.```\n\nSame with \"root work unit invalid\" below.\n\nPossibly you can cut down on the number of test cases for this reason, although I don\u0027t mind leaving them in either.",
+      "range": {
+        "startLine": 619,
+        "startChar": 2,
+        "endLine": 647,
+        "endChar": 4
+      },
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8da03cc_259d9649",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-10T06:10:37Z",
+      "side": 1,
+      "message": "Maybe add a comment here, ```// Request authorisation exhaustively tested in test cases for verifyCreateRootInvocationPermissions, this test case only exists to verify that method is called.```",
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665ccb28_b32eabdd",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-10T06:10:37Z",
+      "side": 1,
+      "message": "maybe: \"create is idempotent\"",
+      "range": {
+        "startLine": 691,
+        "startChar": 9,
+        "endLine": 691,
+        "endChar": 14
+      },
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90613aae_a5a8f8b6",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-10T06:10:37Z",
+      "side": 1,
+      "message": "It would be nice to have a subcase that also tests the case where we make the invocation FINALIZING from the get-go.\n\nMaybe we can re-structure this test case so that all the data objects and expectations are defined above, and we run only this limited set of code to run per test case variation:\n\n```\nvar headers metadata.MD\nres, err :\u003d recorder.CreateRootInvocation(ctx, req, grpc.Header(\u0026headers))\nassert.Loosely(t, err, should.BeNil)\n\nrow, err :\u003d rootinvocations.Read(...)\nassert.Loosely(t, err, should.BeNil)\nassert.That(t, row, should.Match(expectInvRow))\n\nwuRow, err :\u003d workunits.Read(ctx, wuID)\nassert.Loosely(t, err, should.BeNil)\nassert.That(t, wuRow, \n```",
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffeba49b_c387e216",
+        "filename": "resultdb/internal/workunits/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-10T06:10:37Z",
+      "side": 1,
+      "message": "N.B. There is also the issue of views and masked reads.\n\nCan we consolidate this with the toWorkUnit(...) defined for the WorkUnit read RPC?",
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
