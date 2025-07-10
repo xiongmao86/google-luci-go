@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99627dff_1cdcbf70",
+        "filename": "common/ssh/encoding.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-10T00:34:41Z",
+      "side": 1,
+      "message": "nit: doc comments for these would be nice",
+      "revId": "fa5e87607951d10e0d7fbc08565c37d1a99958a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
