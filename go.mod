@@ -109,6 +109,8 @@ require (
 	honnef.co/go/tools v0.1.3
 )
 
+require github.com/jessevdk/go-flags v1.6.1
+
 require (
 	cel.dev/expr v0.19.0 // indirect
 	cloud.google.com/go v0.118.0 // indirect
