@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0afd47_505da334",
+        "filename": "resultdb/internal/services/resultdb/get_work_unit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-10T07:30:22Z",
+      "side": 0,
+      "message": "nits: keep this todo?",
+      "revId": "352e026633fe29cb2b299c8af8e569b12687d4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

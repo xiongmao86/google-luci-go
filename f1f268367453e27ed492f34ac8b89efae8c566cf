@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d2dc4ae_5154b91f",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-10T07:30:22Z",
+      "side": 1,
+      "message": "what does \"general\" here mean?",
+      "revId": "f1f268367453e27ed492f34ac8b89efae8c566cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
