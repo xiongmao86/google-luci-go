@@ -39,9 +39,6 @@ export function getNextStepsInfo(
   invocation: Invocation,
   segments: Segment[],
 ): NextStepsInfo | undefined {
-  if (!testStability) {
-    return undefined;
-  }
   if (isAlreadyFixed(invocation, segments)) {
     return {
       status: 'success',
