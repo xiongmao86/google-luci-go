@@ -16,6 +16,75 @@
       "message": "+vadimsh for owners :)",
       "revId": "4b2a2350b3563df0f4b8253e58fa5c12f6708878",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc761d4_2ec8f525",
+        "filename": "common/ssh/conn.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-07-11T01:02:37Z",
+      "side": 1,
+      "message": "if possible please add a reference to a doc that defines all these magic codes (e.g. why AgentExtensionFailure is 28 exactly?)",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "4b2a2350b3563df0f4b8253e58fa5c12f6708878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a72470c_50d76c66",
+        "filename": "common/ssh/conn.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-07-11T01:02:37Z",
+      "side": 1,
+      "message": "this `c` looks like a typo\nis that intentional? If `c` stands for something, would be better to spell it out",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "4b2a2350b3563df0f4b8253e58fa5c12f6708878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "332724c1_6fd3351f",
+        "filename": "common/ssh/encoding.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-07-11T01:02:37Z",
+      "side": 1,
+      "message": "nit: consider checking this against some limit (e.g. 32MB or something). That way if the input is garbage, we\u0027d get an error instead of potential silent OOM.",
+      "range": {
+        "startLine": 46,
+        "startChar": 19,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "revId": "4b2a2350b3563df0f4b8253e58fa5c12f6708878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
