@@ -33,6 +33,24 @@
       "message": "Out of curiosity, do you know why this fixes the flakiness/what was flaky about the screen.findByTestID(\u0027...\u0027) and expectations that followed?",
       "revId": "18742433d25b4173807532875e69394bf428f40d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2136d14_696e62bc",
+        "filename": "milo/ui/src/clusters/components/cluster/cluster_analysis_section/overview_tab/overview_tab.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-11T18:51:25Z",
+      "side": 1,
+      "message": "So if I understand this problem correctly, I think the test is failing because there are cases where \u0027policy-row-exonerations\u0027 isn\u0027t rendered because the data to load this row is not yet rendered. \n\nBy explicitly waiting for the progressbar to disappear, we\u0027re ensuring that the test doesn\u0027t proceed until data has finished loading which then makes sure we don\u0027t try to find \u0027policy-row-exonerations\u0027 before it\u0027s ready.",
+      "parentUuid": "c8e8438c_d8e1601a",
+      "revId": "18742433d25b4173807532875e69394bf428f40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
