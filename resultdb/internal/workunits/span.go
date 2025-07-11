@@ -16,6 +16,7 @@
 package workunits
 
 import (
+	"fmt"
 	"time"
 
 	"cloud.google.com/go/spanner"
@@ -162,4 +163,54 @@ func (w *WorkUnitRow) toLegacyInvocationMutation(opts LegacyCreateOptions) *span
 		row["FinalizeStartTime"] = spanner.CommitTimestamp
 	}
 	return spanutil.InsertMap("Invocations", row)
+}
+
+func (w *WorkUnitRow) ToCompleteProto() *pb.WorkUnit {
+	return w.ToProto(false, pb.WorkUnitView_WORK_UNIT_VIEW_FULL)
+}
+
+func (w *WorkUnitRow) ToProto(limtiedAccess bool, view pb.WorkUnitView) *pb.WorkUnit {
+	// TODO: child work units, child invocations.
+	result := &pb.WorkUnit{
+		Name:             w.ID.Name(),
+		WorkUnitId:       w.ID.WorkUnitID,
+		State:            w.State,
+		Realm:            w.Realm,
+		CreateTime:       pbutil.MustTimestampProto(w.CreateTime),
+		Creator:          w.CreatedBy,
+		Deadline:         pbutil.MustTimestampProto(w.Deadline),
+		ProducerResource: w.ProducerResource,
+		Tags:             w.Tags,
+		Properties:       w.Properties,
+		Instructions:     w.Instructions,
+	}
+	if w.ID.WorkUnitID == "root" {
+		result.Parent = w.ID.RootInvocationID.Name()
+	} else {
+		if !w.ParentWorkUnitID.Valid {
+			panic(fmt.Sprintf("invariant violated: parent work unit ID not set on non-root work unit %q", w.ID.Name()))
+		}
+		result.Parent = ID{
+			RootInvocationID: w.ID.RootInvocationID,
+			WorkUnitID:       w.ParentWorkUnitID.StringVal,
+		}.Name()
+	}
+	if view == pb.WorkUnitView_WORK_UNIT_VIEW_FULL {
+		result.ExtendedProperties = w.ExtendedProperties
+	}
+	if w.FinalizeStartTime.Valid {
+		result.FinalizeStartTime = pbutil.MustTimestampProto(w.FinalizeStartTime.Time)
+	}
+	if w.FinalizeTime.Valid {
+		result.FinalizeTime = pbutil.MustTimestampProto(w.FinalizeTime.Time)
+	}
+
+	if limtiedAccess {
+		// TODO: Add output only field on work unit to indicate fields have been masked.
+		result.Properties = nil
+		result.Tags = nil
+		result.Instructions = nil
+		result.ExtendedProperties = nil
+	}
+	return result
 }
