@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f8c108_9f0a13d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-11T00:28:56Z",
+      "side": 1,
+      "message": "Thanks for the CL, Jonathan!",
+      "revId": "97de9af1c77daae1cbcdb2e77456ce0a4f671115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afae4331_e51cac74",
+        "filename": "analysis/rpc/rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-11T00:28:56Z",
+      "side": 1,
+      "message": "nit: maybe drop this new line and leave as a space for consistency with our other bugs (e.g. auto-filed bugs):\nhttps://screenshot.googleplex.com/8iTErRj6FjAA8Ax",
+      "range": {
+        "startLine": 361,
+        "startChar": 119,
+        "endLine": 361,
+        "endChar": 121
+      },
+      "revId": "97de9af1c77daae1cbcdb2e77456ce0a4f671115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
