@@ -24,14 +24,14 @@ import (
 //
 // This implements AgentConn interface, and can be used when SSH_AUTH_SOCK
 // isn't set.
-type fallbackAgent struct {
+type FallbackAgent struct {
 	mu     sync.Mutex
 	closed bool
 }
 
-var _ AgentConn = (*fallbackAgent)(nil)
+var _ AgentConn = (*FallbackAgent)(nil)
 
-func (c *fallbackAgent) Read() (*AgentMessage, error) {
+func (c *FallbackAgent) Read() (*AgentMessage, error) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if c.closed {
@@ -40,7 +40,7 @@ func (c *fallbackAgent) Read() (*AgentMessage, error) {
 	return &AgentMessage{Code: AgentFailure}, nil
 }
 
-func (c *fallbackAgent) Write(msg AgentMessage) error {
+func (c *FallbackAgent) Write(msg AgentMessage) error {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if c.closed {
@@ -49,17 +49,17 @@ func (c *fallbackAgent) Write(msg AgentMessage) error {
 	return nil
 }
 
-func (c *fallbackAgent) Close() error {
+func (c *FallbackAgent) Close() error {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	c.closed = true
 	return nil
 }
 
-func (c *fallbackAgent) RemoteAddr() net.Addr {
+func (c *FallbackAgent) RemoteAddr() net.Addr {
 	return nil
 }
 
-func newFallbackAgent() *fallbackAgent {
-	return &fallbackAgent{}
+func NewFallbackAgent() *FallbackAgent {
+	return &FallbackAgent{}
 }

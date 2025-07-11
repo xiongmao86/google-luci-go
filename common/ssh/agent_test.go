@@ -25,42 +25,12 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 )
 
-type fallbackDialer struct{}
-
-func (_ fallbackDialer) Dial(ctx context.Context) AgentConn {
-	return newFallbackAgent()
-}
-
-type proxyDialer struct {
-	connections chan AgentConn
-}
-
-func (p proxyDialer) Dial(ctx context.Context) AgentConn {
-	s, c := net.Pipe()
-	p.connections <- NewAgentConn(s)
-	return NewAgentConn(c)
-}
-
-func (p proxyDialer) getConnection() AgentConn {
-	return <-p.connections
-}
-
-func newProxyDialer() proxyDialer {
-	return proxyDialer{
-		connections: make(chan AgentConn, 1),
-	}
-}
-
-type testUpstreamDialer interface {
-	Dial(context.Context) AgentConn
-}
-
 // Caller is responsible for calling Close() on the returned agent and client.
 func newTestExtensionAgentAndClient(
 	ctx context.Context,
 	t *testing.T,
 	dispatcher AgentExtensionDispatcher,
-	upstream testUpstreamDialer,
+	upstream AgentDialer,
 ) (*ExtensionAgent, AgentConn) {
 	listener, err := nettest.NewLocalListener("tcp")
 	if err != nil {
@@ -111,7 +81,7 @@ func TestHandleClient(t *testing.T) {
 			ctx, cancel := context.WithCancel(ctx)
 			defer cancel()
 
-			agent, client := newTestExtensionAgentAndClient(ctx, t, dispatcher, fallbackDialer{})
+			agent, client := newTestExtensionAgentAndClient(ctx, t, dispatcher, NewFallbackDialer())
 			defer agent.Close()
 			defer client.Close()
 
@@ -134,7 +104,7 @@ func TestHandleClient(t *testing.T) {
 			ctx, cancel := context.WithCancel(ctx)
 			defer cancel()
 
-			agent, client := newTestExtensionAgentAndClient(ctx, t, dispatcher, fallbackDialer{})
+			agent, client := newTestExtensionAgentAndClient(ctx, t, dispatcher, NewFallbackDialer())
 			defer agent.Close()
 			defer client.Close()
 
@@ -157,7 +127,7 @@ func TestHandleClient(t *testing.T) {
 			ctx, cancel := context.WithCancel(ctx)
 			defer cancel()
 
-			agent, client := newTestExtensionAgentAndClient(ctx, t, dispatcher, fallbackDialer{})
+			agent, client := newTestExtensionAgentAndClient(ctx, t, dispatcher, NewFallbackDialer())
 			defer agent.Close()
 			defer client.Close()
 
@@ -186,13 +156,16 @@ func TestHandleClient(t *testing.T) {
 			ctx, cancel := context.WithCancel(ctx)
 			defer cancel()
 
-			upstream := newProxyDialer()
+			upstream := NewProxyDialer()
 			agent, client := newTestExtensionAgentAndClient(ctx, t, dispatcher, upstream)
 			defer agent.Close()
 			defer client.Close()
 
 			go func() {
-				conn := upstream.getConnection()
+				c, err := upstream.Accept()
+				assert.NoErr(t, err)
+				conn := NewAgentConn(c)
+
 				msg, err := conn.Read()
 				assert.NoErr(t, err)
 				assert.Loosely(t, msg.Code, should.Equal(testSSHAgentcRequest))
@@ -216,7 +189,7 @@ func TestHandleClient(t *testing.T) {
 			t.Parallel()
 			ctx, cancel := context.WithCancel(ctx)
 			defer cancel()
-			upstream := newProxyDialer()
+			upstream := NewProxyDialer()
 			agent, client := newTestExtensionAgentAndClient(ctx, t, dispatcher, upstream)
 			defer agent.Close()
 			defer client.Close()
@@ -227,7 +200,10 @@ func TestHandleClient(t *testing.T) {
 			}
 
 			go func() {
-				conn := upstream.getConnection()
+				c, err := upstream.Accept()
+				assert.NoErr(t, err)
+				conn := NewAgentConn(c)
+
 				msg, err := conn.Read()
 				assert.NoErr(t, err)
 				assert.Loosely(t, msg.Code, should.Equal(AgentcExtension))
