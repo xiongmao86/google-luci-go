@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed93d14_511f75e1",
+        "filename": "resultdb/internal/rootinvocations/read.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-11T05:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9a43700_19cb89b7",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 30
+      },
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7afd5fb_a8113a7f",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-10T06:10:37Z",
       "side": 1,
       "message": "design: doing reads in seperate transaction to the create raises the risk that the request may not be processed atomically. Can we do these reads in the same transaction as the create (or maybe better yet, eliminate the reads and use the written rows + the commit timestamp to infer what was written?)\n\nThis might be simpler if the transaction is pulled up to this level, e.g.\n\n```\nnow :\u003d clock.Now(ctx)\ncreatedBy :\u003d string(auth.CurrentIdentity(ctx))\nrootInvocationRow :\u003d createRootInvocationRow(req.RootInvocation, createdBy)\nworkUnitRow :\u003d createWorkUnitRow(req.WorkUnit, createdBy)\n\ncommitTime, err :\u003d span.ReadWriteTransaction(ctx, func(ctx context.Context) error {\n    exist, err :\u003d checkExistIdempotentRootInvocation(ctx, rootInvocationID, req.RequestId, createdBy)\n    if err !\u003d nil {\n        return err\n    }\n    if exist {\n        return nil\n    }\n    span.BufferWrite(ctx, rootinvocations.Create(rootInvocationRow)...)\n    span.BufferWrite(ctx, rootinvocations.Create(workUnitRow)...)\n}\n\n// Maybe move this logic to workunits / rootinvocations packages as\n// those packages know what they wrote to Spanner and thus which values are\n// dependent on the commit timestamp. This keeps related things together...\nrootInvocationRow.CreateTime \u003d commitTime.In(time.UTC)\nworkUnitRow.CreateTime \u003d commitTime.In(time.UTC)\nif (state \u003d\u003d Finalizing) {\n    rootInvocationRow.FinalizeStartTime \u003d commitTime.In(time.UTC)\n    workUnitRow.FinalizeStartTime  \u003d commitTime.In(time.UTC)\n}\n\n```",
+      "range": {
+        "startLine": 72,
+        "startChar": 45,
+        "endLine": 72,
+        "endChar": 61
+      },
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f44ece_1f54cda4",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-11T05:05:33Z",
+      "side": 1,
+      "message": "add a todo, will address this in separate cl.",
+      "parentUuid": "b7afd5fb_a8113a7f",
       "range": {
         "startLine": 72,
         "startChar": 45,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e482d5bc_771a8da7",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-11T05:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ba5f52d_ce164aa6",
+      "range": {
+        "startLine": 115,
+        "startChar": 16,
+        "endLine": 115,
+        "endChar": 50
+      },
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f393018_45ebd0d4",
@@ -87,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e70df280_a0458148",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-11T05:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f393018_45ebd0d4",
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e7e06d5_7dbdffdb",
@@ -100,6 +190,24 @@
       "writtenOn": "2025-07-10T06:10:37Z",
       "side": 1,
       "message": "can be done later: Nominally we should use the prefix of the work unit ID here, this will matter for CreateWorkUnit.",
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa5b1407_02b9bbd8",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-11T05:05:33Z",
+      "side": 1,
+      "message": "since with use a different secretkey, we not worry about colliding with invocation id, I think we can get rid of this prefix?",
+      "parentUuid": "5e7e06d5_7dbdffdb",
       "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -127,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06ecf3ce_7ea06d5d",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-11T05:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ca965dd_3e47ea64",
+      "range": {
+        "startLine": 619,
+        "startChar": 2,
+        "endLine": 647,
+        "endChar": 4
+      },
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8da03cc_259d9649",
@@ -140,6 +272,24 @@
       "writtenOn": "2025-07-10T06:10:37Z",
       "side": 1,
       "message": "Maybe add a comment here, ```// Request authorisation exhaustively tested in test cases for verifyCreateRootInvocationPermissions, this test case only exists to verify that method is called.```",
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c4871e_7ae55549",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-11T05:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8da03cc_259d9649",
       "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -167,6 +317,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7608908_7d2f92f5",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-11T05:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "665ccb28_b32eabdd",
+      "range": {
+        "startLine": 691,
+        "startChar": 9,
+        "endLine": 691,
+        "endChar": 14
+      },
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90613aae_a5a8f8b6",
@@ -184,6 +358,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc917179_aa80c87f",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-11T05:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90613aae_a5a8f8b6",
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffeba49b_c387e216",
@@ -197,6 +389,24 @@
       "writtenOn": "2025-07-10T06:10:37Z",
       "side": 1,
       "message": "N.B. There is also the issue of views and masked reads.\n\nCan we consolidate this with the toWorkUnit(...) defined for the WorkUnit read RPC?",
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2558b0ee_54f7a111",
+        "filename": "resultdb/internal/workunits/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-11T05:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffeba49b_c387e216",
       "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

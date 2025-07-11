@@ -34,6 +34,24 @@
       "parentUuid": "e0506cdc_aa4b1d76",
       "revId": "f8ca329df43ec95c1682c5ec25212f4e114b7b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd905e1_50e32290",
+        "filename": "resultdb/internal/spanutil/compression.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-11T05:05:33Z",
+      "side": 0,
+      "message": "discussed offline, we will makes these columns nullable.",
+      "parentUuid": "ea83ff29_933433b4",
+      "revId": "f8ca329df43ec95c1682c5ec25212f4e114b7b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
