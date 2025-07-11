@@ -212,6 +212,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4a14a48_a5081388",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-11T05:41:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fa5b1407_02b9bbd8",
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ca965dd_3e47ea64",
