@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2df0ca29_cc4cf8d8",
+        "filename": "common/ssh/conn.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-07-11T17:22:56Z",
+      "side": 1,
+      "message": "Perhaps just add a comment that this is SSH_AGENTC_EXTENSION from the spec.",
+      "parentUuid": "7330d1bc_c3ad6133",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "4b2a2350b3563df0f4b8253e58fa5c12f6708878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "332724c1_6fd3351f",
         "filename": "common/ssh/encoding.go",
         "patchSetId": 12
