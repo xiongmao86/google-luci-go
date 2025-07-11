@@ -162,7 +162,7 @@ func TestQueryWorkUnitAccess(t *testing.T) {
 			st, ok := appstatus.Get(err)
 			assert.That(t, ok, should.BeTrue)
 			assert.That(t, st.Code(), should.Equal(codes.NotFound))
-			assert.That(t, st.Message(), should.ContainSubstring("rootInvocations/not-exists not found"))
+			assert.That(t, st.Message(), should.ContainSubstring(`"rootInvocations/not-exists" not found`))
 		})
 		t.Run("no access on root invocation", func(t *ftt.Test) {
 			level, err := QueryWorkUnitAccess(ctx, workUnitID, opts)
@@ -204,7 +204,7 @@ func TestQueryWorkUnitAccess(t *testing.T) {
 				st, ok := appstatus.Get(err)
 				assert.That(t, ok, should.BeTrue)
 				assert.That(t, st.Code(), should.Equal(codes.NotFound))
-				assert.That(t, st.Message(), should.ContainSubstring("rootInvocations/root-inv/workUnits/not-exists not found"))
+				assert.That(t, st.Message(), should.ContainSubstring(`"rootInvocations/root-inv/workUnits/not-exists" not found`))
 			})
 		})
 	})
