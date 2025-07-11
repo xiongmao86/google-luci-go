@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfdae74a_3f3aa7b4",
+        "filename": "common/ssh/conn.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-11T01:20:38Z",
+      "side": 1,
+      "message": "Added link to doc on top of AgentMessageCode",
+      "parentUuid": "4fc761d4_2ec8f525",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "4b2a2350b3563df0f4b8253e58fa5c12f6708878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a72470c_50d76c66",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7330d1bc_c3ad6133",
+        "filename": "common/ssh/conn.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-11T01:20:38Z",
+      "side": 1,
+      "message": "c is intentional, \"Agent *C*lient\", taken from https://www.ietf.org/archive/id/draft-miller-ssh-agent-11.html#name-protocol-messages:~:text\u003dbyte-,SSH_AGENTC_EXTENSION,-string%20%20%20%20%20%20%20%20%20%20%20extension%20type\n\nWould you prefer deviating from the spec name and use `AgentClientExtension` here?",
+      "parentUuid": "3a72470c_50d76c66",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "4b2a2350b3563df0f4b8253e58fa5c12f6708878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "332724c1_6fd3351f",
         "filename": "common/ssh/encoding.go",
         "patchSetId": 12
@@ -77,6 +125,30 @@
       "writtenOn": "2025-07-11T01:02:37Z",
       "side": 1,
       "message": "nit: consider checking this against some limit (e.g. 32MB or something). That way if the input is garbage, we\u0027d get an error instead of potential silent OOM.",
+      "range": {
+        "startLine": 46,
+        "startChar": 19,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "revId": "4b2a2350b3563df0f4b8253e58fa5c12f6708878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc30468b_0b4c8424",
+        "filename": "common/ssh/encoding.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-11T01:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "332724c1_6fd3351f",
       "range": {
         "startLine": 46,
         "startChar": 19,
