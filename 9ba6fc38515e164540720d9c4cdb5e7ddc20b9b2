@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2608e26_4655c4d1",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/rri_columns.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-07-11T10:59:48Z",
+      "side": 1,
+      "message": "nit: in other places the approach is to use id similar to the field, like for `resource_request_bug_status`.\n```suggestion\n    id: \u0027resource_request_bug_status\u0027,\n```",
+      "range": {
+        "startLine": 219,
+        "startChar": 9,
+        "endLine": 219,
+        "endChar": 22
+      },
+      "revId": "9ba6fc38515e164540720d9c4cdb5e7ddc20b9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ddb9d7d_421199ee",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/use_rri_filters.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-07-11T10:59:48Z",
+      "side": 1,
+      "message": "nit: similar to the previous one. In this file we have for example `resource_request_actual_delivery_date` so maybe we should keep that convention and have `resource_request_bug_status`.\n```suggestion\n  resource_request_bug_status: \u0027multi-select\u0027,\n```",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 15
+      },
+      "revId": "9ba6fc38515e164540720d9c4cdb5e7ddc20b9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
