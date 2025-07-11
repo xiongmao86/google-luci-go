@@ -136,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd7fd981_39c367bc",
+        "filename": "common/ssh/conn.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-11T21:14:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2df0ca29_cc4cf8d8",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "4b2a2350b3563df0f4b8253e58fa5c12f6708878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "332724c1_6fd3351f",
