@@ -427,6 +427,24 @@
       "parentUuid": "ffeba49b_c387e216",
       "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e02e33b_e1716ab1",
+        "filename": "resultdb/internal/workunits/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-11T06:51:53Z",
+      "side": 1,
+      "message": "Does not seem to be consolidated with the other one? (it\u0027s still present and not deleted?)",
+      "parentUuid": "2558b0ee_54f7a111",
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

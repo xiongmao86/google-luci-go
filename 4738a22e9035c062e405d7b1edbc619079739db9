@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad6e2f1a_29404b08",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-11T06:51:53Z",
+      "side": 1,
+      "message": "Prefer defining a valid request above (e.g.  at line 618) and only changing what is needed to trigger this test case here.\n\ne.g. req.RootInvocationId \u003d \"invalid id\"\n\nThis makes cause and effect clearer.\n\nDitto cases below.\n\nreq.Realm \u003d \"\"\n\n...\n\n\nreq.WorkUnit.Realm \u003d \"secretproject:testrealm\"",
+      "range": {
+        "startLine": 630,
+        "startChar": 4,
+        "endLine": 634,
+        "endChar": 5
+      },
+      "revId": "4738a22e9035c062e405d7b1edbc619079739db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17526973_6a8d67b0",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-11T06:51:53Z",
+      "side": 1,
+      "message": "aside: I believe these requests are also invalid because RootWorkUnit is unset?",
+      "range": {
+        "startLine": 646,
+        "startChar": 4,
+        "endLine": 646,
+        "endChar": 5
+      },
+      "revId": "4738a22e9035c062e405d7b1edbc619079739db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7787bdd_62f4f9a1",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-11T06:51:53Z",
+      "side": 1,
+      "message": "This can be deleted -\u003e see comment above.",
+      "range": {
+        "startLine": 698,
+        "startChar": 3,
+        "endLine": 703,
+        "endChar": 4
+      },
+      "revId": "4738a22e9035c062e405d7b1edbc619079739db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34c75d03_55e45848",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-11T06:51:53Z",
+      "side": 1,
+      "message": "optional: use testutil.TestProperties() (or define a TestWorkUnitProperties() if needed as the former does not set \"@type\"...)",
+      "range": {
+        "startLine": 715,
+        "startChar": 17,
+        "endLine": 720,
+        "endChar": 4
+      },
+      "revId": "4738a22e9035c062e405d7b1edbc619079739db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea5acae_0d5cf7da",
+        "filename": "resultdb/internal/services/recorder/create_work_unit.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-11T06:51:53Z",
+      "side": 1,
+      "message": "for later: might be nice to have a test case that generateWorkUnitToken and validateWorkUnitToken play nice (a generated one validates)",
+      "revId": "4738a22e9035c062e405d7b1edbc619079739db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68515e34_626c5e51",
+        "filename": "resultdb/internal/workunits/span.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-11T06:51:53Z",
+      "side": 1,
+      "message": "limitedAccess",
+      "range": {
+        "startLine": 208,
+        "startChar": 4,
+        "endLine": 208,
+        "endChar": 17
+      },
+      "revId": "4738a22e9035c062e405d7b1edbc619079739db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
