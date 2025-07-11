@@ -39,6 +39,30 @@
       },
       "revId": "654a0bbb0353439d084d960612f5e7c01cfbb1a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a835c7d_e97e7733",
+        "filename": "common/ssh/conn.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-11T00:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79dbd07f_0aebca87",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "654a0bbb0353439d084d960612f5e7c01cfbb1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
