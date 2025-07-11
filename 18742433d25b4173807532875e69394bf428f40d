@@ -16,6 +16,23 @@
       "message": "Thank you!",
       "revId": "18742433d25b4173807532875e69394bf428f40d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e8438c_d8e1601a",
+        "filename": "milo/ui/src/clusters/components/cluster/cluster_analysis_section/overview_tab/overview_tab.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-11T01:04:32Z",
+      "side": 1,
+      "message": "Out of curiosity, do you know why this fixes the flakiness/what was flaky about the screen.findByTestID(\u0027...\u0027) and expectations that followed?",
+      "revId": "18742433d25b4173807532875e69394bf428f40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
