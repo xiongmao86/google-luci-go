@@ -16,6 +16,69 @@
       "message": "ptal",
       "revId": "5f05245bdfa59753a8f83953c42a085895260a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "701c8e02_74ee034e",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-11T00:56:45Z",
+      "side": 1,
+      "message": "This will go away after WebAuthn",
+      "revId": "5f05245bdfa59753a8f83953c42a085895260a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a861b6aa_b6fa1a6c",
+        "filename": "auth/reauth/ssh_plugin.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-11T00:56:45Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "5f05245bdfa59753a8f83953c42a085895260a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d904548_3a011464",
+        "filename": "common/ssh/agent.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-11T00:56:45Z",
+      "side": 1,
+      "message": "s//this implementation/",
+      "range": {
+        "startLine": 261,
+        "startChar": 9,
+        "endLine": 261,
+        "endChar": 20
+      },
+      "revId": "5f05245bdfa59753a8f83953c42a085895260a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed82128_eabe5d25",
+        "filename": "common/ssh/agent.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-11T00:56:45Z",
+      "side": 0,
+      "message": "I can approve the changes in this file separately.  (I would appreciate it to reduce my mental load since this CL is \u003e500 lines)",
+      "revId": "8a55be9fe0e821e9646da1f92b546bf64a6ea12b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
