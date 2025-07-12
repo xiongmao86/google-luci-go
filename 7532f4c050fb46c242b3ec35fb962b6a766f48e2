@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93fdc8a7_2e003235",
+        "filename": "auth/reauth/api.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-12T00:43:58Z",
+      "side": 1,
+      "message": "json package implicitly encodes with a specific base64, and we need different encodings for different cases.",
+      "revId": "7532f4c050fb46c242b3ec35fb962b6a766f48e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e39b18_dcf95a10",
+        "filename": "auth/reauth/api.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-12T00:43:58Z",
+      "side": 1,
+      "message": "just how it works, don\u0027t ask me",
+      "revId": "7532f4c050fb46c242b3ec35fb962b6a766f48e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
