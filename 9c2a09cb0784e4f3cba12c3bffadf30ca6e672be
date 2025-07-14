@@ -16,6 +16,23 @@
       "message": "demo https://18581-0519623-heidichan-exoneration-status-dot-luci-milo-dev.appspot.com",
       "revId": "9c2a09cb0784e4f3cba12c3bffadf30ca6e672be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "282b7785_a030cb9b",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/overview_status_section.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-07-14T11:36:03Z",
+      "side": 1,
+      "message": "nit: you should still check that [0] item exist in the array to prevent crashes.",
+      "revId": "9c2a09cb0784e4f3cba12c3bffadf30ca6e672be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
