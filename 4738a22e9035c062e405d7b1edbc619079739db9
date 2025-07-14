@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "43e70d14_7b1fbbff",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-14T00:29:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad6e2f1a_29404b08",
+      "range": {
+        "startLine": 630,
+        "startChar": 4,
+        "endLine": 634,
+        "endChar": 5
+      },
+      "revId": "4738a22e9035c062e405d7b1edbc619079739db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "17526973_6a8d67b0",
         "filename": "resultdb/internal/services/recorder/create_root_invocation_test.go",
         "patchSetId": 8
@@ -70,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb30f49_9bd16986",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-14T00:29:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7787bdd_62f4f9a1",
+      "range": {
+        "startLine": 698,
+        "startChar": 3,
+        "endLine": 703,
+        "endChar": 4
+      },
+      "revId": "4738a22e9035c062e405d7b1edbc619079739db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34c75d03_55e45848",
@@ -83,6 +131,30 @@
       "writtenOn": "2025-07-11T06:51:53Z",
       "side": 1,
       "message": "optional: use testutil.TestProperties() (or define a TestWorkUnitProperties() if needed as the former does not set \"@type\"...)",
+      "range": {
+        "startLine": 715,
+        "startChar": 17,
+        "endLine": 720,
+        "endChar": 4
+      },
+      "revId": "4738a22e9035c062e405d7b1edbc619079739db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7d32455_f5066d33",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-14T00:29:45Z",
+      "side": 1,
+      "message": "I prefer just leave it here.",
+      "parentUuid": "34c75d03_55e45848",
       "range": {
         "startLine": 715,
         "startChar": 17,
@@ -123,6 +195,30 @@
       "writtenOn": "2025-07-11T06:51:53Z",
       "side": 1,
       "message": "limitedAccess",
+      "range": {
+        "startLine": 208,
+        "startChar": 4,
+        "endLine": 208,
+        "endChar": 17
+      },
+      "revId": "4738a22e9035c062e405d7b1edbc619079739db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c435de6_ba8d2bfa",
+        "filename": "resultdb/internal/workunits/span.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-14T00:29:45Z",
+      "side": 1,
+      "message": "FYI: moved AccessLevel to a new `permissionstype` package to avoid circular dependency (permissions \u003c-\u003e workunits) when using the AccessLevel here.",
+      "parentUuid": "68515e34_626c5e51",
       "range": {
         "startLine": 208,
         "startChar": 4,

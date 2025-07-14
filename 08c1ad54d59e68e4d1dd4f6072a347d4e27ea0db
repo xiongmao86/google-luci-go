@@ -445,6 +445,24 @@
       "parentUuid": "2558b0ee_54f7a111",
       "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e1064e4_57904fc6",
+        "filename": "resultdb/internal/workunits/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-14T00:29:45Z",
+      "side": 1,
+      "message": "deleted now.",
+      "parentUuid": "6e02e33b_e1716ab1",
+      "revId": "08c1ad54d59e68e4d1dd4f6072a347d4e27ea0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
