@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3230280_835141b8",
+        "filename": "resultdb/pbutil/variant.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1353760
+      },
+      "writtenOn": "2025-07-14T22:49:41Z",
+      "side": 1,
+      "message": "Should this be maxVariantLength? We recently started hitting this error because our total bytes is around 300 but the error message says it\u0027s failing because it\u0027s greater than 1024.",
+      "range": {
+        "startLine": 52,
+        "startChar": 21,
+        "endLine": 52,
+        "endChar": 45
+      },
+      "revId": "f85f9fe09f0bd0df9c068e161f7671651128e707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
