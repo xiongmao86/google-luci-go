@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39562517_aafc4b73",
+        "filename": "common/ssh/agent.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-14T15:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecd7159f_1cf9872a",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 19
+      },
+      "revId": "a04f2f8d0336a4bea854469fdbbdf03848dde32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fda3b492_047f06f8",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-11T17:40:24Z",
       "side": 1,
       "message": "this also need a comment\n\nAlso consider just making `listener`, `upstreamDialer` and `dispatcher` public and remove this constructor.",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 22
+      },
+      "revId": "a04f2f8d0336a4bea854469fdbbdf03848dde32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b015c8_458f5215",
+        "filename": "common/ssh/agent.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-14T15:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fda3b492_047f06f8",
       "range": {
         "startLine": 114,
         "startChar": 5,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef34710f_d5407848",
+        "filename": "common/ssh/agent.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-14T15:12:16Z",
+      "side": 1,
+      "message": "I think so. handleClient will block forever unless the remote end (i.e. client) send a message. `client` doesn\u0027t have ctx, so it won\u0027t be cancelled (the underlying net.Conn doesn\u0027t provide context-aware read methods afaik).\n\nComment added.",
+      "parentUuid": "8d84c84c_abc94268",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 4
+      },
+      "revId": "a04f2f8d0336a4bea854469fdbbdf03848dde32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3c3ad96_7bc0e77b",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e87479_3448ac1d",
+        "filename": "common/ssh/agent.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-14T15:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3c3ad96_7bc0e77b",
+      "range": {
+        "startLine": 226,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 65
+      },
+      "revId": "a04f2f8d0336a4bea854469fdbbdf03848dde32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab8c5401_fbe58a79",
@@ -123,6 +219,30 @@
       "writtenOn": "2025-07-11T17:40:24Z",
       "side": 1,
       "message": "this will be slightly simpler with atomic.Bool",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 12
+      },
+      "revId": "a04f2f8d0336a4bea854469fdbbdf03848dde32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c238173_a7adb88c",
+        "filename": "common/ssh/fallback_agent.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-14T15:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab8c5401_fbe58a79",
       "range": {
         "startLine": 28,
         "startChar": 0,
