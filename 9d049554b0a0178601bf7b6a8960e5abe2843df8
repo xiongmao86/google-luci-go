@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "367cf988_87ee29de",
+        "filename": "analysis/internal/bugs/activation.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-15T22:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "604ae964_2fee6756",
+      "revId": "9d049554b0a0178601bf7b6a8960e5abe2843df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8a9376c_202d8754",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-07-01T07:59:20Z",
       "side": 1,
       "message": "logic: I think we want to \u0027OR\u0027 the results from evaluating the Metrics here.\n\nE.g. if one metric can invalidate a fix with age \u003e7 days and one a fix with age \u003e1 day, then we want to the logical as it will be more powerful. We shouldn\u0027t bail on the first metric.",
+      "range": {
+        "startLine": 162,
+        "startChar": 36,
+        "endLine": 162,
+        "endChar": 59
+      },
+      "revId": "9d049554b0a0178601bf7b6a8960e5abe2843df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb97beca_dda0288b",
+        "filename": "analysis/internal/bugs/activation.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-15T22:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8a9376c_202d8754",
       "range": {
         "startLine": 162,
         "startChar": 36,
@@ -77,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ffec8110_c7983589",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-15T22:33:44Z",
+      "side": 1,
+      "message": "May I follow up and ask if this file was reviewed?",
+      "parentUuid": "1a12b35d_2e375ddd",
+      "revId": "9d049554b0a0178601bf7b6a8960e5abe2843df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99c1949e_d6feaca5",
         "filename": "analysis/internal/bugs/interface.go",
         "patchSetId": 9
@@ -88,6 +148,30 @@
       "writtenOn": "2025-07-01T07:59:20Z",
       "side": 1,
       "message": "top of my head: I think it would probably be cleaner to have the BugUpdateResponse return whether a fix was in fact falsified, and then to trigger the new bug creation at the top-level (e.g. using the existing create method).\n\nI\u0027m not 100% sure how it will look yet though. One complication is that IIRC we have limits on the number of newly created bugs per run to avoid runaway bug creation situations.",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "9d049554b0a0178601bf7b6a8960e5abe2843df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "504fa4d0_b589dc33",
+        "filename": "analysis/internal/bugs/interface.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-15T22:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99c1949e_d6feaca5",
       "range": {
         "startLine": 48,
         "startChar": 1,
@@ -121,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25365043_66795c10",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-15T22:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d01c479c_42af44ef",
+      "range": {
+        "startLine": 398,
+        "startChar": 40,
+        "endLine": 398,
+        "endChar": 53
+      },
+      "revId": "9d049554b0a0178601bf7b6a8960e5abe2843df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87c56834_fc06c5ec",
@@ -144,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad81a3bd_81558052",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-15T22:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87c56834_fc06c5ec",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 51
+      },
+      "revId": "9d049554b0a0178601bf7b6a8960e5abe2843df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dd69c15_2bfe8449",
@@ -157,6 +289,30 @@
       "writtenOn": "2025-07-01T07:59:20Z",
       "side": 1,
       "message": "maybe move this enum into BugManagement message.\n\n```\nmessage BugManagement {\n  ...\n  \n  // Describes the behaviour LUCI Analysis should follow when\n  // LUCI Analysis identifies a bug marked as fixed or verified\n  // is not fixed (or no longer fixed).\n  enum FixInvalidatedAction {\n    // No fix validation action was specified. Do not use this value.\n    // If no fix validation action is specified, we will default to\n    // re-opening the bug.\n    FIX_INVALIDATED_ACTION_UNSPECIFIED \u003d 0,\n    // Do nothing.\n    NONE \u003d 1,\n    // Re-open the existing bug, if the rule is not archived.\n    REOPEN_BUG \u003d 2,\n    // Re-open as a new bug.\n    FILE_NEW_BUG \u003d 3,\n  }\n  FixInvalidatedAction fix_invalidated_action \u003d ...;\n}\n```\n\nWith that said, I\u0027m also thinking it might make sense to make this a one_of, as it will be more extensible (by allowing us to specify configuration with respect to the selected invalidation action should we need it.)\n\n```\n\nmessage BugManagement {\n  one_of fix_invalidated_action {\n   google.protobuf.Empty none \u003d 1;\n   ReopenBugFixInvalidationAction reopen_bug \u003d 2;\n   FileNewBugFixInvalidationAction file_new_bugs \u003d 3;\n  }\n}\n\nmessage ReopenBugFixInvalidationAction {\n  // Any options we need to control how bugs are re-opened. Can be blank for now.\n}\n\nmessage FileNewBugFixInvalidationAction {\n  // Any options we need to control how bugs are re-filed. Can be blank for now.\n}\n```\n\nIf we don\u0027t have any config for either action it might be overkill though.",
+      "range": {
+        "startLine": 638,
+        "startChar": 5,
+        "endLine": 638,
+        "endChar": 25
+      },
+      "revId": "9d049554b0a0178601bf7b6a8960e5abe2843df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ffa283_21b9e4e8",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-15T22:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dd69c15_2bfe8449",
       "range": {
         "startLine": 638,
         "startChar": 5,
