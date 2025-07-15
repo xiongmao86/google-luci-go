@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e2011c1_ad6094e7",
+        "filename": "milo/ui/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-15T23:51:04Z",
+      "side": 1,
+      "message": "Great tip! Thank you - formatted.",
+      "parentUuid": "d60fb31b_37010a4a",
+      "revId": "883883033b1dbb7cc0845301b10a26027690661d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82362a1b_30719a64",
