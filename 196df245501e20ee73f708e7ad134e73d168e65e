@@ -16,6 +16,24 @@
       "message": "I have an extremely high-level comment.\n\nDo we want to directly commit a `GEMINI.md` or would it be better to commit a `GEMINI.md.TEMPLATE` or whatever that people can use to make their own template.\n\nThere isn\u0027t really a right or wrong answer here ... just whether we want our prompt to be managed by us as a team or as individuals. Either way +2.",
       "revId": "196df245501e20ee73f708e7ad134e73d168e65e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50d23e60_f3736a1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-15T20:30:43Z",
+      "side": 1,
+      "message": "I\u0027m okay with starting with just a GEMINI.md, but we can adjust as needed based on the team\u0027s preferences.",
+      "parentUuid": "b50f8c51_398d2035",
+      "revId": "196df245501e20ee73f708e7ad134e73d168e65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
