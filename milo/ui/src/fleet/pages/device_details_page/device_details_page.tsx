@@ -195,7 +195,7 @@ export const DeviceDetailsPage = () => {
         />
       </div>
       <>
-        {device === null && (
+        {device === undefined && (
           <AlertWithFeedback
             title="Device not found!"
             bugErrorMessage={`Device not found: ${id}`}
@@ -229,7 +229,7 @@ export const DeviceDetailsPage = () => {
                   // the Fleet Console. For ChromeOS DUTs, the Fleet Console
                   // populates the "ID" for a DUT using the DUT's hostname.
                   dutId,
-                  state: extractDutState(device),
+                  state: extractDutState(device || undefined),
                 },
               ]}
             />
