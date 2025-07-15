@@ -25,6 +25,34 @@ import (
 	configpb "go.chromium.org/luci/analysis/proto/config"
 )
 
+type ThresholdsMetPerTimeInterval struct {
+	OneDay   bool
+	ThreeDay bool
+	SevenDay bool
+}
+
+func (t ThresholdsMetPerTimeInterval) ThresholdMetForAnyTimeInterval() bool {
+	return t.OneDay || t.ThreeDay || t.SevenDay
+}
+
+type BugClosureInvalidationStatus struct {
+	// 	// Whether we have data to invalidate a bug closure landed at least 1 day ago.
+	OneDay BugClosureInvalidationResult
+	// 	// Whether we have data to invalidate a bug closure landed at least 3 days ago.
+	ThreeDay BugClosureInvalidationResult
+	// 	// Whether we have data to invalidate a bug closure landed at least 7 days ago.
+	SevenDay BugClosureInvalidationResult
+}
+
+type BugClosureInvalidationResult struct {
+	// Whether we are able to invalidate the bug closure.
+	IsInvalidated bool
+	// A human readable reason that describes why the fix was invalidated, e.g. to include in a bug comment.
+	Reason string
+	// A list of policies that have passed the activation thresholds after the bug was closed.
+	ActivePolicyIDs map[PolicyID]struct{}
+}
+
 // ActivationThresholds returns the set of thresholds that result
 // in a policy activating. The returned thresholds should be treated as
 // an 'OR', i.e. any of the given metric thresholds can result in a policy
@@ -112,6 +140,45 @@ func UpdatePolicyActivations(state *bugspb.BugManagementState, policies []*confi
 	return state, false
 }
 
+func GetInvalidationStatus(policies []*configpb.BugManagementPolicy, clusterMetrics ClusterMetrics) BugClosureInvalidationStatus {
+	result := BugClosureInvalidationStatus{
+		OneDay: BugClosureInvalidationResult{
+			IsInvalidated:   false,
+			ActivePolicyIDs: map[PolicyID]struct{}{},
+		},
+		ThreeDay: BugClosureInvalidationResult{
+			IsInvalidated:   false,
+			ActivePolicyIDs: map[PolicyID]struct{}{},
+		},
+		SevenDay: BugClosureInvalidationResult{
+			IsInvalidated:   false,
+			ActivePolicyIDs: map[PolicyID]struct{}{},
+		},
+	}
+	if clusterMetrics != nil {
+		for _, policy := range policies {
+			for _, metric := range policy.Metrics {
+				activationThresholdsMet := clusterMetrics.MeetsThreshold(metrics.ID(metric.MetricId), metric.ActivationThreshold)
+				if activationThresholdsMet.ThresholdMetForAnyTimeInterval() {
+					if activationThresholdsMet.OneDay {
+						result.OneDay.IsInvalidated = true
+						result.OneDay.ActivePolicyIDs[PolicyID(policy.Id)] = struct{}{}
+					}
+					if activationThresholdsMet.ThreeDay {
+						result.ThreeDay.IsInvalidated = true
+						result.ThreeDay.ActivePolicyIDs[PolicyID(policy.Id)] = struct{}{}
+					}
+					if activationThresholdsMet.SevenDay {
+						result.SevenDay.IsInvalidated = true
+						result.SevenDay.ActivePolicyIDs[PolicyID(policy.Id)] = struct{}{}
+					}
+				}
+			}
+		}
+	}
+	return result
+}
+
 // ActivePoliciesPendingNotification returns the set of policies which
 // are active but for which activation has not been notified to the bug.
 func ActivePoliciesPendingNotification(state *bugspb.BugManagementState) map[PolicyID]struct{} {
@@ -141,12 +208,14 @@ const (
 func evaluatePolicy(policy *configpb.BugManagementPolicy, clusterMetrics ClusterMetrics) policyEvaluation {
 	isDeactivationCriteriaMet := true
 	for _, metric := range policy.Metrics {
-		if clusterMetrics.MeetsThreshold(metrics.ID(metric.MetricId), metric.ActivationThreshold) {
+		activationThresholdsMet := clusterMetrics.MeetsThreshold(metrics.ID(metric.MetricId), metric.ActivationThreshold)
+		if activationThresholdsMet.ThresholdMetForAnyTimeInterval() {
 			// The activation criteria is met on one of the metrics.
 			// The policy should activate.
 			return policyEvaluationActivate
 		}
-		if clusterMetrics.MeetsThreshold(metrics.ID(metric.MetricId), metric.DeactivationThreshold) {
+		deactivationThresholdsMet := clusterMetrics.MeetsThreshold(metrics.ID(metric.MetricId), metric.DeactivationThreshold)
+		if deactivationThresholdsMet.ThresholdMetForAnyTimeInterval() {
 			// If the deactivation threshold is met on any metric,
 			// deactivation is inhibited. Deactivation only occurs
 			// once all thresholds are unmet.
