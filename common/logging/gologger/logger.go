@@ -103,7 +103,7 @@ func formatWithFields(format string, fieldString string, args []any) string {
 	if padding < 1 {
 		padding = 1
 	}
-	for i := 0; i < padding; i++ {
+	for range padding {
 		buf.WriteString(" ")
 	}
 	buf.WriteString(fieldString)
