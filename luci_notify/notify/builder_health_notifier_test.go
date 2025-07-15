@@ -31,8 +31,10 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/tq"
 
 	notifypb "go.chromium.org/luci/luci_notify/api/config"
+	"go.chromium.org/luci/luci_notify/internal"
 	"go.chromium.org/luci/luci_notify/common"
 )
 
@@ -44,6 +46,7 @@ func TestNotifyOwnersHelper(t *testing.T) {
 		datastore.GetTestable(c).Consistent(true)
 		c = memlogger.Use(c)
 		mockBuildersClient := buildbucketpb.NewMockBuildersClient(gomock.NewController(t))
+		c, sched := tq.TestingContext(c, nil)
 
 		t.Run("Success", func(t *ftt.Test) {
 			mockBHN := []*notifypb.BuilderHealthNotifier{
@@ -182,6 +185,18 @@ func TestNotifyOwnersHelper(t *testing.T) {
 			decompressedBytes, _ := ioutil.ReadAll(reader)
 			finalBody := string(decompressedBytes)
 			assert.Loosely(t, finalBody, should.Equal(expectedBody))
+
+			err = addNotifyOwnerTasksToQueue(c, tasks)
+			assert.Loosely(t, err, should.BeNil)
+
+			// Verify tasks were scheduled.
+			var actualEmails []string
+			for _, t := range sched.Tasks() {
+				et := t.Payload.(*internal.EmailTask)
+				actualEmails = append(actualEmails, et.Recipients...)
+			}
+			expectedEmails := []string{"test@google.com"}
+			assert.Loosely(t, actualEmails, should.Match(expectedEmails))
 		})
 
 		t.Run("No metadata or healthstatus", func(t *ftt.Test) {
@@ -311,6 +326,81 @@ func TestNotifyOwnersHelper(t *testing.T) {
 			decompressedBytes, _ := ioutil.ReadAll(reader)
 			finalBody := string(decompressedBytes)
 			assert.Loosely(t, finalBody, should.Equal(expectedBody))
+
+			err = addNotifyOwnerTasksToQueue(c, tasks)
+			assert.Loosely(t, err, should.BeNil)
+
+			// Verify tasks were scheduled.
+			var actualEmails []string
+			for _, t := range sched.Tasks() {
+				et := t.Payload.(*internal.EmailTask)
+				actualEmails = append(actualEmails, et.Recipients...)
+			}
+			expectedEmails := []string{"test@google.com"}
+			assert.Loosely(t, actualEmails, should.Match(expectedEmails))
+		})
+		t.Run("Not allowed recipient", func(t *ftt.Test) {
+			mockBHN := []*notifypb.BuilderHealthNotifier{
+				&notifypb.BuilderHealthNotifier{
+					OwnerEmail: "test@random.com",
+					Builders: []*notifypb.Builder{
+						&notifypb.Builder{
+							Bucket: "ci",
+							Name:   "healthyBuilder1",
+						},
+						&notifypb.Builder{
+							Bucket: "ci",
+							Name:   "unhealthyBuilder2",
+						},
+						&notifypb.Builder{
+							Bucket: "ci",
+							Name:   "missingMetaBuilder3",
+						},
+						&notifypb.Builder{
+							Bucket: "ci",
+							Name:   "missingHealthBuilder4",
+						},
+					},
+				},
+			}
+			expectedReq1 := &buildbucketpb.GetBuilderRequest{
+				Id: &buildbucketpb.BuilderID{
+					Project: "chromium",
+					Bucket:  "ci",
+					Builder: "healthyBuilder1",
+				},
+				Mask: &buildbucketpb.BuilderMask{
+					Type: 2,
+				},
+			}
+			mockBuildersClient.
+				EXPECT().
+				GetBuilder(gomock.Any(), proto.MatcherEqual(expectedReq1)).
+				MaxTimes(1).
+				Return(&buildbucketpb.BuilderItem{
+					Metadata: &buildbucketpb.BuilderMetadata{
+						Health: &buildbucketpb.HealthStatus{
+							HealthScore: 10,
+							Description: "Your builder is healthy",
+						},
+					},
+				}, nil)
+			tasks, err := getNotifyOwnersTasks(c, mockBHN, mockBuildersClient, "chromium")
+			assert.Loosely(t, err, should.BeNil)
+			task := tasks["test@random.com"]
+			assert.Loosely(t, task, should.BeNil)
+
+			err = addNotifyOwnerTasksToQueue(c, tasks)
+			assert.Loosely(t, err, should.BeNil)
+
+			// Verify tasks were scheduled.
+			var actualEmails []string
+			for _, t := range sched.Tasks() {
+				et := t.Payload.(*internal.EmailTask)
+				actualEmails = append(actualEmails, et.Recipients...)
+			}
+			var expectedEmails []string
+			assert.Loosely(t, actualEmails, should.Match(expectedEmails))
 		})
 	})
 }
