@@ -16,6 +16,29 @@
       "message": "I\u0027m a lieing pos and my wife caught me",
       "revId": "12cec150c0e2b4d1637ba7dcadc2d296336532eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e890790_8de12b3c",
+        "filename": "resultdb/internal/services/recorder/create_work_unit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-15T06:55:33Z",
+      "side": 1,
+      "message": "I think this is actually OK, otherwise a command you could run on a child buildbucket build could not run on the root buildbucket builder.\n\nIf we felt necessary we could create two tokens (one that allows root invocation access and one that does not, e.g. through embedded properties) but I think this may be overkill. On the other hand, it would technically be a breaking change to introduce it later, so if we want to do it, it would be better to do it now. WDYT?",
+      "range": {
+        "startLine": 254,
+        "startChar": 6,
+        "endLine": 255,
+        "endChar": 24
+      },
+      "revId": "12cec150c0e2b4d1637ba7dcadc2d296336532eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
