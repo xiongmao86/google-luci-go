@@ -41,6 +41,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f7e99b1_81e1ad81",
+        "filename": "milo/ui/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-15T23:05:38Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "82362a1b_30719a64",
+      "range": {
+        "startLine": 3,
+        "startChar": 35,
+        "endLine": 3,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "733c51f6_51e645c0",
+          "description": "GET_AI_FIX_FOR_COMMENT prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/GEMINI.md",
+              "range": {
+                "startLine": 3,
+                "startChar": 0,
+                "endLine": 4,
+                "endChar": 0
+              },
+              "replacement": "This document provides guidance to Gemini Code Assist (including Agent Mode and `gemini-cli`) to help it generate more accurate and idiomatic code for the LUCI Milo UI project.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "883883033b1dbb7cc0845301b10a26027690661d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba58f8d2_bd0be5cc",
@@ -64,6 +106,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "367e19d3_a892cc47",
+        "filename": "milo/ui/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-15T23:05:38Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "ba58f8d2_bd0be5cc",
+      "range": {
+        "startLine": 7,
+        "startChar": 130,
+        "endLine": 7,
+        "endChar": 170
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9f2df54d_cbccdc2b",
+          "description": "GET_AI_FIX_FOR_COMMENT prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/GEMINI.md",
+              "range": {
+                "startLine": 7,
+                "startChar": 0,
+                "endLine": 8,
+                "endChar": 0
+              },
+              "replacement": "**LUCI Milo** is the primary user interface for the [LUCI](https://chromium.googlesource.com/infra/luci/luci-go/+/HEAD/README.md) project. It serves as a unified frontend for various LUCI backend services, displaying information about builds, tests, builders, and providing analysis tools.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "883883033b1dbb7cc0845301b10a26027690661d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "924a9880_85e5b5dc",
@@ -77,6 +161,24 @@
       "writtenOn": "2025-07-15T21:44:09Z",
       "side": 1,
       "message": "Will people be performing agentic automation around the release process and deployment?",
+      "revId": "883883033b1dbb7cc0845301b10a26027690661d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d1e88a_be42dab6",
+        "filename": "milo/ui/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-15T23:05:38Z",
+      "side": 1,
+      "message": "Not sure- I could see people using the agent to help with improving the deployment process, to I think maybe it\u0027s okay to keep this.",
+      "parentUuid": "924a9880_85e5b5dc",
       "revId": "883883033b1dbb7cc0845301b10a26027690661d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
