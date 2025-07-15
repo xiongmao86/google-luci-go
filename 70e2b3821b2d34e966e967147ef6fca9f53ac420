@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e88f9a_e93b3c91",
+        "filename": "logdog/client/butler/stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-15T01:24:31Z",
+      "side": 1,
+      "message": "Discussed offline. Add the amount of dropped data to the truncation message.",
+      "parentUuid": "fcac6faf_88b4ff4e",
+      "revId": "70e2b3821b2d34e966e967147ef6fca9f53ac420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f4bca5b_558f2118",
@@ -154,6 +172,24 @@
       "writtenOn": "2025-07-07T18:39:38Z",
       "side": 1,
       "message": "If you do decide to count all dropped bytes and then put an informative message at EOF, this will spammy - recommend adding a bit of logic here to only log this once per *stream.",
+      "revId": "70e2b3821b2d34e966e967147ef6fca9f53ac420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "247c70f2_37f6845c",
+        "filename": "logdog/client/butler/stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-15T01:24:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f4bca5b_558f2118",
       "revId": "70e2b3821b2d34e966e967147ef6fca9f53ac420",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
