@@ -42,6 +42,10 @@ type BugUpdateRequest struct {
 	// The bug management state of the rule. Only set if policy-based bug
 	// management should be used; see Metrics field otherwise.
 	BugManagementState *bugspb.BugManagementState
+	// Information on whether a bug closure should be invalidated based on if the
+	// metrics met the thresholds for the one day, three days, or seven days after
+	// the bug closure.
+	InvalidationStatus BugClosureInvalidationStatus
 }
 
 type BugUpdateResponse struct {
@@ -105,6 +109,13 @@ type BugUpdateResponse struct {
 	// BugManagementState.Policies[<policyID>].ActivationNotified will be
 	// set to true on the rule.
 	PolicyActivationsNotified map[PolicyID]struct{}
+	// The system-specific bug ID for the bug that was updated or created.
+	// See BugID.ID.
+	// If we failed to update or create a bug, set to "" (empty).
+	ID string
+	// The result of validating a bug closure. This is only applicable to closed
+	// bugs.
+	BugClosureValidationResult BugClosureInvalidationResult
 }
 
 // DuplicateBugDetails holds the data of a duplicate bug, this includes it's bug id,

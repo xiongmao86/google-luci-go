@@ -22,6 +22,7 @@ import (
 	"fmt"
 	"sort"
 	"strconv"
+	"strings"
 	"time"
 
 	"google.golang.org/grpc/codes"
@@ -37,7 +38,9 @@ import (
 	bugspb "go.chromium.org/luci/analysis/internal/bugs/proto"
 	"go.chromium.org/luci/analysis/internal/clustering"
 	"go.chromium.org/luci/analysis/internal/clustering/algorithms"
+	"go.chromium.org/luci/analysis/internal/clustering/algorithms/failurereason"
 	"go.chromium.org/luci/analysis/internal/clustering/algorithms/rulesalgorithm"
+	"go.chromium.org/luci/analysis/internal/clustering/algorithms/testname"
 	"go.chromium.org/luci/analysis/internal/clustering/rules"
 	"go.chromium.org/luci/analysis/internal/clustering/rules/lang"
 	"go.chromium.org/luci/analysis/internal/clustering/runs"
@@ -185,6 +188,7 @@ func (b *BugUpdater) Run(ctx context.Context, reclusteringProgress *runs.Reclust
 	}
 
 	metricsByRuleID := make(map[string]bugs.ClusterMetrics)
+	ruleToClusterMap := map[string]*analysis.Cluster{}
 	if metricsValid {
 		var thresholds []*configpb.ImpactMetricThreshold
 		for _, p := range b.projectCfg.Config.BugManagement.GetPolicies() {
@@ -234,12 +238,15 @@ func (b *BugUpdater) Run(ctx context.Context, reclusteringProgress *runs.Reclust
 				// Use only impact from latest algorithm version.
 				ruleID := cluster.ClusterID.ID
 				metricsByRuleID[ruleID] = ExtractResidualMetrics(cluster)
+				ruleToClusterMap[ruleID] = cluster
 			}
 		}
 	}
 
 	var rms []ruleWithMetrics
+	ruleIDToRuleDefinitionMap := map[string]string{}
 	for _, rule := range activeRules {
+		ruleIDToRuleDefinitionMap[rule.RuleID] = rule.RuleDefinition
 		var metrics bugs.ClusterMetrics
 
 		// Metrics are valid if re-clustering and analysis ran on the latest
@@ -261,9 +268,14 @@ func (b *BugUpdater) Run(ctx context.Context, reclusteringProgress *runs.Reclust
 		// indication valid metrics are not available and will not attempt
 		// priority updates/auto-closure.
 
+		cluster, found := ruleToClusterMap[rule.RuleID]
+		if !found {
+			cluster = nil
+		}
 		rms = append(rms, ruleWithMetrics{
 			RuleID:  rule.RuleID,
 			Metrics: metrics,
+			Cluster: cluster,
 		})
 	}
 
@@ -286,7 +298,7 @@ func (b *BugUpdater) Run(ctx context.Context, reclusteringProgress *runs.Reclust
 	// Perform bug updates.
 	var errs []error
 	for system, systemBugsToUpdate := range bugUpdatesBySystem {
-		err := b.updateBugsForSystem(ctx, system, systemBugsToUpdate)
+		err := b.updateBugsForSystem(ctx, system, systemBugsToUpdate, ruleToClusterMap, ruleIDToRuleDefinitionMap)
 		if err != nil {
 			errs = append(errs, errors.Fmt("updating bugs in %s: %w", system, err))
 		}
@@ -301,6 +313,8 @@ type ruleWithMetrics struct {
 	// The bug cluster metrics. May be nil if no reliable metrics
 	// are available because reclustering is in progress.
 	Metrics bugs.ClusterMetrics
+	// Cluster
+	Cluster *analysis.Cluster
 }
 
 // updateBugManagementState updates policy activations for the
@@ -355,8 +369,10 @@ func batch[K any](items []K, batchSize int) [][]K {
 // will be in 1:1 correspondance to the specified rules.
 func (b *BugUpdater) updateBugManagementStateBatch(ctx context.Context, rulesAndMetrics []ruleWithMetrics) ([]bugs.BugUpdateRequest, error) {
 	ruleIDs := make([]string, 0, len(rulesAndMetrics))
+	ruleMap := make(map[string]ruleWithMetrics)
 	for _, rule := range rulesAndMetrics {
 		ruleIDs = append(ruleIDs, rule.RuleID)
+		ruleMap[rule.RuleID] = rule
 	}
 
 	var result []bugs.BugUpdateRequest
@@ -380,10 +396,12 @@ func (b *BugUpdater) updateBugManagementStateBatch(ctx context.Context, rulesAnd
 			// Fetches the corresponding metrics for a rule.
 			clusterMetrics := rulesAndMetrics[i].Metrics
 
+			invalidationStatus := bugs.BugClosureInvalidationStatus{}
 			// If metrics data is valid (e.g. no reclustering in progress).
 			if clusterMetrics != nil {
 				// Update which policies are active.
 				updatedBugManagementState, changed := bugs.UpdatePolicyActivations(r.BugManagementState, b.projectCfg.Config.BugManagement.GetPolicies(), clusterMetrics, b.RunTimestamp)
+				invalidationStatus = bugs.GetInvalidationStatus(b.projectCfg.Config.BugManagement.GetPolicies(), clusterMetrics)
 				if changed {
 					// Only update the rule if a policy has activated or
 					// deactivated, to avoid unnecessary writes and rule
@@ -398,15 +416,15 @@ func (b *BugUpdater) updateBugManagementStateBatch(ctx context.Context, rulesAnd
 					span.BufferWrite(ctx, ms)
 				}
 			}
-
 			updateRequest := bugs.BugUpdateRequest{
 				Bug:                              r.BugID,
 				IsManagingBug:                    r.IsManagingBug,
 				IsManagingBugPriority:            r.IsManagingBugPriority,
 				IsManagingBugPriorityLastUpdated: r.IsManagingBugPriorityLastUpdateTime,
 				RuleID:                           r.RuleID,
+				InvalidationStatus:               invalidationStatus,
+				BugManagementState:               r.BugManagementState,
 			}
-			updateRequest.BugManagementState = r.BugManagementState
 			result = append(result, updateRequest)
 		}
 		return nil
@@ -417,7 +435,7 @@ func (b *BugUpdater) updateBugManagementStateBatch(ctx context.Context, rulesAnd
 	return result, nil
 }
 
-func (b *BugUpdater) updateBugsForSystem(ctx context.Context, system string, bugsToUpdate []bugs.BugUpdateRequest) error {
+func (b *BugUpdater) updateBugsForSystem(ctx context.Context, system string, bugsToUpdate []bugs.BugUpdateRequest, ruleToClusterMap map[string]*analysis.Cluster, ruleIDToRuleDefinition map[string]string) error {
 	manager, ok := b.managers[system]
 	if !ok {
 		logging.Warningf(ctx, "Encountered bug(s) with an unrecognised manager: %q", system)
@@ -466,7 +484,15 @@ func (b *BugUpdater) updateBugsForSystem(ctx context.Context, system string, bug
 			// Inhibit archiving if rules are duplicates.
 			rsp.ShouldArchive = false
 		}
-		if rsp.ShouldArchive || rsp.DisableRulePriorityUpdates || rsp.RuleAssociationNotified || len(rsp.PolicyActivationsNotified) > 0 {
+		bugID := bugsToUpdate[i].Bug
+		if rsp.BugClosureValidationResult.IsInvalidated && b.projectCfg.Config.BugManagement.GetFileNewBugs() != nil {
+			ruleID := bugsToUpdate[i].RuleID
+			created, err := b.createBug(ctx, ruleToClusterMap[ruleID], ruleIDToRuleDefinition[ruleID], rsp.BugClosureValidationResult.IsInvalidated)
+			if err == nil && created {
+				rsp.ShouldArchive = true
+			}
+		}
+		if rsp.ShouldArchive || rsp.DisableRulePriorityUpdates || rsp.RuleAssociationNotified || len(rsp.PolicyActivationsNotified) > 0 || rsp.BugClosureValidationResult.IsInvalidated {
 			logging.Fields{
 				"RuleID":                     bugsToUpdate[i].RuleID,
 				"BugID":                      bugsToUpdate[i].Bug.String(),
@@ -475,14 +501,14 @@ func (b *BugUpdater) updateBugsForSystem(ctx context.Context, system string, bug
 				"RuleAssociationNotified":    rsp.RuleAssociationNotified,
 				"PolicyActivationsNotified":  rsp.PolicyActivationsNotified,
 			}.Debugf(ctx, "Preparing rule update for bug %s", bugsToUpdate[i].Bug.String())
-
 			updateRuleRequests = append(updateRuleRequests, updateRuleRequest{
 				RuleID:                     bugsToUpdate[i].RuleID,
-				BugID:                      bugsToUpdate[i].Bug,
+				BugID:                      bugID,
 				Archive:                    rsp.ShouldArchive,
 				DisableRulePriorityUpdates: rsp.DisableRulePriorityUpdates,
 				RuleAssociationNotified:    rsp.RuleAssociationNotified,
 				PolicyActivationsNotified:  rsp.PolicyActivationsNotified,
+				ShouldFalsifyBugClosure:    rsp.BugClosureValidationResult.IsInvalidated,
 			})
 		}
 	}
@@ -542,7 +568,6 @@ func (b *BugUpdater) fileNewBugs(ctx context.Context, clusters []*analysis.Clust
 
 		for _, cluster := range clusters {
 			if cluster.ClusterID.IsBugCluster() {
-				// Never file another bug for a bug cluster.
 				continue
 			}
 
@@ -603,7 +628,7 @@ func (b *BugUpdater) fileNewBugs(ctx context.Context, clusters []*analysis.Clust
 		if bugsFiled >= b.MaxBugsFiledPerRun {
 			break
 		}
-		created, err := b.createBug(ctx, cluster)
+		created, err := b.createBug(ctx, cluster, "", false)
 		if err != nil {
 			return err
 		}
@@ -631,6 +656,9 @@ type updateRuleRequest struct {
 	// BugManagementState.Policies[<policyID>].ActivationNotified should
 	// be set.
 	PolicyActivationsNotified map[bugs.PolicyID]struct{}
+	// ShouldFalsifyBugClosure being set to true indicates that the BugID could
+	// be changed
+	ShouldFalsifyBugClosure bool
 }
 
 // updateRules applies updates to failure association rules
@@ -672,7 +700,7 @@ func (b *BugUpdater) updateRulesBatch(ctx context.Context, requests []updateRule
 				// to the request.
 				panic("logic error")
 			}
-			if rule.BugID != updateRequest.BugID {
+			if rule.BugID != updateRequest.BugID && !updateRequest.ShouldFalsifyBugClosure {
 				// A data race has occured: the rule has been modified while
 				// we were updating bugs, and now the update to the rule no
 				// longer makes sense. This should only occur rarely.
@@ -680,6 +708,10 @@ func (b *BugUpdater) updateRulesBatch(ctx context.Context, requests []updateRule
 				continue
 			}
 			updateOptions := rules.UpdateOptions{}
+			if updateRequest.ShouldFalsifyBugClosure {
+				rule.BugID = updateRequest.BugID
+				updateOptions.IsAuditableUpdate = true
+			}
 			if updateRequest.Archive {
 				rule.IsActive = false
 				updateOptions.IsAuditableUpdate = true
@@ -1026,20 +1058,30 @@ func rankByMetric(a, b *analysis.Cluster, metric metrics.ID) (equal bool, less b
 	return equal, less
 }
 
+type FileNewBugForInvalidBugClosureOps struct {
+	RuleDefinition string
+}
+
 // createBug files a new bug for the given suggested cluster,
 // and stores the association from bug to failures through a new
 // failure association rule.
-func (b *BugUpdater) createBug(ctx context.Context, cs *analysis.Cluster) (created bool, err error) {
+func (b *BugUpdater) createBug(ctx context.Context, cs *analysis.Cluster, ruleDefinition string, invalidBugClosure bool) (created bool, err error) {
 	alg, err := algorithms.SuggestingAlgorithm(cs.ClusterID.Algorithm)
-	if err == algorithms.ErrAlgorithmNotExist {
+	if err == algorithms.ErrAlgorithmNotExist && !invalidBugClosure {
 		// The cluster is for an old algorithm that no longer exists, or
 		// for a new algorithm that is not known by us yet.
 		// Do not file a bug. This is not an error, it is expected during
 		// algorithm version changes.
 		return false, nil
 	}
-
 	summary := clusterSummaryFromAnalysis(cs)
+	if invalidBugClosure && cs.ClusterID.Algorithm == (&rulesalgorithm.Algorithm{}).Name() {
+		if strings.Contains(ruleDefinition, "reason LIKE") {
+			alg = &failurereason.Algorithm{}
+		} else {
+			alg = &testname.Algorithm{}
+		}
+	}
 
 	// Double-check the failure matches the cluster. Generating a
 	// failure association rule that does not match the suggested cluster
@@ -1048,7 +1090,7 @@ func (b *BugUpdater) createBug(ctx context.Context, cs *analysis.Cluster) (creat
 	// same suggested cluster.
 	// Mismatches should usually be transient as re-clustering will fix
 	// up any incorrect clustering.
-	if hex.EncodeToString(alg.Cluster(b.projectCfg, &summary.Example)) != cs.ClusterID.ID {
+	if hex.EncodeToString(alg.Cluster(b.projectCfg, &summary.Example)) != cs.ClusterID.ID && !invalidBugClosure {
 		return false, errors.New("example failure did not match cluster ID")
 	}
 	rule, err := b.generateFailureAssociationRule(alg, &summary.Example)
@@ -1075,30 +1117,12 @@ func (b *BugUpdater) createBug(ctx context.Context, cs *analysis.Cluster) (creat
 		RuleID:      ruleID,
 		Description: description,
 	}
-
-	activePolicyIDs := make(map[bugs.PolicyID]struct{})
-	for policyID, state := range bugManagementState.PolicyState {
-		if state.IsActive {
-			activePolicyIDs[bugs.PolicyID(policyID)] = struct{}{}
-		}
-	}
-	request.ActivePolicyIDs = activePolicyIDs
-
+	addActivePolicyIDsToBugCreateRequest(bugManagementState, &request)
 	system, err := b.routeToBugSystem(cs)
 	if err != nil {
 		return false, errors.Fmt("extracting bug system: %w", err)
 	}
-
-	if system == bugs.BuganizerSystem {
-		var err error
-		request.BuganizerComponent, err = extractBuganizerComponent(cs)
-		if err != nil {
-			return false, errors.Fmt("extracting buganizer component: %w", err)
-		}
-	} else {
-		request.MonorailComponents = extractMonorailComponents(cs)
-	}
-
+	addComponentToBugCreateRequest(b, cs, &request)
 	manager := b.managers[system]
 	response := manager.Create(ctx, request)
 
@@ -1148,6 +1172,34 @@ func (b *BugUpdater) createBug(ctx context.Context, cs *analysis.Cluster) (creat
 	}
 
 	return true, nil
+}
+
+func addActivePolicyIDsToBugCreateRequest(bugManagementState *bugspb.BugManagementState, request *bugs.BugCreateRequest) {
+	activePolicyIDs := make(map[bugs.PolicyID]struct{})
+	for policyID, state := range bugManagementState.PolicyState {
+		if state.IsActive {
+			activePolicyIDs[bugs.PolicyID(policyID)] = struct{}{}
+		}
+	}
+	request.ActivePolicyIDs = activePolicyIDs
+}
+
+func addComponentToBugCreateRequest(b *BugUpdater, cs *analysis.Cluster, request *bugs.BugCreateRequest) error {
+	system, err := b.routeToBugSystem(cs)
+	if err != nil {
+		return errors.Fmt("extracting bug system %w", err)
+	}
+
+	if system == bugs.BuganizerSystem {
+		var err error
+		request.BuganizerComponent, err = extractBuganizerComponent(cs)
+		if err != nil {
+			return errors.Fmt("extracting buganizer component %w", err)
+		}
+	} else {
+		request.MonorailComponents = extractMonorailComponents(cs)
+	}
+	return nil
 }
 
 func (b *BugUpdater) routeToBugSystem(cs *analysis.Cluster) (string, error) {
