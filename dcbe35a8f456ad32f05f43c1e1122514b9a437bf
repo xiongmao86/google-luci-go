@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "415b3dcd_36d41370",
+        "filename": "milo/ui/src/fleet/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-15T23:50:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02b0bbfc_ecac67df",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 107
+      },
+      "revId": "dcbe35a8f456ad32f05f43c1e1122514b9a437bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b492e3e_53351f0b",
