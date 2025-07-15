@@ -22,6 +22,30 @@
       },
       "revId": "f85f9fe09f0bd0df9c068e161f7671651128e707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ce7494c_8f2dfd43",
+        "filename": "resultdb/pbutil/variant.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-15T06:38:11Z",
+      "side": 1,
+      "message": "Good spot! Fix in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6736002",
+      "parentUuid": "f3230280_835141b8",
+      "range": {
+        "startLine": 52,
+        "startChar": 21,
+        "endLine": 52,
+        "endChar": 45
+      },
+      "revId": "f85f9fe09f0bd0df9c068e161f7671651128e707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
