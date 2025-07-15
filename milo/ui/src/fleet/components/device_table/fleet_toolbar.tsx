@@ -11,7 +11,6 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-
 import { Box } from '@mui/material';
 import {
   GridRowModel,
@@ -25,6 +24,7 @@ import { RunAutorepair } from '../actions/autorepair/run_autorepair';
 import { CopyButton } from '../actions/copy/copy_button';
 import { ColumnsButton } from '../columns/columns_button';
 
+import { FileRepairBug } from './actions/file_repair_bug';
 import { ExportButton } from './export_button';
 
 export interface FleetToolbarProps {
@@ -51,6 +51,7 @@ export function FleetToolbar({
         <>
           <RunAutorepair selectedDuts={selectedDuts} />
           <CopyButton />
+          <FileRepairBug selectedDuts={selectedDuts} />
         </>
       ) : (
         <></>
