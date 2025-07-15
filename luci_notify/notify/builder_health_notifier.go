@@ -237,6 +237,11 @@ func getNotifyOwnersTasks(c context.Context, bhn []*notifypb.BuilderHealthNotifi
 		}
 		unhealthyBuilderSize := len(unhealthyBuilders)
 
+		// Check if we need to send an email if all builders are healthy.
+		if unhealthyBuilderSize == 0 && !builderHealthNotifier.NotifyAllHealthy {
+			continue
+		}
+
 		task := &internal.EmailTask{
 			Recipients: []string{email},
 			Subject:    fmt.Sprintf("Builder Health For %s - %d of %d Are in Bad Health", email, unhealthyBuilderSize, builderSize),
