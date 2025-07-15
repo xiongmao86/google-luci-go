@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d60fb31b_37010a4a",
+        "filename": "milo/ui/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2025-07-15T21:44:09Z",
+      "side": 1,
+      "message": "You can pass this through `mdformat --wrap 80 --number` to get good line lengths.\n\n(you might need to `sudo apt-get mdformat` first)",
+      "revId": "883883033b1dbb7cc0845301b10a26027690661d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82362a1b_30719a64",
+        "filename": "milo/ui/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2025-07-15T21:44:09Z",
+      "side": 1,
+      "message": "Gemini Code Assist Agent Mode and gemini-cli",
+      "range": {
+        "startLine": 3,
+        "startChar": 35,
+        "endLine": 3,
+        "endChar": 53
+      },
+      "revId": "883883033b1dbb7cc0845301b10a26027690661d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba58f8d2_bd0be5cc",
+        "filename": "milo/ui/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2025-07-15T21:44:09Z",
+      "side": 1,
+      "message": "Probably can drop this since it isn\u0027t super relevant",
+      "range": {
+        "startLine": 7,
+        "startChar": 130,
+        "endLine": 7,
+        "endChar": 170
+      },
+      "revId": "883883033b1dbb7cc0845301b10a26027690661d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "924a9880_85e5b5dc",
+        "filename": "milo/ui/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2025-07-15T21:44:09Z",
+      "side": 1,
+      "message": "Will people be performing agentic automation around the release process and deployment?",
+      "revId": "883883033b1dbb7cc0845301b10a26027690661d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
