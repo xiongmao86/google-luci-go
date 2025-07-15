@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70df2529_4309c9e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-15T18:12:44Z",
+      "side": 1,
+      "message": "looks good to me! I don\u0027t have permission to vote LOL but this is a great initiative to provide more context to LLMs - I\u0027ve had to manually copy and paste a list of definitions to it before asking a question so an organized file is an awesome idea.\n\nI fed the doc to Gemini and asked it what other information would be helpful for it to assist and what areas are unclear. I copied over relevant responses with prefix \"fyi from Gemini\".\n\neverything is nit / would be nice \u003d\u003e doc LGTM as is!",
+      "revId": "dcbe35a8f456ad32f05f43c1e1122514b9a437bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02b0bbfc_ecac67df",
+        "filename": "milo/ui/src/fleet/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-15T18:12:44Z",
+      "side": 1,
+      "message": "fyi from Gemini:\n\nAPI/Data Fetching: The document notes that the frontend communicates with the backend via gRPC-Web and pRPC. Could you provide a bit more detail on how these API calls are managed? For example, is there a custom hook (e.g., useApiCall) or a library (e.g., react-query or SWR) used for fetching, caching, and handling loading/error states?",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 107
+      },
+      "revId": "dcbe35a8f456ad32f05f43c1e1122514b9a437bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b492e3e_53351f0b",
+        "filename": "milo/ui/src/fleet/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-15T18:12:44Z",
+      "side": 1,
+      "message": "fyi from gemini:\n\nState Management: The document mentions \"React Hooks\" for state management. This is a very broad term. Does the team use a specific pattern for global state, such as React.createContext and useReducer for more complex application state, or is it primarily local component state? Knowing this would help me avoid suggesting a different pattern than what is currently in place.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "dcbe35a8f456ad32f05f43c1e1122514b9a437bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3464491e_c45c385f",
+        "filename": "milo/ui/src/fleet/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-15T18:12:44Z",
+      "side": 1,
+      "message": "fyi from Gemini:\n\nTesting Philosophy: The document mentions Jest and React Testing Library. A brief explanation of the team\u0027s testing philosophy would be great. For example, do you prefer:\n\nUnit tests for pure functions and components in isolation?\n\nIntegration tests that test the full user flow (e.g., \"click a button and verify a new item appears\")?\n\nA combination of both?\n\nAlso, are there mock API services or data utilities used for testing?",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "dcbe35a8f456ad32f05f43c1e1122514b9a437bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad363f77_592e2cd6",
+        "filename": "milo/ui/src/fleet/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-15T18:12:44Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"Whre\" is a possible misspelling of \"Where\".\n\nTo bypass Spellchecker, add a foot...\n\n\"Whre\" is a possible misspelling of \"Where\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 55,
+        "startChar": 57,
+        "endLine": 55,
+        "endChar": 61
+      },
+      "revId": "dcbe35a8f456ad32f05f43c1e1122514b9a437bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaa3ed74_39c0fe64",
+        "filename": "milo/ui/src/fleet/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-15T18:12:44Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"funcationality\" is a possible misspelling of \"functionality\".\n\nTo bypass Spellc...\n\n\"funcationality\" is a possible misspelling of \"functionality\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 60,
+        "startChar": 109,
+        "endLine": 60,
+        "endChar": 123
+      },
+      "revId": "dcbe35a8f456ad32f05f43c1e1122514b9a437bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f941984e_92fe580e",
+        "filename": "milo/ui/src/fleet/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-15T18:12:44Z",
+      "side": 1,
+      "message": "nit: not sure if relevant but I followed the parent luci Milo dev guide for setting up environment. there was an additional step to clean install `npm ci` doc: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/docs/guides/local_development_workflows.md \n\nif this is not rly relevant info for the LLM, feel free to resolve this comment!",
+      "revId": "dcbe35a8f456ad32f05f43c1e1122514b9a437bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1aa571d_57a533ea",
+        "filename": "milo/ui/src/fleet/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-15T18:12:44Z",
+      "side": 1,
+      "message": "fyi from Gemini: Common Workflows/Tasks: What are the most frequent development tasks? For instance, is the most common task adding a new column to a table, creating a new detail view for a device, or adding a new management action? Understanding the most common workflows would help me provide more tailored and relevant code snippets.\n\nPhoebe (real human\u0027s comment) - very nit but I actually think that a section that tells Gemini what WIP and what we might implement in the future might help it get more context. for example for autorepair tasks, the knowledge that we might want to support only verify option in the future might help someone developing rpc implementation for autorepair to consider that info. \n\nbut too important and also might be a lot of work to list everything so feel free to ignore / defer to future cl",
+      "revId": "dcbe35a8f456ad32f05f43c1e1122514b9a437bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
