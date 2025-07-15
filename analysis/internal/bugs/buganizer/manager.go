@@ -23,14 +23,15 @@ import (
 
 	"google.golang.org/api/iterator"
 	"google.golang.org/protobuf/encoding/prototext"
+	"google.golang.org/protobuf/types/known/timestamppb"
+
+	"go.chromium.org/luci/analysis/internal/bugs"
+	configpb "go.chromium.org/luci/analysis/proto/config"
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/third_party/google.golang.org/genproto/googleapis/devtools/issuetracker/v1"
-
-	"go.chromium.org/luci/analysis/internal/bugs"
-	configpb "go.chromium.org/luci/analysis/proto/config"
 )
 
 // The maximum number of issues you can get from Buganizer
@@ -102,6 +103,8 @@ type BugManager struct {
 	// The generator used to generate updates to Buganizer bugs.
 	// Set if and only if usePolicyBasedManagement.
 	requestGenerator *RequestGenerator
+	// The project configuration.
+	projectCfg *configpb.ProjectConfig
 }
 
 // NewBugManager creates a new Buganizer bug manager than can be
@@ -128,6 +131,7 @@ func NewBugManager(client Client,
 		project:          project,
 		selfEmail:        selfEmail,
 		requestGenerator: generator,
+		projectCfg:       projectCfg,
 	}, nil
 }
 
@@ -316,11 +320,37 @@ func (bm *BugManager) Update(ctx context.Context, requests []bugs.BugUpdateReque
 	return responses, nil
 }
 
+func notifyPolicies(ctx context.Context, bm *BugManager, request bugs.BugUpdateRequest, issue *issuetracker.Issue, response *bugs.BugUpdateResponse) {
+	if !request.BugManagementState.RuleAssociationNotified {
+		commentRequest, err := bm.requestGenerator.PrepareRuleAssociatedComment(request.RuleID, issue.IssueId)
+		if err != nil {
+			response.Error = errors.Annotate(err, "prepare rule associated comment").Err()
+			return
+		}
+		if err := bm.createIssueComment(ctx, commentRequest); err != nil {
+			response.Error = errors.Annotate(err, "create rule associated comment").Err()
+			return
+		}
+		response.RuleAssociationNotified = true
+	}
+
+	// Identify which policies have activated for the first time and notify them.
+	policyIDsToNotify := bugs.ActivePoliciesPendingNotification(request.BugManagementState)
+
+	var err error
+	response.PolicyActivationsNotified, err = bm.notifyPolicyActivation(ctx, request.RuleID, issue.IssueId, policyIDsToNotify)
+	if err != nil {
+		response.Error = errors.Annotate(err, "notify policy activations").Err()
+		return
+	}
+}
+
 // updateIssue updates the given issue, adjusting its priority,
 // and verify or unverifying it.
 func (bm *BugManager) updateIssue(ctx context.Context, request bugs.BugUpdateRequest, issue *issuetracker.Issue) bugs.BugUpdateResponse {
 	var response bugs.BugUpdateResponse
 	response.PolicyActivationsNotified = map[bugs.PolicyID]struct{}{}
+	response.ID = request.Bug.ID
 
 	// If the context times out part way through an update, we do
 	// not know if our bug update succeeded (but we have not received the
@@ -356,31 +386,31 @@ func (bm *BugManager) updateIssue(ctx context.Context, request bugs.BugUpdateReq
 	}
 
 	if !response.IsDuplicate && !response.ShouldArchive {
-		if !request.BugManagementState.RuleAssociationNotified {
-			commentRequest, err := bm.requestGenerator.PrepareRuleAssociatedComment(request.RuleID, issue.IssueId)
-			if err != nil {
-				response.Error = errors.Fmt("prepare rule associated comment: %w", err)
-				return response
+		notifyPolicies(ctx, bm, request, issue, &response)
+		if issue.GetIssueState().GetStatus() == issuetracker.Issue_FIXED {
+			// get largest time interval since bug closed
+			if resolvedTime := issue.GetResolvedTime(); resolvedTime != nil {
+				currentTime := timestamppb.Now()
+				timeDiffInSeconds := currentTime.GetSeconds() - resolvedTime.GetSeconds()
+				timeDiffInDays := timeDiffInSeconds / 60 / 60 / 24
+				if timeDiffInDays >= 1 && timeDiffInDays < 3 {
+					if request.InvalidationStatus.OneDay.IsInvalidated {
+						response.BugClosureValidationResult.IsInvalidated = true
+						response.BugClosureValidationResult.ActivePolicyIDs = request.InvalidationStatus.OneDay.ActivePolicyIDs
+					}
+				} else if timeDiffInDays >= 3 && timeDiffInDays < 7 {
+					if request.InvalidationStatus.ThreeDay.IsInvalidated {
+						response.BugClosureValidationResult.IsInvalidated = true
+						response.BugClosureValidationResult.ActivePolicyIDs = request.InvalidationStatus.ThreeDay.ActivePolicyIDs
+					}
+				} else if timeDiffInDays >= 7 {
+					if request.InvalidationStatus.SevenDay.IsInvalidated {
+						response.BugClosureValidationResult.IsInvalidated = true
+						response.BugClosureValidationResult.ActivePolicyIDs = request.InvalidationStatus.SevenDay.ActivePolicyIDs
+					}
+				}
 			}
-			if err := bm.createIssueComment(ctx, commentRequest); err != nil {
-				response.Error = errors.Fmt("create rule associated comment: %w", err)
-				return response
-			}
-			response.RuleAssociationNotified = true
-		}
-
-		// Identify which policies have activated for the first time and notify them.
-		policyIDsToNotify := bugs.ActivePoliciesPendingNotification(request.BugManagementState)
-
-		var err error
-		response.PolicyActivationsNotified, err = bm.notifyPolicyActivation(ctx, request.RuleID, issue.IssueId, policyIDsToNotify)
-		if err != nil {
-			response.Error = errors.Fmt("notify policy activations: %w", err)
-			return response
-		}
-
-		// Apply priority/verified updates.
-		if request.IsManagingBug && bm.requestGenerator.NeedsPriorityOrVerifiedUpdate(request.BugManagementState, issue, request.IsManagingBugPriority) {
+		} else if request.IsManagingBug && bm.requestGenerator.NeedsPriorityOrVerifiedUpdate(request.BugManagementState, issue, request.IsManagingBugPriority) {
 			// List issue updates.
 			listUpdatesRequest := &issuetracker.ListIssueUpdatesRequest{
 				IssueId: issue.IssueId,
@@ -410,6 +440,7 @@ func (bm *BugManager) updateIssue(ctx context.Context, request bugs.BugUpdateReq
 			}
 			bugs.BugsUpdatedCounter.Add(ctx, 1, bm.project, "buganizer")
 			response.DisableRulePriorityUpdates = mur.disablePriorityUpdates
+			response.ID = request.Bug.ID
 		}
 
 		// Hotlists
