@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af74af5_b7208d19",
+        "filename": "resultdb/internal/services/recorder/create_work_unit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-15T07:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e890790_8de12b3c",
+      "range": {
+        "startLine": 254,
+        "startChar": 6,
+        "endLine": 255,
+        "endChar": 24
+      },
+      "revId": "12cec150c0e2b4d1637ba7dcadc2d296336532eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "280128ae_14f3c06e",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-15T06:58:29Z",
       "side": 1,
       "message": "can we add a small test case to check workUnitTokenState returns sensible results?\n\nIt would be kind of catastrophic from a security PoV if it outputted something like:\n[Object object]:work_unit\n\nor similar due to some type shenanigans. Not that I think it will, but better safe than sorry.",
+      "range": {
+        "startLine": 463,
+        "startChar": 54,
+        "endLine": 463,
+        "endChar": 57
+      },
+      "revId": "12cec150c0e2b4d1637ba7dcadc2d296336532eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "640d5aca_becaf49d",
+        "filename": "resultdb/internal/services/recorder/create_work_unit_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-15T07:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "280128ae_14f3c06e",
       "range": {
         "startLine": 463,
         "startChar": 54,
