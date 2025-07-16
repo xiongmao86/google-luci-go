@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cb66b85_2b1802dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-16T00:15:13Z",
+      "side": 1,
+      "message": "LGTM, did you use Gemini to generate this? If so, can you capture the prompt you used? Would like to create a version at the top-level with some more details about our go code and coding conventions at some point.",
+      "revId": "d0719143738e0b76a2d929822b0a30f82072a681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
