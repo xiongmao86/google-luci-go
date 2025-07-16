@@ -20,6 +20,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ee903f3_7e277bc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2025-07-16T17:50:21Z",
+      "side": 1,
+      "message": "Thanks for working on this. Are you getting better results with this in the context?",
+      "revId": "984e71060e47c673aab383e5733e5039e1e6b375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be6368fb_384f9f19",
+        "filename": "GEMINI.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2025-07-16T17:50:21Z",
+      "side": 1,
+      "message": "Hmm, a lot of what is in here looks like it belongs in the README.md (which gemini-cli should be able to find on its own if needed).\n\nDo you think all of the information here is necessary for the kinds of coding tasks you would like an agent to perform?\n\nI would suggest cutting anything verbose or unnecessary for the intended tasks. Longer context has a cost in that the model could lose focus on the actual task.",
+      "revId": "984e71060e47c673aab383e5733e5039e1e6b375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceedca7d_c5cac954",
+        "filename": "GEMINI.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2025-07-16T17:50:21Z",
+      "side": 1,
+      "message": "swarming",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "984e71060e47c673aab383e5733e5039e1e6b375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fcb79f3e_c78269c3",
         "filename": "GEMINI.md",
         "patchSetId": 4
