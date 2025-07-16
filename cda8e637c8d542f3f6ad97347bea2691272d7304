@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1c5d5b0_96640054",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-16T00:01:52Z",
+      "side": 1,
+      "message": "lg, some nits\n\nDiscussed about different stream types in chat if you want to make that change (or not) both should be practically ok :)",
+      "revId": "cda8e637c8d542f3f6ad97347bea2691272d7304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e4c4305_097080f8",
+        "filename": "logdog/client/butler/stream.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-16T00:01:52Z",
+      "side": 1,
+      "message": "```suggestion\n// Returns true if stream could return more data at a later time.\n```",
+      "range": {
+        "startLine": 54,
+        "startChar": 26,
+        "endLine": 54,
+        "endChar": 30
+      },
+      "revId": "cda8e637c8d542f3f6ad97347bea2691272d7304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc18c3bd_380e42f8",
+        "filename": "logdog/client/butler/stream.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-16T00:01:52Z",
+      "side": 1,
+      "message": "nit: this could potentially discard some data under the limit (e.g. if you have 1MB of limit left, but this read is 1.1MB), though at 4.5GB it\u0027s probably noise anyway.",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 30
+      },
+      "revId": "cda8e637c8d542f3f6ad97347bea2691272d7304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35c74cfa_53c80393",
+        "filename": "logdog/client/butler/stream.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-16T00:01:52Z",
+      "side": 1,
+      "message": "nit - I would `s.bs.Append` at this point instead of logging - that means that if the build is hitting the log limit and then crashes, the last line in the log will be the \"I\u0027m truncating\" message which could be a useful clue.",
+      "revId": "cda8e637c8d542f3f6ad97347bea2691272d7304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e5fce59_57079f7d",
+        "filename": "logdog/client/butler/stream.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-16T00:01:52Z",
+      "side": 1,
+      "message": "imo we should drop this log line (I see it was here before) - it can\u0027t possibly be useful (and this is a fairly \u0027inner loop\u0027 location) :D",
+      "revId": "cda8e637c8d542f3f6ad97347bea2691272d7304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
