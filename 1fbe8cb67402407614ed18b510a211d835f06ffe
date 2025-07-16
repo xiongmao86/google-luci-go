@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf581469_0950898b",
+        "filename": "analysis/internal/bugs/activation.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-16T17:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38905245_7947fabc",
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ff6aa36_97d5fe62",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-07-16T08:01:53Z",
       "side": 1,
       "message": "nit: un-double comment",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 6
+      },
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d3bf54_e0278a28",
+        "filename": "analysis/internal/bugs/activation.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-16T17:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ff6aa36_97d5fe62",
       "range": {
         "startLine": 39,
         "startChar": 1,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f3c4dda_80389177",
+        "filename": "analysis/internal/bugs/activation.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-16T17:25:07Z",
+      "side": 1,
+      "message": "🎉🎉🎉",
+      "parentUuid": "37317ff9_43f352ed",
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1794ab77_2a5fb1ca",
@@ -71,6 +131,30 @@
       "writtenOn": "2025-07-16T08:01:53Z",
       "side": 1,
       "message": "naming: go/go-style/decisions#getters -\u003e method names should not start with \"Get\" prefix unless the underlying concept uses the word \"Get\", e.g. HTTP GET.",
+      "range": {
+        "startLine": 141,
+        "startChar": 5,
+        "endLine": 141,
+        "endChar": 26
+      },
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a5d396a_73a69a79",
+        "filename": "analysis/internal/bugs/activation.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-16T17:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1794ab77_2a5fb1ca",
       "range": {
         "startLine": 141,
         "startChar": 5,
@@ -98,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3729ca97_2699c9ce",
+        "filename": "analysis/internal/bugs/activation_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-16T17:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e9a7e05_e99dfcde",
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed2563da_aa5dc9cd",
@@ -111,6 +213,30 @@
       "writtenOn": "2025-07-16T08:01:53Z",
       "side": 1,
       "message": "maybe limit to capturing BugManagement message as I think that is the largest config scope this type uses and that makes clear what config this type depends on.\n\nAlso, defaultComponent is a sub-message of the BugManagement message, suggest to delete that field and access the same value through this new field for sake of eliminating redundancy...",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 11
+      },
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c9e2d95_cdb88d3a",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-16T17:25:07Z",
+      "side": 1,
+      "message": "Actually, this field may not be used anymore, so I think I can safely remove it.",
+      "parentUuid": "ed2563da_aa5dc9cd",
       "range": {
         "startLine": 107,
         "startChar": 1,
@@ -144,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc993a20_ca066ac0",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-16T17:25:07Z",
+      "side": 1,
+      "message": "I can inline this function and separate the two parts of the function with comments.",
+      "parentUuid": "45129b18_708778e8",
+      "range": {
+        "startLine": 324,
+        "startChar": 1,
+        "endLine": 335,
+        "endChar": 2
+      },
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58f14af9_2bfaf668",
@@ -167,6 +317,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a00b5345_a9bfa7f5",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-16T17:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58f14af9_2bfaf668",
+      "range": {
+        "startLine": 388,
+        "startChar": 2,
+        "endLine": 388,
+        "endChar": 54
+      },
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07d141b4_0b648b0b",
@@ -180,6 +354,30 @@
       "writtenOn": "2025-07-16T08:01:53Z",
       "side": 1,
       "message": "readability: Passing \u0026response to another scope extends it scope of use and makes it harder to check if the response is fully populated and verify all reads occur after writes. I think it would be clearer if this top-level method is the only thing that sets fields of the response.  Perhaps you could return PolicyActivationsNotified and error from inside this method and handle setting them on response in this method instead?",
+      "range": {
+        "startLine": 389,
+        "startChar": 41,
+        "endLine": 389,
+        "endChar": 52
+      },
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab458523_a9af84dc",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-16T17:25:07Z",
+      "side": 1,
+      "message": "I can inline this function, setting the field at the top-level method.",
+      "parentUuid": "07d141b4_0b648b0b",
       "range": {
         "startLine": 389,
         "startChar": 41,
@@ -215,6 +413,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f64c0535_e77a089a",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-16T17:25:07Z",
+      "side": 1,
+      "message": "Ideally we should treat all bug closures the same way. We could try to merge the aforementioned code paths in a follow up CL.",
+      "parentUuid": "c11ed68b_65ea2deb",
+      "range": {
+        "startLine": 390,
+        "startChar": 4,
+        "endLine": 390,
+        "endChar": 65
+      },
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96e55108_6c584544",
         "filename": "analysis/internal/bugs/buganizer/manager.go",
         "patchSetId": 14
@@ -226,6 +448,24 @@
       "writtenOn": "2025-07-16T08:01:53Z",
       "side": 1,
       "message": "I guess in a follow up CL we might re-open the bug based on this? (if we configured that action?)",
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d82bdef_d8f1d895",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-16T17:25:07Z",
+      "side": 1,
+      "message": "Yes! I was hoping to handle what I anticipated was the hardest case (creating a new bug) in this CL and handle the case of reopening a bug in a follow-up CL.",
+      "parentUuid": "96e55108_6c584544",
       "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -276,6 +516,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83ee85a_b2b94728",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-16T17:25:07Z",
+      "side": 1,
+      "message": "How\u0027s // A statistical summary of a group of test failures?",
+      "parentUuid": "5c7eb356_e6b5bdd7",
+      "range": {
+        "startLine": 316,
+        "startChar": 1,
+        "endLine": 316,
+        "endChar": 11
+      },
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "816fd6d7_e4204310",
@@ -299,6 +563,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d190d5d_0bc52ea0",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-16T17:25:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "816fd6d7_e4204310",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 26
+      },
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edb4b221_552a3382",
@@ -312,6 +600,24 @@
       "writtenOn": "2025-07-16T08:01:53Z",
       "side": 1,
       "message": "small readability nit: can we move this down to below line 418, to keep the\n\n```\nupdatedBugManagementState, changed :\u003d  ....\nif changed {\n\t\tr.BugManagementState \u003d updatedBugManagementState  \n}\n```\ntogether as they are related?",
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e6e257c_8b211681",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-16T17:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edb4b221_552a3382",
       "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -352,6 +658,30 @@
       "writtenOn": "2025-07-16T08:01:53Z",
       "side": 1,
       "message": "nit: maybe revert this line, bugID is only set here and only used at line 506?",
+      "range": {
+        "startLine": 487,
+        "startChar": 2,
+        "endLine": 487,
+        "endChar": 30
+      },
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31923649_ace79437",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-16T17:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7eb927a_d5303dee",
       "range": {
         "startLine": 487,
         "startChar": 2,
@@ -425,6 +755,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36833b2f_420f84ca",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-16T17:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89c98408_e44426dd",
+      "range": {
+        "startLine": 495,
+        "startChar": 130,
+        "endLine": 495,
+        "endChar": 177
+      },
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85e4ba86_eed153aa",
@@ -448,6 +802,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3350db9_3d006be1",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-16T17:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85e4ba86_eed153aa",
+      "range": {
+        "startLine": 660,
+        "startChar": 1,
+        "endLine": 661,
+        "endChar": 29
+      },
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62f459de_078c10a0",
@@ -461,6 +839,30 @@
       "writtenOn": "2025-07-16T08:01:53Z",
       "side": 1,
       "message": "ditto (IIUC not used, delete)",
+      "range": {
+        "startLine": 711,
+        "startChar": 3,
+        "endLine": 714,
+        "endChar": 4
+      },
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5b4a04d_f32aa2ca",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-16T17:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62f459de_078c10a0",
       "range": {
         "startLine": 711,
         "startChar": 3,
@@ -507,6 +909,30 @@
       "writtenOn": "2025-07-16T08:01:53Z",
       "side": 1,
       "message": "naming: bug_closure_invalidation_action ?\n\n/with options: none/no_action, reopen_bug(s), file_new_bug(s)\n\n(context: The current enum would have us write\n```\nbug_closure_validation {\n   reopen_bugs {}\n}\n```\nwhich doesn\u0027t completely flow for me as reopen_bugs is an action to take on invalidation, but the section seems to configure validation.)",
+      "range": {
+        "startLine": 142,
+        "startChar": 8,
+        "endLine": 142,
+        "endChar": 30
+      },
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23de78d_ed9414ee",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-16T17:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7e3216d_5c08a740",
       "range": {
         "startLine": 142,
         "startChar": 8,
