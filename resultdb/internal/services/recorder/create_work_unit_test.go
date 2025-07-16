@@ -498,3 +498,220 @@ func TestWorkUnitToken(t *testing.T) {
 		})
 	})
 }
+
+// func TestCreateWorkUnit(t *testing.T) {
+// 	ftt.Run(`TestCreateWorkUnit`, t, func(t *ftt.Test) {
+// 		ctx := testutil.SpannerTestContext(t)
+// 		ctx = auth.WithState(ctx, &authtest.FakeState{
+// 			Identity: "user:someone@example.com",
+// 			IdentityPermissions: []authtest.RealmPermission{
+// 				{Realm: "testproject:testrealm", Permission: permCreateWorkUnit},
+// 				{Realm: "testproject:testrealm", Permission: permIncludeWorkUnit},
+// 				{Realm: "testproject:@root", Permission: permCreateWorkUnitWithReservedID},
+// 				{Realm: "testproject:@root", Permission: permSetWorkUnitProducerResource},
+// 			},
+// 		})
+
+// 		// Set test clock.
+// 		start := testclock.TestRecentTimeUTC
+// 		ctx, _ = testclock.UseTime(ctx, start)
+
+// 		// Setup a full HTTP server to retrieve response headers.
+// 		server := &prpctest.Server{}
+// 		pb.RegisterRecorderServer(server, newTestRecorderServer())
+// 		server.Start(ctx)
+// 		defer server.Close()
+// 		client, err := server.NewClient()
+// 		assert.Loosely(t, err, should.BeNil)
+// 		recorder := pb.NewRecorderPRPCClient(client)
+
+// 		const rootInvID = "test-root-invocation"
+// 		const parentWuIDStr = "parent-work-unit"
+// 		parentWuName := pbutil.WorkUnitName(rootInvID, parentWuIDStr)
+// 		parentID := workunits.ID{RootInvocationID: rootInvID, WorkUnitID: parentWuIDStr}
+
+// 		// Insert a parent root invocation and work unit for the new work unit to attach to.
+// 		testutil.MustApply(ctx, t,
+// 			insert.RootInvocation(rootInvID, pb.RootInvocation_ACTIVE, "testproject:testrealm"),
+// 			insert.WorkUnit(rootInvID, parentWuIDStr, "root", pb.WorkUnit_ACTIVE, "testproject:testrealm"),
+// 		)
+
+// 		// Generate an update token for the parent work unit.
+// 		parentUpdateToken, err := generateWorkUnitToken(ctx, parentID)
+// 		assert.Loosely(t, err, should.BeNil)
+// 		ctx = metadata.NewOutgoingContext(ctx, metadata.Pairs(pb.UpdateTokenMetadataKey, parentUpdateToken))
+
+// 		// A basic valid request to be modified by tests.
+// 		req := &pb.CreateWorkUnitRequest{
+// 			Parent:     parentWuName,
+// 			WorkUnitId: "u-new-work-unit",
+// 			WorkUnit:   &pb.WorkUnit{Realm: "testproject:testrealm"},
+// 			RequestId:  "test-request-id",
+// 		}
+
+// 		t.Run("invalid request", func(t *ftt.Test) {
+// 			t.Run("invalid parent name", func(t *ftt.Test) {
+// 				badReq := proto.Clone(req).(*pb.CreateWorkUnitRequest)
+// 				badReq.Parent = "invalid name"
+// 				_, err := recorder.CreateWorkUnit(ctx, badReq)
+// 				assert.That(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+// 				assert.That(t, err, should.ErrLike("parent: does not match"))
+// 			})
+
+// 			t.Run("invalid work unit id", func(t *ftt.Test) {
+// 				badReq := proto.Clone(req).(*pb.CreateWorkUnitRequest)
+// 				badReq.WorkUnitId = "invalid id"
+// 				_, err := recorder.CreateWorkUnit(ctx, badReq)
+// 				assert.That(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+// 				assert.That(t, err, should.ErrLike("work_unit_id: does not match"))
+// 			})
+
+// 			t.Run("missing work unit realm", func(t *ftt.Test) {
+// 				badReq := proto.Clone(req).(*pb.CreateWorkUnitRequest)
+// 				badReq.WorkUnit.Realm = ""
+// 				_, err := recorder.CreateWorkUnit(ctx, badReq)
+// 				assert.That(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+// 				assert.That(t, err, should.ErrLike("work_unit: realm: unspecified"))
+// 			})
+
+// 			t.Run("missing request id", func(t *ftt.Test) {
+// 				badReq := proto.Clone(req).(*pb.CreateWorkUnitRequest)
+// 				badReq.RequestId = ""
+// 				_, err := recorder.CreateWorkUnit(ctx, badReq)
+// 				assert.That(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+// 				assert.That(t, err, should.ErrLike("request_id: unspecified"))
+// 			})
+// 		})
+
+// 		t.Run("permission denied", func(t *ftt.Test) {
+// 			// Create a context with a user that has no permissions.
+// 			noPermCtx := auth.WithState(ctx, &authtest.FakeState{Identity: "user:rogue@example.com"})
+// 			noPermCtx = metadata.NewOutgoingContext(noPermCtx, metadata.Pairs(pb.UpdateTokenMetadataKey, parentUpdateToken))
+
+// 			t.Run("for create", func(t *ftt.Test) {
+// 				badReq := proto.Clone(req).(*pb.CreateWorkUnitRequest)
+// 				badReq.WorkUnit.Realm = "secretproject:testrealm"
+// 				_, err := recorder.CreateWorkUnit(noPermCtx, badReq)
+// 				assert.That(t, err, grpccode.ShouldBe(codes.PermissionDenied))
+// 				assert.That(t, err, should.ErrLike(`caller does not have permission "resultdb.workUnits.create"`))
+// 			})
+
+// 			t.Run("for reserved ID", func(t *ftt.Test) {
+// 				badReq := proto.Clone(req).(*pb.CreateWorkUnitRequest)
+// 				badReq.WorkUnitId = "reserved-id" // Does not start with "u-"
+// 				_, err := recorder.CreateWorkUnit(noPermCtx, badReq)
+// 				assert.That(t, err, grpccode.ShouldBe(codes.PermissionDenied))
+// 				assert.That(t, err, should.ErrLike(`work_unit_id: only work units created by trusted systems may have id not starting with "u-"`))
+// 			})
+// 		})
+
+// 		t.Run("parent not active", func(t *ftt.Test) {
+// 			// Finalize the parent work unit so it's no longer active.
+// 			st, err := appstatus.New(codes.Internal, "failed to update")
+// 			assert.Loosely(t, err, should.BeNil)
+// 			_, err = span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+// 				return workunits.Update(ctx, parentID, func(wu *workunits.WorkUnitRow) error {
+// 					wu.State = pb.WorkUnit_FINALIZED
+// 					return nil
+// 				})
+// 			})
+// 			assert.Loosely(t, err, should.BeNil)
+
+// 			_, err = recorder.CreateWorkUnit(ctx, req)
+// 			assert.That(t, err, grpccode.ShouldBe(codes.FailedPrecondition))
+// 			assert.That(t, err, should.ErrLike(parentWuName+" is not active"))
+// 		})
+
+// 		t.Run("already exists with different request id", func(t *ftt.Test) {
+// 			// Insert a work unit with the same ID but a different request ID.
+// 			testutil.MustApply(ctx, t, insert.WorkUnit(rootInvID, "u-new-work-unit", parentWuIDStr, pb.WorkUnit_ACTIVE, "testproject:testrealm", "different-request-id"))
+
+// 			_, err := recorder.CreateWorkUnit(ctx, req)
+// 			assert.That(t, err, grpccode.ShouldBe(codes.AlreadyExists))
+// 			assert.That(t, err, should.ErrLike(pbutil.WorkUnitName(rootInvID, "u-new-work-unit")+" already exists"))
+// 		})
+
+// 		t.Run("create is idempotent", func(t *ftt.Test) {
+// 			res1, err := recorder.CreateWorkUnit(ctx, req)
+// 			assert.Loosely(t, err, should.BeNil)
+
+// 			// Send the exact same request again.
+// 			res2, err := recorder.CreateWorkUnit(ctx, req)
+// 			assert.Loosely(t, err, should.BeNil)
+// 			assert.That(t, res2, should.Match(res1))
+// 		})
+
+// 		t.Run("end to end success", func(t *ftt.Test) {
+// 			wuProperties := &structpb.Struct{
+// 				Fields: map[string]*structpb.Value{"key": structpb.NewStringValue("value")},
+// 			}
+// 			instructions := testutil.TestInstructions()
+
+// 			e2eReq := &pb.CreateWorkUnitRequest{
+// 				Parent:     parentWuName,
+// 				WorkUnitId: "u-e2e-success",
+// 				RequestId:  "e2e-request",
+// 				WorkUnit: &pb.WorkUnit{
+// 					Realm:            "testproject:testrealm",
+// 					Deadline:         timestamppb.New(start.Add(2 * time.Hour)),
+// 					ProducerResource: "//producer.example.com/builds/123",
+// 					Tags:             pbutil.StringPairs("e2e_key", "e2e_value"),
+// 					Properties:       wuProperties,
+// 					Instructions:     instructions,
+// 				},
+// 			}
+
+// 			newWuName := pbutil.WorkUnitName(rootInvID, "u-e2e-success")
+// 			newWuID := workunits.ID{RootInvocationID: rootInvID, WorkUnitID: "u-e2e-success"}
+
+// 			expectedWU := proto.Clone(e2eReq.WorkUnit).(*pb.WorkUnit)
+// 			proto.Merge(expectedWU, &pb.WorkUnit{
+// 				Name:       newWuName,
+// 				Parent:     parentWuName,
+// 				WorkUnitId: "u-e2e-success",
+// 				State:      pb.WorkUnit_ACTIVE, // Default state is ACTIVE.
+// 				Creator:    "user:someone@example.com",
+// 			})
+// 			expectedWU.Instructions = instructionutil.InstructionsWithNames(instructions, newWuName)
+
+// 			expectWURow := &workunits.WorkUnitRow{
+// 				ID:                 newWuID,
+// 				ParentWorkUnitID:   spanner.NullString{Valid: true, StringVal: parentWuIDStr},
+// 				State:              pb.WorkUnit_ACTIVE,
+// 				Realm:              "testproject:testrealm",
+// 				CreatedBy:          "user:someone@example.com",
+// 				FinalizeStartTime:  spanner.NullTime{},
+// 				FinalizeTime:       spanner.NullTime{},
+// 				Deadline:           start.Add(2 * time.Hour),
+// 				CreateRequestID:    "e2e-request",
+// 				ProducerResource:   "//producer.example.com/builds/123",
+// 				Tags:               pbutil.StringPairs("e2e_key", "e2e_value"),
+// 				Properties:         wuProperties,
+// 				Instructions:       instructionutil.InstructionsWithNames(instructions, newWuName),
+// 				ExtendedProperties: map[string]*structpb.Struct{}, // Should be empty, not nil
+// 			}
+
+// 			var headers metadata.MD
+// 			res, err := recorder.CreateWorkUnit(ctx, e2eReq, grpc.Header(&headers))
+// 			assert.Loosely(t, err, should.BeNil)
+
+// 			// Merge server-populated fields for comparison.
+// 			proto.Merge(expectedWU, &pb.WorkUnit{CreateTime: res.CreateTime})
+// 			assert.That(t, res, should.Match(expectedWU))
+
+// 			// Check for the new update token in headers.
+// 			token := headers.Get(pb.UpdateTokenMetadataKey)
+// 			assert.Loosely(t, token, should.HaveLength(1))
+// 			assert.Loosely(t, token[0], should.NotBeEmpty)
+
+// 			// Check the database.
+// 			readCtx, cancel := span.ReadOnlyTransaction(ctx)
+// 			defer cancel()
+// 			row, err := workunits.Read(readCtx, newWuID, workunits.AllFields)
+// 			assert.Loosely(t, err, should.BeNil)
+// 			expectWURow.SecondaryIndexShardID = row.SecondaryIndexShardID
+// 			expectWURow.CreateTime = row.CreateTime
+// 			assert.That(t, row, should.Match(expectWURow))
+// 		})
+// 	})
+// }

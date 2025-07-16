@@ -70,6 +70,35 @@ func ReadRealm(ctx context.Context, id ID) (realm string, err error) {
 	return realm, nil
 }
 
+func ReadState(ctx context.Context, id ID) (state pb.WorkUnit_State, err error) {
+	ctx, ts := tracing.Start(ctx, "resultdb.workunits.ReadState")
+	defer func() { tracing.End(ts, err) }()
+
+	err = readColumns(ctx, id, map[string]any{
+		"State": &state,
+	})
+	if err != nil {
+		return 0, err
+	}
+	return state, nil
+}
+
+// ReadRequestIDAndCreatedBy reads the request id and createdBy of the given work unit.
+// If the work unit is not found, returns a NotFound appstatus error.
+// Otherwise returns the internal error.
+func ReadRequestIDAndCreatedBy(ctx context.Context, id ID) (string, string, error) {
+	var requestID string
+	var createdBy string
+	err := readColumns(ctx, id, map[string]any{
+		"CreateRequestId": &requestID,
+		"CreatedBy":       &createdBy,
+	})
+	if err != nil {
+		return "", "", err
+	}
+	return requestID, createdBy, nil
+}
+
 func validateID(id ID) error {
 	if id.RootInvocationID == "" {
 		return errors.New("rootInvocationID: unspecified")
