@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42533683_d10115af",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_content.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-07-16T06:23:09Z",
+      "side": 1,
+      "message": "I still need to add the test statuses to this built want to check its OK first.",
+      "range": {
+        "startLine": 164,
+        "startChar": 20,
+        "endLine": 164,
+        "endChar": 30
+      },
+      "revId": "87b5fc41422f92ba6cfd72a229f2e01bcc31691e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
