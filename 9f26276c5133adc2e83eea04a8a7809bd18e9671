@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87bc5489_186e91f2",
+        "filename": "luci_notify/notify/builder_health_notifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-16T00:34:42Z",
+      "side": 1,
+      "message": "nit: \u0027Count\u0027 is probably more common for this as we are counting elements, size is suggests to me we are dealing with bytes",
+      "range": {
+        "startLine": 238,
+        "startChar": 18,
+        "endLine": 238,
+        "endChar": 22
+      },
+      "revId": "9f26276c5133adc2e83eea04a8a7809bd18e9671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd2c6b75_b64d8278",
+        "filename": "luci_notify/notify/builder_health_notifier_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-16T00:34:42Z",
+      "side": 1,
+      "message": "See comments in other CL about factoring this to make cause and effect clearer.\n\nI think we should be able to get close to:\n\n```\nmockBHN[0].NotifyAllHealthy \u003d true\n\n// Very limited other code here, possibly none.\n\n// Assert effects\ntasks, err :\u003d getNotifyOwnersTasks(c, mockBHN, mockBuildersClient, \"chromium\")\nassert.Loosely(t, err, should.BeNil)\ntask :\u003d tasks[\"test@google.com\"]\n```",
+      "range": {
+        "startLine": 316,
+        "startChar": 4,
+        "endLine": 316,
+        "endChar": 48
+      },
+      "revId": "9f26276c5133adc2e83eea04a8a7809bd18e9671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
