@@ -153,7 +153,7 @@ func TestUpdateIncludedInvocations(t *testing.T) {
 				t.Run(`Leaking disallowed`, func(t *ftt.Test) {
 					testutil.MustApply(ctx, t,
 						insert.Invocation("included", pb.Invocation_FINALIZED, map[string]any{"Realm": "testproject:testrealm"}),
-						insert.Invocation("included2", pb.Invocation_FINALIZED, map[string]any{"Realm": "testproject:secretrealm"}),
+						insert.Invocation("included2", pb.Invocation_FINALIZED, map[string]any{"Realm": "testproject:sepcrtrealm"}),
 					)
 
 					_, err := recorder.UpdateIncludedInvocations(ctx, req)
