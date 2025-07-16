@@ -16,6 +16,24 @@
       "message": "LGTM, did you use Gemini to generate this? If so, can you capture the prompt you used? Would like to create a version at the top-level with some more details about our go code and coding conventions at some point.",
       "revId": "d0719143738e0b76a2d929822b0a30f82072a681",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9019853_07728520",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-16T00:24:16Z",
+      "side": 1,
+      "message": "Yes!\n\nMy prompts were like this. I started light (with the entire LUCI UI folder in my context):\n\n\u003e Hello Gemini! Can you create a gemini.md file for my project to help Gemini Code Assist be more effective?\n\nThen I read the GEMINI.md that was generated and asked for more changes:\n\n\u003e Thank you Gemini! This is a great start! I\u0027m wondering if more detail might be helpful for this file - for example, I don\u0027t see a lot of info on our deployment setup using App Engine, our Vite configuration, or our use of Makefiles - would it help you to have this info in the GEMINI.md?\n\nThat led to the version in this CL.",
+      "parentUuid": "3cb66b85_2b1802dc",
+      "revId": "d0719143738e0b76a2d929822b0a30f82072a681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
