@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c521b17_97af16ca",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_tree_item.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-07-16T08:37:37Z",
+      "side": 1,
+      "message": "nit: several of these items can be memoized using useMemo()",
+      "revId": "33b90dceae0dc6ab720e81751316a6b395e65ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65dc4404_08f58c5f",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/expandable_list_item.tsx.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-07-16T08:37:37Z",
+      "side": 1,
+      "message": "the file name has `tsx.tsx`",
+      "revId": "33b90dceae0dc6ab720e81751316a6b395e65ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b517a05_b9b98941",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/expandable_list_item.tsx.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-07-16T08:37:37Z",
+      "side": 1,
+      "message": "nit: you can get rid of the let and make it a const, `const style \u003d status ? getStatusStyle(getSemanticStatusFromVerdict(status)) : undefined;`",
+      "revId": "33b90dceae0dc6ab720e81751316a6b395e65ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a1c3bbc_471c4615",
+        "filename": "milo/ui/src/test_investigation/utils/drawer_tree_utils.test.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-07-16T08:37:37Z",
+      "side": 1,
+      "message": "you probably want to have tests with different counts, not just zeros. You don\u0027t have to test all variations but a couple of them.",
+      "revId": "33b90dceae0dc6ab720e81751316a6b395e65ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
