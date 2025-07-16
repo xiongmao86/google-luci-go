@@ -192,10 +192,6 @@ export function buildStructuredTree(
             label: data,
             level: level,
             children: children,
-            failedTests: children.reduce(
-              (sum, child) => sum + child.failedTests,
-              0,
-            ),
             totalTests: children.reduce(
               (sum, child) => sum + child.totalTests,
               0,
@@ -211,7 +207,6 @@ export function buildStructuredTree(
         label: data,
         level: level,
         totalTests: 1,
-        failedTests: variants[0].statusV2 === TestVerdict_Status.FAILED ? 1 : 0,
         testVariant: variants[0],
       });
     });
@@ -253,7 +248,6 @@ export function buildFlatTreeFromEntries(
         label: component,
         level: level,
         totalTests: 1,
-        failedTests: entry.value.statusV2 === TestVerdict_Status.FAILED ? 1 : 0,
         testVariant: entry.value,
       });
     } else {
@@ -273,10 +267,6 @@ export function buildFlatTreeFromEntries(
         label: component,
         level: level,
         totalTests: children.reduce((sum, child) => sum + child.totalTests, 0),
-        failedTests: children.reduce(
-          (sum, child) => sum + child.failedTests,
-          0,
-        ),
         children: children,
       });
     }
@@ -371,7 +361,6 @@ export function buildFailureReasonTree(
         label: reason,
         nodes,
         totalTests: nodes.reduce((sum, child) => sum + child.totalTests, 0),
-        failedTests: nodes.reduce((sum, child) => sum + child.failedTests, 0),
       };
     },
   );

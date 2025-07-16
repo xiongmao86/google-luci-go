@@ -14,6 +14,9 @@
 
 import { List } from '@mui/material';
 
+import { semanticStatusForTestVariant } from '@/common/styles/status_styles.js';
+import { testVerdict_StatusToJSON } from '@/proto/go.chromium.org/luci/analysis/proto/v1/test_verdict.pb.js';
+
 import { ExpandableListItem } from './expandable_list_item.tsx';
 import { TestNavigationTreeNode } from './types';
 
@@ -48,26 +51,37 @@ export function DrawerTreeItem({
     }
   };
 
-  const getSecondaryText = () => {
-    if (node.failedTests === undefined || node.totalTests === undefined) {
-      return undefined;
-    }
-    if (hasChildren) {
-      return `${node.failedTests || 0} failed (${node.totalTests || 0} total)`;
-    } else {
-      if (node.failedTests === 0) {
-        return 'Passed';
-      } else {
-        return 'Failed';
+  const getSemanticStatusType = () => {
+    if (!hasChildren) {
+      if (node.totalTests === undefined || node.testVariant === undefined) {
+        return undefined;
       }
+      return semanticStatusForTestVariant(node.testVariant);
+    } else {
+      const children = node.children;
+      console.log(children);
     }
   };
+
+  /*
+  const getSecondaryText = () => {
+    // If this is a leaf node, just present the status.
+    if (!hasChildren) {
+      // Return status as text.
+      return node.testVariant?.statusV2
+        ? testVerdict_StatusToJSON(node.testVariant?.statusV2)
+        : '';
+    } else {
+      return 'hello';
+    }
+  };
+  */
 
   return (
     <ExpandableListItem
       isExpanded={isExpanded}
       label={node.label}
-      secondaryText={getSecondaryText()}
+      status={getSemanticStatusType()}
       onClick={handleItemClick}
       isSelected={
         currentTestId === node.testVariant?.testId &&

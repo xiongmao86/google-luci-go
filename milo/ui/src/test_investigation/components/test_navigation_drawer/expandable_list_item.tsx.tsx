@@ -26,6 +26,11 @@ import {
 } from '@mui/material';
 import React from 'react';
 
+import {
+  getStatusStyle,
+  SemanticStatusType,
+} from '@/common/styles/status_styles';
+
 interface ExpandableListItemProps {
   isExpanded: boolean;
   label: string;
@@ -34,12 +39,13 @@ interface ExpandableListItemProps {
   isSelected?: boolean;
   onClick?: () => void;
   level?: number;
+  status?: SemanticStatusType | undefined;
 }
 
 export const ExpandableListItem: React.FC<ExpandableListItemProps> = ({
   isExpanded,
   label,
-  secondaryText,
+  status,
   children,
   isSelected,
   onClick,
@@ -47,8 +53,11 @@ export const ExpandableListItem: React.FC<ExpandableListItemProps> = ({
 }) => {
   const paddingLeft = level * 10 + 1;
 
-  if (secondaryText?.startsWith('0 failed')) {
-    secondaryText = secondaryText.replace('0 failed', 'Passed');
+  let style;
+  if (status === undefined) {
+    style = undefined;
+  } else {
+    style = getStatusStyle(status);
   }
 
   return (
@@ -93,28 +102,22 @@ export const ExpandableListItem: React.FC<ExpandableListItemProps> = ({
             </Typography>
           }
           secondary={
-            secondaryText && (
+            status && (
               <Chip
                 label={
-                  <>
-                    <Typography variant="caption">
-                      {secondaryText.split('(')[0]}
-                    </Typography>
-                    {secondaryText.includes('(') && (
-                      <Typography
-                        variant="caption"
-                        sx={{ fontStyle: 'italic' }}
-                        color="grey"
-                      >
-                        {'(' + secondaryText.split('(')[1]}
-                      </Typography>
-                    )}
-                  </>
+                  <Typography
+                    variant="caption"
+                    sx={{ fontStyle: 'italic' }}
+                    color="grey"
+                  >
+                    {status.charAt(0).toUpperCase() +
+                      status.slice(1).toLowerCase()}
+                  </Typography>
                 }
                 sx={{
                   ml: children ? '8px' : undefined,
+                  backgroundColor: style?.backgroundColor || 'warning',
                 }}
-                color={secondaryText.startsWith('Passed') ? 'success' : 'error'}
               ></Chip>
             )
           }

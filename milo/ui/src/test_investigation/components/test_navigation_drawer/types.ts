@@ -18,7 +18,6 @@ export interface TestNavigationTreeGroup {
   id: string;
   label: string;
   totalTests: number;
-  failedTests: number;
   nodes: TestNavigationTreeNode[];
 }
 
@@ -28,6 +27,5 @@ export interface TestNavigationTreeNode {
   level: number;
   children?: TestNavigationTreeNode[]; // undefined for leaf nodes.
   totalTests: number;
-  failedTests: number;
   testVariant?: TestVariant; // present on leaf nodes only.
 }
