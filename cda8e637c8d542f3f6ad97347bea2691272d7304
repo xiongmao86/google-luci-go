@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef82ca9b_ea2db766",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-16T00:25:31Z",
+      "side": 1,
+      "message": "I will do that in a separate CL.",
+      "parentUuid": "d1c5d5b0_96640054",
+      "revId": "cda8e637c8d542f3f6ad97347bea2691272d7304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e4c4305_097080f8",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-07-16T00:01:52Z",
       "side": 1,
       "message": "```suggestion\n// Returns true if stream could return more data at a later time.\n```",
+      "range": {
+        "startLine": 54,
+        "startChar": 26,
+        "endLine": 54,
+        "endChar": 30
+      },
+      "revId": "cda8e637c8d542f3f6ad97347bea2691272d7304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4caa5e10_7b9a38b9",
+        "filename": "logdog/client/butler/stream.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-16T00:25:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e4c4305_097080f8",
       "range": {
         "startLine": 54,
         "startChar": 26,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b3b2167_6735d379",
+        "filename": "logdog/client/butler/stream.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-16T00:25:31Z",
+      "side": 1,
+      "message": "Yes, I expect each chunk is relatively small? Trying to fill the remaining space is probably overkill.",
+      "parentUuid": "cc18c3bd_380e42f8",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 30
+      },
+      "revId": "cda8e637c8d542f3f6ad97347bea2691272d7304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35c74cfa_53c80393",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db459055_fa31f1df",
+        "filename": "logdog/client/butler/stream.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-16T00:25:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35c74cfa_53c80393",
+      "revId": "cda8e637c8d542f3f6ad97347bea2691272d7304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e5fce59_57079f7d",
@@ -94,6 +178,24 @@
       "writtenOn": "2025-07-16T00:01:52Z",
       "side": 1,
       "message": "imo we should drop this log line (I see it was here before) - it can\u0027t possibly be useful (and this is a fairly \u0027inner loop\u0027 location) :D",
+      "revId": "cda8e637c8d542f3f6ad97347bea2691272d7304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed16d8e4_aff31972",
+        "filename": "logdog/client/butler/stream.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-16T00:25:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e5fce59_57079f7d",
       "revId": "cda8e637c8d542f3f6ad97347bea2691272d7304",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
