@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3e6213_adc7c94c",
+        "filename": "luci_notify/notify/builder_health_notifier_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-16T00:30:50Z",
+      "side": 1,
+      "message": "Cause and effect in tests can be made clearer by factoring this up a level, and in each test case only setting the things you want to change/test. E.g.\n\nUp a level:\n```\nmockBHN :\u003d []*notifypb.BuilderHealthNotifier{\n\t\t\t\t\u0026notifypb.BuilderHealthNotifier{\n\t\t\t\t\tOwnerEmail: \"test@google.com\",\n\t\t\t\t\tBuilders: []*notifypb.Builder{\n\t\t\t\t\t\t\u0026notifypb.Builder{\n\t\t\t\t\t\t\tBucket: \"ci\",\n\t\t\t\t\t\t\tName:   \"builder1\",\n\t\t\t\t\t\t},\n\t\t\t\t\t\t\u0026notifypb.Builder{\n\t\t\t\t\t\t\tBucket: \"ci\",\n\t\t\t\t\t\t\tName:   \"builder2\",\n\t\t\t\t\t\t},\n\t\t\t\t\t\t\u0026notifypb.Builder{\n\t\t\t\t\t\t\tBucket: \"ci\",\n\t\t\t\t\t\t\tName:   \"builder3\",\n\t\t\t\t\t\t},\n\t\t\t\t\t\t\u0026notifypb.Builder{\n\t\t\t\t\t\t\tBucket: \"ci\",\n\t\t\t\t\t\t\tName:   \"builder4\",\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t}\n```\n\nIn the test above (if you needed to change the names):\n```\nmockBHN[0].Builders[0].Name \u003d \"healthyBuilder1\"\nmockBHN[0].Builders[1].Name \u003d \"unhealthyBuilder2\"\nmockBHN[0].Builders[2].Name \u003d \"missingMetaBuilder3\"\nmockBHN[0].Builders[3].Name \u003d \"missingHealthBuilder4\"\n\n// Setup some expectations\nmockHealthyResponse(mockBuilderClient, \"healthyBuilder1\")\nmockUnhealthyResponse(mockBuilderClient, \"unhealthyBuilder2\")\n...\n..\n```\n\nIn this test:\n```\n// Set a thing\nmockBHN[0].OwnerEmail \u003d \"test@random.com\"\n\n// Assert the effect\ntasks, err :\u003d getNotifyOwnersTasks(c, mockBHN, mockBuildersClient, \"chromium\")\nassert.Loosely(t, err, should.BeNil)\ntask :\u003d tasks[\"test@random.com\"]\nassert.Loosely(t, task, should.BeNil)\n```",
+      "range": {
+        "startLine": 343,
+        "startChar": 3,
+        "endLine": 365,
+        "endChar": 4
+      },
+      "revId": "d1db0866eb284cb14184bda4fc3b8d6c7815d118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52fdde17_3fba747e",
+        "filename": "luci_notify/notify/builder_health_notifier_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-16T00:30:50Z",
+      "side": 1,
+      "message": "It is not clear to me we even need to mock this as the code will not call the builders client?\n\nIf we need it, maybe it is possible to factor this into some helper methods (or up a level) as it is quite long and seem to repeat the content of some test cases above.",
+      "range": {
+        "startLine": 366,
+        "startChar": 3,
+        "endLine": 387,
+        "endChar": 11
+      },
+      "revId": "d1db0866eb284cb14184bda4fc3b8d6c7815d118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d77a0090_203360ed",
+        "filename": "luci_notify/notify/builder_health_notifier_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-16T00:30:50Z",
+      "side": 1,
+      "message": "maybe we assert that there are no tasks (i.e. len(tasks), should.Equal(0))?\nThen we can delete all of this.",
+      "range": {
+        "startLine": 393,
+        "startChar": 2,
+        "endLine": 403,
+        "endChar": 64
+      },
+      "revId": "d1db0866eb284cb14184bda4fc3b8d6c7815d118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
