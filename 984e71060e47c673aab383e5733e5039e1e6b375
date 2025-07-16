@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1739da85_29d1a499",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-16T06:27:53Z",
+      "side": 1,
+      "message": "sure",
+      "revId": "984e71060e47c673aab383e5733e5039e1e6b375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb79f3e_c78269c3",
+        "filename": "GEMINI.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-16T06:27:53Z",
+      "side": 1,
+      "message": "infra? or \u0027infra/go\u0027 *folder*?\n\nprobably should include the actual cloning instructions to set up the superproject?",
+      "range": {
+        "startLine": 208,
+        "startChar": 67,
+        "endLine": 208,
+        "endChar": 75
+      },
+      "revId": "984e71060e47c673aab383e5733e5039e1e6b375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
