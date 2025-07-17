@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6e9f886_ea4c4feb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-17T23:25:06Z",
+      "side": 1,
+      "message": "lgtm % rebase error?",
+      "revId": "c2ea514bda584fbcee118116e67a0712799ba94e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23fd1b05_e24ae748",
+        "filename": "web/rpcexplorer/rpcexplorer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-17T23:25:06Z",
+      "side": 1,
+      "message": "rebase weirdness?",
+      "revId": "c2ea514bda584fbcee118116e67a0712799ba94e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
