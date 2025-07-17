@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28b5e19_f64dcc4f",
+        "filename": "client/cmd/swarming/swarmingimpl/collect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-17T23:27:15Z",
+      "side": 1,
+      "message": "technically `for range cmd.taskIDs` would also work here?",
+      "revId": "7861f20f112ddb78f4a49a23aebae0431f40fee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430f7564_a669113e",
+        "filename": "common/logging/gologger/logger.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-17T23:27:15Z",
+      "side": 1,
+      "message": "nit `strings.Repeat`?",
+      "revId": "7861f20f112ddb78f4a49a23aebae0431f40fee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
