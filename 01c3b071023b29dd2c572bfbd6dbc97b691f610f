@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "880aa62d_46f1be8d",
+        "filename": "GEMINI.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2025-07-17T04:31:47Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure but can this just be\n`$(../../../env.py) INTEGRATION_TESTS\u003d1 SPANNER_EMULATOR\u003d1 go test go.chromium.org/luci/resultdb/...`\n?",
+      "revId": "01c3b071023b29dd2c572bfbd6dbc97b691f610f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
