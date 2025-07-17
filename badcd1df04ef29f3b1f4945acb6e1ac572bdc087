@@ -16,6 +16,24 @@
       "message": "Delete unused import",
       "revId": "badcd1df04ef29f3b1f4945acb6e1ac572bdc087",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0574a087_69e989f1",
+        "filename": "milo/ui/src/fleet/layouts/header.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-17T17:28:43Z",
+      "side": 0,
+      "message": "Done, thank you!",
+      "parentUuid": "18851517_753ff7d2",
+      "revId": "badcd1df04ef29f3b1f4945acb6e1ac572bdc087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
