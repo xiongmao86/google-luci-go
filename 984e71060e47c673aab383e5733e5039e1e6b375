@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "911898d8_32d57a28",
+        "filename": "GEMINI.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-17T04:36:48Z",
+      "side": 1,
+      "message": "*trimmed a bit of",
+      "parentUuid": "6310ffd6_0695e5e2",
+      "revId": "984e71060e47c673aab383e5733e5039e1e6b375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ceedca7d_c5cac954",
