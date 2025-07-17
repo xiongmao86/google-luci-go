@@ -23,7 +23,7 @@ import {
 import { useState } from 'react';
 
 import { DrawerTreeItem } from './drawer_tree_item';
-import { ExpandableListItem } from './expandable_list_item.tsx';
+import { ExpandableListItem } from './expandable_list_item';
 import { TestNavigationTreeGroup, TestNavigationTreeNode } from './types';
 
 interface DrawerContentProps {
@@ -160,8 +160,8 @@ export function DrawerContent({
                     key={group.id}
                     isExpanded={!!openGroups[group.id]}
                     label={group.label}
-                    secondaryText={`${group.failedTests} failed (${group.totalTests} total)`}
                     onClick={() => toggleGroup(group.id)}
+                    totalTests={group.totalTests}
                   >
                     <List dense component="div" disablePadding>
                       {group.nodes.map((node) => (
