@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da622f0a_20f1aaf4",
+        "filename": "resultdb/internal/permissions/permissions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-17T03:23:21Z",
+      "side": 1,
+      "message": "Can we get rid of or simplify this \"QueryWorkUnitAccess\" (singular), use this function for one work unit too?",
+      "revId": "d36515d25425fcdcbaef19d73ac2af21ea4cb5f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b254a5_bf844581",
+        "filename": "resultdb/internal/permissions/permissions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-17T03:23:21Z",
+      "side": 1,
+      "message": "optional: write unit test for this function?",
+      "revId": "d36515d25425fcdcbaef19d73ac2af21ea4cb5f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6c9a860_054b2807",
+        "filename": "resultdb/internal/services/resultdb/batch_get_work_units_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-17T03:23:21Z",
+      "side": 1,
+      "message": "also test full view under limited access?",
+      "revId": "d36515d25425fcdcbaef19d73ac2af21ea4cb5f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb2465d4_fddbc837",
+        "filename": "resultdb/internal/services/resultdb/batch_get_work_units_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-17T03:23:21Z",
+      "side": 1,
+      "message": "Ditto also test full view?",
+      "revId": "d36515d25425fcdcbaef19d73ac2af21ea4cb5f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
