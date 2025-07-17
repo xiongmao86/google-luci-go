@@ -33,6 +33,24 @@
       "message": "rebase weirdness?",
       "revId": "c2ea514bda584fbcee118116e67a0712799ba94e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f12af32e_f5466181",
+        "filename": "web/rpcexplorer/rpcexplorer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-17T23:26:30Z",
+      "side": 1,
+      "message": "actually no. This is here to placate golangci-lint.\n\nI couldn\u0027t repro this with a custom ToT literally-the-main-branch golangci-lint, but I did the lazy thing and just added a cast.\n\nI meant to call it out with a comment, but I forgot to call it out with a comment. WDYT.",
+      "parentUuid": "23fd1b05_e24ae748",
+      "revId": "c2ea514bda584fbcee118116e67a0712799ba94e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
