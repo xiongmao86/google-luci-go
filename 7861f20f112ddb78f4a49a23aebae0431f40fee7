@@ -51,6 +51,24 @@
       "message": "nit `strings.Repeat`?",
       "revId": "7861f20f112ddb78f4a49a23aebae0431f40fee7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce23a1d8_b73e8f19",
+        "filename": "common/logging/gologger/logger.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-17T23:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "430f7564_a669113e",
+      "revId": "7861f20f112ddb78f4a49a23aebae0431f40fee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
