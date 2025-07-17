@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f504f5_0765a80d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-17T04:54:37Z",
+      "side": 1,
+      "message": "Looks great!",
+      "revId": "2e638ecb8982e0103fb3f04cf8cf96503ac8d091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ead724a_f714dcba",
+        "filename": "resultdb/internal/services/recorder/create_work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-17T04:54:37Z",
+      "side": 1,
+      "message": "prefer %q",
+      "range": {
+        "startLine": 149,
+        "startChar": 55,
+        "endLine": 149,
+        "endChar": 57
+      },
+      "revId": "2e638ecb8982e0103fb3f04cf8cf96503ac8d091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a3f420_51074cd7",
+        "filename": "resultdb/internal/services/recorder/create_work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-17T04:54:37Z",
+      "side": 1,
+      "message": "optional: I think if- statements are usually more readable for this type of code unless the cases under the switch are alternatives...",
+      "range": {
+        "startLine": 226,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 10
+      },
+      "revId": "2e638ecb8982e0103fb3f04cf8cf96503ac8d091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a9cd88_11a7fb48",
+        "filename": "resultdb/internal/services/recorder/create_work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-17T04:54:37Z",
+      "side": 1,
+      "message": "This does not seem the correct message for other scenarios (e.g. work unit updates), I wonder if we should take this as a parameter?",
+      "range": {
+        "startLine": 231,
+        "startChar": 53,
+        "endLine": 231,
+        "endChar": 60
+      },
+      "revId": "2e638ecb8982e0103fb3f04cf8cf96503ac8d091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48cbf4da_18733c6e",
+        "filename": "resultdb/internal/services/recorder/create_work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-17T04:54:37Z",
+      "side": 1,
+      "message": "prefer %q, maybe move earlier (\"parent %q is not active\")",
+      "range": {
+        "startLine": 231,
+        "startChar": 75,
+        "endLine": 231,
+        "endChar": 77
+      },
+      "revId": "2e638ecb8982e0103fb3f04cf8cf96503ac8d091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "686d29e4_473370dc",
+        "filename": "resultdb/internal/services/recorder/create_work_unit_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-17T04:54:37Z",
+      "side": 1,
+      "message": "insert: \u0027does\u0027",
+      "range": {
+        "startLine": 635,
+        "startChar": 15,
+        "endLine": 635,
+        "endChar": 16
+      },
+      "revId": "2e638ecb8982e0103fb3f04cf8cf96503ac8d091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6735ce0_e69c6033",
+        "filename": "resultdb/internal/services/recorder/create_work_unit_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-17T04:54:37Z",
+      "side": 1,
+      "message": "maybe include the work unit ID in the assertion so that we can confirm it is present, ditto below",
+      "range": {
+        "startLine": 640,
+        "startChar": 38,
+        "endLine": 640,
+        "endChar": 39
+      },
+      "revId": "2e638ecb8982e0103fb3f04cf8cf96503ac8d091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35c8c615_41afc1f4",
+        "filename": "resultdb/internal/services/recorder/create_work_unit_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-17T04:54:37Z",
+      "side": 1,
+      "message": "would it be difficult to also assert the legacy invocation (at least the timestamp that is only written to that invocation)?",
+      "revId": "2e638ecb8982e0103fb3f04cf8cf96503ac8d091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15aa9317_fa483002",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-17T04:54:37Z",
+      "side": 1,
+      "message": "as an exported function, could do with a comment. go/go-style/decisions#doc-comments",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 73,
+        "endChar": 14
+      },
+      "revId": "2e638ecb8982e0103fb3f04cf8cf96503ac8d091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
