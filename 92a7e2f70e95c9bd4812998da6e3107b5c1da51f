@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "378f0690_a518d7f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-17T23:28:57Z",
+      "side": 1,
+      "message": "lgtm % rebase thing",
+      "revId": "92a7e2f70e95c9bd4812998da6e3107b5c1da51f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d69ceba8_4e37e75c",
+        "filename": "experimental/pysqlite/pysqlite.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-17T23:28:57Z",
+      "side": 1,
+      "message": "rebase weirdness?",
+      "revId": "92a7e2f70e95c9bd4812998da6e3107b5c1da51f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
