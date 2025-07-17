@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a51038d_cc4a8849",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/drawer_tree_item.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-07-17T03:12:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c521b17_97af16ca",
+      "revId": "33b90dceae0dc6ab720e81751316a6b395e65ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65dc4404_08f58c5f",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-16T08:37:37Z",
       "side": 1,
       "message": "the file name has `tsx.tsx`",
+      "revId": "33b90dceae0dc6ab720e81751316a6b395e65ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a98ba16_7b3cdef0",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/expandable_list_item.tsx.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-07-17T03:12:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65dc4404_08f58c5f",
       "revId": "33b90dceae0dc6ab720e81751316a6b395e65ce6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "569af9bf_fc15cd2e",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/expandable_list_item.tsx.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-07-17T03:12:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b517a05_b9b98941",
+      "revId": "33b90dceae0dc6ab720e81751316a6b395e65ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a1c3bbc_471c4615",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-07-16T08:37:37Z",
       "side": 1,
       "message": "you probably want to have tests with different counts, not just zeros. You don\u0027t have to test all variations but a couple of them.",
+      "revId": "33b90dceae0dc6ab720e81751316a6b395e65ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "938c7ff5_06734150",
+        "filename": "milo/ui/src/test_investigation/utils/drawer_tree_utils.test.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-07-17T03:12:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a1c3bbc_471c4615",
       "revId": "33b90dceae0dc6ab720e81751316a6b395e65ce6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
