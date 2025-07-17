@@ -83,24 +83,28 @@ export function RriSummaryHeader() {
             value={data?.materialSourcing}
             total={data?.total}
             loading={isLoading}
+            handleClick={addFilter('execution_status', ['MATERIALS'])}
           />
           <SingleMetric
             name="Build"
             value={data?.build}
             total={data?.total}
             loading={isLoading}
+            handleClick={addFilter('execution_status', ['BUILD'])}
           />
           <SingleMetric
             name="QA"
             value={data?.qa}
             total={data?.total}
             loading={isLoading}
+            handleClick={addFilter('execution_status', ['QA'])}
           />
           <SingleMetric
             name="Config"
             value={data?.config}
             total={data?.total}
             loading={isLoading}
+            handleClick={addFilter('execution_status', ['CONFIG'])}
           />
         </div>
       </div>
