@@ -16,6 +16,24 @@
       "message": "I\u0027m not 100% sure but can this just be\n`$(../../../env.py) INTEGRATION_TESTS\u003d1 SPANNER_EMULATOR\u003d1 go test go.chromium.org/luci/resultdb/...`\n?",
       "revId": "01c3b071023b29dd2c572bfbd6dbc97b691f610f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae3c655_6929e7a9",
+        "filename": "GEMINI.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-17T04:34:01Z",
+      "side": 1,
+      "message": "Unfortunately a security(?) feature on Gemini CLI prevents use of command substitution operators in shell commands:\nhttps://github.com/google-gemini/gemini-cli/blob/e90e0015eacda0cf8315e30b72305e026f3768b3/packages/core/src/tools/shell.ts#L119",
+      "parentUuid": "880aa62d_46f1be8d",
+      "revId": "01c3b071023b29dd2c572bfbd6dbc97b691f610f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
