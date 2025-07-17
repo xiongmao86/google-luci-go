@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bf8248d_cfd04c63",
+        "filename": "go.mod",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-17T23:22:50Z",
+      "side": 1,
+      "message": "why is there a new require block? IIRC there is some `go mod` command to clean things up when this happens? (should be merged with the require block below, I think?)",
+      "revId": "bf9024ea85fb88b597c57e130590acf5d8a1c705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fdab564_3d2257a2",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-17T23:22:50Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 69,
+        "startChar": 88,
+        "endLine": 69,
+        "endChar": 94
+      },
+      "revId": "bf9024ea85fb88b597c57e130590acf5d8a1c705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ce37a46_a28b0127",
+        "filename": "server/sqldb/sqldb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-17T23:22:50Z",
+      "side": 1,
+      "message": "e.g. `sqlite:///path/to/something.db`?",
+      "range": {
+        "startLine": 145,
+        "startChar": 68,
+        "endLine": 145,
+        "endChar": 75
+      },
+      "revId": "bf9024ea85fb88b597c57e130590acf5d8a1c705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
