@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda1e9d9_47ea18fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-17T03:05:54Z",
+      "side": 1,
+      "message": "I ran some tests this morning and tuned the file a bit in response. Both the baseline behaviour and Gemini.md behaviour is better than my prior experience using Gemini agentic.\n\nWith the Gemini.md, I noted:\n- Gemini is now able to consistently run tests successfully, getting the debug-edit feedback loop working.\n- In the test case I tried (implement some validation for this request) Gemini seems to be aware that protos exist now and will try to read them for requirements rather than just making something up.\n\nOn the other hand, it largely ignores the instructions about the choice of testing library, often reverting go Go-convey initially (our old testing library that may be in its memory). Until it finds that it doesn\u0027t compile and then it course corrects.\n\nDetails of test in this doc (unfortunately only sample size of 1):\nhttps://docs.google.com/document/d/1o2oVy3X75WZU__lgbr__ByoKJMzZQ-yNq8lVGNy9Puw",
+      "parentUuid": "7ee903f3_7e277bc6",
+      "revId": "984e71060e47c673aab383e5733e5039e1e6b375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be6368fb_384f9f19",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-07-16T17:50:21Z",
       "side": 1,
       "message": "Hmm, a lot of what is in here looks like it belongs in the README.md (which gemini-cli should be able to find on its own if needed).\n\nDo you think all of the information here is necessary for the kinds of coding tasks you would like an agent to perform?\n\nI would suggest cutting anything verbose or unnecessary for the intended tasks. Longer context has a cost in that the model could lose focus on the actual task.",
+      "revId": "984e71060e47c673aab383e5733e5039e1e6b375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6310ffd6_0695e5e2",
+        "filename": "GEMINI.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-17T03:05:54Z",
+      "side": 1,
+      "message": "I\u0027ve trimmed of general information out, particularly about deployment and the list of services. It\u0027s probably not that useful.",
+      "parentUuid": "be6368fb_384f9f19",
       "revId": "984e71060e47c673aab383e5733e5039e1e6b375",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bad9786d_4de57569",
+        "filename": "GEMINI.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-17T03:05:54Z",
+      "side": 1,
+      "message": "Done - No longer applicable as this list is gone.",
+      "parentUuid": "ceedca7d_c5cac954",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "984e71060e47c673aab383e5733e5039e1e6b375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcb79f3e_c78269c3",
@@ -88,6 +148,30 @@
       "writtenOn": "2025-07-16T06:27:53Z",
       "side": 1,
       "message": "infra? or \u0027infra/go\u0027 *folder*?\n\nprobably should include the actual cloning instructions to set up the superproject?",
+      "range": {
+        "startLine": 208,
+        "startChar": 67,
+        "endLine": 208,
+        "endChar": 75
+      },
+      "revId": "984e71060e47c673aab383e5733e5039e1e6b375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26913269_5a3d1e19",
+        "filename": "GEMINI.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-17T03:05:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcb79f3e_c78269c3",
       "range": {
         "startLine": 208,
         "startChar": 67,
