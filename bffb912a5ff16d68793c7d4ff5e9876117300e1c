@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12029a3d_5438af1e",
+        "filename": "milo/ui/.env.development",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-18T14:39:07Z",
+      "side": 1,
+      "message": "nice idea to put it here! Actually in that case you can make it true for development and false for production",
+      "revId": "bffb912a5ff16d68793c7d4ff5e9876117300e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
