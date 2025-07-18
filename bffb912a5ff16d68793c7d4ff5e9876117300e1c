@@ -16,6 +16,24 @@
       "message": "nice idea to put it here! Actually in that case you can make it true for development and false for production",
       "revId": "bffb912a5ff16d68793c7d4ff5e9876117300e1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4673e089_8e37dfcd",
+        "filename": "milo/ui/.env.development",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-07-18T14:46:58Z",
+      "side": 1,
+      "message": "FYI luci has support features flag https://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/docs/guides/using_feature_flags.md\n\nYou could create a feature flag with 0% adoption and toggle it by changing your local storage",
+      "parentUuid": "12029a3d_5438af1e",
+      "revId": "bffb912a5ff16d68793c7d4ff5e9876117300e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
