@@ -19,6 +19,10 @@ import {
   GridColumnMenuProps,
 } from '@mui/x-data-grid';
 
+import { ENABLE_COLUMN_FILTER } from '@/fleet/constants/features';
+
+import { FilterItem } from './filter_item';
+
 function ColumnsItem(props: GridColumnMenuItemProps) {
   return <GridColumnMenuHideItem {...props} />;
 }
@@ -31,9 +35,8 @@ export function ColumnMenu(props: GridColumnMenuProps) {
     <GridColumnMenu
       {...props}
       slots={{
-        // Hide default filtering widget because it's very different
-        // from our custom filtering.
-        columnMenuFilterItem: null,
+        // Use custom filtering widget.
+        columnMenuFilterItem: ENABLE_COLUMN_FILTER ? FilterItem : null,
         // TODO: b/393602662 - Column menu items are disabled because they're
         // different from our custom column component. We can re-add this later
         // if we can make sure state is synced and the components are aligned.
