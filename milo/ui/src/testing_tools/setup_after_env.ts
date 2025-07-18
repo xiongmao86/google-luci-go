@@ -108,9 +108,8 @@ serverInjectedVars.SETTINGS = Object.freeze({
         assertNonNullable(process.env['VITE_FLEET_CONSOLE_HATS_PRODUCT_ID']),
       ),
     },
-  },
-  ufs: {
-    host: assertNonNullable(process.env['VITE_UFS_HOST']),
+    enableColumnFilter:
+      process.env['VITE_FLEET_CONSOLE_ENABLE_COLUMN_FILTER'] === 'true',
   },
 });
 
