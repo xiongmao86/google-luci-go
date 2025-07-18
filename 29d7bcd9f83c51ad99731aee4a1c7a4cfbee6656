@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a30b504_eaeee702",
+        "filename": "milo/ui/src/fleet/hooks/usePlatform.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-07-18T08:15:35Z",
+      "side": 1,
+      "message": "If you remove this default in the future when we add a new platform option typescript will complain of a missing return and that insure that we remember to update this function. \n\n```suggestion\n    case undefined:\n      return undefined;\n  }\n```",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "29d7bcd9f83c51ad99731aee4a1c7a4cfbee6656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f8f8fac_e1f5f718",
+        "filename": "milo/ui/src/fleet/testing_tools/mocks/fleet_console_client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-07-18T08:15:35Z",
+      "side": 1,
+      "message": "Was this mock created with gemini? AI is so great for this type of boring testing!",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 48
+      },
+      "revId": "29d7bcd9f83c51ad99731aee4a1c7a4cfbee6656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
