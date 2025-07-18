@@ -51,6 +51,24 @@
       "parentUuid": "23fd1b05_e24ae748",
       "revId": "c2ea514bda584fbcee118116e67a0712799ba94e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f78d4dc_c923b388",
+        "filename": "web/rpcexplorer/rpcexplorer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-18T02:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f12af32e_f5466181",
+      "revId": "c2ea514bda584fbcee118116e67a0712799ba94e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
