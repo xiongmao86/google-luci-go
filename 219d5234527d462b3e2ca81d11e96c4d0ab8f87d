@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c3813b_1958e962",
+        "filename": "resultdb/internal/permissions/permissions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-18T04:37:20Z",
+      "side": 0,
+      "message": "the permissionstype package can be deleted.",
+      "revId": "219d5234527d462b3e2ca81d11e96c4d0ab8f87d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

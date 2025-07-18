@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51586b89_8d1d8771",
+        "filename": "resultdb/internal/rootinvocations/shard_id.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-18T04:37:20Z",
+      "side": 1,
+      "message": "NewShardIDSet(ids ...ShardID) ShardIDSet?",
+      "revId": "b88a651746cd7fc58fe9f2e72b93afb3d043cdf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
