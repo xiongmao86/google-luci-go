@@ -87,6 +87,24 @@
       "message": "Maybe not needed for this CL, but I do think this component is more generic than the DeviceTable - we probably want to eventually add this UX to all of our data tables - can we consider moving this code into a more shared location? \n\nIf it\u0027s complicated to do it now, then maybe we can track this in a TODO with a bug linked in our code.",
       "revId": "bffb912a5ff16d68793c7d4ff5e9876117300e1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c12189_af753a4f",
+        "filename": "milo/ui/src/fleet/components/device_table/filter_item.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-18T16:27:03Z",
+      "side": 1,
+      "message": "The plan for now is to focus on device table and then look at RRI and Android as next steps. Please see https://docs.google.com/document/d/1Jh5cAYouqprqrAO69YV_fkoWTN_cSsKnQW8OVuHaQgs/edit?usp\u003dsharing\u0026resourcekey\u003d0-tu1llPqezJxYG8dPozkAQQ.",
+      "parentUuid": "64617109_06cbd328",
+      "revId": "bffb912a5ff16d68793c7d4ff5e9876117300e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
