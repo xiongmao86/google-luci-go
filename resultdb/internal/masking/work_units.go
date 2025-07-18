@@ -61,7 +61,7 @@ func WorkUnit(inputs WorkUnitFields, accessLevel permissions.AccessLevel, view p
 	for _, child := range inputs.ChildWorkUnits {
 		result.ChildWorkUnits = append(result.ChildWorkUnits, child.Name())
 	}
-	result.ChildInvocations = make([]string, 0, len(inputs.ChildInvocations)-len(inputs.ChildWorkUnits))
+	result.ChildInvocations = make([]string, 0, len(inputs.ChildInvocations))
 	for _, child := range inputs.ChildInvocations {
 		// Hide legacy invocations that correspond to the work units above.
 		if !child.IsWorkUnit() {

@@ -12,14 +12,3 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 package permissionstype
-
-type AccessLevel int
-
-const (
-	// The user has no access to the resource.
-	NoAccess AccessLevel = iota
-	// The user has limited access to the resource (e.g. only masked access).
-	LimitedAccess
-	// The user has full access to the resource.
-	FullAccess
-)
