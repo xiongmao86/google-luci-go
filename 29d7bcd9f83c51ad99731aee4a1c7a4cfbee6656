@@ -50,6 +50,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aaed7ecb_f8d29389",
+        "filename": "milo/ui/src/fleet/hooks/usePlatform.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-18T16:07:50Z",
+      "side": 1,
+      "message": "I applied the edit to handle the undefined case for now since we haven\u0027t generated the TypeScript definition for the Chromium proto option yet. Thanks for the suggestion!",
+      "parentUuid": "b3a7384b_e2e38afb",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "29d7bcd9f83c51ad99731aee4a1c7a4cfbee6656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a258a0c2_aa23bbc2",
+        "filename": "milo/ui/src/fleet/hooks/usePlatform.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-18T16:07:50Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "b3a7384b_e2e38afb",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "29d7bcd9f83c51ad99731aee4a1c7a4cfbee6656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3f8f8fac_e1f5f718",
         "filename": "milo/ui/src/fleet/testing_tools/mocks/fleet_console_client.ts",
         "patchSetId": 3
@@ -61,6 +109,30 @@
       "writtenOn": "2025-07-18T08:15:35Z",
       "side": 1,
       "message": "Was this mock created with gemini? AI is so great for this type of boring testing!",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 48
+      },
+      "revId": "29d7bcd9f83c51ad99731aee4a1c7a4cfbee6656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69eaea2a_4825f042",
+        "filename": "milo/ui/src/fleet/testing_tools/mocks/fleet_console_client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-18T16:07:50Z",
+      "side": 1,
+      "message": "Yes!! I\u0027m really glad to not have to spend as much time on this kind of thing.",
+      "parentUuid": "3f8f8fac_e1f5f718",
       "range": {
         "startLine": 53,
         "startChar": 0,
