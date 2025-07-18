@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3a7384b_e2e38afb",
+        "filename": "milo/ui/src/fleet/hooks/usePlatform.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-07-18T08:20:09Z",
+      "side": 1,
+      "message": "I saw now the other CL that adds `Chromium` to the proto, I think it would still be nice to explicitly set to return `undefined` while we prototype but this is more of a nit\n\n```\n    case Platform.CHROMIUM:\n        return undefined;\n```",
+      "parentUuid": "9a30b504_eaeee702",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "29d7bcd9f83c51ad99731aee4a1c7a4cfbee6656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3f8f8fac_e1f5f718",
