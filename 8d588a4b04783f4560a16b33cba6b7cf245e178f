@@ -16,6 +16,24 @@
       "message": "Hey Gowri - could you take a look at this and let me know if these links look like the right one? I wasn\u0027t sure because of http://b/432544459 - but I wasn\u0027t able to find any other queries that made sense for finding detailed info on requests in these states.",
       "revId": "8d588a4b04783f4560a16b33cba6b7cf245e178f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd03f45_fc70baea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-07-18T21:55:30Z",
+      "side": 1,
+      "message": "Hi Tiffany, I think this change makes sense logically but you are right, it does not align well with what we are showing in Summary. I believe for the summary we are using the Material Bug Status values. i.e. whenever the Material bug is In progress, we count that. I am not sure what the best approach is here due to status of the bug data currently. For consistency sake lets use the same algorithm for by filtering all entries with the Bug Status as InProgress for the different Execution stages.",
+      "parentUuid": "6b9f4963_0620b18f",
+      "revId": "8d588a4b04783f4560a16b33cba6b7cf245e178f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
