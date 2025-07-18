@@ -33,6 +33,24 @@
       "message": "rebase weirdness?",
       "revId": "92a7e2f70e95c9bd4812998da6e3107b5c1da51f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76fb843c_bef5f2ab",
+        "filename": "experimental/pysqlite/pysqlite.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-18T02:50:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d69ceba8_4e37e75c",
+      "revId": "92a7e2f70e95c9bd4812998da6e3107b5c1da51f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
