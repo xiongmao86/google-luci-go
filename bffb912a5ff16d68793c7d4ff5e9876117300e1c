@@ -34,6 +34,24 @@
       "parentUuid": "12029a3d_5438af1e",
       "revId": "bffb912a5ff16d68793c7d4ff5e9876117300e1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc62ca2_b36f6698",
+        "filename": "milo/ui/.env.development",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-18T15:05:30Z",
+      "side": 1,
+      "message": "Thanks @polarczyk@google.com, will do.\n\n@pietroscutta@google.com I actually tried it initially but couldn\u0027t toggle it via the admin. The docs says:\n\u003e Users can override flag values using the feature flags dialog, this can be accessed using the lab icon button in the app bar.\n\nHowever, we don\u0027t have the Lab icon in FC header and even after adding it I couldn\u0027t get it working. Also, I figured we want the flag to avoid having incomplete features in prod - we are not rolling gradually to users yet so we don\u0027t necessarily need the current feature flag abstraction",
+      "parentUuid": "4673e089_8e37dfcd",
+      "revId": "bffb912a5ff16d68793c7d4ff5e9876117300e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
