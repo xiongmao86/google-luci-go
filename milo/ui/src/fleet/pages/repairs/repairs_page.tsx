@@ -39,7 +39,7 @@ import { StyledGrid } from '@/fleet/components/styled_data_grid';
 import { SingleMetric } from '@/fleet/components/summary_header/single_metric';
 import { useOrderByParam } from '@/fleet/hooks/order_by';
 import { useFleetConsoleClient } from '@/fleet/hooks/prpc_clients';
-import { usePlatform } from '@/fleet/hooks/usePlatform';
+import { usePlatform, PlatformDetails } from '@/fleet/hooks/usePlatform';
 import { FleetHelmet } from '@/fleet/layouts/fleet_helmet';
 import { colors } from '@/fleet/theme/colors';
 import { OptionCategory, SelectedOptions } from '@/fleet/types';
@@ -103,7 +103,11 @@ const COLUMNS: Record<string, GridColDef> = {
   },
 };
 
-export const RepairListPage = () => {
+export const RepairListPage = ({
+  platform,
+}: {
+  platform: Platform;
+}) => {
   const [searchParams, setSearchParams] = useSyncedSearchParams();
   const [orderByParam, updateOrderByParam] = useOrderByParam();
   const pagerCtx = usePagerContext({
@@ -129,27 +133,25 @@ export const RepairListPage = () => {
     ? ''
     : stringifyFilters(selectedOptions.filters);
 
-  const platform = usePlatform();
-
   const client = useFleetConsoleClient();
 
   const repairMetricsList = useQuery({
     ...client.ListRepairMetrics.query({
-      platform: platform.platform!, // the query is only enabled if the platform is valid
+      platform: platform,
       filter: stringifiedSelectedOptions,
       pageSize: getPageSize(pagerCtx, searchParams),
       pageToken: getPageToken(pagerCtx, searchParams),
       orderBy: orderByParam,
     }),
     placeholderData: keepPreviousData,
-    enabled: platform.isValid,
+    enabled: platform !== undefined,
   });
 
   const repairMetricsFilterValues = useQuery({
     ...client.GetRepairMetricsDimensions.query({
-      platform: platform.platform!, // the query is only enabled if the platform is valid
+      platform: platform,
     }),
-    enabled: platform.isValid,
+    enabled: platform !== undefined,
   });
 
   const [warnings, addWarning] = useWarnings();
@@ -176,10 +178,6 @@ export const RepairListPage = () => {
     setSearchParams(filtersUpdater({}));
   }, [addWarning, selectedOptions.error, setSearchParams]);
 
-  if (!platform.isValid || platform.platform !== Platform.ANDROID) {
-    return <PlatformNotAvailable availablePlatforms={[Platform.ANDROID]} />;
-  }
-
   return (
     <div
       css={{
@@ -187,7 +185,7 @@ export const RepairListPage = () => {
       }}
     >
       <WarningNotifications warnings={warnings} />
-      <Metrics filters={stringifiedSelectedOptions} />
+      <Metrics filters={stringifiedSelectedOptions} platform={platform} />
       <div
         css={{
           marginTop: 24,
@@ -278,15 +276,20 @@ export const RepairListPage = () => {
   );
 };
 
-function Metrics({ filters }: { filters: string }) {
-  const platform = usePlatform();
+function Metrics({
+  filters,
+  platform,
+}: {
+  filters: string;
+  platform: Platform;
+}) {
   const client = useFleetConsoleClient();
   const countQuery = useQuery({
     ...client.CountRepairMetrics.query({
-      platform: platform.platform!, // the query is only enabled if the platform is valid
+      platform: platform,
       filter: filters,
     }),
-    enabled: platform.isValid,
+    enabled: platform !== undefined,
   });
 
   const getContent = () => {
@@ -388,6 +391,8 @@ function Metrics({ filters }: { filters: string }) {
 }
 
 export function Component() {
+  const { platform } = usePlatform();
+  
   return (
     <TrackLeafRoutePageView contentGroup="fleet-console-repairs">
       <FleetHelmet pageTitle="Repairs" />
@@ -397,7 +402,9 @@ export function Component() {
         key="fleet-repairs"
       >
         <LoggedInBoundary>
-          <RepairListPage />
+          {platform !== Platform.ANDROID ? 
+            <PlatformNotAvailable availablePlatforms={[Platform.ANDROID]} /> : 
+            <RepairListPage platform={platform} />}
         </LoggedInBoundary>
       </RecoverableLoggerErrorBoundary>
     </TrackLeafRoutePageView>
