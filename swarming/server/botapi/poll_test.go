@@ -599,6 +599,10 @@ func TestPoll(t *testing.T) {
 		testRBEInstance = "test-rbe-instance"
 		testBotIdent    = "user:bot@example.com"
 		testBotIP       = "192.0.2.1"
+
+		testEffectiveBotID = "test-bot-effective"
+		testEffectivePool  = "test-pool-effective"
+		testEffectiveDim   = "bot-effective-id"
 	)
 
 	var testTime = time.Date(2044, time.February, 3, 4, 5, 0, 0, time.UTC)
@@ -631,6 +635,18 @@ func TestPoll(t *testing.T) {
 					},
 				},
 			}
+			conf.MockBot(testEffectiveBotID, testEffectivePool)
+			conf.MockPool(testEffectivePool, "proj:realm").RbeMigration = &configpb.Pool_RBEMigration{
+				RbeInstance:    rbeInstance,
+				RbeModePercent: 100,
+				BotModeAllocation: []*configpb.Pool_RBEMigration_BotModeAllocation{
+					{
+						Mode:    configpb.Pool_RBEMigration_BotModeAllocation_RBE,
+						Percent: 100,
+					},
+				},
+				EffectiveBotIdDimension: testEffectiveDim,
+			}
 			return cfgtest.MockConfigs(ctx, conf)
 		}
 
@@ -653,7 +669,7 @@ func TestPoll(t *testing.T) {
 			},
 		}
 
-		fakeSession := func(rbeBotSessionId string) *internalspb.Session {
+		fakeSession := func(rbeBotSessionId string, effectiveBotID string) *internalspb.Session {
 			cfg, err := srv.cfg.Latest(ctx)
 			if err != nil {
 				panic(err)
@@ -663,13 +679,14 @@ func TestPoll(t *testing.T) {
 				panic(err)
 			}
 			pb := botsession.Create(botsession.SessionParameters{
-				SessionID:    testSessionID,
-				BotID:        testBotID,
-				BotGroup:     cfg.BotGroup(testBotID),
-				RBEConfig:    rbeConf,
-				ServerConfig: cfg,
-				DebugInfo:    botsession.DebugInfo(ctx, srv.version),
-				Now:          clock.Now(ctx),
+				SessionID:         testSessionID,
+				BotID:             testBotID,
+				BotGroup:          cfg.BotGroup(testBotID),
+				RBEConfig:         rbeConf,
+				ServerConfig:      cfg,
+				DebugInfo:         botsession.DebugInfo(ctx, srv.version),
+				Now:               clock.Now(ctx),
+				RBEEffectiveBotID: effectiveBotID,
 			})
 			pb.RbeBotSessionId = rbeBotSessionId
 			pb.LastSeenConfig = timestamppb.New(clock.Now(ctx).Add(-10 * time.Minute))
@@ -699,7 +716,7 @@ func TestPoll(t *testing.T) {
 		}
 
 		t.Run("OK: nothing changing", func(t *ftt.Test) {
-			session := fakeSession("some-rbe-session-id")
+			session := fakeSession("some-rbe-session-id", "")
 
 			resp := call(&PollRequest{
 				Session: encodeSession(session),
@@ -765,7 +782,7 @@ func TestPoll(t *testing.T) {
 		})
 
 		t.Run("OK: non-handshake config changes", func(t *ftt.Test) {
-			session := fakeSession("some-rbe-session-id")
+			session := fakeSession("some-rbe-session-id", "")
 
 			tc.Add(time.Minute)
 			srv.cfg = mockedConf("another-instance")
@@ -814,7 +831,7 @@ func TestPoll(t *testing.T) {
 		})
 
 		t.Run("OK: handshake config changes", func(t *ftt.Test) {
-			session := fakeSession("some-rbe-session-id")
+			session := fakeSession("some-rbe-session-id", "")
 
 			tc.Add(time.Minute)
 			srv.cfg = mockedConf("another-instance", "extra:1")
@@ -862,7 +879,7 @@ func TestPoll(t *testing.T) {
 
 		t.Run("Self-update, healthy session", func(t *ftt.Test) {
 			resp := call(&PollRequest{
-				Session: encodeSession(fakeSession("some-rbe-session-id")),
+				Session: encodeSession(fakeSession("some-rbe-session-id", "")),
 				Dimensions: map[string][]string{
 					"id":   {testBotID},
 					"pool": {testBotPool},
@@ -910,7 +927,7 @@ func TestPoll(t *testing.T) {
 		})
 
 		t.Run("Expired session", func(t *ftt.Test) {
-			session := fakeSession("some-rbe-session-id")
+			session := fakeSession("some-rbe-session-id", "")
 			tc.Add(botsession.Expiry + time.Minute)
 
 			resp := call(&PollRequest{
@@ -946,7 +963,7 @@ func TestPoll(t *testing.T) {
 
 		t.Run("Bot self-quarantine", func(t *ftt.Test) {
 			resp := call(&PollRequest{
-				Session: encodeSession(fakeSession("some-rbe-session-id")),
+				Session: encodeSession(fakeSession("some-rbe-session-id", "")),
 				Dimensions: map[string][]string{
 					"id":          {testBotID},
 					"pool":        {testBotPool},
@@ -965,7 +982,7 @@ func TestPoll(t *testing.T) {
 
 		t.Run("Bot maintenance", func(t *ftt.Test) {
 			resp := call(&PollRequest{
-				Session: encodeSession(fakeSession("some-rbe-session-id")),
+				Session: encodeSession(fakeSession("some-rbe-session-id", "")),
 				Dimensions: map[string][]string{
 					"id":   {testBotID},
 					"pool": {testBotPool},
@@ -982,6 +999,61 @@ func TestPoll(t *testing.T) {
 			}))
 			assert.That(t, lastUpdate.EventType, should.Equal(model.BotEventSleep))
 			assert.That(t, lastUpdate.HealthInfo.Maintenance, should.Equal("busy"))
+		})
+
+		t.Run("Effective bot ID changes", func(t *ftt.Test) {
+			t.Run("added", func(t *ftt.Test) {
+				resp := call(&PollRequest{
+					Session: encodeSession(fakeSession("some-rbe-session-id", "")),
+					Dimensions: map[string][]string{
+						"id":             {testEffectiveBotID},
+						"pool":           {testEffectivePool},
+						testEffectiveDim: {"new-effective-id"},
+					},
+					Version: stableVersion,
+				})
+				assert.That(t, resp, should.Match(&PollResponse{
+					Cmd:      PollSleep,
+					Session:  resp.Session,
+					Duration: resp.Duration,
+				}))
+				assert.That(t, lastUpdate.EventType, should.Equal(model.BotEventSleep))
+			})
+
+			t.Run("removed", func(t *ftt.Test) {
+				resp := call(&PollRequest{
+					Session: encodeSession(fakeSession("some-rbe-session-id", "effective-bot-id")),
+					Dimensions: map[string][]string{
+						"id":   {testBotID},
+						"pool": {testBotPool},
+					},
+					Version: stableVersion,
+				})
+				assert.That(t, resp, should.Match(&PollResponse{
+					Cmd:      PollSleep,
+					Session:  resp.Session,
+					Duration: resp.Duration,
+				}))
+				assert.That(t, lastUpdate.EventType, should.Equal(model.BotEventSleep))
+			})
+
+			t.Run("changed", func(t *ftt.Test) {
+				resp := call(&PollRequest{
+					Session: encodeSession(fakeSession("some-rbe-session-id", "old-effective-id")),
+					Dimensions: map[string][]string{
+						"id":             {testEffectiveBotID},
+						"pool":           {testEffectivePool},
+						testEffectiveDim: {"new-effective-id"},
+					},
+					Version: stableVersion,
+				})
+				assert.That(t, resp, should.Match(&PollResponse{
+					Cmd:      PollSleep,
+					Session:  resp.Session,
+					Duration: resp.Duration,
+				}))
+				assert.That(t, lastUpdate.EventType, should.Equal(model.BotEventSleep))
+			})
 		})
 	})
 }

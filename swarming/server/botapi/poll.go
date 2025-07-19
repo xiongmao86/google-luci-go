@@ -171,6 +171,7 @@ func (srv *BotAPIServer) Poll(ctx context.Context, body *PollRequest, _ *botsrv.
 		})
 	}
 
+	oldRbeEffectiveBotId := pr.session.BotConfig.RbeEffectiveBotId
 	// Update the session, in particular BotConfig embedded there.
 	sessionToken, err := botsession.Marshal(botsession.Update(pr.session, botsession.SessionParameters{
 		BotGroup:          pr.group,
@@ -213,6 +214,15 @@ func (srv *BotAPIServer) Poll(ctx context.Context, body *PollRequest, _ *botsrv.
 			Cmd:      PollSleep,
 			Session:  sessionToken,
 			Duration: randomDuration(ctx, 10*time.Second, time.Minute),
+		})
+	}
+
+	// If the bot's effective_bot_id changes, ask it to sleep for a short period
+	// to close the old RBE session and open a new one when it wakes up.
+	if pr.session.BotConfig.RbeEffectiveBotId != oldRbeEffectiveBotId {
+		return srv.pollResponse(ctx, pr, &PollResponse{
+			Cmd:      PollSleep,
+			Duration: randomDuration(ctx, 5*time.Second, 10*time.Second),
 		})
 	}
 
