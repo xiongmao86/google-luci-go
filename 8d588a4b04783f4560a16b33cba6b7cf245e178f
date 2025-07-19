@@ -34,6 +34,24 @@
       "parentUuid": "6b9f4963_0620b18f",
       "revId": "8d588a4b04783f4560a16b33cba6b7cf245e178f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "200462b1_2e024d1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-19T02:39:18Z",
+      "side": 1,
+      "message": "Thanks Gowri - \n\nRe: \n\n\u003e  For consistency sake lets use the same algorithm for by filtering all entries with the Bug Status as InProgress for the different Execution stages.\n\nI\u0027m not sure I understand this proposal - For example, if you filter by an In Progress fulfillment status and Execution Status\u003dBuild, then the result is still showing a very result set from the counts shown: https://ci.chromium.org/ui/fleet/labs/requests?c\u003dresource_details\u0026c\u003drrId\u0026c\u003dresource_request_bug_id\u0026c\u003dresource_request_target_delivery_date\u0026c\u003dcustomer\u0026c\u003dresource_name\u0026c\u003daccepted_quantity\u0026c\u003drequest_approval\u0026c\u003dresource_pm\u0026c\u003dexecution_status\u0026c\u003dresource_groups\u0026filters\u003dfulfillment_status%3D%22IN_PROGRESS%22%26execution_status%3D%22BUILD%22\u0026limit\u003d50 \n\nDo you have an example of what kind of filter link you think might make sense?\n\nMore generally: \n\nI think we need to agree on what we think is the best product behavior here -\n\nIf we take a step back, what is the ideal product behavior for which set of bugs we display we\u0027d like to display total counts for in the \"Material Sourcing, Build, QA, and Config\" dashboard views? \n\nRight now, for me, it\u0027s kind of confusing to try to understand how the dashboard is computing the counts it shows and why we chose those counts in particular, so I think \n\nWe have the ability to update how these counts are computed in the Fleet Console backend, so we can decide which approach we think is best, then adjust.",
+      "parentUuid": "4cd03f45_fc70baea",
+      "revId": "8d588a4b04783f4560a16b33cba6b7cf245e178f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
