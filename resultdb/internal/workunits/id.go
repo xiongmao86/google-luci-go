@@ -90,3 +90,26 @@ func MustParseName(name string) ID {
 		WorkUnitID:       workUnitID,
 	}
 }
+
+// IDSet is an unordered set of work unit ids.
+type IDSet map[ID]struct{}
+
+// NewIDSet creates an IDSet from members.
+func NewIDSet(ids ...ID) IDSet {
+	ret := make(IDSet, len(ids))
+	for _, id := range ids {
+		ret.Add(id)
+	}
+	return ret
+}
+
+// Add adds id to the set.
+func (s IDSet) Add(id ID) {
+	s[id] = struct{}{}
+}
+
+// Has returns true if id is in the set.
+func (s IDSet) Has(id ID) bool {
+	_, ok := s[id]
+	return ok
+}

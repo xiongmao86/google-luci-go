@@ -17,12 +17,20 @@ package recorder
 import (
 	"context"
 	"fmt"
+	"time"
 
+	"cloud.google.com/go/spanner"
 	"google.golang.org/grpc/codes"
 
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/span"
 
+	"go.chromium.org/luci/resultdb/internal/masking"
+	"go.chromium.org/luci/resultdb/internal/permissions"
+	"go.chromium.org/luci/resultdb/internal/workunits"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
@@ -35,9 +43,110 @@ func (s *recorderServer) BatchCreateWorkUnits(ctx context.Context, in *pb.BatchC
 	if err := validateBatchCreateWorkUnitsRequest(in); err != nil {
 		return nil, appstatus.BadRequest(err)
 	}
-	// TODO: verify update tokens.
+	ids := make([]workunits.ID, 0, len(in.Requests))
+	for _, r := range in.Requests {
+		parentID := workunits.MustParseName(r.Parent)
+		ids = append(ids, workunits.ID{
+			RootInvocationID: parentID.RootInvocationID,
+			WorkUnitID:       r.WorkUnitId,
+		})
+	}
+	if err := createIdempotentWorkUnits(ctx, in, ids, s.ExpectedResultsExpiration); err != nil {
+		return nil, err
+	}
 
-	return nil, appstatus.Error(codes.Unimplemented, "not yet implemented")
+	// get records to return
+	wuRows, err := workunits.ReadBatch(span.Single(ctx), ids, workunits.AllFields)
+	if err != nil {
+		return nil, err
+	}
+	workUnits := make([]*pb.WorkUnit, len(in.Requests))
+	updateTokens := make([]string, len(in.Requests))
+	for i, id := range ids {
+		token, err := generateWorkUnitToken(ctx, id)
+		if err != nil {
+			// This should not happen as the work unit was just created.
+			panic(err)
+		}
+		updateTokens[i] = token
+		inputs := masking.WorkUnitFields{
+			Row: wuRows[i],
+			// TODO:populate child work unit.
+			// There should be no child invocation at this point.
+		}
+		workUnits[i] = masking.WorkUnit(inputs, permissions.FullAccess, pb.WorkUnitView_WORK_UNIT_VIEW_FULL)
+	}
+	return &pb.BatchCreateWorkUnitsResponse{
+		WorkUnits:    workUnits,
+		UpdateTokens: updateTokens,
+	}, nil
+}
+
+// createIdempotentWorkUnits atomically creates the work units in the request.
+// The operation is idempotent: if the work units already exist with the same
+// request ID, the creation is skipped.
+// The ids slice must correspond to in.requests, i.e. ids[i] is for in.requests[i].
+func createIdempotentWorkUnits(
+	ctx context.Context,
+	in *pb.BatchCreateWorkUnitsRequest,
+	ids []workunits.ID,
+	uninterestingTestVerdictsExpirationTime time.Duration,
+) error {
+	now := clock.Now(ctx)
+	createdBy := string(auth.CurrentIdentity(ctx))
+
+	parentIDs := make([]workunits.ID, 0, len(in.Requests))
+	for _, r := range in.Requests {
+		parentIDs = append(parentIDs, workunits.MustParseName(r.Parent))
+	}
+	_, err := mutateWorkUnitsForCreate(ctx, parentIDs, ids, func(ctx context.Context) error {
+		// deduplicate request id
+		dedup, err := deduplicateWorkUnits(ctx, ids, in.RequestId, createdBy)
+		if err != nil {
+			return err
+		}
+		if dedup {
+			return nil
+		}
+		// create work units in spanner.
+		for i, r := range in.Requests {
+			wu := r.WorkUnit
+			parentID := workunits.MustParseName(r.Parent)
+			state := wu.State
+			if state == pb.WorkUnit_STATE_UNSPECIFIED {
+				state = pb.WorkUnit_ACTIVE
+			}
+			deadline := wu.Deadline.AsTime()
+			if wu.Deadline == nil {
+				deadline = now.Add(defaultDeadlineDuration)
+			}
+
+			wuRow := &workunits.WorkUnitRow{
+				ID:                 ids[i],
+				ParentWorkUnitID:   spanner.NullString{Valid: true, StringVal: parentID.WorkUnitID},
+				State:              state,
+				Realm:              wu.Realm,
+				CreatedBy:          createdBy,
+				Deadline:           deadline,
+				CreateRequestID:    in.RequestId,
+				ProducerResource:   wu.ProducerResource,
+				Tags:               wu.Tags,
+				Properties:         wu.Properties,
+				Instructions:       wu.Instructions,
+				ExtendedProperties: wu.ExtendedProperties,
+			}
+			legacyCreateOpts := workunits.LegacyCreateOptions{
+				ExpectedTestResultsExpirationTime: now.Add(uninterestingTestVerdictsExpirationTime),
+			}
+			span.BufferWrite(ctx, workunits.Create(wuRow, legacyCreateOpts)...)
+		}
+		// TODO: add inclusions
+		return nil
+	})
+	if err != nil {
+		return err
+	}
+	return nil
 }
 
 func validateBatchCreateWorkUnitsPermissions(ctx context.Context, req *pb.BatchCreateWorkUnitsRequest) error {
@@ -60,6 +169,106 @@ func validateBatchCreateWorkUnitsPermissions(ctx context.Context, req *pb.BatchC
 	return nil
 }
 
+// mutateWorkUnitsForCreate provides a transactional wrapper for creating work units.
+//
+// It ensures that modifications happen only if the parent work unit is ACTIVE and
+// the caller provides a valid update token. For parents created in the same batch
+// request, the state check is skipped as they don't exist in the database yet.
+//
+// Both the parentIDs and newIDs slices must be corresponding the BatchCreateWorkUnits.requests
+// (i.e. parentIDs[i] and  newIDs[i] are the parent ID and work unit ID in BatchCreateWorkUnits.requests[i])
+//
+// On success, it returns the Spanner commit timestamp.
+func mutateWorkUnitsForCreate(ctx context.Context, parentIDs []workunits.ID, newIDs []workunits.ID, f func(context.Context) error) (time.Time, error) {
+	// Per AIP-211, authorization should precede validation. We intentionally deviate
+	// from that pattern by performing update-token authorization inside `mutateWorkUnit`,
+	// after initial request validation. This make sure data modification is always
+	// performed with authorization check.
+	//
+	// Because the update-token is not yet validated, logic
+	// before the `mutateWorkUnit` call MUST NOT access or return any protected
+	// resource data. All preceding checks should operate only on the incoming
+	// request parameters.
+	token, err := extractUpdateToken(ctx)
+	if err != nil {
+		return time.Time{}, err
+	}
+
+	if err := validateSameUpdateTokenState(parentIDs); err != nil {
+		return time.Time{}, appstatus.BadRequest(err)
+	}
+
+	if err := validateWorkUnitToken(ctx, token, parentIDs[0]); err != nil {
+		return time.Time{}, appstatus.Errorf(codes.PermissionDenied, "invalid update token")
+	}
+
+	parentToCheckState := []workunits.ID{}
+	newIDSet := workunits.NewIDSet()
+	for i := range newIDs {
+		if ok := newIDSet.Has(parentIDs[i]); ok {
+			// parent created in the same request, the parent should not exist in the database yet.
+			// no need to check for state
+			continue
+		}
+		// Nest work unit structure created in the same batch,
+		// Caller of BatchCreateWorkUnits should
+		// Later request can only refer to work units created by earlier
+		// request. This
+		newIDSet.Add(newIDs[i])
+		// parent not created in the same request.
+		parentToCheckState = append(parentToCheckState, parentIDs[i])
+	}
+
+	commitTimestamp, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+		states, err := workunits.ReadStates(ctx, parentToCheckState)
+		if err != nil {
+			return err
+		}
+		for i, st := range states {
+			if st != pb.WorkUnit_ACTIVE {
+				return appstatus.Errorf(codes.FailedPrecondition, "parent is not active %s", parentToCheckState[i].Name())
+			}
+		}
+		return f(ctx)
+	})
+	if err != nil {
+		return time.Time{}, err
+	}
+	return commitTimestamp, nil
+}
+
+// return if request should be deduplicated
+// assume not duplicated.
+func deduplicateWorkUnits(ctx context.Context, ids []workunits.ID, requestID, createdBy string) (bool, error) {
+	requestIDs, createdcreatedBy, exists, err := workunits.ReadRequestIDsAndCreatedBys(ctx, ids)
+	if err != nil {
+		// some ids is found
+		return false, err
+	}
+	anyExist := false
+	for i := range ids {
+		if anyExist && !exists[i] {
+			// some ids is found
+			return false, appstatus.Errorf(codes.AlreadyExists, "some already exists")
+		}
+		if !exists[i] {
+			break
+		}
+		anyExist = true
+		if requestIDs[i] != requestID || createdcreatedBy[i] != createdBy {
+			// some ids is found
+			return false, appstatus.Errorf(codes.AlreadyExists, "already exists with different requestID or creator")
+		}
+	}
+	if !anyExist {
+		// Do not deduplicate, any none exist.
+		return false, nil
+	}
+	// All exist, partial exist will throw an error in the loop.
+	// Do deduplicate this call.
+	return true, nil
+}
+
 func validateBatchCreateWorkUnitsRequest(req *pb.BatchCreateWorkUnitsRequest) error {
 	if req.RequestId == "" {
 		// Request ID is required to ensure requests are treated idempotently
@@ -73,6 +282,7 @@ func validateBatchCreateWorkUnitsRequest(req *pb.BatchCreateWorkUnitsRequest) er
 	if err := pbutil.ValidateBatchRequestCount(len(req.Requests)); err != nil {
 		return errors.Fmt("requests: %w", err)
 	}
+	ids := map[string]struct{}{}
 	for i, r := range req.Requests {
 		// Validate the sub-request.
 		// The request ID is not specified on the sub-request as it is already
@@ -82,6 +292,21 @@ func validateBatchCreateWorkUnitsRequest(req *pb.BatchCreateWorkUnitsRequest) er
 		}
 		if r.RequestId != "" && r.RequestId != req.RequestId {
 			return errors.Fmt("requests[%d]: request_id: inconsistent with top-level request_id", i)
+		}
+		if _, ok := ids[r.WorkUnitId]; ok {
+			return errors.Fmt("requests[%d]: work_unit_id: duplicated work unit id %q", i, r.WorkUnitId)
+		}
+		ids[r.WorkUnitId] = struct{}{}
+	}
+	return nil
+}
+
+// validate only a single update token is required.
+func validateSameUpdateTokenState(parents []workunits.ID) error {
+	s := workUnitTokenState(parents[0])
+	for i, p := range parents {
+		if s != workUnitTokenState(p) {
+			return errors.Fmt("requests[%d]: parent %q requires a different update token", i, p.Name())
 		}
 	}
 	return nil
