@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff22f27_8f0df766",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-21T09:37:47Z",
+      "side": 1,
+      "message": "ptal\n\nI hope this makes sense? I want a io.Reader / io.Writer method that doesn\u0027t care about the JSON schema :)",
+      "revId": "925a123cfb5f3530232ec494c9341fed147c6753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
