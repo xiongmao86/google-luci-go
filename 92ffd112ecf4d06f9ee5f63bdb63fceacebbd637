@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6835b669_b9c8c67a",
+        "filename": "milo/ui/src/fleet/components/device_table/filter_item.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-21T20:51:55Z",
+      "side": 1,
+      "message": "I don\u0027t think it needs useMemo, what about just using a plain function?",
+      "range": {
+        "startLine": 44,
+        "startChar": 55,
+        "endLine": 44,
+        "endChar": 62
+      },
+      "revId": "92ffd112ecf4d06f9ee5f63bdb63fceacebbd637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a905486_56363e45",
+        "filename": "milo/ui/src/fleet/components/device_table/filter_item.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-21T20:51:55Z",
+      "side": 1,
+      "message": "analyzing `isFilterable` it seems like it\u0027s false only if `isLoading` or if column doesn\u0027t exist. `isLoading` is handled separately by the popover as it displays spinner and the latter case I think is an error scenario in which we might as well throw an error. So I believe we could remove `isFilterable`",
+      "range": {
+        "startLine": 44,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "92ffd112ecf4d06f9ee5f63bdb63fceacebbd637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665230fa_aade7ebc",
+        "filename": "milo/ui/src/fleet/components/device_table/filter_item.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-21T20:51:55Z",
+      "side": 1,
+      "message": "assuming isFilterable wouldn\u0027t be necessary (as in the other comment) you could do\n```\nif (dimensionsData.baseDimensions[field]) {\n      return [dimensionsData.baseDimensions[field].values, false];\n    } else if (dimensionsData.labels[field]) {\n      return [dimensionsData.labels[field].values, true]\n    }\n```\n\nthat should remove quite a few lines of code",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 5
+      },
+      "revId": "92ffd112ecf4d06f9ee5f63bdb63fceacebbd637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69b79944_6c1ca6f4",
+        "filename": "milo/ui/src/fleet/components/device_table/filter_item.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-21T20:51:55Z",
+      "side": 1,
+      "message": "if `isLoading` is false the rest should not be undefined. You can make that more visible by returning early if `isLoading` is true. Then `dimensionValues` and `filterKey` shouldn\u0027t be nullable",
+      "range": {
+        "startLine": 146,
+        "startChar": 12,
+        "endLine": 148,
+        "endChar": 21
+      },
+      "revId": "92ffd112ecf4d06f9ee5f63bdb63fceacebbd637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c070f1_6ccab02f",
+        "filename": "milo/ui/src/fleet/components/device_table/filter_item.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-21T20:51:55Z",
+      "side": 1,
+      "message": "one thing I noticed while testing it is you can\u0027t scroll in the menu as it closes down",
+      "range": {
+        "startLine": 151,
+        "startChar": 19,
+        "endLine": 151,
+        "endChar": 30
+      },
+      "revId": "92ffd112ecf4d06f9ee5f63bdb63fceacebbd637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
