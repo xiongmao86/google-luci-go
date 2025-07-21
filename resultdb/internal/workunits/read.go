@@ -177,6 +177,127 @@ func ReadRealms(ctx context.Context, ids []ID) (realms []string, err error) {
 	return realms, nil
 }
 
+// ReadStates reads the state of the given work units. If any of the work
+// units are not found, returns a NotFound appstatus error. Returned state
+// match 1:1 with the requested ids, i.e. result[i] corresponds to ids[i].
+// Duplicate IDs are allowed.
+func ReadStates(ctx context.Context, ids []ID) (states []pb.WorkUnit_State, err error) {
+	ctx, ts := tracing.Start(ctx, "resultdb.workunits.ReadStates")
+	defer func() { tracing.End(ts, err) }()
+
+	if err := validateIDs(ids); err != nil {
+		return nil, err
+	}
+	if len(ids) == 0 {
+		return nil, nil
+	}
+
+	states = make([]pb.WorkUnit_State, len(ids))
+
+	// No need to dedup keys going into Spanner, Cloud Spanner always behaves
+	// as if the key is only specified once.
+	var keys []spanner.Key
+	for _, id := range ids {
+		keys = append(keys, id.Key())
+	}
+
+	resultMap := make(map[ID]pb.WorkUnit_State, len(ids))
+
+	var b spanutil.Buffer
+	columns := []string{"RootInvocationShardId", "WorkUnitId", "State"}
+	err = span.Read(ctx, "WorkUnits", spanner.KeySetFromKeys(keys...), columns).Do(func(r *spanner.Row) error {
+		var rootInvocationShardID string
+		var workUnitID string
+		var state pb.WorkUnit_State
+		err := b.FromSpanner(r, &rootInvocationShardID, &workUnitID, &state)
+		if err != nil {
+			return errors.Fmt("read spanner row for work unit: %w", err)
+		}
+		id := IDFromRowID(rootInvocationShardID, workUnitID)
+		resultMap[id] = state
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	for i, id := range ids {
+		state, ok := resultMap[id]
+		if !ok {
+			return nil, appstatus.Errorf(codes.NotFound, "%q not found", id.Name())
+		}
+		states[i] = state
+	}
+	return states, nil
+}
+
+// ReadRequestIDsAndCreatedBys reads the requestID and createBy of the given work units.
+// Returned exists indicate whether ids[i] exists. Returned requestIDs, createdBys
+// match 1:1 with the requested ids, i.e. result[i] corresponds to ids[i].
+// Duplicate IDs are allowed.
+func ReadRequestIDsAndCreatedBys(ctx context.Context, ids []ID) (requestIDs []string, createdBys []string, exists []bool, err error) {
+	ctx, ts := tracing.Start(ctx, "resultdb.workunits.ReadRequestIDsAndCreatedBys")
+	defer func() { tracing.End(ts, err) }()
+
+	if err := validateIDs(ids); err != nil {
+		return nil, nil, nil, err
+	}
+	if len(ids) == 0 {
+		return nil, nil, nil, err
+	}
+
+	// No need to dedup keys going into Spanner, Cloud Spanner always behaves
+	// as if the key is only specified once.
+	var keys []spanner.Key
+	for _, id := range ids {
+		keys = append(keys, id.Key())
+	}
+	resultMap := make(map[ID]struct {
+		requestID string
+		createdBy string
+	})
+
+	var b spanutil.Buffer
+	columns := []string{"RootInvocationShardId", "WorkUnitId", "CreateRequestId", "CreatedBy"}
+	err = span.Read(ctx, "WorkUnits", spanner.KeySetFromKeys(keys...), columns).Do(func(r *spanner.Row) error {
+		var rootInvocationShardID string
+		var workUnitID string
+		var requestID string
+		var createdBy string
+		err := b.FromSpanner(r, &rootInvocationShardID, &workUnitID, &requestID, &createdBy)
+		if err != nil {
+			return errors.Fmt("read spanner row for work unit: %w", err)
+		}
+		id := IDFromRowID(rootInvocationShardID, workUnitID)
+		resultMap[id] = struct {
+			requestID string
+			createdBy string
+		}{
+			requestID: requestID,
+			createdBy: createdBy,
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, nil, nil, err
+	}
+
+	requestIDs = make([]string, len(ids))
+	createdBys = make([]string, len(ids))
+	exists = make([]bool, len(ids))
+	for i, id := range ids {
+		result, ok := resultMap[id]
+		if !ok {
+			exists[i] = false
+			continue
+		}
+		exists[i] = true
+		requestIDs[i] = result.requestID
+		createdBys[i] = result.createdBy
+	}
+	return requestIDs, createdBys, exists, nil
+}
+
 // ReadMask controls what fields to read.
 type ReadMask int
 
