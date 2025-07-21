@@ -16,6 +16,63 @@
       "message": "ptal\n\nI hope this makes sense? I want a io.Reader / io.Writer method that doesn\u0027t care about the JSON schema :)",
       "revId": "925a123cfb5f3530232ec494c9341fed147c6753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee8fc2cd_ae350bd5",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-21T21:44:57Z",
+      "side": 1,
+      "message": "suggest naming these `pluginReadFrame` and `pluginWriteFrame`",
+      "range": {
+        "startLine": 185,
+        "startChar": 5,
+        "endLine": 185,
+        "endChar": 15
+      },
+      "revId": "925a123cfb5f3530232ec494c9341fed147c6753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d59ae10_96c9c403",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-21T21:44:57Z",
+      "side": 1,
+      "message": "uhh, this logic here seems off to me?  We already cast bodyLen to uint32 so we can compare it directly to math.MaxUint32?\n\nOr rather, the bodyLen cast is wrong on a 64-bit system if len is larger than uint32.",
+      "revId": "925a123cfb5f3530232ec494c9341fed147c6753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "087d36db_8ea3d6b8",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-21T21:44:57Z",
+      "side": 1,
+      "message": "Is this check necessary here?  IMO the length check should be moved into the lower level read/write funcs.",
+      "revId": "925a123cfb5f3530232ec494c9341fed147c6753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
