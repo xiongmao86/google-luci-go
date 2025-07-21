@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48010c30_0a2d8fd4",
+        "filename": "client/isolate/isolate_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-21T23:45:40Z",
+      "side": 1,
+      "message": "or just `_, err`? I don\u0027t think we need to test that on error it returns \"\". Either way tho.",
+      "revId": "3b6a570a6bbb15db272791649f5d2ce9f3829022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
