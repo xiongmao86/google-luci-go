@@ -16,6 +16,24 @@
       "message": "```suggestion\n\t\tassert.NoErr(t, err)\n```",
       "revId": "cce5d3ac15ba165f44711ad001956b15413b22f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8253e94_1d9b8661",
+        "filename": "starlark/builtins/native_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-21T23:55:00Z",
+      "side": 1,
+      "message": "I\u0027m going to fix this up in one go. Soon™.",
+      "parentUuid": "b3683dcc_de32b646",
+      "revId": "cce5d3ac15ba165f44711ad001956b15413b22f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
