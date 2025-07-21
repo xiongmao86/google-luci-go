@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42b5d8b1_ac03c329",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-07-21T05:01:59Z",
+      "side": 1,
+      "message": "Wait I think `GroupCreatorsGroup` needs to be protected from being deleted, otherwise the RPC would no longer be available.",
+      "revId": "d31353ab13c3d86dc53cbca876830a642e75dc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "459f1a0d_64cf99d0",
         "filename": "auth_service/impl/model/model.go",
         "patchSetId": 1
