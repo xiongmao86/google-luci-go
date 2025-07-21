@@ -52,8 +52,11 @@ import (
 )
 
 const (
-	// AdminGroup defines a group whose members are allowed to create new groups.
+	// AdminGroup defines a group whose members are allowed to edit all groups.
 	AdminGroup = "administrators"
+
+	// AdminGroup defines a group whose members are allowed to create new groups.
+	GroupCreatorsGroup = "auth-group-creators"
 
 	// TrustedServicesGroup defines a group whose members are allowed to
 	// subscribe to group change notifications and fetch all groups at
