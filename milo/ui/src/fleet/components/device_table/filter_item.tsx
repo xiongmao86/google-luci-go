@@ -13,26 +13,116 @@
 // limitations under the License.
 
 import FilterListIcon from '@mui/icons-material/FilterList';
-import { ListItemIcon, MenuItem, Typography } from '@mui/material';
+import {
+  ListItemIcon,
+  MenuItem,
+  Typography,
+  CircularProgress,
+  Box,
+  Card,
+} from '@mui/material';
 import Popover from '@mui/material/Popover';
 import { GridColumnMenuItemProps } from '@mui/x-data-grid';
-import { useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 
-export function FilterItem(_props: GridColumnMenuItemProps) {
+import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
+
+import { useDeviceDimensions } from '../../pages/device_list_page/use_device_dimensions';
+import { OptionsMenu } from '../filter_dropdown/options_menu';
+import {
+  getFilters,
+  filtersUpdater,
+} from '../filter_dropdown/search_param_utils/search_param_utils';
+import { Footer } from '../options_dropdown/footer';
+
+export function FilterItem(props: GridColumnMenuItemProps) {
+  const { onClick, colDef } = props;
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+  const { data: dimensionsData, isLoading } = useDeviceDimensions();
+  const [searchParams, setSearchParams] = useSyncedSearchParams();
+
+  const { dimensionValues, isFilterable, filterKey } = useMemo(() => {
+    if (isLoading || !dimensionsData) {
+      return { isFilterable: false };
+    }
+
+    const field = colDef.field;
+    let dimensionValues: readonly string[] | undefined;
+    let isLabel = false;
+
+    if (dimensionsData.baseDimensions[field]) {
+      dimensionValues = dimensionsData.baseDimensions[field].values;
+    } else if (dimensionsData.labels[field]) {
+      dimensionValues = dimensionsData.labels[field].values;
+      isLabel = true;
+    }
+
+    if (!dimensionValues) {
+      return { isFilterable: false };
+    }
+
+    return {
+      dimensionValues: dimensionValues,
+      isFilterable: true,
+      filterKey: isLabel ? `labels.${field}` : field,
+    };
+  }, [isLoading, dimensionsData, colDef.field]);
+
+  const [selectedValues, setSelectedValues] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    if (filterKey) {
+      const existingFilters = getFilters(searchParams).filters || {};
+      setSelectedValues(new Set(existingFilters[filterKey] || []));
+    }
+  }, [filterKey, searchParams]);
 
   const handleOpen = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
   };
 
-  const handleClose = () => {
+  const handleClose = (e: React.MouseEvent<HTMLButtonElement> | unknown) => {
     setAnchorEl(null);
+    if (filterKey) {
+      const existingFilters = getFilters(searchParams).filters || {};
+      setSelectedValues(new Set(existingFilters[filterKey] || []));
+    }
+    // Close the parent column menu. The event may be a generic object
+    // from the Popover's onClose, so we can't pass it directly.
+    onClick(e as React.MouseEvent<HTMLElement>);
+  };
+
+  const handleApply = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (!filterKey) return;
+    const existingFilters = getFilters(searchParams).filters || {};
+    const newFilters = {
+      ...existingFilters,
+      [filterKey]: Array.from(selectedValues),
+    };
+
+    if (selectedValues.size === 0) {
+      delete newFilters[filterKey];
+    }
+
+    setSearchParams(filtersUpdater(newFilters));
+    handleClose(e);
+  };
+
+  const flipOption = (value: string) => {
+    const newSelectedValues = new Set(selectedValues);
+    if (newSelectedValues.has(value)) {
+      newSelectedValues.delete(value);
+    } else {
+      newSelectedValues.add(value);
+    }
+    setSelectedValues(newSelectedValues);
   };
 
   const open = Boolean(anchorEl);
+
   return (
     <div>
-      <MenuItem onClick={handleOpen}>
+      <MenuItem onClick={handleOpen} disabled={!isFilterable}>
         <ListItemIcon>
           <FilterListIcon fontSize="small" />
         </ListItemIcon>
@@ -47,7 +137,35 @@ export function FilterItem(_props: GridColumnMenuItemProps) {
           horizontal: 'left',
         }}
       >
-        <p>Filter options will be here.</p>
+        <Card sx={{ width: 300 }}>
+          {isLoading ? (
+            <Box sx={{ display: 'flex', justifyContent: 'center', p: 2 }}>
+              <CircularProgress />
+            </Box>
+          ) : (
+            isFilterable &&
+            dimensionValues &&
+            filterKey && (
+              <>
+                <div css={{ maxHeight: 400, overflowY: 'auto' }}>
+                  <OptionsMenu
+                    elements={dimensionValues.map((v) => ({
+                      el: { value: v, label: v },
+                      score: 0,
+                      matches: [],
+                    }))}
+                    selectedElements={selectedValues}
+                    flipOption={flipOption}
+                  />
+                </div>
+                <Footer
+                  onApplyClick={handleApply}
+                  onCancelClick={handleClose}
+                />
+              </>
+            )
+          )}
+        </Card>
       </Popover>
     </div>
   );
