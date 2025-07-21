@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3683dcc_de32b646",
+        "filename": "starlark/builtins/native_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-21T23:53:08Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tassert.NoErr(t, err)\n```",
+      "revId": "cce5d3ac15ba165f44711ad001956b15413b22f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
