@@ -52,6 +52,24 @@
       "parentUuid": "4cd03f45_fc70baea",
       "revId": "8d588a4b04783f4560a16b33cba6b7cf245e178f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a59d5826_a1101433",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-07-21T14:36:19Z",
+      "side": 1,
+      "message": "I think the ambiguity here is because of the way the summary calculations are made. I think we need to clarify that they are not based on `Fulfillment Status`. \n\nAFAIK this is the current logic - For Material Sourcing, the number comes from counting all the entries that have the `material_sourcing_status` as `InProgress`. It is a separate column that is currently `not shown` in the Fleet Console. Same logic is applicable for Build, QA and Config. To correctly implement the filtering to match the summary, we need to add those columns in the UI and filter them. @polarczyk@google.com, please confirm if the calculation logic I mentioned is accurate.",
+      "parentUuid": "200462b1_2e024d1e",
+      "revId": "8d588a4b04783f4560a16b33cba6b7cf245e178f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
