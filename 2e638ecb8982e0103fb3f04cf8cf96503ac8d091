@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45338d73_afeda1a8",
+        "filename": "resultdb/internal/services/recorder/create_work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-21T03:27:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ead724a_f714dcba",
+      "range": {
+        "startLine": 149,
+        "startChar": 55,
+        "endLine": 149,
+        "endChar": 57
+      },
+      "revId": "2e638ecb8982e0103fb3f04cf8cf96503ac8d091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56a3f420_51074cd7",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-17T04:54:37Z",
       "side": 1,
       "message": "optional: I think if- statements are usually more readable for this type of code unless the cases under the switch are alternatives...",
+      "range": {
+        "startLine": 226,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 10
+      },
+      "revId": "2e638ecb8982e0103fb3f04cf8cf96503ac8d091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af68176_57d518b4",
+        "filename": "resultdb/internal/services/recorder/create_work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-21T03:27:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56a3f420_51074cd7",
       "range": {
         "startLine": 226,
         "startChar": 2,
@@ -110,6 +158,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1075e83_6a41420d",
+        "filename": "resultdb/internal/services/recorder/create_work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-21T03:27:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48cbf4da_18733c6e",
+      "range": {
+        "startLine": 231,
+        "startChar": 75,
+        "endLine": 231,
+        "endChar": 77
+      },
+      "revId": "2e638ecb8982e0103fb3f04cf8cf96503ac8d091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd3aa23_1f35173d",
+        "filename": "resultdb/internal/services/recorder/create_work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-21T03:27:48Z",
+      "side": 1,
+      "message": "updated to \"work unit %q is not active\". I guess people an infer it is the parent from the work unit name.",
+      "parentUuid": "08a9cd88_11a7fb48",
+      "range": {
+        "startLine": 231,
+        "startChar": 53,
+        "endLine": 231,
+        "endChar": 60
+      },
+      "revId": "2e638ecb8982e0103fb3f04cf8cf96503ac8d091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "686d29e4_473370dc",
@@ -123,6 +219,30 @@
       "writtenOn": "2025-07-17T04:54:37Z",
       "side": 1,
       "message": "insert: \u0027does\u0027",
+      "range": {
+        "startLine": 635,
+        "startChar": 15,
+        "endLine": 635,
+        "endChar": 16
+      },
+      "revId": "2e638ecb8982e0103fb3f04cf8cf96503ac8d091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63af3251_ad022c36",
+        "filename": "resultdb/internal/services/recorder/create_work_unit_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-21T03:27:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "686d29e4_473370dc",
       "range": {
         "startLine": 635,
         "startChar": 15,
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50a55eea_1ee3f8c8",
+        "filename": "resultdb/internal/services/recorder/create_work_unit_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-21T03:27:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6735ce0_e69c6033",
+      "range": {
+        "startLine": 640,
+        "startChar": 38,
+        "endLine": 640,
+        "endChar": 39
+      },
+      "revId": "2e638ecb8982e0103fb3f04cf8cf96503ac8d091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35c8c615_41afc1f4",
@@ -173,6 +317,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caeae0f9_d5b0623a",
+        "filename": "resultdb/internal/services/recorder/create_work_unit_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-21T03:27:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35c8c615_41afc1f4",
+      "revId": "2e638ecb8982e0103fb3f04cf8cf96503ac8d091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15aa9317_fa483002",
@@ -186,6 +348,30 @@
       "writtenOn": "2025-07-17T04:54:37Z",
       "side": 1,
       "message": "as an exported function, could do with a comment. go/go-style/decisions#doc-comments",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 73,
+        "endChar": 14
+      },
+      "revId": "2e638ecb8982e0103fb3f04cf8cf96503ac8d091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9289660e_a0207b6b",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-21T03:27:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15aa9317_fa483002",
       "range": {
         "startLine": 73,
         "startChar": 5,
