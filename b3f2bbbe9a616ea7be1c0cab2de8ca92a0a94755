@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4407d682_4d20c91f",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/rri_summary_header.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-07-21T10:32:12Z",
+      "side": 1,
+      "message": "Nit: I think you can remove the comment\n```suggestion\n      filter: aipString,\n```",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 59
+      },
+      "revId": "b3f2bbbe9a616ea7be1c0cab2de8ca92a0a94755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
