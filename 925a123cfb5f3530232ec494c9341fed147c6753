@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76fed3d4_f9912bb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-21T23:26:40Z",
+      "side": 1,
+      "message": "The read/write part I understand, why do you not care about JSON?",
+      "parentUuid": "3ff22f27_8f0df766",
+      "revId": "925a123cfb5f3530232ec494c9341fed147c6753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee8fc2cd_ae350bd5",
         "filename": "auth/reauth/custom_handler.go",
         "patchSetId": 1
