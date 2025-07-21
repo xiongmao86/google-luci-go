@@ -171,6 +171,7 @@ func (srv *BotAPIServer) Poll(ctx context.Context, body *PollRequest, _ *botsrv.
 		})
 	}
 
+	oldRbeEffectiveBotId := pr.session.BotConfig.RbeEffectiveBotId
 	// Update the session, in particular BotConfig embedded there.
 	sessionToken, err := botsession.Marshal(botsession.Update(pr.session, botsession.SessionParameters{
 		BotGroup:          pr.group,
@@ -192,6 +193,15 @@ func (srv *BotAPIServer) Poll(ctx context.Context, body *PollRequest, _ *botsrv.
 			Cmd:     PollBotRestart,
 			Session: sessionToken,
 			Message: "Restarting to pick up new bots.cfg config",
+		})
+	}
+
+	// If the bot's effective_bot_id changes, ask it to restart.
+	if pr.session.BotConfig.RbeEffectiveBotId != oldRbeEffectiveBotId {
+		return srv.pollResponse(ctx, pr, &PollResponse{
+			Cmd:     PollBotRestart,
+			Session: sessionToken,
+			Message: "Restarting to pick up effective_bot_id change",
 		})
 	}
 
