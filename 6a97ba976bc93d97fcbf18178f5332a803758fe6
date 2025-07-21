@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "866f036d_efe037e1",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-21T12:29:55Z",
+      "side": 1,
+      "message": "nits: do you mean results[i] corresponds to ids[i] ?",
+      "revId": "6a97ba976bc93d97fcbf18178f5332a803758fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0266eed5_c821151b",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-21T12:29:55Z",
+      "side": 1,
+      "message": "optional: write unit test?",
+      "revId": "6a97ba976bc93d97fcbf18178f5332a803758fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
