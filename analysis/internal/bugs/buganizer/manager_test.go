@@ -73,6 +73,7 @@ func TestBugManager(t *testing.T) {
 					policyB,
 					policyC,
 				},
+				BugClosureInvalidationAction: &configpb.BugManagement_FileNewBugs{},
 			},
 		}
 
@@ -424,9 +425,9 @@ func TestBugManager(t *testing.T) {
 			}
 			expectedResponse := []bugs.BugUpdateResponse{
 				{
-					IsDuplicate:               false,
-					ShouldArchive:             false,
 					PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
+					ID:                        response.ID,
+					BugTitle:                  "Tests are failing: ClusterID",
 				},
 			}
 			verifyUpdateDoesNothing := func(t testing.TB) error {
@@ -720,6 +721,7 @@ func TestBugManager(t *testing.T) {
 							{
 								ShouldArchive:             true,
 								PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
+								ID:                        "1",
 							},
 						}
 						tc.Add(time.Minute * 2)
@@ -796,6 +798,7 @@ func TestBugManager(t *testing.T) {
 					{
 						IsDuplicate:               true,
 						PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
+						ID:                        "1",
 					},
 				}
 
@@ -818,6 +821,7 @@ func TestBugManager(t *testing.T) {
 					{
 						ShouldArchive:             true,
 						PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
+						ID:                        "1",
 					},
 				}
 				originalTime := timestamppb.New(fakeStore.Issues[1].Issue.ModifiedTime.AsTime())
@@ -850,6 +854,7 @@ func TestBugManager(t *testing.T) {
 					{
 						ShouldArchive:             true,
 						PolicyActivationsNotified: map[bugs.PolicyID]struct{}{},
+						ID:                        "1",
 					},
 				}
 
@@ -866,6 +871,57 @@ func TestBugManager(t *testing.T) {
 				assert.Loosely(t, err, should.BeNil)
 				assert.Loosely(t, len(response), should.Equal(len(bugsToUpdate)))
 				assert.Loosely(t, fakeStore.Issues, should.BeNil)
+			})
+			t.Run("Falsify a bug closure after a user marks a bug as fixed", func(t *ftt.Test) {
+				assert.Loosely(t, len(fakeStore.Issues), should.Equal(1))
+				fakeStore.Issues[1].Issue.IssueState.Status = issuetracker.Issue_FIXED
+				now := time.Now()
+				twentyFiveHoursAgo := now.Add(-25 * time.Hour)
+				fakeStore.Issues[1].Issue.ResolvedTime = timestamppb.New(twentyFiveHoursAgo)
+				bugsToUpdate := []bugs.BugUpdateRequest{
+					{
+						Bug:                              bugs.BugID{System: bugs.BuganizerSystem, ID: response.ID},
+						BugManagementState:               state,
+						IsManagingBug:                    true,
+						RuleID:                           "rule-id",
+						IsManagingBugPriority:            true,
+						IsManagingBugPriorityLastUpdated: clock.Now(ctx),
+						InvalidationStatus: bugs.BugClosureInvalidationStatus{
+							OneDay: bugs.BugClosureInvalidationResult{
+								IsInvalidated: true,
+								ActivePolicyIDs: map[bugs.PolicyID]struct{}{
+									bugs.PolicyID(policyA.Id): struct{}{},
+								},
+							},
+							ThreeDay: bugs.BugClosureInvalidationResult{
+								IsInvalidated: true,
+							},
+							SevenDay: bugs.BugClosureInvalidationResult{
+								IsInvalidated: true,
+							},
+						},
+					},
+				}
+				expectedResponse = []bugs.BugUpdateResponse{
+					{
+						PolicyActivationsNotified: make(map[bugs.PolicyID]struct{}),
+						ID:                        "1",
+						BugClosureValidationResult: bugs.BugClosureInvalidationResult{
+							IsInvalidated: true,
+							ActivePolicyIDs: map[bugs.PolicyID]struct{}{
+								bugs.PolicyID(policyA.Id): struct{}{},
+							},
+						},
+						BugTitle: "Tests are failing: ClusterID",
+					},
+				}
+
+				t.Run("mark bug closure as invalid", func(t *ftt.Test) {
+					response, err := bm.Update(ctx, bugsToUpdate)
+
+					assert.Loosely(t, err, should.BeNil)
+					assert.Loosely(t, response, should.Match(expectedResponse))
+				})
 			})
 		})
 		t.Run("GetMergedInto", func(t *ftt.Test) {
