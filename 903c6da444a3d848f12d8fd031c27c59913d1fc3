@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d65a946_ec0e5fad",
+        "filename": "resultdb/internal/rootinvocations/id.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-21T12:56:33Z",
+      "side": 1,
+      "message": "nits: If the invocation ID does not correspond to a root invocation it panics.",
+      "revId": "903c6da444a3d848f12d8fd031c27c59913d1fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
