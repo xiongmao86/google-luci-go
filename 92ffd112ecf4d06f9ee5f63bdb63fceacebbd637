@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e0b1af6_2c71ac8b",
+        "filename": "milo/ui/src/fleet/components/device_table/filter_item.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-22T09:36:55Z",
+      "side": 1,
+      "message": "got it, makes sense. So what about making isFilterable only exactly for that purpose? Because if `isLoading` is true then we can return quickly",
+      "parentUuid": "ec18330a_20ad6106",
+      "range": {
+        "startLine": 44,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "92ffd112ecf4d06f9ee5f63bdb63fceacebbd637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "665230fa_aade7ebc",
         "filename": "milo/ui/src/fleet/components/device_table/filter_item.tsx",
         "patchSetId": 3
@@ -132,6 +156,30 @@
       "writtenOn": "2025-07-21T20:51:55Z",
       "side": 1,
       "message": "assuming isFilterable wouldn\u0027t be necessary (as in the other comment) you could do\n```\nif (dimensionsData.baseDimensions[field]) {\n      return [dimensionsData.baseDimensions[field].values, false];\n    } else if (dimensionsData.labels[field]) {\n      return [dimensionsData.labels[field].values, true]\n    }\n```\n\nthat should remove quite a few lines of code",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 5
+      },
+      "revId": "92ffd112ecf4d06f9ee5f63bdb63fceacebbd637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a39caa7_400dff9e",
+        "filename": "milo/ui/src/fleet/components/device_table/filter_item.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-22T09:36:55Z",
+      "side": 1,
+      "message": "I meant\n```\nif (dimensionsData.baseDimensions[field]) {\n      return [dimensionsData.baseDimensions[field].values, `labels.${field}`];\n    } else if (dimensionsData.labels[field]) {\n      return [dimensionsData.labels[field].values, field]\n    }\n```\n\nsorry for confusion",
+      "parentUuid": "665230fa_aade7ebc",
       "range": {
         "startLine": 53,
         "startChar": 4,
