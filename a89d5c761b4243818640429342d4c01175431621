@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd8f72a_2fef846f",
+        "filename": "common/ssh/agent.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-22T23:51:21Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "ef436a40_de5e9444",
+      "revId": "a89d5c761b4243818640429342d4c01175431621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d04394e9_af03d51c",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c21904d0_073c8b97",
+        "filename": "common/ssh/testutil/testutil.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-22T23:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d04394e9_af03d51c",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "a89d5c761b4243818640429342d4c01175431621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3fc88f2_be7867b9",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-07-22T21:11:10Z",
       "side": 1,
       "message": "nit: conventional names are `Close`, `Shutdown`, `Stop`.  In this case, `Wait` also works. I don\u0027t think I see `Cleanup` very often.",
+      "range": {
+        "startLine": 60,
+        "startChar": 25,
+        "endLine": 60,
+        "endChar": 32
+      },
+      "revId": "a89d5c761b4243818640429342d4c01175431621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "096115aa_6c3fb4a3",
+        "filename": "common/ssh/testutil/testutil.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-22T23:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3fc88f2_be7867b9",
       "range": {
         "startLine": 60,
         "startChar": 25,

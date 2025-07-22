@@ -16,6 +16,24 @@
       "message": "I think there\u0027s still value having a constructor; it makes it easier to change things/add new fields later, since the compiler will catch all of the callsites that need updating.  Bikesheddable judgement call",
       "revId": "f7c6b611ba6ebefb4aa6a7a01a194b30c2166aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea0f8a0_1dae43bd",
+        "filename": "common/ssh/agent.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-22T23:51:21Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "dfa5947c_7d989941",
+      "revId": "f7c6b611ba6ebefb4aa6a7a01a194b30c2166aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
