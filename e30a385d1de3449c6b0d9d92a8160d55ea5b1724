@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cc3fa9d_d106b1c2",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-22T03:11:19Z",
+      "side": 1,
+      "message": "naming: maybe: seenIDs ?",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 6
+      },
+      "revId": "e30a385d1de3449c6b0d9d92a8160d55ea5b1724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "044740d1_b68a117e",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-22T03:11:19Z",
+      "side": 1,
+      "message": "nit: all requests must be for creations in the same root invocation",
+      "range": {
+        "startLine": 95,
+        "startChar": 61,
+        "endLine": 95,
+        "endChar": 67
+      },
+      "revId": "e30a385d1de3449c6b0d9d92a8160d55ea5b1724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf2c3574_4e2ec70c",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-22T03:11:19Z",
+      "side": 1,
+      "message": "maybe move up to line 94 to keep this together with the duplicate check",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 18
+      },
+      "revId": "e30a385d1de3449c6b0d9d92a8160d55ea5b1724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8359f1a5_ab854c37",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-22T03:11:19Z",
+      "side": 1,
+      "message": "maybe insert: \", please order requests to match expected creation order\"",
+      "range": {
+        "startLine": 120,
+        "startChar": 103,
+        "endLine": 120,
+        "endChar": 104
+      },
+      "revId": "e30a385d1de3449c6b0d9d92a8160d55ea5b1724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cabf00da_af8e8aba",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-22T03:11:19Z",
+      "side": 1,
+      "message": "insert: \u0027parent: \u0027",
+      "range": {
+        "startLine": 120,
+        "startChar": 34,
+        "endLine": 120,
+        "endChar": 35
+      },
+      "revId": "e30a385d1de3449c6b0d9d92a8160d55ea5b1724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56289062_c11fa8fe",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-22T03:11:19Z",
+      "side": 1,
+      "message": "I would expect a repeated struct, maybe nullable to show existance:\n\n[]*RequestIDAndCreatedBy",
+      "range": {
+        "startLine": 238,
+        "startChar": 65,
+        "endLine": 238,
+        "endChar": 120
+      },
+      "revId": "e30a385d1de3449c6b0d9d92a8160d55ea5b1724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96fc902c_4c319b7c",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-22T03:11:19Z",
+      "side": 1,
+      "message": "insert:\n```\ntype resultEntry struct{\n\trequestID string\n\tcreatedBy string\n}\n```\n\nso that this does not need to be defined again below? or if the suggestion above is accepted, maybe use that type.",
+      "range": {
+        "startLine": 255,
+        "startChar": 26,
+        "endLine": 258,
+        "endChar": 2
+      },
+      "revId": "e30a385d1de3449c6b0d9d92a8160d55ea5b1724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
