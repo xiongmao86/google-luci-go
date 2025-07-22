@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec18330a_20ad6106",
+        "filename": "milo/ui/src/fleet/components/device_table/filter_item.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-22T09:03:13Z",
+      "side": 1,
+      "message": "`isFilterable` it seems like it\u0027s false only if `isLoading` or if column doesn\u0027t exist. The `Current task` column in devices table isn\u0027t a real column and we can\u0027t filter by it. The `isFilterbale` logic accounts for that. Does that make sense?",
+      "parentUuid": "42439424_ffbf4f04",
+      "range": {
+        "startLine": 44,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "92ffd112ecf4d06f9ee5f63bdb63fceacebbd637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "665230fa_aade7ebc",
         "filename": "milo/ui/src/fleet/components/device_table/filter_item.tsx",
         "patchSetId": 3
