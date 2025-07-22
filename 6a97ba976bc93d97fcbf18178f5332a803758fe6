@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8136e736_77c4235c",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-22T01:22:31Z",
+      "side": 1,
+      "message": "Yes! Done",
+      "parentUuid": "866f036d_efe037e1",
+      "revId": "6a97ba976bc93d97fcbf18178f5332a803758fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0266eed5_c821151b",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-21T12:29:55Z",
       "side": 1,
       "message": "optional: write unit test?",
+      "revId": "6a97ba976bc93d97fcbf18178f5332a803758fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "613c0a8a_18edd4d5",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-22T01:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0266eed5_c821151b",
       "revId": "6a97ba976bc93d97fcbf18178f5332a803758fe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
