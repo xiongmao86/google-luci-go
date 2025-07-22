@@ -22,6 +22,30 @@
       },
       "revId": "086551eacc63b04bb679ef3990670f3357b69ed8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bc72eb7_6d372365",
+        "filename": "luci_notify/notify/builder_health_notifier.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-07-22T14:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc281887_fa9efcaf",
+      "range": {
+        "startLine": 265,
+        "startChar": 22,
+        "endLine": 265,
+        "endChar": 25
+      },
+      "revId": "086551eacc63b04bb679ef3990670f3357b69ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
