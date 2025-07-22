@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4097ca1_045afb0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2025-07-22T21:33:28Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "76f60f7ce5223203fb16c91921ab2d992b76b656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec384863_99fd0c39",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2025-07-22T21:33:28Z",
+      "side": 1,
+      "message": "nice find \u0026 good comment. Sorry for leaving you this gnarly bit -- this is IMO the darkest corner of my CV design.",
+      "revId": "76f60f7ce5223203fb16c91921ab2d992b76b656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
