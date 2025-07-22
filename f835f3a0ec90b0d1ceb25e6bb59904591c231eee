@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7616a735_67764f46",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-22T03:28:19Z",
+      "side": 1,
+      "message": "naming: createWorkUnitsIdempotent or idempotentlyCreateWorkUnits makes more sense to me (it is the create method is idempotent, not the work units)",
+      "range": {
+        "startLine": 89,
+        "startChar": 5,
+        "endLine": 89,
+        "endChar": 30
+      },
+      "revId": "f835f3a0ec90b0d1ceb25e6bb59904591c231eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2a902fd_4b8fff66",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-22T03:28:19Z",
+      "side": 1,
+      "message": "nit: parent %q is not active",
+      "range": {
+        "startLine": 218,
+        "startChar": 54,
+        "endLine": 218,
+        "endChar": 79
+      },
+      "revId": "f835f3a0ec90b0d1ceb25e6bb59904591c231eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "922e97df_77ee07dc",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-22T03:28:19Z",
+      "side": 1,
+      "message": "maybe name this bool to make clear its meaning, e.g.\n(shouldDedup bool, err error)",
+      "range": {
+        "startLine": 229,
+        "startChar": 103,
+        "endLine": 229,
+        "endChar": 107
+      },
+      "revId": "f835f3a0ec90b0d1ceb25e6bb59904591c231eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d86024f4_7c0a0d74",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-22T03:28:19Z",
+      "side": 1,
+      "message": "\"%q already exists with different requestID or creator\" and include the work unit ID in the error?",
+      "range": {
+        "startLine": 242,
+        "startChar": 55,
+        "endLine": 242,
+        "endChar": 56
+      },
+      "revId": "f835f3a0ec90b0d1ceb25e6bb59904591c231eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd8ea4ff_24803f27",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-22T03:28:19Z",
+      "side": 1,
+      "message": "nit: \"some work units already exist\"\n\nif it\u0027s not too hard, it might be nice to mention at least one example in the error message too",
+      "range": {
+        "startLine": 253,
+        "startChar": 59,
+        "endLine": 253,
+        "endChar": 74
+      },
+      "revId": "f835f3a0ec90b0d1ceb25e6bb59904591c231eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b75d16f_110ec09b",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-22T03:28:19Z",
+      "side": 1,
+      "message": "Maybe:\n```\nrequests[%d]: parent %q requires a different update token to requests[0].parent %q, but this RPC only accepts one update token\n```",
+      "range": {
+        "startLine": 333,
+        "startChar": 3,
+        "endLine": 333,
+        "endChar": 94
+      },
+      "revId": "f835f3a0ec90b0d1ceb25e6bb59904591c231eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "966cc182_961bf80d",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-22T03:28:19Z",
+      "side": 1,
+      "message": "insert: \u0027does\u0027",
+      "range": {
+        "startLine": 398,
+        "startChar": 16,
+        "endLine": 398,
+        "endChar": 17
+      },
+      "revId": "f835f3a0ec90b0d1ceb25e6bb59904591c231eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
