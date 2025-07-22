@@ -691,6 +691,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad8f2308_074a7e31",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-22T08:00:02Z",
+      "side": 1,
+      "message": "I will leave this for a future CL as this CL does not change this field.",
+      "parentUuid": "8c4e2427_75fc7cb4",
+      "range": {
+        "startLine": 160,
+        "startChar": 11,
+        "endLine": 160,
+        "endChar": 21
+      },
+      "revId": "441a0212c74b9a5efbdf58c7487cdc274d10f4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ad21fdc_eb7cceb0",

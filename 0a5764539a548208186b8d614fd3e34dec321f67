@@ -120,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b74df519_dc5bc608",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-22T08:00:02Z",
+      "side": 1,
+      "message": "Any thoughts on this?",
+      "parentUuid": "0c5d0112_a1b302c4",
+      "revId": "0a5764539a548208186b8d614fd3e34dec321f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d742e0c_f3625905",
         "filename": "resultdb/proto/v1/test_result.proto",
         "patchSetId": 3
@@ -173,6 +191,30 @@
       "side": 1,
       "message": "SKIP results shouldn\u0027t have a failure reason right?  In which case this is always the correct place to put this information?  Maybe we should add an explicit trace field here instead?",
       "parentUuid": "4d742e0c_f3625905",
+      "range": {
+        "startLine": 450,
+        "startChar": 4,
+        "endLine": 451,
+        "endChar": 49
+      },
+      "revId": "0a5764539a548208186b8d614fd3e34dec321f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb14fec0_14331e1b",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-22T08:00:02Z",
+      "side": 1,
+      "message": "Closing this out as this CL no longer modified the skipped_reason (it was changed in an earlier CL and merged into this one).",
+      "parentUuid": "614411ff_d12cc9c3",
       "range": {
         "startLine": 450,
         "startChar": 4,
