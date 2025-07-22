@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53b7d416_e03132f1",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-22T06:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7616a735_67764f46",
+      "range": {
+        "startLine": 89,
+        "startChar": 5,
+        "endLine": 89,
+        "endChar": 30
+      },
+      "revId": "f835f3a0ec90b0d1ceb25e6bb59904591c231eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2a902fd_4b8fff66",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-22T03:28:19Z",
       "side": 1,
       "message": "nit: parent %q is not active",
+      "range": {
+        "startLine": 218,
+        "startChar": 54,
+        "endLine": 218,
+        "endChar": 79
+      },
+      "revId": "f835f3a0ec90b0d1ceb25e6bb59904591c231eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9433a4bd_8a30085a",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-22T06:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2a902fd_4b8fff66",
       "range": {
         "startLine": 218,
         "startChar": 54,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebd054d6_eb0deeee",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-22T06:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "922e97df_77ee07dc",
+      "range": {
+        "startLine": 229,
+        "startChar": 103,
+        "endLine": 229,
+        "endChar": 107
+      },
+      "revId": "f835f3a0ec90b0d1ceb25e6bb59904591c231eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d86024f4_7c0a0d74",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-07-22T03:28:19Z",
       "side": 1,
       "message": "\"%q already exists with different requestID or creator\" and include the work unit ID in the error?",
+      "range": {
+        "startLine": 242,
+        "startChar": 55,
+        "endLine": 242,
+        "endChar": 56
+      },
+      "revId": "f835f3a0ec90b0d1ceb25e6bb59904591c231eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "903129e9_b1ba3288",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-22T06:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d86024f4_7c0a0d74",
       "range": {
         "startLine": 242,
         "startChar": 55,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae4a239_18cc7d84",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-22T06:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd8ea4ff_24803f27",
+      "range": {
+        "startLine": 253,
+        "startChar": 59,
+        "endLine": 253,
+        "endChar": 74
+      },
+      "revId": "f835f3a0ec90b0d1ceb25e6bb59904591c231eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b75d16f_110ec09b",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec6e8df2_b757bc23",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-22T06:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b75d16f_110ec09b",
+      "range": {
+        "startLine": 333,
+        "startChar": 3,
+        "endLine": 333,
+        "endChar": 94
+      },
+      "revId": "f835f3a0ec90b0d1ceb25e6bb59904591c231eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "966cc182_961bf80d",
@@ -152,6 +296,30 @@
       "writtenOn": "2025-07-22T03:28:19Z",
       "side": 1,
       "message": "insert: \u0027does\u0027",
+      "range": {
+        "startLine": 398,
+        "startChar": 16,
+        "endLine": 398,
+        "endChar": 17
+      },
+      "revId": "f835f3a0ec90b0d1ceb25e6bb59904591c231eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41dbd631_5a75236e",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-22T06:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "966cc182_961bf80d",
       "range": {
         "startLine": 398,
         "startChar": 16,
