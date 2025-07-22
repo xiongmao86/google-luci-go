@@ -135,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd1286d_71972872",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-22T14:25:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ffec8110_c7983589",
+      "revId": "9d049554b0a0178601bf7b6a8960e5abe2843df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99c1949e_d6feaca5",

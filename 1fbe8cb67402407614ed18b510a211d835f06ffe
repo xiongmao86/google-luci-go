@@ -435,6 +435,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3396e95_9ba6d6e6",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-22T14:25:37Z",
+      "side": 1,
+      "message": "Discussion:\n\nAnother way we can approach this is having separate code paths for bugs closed by users and bugs closed by LUCI. Bugs closed by LUCI can use the current code path and bugs closed by users can utilize this new one.\n\nWe can still move common logic to the NeedsPriorityOrVerifiedUpdate function in future CLs.",
+      "parentUuid": "f64c0535_e77a089a",
+      "range": {
+        "startLine": 390,
+        "startChar": 4,
+        "endLine": 390,
+        "endChar": 65
+      },
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96e55108_6c584544",
@@ -483,6 +507,30 @@
       "writtenOn": "2025-07-16T08:01:53Z",
       "side": 1,
       "message": "naming: we might have to name this something else. maybe: ruleWithAnalysis or ruleWithCluster",
+      "range": {
+        "startLine": 310,
+        "startChar": 5,
+        "endLine": 310,
+        "endChar": 20
+      },
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f44836d_52973f22",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-22T14:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce25ca83_e3e9371a",
       "range": {
         "startLine": 310,
         "startChar": 5,
@@ -645,6 +693,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "362f17e5_1124b432",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-22T14:25:37Z",
+      "side": 1,
+      "message": "The ruleToClusterMap cannot be added to the BugUpdateRequest struct because doing so causes an import cycle. Could we use an option struct here instead?",
+      "parentUuid": "aa7bab70_6fc30a2a",
+      "range": {
+        "startLine": 438,
+        "startChar": 115,
+        "endLine": 438,
+        "endChar": 202
+      },
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7eb927a_d5303dee",
@@ -728,6 +800,48 @@
       "writtenOn": "2025-07-16T08:01:53Z",
       "side": 1,
       "message": "It is desirable to constrain the number of bugs filed per run -\u003e see fileNewBugs and how it uses the value b.MaxBugsFiledPerRun. This is to rate limit bug creations if something goes wrong. Can we handle this here too?\n\nE.g. by moving the counter of bugs filed into BugUpdater, having createBug increment it, and have createBug return a known error if we have exhausted the quota, which the caller can then handle. We might want to zero the counter whenever the top-level BugUpdater.Run method is called if some tests rely on calling update twice.",
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77eceba3_86e2a55e",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-22T14:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ef0670e_b92ee752",
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62bd3c34_d9bd8a8a",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-22T14:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c02da65_37c84ef1",
+      "range": {
+        "startLine": 490,
+        "startChar": 3,
+        "endLine": 490,
+        "endChar": 139
+      },
       "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -886,6 +1000,30 @@
       "writtenOn": "2025-07-16T08:01:53Z",
       "side": 1,
       "message": "IIUC This chunk of code is essentially just generating a rule and description for the new bug, and doing some internal checks that the rule as generated matches the failures.\n\nRather than try and reverse engineer the old rule back to a suggested cluster and then generate a new rule and description from that, what about:\n- Generating a standard bug description for re-opened bugs, maybe:\n```\nThis bug re-raises b/.... for all test failures matching:\n`\u003crule\u003e`\n```\n- Letting the new rule be the same as the old one, rather than generating a new one from the reverse-engineered rule.\n\nDiscussion: Although it feels more elegant implementation-wise, I am not 100% sure what I am proposing is the correct approach for the user. A key question is whether we prefer to keep or undo any changes to the rule that were made in the previous bug. This may depend on whether we think the issue is actually new or the last issue wasn\u0027t fixed properly.\n\nStructure-wise, you could consider breaking up the method like this:\n```\ntype createBugRequest struct {\n   // The failure association rule of the new bug\n   Rule string\n   // Description of the cluster for which this bug is, to inject into the bug description.\n   ClusterDescription string\n   Metrics ...\n   BugComponent ...\n}\n\ncreateRequestForSuggestedCluster(cs *analysis.Cluster) createBugRequest {\n\n}\n\ncreateRequestForExistingBugClosureInvalidation(cs *analysis.Cluster, ruleDefinition string) createBugRequest {\n}\n\ncreateBug(ctx context.Context, request createBugRequest) {\n}\n```\nto avoid having a great big if statement at the top of this function and parameters that are only used sometimes (ruleDefinition).",
+      "range": {
+        "startLine": 1069,
+        "startChar": 1,
+        "endLine": 1109,
+        "endChar": 2
+      },
+      "revId": "1fbe8cb67402407614ed18b510a211d835f06ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "828f1025_218ab573",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-07-22T14:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "562fde98_ee6f8614",
       "range": {
         "startLine": 1069,
         "startChar": 1,
