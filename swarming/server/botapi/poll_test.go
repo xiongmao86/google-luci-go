@@ -599,6 +599,10 @@ func TestPoll(t *testing.T) {
 		testRBEInstance = "test-rbe-instance"
 		testBotIdent    = "user:bot@example.com"
 		testBotIP       = "192.0.2.1"
+
+		testEffectiveBotID = "test-bot-effective"
+		testEffectivePool  = "test-pool-effective"
+		testEffectiveDim   = "bot-effective-id"
 	)
 
 	var testTime = time.Date(2044, time.February, 3, 4, 5, 0, 0, time.UTC)
@@ -616,7 +620,7 @@ func TestPoll(t *testing.T) {
 			Active: []byte("secret"),
 		})
 
-		mockedConf := func(rbeInstance string, extraDims ...string) *cfg.Provider {
+		mockedConf := func(rbeInstance string, EffectiveBotIDDimension string, extraDims ...string) *cfg.Provider {
 			conf := cfgtest.NewMockedConfigs()
 			conf.MockBotPackage("stable", map[string]string{"version": "stable"})
 			groupCfg := conf.MockBot(testBotID, testBotPool, extraDims...)
@@ -631,10 +635,22 @@ func TestPoll(t *testing.T) {
 					},
 				},
 			}
+			conf.MockBot(testEffectiveBotID, testEffectivePool)
+			conf.MockPool(testEffectivePool, "proj:realm").RbeMigration = &configpb.Pool_RBEMigration{
+				RbeInstance:    rbeInstance,
+				RbeModePercent: 100,
+				BotModeAllocation: []*configpb.Pool_RBEMigration_BotModeAllocation{
+					{
+						Mode:    configpb.Pool_RBEMigration_BotModeAllocation_RBE,
+						Percent: 100,
+					},
+				},
+				EffectiveBotIdDimension: EffectiveBotIDDimension,
+			}
 			return cfgtest.MockConfigs(ctx, conf)
 		}
 
-		conf := mockedConf(testRBEInstance)
+		conf := mockedConf(testRBEInstance, "")
 		stableVersion := conf.Cached(ctx).VersionInfo.StableBot.Digest
 
 		var lastUpdate *botinfo.Update
@@ -653,23 +669,24 @@ func TestPoll(t *testing.T) {
 			},
 		}
 
-		fakeSession := func(rbeBotSessionId string) *internalspb.Session {
+		fakeSession := func(rbeBotSessionId string, botID, effectiveBotID string) *internalspb.Session {
 			cfg, err := srv.cfg.Latest(ctx)
 			if err != nil {
 				panic(err)
 			}
-			rbeConf, err := cfg.RBEConfig(testBotID)
+			rbeConf, err := cfg.RBEConfig(botID)
 			if err != nil {
 				panic(err)
 			}
 			pb := botsession.Create(botsession.SessionParameters{
-				SessionID:    testSessionID,
-				BotID:        testBotID,
-				BotGroup:     cfg.BotGroup(testBotID),
-				RBEConfig:    rbeConf,
-				ServerConfig: cfg,
-				DebugInfo:    botsession.DebugInfo(ctx, srv.version),
-				Now:          clock.Now(ctx),
+				SessionID:         testSessionID,
+				BotID:             botID,
+				BotGroup:          cfg.BotGroup(botID),
+				RBEConfig:         rbeConf,
+				ServerConfig:      cfg,
+				DebugInfo:         botsession.DebugInfo(ctx, srv.version),
+				Now:               clock.Now(ctx),
+				RBEEffectiveBotID: effectiveBotID,
 			})
 			pb.RbeBotSessionId = rbeBotSessionId
 			pb.LastSeenConfig = timestamppb.New(clock.Now(ctx).Add(-10 * time.Minute))
@@ -699,7 +716,7 @@ func TestPoll(t *testing.T) {
 		}
 
 		t.Run("OK: nothing changing", func(t *ftt.Test) {
-			session := fakeSession("some-rbe-session-id")
+			session := fakeSession("some-rbe-session-id", testBotID, "")
 
 			resp := call(&PollRequest{
 				Session: encodeSession(session),
@@ -765,10 +782,10 @@ func TestPoll(t *testing.T) {
 		})
 
 		t.Run("OK: non-handshake config changes", func(t *ftt.Test) {
-			session := fakeSession("some-rbe-session-id")
+			session := fakeSession("some-rbe-session-id", testBotID, "")
 
 			tc.Add(time.Minute)
-			srv.cfg = mockedConf("another-instance")
+			srv.cfg = mockedConf("another-instance", "")
 
 			resp := call(&PollRequest{
 				Session: encodeSession(session),
@@ -814,10 +831,10 @@ func TestPoll(t *testing.T) {
 		})
 
 		t.Run("OK: handshake config changes", func(t *ftt.Test) {
-			session := fakeSession("some-rbe-session-id")
+			session := fakeSession("some-rbe-session-id", testBotID, "")
 
 			tc.Add(time.Minute)
-			srv.cfg = mockedConf("another-instance", "extra:1")
+			srv.cfg = mockedConf("another-instance", "", "extra:1")
 
 			resp := call(&PollRequest{
 				Session: encodeSession(session),
@@ -862,7 +879,7 @@ func TestPoll(t *testing.T) {
 
 		t.Run("Self-update, healthy session", func(t *ftt.Test) {
 			resp := call(&PollRequest{
-				Session: encodeSession(fakeSession("some-rbe-session-id")),
+				Session: encodeSession(fakeSession("some-rbe-session-id", testBotID, "")),
 				Dimensions: map[string][]string{
 					"id":   {testBotID},
 					"pool": {testBotPool},
@@ -910,7 +927,7 @@ func TestPoll(t *testing.T) {
 		})
 
 		t.Run("Expired session", func(t *ftt.Test) {
-			session := fakeSession("some-rbe-session-id")
+			session := fakeSession("some-rbe-session-id", testBotID, "")
 			tc.Add(botsession.Expiry + time.Minute)
 
 			resp := call(&PollRequest{
@@ -946,7 +963,7 @@ func TestPoll(t *testing.T) {
 
 		t.Run("Bot self-quarantine", func(t *ftt.Test) {
 			resp := call(&PollRequest{
-				Session: encodeSession(fakeSession("some-rbe-session-id")),
+				Session: encodeSession(fakeSession("some-rbe-session-id", testBotID, "")),
 				Dimensions: map[string][]string{
 					"id":          {testBotID},
 					"pool":        {testBotPool},
@@ -965,7 +982,7 @@ func TestPoll(t *testing.T) {
 
 		t.Run("Bot maintenance", func(t *ftt.Test) {
 			resp := call(&PollRequest{
-				Session: encodeSession(fakeSession("some-rbe-session-id")),
+				Session: encodeSession(fakeSession("some-rbe-session-id", testBotID, "")),
 				Dimensions: map[string][]string{
 					"id":   {testBotID},
 					"pool": {testBotPool},
@@ -982,6 +999,105 @@ func TestPoll(t *testing.T) {
 			}))
 			assert.That(t, lastUpdate.EventType, should.Equal(model.BotEventSleep))
 			assert.That(t, lastUpdate.HealthInfo.Maintenance, should.Equal("busy"))
+		})
+
+		t.Run("Effective bot ID changes", func(t *ftt.Test) {
+			t.Run("with effective bot ID dimension", func(t *ftt.Test) {
+				srv.cfg = mockedConf(testRBEInstance, testEffectiveDim)
+				testCases := []struct {
+					name                string
+					currentRBESessionID string
+					oldEffectiveBotID   string
+					newEffectiveBotID   string
+					cmd                 PollCommand
+					eventType           model.BotEventType
+				}{
+					{
+						name:              "added without active RBE session",
+						oldEffectiveBotID: "",
+						newEffectiveBotID: "new-effective-id",
+						cmd:               PollRBE,
+						eventType:         model.BotEventPolling,
+					},
+					{
+						name:                "added",
+						currentRBESessionID: "some-rbe-session-id",
+						oldEffectiveBotID:   "",
+						newEffectiveBotID:   "new-effective-id",
+						cmd:                 PollBotRestart,
+						eventType:           model.BotEventRestart,
+					},
+					{
+						name:                "changed",
+						currentRBESessionID: "some-rbe-session-id",
+						oldEffectiveBotID:   "old-effective-id",
+						newEffectiveBotID:   "new-effective-id",
+						cmd:                 PollBotRestart,
+						eventType:           model.BotEventRestart,
+					},
+					{
+						name:                "missing",
+						currentRBESessionID: "some-rbe-session-id",
+						oldEffectiveBotID:   "old-effective-id",
+						newEffectiveBotID:   "",
+						cmd:                 PollBotRestart,
+						eventType:           model.BotEventRestart,
+					},
+				}
+
+				for _, tc := range testCases {
+					t.Run(tc.name, func(t *ftt.Test) {
+						dims := map[string][]string{
+							"id":   {testEffectiveBotID},
+							"pool": {testEffectivePool},
+						}
+						if tc.newEffectiveBotID != "" {
+							dims[testEffectiveDim] = []string{tc.newEffectiveBotID}
+						}
+
+						resp := call(&PollRequest{
+							Session:    encodeSession(fakeSession(tc.currentRBESessionID, testEffectiveBotID, tc.oldEffectiveBotID)),
+							Dimensions: dims,
+							Version:    stableVersion,
+						})
+
+						if tc.cmd == PollRBE {
+							assert.That(t, resp, should.Match(&PollResponse{
+								Cmd:     tc.cmd,
+								Session: resp.Session,
+								RBE: &BotRBEParams{
+									Instance: testRBEInstance,
+								},
+							}))
+						} else {
+							assert.That(t, resp, should.Match(&PollResponse{
+								Cmd:     tc.cmd,
+								Session: resp.Session,
+								Message: "Restarting to pick up effective_bot_id change",
+							}))
+						}
+						assert.That(t, lastUpdate.EventType, should.Equal(tc.eventType))
+					})
+				}
+			})
+
+			t.Run("remove effective bot ID dimension", func(t *ftt.Test) {
+				srv.cfg = mockedConf(testRBEInstance, "")
+				resp := call(&PollRequest{
+					Session: encodeSession(fakeSession("some-rbe-session-id", testEffectiveBotID, "new-effective-id")),
+					Dimensions: map[string][]string{
+						"id":   {testEffectiveBotID},
+						"pool": {testEffectivePool},
+					},
+					Version: stableVersion,
+				})
+				assert.That(t, resp, should.Match(&PollResponse{
+					Cmd:     PollBotRestart,
+					Session: resp.Session,
+					Message: "Restarting to pick up effective_bot_id change",
+				}))
+				assert.That(t, lastUpdate.EventType, should.Equal(model.BotEventRestart))
+			})
 		})
 	})
 }
