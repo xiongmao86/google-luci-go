@@ -22,6 +22,30 @@
       },
       "revId": "998b0aea3c8262c8c5e46d9ec16a67fa05263c20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "184d0c19_82da93d1",
+        "filename": "cipd/client/cipd/reader/reader_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-22T18:11:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82ea9c67_2afa5f17",
+      "range": {
+        "startLine": 76,
+        "startChar": 17,
+        "endLine": 76,
+        "endChar": 22
+      },
+      "revId": "998b0aea3c8262c8c5e46d9ec16a67fa05263c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
