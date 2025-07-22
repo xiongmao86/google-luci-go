@@ -107,6 +107,36 @@ func TestPluginDecode(t *testing.T) {
 	assert.That(t, got, should.Match(want))
 }
 
+func TestPluginEncodeStream(t *testing.T) {
+	t.Parallel()
+	body := struct {
+		You string `json:"you"`
+	}{
+		You: "me",
+	}
+	var buf bytes.Buffer
+	err := PluginEncodeStream(&buf, body)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []byte("\x0c\x00\x00\x00" + `{"you":"me"}`)
+	assert.That(t, buf.Bytes(), should.Match(want))
+}
+
+func TestPluginDecodeStream(t *testing.T) {
+	t.Parallel()
+	d := []byte("\x1e\x00\x00\x00" + `{"type":"get","origin":"seia"}`)
+	var got map[string]string
+	if err := PluginDecodeStream(bytes.NewReader(d), &got); err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]string{
+		"type":   "get",
+		"origin": "seia",
+	}
+	assert.That(t, got, should.Match(want))
+}
+
 func TestPluginHandler(t *testing.T) {
 	t.Parallel()
 	resp, err := PluginEncode(&webauthn.GetAssertionResponse{
