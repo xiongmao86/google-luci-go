@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61afcf60_7c89ae2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-07-22T21:18:57Z",
+      "side": 1,
+      "message": "I realized there\u0027s an alternative way of doing that, that will cover both Py and Go and which is slightly less scary (but also less visible and may be harder to debug).\n\nThe bot already knows how to recreate a session if it dies (\u003d\u003d reports UNHEALTHY) status: https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/swarming/swarming_bot/bot_code/bot_main.py#1800\n\nThis is currently used to revive the session that times out.\n\nWe can change UpdateBotSession to recognize \"ID has changed\" RBE error (by examining RBE\u0027s error details) and treat this session as UNHEALTHY to make the bot recreate it.",
+      "revId": "dcc63a89049451308ff9cc79c41d62d5d45e5ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa248522_ee6fdd0a",
+        "filename": "swarming/server/botapi/poll.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-07-22T21:18:57Z",
+      "side": 1,
+      "message": "nit: log the change `%s -\u003e %s`",
+      "range": {
+        "startLine": 205,
+        "startChar": 13,
+        "endLine": 205,
+        "endChar": 58
+      },
+      "revId": "dcc63a89049451308ff9cc79c41d62d5d45e5ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
