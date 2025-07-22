@@ -16,6 +16,46 @@
       "message": "Sorry for the large number of reviewers, but this is a fundamental change and I expect many people to have opinions.\n\nPlease review as promptly as possible, this needs to be merged in the next week or so, and I expect there may be a fair bit of back and forth.",
       "revId": "f28e8f43b61db79cf90bec75e3de7c0b4ed2a9af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c280fcba_8653747b",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 3319799
+      },
+      "writtenOn": "2025-07-22T20:32:28Z",
+      "side": 1,
+      "message": "Nit: To keep the CL small, this could probably be a separate CL.",
+      "revId": "f28e8f43b61db79cf90bec75e3de7c0b4ed2a9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68cf5ec1_4d0c1ba6",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 3319799
+      },
+      "writtenOn": "2025-07-22T20:32:28Z",
+      "side": 1,
+      "message": "Nit: No newline at the end of the file.",
+      "range": {
+        "startLine": 633,
+        "startChar": 0,
+        "endLine": 633,
+        "endChar": 1
+      },
+      "revId": "f28e8f43b61db79cf90bec75e3de7c0b4ed2a9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -138,6 +138,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f95577c4_3eca3300",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 3319799
+      },
+      "writtenOn": "2025-07-22T20:32:28Z",
+      "side": 1,
+      "message": "In AnTS, we have the run / attempt / shard count in the parent, and then each child keeps track of its index. We don\u0027t try to have a global run_count. In theory, if a user specifies multiple runs, we only want to have that set at a single layer, but we don\u0027t know what that might be depending on the test infra.\n\nIn actuality, the run count could be executed at a layer which then gets retried, resulting in more runs than expected. For example, we give the run count of 100 to Tradefed, and on run 50 the device goes offline. ATP then reruns the TF invocation which then passes. We\u0027d have run 0-49 from the first one, and then 0-99 again on the second one.",
+      "parentUuid": "b74df519_dc5bc608",
+      "revId": "0a5764539a548208186b8d614fd3e34dec321f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d742e0c_f3625905",
         "filename": "resultdb/proto/v1/test_result.proto",
         "patchSetId": 3
