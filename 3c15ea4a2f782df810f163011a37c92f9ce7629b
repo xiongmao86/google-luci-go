@@ -16,6 +16,24 @@
       "message": "chatted offline, I think we can let the panic bubble up (and if\u0027s a big issue, maybe we should file a bug against upstream)",
       "revId": "3c15ea4a2f782df810f163011a37c92f9ce7629b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e6e1f3_97bd365f",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-22T01:20:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e70b76d0_b7bece04",
+      "revId": "3c15ea4a2f782df810f163011a37c92f9ce7629b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
