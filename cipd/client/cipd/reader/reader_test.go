@@ -73,14 +73,14 @@ func shouldBeSameJSONDict(expected string) comparison.Func[string] {
 	expectedNorm, err := normalizeJSON(expected)
 	if err != nil {
 		return func(_ string) *failure.Summary {
-			return should.ErrLike(nil)(err)
+			return should.BeNil(err)
 		}
 	}
 
 	return func(actual string) *failure.Summary {
 		actualNorm, err := normalizeJSON(actual)
 		if err != nil {
-			return should.ErrLike(nil)(err)
+			return should.BeNil(err)
 		}
 
 		return should.Equal(expectedNorm)(actualNorm)
