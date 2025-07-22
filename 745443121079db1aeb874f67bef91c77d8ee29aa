@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4371cd1_42d6136b",
+        "filename": "auth/client/cmd/luci-ssh-auth-plugin/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-22T21:23:29Z",
+      "side": 1,
+      "message": "Add an OWNERS like https://chromium.googlesource.com/infra/luci/luci-go/+/main/client/cmd/git-credential-luci/OWNERS",
+      "revId": "745443121079db1aeb874f67bef91c77d8ee29aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eec4946c_b66dfa3c",
@@ -14,6 +31,41 @@
       "writtenOn": "2025-07-22T09:53:50Z",
       "side": 1,
       "message": "thoughts on the dir name (luci-ssh-auth-plugin)?",
+      "revId": "745443121079db1aeb874f67bef91c77d8ee29aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b49d4e0_0b10a148",
+        "filename": "auth/client/cmd/luci-ssh-auth-plugin/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-22T21:23:29Z",
+      "side": 1,
+      "message": "sgtm, but maybe `luci-auth-ssh-plugin`?",
+      "parentUuid": "eec4946c_b66dfa3c",
+      "revId": "745443121079db1aeb874f67bef91c77d8ee29aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "431bfea3_7f940d45",
+        "filename": "auth/reauth/ssh_plugin.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-22T21:23:29Z",
+      "side": 1,
+      "message": "I think this should just go into `luci-ssh-auth-plugin`?  I don\u0027t think it\u0027s particularly shareable, esp the main fun",
       "revId": "745443121079db1aeb874f67bef91c77d8ee29aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
