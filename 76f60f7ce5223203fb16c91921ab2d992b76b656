@@ -33,6 +33,24 @@
       "message": "nice find \u0026 good comment. Sorry for leaving you this gnarly bit -- this is IMO the darkest corner of my CV design.",
       "revId": "76f60f7ce5223203fb16c91921ab2d992b76b656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d84d675_0e3cd54b",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-07-22T21:47:24Z",
+      "side": 1,
+      "message": "thank you for driving by! 😄",
+      "parentUuid": "ec384863_99fd0c39",
+      "revId": "76f60f7ce5223203fb16c91921ab2d992b76b656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
