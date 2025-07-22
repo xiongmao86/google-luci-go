@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42439424_ffbf4f04",
+        "filename": "milo/ui/src/fleet/components/device_table/filter_item.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-22T09:00:24Z",
+      "side": 1,
+      "message": "is there a logic for that somewhere in this file? I can\u0027t find it",
+      "parentUuid": "32179dc9_4042b882",
+      "range": {
+        "startLine": 44,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "92ffd112ecf4d06f9ee5f63bdb63fceacebbd637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "665230fa_aade7ebc",
         "filename": "milo/ui/src/fleet/components/device_table/filter_item.tsx",
         "patchSetId": 3
