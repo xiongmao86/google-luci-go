@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a3d2fa7_1a7cbc6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-07-22T22:08:08Z",
+      "side": 1,
+      "message": "I\u0027ll put this on hold and implement the alternative.\n\n\u003e I realized there\u0027s an alternative way of doing that, that will cover both Py and Go and which is slightly less scary (but also less visible and may be harder to debug).\n\u003e \nCovering both Py and Go is actually very tempting. To test the current solution on dev, I\u0027ll need to do the test twice (add effective_bot_id_dim in config and bot -\u003e change the dim value -\u003e remove the dim from bot -\u003e add dim back and remove it from the config -\u003e remove the dim from bot again).\n\nOne concern is that we don\u0027t have bot logs from many chromeos bots, so as you mentioned, it may be harder to debug.\n\n\u003e We can change UpdateBotSession to recognize \"ID has changed\" RBE error (by examining RBE\u0027s error details) and treat this session as UNHEALTHY to make the bot recreate it.\n\nI think we could compare the bot_id before sending request to RBE. So we don\u0027t really need to examine the error detail?",
+      "parentUuid": "61afcf60_7c89ae2d",
+      "revId": "dcc63a89049451308ff9cc79c41d62d5d45e5ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa248522_ee6fdd0a",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-07-22T21:18:57Z",
       "side": 1,
       "message": "nit: log the change `%s -\u003e %s`",
+      "range": {
+        "startLine": 205,
+        "startChar": 13,
+        "endLine": 205,
+        "endChar": 58
+      },
+      "revId": "dcc63a89049451308ff9cc79c41d62d5d45e5ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef729626_c79b3516",
+        "filename": "swarming/server/botapi/poll.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-07-22T22:08:08Z",
+      "side": 1,
+      "message": "[botinfo.Update](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/swarming/server/botinfo/update.go;l\u003d557;drc\u003dfb72fb678385cedf7123ae03ca0a940a3b9216ca) has a log for it.",
+      "parentUuid": "fa248522_ee6fdd0a",
       "range": {
         "startLine": 205,
         "startChar": 13,
