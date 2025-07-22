@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "031f23b5_56e1bb0b",
+        "filename": "swarming/server/botapi/poll.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-07-22T01:39:49Z",
+      "side": 1,
+      "message": "This will be an empty on the first /bot/poll after the handshake (since /handshake doesn\u0027t know dimensions yet to figure out the effective ID). This will result in an endless restart loop.",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 63
+      },
+      "revId": "189ceef5ca5a2ee05bedb4624f5083ec044562ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
