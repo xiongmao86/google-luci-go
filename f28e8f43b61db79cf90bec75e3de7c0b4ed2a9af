@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fda8b00_182ab397",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-22T08:02:08Z",
+      "side": 1,
+      "message": "Sorry for the large number of reviewers, but this is a fundamental change and I expect many people to have opinions.\n\nPlease review as promptly as possible, this needs to be merged in the next week or so, and I expect there may be a fair bit of back and forth.",
+      "revId": "f28e8f43b61db79cf90bec75e3de7c0b4ed2a9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
