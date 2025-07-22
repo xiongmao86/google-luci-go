@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eec4946c_b66dfa3c",
+        "filename": "auth/client/cmd/luci-ssh-auth-plugin/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-22T09:53:50Z",
+      "side": 1,
+      "message": "thoughts on the dir name (luci-ssh-auth-plugin)?",
+      "revId": "745443121079db1aeb874f67bef91c77d8ee29aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
