@@ -243,6 +243,49 @@ func mutateWorkUnit(ctx context.Context, id workunits.ID, f func(context.Context
 	return commitTimestamp, nil
 }
 
+// mutateWorkUnit provides a transactional wrapper for modifying a work unit.
+// It ensures that any modifications happen only if the work unit is ACTIVE and
+// the caller provides a valid update token.
+//
+// It executes the provided function `f` within a read-write transaction after
+// performing these checks. This function MUST be used for all work unit
+// mutations (e.g., adding test results, artifacts) to guarantee atomicity
+// and proper authorization.
+//
+// On success, it returns the Spanner commit timestamp.
+func mutateWorkUnit(ctx context.Context, id workunits.ID, f func(context.Context) error) (time.Time, error) {
+	// Per AIP-211, authorization should precede validation. We intentionally deviate
+	// from that pattern by performing update-token authorization inside `mutateWorkUnit`,
+	// after initial request validation. This make sure data modification is always
+	// performed with authorization check.
+	//
+	// Because the update-token is not yet validated, logic
+	// before the `mutateWorkUnit` call MUST NOT access or return any protected
+	// resource data. All preceding checks should operate only on the incoming
+	// request parameters.
+	token, err := extractUpdateToken(ctx)
+	if err != nil {
+		return time.Time{}, err
+	}
+	if err := validateWorkUnitToken(ctx, token, id); err != nil {
+		return time.Time{}, appstatus.Errorf(codes.PermissionDenied, "invalid update token")
+	}
+	commitTimestamp, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+		state, err := workunits.ReadState(ctx, id)
+		if err != nil {
+			return err
+		}
+		if state != pb.WorkUnit_ACTIVE {
+			return appstatus.Errorf(codes.FailedPrecondition, "work unit %q is not active", id.Name())
+		}
+		return f(ctx)
+	})
+	if err != nil {
+		return time.Time{}, err
+	}
+	return commitTimestamp, nil
+}
+
 func verifyCreateWorkUnitPermissions(ctx context.Context, req *pb.CreateWorkUnitRequest) error {
 	// Only perform validation that is necessary for performing authorisation checks,
 	// the full set of validation will occur if these checks pass.
