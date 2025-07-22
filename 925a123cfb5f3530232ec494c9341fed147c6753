@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adbacb7b_aa7c1bdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-22T00:31:18Z",
+      "side": 1,
+      "message": "SSH forwarding only need to get the bytes across (it doesn\u0027t care about what\u0027s inside JSON).\n\nI think it\u0027s cleaner to get the \"remote\" end to understand the JSON (no need to Marshal/Unmarshal unnecessarily)",
+      "parentUuid": "76fed3d4_f9912bb3",
+      "revId": "925a123cfb5f3530232ec494c9341fed147c6753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee8fc2cd_ae350bd5",
@@ -49,6 +67,30 @@
       "writtenOn": "2025-07-21T21:44:57Z",
       "side": 1,
       "message": "suggest naming these `pluginReadFrame` and `pluginWriteFrame`",
+      "range": {
+        "startLine": 185,
+        "startChar": 5,
+        "endLine": 185,
+        "endChar": 15
+      },
+      "revId": "925a123cfb5f3530232ec494c9341fed147c6753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb7f861c_ee460c89",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-22T00:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee8fc2cd_ae350bd5",
       "range": {
         "startLine": 185,
         "startChar": 5,
@@ -76,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8252dcf_3803fe00",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-22T00:31:18Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "7d59ae10_96c9c403",
+      "revId": "925a123cfb5f3530232ec494c9341fed147c6753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "087d36db_8ea3d6b8",
@@ -89,6 +149,42 @@
       "writtenOn": "2025-07-21T21:44:57Z",
       "side": 1,
       "message": "Is this check necessary here?  IMO the length check should be moved into the lower level read/write funcs.",
+      "revId": "925a123cfb5f3530232ec494c9341fed147c6753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e686c3_68bf7196",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-22T00:31:18Z",
+      "side": 1,
+      "message": "bytes.Buffer will panic if the buffer becomes too large.",
+      "parentUuid": "087d36db_8ea3d6b8",
+      "revId": "925a123cfb5f3530232ec494c9341fed147c6753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff00a573_c763ff19",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-22T00:31:18Z",
+      "side": 1,
+      "message": "Chatted offline, moved this into pluginWriteFrame and `defer recover` from bytes.Byffer.Write panic when the buffer becomes too large (e.g. \u003eMaxInt on 32 bit systems)\n\nAlternativelly we can simply panic :D",
+      "parentUuid": "087d36db_8ea3d6b8",
       "revId": "925a123cfb5f3530232ec494c9341fed147c6753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
