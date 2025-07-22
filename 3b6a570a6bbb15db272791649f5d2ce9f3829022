@@ -34,6 +34,24 @@
       "parentUuid": "48010c30_0a2d8fd4",
       "revId": "3b6a570a6bbb15db272791649f5d2ce9f3829022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c84171cd_7cba19be",
+        "filename": "client/isolate/isolate_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-22T00:44:35Z",
+      "side": 1,
+      "message": "Actually, this is worth a second look.\n\nThe behavior, right now, is to just return the original string if you can\u0027t make a substitution rather than returning the empty string.\n\nTo my mind, at least, that is really strange behavior. Should we change the API of this thing?",
+      "parentUuid": "c9850ee4_7dda1b9d",
+      "revId": "3b6a570a6bbb15db272791649f5d2ce9f3829022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
