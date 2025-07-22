@@ -143,6 +143,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abec2651_52073647",
+        "filename": "milo/ui/src/fleet/components/device_table/filter_item.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-22T11:14:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e0b1af6_2c71ac8b",
+      "range": {
+        "startLine": 44,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "92ffd112ecf4d06f9ee5f63bdb63fceacebbd637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ebd23b_12ae391d",
+        "filename": "milo/ui/src/fleet/components/device_table/filter_item.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-22T11:14:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6835b669_b9c8c67a",
+      "range": {
+        "startLine": 44,
+        "startChar": 55,
+        "endLine": 44,
+        "endChar": 62
+      },
+      "revId": "92ffd112ecf4d06f9ee5f63bdb63fceacebbd637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "665230fa_aade7ebc",
@@ -190,6 +238,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3707391_c471bcb6",
+        "filename": "milo/ui/src/fleet/components/device_table/filter_item.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-22T11:14:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8a39caa7_400dff9e",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 5
+      },
+      "revId": "92ffd112ecf4d06f9ee5f63bdb63fceacebbd637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69b79944_6c1ca6f4",
@@ -213,6 +285,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c80ad0_3a92a43f",
+        "filename": "milo/ui/src/fleet/components/device_table/filter_item.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-22T11:14:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69b79944_6c1ca6f4",
+      "range": {
+        "startLine": 146,
+        "startChar": 12,
+        "endLine": 148,
+        "endChar": 21
+      },
+      "revId": "92ffd112ecf4d06f9ee5f63bdb63fceacebbd637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74c070f1_6ccab02f",
@@ -226,6 +322,30 @@
       "writtenOn": "2025-07-21T20:51:55Z",
       "side": 1,
       "message": "one thing I noticed while testing it is you can\u0027t scroll in the menu as it closes down",
+      "range": {
+        "startLine": 151,
+        "startChar": 19,
+        "endLine": 151,
+        "endChar": 30
+      },
+      "revId": "92ffd112ecf4d06f9ee5f63bdb63fceacebbd637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1735521_c894cb03",
+        "filename": "milo/ui/src/fleet/components/device_table/filter_item.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-22T11:14:06Z",
+      "side": 1,
+      "message": "This will be handled in a separate accessibility CL as it\u0027s more complicated than expected.",
+      "parentUuid": "74c070f1_6ccab02f",
       "range": {
         "startLine": 151,
         "startChar": 19,
