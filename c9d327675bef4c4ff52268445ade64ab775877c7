@@ -144,6 +144,30 @@
       },
       "revId": "c9d327675bef4c4ff52268445ade64ab775877c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88fd14fd_cf38a614",
+        "filename": "milo/ui/src/fleet/components/device_table/use_column_management.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-23T18:11:16Z",
+      "side": 1,
+      "message": "\u003e Also, we need to think about how this works in the column selector dropdown as well.\n\nThat\u0027s a valid point. Right now, temporary columns will be marked as \u0027active\u0027 within the columns management dropdown. Clicking on it doesn\u0027t have any effect (i.e doesn\u0027t remove it from the currently visible columns). This can be a bit confusing should the user actually want to make the column permanently visible. For now, maybe we can mark the checkbox as disabled for temporary columns?\n\n@polarczyk@google.com also raised the idea of having a mechanism for users to make a temporary column permanent.",
+      "parentUuid": "8b025d1b_3b2b879e",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 68
+      },
+      "revId": "c9d327675bef4c4ff52268445ade64ab775877c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
