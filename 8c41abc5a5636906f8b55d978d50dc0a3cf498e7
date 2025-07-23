@@ -16,6 +16,23 @@
       "message": "/sigh \n\ni still need to think about testing.\n\nofc forwardedChallengeHandler will get its unittest when implemented. the rest feels very integration-ish and prob need to spin up real SSH commands to set?",
       "revId": "8c41abc5a5636906f8b55d978d50dc0a3cf498e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0652cf_5454406a",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/ssh_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-23T10:57:27Z",
+      "side": 1,
+      "message": "This can probably call custom_handler?\n\nI see you\u0027re writing U2F as a plugin, so maybe we can rely on SK_SIGNING_PLUGIN env var being set properly on local and remote hosts.",
+      "revId": "8c41abc5a5636906f8b55d978d50dc0a3cf498e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
