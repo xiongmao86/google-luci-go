@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c637a6d_3c028f0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-23T00:23:02Z",
+      "side": 1,
+      "message": "lgtm\n\nbut my sad face looking at different base64 encodings :(",
+      "revId": "003b6031075cbb00e57b905a57cfccc179d98d26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
