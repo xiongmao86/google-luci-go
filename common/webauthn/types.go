@@ -85,5 +85,16 @@ type AuthenticatorAssertionResponse struct {
 	UserHandle string `json:"userHandle,omitempty"`
 }
 
+// A ClientData represents CollectedClientData in WebAuthn signatures.
+//
+// https://www.w3.org/TR/webauthn-3/#dictdef-collectedclientdata
+type ClientData struct {
+	Type        string `json:"type"`
+	Challenge   string `json:"challenge"`
+	Origin      string `json:"origin"`
+	CrossOrigin bool   `json:"crossOrigin,omitempty"`
+	TopOrigin   string `json:"topOrigin,omitempty"`
+}
+
 // Base64 encoding used for many WebAuthn fields.
 var Base64Encoding = base64.RawURLEncoding
