@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "98dfe1b7_ac923643",
+        "filename": "auth/client/cmd/luci-ssh-auth-plugin/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-23T00:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4371cd1_42d6136b",
+      "revId": "745443121079db1aeb874f67bef91c77d8ee29aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "eec4946c_b66dfa3c",
         "filename": "auth/client/cmd/luci-ssh-auth-plugin/main.go",
         "patchSetId": 9
@@ -66,6 +84,24 @@
       "writtenOn": "2025-07-22T21:23:29Z",
       "side": 1,
       "message": "I think this should just go into `luci-ssh-auth-plugin`?  I don\u0027t think it\u0027s particularly shareable, esp the main fun",
+      "revId": "745443121079db1aeb874f67bef91c77d8ee29aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "074c75ad_3a2fd5e6",
+        "filename": "auth/reauth/ssh_plugin.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-23T00:16:19Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "431bfea3_7f940d45",
       "revId": "745443121079db1aeb874f67bef91c77d8ee29aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

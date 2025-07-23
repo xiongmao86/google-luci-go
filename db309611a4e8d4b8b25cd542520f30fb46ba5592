@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "782182bb_768e06b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-23T00:16:19Z",
+      "side": 1,
+      "message": "I\u0027ll wait for https://crrev.com/c/6779940 before CQ-ing this",
+      "revId": "db309611a4e8d4b8b25cd542520f30fb46ba5592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0152c917_f2b11333",
+        "filename": "auth/client/cmd/luci-auth-ssh-plugin/ssh_plugin.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-23T00:16:19Z",
+      "side": 1,
+      "message": "Will need to move this somewhere to be shared with the server\u0027s main.go (problem for next CL).\n\nreauth/ssh.go probably?",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 83
+      },
+      "revId": "db309611a4e8d4b8b25cd542520f30fb46ba5592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
