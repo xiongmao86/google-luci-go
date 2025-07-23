@@ -170,7 +170,7 @@ export default defineConfig(({ mode }) => {
           theme_color: '#1976d2',
         },
         injectManifest: {
-          globPatterns: ['**/*.{js,css,html,svg,png}'],
+          globPatterns: ['**/*.{js,css,svg,png}'],
           buildPlugins: {
             vite: [
               defineRoutesRegex,
