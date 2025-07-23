@@ -20,10 +20,9 @@ import 'virtual:override-milo-host';
 
 import { cleanupOutdatedCaches, precacheAndRoute } from 'workbox-precaching';
 import { NavigationRoute, registerRoute } from 'workbox-routing';
+import { CacheFirst, NetworkOnly } from 'workbox-strategies';
 
 import { Prefetcher } from '@/common/sw_utils/prefetch';
-
-import { createHandlerBoundToURL } from './stale_while_revalidate';
 
 // Tell TSC that this is a ServiceWorker script.
 declare const self: ServiceWorkerGlobalScope;
@@ -109,16 +108,27 @@ self.addEventListener('fetch', async (e) => {
     directoryIndex: null as unknown as undefined,
   });
 
+  // Use a network-only strategy for navigation requests.
+  // This ensures that the user always gets the latest version of the UI.
+  // The downside is that the user won't be able to access the UI offline.
+  // We have a fallback to the cache in case of a network error or timeout.
   registerRoute(
     new NavigationRoute(
-      createHandlerBoundToURL('/ui/index.html', {
-        // Do not serve cache if the service worker is more than one week old.
-        // This ensures that any version we deployed to prod will be purged
-        // after one week. Without this, any version can be cached effectively
-        // indefinitely because purging that version requires each user to visit
-        // LUCI UI (on each hosted domain) at least once, and the first visit
-        // since the last update still uses the old version.
-        staleWhileRevalidate: 7 * 24 * 60 * 60 * 1000,
+      new NetworkOnly({
+        // A network timeout of 10 seconds should be more than enough for fast
+        // networks.
+        networkTimeoutSeconds: 10,
+        plugins: [
+          {
+            // When the network times out or fails, fall back to the cached
+            // response.
+            handlerDidError: ({ event }) =>
+              new CacheFirst().handle({
+                request: new Request('/ui/index.html'),
+                event,
+              }),
+          },
+        ],
       }),
       {
         // Only handle defined routes so when the user visits a newly added
