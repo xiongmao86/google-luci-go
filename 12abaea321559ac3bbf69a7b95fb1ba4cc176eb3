@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aeb5ca2_a90f17ba",
+        "filename": "auth/reauth/reauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2025-07-23T22:18:47Z",
+      "side": 1,
+      "message": "sanity check: this doesn\u0027t contain anything sensitive does it?",
+      "range": {
+        "startLine": 99,
+        "startChar": 69,
+        "endLine": 99,
+        "endChar": 72
+      },
+      "revId": "12abaea321559ac3bbf69a7b95fb1ba4cc176eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
