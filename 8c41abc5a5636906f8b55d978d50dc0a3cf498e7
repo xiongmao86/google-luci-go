@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "244e8d96_b23926ca",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/ssh_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-23T20:58:43Z",
+      "side": 1,
+      "message": "You can put this in the same file as main.go.  It\u0027s conventional to do so unless there are specific functional chunks that can be broken up into a separate file (e.g., flag parsing if it\u0027s complex enough).  But usually the `main2`-like func would also go in main.go.",
+      "revId": "8c41abc5a5636906f8b55d978d50dc0a3cf498e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c15ead9_2ef11692",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/ssh_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-23T20:58:43Z",
+      "side": 1,
+      "message": "You can reverse these and make these a method on runFlags, e.g. a method called `RegisterFlags(*flag.FlagSet)`",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 96
+      },
+      "revId": "8c41abc5a5636906f8b55d978d50dc0a3cf498e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3f0652cf_5454406a",
@@ -31,6 +71,81 @@
       "writtenOn": "2025-07-23T10:57:27Z",
       "side": 1,
       "message": "This can probably call custom_handler?\n\nI see you\u0027re writing U2F as a plugin, so maybe we can rely on SK_SIGNING_PLUGIN env var being set properly on local and remote hosts.",
+      "revId": "8c41abc5a5636906f8b55d978d50dc0a3cf498e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc90fdba_4540ab03",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/ssh_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-23T20:58:43Z",
+      "side": 1,
+      "message": "ack (although it\u0027s GOOGLE_AUTH_WEBAUTHN_PLUGIN now)",
+      "parentUuid": "3f0652cf_5454406a",
+      "revId": "8c41abc5a5636906f8b55d978d50dc0a3cf498e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "500776bf_b5a05f95",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/ssh_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-23T20:58:43Z",
+      "side": 1,
+      "message": "This is still racy...  Maybe better to create a tempdir instead?",
+      "revId": "8c41abc5a5636906f8b55d978d50dc0a3cf498e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8793f9aa_263d31e1",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/ssh_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-23T20:58:43Z",
+      "side": 1,
+      "message": "s//getSSHAuthSock/\n\n? I feel like the current name is unhelpfully generic",
+      "range": {
+        "startLine": 160,
+        "startChar": 5,
+        "endLine": 160,
+        "endChar": 26
+      },
+      "revId": "8c41abc5a5636906f8b55d978d50dc0a3cf498e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09ed8bd_318cf789",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/ssh_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-23T20:58:43Z",
+      "side": 1,
+      "message": "I think you could just set the log level to error or something.  I think the logs should at least be distinguishable, and printing errors (and maybe warnings) could help with otherwise confusing behavior.",
       "revId": "8c41abc5a5636906f8b55d978d50dc0a3cf498e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
