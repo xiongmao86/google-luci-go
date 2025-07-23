@@ -16,6 +16,23 @@
       "message": "Hey, would like to here your thoughts about this!",
       "revId": "82e68ad8f64df0da4ee9ab86aa9787c155205bcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7f3443c_b7d52e70",
+        "filename": "milo/ui/vite.config.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-23T18:36:44Z",
+      "side": 1,
+      "message": "I\u0027m hesitant for this change since it feels like reducing variable name sizes is still a major part of ESLint \n\nI think more practically - this change is making me wonder if we\u0027re using the right approach here. After all, we already have sourcemaps which should include the unminified named. \n\nTo me, this change tells me that we are not using our sourcemaps for formatting the code - besides not having the names without extra changes, I feel that this is not ideal because it also means we\u0027re making guesses about how the original code might have been formatted rather than using the information we have that already tells us all the details. \n\nThis means, for example, that I\u0027m not sure we could rely on things like line number mappings to be accurate because whitespace might be different. \n\nIf I understand this correctly - Did we explore alternatives that might allow use to use our sourcemap first? I feel that, if possible, it would be preferred to use a solution that uses the existing source maps we have generated.",
+      "revId": "82e68ad8f64df0da4ee9ab86aa9787c155205bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
