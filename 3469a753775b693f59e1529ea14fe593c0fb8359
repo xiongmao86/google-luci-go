@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eefb03a9_17300b68",
+        "filename": "swarming/server/rbe/session.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-07-23T00:37:59Z",
+      "side": 1,
+      "message": "maybe also add a logging.Warningf so we can at least confirm it works 😊",
+      "revId": "3469a753775b693f59e1529ea14fe593c0fb8359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
