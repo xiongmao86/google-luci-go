@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e38359_ba6e53ca",
+        "filename": "swarming/server/rbe/session.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-07-23T00:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12dc2dac_3a696252",
+      "range": {
+        "startLine": 255,
+        "startChar": 3,
+        "endLine": 255,
+        "endChar": 5
+      },
+      "revId": "51fd606212d278ec5dd29b6b66d9ec12a82e32f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32fab9ba_2d773c36",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-23T00:28:28Z",
       "side": 1,
       "message": "eh, I think searching for \"cannot change bot ID\" will be fine. Who knows what other errors may mention the bot ID.",
+      "range": {
+        "startLine": 384,
+        "startChar": 53,
+        "endLine": 384,
+        "endChar": 100
+      },
+      "revId": "51fd606212d278ec5dd29b6b66d9ec12a82e32f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce97f635_8d36431a",
+        "filename": "swarming/server/rbe/session.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-07-23T00:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32fab9ba_2d773c36",
       "range": {
         "startLine": 384,
         "startChar": 53,
