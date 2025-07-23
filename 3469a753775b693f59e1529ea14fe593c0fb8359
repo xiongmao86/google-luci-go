@@ -16,6 +16,24 @@
       "message": "maybe also add a logging.Warningf so we can at least confirm it works 😊",
       "revId": "3469a753775b693f59e1529ea14fe593c0fb8359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "030221a4_f2136afe",
+        "filename": "swarming/server/rbe/session.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-07-23T00:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eefb03a9_17300b68",
+      "revId": "3469a753775b693f59e1529ea14fe593c0fb8359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
