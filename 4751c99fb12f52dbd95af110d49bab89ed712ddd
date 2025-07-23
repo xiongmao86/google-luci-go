@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca6e6751_17036638",
+        "filename": "resultdb/internal/rootinvocations/read.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-23T04:57:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7057b23_a6f4a1d7",
+      "revId": "4751c99fb12f52dbd95af110d49bab89ed712ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f78202e_d96f0ea5",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-23T02:05:52Z",
       "side": 1,
       "message": "nits: also check the state of the unexpired root invocation and work unit?",
+      "revId": "4751c99fb12f52dbd95af110d49bab89ed712ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4662206e_90e9351e",
+        "filename": "resultdb/internal/services/deadlineenforcer/deadline_enforcer_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-23T04:57:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f78202e_d96f0ea5",
       "revId": "4751c99fb12f52dbd95af110d49bab89ed712ddd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
