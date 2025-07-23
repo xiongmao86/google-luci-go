@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d13e1ea_17d303b6",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-23T07:40:39Z",
+      "side": 1,
+      "message": "hmmm, not sure why this is in here, removing.  Thanks for picking this up.",
+      "parentUuid": "c280fcba_8653747b",
+      "revId": "f28e8f43b61db79cf90bec75e3de7c0b4ed2a9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68cf5ec1_4d0c1ba6",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-07-22T20:32:28Z",
       "side": 1,
       "message": "Nit: No newline at the end of the file.",
+      "range": {
+        "startLine": 633,
+        "startChar": 0,
+        "endLine": 633,
+        "endChar": 1
+      },
+      "revId": "f28e8f43b61db79cf90bec75e3de7c0b4ed2a9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a37191e_3b9f53cb",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-23T07:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68cf5ec1_4d0c1ba6",
       "range": {
         "startLine": 633,
         "startChar": 0,
