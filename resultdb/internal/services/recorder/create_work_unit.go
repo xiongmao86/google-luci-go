@@ -35,6 +35,7 @@ import (
 
 	"go.chromium.org/luci/resultdb/internal/masking"
 	"go.chromium.org/luci/resultdb/internal/permissions"
+	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/internal/workunits"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
@@ -129,8 +130,14 @@ func createIdempotentWorkUnit(
 		legacyCreateOpts := workunits.LegacyCreateOptions{
 			ExpectedTestResultsExpirationTime: now.Add(uninterestingTestVerdictsExpirationTime),
 		}
-		// TODO: add the child-parent relationship to IncludedInvocations table.
-		span.BufferWrite(ctx, workunits.Create(wuRow, legacyCreateOpts)...)
+		ms := workunits.Create(wuRow, legacyCreateOpts)
+
+		// Add inclusion.
+		ms = append(ms, spanutil.InsertMap("IncludedInvocations", map[string]any{
+			"InvocationId":         parentID.LegacyInvocationID(),
+			"IncludedInvocationId": wuID.LegacyInvocationID(),
+		}))
+		span.BufferWrite(ctx, ms...)
 		return nil
 	})
 	if err != nil {

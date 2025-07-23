@@ -37,6 +37,7 @@ import (
 	"go.chromium.org/luci/resultdb/internal/masking"
 	"go.chromium.org/luci/resultdb/internal/permissions"
 	"go.chromium.org/luci/resultdb/internal/rootinvocations"
+	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/internal/workunits"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
@@ -159,7 +160,7 @@ func createIdempotentRootInvocation(
 			BaselineID:                              req.RootInvocation.BaselineId,
 			Submitted:                               false, // Submitted is set in separate MarkInvocationSubmitted call.
 		}
-		span.BufferWrite(ctx, rootinvocations.Create(rootInvocationRow)...)
+		ms := rootinvocations.Create(rootInvocationRow)
 
 		// Root work unit and Root invocation are always created in the same transaction,
 		// so the idempotency check on the root invocation is sufficient.
@@ -186,7 +187,13 @@ func createIdempotentRootInvocation(
 		legacyCreateOpts := workunits.LegacyCreateOptions{
 			ExpectedTestResultsExpirationTime: now.Add(uninterestingTestVerdictsExpirationTime),
 		}
-		span.BufferWrite(ctx, workunits.Create(wuRow, legacyCreateOpts)...)
+		ms = append(ms, workunits.Create(wuRow, legacyCreateOpts)...)
+		// Add inclusion.
+		ms = append(ms, spanutil.InsertMap("IncludedInvocations", map[string]any{
+			"InvocationId":         rootInvocationID.LegacyInvocationID(),
+			"IncludedInvocationId": wuRow.ID.LegacyInvocationID(),
+		}))
+		span.BufferWrite(ctx, ms...)
 		return nil
 	})
 	if err != nil {

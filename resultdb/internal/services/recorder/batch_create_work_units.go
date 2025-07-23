@@ -31,6 +31,7 @@ import (
 	"go.chromium.org/luci/resultdb/internal/masking"
 	"go.chromium.org/luci/resultdb/internal/permissions"
 	"go.chromium.org/luci/resultdb/internal/rootinvocations"
+	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/internal/workunits"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
@@ -137,9 +138,15 @@ func createWorkUnitsIdempotent(
 			legacyCreateOpts := workunits.LegacyCreateOptions{
 				ExpectedTestResultsExpirationTime: now.Add(uninterestingTestVerdictsExpirationTime),
 			}
-			span.BufferWrite(ctx, workunits.Create(wuRow, legacyCreateOpts)...)
+			ms := workunits.Create(wuRow, legacyCreateOpts)
+
+			// Add inclusion.
+			ms = append(ms, spanutil.InsertMap("IncludedInvocations", map[string]any{
+				"InvocationId":         parentIDs[i].LegacyInvocationID(),
+				"IncludedInvocationId": ids[i].LegacyInvocationID(),
+			}))
+			span.BufferWrite(ctx, ms...)
 		}
-		// TODO: add inclusions
 		return nil
 	})
 	if err != nil {
