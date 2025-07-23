@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e3cd87e_68eb6614",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-23T18:18:19Z",
+      "side": 1,
+      "message": "Nit: This line should be hidden when the hide option is hidden: https://screenshot.googleplex.com/6dtrvA8xqVh9ECT",
+      "revId": "0bafc2c6ca9a3af91ee31e772a5d5d3248fcd4f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
