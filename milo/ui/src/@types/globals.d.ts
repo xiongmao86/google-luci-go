@@ -84,6 +84,7 @@ declare const SETTINGS: {
   };
   readonly milo: {
     readonly host: string;
+    readonly hats: HaTSConfig;
   };
   readonly luciSourceIndex: {
     readonly host: string;

@@ -86,6 +86,11 @@ export function getLocalDevSettingsJs(env: Record<string, string | undefined>) {
     },
     milo: {
       host: assertNonNullable(env['VITE_MILO_HOST']),
+      hats: {
+        apiKey: assertNonNullable(env['VITE_MILO_HATS_API_KEY']),
+        triggerId: assertNonNullable(env['VITE_MILO_HATS_TRIGGER_ID']),
+        productId: Number(assertNonNullable(env['VITE_MILO_HATS_PRODUCT_ID'])),
+      },
     },
     luciSourceIndex: {
       host: assertNonNullable(env['VITE_LUCI_SOURCE_INDEX_HOST']),
