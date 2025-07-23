@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0763caf0_709be8dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-23T17:58:17Z",
+      "side": 1,
+      "message": "Nice! Excited to see the progress on this - I shared some initial comments.",
+      "revId": "c9d327675bef4c4ff52268445ade64ab775877c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a57a83b1_ca2c015b",
+        "filename": "milo/ui/src/fleet/components/device_table/use_column_management.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-23T17:58:17Z",
+      "side": 1,
+      "message": "Could we add a screenshot for how this looks to the CL description?",
+      "revId": "c9d327675bef4c4ff52268445ade64ab775877c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3efe30e7_4192e072",
+        "filename": "milo/ui/src/fleet/components/device_table/use_column_management.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-23T17:58:17Z",
+      "side": 1,
+      "message": "Can we avoid hardcoding this string and instead use a shared constant somewhere for our labels prefix? \n\nAdditionally, this logic to strip out the \"labels.\" prefix sees like it should be part of some sort of standard helper we have for converting the names of columns to standard formats. I think it\u0027s important for maintainability that it\u0027s easy to tell what all of the standard formats we expect column names to take in the codebase are, so we can ensure that we are consistent in how we represent column data and avoid subtle conversion errors between formats. \n\nThis prefix is used in a lot of places for the code, and I could imagine us changing or adjusting this logic in the future and forgetting to update one usage.",
+      "range": {
+        "startLine": 76,
+        "startChar": 52,
+        "endLine": 76,
+        "endChar": 61
+      },
+      "revId": "c9d327675bef4c4ff52268445ade64ab775877c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81415956_ae6ba9bc",
+        "filename": "milo/ui/src/fleet/components/device_table/use_column_management.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-23T17:58:17Z",
+      "side": 1,
+      "message": "Do we need lodash here?\n\nTo union two sets, it seems like we might be able to just do:\n\n```\n() \u003d\u003e [...userVisibleColumns, ...temporaryColumnFields]\n```\n\nWhich is simpler to read and avoids the extra dependency.",
+      "range": {
+        "startLine": 94,
+        "startChar": 9,
+        "endLine": 95,
+        "endChar": 48
+      },
+      "revId": "c9d327675bef4c4ff52268445ade64ab775877c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28c6159_d4c4269b",
+        "filename": "milo/ui/src/fleet/components/device_table/use_column_management.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-23T17:58:17Z",
+      "side": 1,
+      "message": "Do we also make sure to avoid showing the Hide option for temporary columns in the UI as well? It would be better to not offer the option to hide these columns in these first place rather than blocking the hide operation.\n\nAlso, we need to think about how this works in the column selector dropdown as well.",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 68
+      },
+      "revId": "c9d327675bef4c4ff52268445ade64ab775877c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
