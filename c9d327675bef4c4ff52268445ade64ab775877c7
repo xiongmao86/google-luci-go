@@ -168,6 +168,30 @@
       },
       "revId": "c9d327675bef4c4ff52268445ade64ab775877c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0cbc375_6777be50",
+        "filename": "milo/ui/src/fleet/components/device_table/use_column_management.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-23T18:17:58Z",
+      "side": 1,
+      "message": "See http://b/432667723 re providing an Option to Make Temporary Columns Permanent",
+      "parentUuid": "88fd14fd_cf38a614",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 68
+      },
+      "revId": "c9d327675bef4c4ff52268445ade64ab775877c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
