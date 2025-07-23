@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de8c8816_dbb759bb",
+        "filename": "logdog/client/butler/stream.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-23T21:00:34Z",
+      "side": 1,
+      "message": "I wonder if this should be a `defer` on line 59?",
+      "revId": "c59eb83badc1b586f1be3a712a420d324a9ddea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452941fa_58b677ba",
+        "filename": "logdog/client/butler/stream.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-23T21:00:34Z",
+      "side": 1,
+      "message": "I\u0027m not sure the `fmt.Errorf` is needed (just return err) since appendText is just a light wrapper around s.bs.Append anyway.",
+      "range": {
+        "startLine": 135,
+        "startChar": 22,
+        "endLine": 135,
+        "endChar": 28
+      },
+      "revId": "c59eb83badc1b586f1be3a712a420d324a9ddea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
