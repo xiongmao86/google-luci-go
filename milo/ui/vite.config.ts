@@ -104,6 +104,9 @@ export default defineConfig(({ mode }) => {
       // anyway. Large chunks won't hurt much.
       chunkSizeWarningLimit: Math.pow(2, 13),
     },
+    esbuild: {
+      keepNames: true,
+    },
     assetsInclude: ['RELEASE_NOTES.md'],
     plugins: [
       replace({
