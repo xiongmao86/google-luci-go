@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1297e6da_8786591c",
+        "filename": "auth/client/cmd/luci-auth-ssh-plugin/ssh_plugin.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-23T20:23:34Z",
+      "side": 1,
+      "message": "nit: move this constant to the ssh package?",
+      "revId": "b97e4068f3e9c2f2e9e26ee225c4e09180f85598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad0bafdc_811f174d",
+        "filename": "auth/client/cmd/luci-auth-ssh-plugin/ssh_plugin.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-23T20:23:34Z",
+      "side": 1,
+      "message": "All of the top level members can be private.  They can\u0027t be shared anyway from the main package.",
+      "revId": "b97e4068f3e9c2f2e9e26ee225c4e09180f85598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
