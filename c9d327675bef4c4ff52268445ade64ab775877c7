@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a16767a7_e92cf282",
+        "filename": "milo/ui/src/fleet/components/device_table/use_column_management.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-23T18:07:34Z",
+      "side": 1,
+      "message": "Added. There is also a demo URL to play around with it. One thing I\u0027d like to mention re colors is that Konrad is also working on making filtered columns distinguishable so the color may just be temporary.",
+      "parentUuid": "a57a83b1_ca2c015b",
+      "revId": "c9d327675bef4c4ff52268445ade64ab775877c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3efe30e7_4192e072",
         "filename": "milo/ui/src/fleet/components/device_table/use_column_management.ts",
         "patchSetId": 1
@@ -94,6 +112,30 @@
       "writtenOn": "2025-07-23T17:58:17Z",
       "side": 1,
       "message": "Do we also make sure to avoid showing the Hide option for temporary columns in the UI as well? It would be better to not offer the option to hide these columns in these first place rather than blocking the hide operation.\n\nAlso, we need to think about how this works in the column selector dropdown as well.",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 68
+      },
+      "revId": "c9d327675bef4c4ff52268445ade64ab775877c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b025d1b_3b2b879e",
+        "filename": "milo/ui/src/fleet/components/device_table/use_column_management.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-23T18:07:34Z",
+      "side": 1,
+      "message": "Yes, the `hideable` option is set to `false` in the grid column definitions.",
+      "parentUuid": "e28c6159_d4c4269b",
       "range": {
         "startLine": 106,
         "startChar": 0,
