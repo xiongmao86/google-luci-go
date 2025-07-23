@@ -135,13 +135,17 @@ func (h pluginHandler) Handle(ctx context.Context, c challenge) (*proposalReply,
 		return nil, errors.Fmt("pluginHandler: error from plugin: %s", resp.Error)
 	}
 
+	var rtype any = skWebAuthn
+	if isU2FResponse(ctx, resp) {
+		rtype = skU2F
+	}
 	reply := skReply{
 		ClientData:        resp.ResponseData.Response.ClientData,
 		AuthenticatorData: resp.ResponseData.Response.AuthenticatorData,
 		SignatureData:     resp.ResponseData.Response.Signature,
 		AppID:             c.SecurityKey.AppID,
 		KeyHandle:         resp.ResponseData.ID,
-		ReplyType:         skWebAuthn,
+		ReplyType:         rtype,
 	}
 
 	return &proposalReply{
@@ -176,6 +180,22 @@ func (h pluginHandler) sendRequest(ctx context.Context, req *webauthn.GetAsserti
 		return nil, errors.Fmt("pluginHandler.sendRequest: %w", err)
 	}
 	return resp, nil
+}
+
+// isU2FResponse returns true if the response looks like it came from
+// a U2F assertion.
+func isU2FResponse(ctx context.Context, resp *webauthn.GetAssertionResponse) bool {
+	cdbytes, err := webauthn.Base64Encoding.DecodeString(resp.ResponseData.Response.ClientData)
+	if err != nil {
+		logging.Warningf(ctx, "isU2FResponse: Error decoding client data base64: %s", err)
+		return false
+	}
+	var cd webauthn.ClientData
+	if err := json.Unmarshal(cdbytes, &cd); err != nil {
+		logging.Warningf(ctx, "isU2FResponse: Error decoding client data json: %s", err)
+		return false
+	}
+	return cd.Type == "navigator.id.getAssertion"
 }
 
 // pluginHeaderOrder is the byte order for signing plugin message headers.
@@ -264,5 +284,3 @@ func PluginDecodeStream(r io.Reader, v any) error {
 	}
 	return nil
 }
-
-
