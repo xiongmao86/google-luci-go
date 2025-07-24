@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8cc6f18_ecdf9c46",
+        "filename": "resultdb/proto/v1/failure_reason.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-24T01:56:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6947661e_4f0b86ad",
+      "revId": "f28e8f43b61db79cf90bec75e3de7c0b4ed2a9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7c2daaf_c7be967f",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "195683e9_1badc274",
+        "filename": "resultdb/proto/v1/failure_reason.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-24T01:56:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7c2daaf_c7be967f",
+      "range": {
+        "startLine": 73,
+        "startChar": 41,
+        "endLine": 73,
+        "endChar": 53
+      },
+      "revId": "f28e8f43b61db79cf90bec75e3de7c0b4ed2a9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a892fbf0_5c75383b",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-07-24T00:22:28Z",
       "side": 1,
       "message": "second",
+      "range": {
+        "startLine": 324,
+        "startChar": 59,
+        "endLine": 324,
+        "endChar": 64
+      },
+      "revId": "f28e8f43b61db79cf90bec75e3de7c0b4ed2a9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9610e5e2_58dfb40a",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-24T01:56:16Z",
+      "side": 1,
+      "message": "removed field.",
+      "parentUuid": "a892fbf0_5c75383b",
       "range": {
         "startLine": 324,
         "startChar": 59,

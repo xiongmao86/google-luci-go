@@ -172,6 +172,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9bbb1ee_13d8f331",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-24T01:56:16Z",
+      "side": 1,
+      "message": "I have removed them from the CL since:\n1. They were meant to be output only fields, so should never be uploaded\n2. The server generation of the fields in AnTS was never implemented, so the fields should always be empty.\n\nIf there is a significant use case discovered during migration, we can add them back later with a better understanding of the problem to be solved.",
+      "parentUuid": "fd7b0357_46aa55e4",
+      "revId": "0a5764539a548208186b8d614fd3e34dec321f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d742e0c_f3625905",
