@@ -126,6 +126,9 @@ func (h pluginHandler) Handle(ctx context.Context, c challenge) (*proposalReply,
 		},
 	}
 
+	b, err := json.Marshal(req)
+	logging.Errorf(ctx, "Challenge: %v", string(b))
+
 	resp, err := h.authWithPlugin(ctx, req)
 	if err != nil {
 		return nil, errors.Fmt("pluginHandler: %w", err)
@@ -264,5 +267,3 @@ func PluginDecodeStream(r io.Reader, v any) error {
 	}
 	return nil
 }
-
-

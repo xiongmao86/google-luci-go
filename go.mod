@@ -110,6 +110,8 @@ require (
 	modernc.org/sqlite v1.21.2
 )
 
+require github.com/keys-pub/go-libfido2 v1.5.4-0.20250104233141-2534349bd685
+
 require (
 	cel.dev/expr v0.19.0 // indirect
 	cloud.google.com/go v0.118.0 // indirect
