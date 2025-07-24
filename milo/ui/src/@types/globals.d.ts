@@ -84,6 +84,9 @@ declare const SETTINGS: {
   };
   readonly milo: {
     readonly host: string;
+    // To store all trigger IDs for different HaTS surveys on the test investigate page.
+    readonly hatsPositiveRecs: HaTSConfig;
+    readonly hatsNegativeRecs: HaTSConfig;
   };
   readonly luciSourceIndex: {
     readonly host: string;
