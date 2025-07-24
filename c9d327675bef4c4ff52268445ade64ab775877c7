@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c0a3b9a_a94f3989",
+        "filename": "milo/ui/src/fleet/components/device_table/use_column_management.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-24T14:46:10Z",
+      "side": 1,
+      "message": "The more I think about it, the more I feel we could even remove pills altogether and all filtering happens through the columns. We could add a `x` icon next to column header that would clear filters (this is suggested here http://b/432668052 too).",
+      "parentUuid": "9f56e193_edaeaf95",
+      "revId": "c9d327675bef4c4ff52268445ade64ab775877c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3efe30e7_4192e072",
