@@ -12,11 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { Box, Link, styled } from '@mui/material';
-import { DateTime } from 'luxon';
-import { useMemo } from 'react';
-import { useParams } from 'react-router';
-
 import { Timestamp } from '@/common/components/timestamp';
 import { parseArtifactName } from '@/common/services/resultdb';
 import { getRawArtifactURLPath } from '@/common/tools/url_utils';
@@ -25,6 +20,10 @@ import { ArtifactMatchingContent_Match } from '@/proto/go.chromium.org/luci/resu
 import { TestStatus } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_result.pb';
 import { testStatusToJSON } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_result.pb';
 import { ResultStatusIcon } from '@/test_verdict/components/result_status_icon';
+import { Box, Link, styled } from '@mui/material';
+import { DateTime } from 'luxon';
+import { useMemo } from 'react';
+import { useParams } from 'react-router';
 
 const Container = styled(Box)`
   display: flex;
@@ -95,7 +94,7 @@ function getLogViewerLink(
   search.set('logSearchQuery', match);
   search.set('selectedArtifact', artifactId);
   search.set('selectedArtifactSource', 'result');
-  return `/ui/labs/p/${project}/inv/${invocationId}/test/${encodeURIComponent(testId)}/variant/${variantHash}/?${search}`;
+  return `/ui/test-investigate/invocations/${invocationId}/tests/${encodeURIComponent(testId)}/variants/${variantHash}/?${search}`;
 }
 
 export interface LogSnippetRowProps {
