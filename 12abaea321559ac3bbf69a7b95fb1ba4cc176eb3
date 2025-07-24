@@ -22,6 +22,30 @@
       },
       "revId": "12abaea321559ac3bbf69a7b95fb1ba4cc176eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "863d2c95_03b81bb8",
+        "filename": "auth/reauth/reauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-24T00:26:00Z",
+      "side": 1,
+      "message": "It does contain slightly sensitive things (we are already logging those things elsewhere).\n\nThis should only be run by users interactively, so I did not deem there to be concerning risk printing to stderr locally.  Theoretically even if this were to run with debug enabled on a bot, there would be no security key to be interactively touched to sign the challenge.  The signed challenge is slightly sensitive in that it can be exchanged in a short window for the RAPT if intercepted.  The RAPT could then be used in a 20h window with the user\u0027s OAuth token to perform privileged actions.\n\nLet me know if you disagree.",
+      "parentUuid": "4aeb5ca2_a90f17ba",
+      "range": {
+        "startLine": 99,
+        "startChar": 69,
+        "endLine": 99,
+        "endChar": 72
+      },
+      "revId": "12abaea321559ac3bbf69a7b95fb1ba4cc176eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
