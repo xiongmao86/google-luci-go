@@ -65,5 +65,6 @@ export const requestSurvey = (cfg: HaTSConfig, auth: AuthState) => {
     triggerId: cfg.triggerId,
     callback: callback,
     authuser: Number(auth.identity),
+    enableTestingMode: true,
   });
 };
