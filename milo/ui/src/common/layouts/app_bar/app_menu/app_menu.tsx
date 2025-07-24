@@ -15,13 +15,14 @@
 import DescriptionIcon from '@mui/icons-material/Description';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import SettingsIcon from '@mui/icons-material/Settings';
+import { Divider, Typography, Link } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { useState, MouseEvent } from 'react';
-import { Link } from 'react-router';
+import { Link as RouterLink } from 'react-router';
 
 import { useSetShowPageConfig } from '@/common/components/page_config_state_provider';
 import {
@@ -30,8 +31,17 @@ import {
   ROLLBACK_DURATION_WEEK,
 } from '@/common/components/version_control';
 import { ReleaseNotesTooltip } from '@/core/components/release_notes';
+import { getGitilesRepoURL } from '@/gitiles/tools/utils';
 
 const isNewUI = UI_VERSION_TYPE === 'new-ui';
+
+const versionRepoUrl = getGitilesRepoURL({
+  host: 'chromium.googlesource.com',
+  project: 'infra/luci/luci-go',
+});
+const versionLogUrl = UI_VERSION
+  ? `${versionRepoUrl}/+log/${UI_VERSION.split('-')[1]}`
+  : '';
 
 export function AppMenu() {
   const setShowPageConfig = useSetShowPageConfig();
@@ -77,7 +87,7 @@ export function AppMenu() {
         onClose={handleCloseMenu}
       >
         <MenuItem
-          component={Link}
+          component={RouterLink}
           to="/ui/doc/release-notes"
           title="View LUCI UI Release Notes"
           onClick={handleCloseMenu}
@@ -103,6 +113,23 @@ export function AppMenu() {
           </ListItemIcon>
           <ListItemText>Page Settings</ListItemText>
         </MenuItem>
+        {UI_VERSION && (
+          <>
+            <Divider />
+            <Typography
+              sx={{
+                p: '8px 16px',
+                color: 'var(--mui-palette-text-secondary)',
+                fontSize: '0.8rem',
+              }}
+            >
+              Version:{' '}
+              <Link href={versionLogUrl} target="_blank" rel="noopener">
+                {UI_VERSION}
+              </Link>
+            </Typography>
+          </>
+        )}
       </Menu>
     </>
   );
