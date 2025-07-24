@@ -18,6 +18,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6947661e_4f0b86ad",
+        "filename": "resultdb/proto/v1/failure_reason.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-24T00:22:28Z",
+      "side": 1,
+      "message": "Optional: include a model message, e.g. for GTest\n```\ncamera_unittest.cc(123): Value of GetPrivacyIndicatorsView()-\u003eCameraIcon()-\u003eGetVisible() Actual: false Expected: true\n```",
+      "revId": "f28e8f43b61db79cf90bec75e3de7c0b4ed2a9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7c2daaf_c7be967f",
+        "filename": "resultdb/proto/v1/failure_reason.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-24T00:22:28Z",
+      "side": 1,
+      "message": "and only include a truncated version here?\n\nSince we have no standardised format to referencing an artifact and this may be difficult to implement for many views, having the truncated data here seems better than nothing.",
+      "range": {
+        "startLine": 73,
+        "startChar": 41,
+        "endLine": 73,
+        "endChar": 53
+      },
+      "revId": "f28e8f43b61db79cf90bec75e3de7c0b4ed2a9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a892fbf0_5c75383b",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-24T00:22:28Z",
+      "side": 1,
+      "message": "second",
+      "range": {
+        "startLine": 324,
+        "startChar": 59,
+        "endLine": 324,
+        "endChar": 64
+      },
+      "revId": "f28e8f43b61db79cf90bec75e3de7c0b4ed2a9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c280fcba_8653747b",
@@ -49,6 +112,23 @@
       "side": 1,
       "message": "hmmm, not sure why this is in here, removing.  Thanks for picking this up.",
       "parentUuid": "c280fcba_8653747b",
+      "revId": "f28e8f43b61db79cf90bec75e3de7c0b4ed2a9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86160bec_d6ecadee",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-24T00:22:28Z",
+      "side": 1,
+      "message": "Where is this used?",
       "revId": "f28e8f43b61db79cf90bec75e3de7c0b4ed2a9af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

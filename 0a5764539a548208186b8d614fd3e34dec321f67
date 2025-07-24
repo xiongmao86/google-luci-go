@@ -156,6 +156,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd7b0357_46aa55e4",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-24T00:22:28Z",
+      "side": 1,
+      "message": "I\u0027ve written a doc with some investigation about these fields. \nhttps://docs.google.com/document/d/1fWCaE9HoM9YQVoU8TJkOAWHls_IOF1x9IRuixHmstfk\n\nMy current impression is that their presence on AnTS Test Results table (with non-zero values) is mostly an accident, as they were intended to be server-generated, but somewhere along at least one uploader started setting them.",
+      "parentUuid": "f95577c4_3eca3300",
+      "revId": "0a5764539a548208186b8d614fd3e34dec321f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d742e0c_f3625905",
         "filename": "resultdb/proto/v1/test_result.proto",
         "patchSetId": 3
