@@ -40,6 +40,9 @@ func TestAssert(t *testing.T) {
 		assert.ErrIsLike(t, err, "something")
 
 		assert.ErrIsLike(t, fmt.Errorf("extra: %w", err), err)
+
+		assert.ErrIsLike(t, nil, error(nil))
+		assert.ErrIsLike(t, nil, "")
 	})
 
 	t.Run(`failure`, func(t *testing.T) {
@@ -86,6 +89,22 @@ func TestAssert(t *testing.T) {
 			assert.ErrIsLike(et, errors.New("morp"), "dorp")
 
 			et.Check("assert.That should.ErrLikeString FAILED")
+		})
+
+		t.Run(`ErrIsLike empty`, func(t *testing.T) {
+			et := testtools.NewExpectFailure(t)
+
+			assert.ErrIsLike(et, errors.New("morp"), "")
+
+			et.Check("assert.That should.ErrLikeError(nil) FAILED")
+		})
+
+		t.Run(`ErrIsLike nil`, func(t *testing.T) {
+			et := testtools.NewExpectFailure(t)
+
+			assert.ErrIsLike(et, errors.New("morp"), nil)
+
+			et.Check("assert.That should.ErrLikeError(nil) FAILED")
 		})
 
 		t.Run(`ErrIsLike error`, func(t *testing.T) {
