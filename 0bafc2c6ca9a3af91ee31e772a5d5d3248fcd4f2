@@ -16,6 +16,24 @@
       "message": "Nit: This line should be hidden when the hide option is hidden: https://screenshot.googleplex.com/6dtrvA8xqVh9ECT",
       "revId": "0bafc2c6ca9a3af91ee31e772a5d5d3248fcd4f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "753ebba8_082f7673",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-24T14:39:18Z",
+      "side": 1,
+      "message": "I actually have the feature flag turned on so I do have an extra filter button in between but I could still notice the issue. I\u0027ve submitted a fix but it doesn\u0027t work without the filter button (see https://screenshot.googleplex.com/4jYsUH4s72f4vXU.png). However, we will always have the Filter button so it should be fine.",
+      "parentUuid": "5e3cd87e_68eb6614",
+      "revId": "0bafc2c6ca9a3af91ee31e772a5d5d3248fcd4f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
