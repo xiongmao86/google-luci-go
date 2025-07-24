@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { GridColDef } from '@mui/x-data-grid';
 import { act, renderHook } from '@testing-library/react';
 
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
@@ -23,8 +24,6 @@ import { useParamsAndLocalStorage } from './use_params_and_local_storage';
 jest.mock('@/generic_libs/hooks/synced_search_params');
 jest.mock('./use_params_and_local_storage');
 jest.mock('./columns', () => ({
-  getColumns: (ids: string[]) =>
-    ids.map((id) => ({ field: id, headerName: id.toUpperCase() })),
   orderColumns: (cols: { field: string }[], order: string[]) => {
     const colMap = new Map(cols.map((c) => [c.field, c]));
     return order.map((id) => colMap.get(id)).filter(Boolean);
@@ -34,7 +33,13 @@ jest.mock('./columns', () => ({
 const mockUseSyncedSearchParams = useSyncedSearchParams as jest.Mock;
 const mockUseParamsAndLocalStorage = useParamsAndLocalStorage as jest.Mock;
 
-const ALL_COLUMNS = ['name', 'os', 'pool', 'cpu', 'memory'];
+const ALL_COLUMNS: readonly GridColDef[] = [
+  { field: 'name', headerName: 'Name' },
+  { field: 'os', headerName: 'OS' },
+  { field: 'pool', headerName: 'Pool' },
+  { field: 'cpu', headerName: 'CPU' },
+  { field: 'memory', headerName: 'Memory' },
+];
 const DEFAULT_COLUMNS = ['name', 'os'];
 const LOCAL_STORAGE_KEY = 'test-columns-key';
 
@@ -42,7 +47,7 @@ describe('useColumnManagement', () => {
   let mockSetUserVisibleColumns: jest.Mock;
 
   const config = {
-    allColumnIds: ALL_COLUMNS,
+    allColumns: ALL_COLUMNS,
     defaultColumns: DEFAULT_COLUMNS,
     localStorageKey: LOCAL_STORAGE_KEY,
   };
