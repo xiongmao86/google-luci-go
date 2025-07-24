@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c14b639a_9764f529",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-24T18:31:03Z",
+      "side": 1,
+      "message": "CCing @tidianedia@google.com as an FYI on this as he\u0027s working on HaTS integration for the Fleet Console.",
+      "revId": "e3a255520519f07cf07fe72f4fca10aa1cc21ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
