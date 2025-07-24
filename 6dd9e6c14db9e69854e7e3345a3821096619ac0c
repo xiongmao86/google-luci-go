@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a32fdab_44dfb276",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-24T04:52:11Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "6dd9e6c14db9e69854e7e3345a3821096619ac0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "963f00fb_e7ce3fab",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-24T04:52:11Z",
+      "side": 1,
+      "message": "do you mean: it is common to call CreateWorkUnit directly ... ?",
+      "revId": "6dd9e6c14db9e69854e7e3345a3821096619ac0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a32975c8_6f9ecd3b",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-24T04:52:11Z",
+      "side": 1,
+      "message": "Is the minted inclusion token allow inclusion to prefixed work unit?",
+      "revId": "6dd9e6c14db9e69854e7e3345a3821096619ac0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
