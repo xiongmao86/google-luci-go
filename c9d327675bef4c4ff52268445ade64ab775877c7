@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f56e193_edaeaf95",
+        "filename": "milo/ui/src/fleet/components/device_table/use_column_management.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-24T13:22:43Z",
+      "side": 1,
+      "message": "That makes perfect sense. I\u0027ve uodated it.",
+      "parentUuid": "38ce5247_dcb779da",
+      "revId": "c9d327675bef4c4ff52268445ade64ab775877c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3efe30e7_4192e072",
@@ -96,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e61166dd_78f0cdd0",
+        "filename": "milo/ui/src/fleet/components/device_table/use_column_management.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-24T13:22:43Z",
+      "side": 1,
+      "message": "I reckon this is a fragile approach but I\u0027d rather have those refactoring changes in another CL since it\u0027s not related to this one.",
+      "parentUuid": "3efe30e7_4192e072",
+      "range": {
+        "startLine": 76,
+        "startChar": 52,
+        "endLine": 76,
+        "endChar": 61
+      },
+      "revId": "c9d327675bef4c4ff52268445ade64ab775877c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81415956_ae6ba9bc",
         "filename": "milo/ui/src/fleet/components/device_table/use_column_management.ts",
         "patchSetId": 1
@@ -107,6 +149,30 @@
       "writtenOn": "2025-07-23T17:58:17Z",
       "side": 1,
       "message": "Do we need lodash here?\n\nTo union two sets, it seems like we might be able to just do:\n\n```\n() \u003d\u003e [...userVisibleColumns, ...temporaryColumnFields]\n```\n\nWhich is simpler to read and avoids the extra dependency.",
+      "range": {
+        "startLine": 94,
+        "startChar": 9,
+        "endLine": 95,
+        "endChar": 48
+      },
+      "revId": "c9d327675bef4c4ff52268445ade64ab775877c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "829543b9_67045603",
+        "filename": "milo/ui/src/fleet/components/device_table/use_column_management.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-24T13:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81415956_ae6ba9bc",
       "range": {
         "startLine": 94,
         "startChar": 9,
@@ -226,6 +292,30 @@
       "side": 1,
       "message": "Thank you:\n\n\u003e For now, maybe we can mark the checkbox as disabled for temporary columns?\n\n I think that seems fine. \n \n\u003e Konrad Polarczyk also raised the idea of having a mechanism for users to make a temporary column permanent.\n \n I think this will be a good improvement to add - it can be in future CLs though if it\u0027s not trivial to add.",
       "parentUuid": "88fd14fd_cf38a614",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 68
+      },
+      "revId": "c9d327675bef4c4ff52268445ade64ab775877c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c87eb50_7196c990",
+        "filename": "milo/ui/src/fleet/components/device_table/use_column_management.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-24T13:22:43Z",
+      "side": 1,
+      "message": "Marking the checkbox as disabled for temporary columns is a bit more tricky than I expected and we have a ticket to [add visual cue in column manager for temporary columns](http://b/432668334). I\u0027ve added a comment there to keep track of this feedback.\n\n\u003e I think this will be a good improvement to add - it can be in future CLs though if it\u0027s not trivial to add.\n\nThe plan was to add it in a separate CL indeed.",
+      "parentUuid": "34d189dd_0ffd0b62",
       "range": {
         "startLine": 106,
         "startChar": 0,
