@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27aec3f7_94fce04c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-24T18:38:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ef7e492_a2344d81",
+      "revId": "3c04461140c75975f80dda7b16e19bab60715ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c6f781e_0184a6e9",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-24T18:28:21Z",
       "side": 1,
       "message": "imo, change should.ErrLike logic instead?\n\nOtherwise you will need to mirror this change to the check sibling library as well.",
+      "revId": "3c04461140c75975f80dda7b16e19bab60715ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6275e204_64028aa0",
+        "filename": "common/testing/truth/assert/assert.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-24T18:38:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c6f781e_0184a6e9",
       "revId": "3c04461140c75975f80dda7b16e19bab60715ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
