@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7698574a_b8250889",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-24T06:13:14Z",
+      "side": 1,
+      "message": "Updated, does this read better?",
+      "parentUuid": "0319b8d5_c855e723",
+      "range": {
+        "startLine": 531,
+        "startChar": 18,
+        "endLine": 534,
+        "endChar": 44
+      },
+      "revId": "6dd9e6c14db9e69854e7e3345a3821096619ac0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "963f00fb_e7ce3fab",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a403b2c3_29cbaa41",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-24T06:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "963f00fb_e7ce3fab",
+      "revId": "6dd9e6c14db9e69854e7e3345a3821096619ac0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a32975c8_6f9ecd3b",
@@ -71,6 +113,24 @@
       "writtenOn": "2025-07-24T04:52:11Z",
       "side": 1,
       "message": "Is the minted inclusion token allow inclusion to prefixed work unit?",
+      "revId": "6dd9e6c14db9e69854e7e3345a3821096619ac0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7884700b_e7ffffde",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-24T06:13:14Z",
+      "side": 1,
+      "message": "The token is scoped to only that work unit, it cannot be used to include in work units with the same prefix. I don\u0027t think it makes sense for this use case.",
+      "parentUuid": "a32975c8_6f9ecd3b",
       "revId": "6dd9e6c14db9e69854e7e3345a3821096619ac0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
