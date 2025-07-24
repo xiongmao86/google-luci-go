@@ -22,6 +22,48 @@
       },
       "revId": "4870e4b4e6fce397f51fb159ffc4fb70479888d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8955c93_a411236f",
+        "filename": "milo/ui/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-24T20:27:50Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "583a4a65_38654178",
+      "range": {
+        "startLine": 35,
+        "startChar": 23,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "66debb1f_21289c41",
+          "description": "GET_AI_FIX_FOR_COMMENT prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/Makefile",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "\t./scripts/gen_proto.sh\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4870e4b4e6fce397f51fb159ffc4fb70479888d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
