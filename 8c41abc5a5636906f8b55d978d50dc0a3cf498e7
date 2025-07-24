@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "608b22f1_84d743e1",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/ssh_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-24T03:58:17Z",
+      "side": 1,
+      "message": "Done. split into main, arg parsing, and challenge_handler.\n\nI expect the latter two to have their own tests.",
+      "parentUuid": "244e8d96_b23926ca",
+      "revId": "8c41abc5a5636906f8b55d978d50dc0a3cf498e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c15ead9_2ef11692",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-07-23T20:58:43Z",
       "side": 1,
       "message": "You can reverse these and make these a method on runFlags, e.g. a method called `RegisterFlags(*flag.FlagSet)`",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 96
+      },
+      "revId": "8c41abc5a5636906f8b55d978d50dc0a3cf498e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9c2d169_bdb4c4ba",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/ssh_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-24T03:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c15ead9_2ef11692",
       "range": {
         "startLine": 67,
         "startChar": 2,
@@ -110,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3fac515_5a036db1",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/ssh_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-24T03:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "500776bf_b5a05f95",
+      "revId": "8c41abc5a5636906f8b55d978d50dc0a3cf498e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8793f9aa_263d31e1",
@@ -133,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60e5b07c_ad1b997e",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/ssh_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-24T03:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8793f9aa_263d31e1",
+      "range": {
+        "startLine": 160,
+        "startChar": 5,
+        "endLine": 160,
+        "endChar": 26
+      },
+      "revId": "8c41abc5a5636906f8b55d978d50dc0a3cf498e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f09ed8bd_318cf789",
@@ -146,6 +230,24 @@
       "writtenOn": "2025-07-23T20:58:43Z",
       "side": 1,
       "message": "I think you could just set the log level to error or something.  I think the logs should at least be distinguishable, and printing errors (and maybe warnings) could help with otherwise confusing behavior.",
+      "revId": "8c41abc5a5636906f8b55d978d50dc0a3cf498e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88886a19_ed9f8275",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/ssh_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-24T03:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f09ed8bd_318cf789",
       "revId": "8c41abc5a5636906f8b55d978d50dc0a3cf498e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
