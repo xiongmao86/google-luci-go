@@ -31,10 +31,8 @@ import (
 func ErrLikeString(substring string) comparison.Func[error] {
 	const cmpName = "should.ErrLikeString"
 	if substring == "" {
-		return func(error) *failure.Summary {
-			return comparison.NewSummaryBuilder(cmpName).
-				Because(`"" is a substring of every string. Use ErrLikeError(nil) or BeNil.`).
-				Summary
+		return func(actual error) *failure.Summary {
+			return ErrLikeError(nil)(actual)
 		}
 	}
 	return func(actual error) *failure.Summary {

@@ -71,7 +71,7 @@ func NoErr(t testing.TB, err error, opts ...truth.Option) {
 // ErrIsLike is a short helper to check that a given `err` matches a string or
 // error `target`.
 //
-// This is identical to:
+// This is identical to the following:
 //
 //	assert.That(t, err, should.ErrLike(target))
 //
