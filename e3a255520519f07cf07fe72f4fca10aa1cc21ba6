@@ -16,6 +16,29 @@
       "message": "CCing @tidianedia@google.com as an FYI on this as he\u0027s working on HaTS integration for the Fleet Console.",
       "revId": "e3a255520519f07cf07fe72f4fca10aa1cc21ba6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2424b153_bde7a64b",
+        "filename": "milo/ui/src/test_investigation/components/test_info/recommendation/recommendations_section.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-25T04:02:35Z",
+      "side": 1,
+      "message": "I assume this works with the empty string settings in the dev env file?",
+      "range": {
+        "startLine": 105,
+        "startChar": 18,
+        "endLine": 105,
+        "endChar": 31
+      },
+      "revId": "e3a255520519f07cf07fe72f4fca10aa1cc21ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
