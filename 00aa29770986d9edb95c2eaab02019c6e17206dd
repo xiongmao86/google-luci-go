@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "363e4ce1_762b776e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-25T20:15:59Z",
+      "side": 1,
+      "message": "LGTM - this doesn\u0027t need to be in this CL, but one nit I noticed while testing is that there seems to be uneven spacing between the different items in the filter menu: https://screenshot.googleplex.com/39mRXVU49CfTJYH",
+      "revId": "00aa29770986d9edb95c2eaab02019c6e17206dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
