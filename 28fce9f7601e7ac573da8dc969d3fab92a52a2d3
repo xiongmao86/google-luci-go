@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f38eb9f_6b7d0275",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T00:13:41Z",
+      "side": 1,
+      "message": "change to e.Message and e.Trace below. Get...() suggests that e can be nil but it clear from the rest of the validation method we would blow up in this case anyway. Besides, protos can\u0027t serialise nil messages in a repeated field so we don\u0027t need to worry about the nil case.",
+      "range": {
+        "startLine": 477,
+        "startChar": 8,
+        "endLine": 477,
+        "endChar": 22
+      },
+      "revId": "28fce9f7601e7ac573da8dc969d3fab92a52a2d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f544f62_e8872ce5",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T00:13:41Z",
+      "side": 1,
+      "message": "This is a new field, so there is no problem enforcing strict validation from the start (move outside `if useStrictValidation { ... }`)",
+      "range": {
+        "startLine": 497,
+        "startChar": 2,
+        "endLine": 499,
+        "endChar": 3
+      },
+      "revId": "28fce9f7601e7ac573da8dc969d3fab92a52a2d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
