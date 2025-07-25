@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d544392e_9994db2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-07-25T17:30:51Z",
+      "side": 1,
+      "message": "This change was included into July 24 release and it broke chromeos bot page. I\u0027ll revert this CL for now to keep other changes in the new release.\n\nThe error I see: \"Uncaught TypeError: Cannot read properties of undefined (reading \u0027some\u0027)\". This has turned the bot page blank.",
+      "revId": "35a0c47359c6060ce5fabf177d3429bd23f144e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
