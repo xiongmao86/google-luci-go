@@ -167,6 +167,7 @@ message Settings {
     // HaTS configuration for recommendations section.
     HaTSConfig hats_positive_recs = 1;
     HaTSConfig hats_negative_recs = 2;
+    HaTSConfig hats_cuj = 3;
   }
   message UFS {
     // host is the hostname of the UFS instance we're pointing to (eg. staging.ufs.api.cr.dev).
