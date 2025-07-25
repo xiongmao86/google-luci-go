@@ -16,6 +16,24 @@
       "message": "In the demo the resource requests table is loading properly but the order of the columns seems to be incorrect.",
       "revId": "d9e8ffa19cbb0aec239deea75d9fda827ea034f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bdbee05_8daccad7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-07-25T08:22:32Z",
+      "side": 1,
+      "message": "That seems to be the correct order: https://screenshot.googleplex.com/8zsYMJH53veVZ9e",
+      "parentUuid": "41c6cf1d_6b0cc303",
+      "revId": "d9e8ffa19cbb0aec239deea75d9fda827ea034f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
