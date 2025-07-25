@@ -40,19 +40,29 @@ export function RunAutorepair({ selectedDuts }: RunAutorepairProps) {
   // admin tasks off of Buildbucket.
   // NeedsRepair DUTS are filtered to prevent users from accidentally
   // scheduling too many autorepair jobs in a short-time.
-  const validDuts = selectedDuts.filter(
+   const validDuts = selectedDuts.filter(
     (selectedDut) =>
       selectedDut.state &&
-      DutStatusesNotEligibleForAutorepair.includes(selectedDut.state) === false,
+      !DutStatusesNotEligibleForAutorepair.includes(
+        selectedDut.state.toLowerCase(),
+      ) &&
+      !selectedDut.name.includes('-clank'),
   );
 
   // User may select invalid DUTs for autorepair
   // and should be warned that autorepair won't be executed for them.
   const invalidDuts = selectedDuts.filter(
     (selectedDut) =>
-      selectedDut.state &&
-      DutStatusesNotEligibleForAutorepair.includes(selectedDut.state) === true,
+      !selectedDut.state ||
+      DutStatusesNotEligibleForAutorepair.includes(
+        selectedDut.state.toLowerCase(),
+      ) ||
+      selectedDut.name.includes('-clank'),
   );
+
+  console.log('all duts: ', selectedDuts)
+  console.log('\ninvalid: ', invalidDuts)
+  console.log('\nvalid duts: ', validDuts)
 
   // First, give users a modal to confirm if they want autorepair or not.
   const initializeAutorepair = () => {
