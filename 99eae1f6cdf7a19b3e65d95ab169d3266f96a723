@@ -1,0 +1,555 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dccc2137_283fc593",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "Let\u0027s land this 🎉🎉\n\nSorry for all the comments, this bug filing state machine is possibly the most complex bit of code in LUCI Analysis, there are so many opportunities for bugs in this thing if we aren\u0027t really careful.",
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de60b7ef_b0f96ab8",
+        "filename": "analysis/internal/bugs/activation.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "maybe insert: \"By \"invalidate a bug closure\", we mean that we have evidence that shows the bug was not actually fixed at the time a user closed the bug.\"\n\n(I can imagine that someone reading this in future might be a little perplexed what a bug closure invalidation is...)",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 16
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09fb23b_8f81f14f",
+        "filename": "analysis/internal/bugs/activation.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "I believe there is an invariant here that if we can invalidate a fix that is 3 days old, we can also invalidate anything older (e.g. 3, 7 days)?\n\nI.e. OneDay.IsInvalidated implies ThreeDay.IsInvalidated implies SevenDay.IsInvalidated. And if a policy is in OneDay.ActivePolicyIDs, it is in ThreeDay and SevenDay.",
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a5479e_5bbdca89",
+        "filename": "analysis/internal/bugs/activation_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "can we update this test case to have realistic data, i.e. ThreeDay and SevenDay must have strictly greater values than for OneDay?",
+      "range": {
+        "startLine": 241,
+        "startChar": 43,
+        "endLine": 241,
+        "endChar": 68
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeaf2413_27fbb401",
+        "filename": "analysis/internal/bugs/activation_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "can we update this test case to have realistic data, i.e. ThreeDay and SevenDay must have strictly greater values than for OneDay?\nI\u0027m expecting to see the Invariant that OneDay.IsInvalidated implies ThreeDay.IsInvalidated implies SevenDay.IsInvalidated.",
+      "range": {
+        "startLine": 261,
+        "startChar": 43,
+        "endLine": 261,
+        "endChar": 69
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e177a3f_af1b2f14",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "FYI only - no action required. There might be a subtle bug here in that if a bug is moved into \"Won\u0027t Fix\" or another resolved state, and is then updated to \"Fixed\", it is possible resolved_time will be the earlier time.\n\nBut there don\u0027t seem to be any great solutions, so let\u0027s just see how it goes (e.g. we could use the bug last update time which is more conservative but this has other compromises in that unrelated bug updates could delay fix invalidation. Other alternatives like pulling all the comments has additional query cost, etc.).",
+      "range": {
+        "startLine": 390,
+        "startChar": 17,
+        "endLine": 390,
+        "endChar": 67
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4def3669_e2e020ea",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "Can be simplified to:\n`timeDiffInDays :\u003d time.Since(resolvedTime.AsTime()).Hours() / 24`",
+      "range": {
+        "startLine": 391,
+        "startChar": 3,
+        "endLine": 393,
+        "endChar": 53
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c67b43d_ea9ff9a3",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "I assume this is not checking the OneDay.IsInvalidated, because of the invariant discussed in my comment on activation.go, but this is not documented, so it is not clear.",
+      "range": {
+        "startLine": 400,
+        "startChar": 34,
+        "endLine": 400,
+        "endChar": 42
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b190d6b_fb3aeb2f",
+        "filename": "analysis/internal/bugs/interface.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "I believe this is not used, delete?",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "275db3ba_3ad58bf3",
+        "filename": "analysis/internal/bugs/interface.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "I believe this is no longer required, delete? (the manager doesn\u0027t create new bugs?)",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 10
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0658c8b_f0b0b235",
+        "filename": "analysis/internal/bugs/interface.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "This is a simplification of the BugManagementState. To avoid the request containing the same information twice (which creates opportunity for inconsistencies), maybe delete this field and let the manager compute this itself from the BugManagementState?\n\nAlternatively, seperate the BugCreateRequest we pass to the Buganizer bug manager from the struct we pass between internal methods in the updater.go.",
+      "range": {
+        "startLine": 169,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 0
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f514fbdd_607f307a",
+        "filename": "analysis/internal/bugs/interface.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "maybe: Whether a new bug is being created for an existing rule (e.g. in response to invalidating the fix for an existing bug), rather than filing an entirely new rule.",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 23
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4162f7c2_583b3b27",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "readability: Can we move these types near where they are used (i.e. above the methods that take them as parameters?)",
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aa0ca7f_28211dd3",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "naming: clusterByRuleID for consistency",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 1
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a11c76d4_f332ff3a",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "This error needs to be bubbled up and logged (with the existing bug ID and/or rule ID as context)?",
+      "range": {
+        "startLine": 518,
+        "startChar": 4,
+        "endLine": 518,
+        "endChar": 12
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "651143e3_c7957292",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "to use the same time budget as bug updates to reserve time to commit all rule updates.",
+      "range": {
+        "startLine": 520,
+        "startChar": 24,
+        "endLine": 522,
+        "endChar": 76
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cabaa77c_1ab979e6",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "we are ignoring any error returned by this method, we should handle it.\n\nThe quota error should not be bubbled up further (maybe just a warning logged), but other kinds of errors should be bubbled up.",
+      "range": {
+        "startLine": 524,
+        "startChar": 6,
+        "endLine": 524,
+        "endChar": 9
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fccaac9_1c420f11",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "In CreateBug we decided to update the existing rule already, but here we decide to archive it. This doesn\u0027t make sense to me.\n\nIf we are going to retain the existing rule, then let\u0027s keep all the updates in one place so we keep the existing structure:\n- read impact from BigQuery\n- update rule policy state\n- update Bug systems\n- update rules in response to above\n\nI assume this particular line ends up having no effect as our race detection down below saves us:\n```\nif rule.BugID !\u003d updateRequest.BugID {\n```",
+      "range": {
+        "startLine": 525,
+        "startChar": 4,
+        "endLine": 525,
+        "endChar": 28
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a1903d_e96705bf",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "Now that createBug has this check, maybe we shouldn\u0027t duplicate it, but rather check for the quota error being returned and break if it is?\n\n```\nif err \u003d\u003d BugFilingQuotaExhaustedErr {\n   ...\n}\n```",
+      "range": {
+        "startLine": 659,
+        "startChar": 2,
+        "endLine": 661,
+        "endChar": 3
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7593024d_3e625830",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "There is currently a bug where the counter is not incremented in the bug fix invalidation path.\n\nTo reduce risk of bugs, I\u0027d suggest we only increment the counter in one place (close to where the bugs are filed) and check it in one place (again, close to where the bugs are filed). Incrementing it in createBug and enforcing it in createBug seems like a good choice.",
+      "range": {
+        "startLine": 671,
+        "startChar": 3,
+        "endLine": 671,
+        "endChar": 24
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3aa5337_f7f8333a",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "Not used, delete?",
+      "range": {
+        "startLine": 1088,
+        "startChar": 0,
+        "endLine": 1091,
+        "endChar": 1
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5054c71b_3005c1be",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "suggestion: extract this to a variable somewhere so that callers can check for this error?\n\n```\nvar BugFilingQuotaExhaustedErr \u003d errors.New(\"already created the maximum number of bugs able to be created this run\")\n```\n\n```\nif err \u003d\u003d BugFilingQuotaExhaustedErr {\n   ...\n}\n```",
+      "range": {
+        "startLine": 1181,
+        "startChar": 16,
+        "endLine": 1181,
+        "endChar": 100
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a269038_e78b973a",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "optional/nit: returning `err` here only is fine to be consistent with the create path below, there is no other source of errors in this transaction apply method",
+      "range": {
+        "startLine": 1215,
+        "startChar": 12,
+        "endLine": 1215,
+        "endChar": 46
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c11269d3_4f0e96ac",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "update",
+      "range": {
+        "startLine": 1221,
+        "startChar": 30,
+        "endLine": 1221,
+        "endChar": 36
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f1d431_9f0f5e0a",
+        "filename": "analysis/internal/bugs/updater/updater_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-25T05:34:22Z",
+      "side": 1,
+      "message": "assert the content of the new bug?",
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
