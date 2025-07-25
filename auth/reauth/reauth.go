@@ -53,6 +53,7 @@ func GetRAPT(ctx context.Context, c *http.Client) (*RAPT, error) {
 // Takes a map of [challengeHandlers], for handling ReAuth challenges,
 // naturally.
 func getRAPT(ctx context.Context, c *http.Client, h map[string]challengeHandler) (*RAPT, error) {
+	ctx = logging.SetLevel(ctx, logging.Debug)
 	logging.Debugf(ctx, "Starting ReAuth session...")
 	sr, err := startSession(ctx, c)
 	if err != nil {
@@ -107,7 +108,7 @@ func getRAPT(ctx context.Context, c *http.Client, h map[string]challengeHandler)
 
 func nextReadyChallenge(ch []challenge) (challenge, bool) {
 	for _, ch := range ch {
-		if ch.Status != "READY" {
+		if ch.Status != "READY" && ch.Status != "RETRYABLE_ERROR" {
 			continue
 		}
 		return ch, true
