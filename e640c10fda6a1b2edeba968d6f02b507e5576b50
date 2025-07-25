@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a5c887_d51f9dd7",
+        "filename": "milo/ui/src/fleet/components/device_table/column_menu.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-25T15:23:39Z",
+      "side": 0,
+      "message": "This is a temporary hack for the demo URL - otherwise would need to update config in separate repo. Will be removed before merge.",
+      "revId": "e640c10fda6a1b2edeba968d6f02b507e5576b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
