@@ -16,6 +16,24 @@
       "message": "you\u0027ll want to return a way for the caller to clean up the temp dirs.  This is kinda fussy work, but AI should be able to do this with the right prompt.\n\nAlternatively, it may easier to create the tempdir and defer the cleanup in the caller main func, and pass the dir in to this func.\n\nAlternatively alternatively, we could create a `TempDir` type that has a `NewUnixListener` method.  So the main func calls `d :\u003d NewTempDir(); \u003cerror stuff\u003e; defer d.Delete(); d.NewUnixlistener()`",
       "revId": "d91d551fab463c6c3a65228aebef07f91b4c8dcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c355d427_b0db74f6",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-25T00:35:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd26f988_914855c4",
+      "revId": "d91d551fab463c6c3a65228aebef07f91b4c8dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
