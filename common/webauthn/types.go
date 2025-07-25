@@ -87,3 +87,12 @@ type AuthenticatorAssertionResponse struct {
 
 // Base64 encoding used for many WebAuthn fields.
 var Base64Encoding = base64.RawURLEncoding
+
+// ClientData represents the client data JSON structure that gets hashed.
+// See: https://www.w3.org/TR/webauthn-2/#dictionary-client-data
+type ClientData struct {
+	Type        string `json:"type"`
+	Challenge   string `json:"challenge"`
+	Origin      string `json:"origin"`
+	CrossOrigin bool   `json:"crossOrigin"`
+}
