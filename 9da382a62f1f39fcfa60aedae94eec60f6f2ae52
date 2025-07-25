@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d37f23a5_1d30012a",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/main_metrics.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2025-07-25T20:55:01Z",
+      "side": 1,
+      "message": "Something about the syntax highlighter in Gerrit doesn\u0027t like this HTML tag in curly braces; it seems to interpret this brace to the next open tag as plain text. That said I don\u0027t know TypeScript and the closing characters all seem to match so it\u0027s probably fine.",
+      "revId": "9da382a62f1f39fcfa60aedae94eec60f6f2ae52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
