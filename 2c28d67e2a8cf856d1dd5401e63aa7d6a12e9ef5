@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19c91732_bf439623",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-26T01:11:48Z",
+      "side": 1,
+      "message": "name field ...JSON?",
+      "revId": "2c28d67e2a8cf856d1dd5401e63aa7d6a12e9ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5d61106_74071506",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-26T01:11:48Z",
+      "side": 1,
+      "message": "The user should enter the PIN interactively.  Some keys can be configured to have a PIN (e.g. yubikey), and in theory a PIN should be set to make it 2FA.\n\nWe need to use platform dependent PIN reading applications, e.g. askpass on Linux.  Probably look for a library for it\n\nI assume there\u0027s some way to tell whether the key requires a PIN, maybe some error when we try to assert without a pin?",
+      "revId": "2c28d67e2a8cf856d1dd5401e63aa7d6a12e9ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6212cdc9_604f70ed",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-26T01:11:48Z",
+      "side": 1,
+      "message": "function seems a little unnecessary?\n\nnit: CBOR all caps, Go style\n\nIIUC CBOR is a standard format that\u0027s not specific to FIDO2.",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 19
+      },
+      "revId": "2c28d67e2a8cf856d1dd5401e63aa7d6a12e9ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72cd3e7f_ee957f6e",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-26T01:11:48Z",
+      "side": 1,
+      "message": "nit: IMO it\u0027s better to send both values (and then receive both values), feels a little dirty to leave a buffered unread channel to GC.  Alternatively you can send both values simultaneously on a single channel in an anonymous struct.",
+      "revId": "2c28d67e2a8cf856d1dd5401e63aa7d6a12e9ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c5a7c6_9e945be8",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-26T01:11:48Z",
+      "side": 1,
+      "message": "I assume canceling will unblock the dev.Assertion() call?  in which case rather than returning, just cancel and let the response channel read and return normally",
+      "revId": "2c28d67e2a8cf856d1dd5401e63aa7d6a12e9ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca66681_b51dc944",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-26T01:11:48Z",
+      "side": 1,
+      "message": "returns are redundant I think, os.Exit terminates immediately (and I think linters are smart enough to know that)\n\nif not, you can make a `main2() int` and have `main()` do `os.Exit(main2())`",
+      "revId": "2c28d67e2a8cf856d1dd5401e63aa7d6a12e9ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb260394_7907a0fe",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-26T01:11:48Z",
+      "side": 1,
+      "message": "use stream ver?",
+      "range": {
+        "startLine": 296,
+        "startChar": 18,
+        "endLine": 296,
+        "endChar": 30
+      },
+      "revId": "2c28d67e2a8cf856d1dd5401e63aa7d6a12e9ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
