@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae57af6b_72f5a6db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-28T01:23:32Z",
+      "side": 1,
+      "message": "I think it is best to wait for Mostafa to review this CL.\n\nNote that we have previously discussed removing the service worker entirely, as it is not clear how much performance it actually gives us for the complication it imposes.  Noe that offline operation is not a goal of the UI.",
+      "revId": "e971c67aaa4a49ec711fb1d0b3c19c36527d1609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
