@@ -22,6 +22,30 @@
       },
       "revId": "e640c10fda6a1b2edeba968d6f02b507e5576b50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "433bd284_b1dd9111",
+        "filename": "milo/ui/src/fleet/components/device_table/filter_item.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-28T13:16:58Z",
+      "side": 1,
+      "message": "I get:\n\u003e Property \u0027getDimensionInfo\u0027 does not exist on type \u0027GetDeviceDimensionsResponse\u0027.ts(2339)",
+      "parentUuid": "5978a0bc_301055ce",
+      "range": {
+        "startLine": 60,
+        "startChar": 24,
+        "endLine": 62,
+        "endChar": 11
+      },
+      "revId": "e640c10fda6a1b2edeba968d6f02b507e5576b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
