@@ -111,6 +111,13 @@ require (
 )
 
 require (
+	github.com/fxamacker/cbor/v2 v2.9.0
+	github.com/keys-pub/go-libfido2 v1.5.4-0.20250104233141-2534349bd685
+)
+
+require github.com/x448/float16 v0.8.4 // indirect
+
+require (
 	cel.dev/expr v0.19.0 // indirect
 	cloud.google.com/go v0.118.0 // indirect
 	cloud.google.com/go/aiplatform v1.70.0 // indirect
