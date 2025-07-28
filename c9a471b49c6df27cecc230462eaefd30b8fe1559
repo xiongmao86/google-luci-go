@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "985eb069_2111f34f",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-28T20:54:46Z",
+      "side": 1,
+      "message": "consider using %q?",
+      "range": {
+        "startLine": 74,
+        "startChar": 46,
+        "endLine": 74,
+        "endChar": 47
+      },
+      "revId": "c9a471b49c6df27cecc230462eaefd30b8fe1559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
