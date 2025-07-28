@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7022b3_683ae5da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-07-28T22:17:44Z",
+      "side": 1,
+      "message": "LGTM w/ nits",
+      "revId": "3e5eb8fd72b671af321c42ff84ab90a22bdc9b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab917240_4c10f4b9",
+        "filename": "cv/internal/buildbucket/subscriber/subscriber.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-07-28T22:17:44Z",
+      "side": 1,
+      "message": "Since `id` is tagged, this can be removed, right?",
+      "range": {
+        "startLine": 91,
+        "startChar": 87,
+        "endLine": 91,
+        "endChar": 89
+      },
+      "revId": "3e5eb8fd72b671af321c42ff84ab90a22bdc9b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6cddb2_a4eecbe5",
+        "filename": "cv/internal/buildbucket/subscriber/subscriber.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-07-28T22:17:44Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 94,
+        "startChar": 37,
+        "endLine": 94,
+        "endChar": 39
+      },
+      "revId": "3e5eb8fd72b671af321c42ff84ab90a22bdc9b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
