@@ -89,6 +89,16 @@ func TryParseWorkUnitName(name string) (rootInvocationID string, workUnitID stri
 	return rootInvocationID, workUnitID, true
 }
 
+// MustParseWorkUnitName extracts the root invocation and work unit id from a work unit resource name.
+// The method panics if the resource name is invalid.
+func MustParseWorkUnitName(name string) (rootInvocationID string, workUnitID string) {
+	rootInvocationID, workUnitID, err := ParseWorkUnitName(name)
+	if err != nil {
+		panic(err)
+	}
+	return rootInvocationID, workUnitID
+}
+
 // WorkUnitName constructs a work unit resource name from a root invocation
 // ID and a work unit ID.
 // Does not validate the specified IDs; use ValidateRootInvocationID and
