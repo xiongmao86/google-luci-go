@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5978a0bc_301055ce",
+        "filename": "milo/ui/src/fleet/components/device_table/filter_item.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-28T10:00:50Z",
+      "side": 1,
+      "message": "NIT: I think you can do `dimensionsData?.getDimensionInfo(dimensionsData, colDef.field)`",
+      "range": {
+        "startLine": 60,
+        "startChar": 24,
+        "endLine": 62,
+        "endChar": 11
+      },
+      "revId": "e640c10fda6a1b2edeba968d6f02b507e5576b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
