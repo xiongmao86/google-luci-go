@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05c1c389_2238c147",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-28T21:58:36Z",
+      "side": 1,
+      "message": "Apologies, I lost the +1 because I had to make a minor test update - could you stamp this again?",
+      "revId": "605288e32e85a7a72dfa26263908e6b79e2648e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
