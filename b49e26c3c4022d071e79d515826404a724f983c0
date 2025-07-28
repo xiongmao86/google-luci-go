@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56b118e4_2a84ec38",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-28T21:27:43Z",
+      "side": 1,
+      "message": "Since this is working now, add some tests for the encoding/conversion.",
+      "revId": "b49e26c3c4022d071e79d515826404a724f983c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09cc1f68_0710c2f8",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-28T21:27:43Z",
+      "side": 1,
+      "message": "tests here too",
+      "revId": "b49e26c3c4022d071e79d515826404a724f983c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71b554f4_15601dd1",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-28T21:27:43Z",
+      "side": 1,
+      "message": "This is subtly wrong because it won\u0027t receive the reply after the cancel.",
+      "revId": "b49e26c3c4022d071e79d515826404a724f983c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba58791_2ca780a9",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-28T21:27:43Z",
+      "side": 1,
+      "message": "I think you can just count errors rather than appending them to a slice.",
+      "revId": "b49e26c3c4022d071e79d515826404a724f983c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7e5d9ed_00920fca",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-28T21:27:43Z",
+      "side": 1,
+      "message": "I think you can just return out of this?  instead of defining `outResp`",
+      "revId": "b49e26c3c4022d071e79d515826404a724f983c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38002a37_da013bde",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-28T21:27:43Z",
+      "side": 1,
+      "message": "nit: this could be a constructor like `newOptsFromWebAuthn`.  It being a method on an empty struct is unnecessary",
+      "range": {
+        "startLine": 282,
+        "startChar": 15,
+        "endLine": 282,
+        "endChar": 27
+      },
+      "revId": "b49e26c3c4022d071e79d515826404a724f983c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c8975f_72e01851",
+        "filename": "go.mod",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-28T21:27:43Z",
+      "side": 1,
+      "message": "not sure if you can land this because CGO, feel free to try though",
+      "revId": "b49e26c3c4022d071e79d515826404a724f983c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

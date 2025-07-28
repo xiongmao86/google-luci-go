@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8467b0d9_c8e8b57a",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-28T21:27:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cd929fea_06800b9f",
+      "revId": "2c28d67e2a8cf856d1dd5401e63aa7d6a12e9ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6212cdc9_604f70ed",
