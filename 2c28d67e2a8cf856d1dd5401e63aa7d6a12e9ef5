@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd929fea_06800b9f",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-28T07:59:54Z",
+      "side": 1,
+      "message": "To be specific, PIN is only relevant for FIDO2 keys.\n\nFor my FIDO2 key (UV \u003d user verification, UP \u003d user presence):\n\n- UV\u003d0, UP\u003d1, empty PIN -\u003e OK\n- UV\u003d0, UP\u003d1, wrong PIN -\u003e Invalid PIN\n- UV\u003d1, UP\u003d*, empty PIN -\u003e Invalid option (libfido2 expects an non-empty PIN when UV\u003d1)\n- UV\u003d1, UP\u003d*, wrong PIN -\u003e Invalid PIN\n- UV\u003d1, UP\u003d*, correct PIN -\u003e OK\n\nFor now, I think it\u0027s fine to ask for UP (which shouldn\u0027t ask for PIN, unless the key is built to require PIN for signing).",
+      "parentUuid": "646bb84a_f9639a9d",
+      "revId": "2c28d67e2a8cf856d1dd5401e63aa7d6a12e9ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6212cdc9_604f70ed",
         "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
         "patchSetId": 4
