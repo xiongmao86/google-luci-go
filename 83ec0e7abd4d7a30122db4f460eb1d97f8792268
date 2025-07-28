@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf2a5608_9be1f17b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-28T11:30:57Z",
+      "side": 1,
+      "message": "I did some other changes. But don\u0027t spend time on this one. Still have something to fix. Then I will split it into smaller cl\u0027s.",
+      "revId": "83ec0e7abd4d7a30122db4f460eb1d97f8792268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
