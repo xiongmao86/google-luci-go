@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "908f4635_21d8d540",
+        "filename": "resultdb/pbutil/work_unit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-28T05:41:29Z",
+      "side": 1,
+      "message": "There is already a similar function `MustParseName` in workunits/id.go",
+      "revId": "15b6ba426950920a285abb5b54796a55d421992e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dab6f6c_11b9ff22",
+        "filename": "resultdb/proto/v1/const.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-28T05:41:29Z",
+      "side": 1,
+      "message": "to include a work unit into a another work unit?",
+      "revId": "15b6ba426950920a285abb5b54796a55d421992e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
