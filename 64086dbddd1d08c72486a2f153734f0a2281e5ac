@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22028efb_fbb953fc",
+        "filename": "bisection/server/analyses.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-28T00:31:55Z",
+      "side": 1,
+      "message": "nits: use %q to make the key unique.",
+      "revId": "64086dbddd1d08c72486a2f153734f0a2281e5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cec5d44_30d568e4",
+        "filename": "bisection/server/analyses.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-28T00:31:55Z",
+      "side": 1,
+      "message": "This rely on changepointResult is always populated when `sourcePosition \u003d\u003d 0`. Maybe remove this dependency by split this function into two one dealing with `sourcePosition \u003d\u003d 0` and another dealing with `sourcePosition \u003e 0`, and put the common bit to the caller?",
+      "revId": "64086dbddd1d08c72486a2f153734f0a2281e5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
