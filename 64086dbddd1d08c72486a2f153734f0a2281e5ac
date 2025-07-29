@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e083228_8ed78f7e",
+        "filename": "bisection/server/analyses.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-07-29T04:46:26Z",
+      "side": 1,
+      "message": "I think neither VariantHash nor RefHash allow \"-\", so actually the existing one is enough to ensure uniqueness.",
+      "parentUuid": "22028efb_fbb953fc",
+      "revId": "64086dbddd1d08c72486a2f153734f0a2281e5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cec5d44_30d568e4",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-28T00:31:55Z",
       "side": 1,
       "message": "This rely on changepointResult is always populated when `sourcePosition \u003d\u003d 0`. Maybe remove this dependency by split this function into two one dealing with `sourcePosition \u003d\u003d 0` and another dealing with `sourcePosition \u003e 0`, and put the common bit to the caller?",
+      "revId": "64086dbddd1d08c72486a2f153734f0a2281e5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14da648b_fad00a73",
+        "filename": "bisection/server/analyses.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-07-29T04:46:26Z",
+      "side": 1,
+      "message": "I added a check to `isTestFailureDeterministicallyOngoing` for if the changepoint result is nil or not. I supposed this should be an problem for the existing code too.",
+      "parentUuid": "4cec5d44_30d568e4",
       "revId": "64086dbddd1d08c72486a2f153734f0a2281e5ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
