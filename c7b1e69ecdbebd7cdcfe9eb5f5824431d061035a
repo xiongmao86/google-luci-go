@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e138bae_a13ad178",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-07-29T02:11:07Z",
+      "side": 1,
+      "message": "What are the scenarios that you can foresee where the clients need to finalize the root invocation and the root work unit separately?",
+      "revId": "c7b1e69ecdbebd7cdcfe9eb5f5824431d061035a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
