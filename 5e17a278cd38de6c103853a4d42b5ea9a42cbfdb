@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "02249763_072ee153",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-29T23:52:44Z",
+      "side": 1,
+      "message": "Could share me the link to the metrics that you looked at? Especially for BatchCreateArtifacts, I noticed the limit for a single artifact is 512KiB, it feels like it will exceed 10 MiB quite easily.",
+      "revId": "5e17a278cd38de6c103853a4d42b5ea9a42cbfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "494364e8_91f53c68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-29T23:52:44Z",
+      "side": 1,
+      "message": "Also, are you planning to update Result Sink so that I considers this size limit when batching?",
+      "revId": "5e17a278cd38de6c103853a4d42b5ea9a42cbfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d8cf379b_bc916252",
@@ -20,6 +54,23 @@
         "endLine": 53,
         "endChar": 50
       },
+      "revId": "5e17a278cd38de6c103853a4d42b5ea9a42cbfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03c4e6f7_c277dda4",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-29T23:52:44Z",
+      "side": 1,
+      "message": "The limit mentioned in the RPC comment in recorder.proto is 10 MiB, so we want 10 * 1024 * 1024 here for consistency? \n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:recipes-py/recipe_proto/go.chromium.org/luci/resultdb/proto/v1/recorder.proto;l\u003d335?q\u003drecorder.proto",
       "revId": "5e17a278cd38de6c103853a4d42b5ea9a42cbfdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
