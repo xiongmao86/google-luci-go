@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e46c0d2_e998a12e",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-29T03:32:21Z",
+      "side": 1,
+      "message": "FYI, cancel can fail (e.g. on corp Titan keys).\n\nI don\u0027t think we can handle this, so the best we can do it to return (and allow program to exit with a leaky goroutine).",
+      "revId": "cec29d715c541209645e2035b154cf3d7adea643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

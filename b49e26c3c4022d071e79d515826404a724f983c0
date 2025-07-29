@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d7fefb_2e3cfd44",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-29T03:32:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56b118e4_2a84ec38",
+      "revId": "b49e26c3c4022d071e79d515826404a724f983c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09cc1f68_0710c2f8",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-28T21:27:43Z",
       "side": 1,
       "message": "tests here too",
+      "revId": "b49e26c3c4022d071e79d515826404a724f983c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8bdf3f5_35ab0c2b",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-29T03:32:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09cc1f68_0710c2f8",
       "revId": "b49e26c3c4022d071e79d515826404a724f983c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a420c21_aa971da0",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-29T03:32:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71b554f4_15601dd1",
+      "revId": "b49e26c3c4022d071e79d515826404a724f983c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ba58791_2ca780a9",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-07-28T21:27:43Z",
       "side": 1,
       "message": "I think you can just count errors rather than appending them to a slice.",
+      "revId": "b49e26c3c4022d071e79d515826404a724f983c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51f546f4_95c59869",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-29T03:32:21Z",
+      "side": 1,
+      "message": "I appended errors to surface them to caller (e.g. when every assertion failed).",
+      "parentUuid": "3ba58791_2ca780a9",
       "revId": "b49e26c3c4022d071e79d515826404a724f983c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77fc47f_9d0050d7",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-29T03:32:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7e5d9ed_00920fca",
+      "revId": "b49e26c3c4022d071e79d515826404a724f983c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38002a37_da013bde",
@@ -99,6 +189,30 @@
       "writtenOn": "2025-07-28T21:27:43Z",
       "side": 1,
       "message": "nit: this could be a constructor like `newOptsFromWebAuthn`.  It being a method on an empty struct is unnecessary",
+      "range": {
+        "startLine": 282,
+        "startChar": 15,
+        "endLine": 282,
+        "endChar": 27
+      },
+      "revId": "b49e26c3c4022d071e79d515826404a724f983c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dfac268_8b145925",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-07-29T03:32:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38002a37_da013bde",
       "range": {
         "startLine": 282,
         "startChar": 15,
