@@ -256,6 +256,24 @@ message UpdateRootInvocationRequest {
 message FinalizeRootInvocationRequest {
   // Name of the root invocation to finalize.
   string name = 1 [ (google.api.field_behavior) = REQUIRED ];
+
+  // Describes what to do with the root work unit when finalizing the root
+  // invocation.
+  enum FinalizationScope {
+    // The scope is not specified. Do not use.
+    FINALIZATION_SCOPE_UNSPECIFIED = 0;
+
+    // Do not finalize the root work unit.
+    // FinalizeWorkUnit must be called on on the root work unit separately.
+    EXCLUDE_ROOT_WORK_UNIT = 1;
+
+    // Finalize the root work unit in addition to the root invocation.
+    INCLUDE_ROOT_WORK_UNIT = 2;
+  }
+
+  // Specifies whether to finalize the root work unit along with the root
+  // invocation. Required.
+  FinalizationScope finalization_scope = 2 [ (google.api.field_behavior) = REQUIRED ];
 }
 
 // == Work Units ===============================================================
