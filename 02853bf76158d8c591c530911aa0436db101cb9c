@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd96029_b0a12820",
+        "filename": "milo/ui/src/common/api/error_reporting/utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-29T17:56:18Z",
+      "side": 1,
+      "message": "This is a pretty sophisticated function with a lot of logic that seems to handle a lot of different edge cases - can we add tests for this?\n\nIn this case, the tests would not only help make sure this doesn\u0027t break but would also provide documentation on all of the different cases described.",
+      "revId": "02853bf76158d8c591c530911aa0436db101cb9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
