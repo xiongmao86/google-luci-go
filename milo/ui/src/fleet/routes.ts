@@ -109,6 +109,10 @@ export const fleetRoutes: RouteObject[] = [
             ],
           },
           {
+            path: 'autorepair-history',
+            lazy: () => import('@/fleet/pages/autorepair_history_page'),
+          },
+          {
             path: 'requests',
             children: [
               {
