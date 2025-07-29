@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "339d15d1_2345cab1",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-29T23:46:53Z",
+      "side": 1,
+      "message": "nit: c/CBOR/cbor/",
+      "range": {
+        "startLine": 133,
+        "startChar": 5,
+        "endLine": 133,
+        "endChar": 9
+      },
+      "revId": "7e1e849b78eddfb6900d0e2e61de1b10a6c228dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f52273c_2bdc6da1",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-29T23:46:53Z",
+      "side": 1,
+      "message": "I dunno how reliable the cancel error is.  I\u0027d recommend just cancel, log the error, and wait for the channel.  If they don\u0027t implement cancel correctly, would they really return the right error?\n\nIf we run into a bad impl that ignores the cancel and hangs, then so be it.  I assume that even out of bad impls, most of them will probably timeout at some point.\n\nMaybe also print a debug message \"waiting for cancel\"",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 228,
+        "endChar": 3
+      },
+      "revId": "7e1e849b78eddfb6900d0e2e61de1b10a6c228dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "118be1d4_db84cb2b",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-29T23:46:53Z",
+      "side": 1,
+      "message": "testing best practice: tests should be named and grouped/separated by the thing you\u0027re testing and the behavior you\u0027re testing if there are multiple significant behaviors to tests.\n\ne.g., this test would be `TestNewAssertOptsFromWebAuthn_TypicalRequest` (or `TestNewAssertOptsFromWebAuthn` with a \"typical request\" subtest).",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 40
+      },
+      "revId": "7e1e849b78eddfb6900d0e2e61de1b10a6c228dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "142aab50_c2ac1fe9",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-29T23:46:53Z",
+      "side": 1,
+      "message": "Split out this hash method as a standalone test.  It should only depend on the struct with pre-filled values and shouldn\u0027t be coupled with testing the newAssertOptsFromWebAuthn logic",
+      "range": {
+        "startLine": 76,
+        "startChar": 20,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "revId": "7e1e849b78eddfb6900d0e2e61de1b10a6c228dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aff71c1a_d29d1548",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-29T23:46:53Z",
+      "side": 1,
+      "message": "test should be named after `toWebAuthnResponseData` (the thing being tested)",
+      "range": {
+        "startLine": 143,
+        "startChar": 19,
+        "endLine": 143,
+        "endChar": 41
+      },
+      "revId": "7e1e849b78eddfb6900d0e2e61de1b10a6c228dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
