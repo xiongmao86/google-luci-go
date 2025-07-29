@@ -16,6 +16,41 @@
       "message": "I think it is best to wait for Mostafa to review this CL.\n\nNote that we have previously discussed removing the service worker entirely, as it is not clear how much performance it actually gives us for the complication it imposes.  Noe that offline operation is not a goal of the UI.",
       "revId": "e971c67aaa4a49ec711fb1d0b3c19c36527d1609",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f458dc7a_40367e1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-29T17:40:55Z",
+      "side": 1,
+      "message": "Sounds great! I\u0027m open to removing the service worker entirely if it\u0027s the right choice for the rest of Milo UI - this integration is definitely not critical for the Fleet Console though I am wondering if there might still be speed benefits to the caching even without offline support.\n\nI\u0027ll look forward to hearing more of LUCI UI team\u0027s thoughts on this!",
+      "parentUuid": "ae57af6b_72f5a6db",
+      "revId": "e971c67aaa4a49ec711fb1d0b3c19c36527d1609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b7eaeba_a1785715",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-29T17:40:55Z",
+      "side": 1,
+      "message": "I\u0027m marking this CL as WIP for now as I dig more into the existing cache busting code and try to refine my understanding and our potential approach.",
+      "revId": "e971c67aaa4a49ec711fb1d0b3c19c36527d1609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
