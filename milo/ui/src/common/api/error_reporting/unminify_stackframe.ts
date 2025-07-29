@@ -15,6 +15,8 @@ import ErrorStackParser from 'error-stack-parser';
 import { SourceMapConsumer } from 'source-map';
 
 import {
+  ASTCache,
+  findEnclosingFunctionName,
   getSourceMapUrl,
   trimLeadingParents,
   ANONYMOUS_CALLABLE,
@@ -65,6 +67,7 @@ async function getSourceMapConsumer(
 async function processFrame(
   frame: StackFrame,
   consumerPromise: Promise<SourceMapConsumer | null> | undefined,
+  astCache: ASTCache,
 ): Promise<string> {
   let consumer: SourceMapConsumer | null = null;
 
@@ -93,10 +96,20 @@ async function processFrame(
   // I guess the lib treats it as 0-based.
   originalPos.column++;
 
+  const ast = astCache.get(originalPos.source, consumer);
+  if (ast) {
+    // originalPositionFor parses the original position really good,
+    // but it struggles with the enclosing function names.
+    originalPos.name = findEnclosingFunctionName(
+      ast,
+      originalPos.line,
+      originalPos.column,
+    );
+  }
+
   const name = originalPos.name || frame.functionName || ANONYMOUS_CALLABLE;
   return `    at ${name} (${trimLeadingParents(originalPos.source)}:${originalPos.line}:${originalPos.column})`;
 }
-
 /**
  * Takes a minified Error object and attempts to translate its stack trace
  * to the original source code positions using source maps.
@@ -120,9 +133,10 @@ export async function unminifyError(error: Error): Promise<string> {
     }
   }
 
+  const astCache = new ASTCache();
   const unminifiedLines = await Promise.all(
     stackFrames.map((frame) =>
-      processFrame(frame, consumerPromises.get(frame.fileName || '')),
+      processFrame(frame, consumerPromises.get(frame.fileName || ''), astCache),
     ),
   );
 
