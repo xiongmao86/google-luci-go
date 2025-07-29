@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86c9e92b_70e2ddda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-29T19:37:01Z",
+      "side": 1,
+      "message": "High level comment - there\u0027s a lot of new custom functionality in this CL -  I think we should consider adding tests for some of this",
+      "revId": "496c782c0aedef4d4ea861db10dc924b42b7ffc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a9610a_0fcc445f",
+        "filename": "milo/ui/src/common/api/error_reporting/reporter.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-29T19:37:01Z",
+      "side": 1,
+      "message": "Nit: these hardcoded strings seem like maybe they should be extracted into constants somewhere as they seem like configuration we might want to edit in the future.\n\nAlso, I wonder if the hardcoded domains and project names might be able to use existing constants we have somewhere. \n\nI think we might already have logic to check if we\u0027re in prod or dev somewhere, so we don\u0027t have to write our own new logic for that.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 7
+      },
+      "revId": "496c782c0aedef4d4ea861db10dc924b42b7ffc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6f55017_bd556a14",
+        "filename": "milo/ui/src/common/api/error_reporting/unminify_stackframe.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-29T19:37:01Z",
+      "side": 1,
+      "message": "Could we add a comment explaining what this function does and what it\u0027s responsibility is?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "496c782c0aedef4d4ea861db10dc924b42b7ffc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d958878_97b21818",
+        "filename": "milo/ui/src/common/api/error_reporting/unminify_stackframe.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-29T19:37:01Z",
+      "side": 1,
+      "message": "This string formatter is repeated in many places - can we extra it into shared helper?",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 40
+      },
+      "revId": "496c782c0aedef4d4ea861db10dc924b42b7ffc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2a9204a_d23272e7",
+        "filename": "milo/ui/src/common/api/error_reporting/utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-29T19:37:01Z",
+      "side": 1,
+      "message": "Nit: Add a comment explaining that this gets a source map URL based on a URL to a minified script file?",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "496c782c0aedef4d4ea861db10dc924b42b7ffc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f666015_c89e13da",
+        "filename": "milo/ui/src/fleet/pages/sandbox_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-29T19:37:01Z",
+      "side": 1,
+      "message": "Nit for the future (not needed for this CL): but I think in the future, it could make sense to split up the logging library updates from the changes to integrate that new library into the UI to make the CLs smaller and easier to review. \n\nSee: http://go/smallcls",
+      "revId": "496c782c0aedef4d4ea861db10dc924b42b7ffc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
