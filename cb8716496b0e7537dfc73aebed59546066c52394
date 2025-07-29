@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ba182a8_17a2a859",
+        "filename": "swarming/server/scan/bots_metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-07-29T22:14:24Z",
+      "side": 1,
+      "message": "Added a cache since we go from a constant-time set lookup for ignored dimensions, to iterating across a bunch of regexes. But if that\u0027s unnecessary/yagni, then I can remove and simplify.",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "cb8716496b0e7537dfc73aebed59546066c52394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
