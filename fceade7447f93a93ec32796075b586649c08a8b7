@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c173f61c_ec4b77c8",
+        "filename": "resultdb/internal/workunits/read_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-29T05:45:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b643224b_ab074035",
+      "revId": "fceade7447f93a93ec32796075b586649c08a8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dc6b8f4_65380b2b",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-07-29T04:20:06Z",
       "side": 1,
       "message": "optional: test this insertion in span_test.go.",
+      "revId": "fceade7447f93a93ec32796075b586649c08a8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88eb8a2_d60be42f",
+        "filename": "resultdb/internal/workunits/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-29T05:45:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dc6b8f4_65380b2b",
       "revId": "fceade7447f93a93ec32796075b586649c08a8b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
