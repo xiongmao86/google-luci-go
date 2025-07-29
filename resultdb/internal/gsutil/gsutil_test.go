@@ -52,8 +52,12 @@ func TestGenerateSignedURL(t *testing.T) {
 
 			gsClient, err := storage.NewClient(ctx)
 			assert.Loosely(t, err, should.BeNil)
+			c := Client{
+				GsClient:    gsClient,
+				luciProject: "test-project",
+			}
 
-			url, err := GenerateSignedURL(ctx, gsClient, bucket, object, expiration, opts)
+			url, err := c.GenerateSignedURL(ctx, bucket, object, expiration, opts)
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, url, should.HavePrefix("https://storage.googleapis.com/testBucket/object.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential="))
 		})

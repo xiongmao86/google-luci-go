@@ -19,6 +19,7 @@ import (
 	"strings"
 	"testing"
 
+	"cloud.google.com/go/storage"
 	"google.golang.org/grpc/codes"
 
 	"go.chromium.org/luci/common/testing/ftt"
@@ -94,9 +95,12 @@ func TestListArtifacts(t *testing.T) {
 		srv := newTestResultDBService()
 
 		mustFetch := func(req *pb.ListArtifactsRequest) (arts []*pb.Artifact, token string) {
-			// Add SignedURL opts to ctx
+			// Set up cloud storage test client.
 			opts := testutil.GetSignedURLOptions(ctx)
-			ctx := context.WithValue(ctx, gsutil.Key("signedURLOpts"), opts)
+			ctx := context.WithValue(ctx, gsutil.SignURLOptsKey, opts)
+			gsClient, err := storage.NewClient(ctx)
+			assert.Loosely(t, err, should.BeNil)
+			ctx = context.WithValue(ctx, gsutil.GCSTestClientKey, gsClient)
 
 			res, err := srv.ListArtifacts(ctx, req)
 			assert.Loosely(t, err, should.BeNil)
