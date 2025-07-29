@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc1de971_d8ed4dbf",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-29T03:32:46Z",
+      "side": 1,
+      "message": "Specify the behavior if finalize root work unit is called in addition to having this field set.  Is it an error or is it ignored?  What if the root work unit is already finalized?",
+      "revId": "c7b1e69ecdbebd7cdcfe9eb5f5824431d061035a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e138bae_a13ad178",
         "filename": "resultdb/proto/v1/recorder.proto",
         "patchSetId": 3
