@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fafad9b_8a589af7",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-29T03:52:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc1de971_d8ed4dbf",
+      "revId": "c7b1e69ecdbebd7cdcfe9eb5f5824431d061035a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e138bae_a13ad178",
