@@ -11,15 +11,10 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-
-import { useMemo } from 'react';
-
 import { COMMON_DEVICE_FILTERS } from '@/fleet/config/device_config';
 import { OptionCategory, SelectedOptions } from '@/fleet/types';
 
 import { FilterBar } from '../filter_dropdown/filter_bar';
-
-import { DeviceSearchBar } from './device_search_bar';
 
 export function DeviceListFilterBar({
   filterOptions,
@@ -32,19 +27,8 @@ export function DeviceListFilterBar({
   onSelectedOptionsChange: (newSelectedOptions: SelectedOptions) => void;
   isLoading?: boolean;
 }) {
-  const deviceIds = useMemo(() => {
-    const deviceIdCategory = filterOptions.find((opt) => opt.value === 'id');
-    return deviceIdCategory === undefined ? [] : deviceIdCategory.options;
-  }, [filterOptions]);
-
   return (
     <div css={{ display: 'flex', gap: 8 }}>
-      <DeviceSearchBar
-        options={deviceIds}
-        applySelectedOption={(optionId) =>
-          onSelectedOptionsChange({ id: [optionId] })
-        }
-      />
       <FilterBar
         filterOptions={filterOptions}
         selectedOptions={selectedOptions}
