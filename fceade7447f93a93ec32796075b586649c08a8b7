@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b2e50cb_6891d52b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-29T04:20:06Z",
+      "side": 1,
+      "message": "Looks great!",
+      "revId": "fceade7447f93a93ec32796075b586649c08a8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b643224b_ab074035",
+        "filename": "resultdb/internal/workunits/read_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-29T04:20:06Z",
+      "side": 1,
+      "message": "Optional: Add test for reading `ChildInvocations` as well? Or just add a TODO and do it later when we have methods to insert child invocations.",
+      "revId": "fceade7447f93a93ec32796075b586649c08a8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dc6b8f4_65380b2b",
+        "filename": "resultdb/internal/workunits/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-29T04:20:06Z",
+      "side": 1,
+      "message": "optional: test this insertion in span_test.go.",
+      "revId": "fceade7447f93a93ec32796075b586649c08a8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
