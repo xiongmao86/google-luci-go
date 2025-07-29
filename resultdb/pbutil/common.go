@@ -134,6 +134,23 @@ func ValidateBatchRequestCount(count int) error {
 	return nil
 }
 
+// ValidateBatchRequestCountAndSize validates the request count and total size of a batch request.
+// Sizes are measured using proto.Size.
+func ValidateBatchRequestCountAndSize[T proto.Message](requests []T) error {
+	if err := ValidateBatchRequestCount(len(requests)); err != nil {
+		return err
+	}
+	const limit = 10_000_000 // 10 MB
+	totalSize := 0
+	for _, r := range requests {
+		totalSize += proto.Size(r)
+	}
+	if totalSize > limit {
+		return errors.Fmt("the size of all requests (%d bytes) exceeds %d bytes", totalSize, limit)
+	}
+	return nil
+}
+
 // ValidateEnum returns a non-nil error if the value is not among valid values.
 func ValidateEnum(value int32, validValues map[int32]string) error {
 	if _, ok := validValues[value]; !ok {
