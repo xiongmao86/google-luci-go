@@ -16,9 +16,11 @@ import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
 import CallReceivedIcon from '@mui/icons-material/CallReceived';
 import { Box, Button, Card, Typography } from '@mui/material';
 import { DateTime } from 'luxon';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
-import { useInvocation } from '@/test_investigation/context';
+import { useGoogleAnalytics } from '@/generic_libs/components/google_analytics';
+import { useInvocation, useProject } from '@/test_investigation/context';
+import { isPresubmitRun } from '@/test_investigation/utils/test_info_utils';
 
 import { AnalysisSubsection } from './analysis_subsection';
 import { NextStepsSubsection } from './next_steps_subsection';
@@ -41,6 +43,19 @@ export function RecommendationsSection({
   setExpanded,
 }: RecommendationsSectionProps) {
   const invocation = useInvocation();
+  const { trackEvent } = useGoogleAnalytics();
+  const project = useProject();
+
+  const track = useCallback(
+    (componentName: string) => {
+      trackEvent('user_action', {
+        componentName,
+        project,
+        invocationType: isPresubmitRun(invocation) ? 'presubmit' : 'postsubmit',
+      });
+    },
+    [invocation, project, trackEvent],
+  );
 
   const now = useMemo(() => DateTime.now(), []);
   const lastUpdateTime = useMemo(() => {
@@ -104,6 +119,7 @@ export function RecommendationsSection({
               startIcon={<ArrowOutwardIcon />}
               onClick={() => {
                 setExpanded(false);
+                track('hide_recommendation_details');
               }}
             >
               Hide details
@@ -116,6 +132,7 @@ export function RecommendationsSection({
             startIcon={<CallReceivedIcon />}
             onClick={() => {
               setExpanded(true);
+              track('view_recommendation_details');
             }}
           >
             View details
