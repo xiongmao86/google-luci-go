@@ -12,5 +12,4 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export { UnhandledErrorLogger } from './unhandled_error_logger';
-export { RecoverableLoggerErrorBoundary } from './recoverable_logger_error_boundary';
+export { errorReporter } from './reporter';
