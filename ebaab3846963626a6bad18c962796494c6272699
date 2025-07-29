@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fddb1fc9_e99bcf62",
+        "filename": "milo/ui/src/test_investigation/pages/test_investigate_page/test_investigate_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-29T00:27:04Z",
+      "side": 1,
+      "message": "this will still fail if testInvestigate doesn\u0027t exist, you need:\n\n    if (SETTINGS.testInvestigate?.hatsCUJ) {",
+      "range": {
+        "startLine": 155,
+        "startChar": 32,
+        "endLine": 155,
+        "endChar": 33
+      },
+      "revId": "ebaab3846963626a6bad18c962796494c6272699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
