@@ -16,6 +16,24 @@
       "message": "What are the scenarios that you can foresee where the clients need to finalize the root invocation and the root work unit separately?",
       "revId": "c7b1e69ecdbebd7cdcfe9eb5f5824431d061035a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d27d0d_234f3b2e",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-29T03:21:28Z",
+      "side": 1,
+      "message": "The cases where exclusion might make sense:\n- If a test results upload system wants to wait for all work units to finish before setting something at the invocation level, but wants to export results from the root work unit as soon as it is ready.\n- If the root work unit is delegated to a different system to populate.\n\nDiscussion:\n - For buildbucket, we will be finalizing them together. This makes the other case somewhat theoretical, so we could drop the EXCLUDE_ enum value until a need arose if we really wanted.\n\n- Even if we drop the EXCLUDE_ case, I would like to keep the enum present as the fact we are finalizing the work unit with the root invocation is not self-evident from the RPC name and might trip folks up. Making this field required will force an explicit selection which should make it clear to callers what is going on.\n\n- I see some elegance in still supporting the EXCLUDE_ case (one finalize call per resource), so I\u0027m proposing to keep it in for now.",
+      "parentUuid": "3e138bae_a13ad178",
+      "revId": "c7b1e69ecdbebd7cdcfe9eb5f5824431d061035a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
