@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e408b63_16d75b15",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-07-30T04:32:30Z",
+      "side": 1,
+      "message": "Perhaps we should note that this is atomic operation (same for other Batch* RPCs).",
+      "revId": "a7fae0eafee50f70a89b6024f0293aba0ea98873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7cb7af35_c296d496",
         "filename": "resultdb/proto/v1/recorder.proto",
         "patchSetId": 3
@@ -19,6 +36,98 @@
         "startChar": 11,
         "endLine": 821,
         "endChar": 23
+      },
+      "revId": "a7fae0eafee50f70a89b6024f0293aba0ea98873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ba42c8e_57c70cc2",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-07-30T04:32:30Z",
+      "side": 1,
+      "message": "test exonerations?",
+      "range": {
+        "startLine": 821,
+        "startChar": 11,
+        "endLine": 821,
+        "endChar": 22
+      },
+      "revId": "a7fae0eafee50f70a89b6024f0293aba0ea98873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f9e2d9_b0784628",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-07-30T04:32:30Z",
+      "side": 1,
+      "message": "Q: What will happen if this the client read it? I haven\u0027t looked carefully but it does not seem we are checking if the test result exist\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/internal/services/resultdb/get_artifact.go;l\u003d45",
+      "range": {
+        "startLine": 922,
+        "startChar": 18,
+        "endLine": 923,
+        "endChar": 18
+      },
+      "revId": "a7fae0eafee50f70a89b6024f0293aba0ea98873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7336fb30_8ffdde7f",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-07-30T04:32:30Z",
+      "side": 1,
+      "message": "artifacts",
+      "range": {
+        "startLine": 925,
+        "startChar": 42,
+        "endLine": 925,
+        "endChar": 54
+      },
+      "revId": "a7fae0eafee50f70a89b6024f0293aba0ea98873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4abaaffc_c52af9a7",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-07-30T04:32:30Z",
+      "side": 1,
+      "message": "CreateArtifactRequest",
+      "range": {
+        "startLine": 928,
+        "startChar": 39,
+        "endLine": 928,
+        "endChar": 62
       },
       "revId": "a7fae0eafee50f70a89b6024f0293aba0ea98873",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
