@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5778ea1_591d1f74",
+        "filename": "auth/client/cmd/luci-auth-fido2-plugin/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-07-30T01:39:56Z",
+      "side": 1,
+      "message": "in that case, perhaps we should wait a second or so before giving up (in both cases)?\n\nmy main concern is that I don\u0027t trust the \"no error\" -\u003e \"we can definitely wait\" and \"error\" -\u003e \"we can definitely not wait\" assumption.\n\nThere doesn\u0027t seem to be a standard, or even a way to signal an error in the spec https://www.w3.org/TR/webauthn-2/#sctn-op-cancel\n\nso at least for me I have zero trust in whether an error is returned or not meaning anything.",
+      "parentUuid": "8fcbc7b6_d59aac79",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 228,
+        "endChar": 3
+      },
+      "revId": "7e1e849b78eddfb6900d0e2e61de1b10a6c228dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "118be1d4_db84cb2b",
         "filename": "auth/client/cmd/luci-auth-fido2-plugin/main_test.go",
         "patchSetId": 15
