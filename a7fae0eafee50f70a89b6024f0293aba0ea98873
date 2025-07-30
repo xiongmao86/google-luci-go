@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb7af35_c296d496",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-30T04:19:16Z",
+      "side": 1,
+      "message": "exonerations",
+      "range": {
+        "startLine": 821,
+        "startChar": 11,
+        "endLine": 821,
+        "endChar": 23
+      },
+      "revId": "a7fae0eafee50f70a89b6024f0293aba0ea98873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
