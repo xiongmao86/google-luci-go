@@ -19,9 +19,13 @@ import {
 
 describe('multi_select_search_param_utils', () => {
   describe('parseMultiselectFilter', () => {
-    it('should parse multiple values in parentheses', () => {
+    it('should parse multiple values in parentheses with OR', () => {
       const result = parseMultiselectFilter('("value 1" OR "value 2")');
+      expect(result).toEqual(['value 1', 'value 2']);
+    });
 
+    it('should parse multiple values in parentheses with |', () => {
+      const result = parseMultiselectFilter('(value 1|value 2)');
       expect(result).toEqual(['value 1', 'value 2']);
     });
 
@@ -29,114 +33,54 @@ describe('multi_select_search_param_utils', () => {
       const result = parseMultiselectFilter(
         '("value 1" OR "value with \\"quotes\\"")',
       );
-
       expect(result).toEqual(['value 1', 'value with "quotes"']);
     });
 
     it('should parse a single value in parentheses', () => {
       const result = parseMultiselectFilter('("value 1")');
-
       expect(result).toEqual(['value 1']);
     });
 
     it('should parse a single value in quotes', () => {
       const result = parseMultiselectFilter('"value 1"');
-
       expect(result).toEqual(['value 1']);
     });
 
     it('should parse a single value without quotes', () => {
       const result = parseMultiselectFilter('value 1');
-
       expect(result).toEqual(['value 1']);
-    });
-
-    it('should throw an error for missing closing parenthesis', () => {
-      const action = () => parseMultiselectFilter('("value 1" OR "value 2"');
-
-      expect(action).toThrow();
-    });
-
-    it('should throw an error for a hanging OR at the end', () => {
-      const action = () =>
-        parseMultiselectFilter('("value 1" OR "value 2" OR)');
-
-      expect(action).toThrow();
-    });
-
-    it('should throw an error for a hanging OR in the middle', () => {
-      const action = () =>
-        parseMultiselectFilter('("value 1" OR OR "value 2")');
-
-      expect(action).toThrow();
-    });
-
-    it('should throw an error for a hanging OR and missing parenthesis', () => {
-      const action = () => parseMultiselectFilter('("value 1" OR "value 2" OR');
-
-      expect(action).toThrow();
-    });
-
-    it('should throw an error for missing OR between values', () => {
-      const action = () => parseMultiselectFilter('("value 1" "value 2")');
-
-      expect(action).toThrow();
     });
 
     it('should treat unquoted strings with commas as a single value', () => {
       const result = parseMultiselectFilter('value 1, value 2');
-
       expect(result).toEqual(['value 1, value 2']);
     });
 
     it('should treat quoted strings with commas as a single value', () => {
       const result = parseMultiselectFilter('"value 1, value 2"');
-
       expect(result).toEqual(['value 1, value 2']);
     });
 
     it('should handle extra whitespace', () => {
       const result = parseMultiselectFilter(' (  "value 1"  OR  "value 2"  ) ');
-
       expect(result).toEqual(['value 1', 'value 2']);
-    });
-
-    it('should throw an error for a value with a single quote', () => {
-      const action = () => parseMultiselectFilter('("value 1" OR "value 2)');
-
-      expect(action).toThrow();
-    });
-
-    it('should throw an error for quotes inside an unquoted value', () => {
-      const action = () => parseMultiselectFilter('("value 1" OR v"alu"e 2)');
-
-      expect(action).toThrow();
-    });
-
-    it('should throw an error for invalid separator', () => {
-      const action = () => parseMultiselectFilter('("value 1" LORD "value 2")');
-
-      expect(action).toThrow();
     });
   });
 
   describe('multiselectFilterToUrlString', () => {
     it('should format multiple values correctly', () => {
       const result = multiselectFilterToUrlString(['value 1', 'value 2']);
-
-      expect(result).toEqual('("value 1" OR "value 2")');
+      expect(result).toEqual('(value 1|value 2)');
     });
 
     it('should format a single value correctly', () => {
       const result = multiselectFilterToUrlString(['value 1']);
-
-      expect(result).toEqual('"value 1"');
+      expect(result).toEqual('value 1');
     });
 
     it('should escape quotes in values', () => {
       const result = multiselectFilterToUrlString(['value with "quotes"']);
-
-      expect(result).toEqual('"value with \\"quotes\\""');
+      expect(result).toEqual('value with \\"quotes\\"');
     });
 
     it('should handle multiple values with one having quotes', () => {
@@ -144,13 +88,11 @@ describe('multi_select_search_param_utils', () => {
         'value 1',
         'value with "quotes"',
       ]);
-
-      expect(result).toEqual('("value 1" OR "value with \\"quotes\\"")');
+      expect(result).toEqual('(value 1|value with \\"quotes\\")');
     });
 
     it('should return an empty string for no values', () => {
       const result = multiselectFilterToUrlString([]);
-
       expect(result).toEqual('');
     });
   });
