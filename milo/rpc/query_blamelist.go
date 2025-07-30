@@ -107,15 +107,15 @@ func (s *MiloInternalService) QueryBlamelist(ctx context.Context, req *milopb.Qu
 
 			curGC := &buildbucketpb.GitilesCommit{Host: req.GitilesCommit.Host, Project: req.GitilesCommit.Project, Id: commit.Id}
 			c <- func() error {
-				// Check whether this commit has an associated build.
+				// Check whether this commit has an associated succeeded build.
 				hasAssociatedBuild := false
 				err := datastore.Run(ctx, q.Eq("BlamelistPins", protoutil.GitilesBuildSet(curGC)), func(build *model.BuildSummary) error {
 					switch build.Summary.Status {
-					case milostatus.InfraFailure, milostatus.Expired, milostatus.Canceled:
-						return nil
-					default:
+					case milostatus.Success, milostatus.Warning:
 						hasAssociatedBuild = true
 						return datastore.Stop
+					default:
+						return nil // Skip failures, infra failures, etc.
 					}
 				})
 				if err != nil {
