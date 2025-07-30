@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fd4bf58_d64d74d4",
+        "filename": "milo/ui/src/fleet/components/columns/use_column_management.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-30T13:19:34Z",
+      "side": 1,
+      "message": "Thanks for refined tests. I realize that this hook doesn\u0027t only manage column highlighting (as I suggested earlier offline) but also grid column visibility at least (and local storage as you mentioned).",
+      "revId": "7bb80fe1563d7aa7fe2dc7a33cc52d3995dced27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
