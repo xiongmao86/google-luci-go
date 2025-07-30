@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c063924c_4e204908",
+        "filename": "milo/ui/src/fleet/routes.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-30T05:01:50Z",
+      "side": 1,
+      "message": "We may want this route to be platform scoped - autorepair triggering, at least as we\u0027re implementing it here, will only exist for ChromeOS devices, so I think it may make sense to put this page under the ChromeOS platform path.",
+      "range": {
+        "startLine": 80,
+        "startChar": 11,
+        "endLine": 80,
+        "endChar": 32
+      },
+      "revId": "34f36ff3dff6bb4e129acad354290d4b17f5f5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef2b4dac_31ce3ce0",
         "filename": "milo/ui/src/fleet/routes.ts",
         "patchSetId": 2
