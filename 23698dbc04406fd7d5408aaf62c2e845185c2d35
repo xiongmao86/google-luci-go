@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a771052_71d5226a",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-30T06:41:42Z",
+      "side": 1,
+      "message": "FTI: We never verified that we can sign enough URLs without hitting quota limits here.  This is something we will need to verify once the implementation is working and there are some artifacts to query.",
+      "revId": "23698dbc04406fd7d5408aaf62c2e845185c2d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5551d7f3_7719cd5d",
+        "filename": "resultdb/internal/services/resultdb/list_artifacts.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-30T06:41:42Z",
+      "side": 1,
+      "message": "Not introduced by this CL, but shouldn\u0027t this only be called if the user has PermGetArtifact?  I can\u0027t see this being checked above.  Likewise with QueryArtifact.",
+      "range": {
+        "startLine": 107,
+        "startChar": 13,
+        "endLine": 107,
+        "endChar": 30
+      },
+      "revId": "23698dbc04406fd7d5408aaf62c2e845185c2d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
