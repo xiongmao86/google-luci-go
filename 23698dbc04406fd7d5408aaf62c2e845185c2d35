@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ab98ec_cfc19c7d",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-30T23:52:02Z",
+      "side": 1,
+      "message": "I don\u0027t see any limit for creating a signed URL here [1], but I think this call might be bounded by the underlying `projects.serviceAccounts.signBlob` call, which has a limit of 60,000 calls per minutes (1000 QPS) [2]. It will be more clear when we get some live traffic. \n\nBut in case this is the limit, it will very likely be exceeded by requests from LUCI Analysis (exporting artifact metadata to BigQuery), and it doesn\u0027t need the url, I can just add a mask for that query. \n\n\n[1]https://cloud.google.com/storage/quotas#objects \n[2]https://screenshot.googleplex.com/3MHRhNRvr5juP9T",
+      "parentUuid": "0a771052_71d5226a",
+      "revId": "23698dbc04406fd7d5408aaf62c2e845185c2d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5551d7f3_7719cd5d",
