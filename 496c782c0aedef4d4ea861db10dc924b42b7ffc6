@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76fc1127_e22addfb",
+        "filename": "milo/ui/src/common/api/error_reporting/reporter.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-30T10:00:38Z",
+      "side": 1,
+      "message": "Actually as you mentioned this I think I can extract them to the environment variables. I guess it will be much better.\nRegarding the check whether we are in prod or in dev didn\u0027t found a good way to do that. We can differentiate local development from the dev, but the `luci-milo` from `luci-milo-dev` not sure. Maybe the backend has that information. In the worst case I can include that info in the environment variable as well. Let me now what you think.\nBut if you don\u0027t mind I would like to create a separate cl for that as it is gonna touch couple of other files, so don\u0027t wanna make this messy cl even messier 😊",
+      "parentUuid": "71a9610a_0fcc445f",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 7
+      },
+      "revId": "496c782c0aedef4d4ea861db10dc924b42b7ffc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6f55017_bd556a14",
         "filename": "milo/ui/src/common/api/error_reporting/unminify_stackframe.ts",
         "patchSetId": 2
