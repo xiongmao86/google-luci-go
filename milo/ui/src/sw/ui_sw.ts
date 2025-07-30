@@ -23,8 +23,6 @@ import { NavigationRoute, registerRoute } from 'workbox-routing';
 
 import { Prefetcher } from '@/common/sw_utils/prefetch';
 
-import { createHandlerBoundToURL } from './stale_while_revalidate';
-
 // Tell TSC that this is a ServiceWorker script.
 declare const self: ServiceWorkerGlobalScope;
 
@@ -111,15 +109,11 @@ self.addEventListener('fetch', async (e) => {
 
   registerRoute(
     new NavigationRoute(
-      createHandlerBoundToURL('/ui/index.html', {
-        // Do not serve cache if the service worker is more than one week old.
-        // This ensures that any version we deployed to prod will be purged
-        // after one week. Without this, any version can be cached effectively
-        // indefinitely because purging that version requires each user to visit
-        // LUCI UI (on each hosted domain) at least once, and the first visit
-        // since the last update still uses the old version.
-        staleWhileRevalidate: 7 * 24 * 60 * 60 * 1000,
-      }),
+      () => {
+        // Always fetch '/ui/index.html' for navigation requests.
+        // This avoids caching index.html, which simplifies cache busting.
+        return fetch('/ui/index.html');
+      },
       {
         // Only handle defined routes so when the user visits a newly added
         // route, the service worker won't serve an old cache, causing the user
