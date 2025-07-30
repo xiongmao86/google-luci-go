@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12e62b06_860ce68a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-30T13:08:49Z",
+      "side": 1,
+      "message": "Leaving a comment as we need to wait with the search bar until we enable the FF for the in column filtering",
+      "revId": "ad5a1e4b5b7ecd350173f3a2789141cf1450eba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
