@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c169b0df_c3fda23d",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-30T05:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e408b63_16d75b15",
+      "revId": "a7fae0eafee50f70a89b6024f0293aba0ea98873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cb7af35_c296d496",
@@ -64,6 +82,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2860da3a_65a85f07",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-30T05:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ba42c8e_57c70cc2",
+      "range": {
+        "startLine": 821,
+        "startChar": 11,
+        "endLine": 821,
+        "endChar": 22
+      },
+      "revId": "a7fae0eafee50f70a89b6024f0293aba0ea98873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "029d7de8_18b2b4ba",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-30T05:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb7af35_c296d496",
+      "range": {
+        "startLine": 821,
+        "startChar": 11,
+        "endLine": 821,
+        "endChar": 23
+      },
+      "revId": "a7fae0eafee50f70a89b6024f0293aba0ea98873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59f9e2d9_b0784628",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-07-30T04:32:30Z",
       "side": 1,
       "message": "Q: What will happen if this the client read it? I haven\u0027t looked carefully but it does not seem we are checking if the test result exist\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/internal/services/resultdb/get_artifact.go;l\u003d45",
+      "range": {
+        "startLine": 922,
+        "startChar": 18,
+        "endLine": 923,
+        "endChar": 18
+      },
+      "revId": "a7fae0eafee50f70a89b6024f0293aba0ea98873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4106b657_17257e25",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-30T05:24:24Z",
+      "side": 1,
+      "message": "The point about artifacts being created before test results is basically documenting the present behaviour. It seems a challenging to change and will make uploads harder for clients so I am accepting it as a feature.\n\nAs for not being able to read them later, I\u0027m reserving the right to change RPCs in future to say the orphaned artifacts do not exist - basically, do not use this functionality deliberately.\n\nCurrently, they will probably be readable. That said, I think the artifacts export may have a bug (or quirk?) that such artifacts are exported as invocation-level artifacts.",
+      "parentUuid": "59f9e2d9_b0784628",
       "range": {
         "startLine": 922,
         "startChar": 18,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dbd97df_d246040d",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-30T05:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7336fb30_8ffdde7f",
+      "range": {
+        "startLine": 925,
+        "startChar": 42,
+        "endLine": 925,
+        "endChar": 54
+      },
+      "revId": "a7fae0eafee50f70a89b6024f0293aba0ea98873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4abaaffc_c52af9a7",
@@ -123,6 +237,30 @@
       "writtenOn": "2025-07-30T04:32:30Z",
       "side": 1,
       "message": "CreateArtifactRequest",
+      "range": {
+        "startLine": 928,
+        "startChar": 39,
+        "endLine": 928,
+        "endChar": 62
+      },
+      "revId": "a7fae0eafee50f70a89b6024f0293aba0ea98873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2044f952_f454e397",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-30T05:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4abaaffc_c52af9a7",
       "range": {
         "startLine": 928,
         "startChar": 39,
