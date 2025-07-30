@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b76b4875_5f3e4b8a",
+        "filename": "milo/ui/src/common/api/error_reporting/unminify_stackframe.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-30T09:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6f55017_bd556a14",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "496c782c0aedef4d4ea861db10dc924b42b7ffc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d958878_97b21818",
@@ -77,6 +101,30 @@
       "writtenOn": "2025-07-29T19:37:01Z",
       "side": 1,
       "message": "This string formatter is repeated in many places - can we extra it into shared helper?",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 40
+      },
+      "revId": "496c782c0aedef4d4ea861db10dc924b42b7ffc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e4b5dd_77a17341",
+        "filename": "milo/ui/src/common/api/error_reporting/unminify_stackframe.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-30T09:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d958878_97b21818",
       "range": {
         "startLine": 72,
         "startChar": 0,
@@ -112,6 +160,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e3eef1b6_dd072fe8",
+        "filename": "milo/ui/src/common/api/error_reporting/utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-30T09:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2a9204a_d23272e7",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "496c782c0aedef4d4ea861db10dc924b42b7ffc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5f666015_c89e13da",
         "filename": "milo/ui/src/fleet/pages/sandbox_page.tsx",
         "patchSetId": 2
@@ -123,6 +195,24 @@
       "writtenOn": "2025-07-29T19:37:01Z",
       "side": 1,
       "message": "Nit for the future (not needed for this CL): but I think in the future, it could make sense to split up the logging library updates from the changes to integrate that new library into the UI to make the CLs smaller and easier to review. \n\nSee: http://go/smallcls",
+      "revId": "496c782c0aedef4d4ea861db10dc924b42b7ffc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07142963_465a78dc",
+        "filename": "milo/ui/src/fleet/pages/sandbox_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-30T09:38:43Z",
+      "side": 1,
+      "message": "Totally agree. That part could have also been separated. Will try to make them smaller next time.",
+      "parentUuid": "5f666015_c89e13da",
       "revId": "496c782c0aedef4d4ea861db10dc924b42b7ffc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
