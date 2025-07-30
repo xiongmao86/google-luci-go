@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9d8052f_d3222eb3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-30T01:45:01Z",
+      "side": 1,
+      "message": "Will discuss more offline as the links are internal.\n\nA couple of relevant links, but in short, the artifact requests seem to be limited from ResultSink side to 2MiB:\n- https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/sink/sink.go;l\u003d289?q\u003d%221024%22%20result%20sink\n- \nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/sink/artifact_uploader.go;l\u003d186",
+      "parentUuid": "02249763_072ee153",
+      "revId": "5e17a278cd38de6c103853a4d42b5ea9a42cbfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "494364e8_91f53c68",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-29T23:52:44Z",
       "side": 1,
       "message": "Also, are you planning to update Result Sink so that I considers this size limit when batching?",
+      "revId": "5e17a278cd38de6c103853a4d42b5ea9a42cbfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bce3016_116c4144",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-30T01:45:01Z",
+      "side": 1,
+      "message": "For artifacts at least it is cleaned up now.",
+      "parentUuid": "494364e8_91f53c68",
       "revId": "5e17a278cd38de6c103853a4d42b5ea9a42cbfdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
       "writtenOn": "2025-07-29T23:52:44Z",
       "side": 1,
       "message": "The limit mentioned in the RPC comment in recorder.proto is 10 MiB, so we want 10 * 1024 * 1024 here for consistency? \n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:recipes-py/recipe_proto/go.chromium.org/luci/resultdb/proto/v1/recorder.proto;l\u003d335?q\u003drecorder.proto",
+      "revId": "5e17a278cd38de6c103853a4d42b5ea9a42cbfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75d659a9_6577cd93",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-30T01:45:01Z",
+      "side": 1,
+      "message": "Yes, good catch!",
+      "parentUuid": "03c4e6f7_c277dda4",
       "revId": "5e17a278cd38de6c103853a4d42b5ea9a42cbfdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
