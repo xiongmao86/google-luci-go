@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d6d6d0a_6424dc2e",
+        "filename": "milo/ui/src/fleet/pages/autorepair_history_page/autorepair_history_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-30T01:39:13Z",
+      "side": 1,
+      "message": "Per other comment, let\u0027s call this the AdminTasksPage or similar instead of making it autorepair specific - I think we will want this page to be more general if it will be a separate page.",
+      "revId": "34f36ff3dff6bb4e129acad354290d4b17f5f5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2b4dac_31ce3ce0",
+        "filename": "milo/ui/src/fleet/routes.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-30T01:39:13Z",
+      "side": 1,
+      "message": "I think I would rather call this page \"admin-tasks\" or similar because I would anticipate that one day we might want to extend it to include tasks that are not just autorepair. ie: the same UX problem will apply for things like force redeploying DUTs, leasing, etc, and it would be better to just make one page for all of them instead of one page per task type.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 12
+      },
+      "revId": "34f36ff3dff6bb4e129acad354290d4b17f5f5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
