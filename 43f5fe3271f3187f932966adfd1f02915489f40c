@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f903eb_0c5891c8",
+        "filename": "milo/ui/src/fleet/components/columns/use_column_management.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-30T11:54:51Z",
+      "side": 1,
+      "message": "discussed offline, we\u0027ll figure out in the next tickets",
+      "parentUuid": "d417c630_6d13f46c",
+      "revId": "43f5fe3271f3187f932966adfd1f02915489f40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd4e8562_214562b9",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-29T14:51:43Z",
       "side": 1,
       "message": "Nit: We could use `if (temporaryColumnIds.includes(colDef.field)) || (highlightedColumnIds.includes(colDef.field))` since the extra definitions are the same.",
+      "revId": "43f5fe3271f3187f932966adfd1f02915489f40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa6b467d_645d369b",
+        "filename": "milo/ui/src/fleet/components/columns/use_column_management.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-30T11:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd4e8562_214562b9",
       "revId": "43f5fe3271f3187f932966adfd1f02915489f40c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7886d5f_64b12de6",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-30T11:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e27df52_904e0318",
+      "revId": "43f5fe3271f3187f932966adfd1f02915489f40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bba7fc6_e519bca1",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-07-29T14:51:43Z",
       "side": 1,
       "message": "I think I have the same observation as before. We want to highlight all filtered items but we also want to know which ones are actually temporary somehow.",
+      "revId": "43f5fe3271f3187f932966adfd1f02915489f40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd32f4bf_27a15472",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/resource_requests_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-30T11:54:51Z",
+      "side": 1,
+      "message": "discussed offline, we\u0027ll figure out in the next tickets",
+      "parentUuid": "1bba7fc6_e519bca1",
       "revId": "43f5fe3271f3187f932966adfd1f02915489f40c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
