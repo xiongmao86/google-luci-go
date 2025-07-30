@@ -39,6 +39,30 @@
       },
       "revId": "23698dbc04406fd7d5408aaf62c2e845185c2d35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2a53124_21a012bd",
+        "filename": "resultdb/internal/services/resultdb/list_artifacts.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-30T07:36:49Z",
+      "side": 1,
+      "message": "I don\u0027t know what\u0027s the original security model, but according to the security model in work unit design[1], `resultdb.artifacts.list` seems enough to read all fields, and this is checked in QueryArtifacts and ListArtifacts against the queried invocations.  `resultdb.artifacts.listLimited` (which required permission upgrade with `resultdb.artifacts.get` ) seems not been implemented yet. \n\nhttps://docs.google.com/document/d/14DG9QhqoP6CHZTUW7KF08IzfaoBGdLkXcakCWB9t2AQ/edit?tab\u003dt.0#heading\u003dh.s9cf5k95d9hj",
+      "parentUuid": "5551d7f3_7719cd5d",
+      "range": {
+        "startLine": 107,
+        "startChar": 13,
+        "endLine": 107,
+        "endChar": 30
+      },
+      "revId": "23698dbc04406fd7d5408aaf62c2e845185c2d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
