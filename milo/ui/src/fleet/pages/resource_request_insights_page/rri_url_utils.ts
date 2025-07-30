@@ -23,12 +23,10 @@ export const multiselectFilterToUrlString = (values: string[]): string => {
   }
 
   if (values.length === 1) {
-    return '"' + escapeQuotes(values[0]) + '"';
+    return escapeQuotes(values[0]);
   }
 
-  return (
-    '(' + values.map((v) => '"' + escapeQuotes(v) + '"').join(' OR ') + ')'
-  );
+  return '(' + values.map((v) => escapeQuotes(v)).join('|') + ')';
 };
 
 export const parseMultiselectFilter = (str?: string): string[] | undefined => {
@@ -37,46 +35,27 @@ export const parseMultiselectFilter = (str?: string): string[] | undefined => {
   }
 
   const trimmed = str.trim();
-  if (trimmed.startsWith('"') && trimmed.endsWith('"')) {
-    // single value in quotes
-    return [trimmed.slice(1, -1)];
-  }
-  if (trimmed.startsWith('(')) {
+  if (trimmed.startsWith('(') && trimmed.endsWith(')')) {
     // multiple values in parentheses
-    if (!trimmed.endsWith(')')) {
-      throw new Error('Missing closing parenthesis');
-    }
-
-    const values = trimmed
-      .slice(1, -1)
-      .split(/OR/)
-      .map((s) => s.trim());
-
-    if (values.some((v) => v === '')) {
-      throw new Error('Found a hanging ORs');
-    }
+    const inner = trimmed.slice(1, -1);
+    // The separator can be OR for legacy reasons, or | for the new format
+    const separator = inner.includes(' OR ') ? / OR / : '|';
+    const values = inner.split(separator).map((s) => s.trim());
 
     return values.map((v) => {
-      const quotesCount = (v.match(/"/g) || []).length;
-      const escapedQuotesCount = (v.match(/\\"/g) || []).length;
-      const unescapedQuotesCount = quotesCount - escapedQuotesCount;
-      if (unescapedQuotesCount !== 0 && unescapedQuotesCount !== 2) {
-        throw new Error('Wrong number of quotes in value: ' + v);
-      }
-
-      if (unescapedQuotesCount === 2) {
-        if (!v.startsWith('"') || !v.endsWith('"')) {
-          throw new Error('Missing closing quote');
-        }
+      // remove quotes if they exist
+      if (v.startsWith('"') && v.endsWith('"')) {
         return processEscapedQuotes(v.slice(1, -1));
       }
-
       return processEscapedQuotes(v);
     });
   }
 
-  // single value without quotes, we should return untrimmed one
-  return [str];
+  // single value, may or may not have quotes
+  if (trimmed.startsWith('"') && trimmed.endsWith('"')) {
+    return [processEscapedQuotes(trimmed.slice(1, -1))];
+  }
+  return [trimmed];
 };
 
 const processEscapedQuotes = (str: string): string => {
