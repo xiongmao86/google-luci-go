@@ -22,6 +22,7 @@ import (
 	"testing"
 	"time"
 
+	"cloud.google.com/go/storage"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/protobuf/encoding/prototext"
 
@@ -123,8 +124,12 @@ func TestGetArtifact(t *testing.T) {
 			)
 			const name = "invocations/inv/artifacts/a"
 			req := &pb.GetArtifactRequest{Name: name}
+			// Set up cloud storage test client.
 			opts := testutil.GetSignedURLOptions(ctx)
-			ctx := context.WithValue(ctx, gsutil.Key("signedURLOpts"), opts)
+			ctx := context.WithValue(ctx, &gsutil.SignURLOptsKey, opts)
+			gsClient, err := storage.NewClient(ctx)
+			assert.Loosely(t, err, should.BeNil)
+			ctx = context.WithValue(ctx, &gsutil.GCSTestClientKey, gsClient)
 
 			art, err := srv.GetArtifact(ctx, req)
 			assert.Loosely(t, err, should.BeNil)
