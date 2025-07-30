@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "668c986b_7fe4d669",
+        "filename": "milo/ui/src/common/api/error_reporting/reporter.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-30T16:23:29Z",
+      "side": 1,
+      "message": "Sounds good - doing this is a separate CL is a great idea - will also make it easier to review",
+      "parentUuid": "76fc1127_e22addfb",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 7
+      },
+      "revId": "496c782c0aedef4d4ea861db10dc924b42b7ffc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6f55017_bd556a14",
         "filename": "milo/ui/src/common/api/error_reporting/unminify_stackframe.ts",
         "patchSetId": 2
