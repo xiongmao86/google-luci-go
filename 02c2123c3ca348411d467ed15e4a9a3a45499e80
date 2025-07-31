@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf9ca555_dab5fb84",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-31T03:56:33Z",
+      "side": 1,
+      "message": "Yes, those uploaded through ResultSink\u0027s support for structured test IDs.",
+      "parentUuid": "f0467f6e_06278381",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 34
+      },
+      "revId": "02c2123c3ca348411d467ed15e4a9a3a45499e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ad607d8_fd9463d3",
@@ -59,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2488744d_f17ad858",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-31T03:56:33Z",
+      "side": 1,
+      "message": "I reworded this to be more clear.",
+      "parentUuid": "511c9458_3522b8db",
+      "revId": "02c2123c3ca348411d467ed15e4a9a3a45499e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6f18c15_e9d57793",
@@ -72,6 +114,30 @@
       "writtenOn": "2025-07-31T03:49:17Z",
       "side": 1,
       "message": "So the moduleIdentifier will be added to the Artifact proto?",
+      "range": {
+        "startLine": 176,
+        "startChar": 50,
+        "endLine": 176,
+        "endChar": 71
+      },
+      "revId": "02c2123c3ca348411d467ed15e4a9a3a45499e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "232b3b4b_f7647af9",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-31T03:56:33Z",
+      "side": 1,
+      "message": "It is there already, see `test_id_structured`. The variant is currently missing, I intend to add it.",
+      "parentUuid": "c6f18c15_e9d57793",
       "range": {
         "startLine": 176,
         "startChar": 50,
