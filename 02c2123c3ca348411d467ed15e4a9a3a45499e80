@@ -193,6 +193,30 @@
       },
       "revId": "02c2123c3ca348411d467ed15e4a9a3a45499e80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46375d2e_b401e079",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-31T05:26:41Z",
+      "side": 1,
+      "message": "I think this make sense from TF\u0027s perspective, it can create work units with this module_id set, and set all the included test result with the same module.",
+      "parentUuid": "e7f51439_721a39a6",
+      "range": {
+        "startLine": 180,
+        "startChar": 2,
+        "endLine": 183,
+        "endChar": 4
+      },
+      "revId": "02c2123c3ca348411d467ed15e4a9a3a45499e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
