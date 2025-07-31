@@ -61,6 +61,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6f18c15_e9d57793",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-07-31T03:49:17Z",
+      "side": 1,
+      "message": "So the moduleIdentifier will be added to the Artifact proto?",
+      "range": {
+        "startLine": 176,
+        "startChar": 50,
+        "endLine": 176,
+        "endChar": 71
+      },
+      "revId": "02c2123c3ca348411d467ed15e4a9a3a45499e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39ba1d8c_1b7cc540",
         "filename": "resultdb/proto/v1/work_unit.proto",
         "patchSetId": 3
