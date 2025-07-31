@@ -70,6 +70,30 @@
       },
       "revId": "f369fa42829220c8e2f72ca6d9d5bd0b776e8c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f79f0c67_2befab17",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-07-31T05:33:46Z",
+      "side": 1,
+      "message": "\u003e Perhaps there are some other uploaders which will need to be changed a bit\n\nYes, for example in AnTS Relay they are uploading all test results within a zip file to the same AnTS work unit. There is no guarantee that those test results belong to the same module.",
+      "parentUuid": "a9648760_1c48234c",
+      "range": {
+        "startLine": 176,
+        "startChar": 43,
+        "endLine": 177,
+        "endChar": 53
+      },
+      "revId": "f369fa42829220c8e2f72ca6d9d5bd0b776e8c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
