@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b2da280_af9e9818",
+        "filename": "luci_notify/notify/builder_health_notifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-31T02:59:39Z",
+      "side": 1,
+      "message": "suggest using this also for the task title (that is seen in http requests)",
+      "range": {
+        "startLine": 100,
+        "startChar": 21,
+        "endLine": 100,
+        "endChar": 29
+      },
+      "revId": "736cc9f08422322dc53108e1c38da9be27b64665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
