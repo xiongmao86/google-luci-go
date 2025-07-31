@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ad607d8_fd9463d3",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-07-31T03:44:47Z",
+      "side": 1,
+      "message": "This description makes it sound like the module _must_ be set, ie. every workunit containing test results or artifacts must have the module set (it cannot be unset).  Is this intentional?  Is this compatible with android (e.g. do higher level work units ever upload artifacts)?",
+      "revId": "02c2123c3ca348411d467ed15e4a9a3a45499e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
