@@ -16,6 +16,24 @@
       "message": "Does the following test pass? Should all the following requests return bad request error because these two work units need two different update token?",
       "revId": "868642338e94f3df310a7c8598d4a96d76406e3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc622ba0_408b2402",
+        "filename": "resultdb/internal/services/recorder/batch_finalize_work_units_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-31T03:27:33Z",
+      "side": 1,
+      "message": "You\u0027re right, the test was failing. Fixed.",
+      "parentUuid": "d1e256e2_2c46eee7",
+      "revId": "868642338e94f3df310a7c8598d4a96d76406e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
