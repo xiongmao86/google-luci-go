@@ -12,19 +12,36 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import * as React from 'react';
+
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 
 jest.mock('@/generic_libs/hooks/synced_search_params');
 let searchParams = new URLSearchParams();
 
+export const setSearchParams = (
+  newSearchParams: URLSearchParams | ((p: URLSearchParams) => URLSearchParams),
+) => {
+  if (newSearchParams instanceof Function) {
+    searchParams = newSearchParams(searchParams);
+  } else {
+    searchParams = newSearchParams;
+  }
+};
+
 export const fakeUseSyncedSearchParams = () => {
   searchParams = new URLSearchParams(); // clear searchParams
 
   const mockUseSyncedSearchParams = useSyncedSearchParams as jest.Mock;
-  mockUseSyncedSearchParams.mockReturnValue([
-    searchParams,
-    (newSearchParams: URLSearchParams) => {
-      searchParams = newSearchParams;
-    },
-  ]);
+  mockUseSyncedSearchParams.mockImplementation(() => {
+    const [sp, ssp] = React.useState(searchParams);
+    const set = (
+      updater: URLSearchParams | ((p: URLSearchParams) => URLSearchParams),
+    ) => {
+      const newSp = updater instanceof Function ? updater(sp) : updater;
+      ssp(newSp);
+      searchParams = newSp;
+    };
+    return [sp, set];
+  });
 };
