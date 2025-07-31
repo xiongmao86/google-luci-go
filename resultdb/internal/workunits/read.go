@@ -31,6 +31,7 @@ import (
 	"go.chromium.org/luci/resultdb/internal/invocations/invocationspb"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/internal/tracing"
+	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
@@ -131,50 +132,23 @@ func ReadRealms(ctx context.Context, ids []ID) (realms []string, err error) {
 	ctx, ts := tracing.Start(ctx, "resultdb.workunits.ReadRealms")
 	defer func() { tracing.End(ts, err) }()
 
-	if err := validateIDs(ids); err != nil {
-		return nil, err
-	}
-	if len(ids) == 0 {
-		return nil, nil
-	}
-
-	realms = make([]string, len(ids))
-
-	// No need to dedup keys going into Spanner, Cloud Spanner always behaves
-	// as if the key is only specified once.
-	var keys []spanner.Key
-	for _, id := range ids {
-		keys = append(keys, id.Key())
-	}
-
-	resultMap := make(map[ID]string, len(ids))
-
 	var b spanutil.Buffer
-	columns := []string{"RootInvocationShardId", "WorkUnitId", "Realm"}
-	err = span.Read(ctx, "WorkUnits", spanner.KeySetFromKeys(keys...), columns).Do(func(r *spanner.Row) error {
+	parseRow := func(r *spanner.Row) (ID, string, error) {
 		var rootInvocationShardID string
 		var workUnitID string
 		var realm string
 		err := b.FromSpanner(r, &rootInvocationShardID, &workUnitID, &realm)
 		if err != nil {
-			return errors.Fmt("read spanner row for work unit: %w", err)
+			return ID{}, "", err
 		}
-		id := IDFromRowID(rootInvocationShardID, workUnitID)
-		resultMap[id] = realm
-		return nil
-	})
+		return IDFromRowID(rootInvocationShardID, workUnitID), realm, nil
+	}
+
+	resultMap, err := readRows(ctx, ids, []string{"Realm"}, parseRow)
 	if err != nil {
 		return nil, err
 	}
-
-	for i, id := range ids {
-		realm, ok := resultMap[id]
-		if !ok {
-			return nil, appstatus.Errorf(codes.NotFound, "%q not found", id.Name())
-		}
-		realms[i] = realm
-	}
-	return realms, nil
+	return rowsForIDs(resultMap, ids)
 }
 
 // ReadStates reads the state of the given work units. If any of the work
@@ -185,50 +159,24 @@ func ReadStates(ctx context.Context, ids []ID) (states []pb.WorkUnit_State, err 
 	ctx, ts := tracing.Start(ctx, "resultdb.workunits.ReadStates")
 	defer func() { tracing.End(ts, err) }()
 
-	if err := validateIDs(ids); err != nil {
-		return nil, err
-	}
-	if len(ids) == 0 {
-		return nil, nil
-	}
-
-	states = make([]pb.WorkUnit_State, len(ids))
-
-	// No need to dedup keys going into Spanner, Cloud Spanner always behaves
-	// as if the key is only specified once.
-	var keys []spanner.Key
-	for _, id := range ids {
-		keys = append(keys, id.Key())
-	}
-
-	resultMap := make(map[ID]pb.WorkUnit_State, len(ids))
-
 	var b spanutil.Buffer
-	columns := []string{"RootInvocationShardId", "WorkUnitId", "State"}
-	err = span.Read(ctx, "WorkUnits", spanner.KeySetFromKeys(keys...), columns).Do(func(r *spanner.Row) error {
+	columns := []string{"State"}
+	parseRow := func(r *spanner.Row) (ID, pb.WorkUnit_State, error) {
 		var rootInvocationShardID string
 		var workUnitID string
 		var state pb.WorkUnit_State
 		err := b.FromSpanner(r, &rootInvocationShardID, &workUnitID, &state)
 		if err != nil {
-			return errors.Fmt("read spanner row for work unit: %w", err)
+			return ID{}, pb.WorkUnit_STATE_UNSPECIFIED, err
 		}
-		id := IDFromRowID(rootInvocationShardID, workUnitID)
-		resultMap[id] = state
-		return nil
-	})
+		return IDFromRowID(rootInvocationShardID, workUnitID), state, nil
+	}
+
+	resultMap, err := readRows(ctx, ids, columns, parseRow)
 	if err != nil {
 		return nil, err
 	}
-
-	for i, id := range ids {
-		state, ok := resultMap[id]
-		if !ok {
-			return nil, appstatus.Errorf(codes.NotFound, "%q not found", id.Name())
-		}
-		states[i] = state
-	}
-	return states, nil
+	return rowsForIDs(resultMap, ids)
 }
 
 type RequestIDAndCreatedBy struct {
@@ -244,11 +192,48 @@ func ReadRequestIDsAndCreatedBys(ctx context.Context, ids []ID) (results []*Requ
 	ctx, ts := tracing.Start(ctx, "resultdb.workunits.ReadRequestIDsAndCreatedBys")
 	defer func() { tracing.End(ts, err) }()
 
+	var b spanutil.Buffer
+	columns := []string{"CreateRequestId", "CreatedBy"}
+	parseRow := func(r *spanner.Row) (ID, RequestIDAndCreatedBy, error) {
+		var rootInvocationShardID string
+		var workUnitID string
+		var requestID string
+		var createdBy string
+		err := b.FromSpanner(r, &rootInvocationShardID, &workUnitID, &requestID, &createdBy)
+		if err != nil {
+			return ID{}, RequestIDAndCreatedBy{}, err
+		}
+		result := RequestIDAndCreatedBy{
+			RequestID: requestID,
+			CreatedBy: createdBy,
+		}
+		return IDFromRowID(rootInvocationShardID, workUnitID), result, nil
+	}
+
+	resultMap, err := readRows(ctx, ids, columns, parseRow)
+	if err != nil {
+		return nil, err
+	}
+	return rowsForIDsOptional(resultMap, ids)
+}
+
+// readRows reads selected columns for each of the given work units.
+// Duplicate IDs are allowed.
+//
+// If any of the referenced work units do not exist, this method returns a NotFound error.
+//
+// The given parseRow function is used to parse a Spanner row. It has the following
+// contract:
+//   - The provided Spanner row will have as columns 1 and 2 the RootInvocationShardID
+//     and workUnitID, followed by the user-specified columns in `columns`.
+//   - The function shall return this ID, alongside the user-specified row type and
+//     any error encountered.
+func readRows[T any](ctx context.Context, ids []ID, columns []string, parseRow func(row *spanner.Row) (ID, T, error)) (map[ID]T, error) {
 	if err := validateIDs(ids); err != nil {
 		return nil, err
 	}
 	if len(ids) == 0 {
-		return nil, err
+		return nil, nil
 	}
 
 	// No need to dedup keys going into Spanner, Cloud Spanner always behaves
@@ -257,41 +242,56 @@ func ReadRequestIDsAndCreatedBys(ctx context.Context, ids []ID) (results []*Requ
 	for _, id := range ids {
 		keys = append(keys, id.Key())
 	}
-	resultMap := make(map[ID]RequestIDAndCreatedBy)
 
-	var b spanutil.Buffer
-	columns := []string{"RootInvocationShardId", "WorkUnitId", "CreateRequestId", "CreatedBy"}
-	err = span.Read(ctx, "WorkUnits", spanner.KeySetFromKeys(keys...), columns).Do(func(r *spanner.Row) error {
-		var rootInvocationShardID string
-		var workUnitID string
-		var requestID string
-		var createdBy string
-		err := b.FromSpanner(r, &rootInvocationShardID, &workUnitID, &requestID, &createdBy)
+	resultMap := make(map[ID]T, len(ids))
+
+	columns = append([]string{"RootInvocationShardId", "WorkUnitId"}, columns...)
+	err := span.Read(ctx, "WorkUnits", spanner.KeySetFromKeys(keys...), columns).Do(func(r *spanner.Row) error {
+		id, row, err := parseRow(r)
 		if err != nil {
-			return errors.Fmt("read spanner row for work unit: %w", err)
+			return errors.Fmt("parse row: %w", err)
 		}
-		id := IDFromRowID(rootInvocationShardID, workUnitID)
-		resultMap[id] = RequestIDAndCreatedBy{
-			RequestID: requestID,
-			CreatedBy: createdBy,
-		}
+		resultMap[id] = row
 		return nil
 	})
 	if err != nil {
 		return nil, err
 	}
+	return resultMap, nil
+}
 
-	results = make([]*RequestIDAndCreatedBy, len(ids))
+// rowsForIDs converts the given result map to a slice.
+// The result slice corresponds 1:1 with the expectedIDs collection,
+// i.e. resultMap[i] matches results[i].
+//
+// If one of the IDs is not found in the resultMap, a NotFound appstatus error
+// is returned.
+func rowsForIDs[T any](resultMap map[ID]T, expectedIDs []ID) ([]T, error) {
+	results := make([]T, len(expectedIDs))
+	for i, id := range expectedIDs {
+		row, ok := resultMap[id]
+		if !ok {
+			return nil, appstatus.Errorf(codes.NotFound, "%q not found", id.Name())
+		}
+		results[i] = row
+	}
+	return results, nil
+}
+
+// rowsForIDsOptional converts the given result map to a slice.
+// The result slice corresponds 1:1 with the expectedIDs collection,
+// i.e. resultMap[i] matches results[i].
+//
+// If one of the IDs is not found in the resultMap, the entry on the
+// results slice is left as nil.
+func rowsForIDsOptional[T any](resultMap map[ID]T, ids []ID) ([]*T, error) {
+	results := make([]*T, len(ids))
 	for i, id := range ids {
-		r, ok := resultMap[id]
+		row, ok := resultMap[id]
 		if !ok {
 			results[i] = nil
 		} else {
-			// Create a copy of r to avoid aliasing the same object in
-			// result twice (in case of the same ID being requested twice),
-			// as the caller might not expect aliasing.
-			copyR := r
-			results[i] = &copyR
+			results[i] = &row
 		}
 	}
 	return results, nil
@@ -333,6 +333,9 @@ func readBatchInternal(ctx context.Context, ids []ID, mask ReadMask, f func(wu *
 			w.FinalizeStartTime,
 			w.FinalizeTime,
 			w.Deadline,
+			w.ModuleName,
+			w.ModuleScheme,
+			w.ModuleVariant,
 			w.CreateRequestId,
 			w.ProducerResource,
 			w.Tags,
@@ -380,6 +383,9 @@ func readBatchInternal(ctx context.Context, ids []ID, mask ReadMask, f func(wu *
 			extendedProperties    spanutil.Compressed
 			childWorkUnitIDs      []string
 			childInvocations      invocations.IDSet
+			moduleName            spanner.NullString
+			moduleScheme          spanner.NullString
+			moduleVariant         *pb.Variant
 		)
 
 		dest := []any{
@@ -394,6 +400,9 @@ func readBatchInternal(ctx context.Context, ids []ID, mask ReadMask, f func(wu *
 			&wu.FinalizeStartTime,
 			&wu.FinalizeTime,
 			&wu.Deadline,
+			&moduleName,
+			&moduleScheme,
+			&moduleVariant,
 			&wu.CreateRequestID,
 			&wu.ProducerResource,
 			&wu.Tags,
@@ -411,6 +420,18 @@ func readBatchInternal(ctx context.Context, ids []ID, mask ReadMask, f func(wu *
 			return errors.Fmt("read spanner row for work unit: %w", err)
 		}
 		wu.ID = IDFromRowID(rootInvocationShardID, workUnitID)
+
+		if moduleName.Valid != moduleScheme.Valid {
+			panic("invariant violated: moduleName.Valid == moduleScheme.Valid, is there data corruption?")
+		}
+		if moduleName.Valid {
+			wu.ModuleID = &pb.ModuleIdentifier{
+				ModuleName:    moduleName.StringVal,
+				ModuleScheme:  moduleScheme.StringVal,
+				ModuleVariant: moduleVariant,
+			}
+			pbutil.PopulateModuleIdentifierHashes(wu.ModuleID)
+		}
 
 		if len(properties) > 0 {
 			wu.Properties = &structpb.Struct{}
