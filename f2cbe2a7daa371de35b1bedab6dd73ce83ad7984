@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d7d7cc3_36dad25a",
+        "filename": "analysis/internal/analysis/metrics/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-31T01:19:52Z",
+      "side": 1,
+      "message": "please add:\n\n`ShowInMetricsSelector: false,`\n\nso it does not show by default. You can still override Fuchsia project config to show it.",
+      "revId": "f2cbe2a7daa371de35b1bedab6dd73ce83ad7984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
