@@ -81,6 +81,30 @@
       },
       "revId": "23698dbc04406fd7d5408aaf62c2e845185c2d35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f46b21_3cfe3aff",
+        "filename": "resultdb/internal/services/resultdb/list_artifacts.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-07-31T01:00:18Z",
+      "side": 1,
+      "message": "discussed offline.",
+      "parentUuid": "b2a53124_21a012bd",
+      "range": {
+        "startLine": 107,
+        "startChar": 13,
+        "endLine": 107,
+        "endChar": 30
+      },
+      "revId": "23698dbc04406fd7d5408aaf62c2e845185c2d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
