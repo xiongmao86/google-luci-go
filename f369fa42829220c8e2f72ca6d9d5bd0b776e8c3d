@@ -22,6 +22,30 @@
       },
       "revId": "f369fa42829220c8e2f72ca6d9d5bd0b776e8c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb531ec5_2f1ba7fe",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-31T04:50:26Z",
+      "side": 1,
+      "message": "At least on the Tradefed side my understanding is we create a work unit per module - sometimes more than one, when there are retries. This approach is also consistent with what Chromium does. Perhaps there are some other uploaders which will need to be changed a bit.\n\nI\u0027ll let Beining comment on impact to data validation.",
+      "parentUuid": "aeac6231_cab1f798",
+      "range": {
+        "startLine": 176,
+        "startChar": 43,
+        "endLine": 177,
+        "endChar": 53
+      },
+      "revId": "f369fa42829220c8e2f72ca6d9d5bd0b776e8c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
