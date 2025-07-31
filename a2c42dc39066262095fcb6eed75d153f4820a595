@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b917039_2d6ad84d",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-31T16:38:33Z",
+      "side": 1,
+      "message": "The change here was originally me adding a label. But I changed it to just change the function to `LogInfo`. That\u0027s where the original commit message comes from.",
+      "revId": "a2c42dc39066262095fcb6eed75d153f4820a595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
