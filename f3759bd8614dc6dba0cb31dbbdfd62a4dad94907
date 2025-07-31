@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c0ad016_2f7cc1d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-31T00:07:07Z",
+      "side": 1,
+      "message": "Hello all! I simplified this CL a bit to only the minimal logic needed to remove caching index.html pages from the service worker - this ends up deleting a decent amount of code. \n\nI think this could be a a good middle ground if there are still places where we think service workers are advantageous but we don\u0027t want caching issues. \n\nIf I\u0027m understanding the problem correctly, I think making this change should resolve all cache busting issues we have right now. \n\nLet me know what you all think!",
+      "revId": "f3759bd8614dc6dba0cb31dbbdfd62a4dad94907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
