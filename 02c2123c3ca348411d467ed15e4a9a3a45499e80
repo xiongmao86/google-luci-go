@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "511c9458_3522b8db",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-07-31T03:46:54Z",
+      "side": 1,
+      "message": "Yes. Note it pertains to `test results` and `test result artifacts`, work unit-level artifacts are fine.",
+      "parentUuid": "3ad607d8_fd9463d3",
+      "revId": "02c2123c3ca348411d467ed15e4a9a3a45499e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39ba1d8c_1b7cc540",
         "filename": "resultdb/proto/v1/work_unit.proto",
         "patchSetId": 3
