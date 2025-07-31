@@ -111,7 +111,7 @@ func (s *MiloInternalService) QueryBlamelist(ctx context.Context, req *milopb.Qu
 				hasAssociatedBuild := false
 				err := datastore.Run(ctx, q.Eq("BlamelistPins", protoutil.GitilesBuildSet(curGC)), func(build *model.BuildSummary) error {
 					switch build.Summary.Status {
-					case milostatus.InfraFailure, milostatus.Expired, milostatus.Canceled:
+					case milostatus.Failure, milostatus.Running, milostatus.InfraFailure, milostatus.Expired, milostatus.Canceled:
 						return nil
 					default:
 						hasAssociatedBuild = true
