@@ -12,17 +12,28 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { Box, Typography } from '@mui/material';
+import { Box, Link, Typography } from '@mui/material';
 import { useMemo } from 'react';
 
 import { TestResultSummary } from '@/common/components/test_result_summary';
-import { getStatusStyle } from '@/common/styles/status_styles';
+import {
+  getStatusStyle,
+  SemanticStatusType,
+} from '@/common/styles/status_styles';
+import { parseInvId } from '@/common/tools/invocation_utils';
+import { parseTestResultName } from '@/common/tools/test_result_utils';
+import { getSwarmingTaskURL } from '@/common/tools/url_utils';
 import { Artifact } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/artifact.pb';
 import {
   FailureReason_Kind,
   failureReason_KindToJSON,
 } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/failure_reason.pb';
-import { TestResult } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_result.pb';
+import {
+  SkippedReason_Kind,
+  TestResult,
+  TestResult_Status,
+  WebTest_Status,
+} from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_result.pb';
 
 import { CollapsibleArtifactSummarySection } from './collapsible_artifact_summary_section';
 import { PropertiesSection } from './properties_section';
@@ -32,6 +43,23 @@ interface ArtifactSummaryViewProps {
   currentResult: TestResult;
   textDiffArtifact?: Artifact;
 }
+
+const TEST_STATUS_V2_DISPLAY_MAP = Object.freeze({
+  [TestResult_Status.STATUS_UNSPECIFIED]: 'unspecified',
+  [TestResult_Status.FAILED]: 'failed',
+  [TestResult_Status.PASSED]: 'passed',
+  [TestResult_Status.SKIPPED]: 'skipped',
+  [TestResult_Status.EXECUTION_ERRORED]: 'execution errored',
+  [TestResult_Status.PRECLUDED]: 'precluded',
+});
+const WEB_TEST_STATUS_DISPLAY_MAP = Object.freeze({
+  [WebTest_Status.STATUS_UNSPECIFIED]: 'unspecified',
+  [WebTest_Status.FAIL]: 'failed',
+  [WebTest_Status.PASS]: 'passed',
+  [WebTest_Status.SKIP]: 'skipped',
+  [WebTest_Status.CRASH]: 'crashed',
+  [WebTest_Status.TIMEOUT]: 'timed out',
+});
 
 function getFailureReasonKindDisplayText(
   kind?: FailureReason_Kind,
@@ -64,6 +92,64 @@ export function ArtifactSummaryView({
     [currentResult.failureReason?.kind],
   );
 
+  const renderStatus = () => {
+    const requiresLeadingWas =
+      currentResult.statusV2 === TestResult_Status.PRECLUDED ||
+      currentResult.statusV2 === TestResult_Status.SKIPPED;
+    const webTest = currentResult.frameworkExtensions?.webTest;
+    const failureKind =
+      currentResult.failureReason?.kind || FailureReason_Kind.KIND_UNSPECIFIED;
+    const skippedKind =
+      currentResult.skippedReason?.kind || SkippedReason_Kind.KIND_UNSPECIFIED;
+
+    let statusDetail: string = '';
+    if (webTest) {
+      statusDetail = `${webTest.isExpected ? 'expectedly' : 'unexpectedly'} ${WEB_TEST_STATUS_DISPLAY_MAP[webTest.status]}`;
+    } else if (
+      currentResult.statusV2 === TestResult_Status.FAILED &&
+      failureKind !== FailureReason_Kind.KIND_UNSPECIFIED
+    ) {
+      switch (failureKind) {
+        case FailureReason_Kind.CRASH:
+          statusDetail = 'crashed';
+          break;
+        case FailureReason_Kind.TIMEOUT:
+          statusDetail = 'timed out';
+          break;
+        case FailureReason_Kind.ORDINARY:
+          // No detail to show.
+          break;
+      }
+    } else if (
+      currentResult.statusV2 === TestResult_Status.SKIPPED &&
+      skippedKind !== SkippedReason_Kind.KIND_UNSPECIFIED
+    ) {
+      switch (skippedKind) {
+        case SkippedReason_Kind.DEMOTED:
+          statusDetail = 'demoted';
+          break;
+        case SkippedReason_Kind.DISABLED_AT_DECLARATION:
+          statusDetail = 'disabled at declaration';
+          break;
+        case SkippedReason_Kind.SKIPPED_BY_TEST_BODY:
+          statusDetail = 'by test body';
+          break;
+        case SkippedReason_Kind.OTHER:
+          // No status detail to show, but the failure reason section will contain information.
+          break;
+      }
+    }
+
+    return `${requiresLeadingWas ? 'was ' : ''} ${TEST_STATUS_V2_DISPLAY_MAP[currentResult.statusV2]}
+      ${statusDetail ? ` (${statusDetail})` : ''}
+    `;
+  };
+
+  const parentInvId = parseTestResultName(currentResult.name).invocationId;
+  const parsedInvId = parseInvId(parentInvId);
+  const testResultStyle = getStatusStyle(
+    TEST_STATUS_V2_DISPLAY_MAP[currentResult.statusV2] as SemanticStatusType,
+  );
   return (
     <>
       {currentResult.failureReason && (
@@ -94,6 +180,44 @@ export function ArtifactSummaryView({
                     failureKindAsMessage}
                 </Typography>
               </Box>
+              {parsedInvId.type === 'swarming-task' && (
+                <Typography variant="body2" sx={{ mt: 2 }}>
+                  Result{' '}
+                  <span
+                    style={{
+                      color: testResultStyle.textColor,
+                    }}
+                  >
+                    {renderStatus()}{' '}
+                  </span>
+                  in task:{' '}
+                  <Link
+                    href={getSwarmingTaskURL(
+                      parsedInvId.swarmingHost,
+                      parsedInvId.taskId,
+                    )}
+                    target="_blank"
+                  >
+                    {parsedInvId.taskId}
+                  </Link>
+                </Typography>
+              )}
+              {parsedInvId.type === 'build' && (
+                <Typography variant="body2" sx={{ mt: 2 }}>
+                  Result{' '}
+                  <span
+                    style={{
+                      color: testResultStyle.textColor,
+                    }}
+                  >
+                    {renderStatus()}{' '}
+                  </span>
+                  in build:{' '}
+                  <Link href={`/ui/b/${parsedInvId.buildId}`} target="_blank">
+                    {parsedInvId.buildId}
+                  </Link>
+                </Typography>
+              )}
             </Box>
           ) : (
             <Typography
