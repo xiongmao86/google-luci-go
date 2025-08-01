@@ -485,6 +485,8 @@ ${reasonMsg}</pre
 
   private renderParentLink() {
     const parsedInvId = parseInvId(this.parentInvId);
+    console.log(parsedInvId);
+    console.log(this.parentInvId);
     if (parsedInvId.type === 'swarming-task') {
       return html`
         in task:
