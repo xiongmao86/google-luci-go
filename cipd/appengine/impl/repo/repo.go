@@ -44,6 +44,7 @@ import (
 	"go.chromium.org/luci/server/tq"
 
 	api "go.chromium.org/luci/cipd/api/cipd/v1"
+	"go.chromium.org/luci/cipd/appengine/impl/bcid"
 	"go.chromium.org/luci/cipd/appengine/impl/cas"
 	"go.chromium.org/luci/cipd/appengine/impl/metadata"
 	"go.chromium.org/luci/cipd/appengine/impl/model"
@@ -59,11 +60,12 @@ const PrefixesViewers = "cipd-prefixes-viewers"
 // Public returns publicly exposed implementation of cipd.Repository service.
 //
 // It checks ACLs.
-func Public(internalCAS cas.StorageServer, d *tq.Dispatcher) Server {
+func Public(internalCAS cas.StorageServer, d *tq.Dispatcher, b *bcid.Client) Server {
 	impl := &repoImpl{
 		tq:   d,
 		meta: metadata.GetStorage(),
 		cas:  internalCAS,
+		bcid: b,
 	}
 	impl.registerTasks()
 	impl.registerProcessor(&processing.ClientExtractor{CAS: internalCAS})
@@ -89,6 +91,7 @@ type repoImpl struct {
 
 	meta metadata.Storage  // storage for package prefix metadata
 	cas  cas.StorageServer // non-ACLed storage for instance package files
+	bcid *bcid.Client
 
 	procs    []processing.Processor          // in order of registerProcessor calls
 	procsMap map[string]processing.Processor // ID => processing.Processor
@@ -1175,12 +1178,26 @@ func (impl *repoImpl) AttachMetadata(ctx context.Context, r *api.AttachMetadataR
 		return nil, err
 	}
 
-	// Actually attach the metadata. This will also transactionally check the
-	// instance exists and it has passed the processing successfully.
 	inst := &model.Instance{
 		InstanceID: common.ObjectRefToInstanceID(r.Instance),
 		Package:    model.PackageKey(ctx, r.Package),
 	}
+
+	// Call VerifySoftwareArtifact if an attestation bundle is attached to the package.
+	for _, m := range r.Metadata {
+		if m.ContentType == "application/vnd.in-toto.bundle" {
+			if vsa := impl.bcid.VerifySoftwareArtifact(ctx, inst, string(m.Value)); vsa != "" {
+				r.Metadata = append(r.Metadata, &api.InstanceMetadata{
+					Key:         "luci.slsa.VSA",
+					Value:       []byte(vsa),
+					ContentType: "application/vnd.in-toto.bundle",
+				})
+			}
+		}
+	}
+
+	// Actually attach the metadata. This will also transactionally check the
+	// instance exists and it has passed the processing successfully.
 	if err := model.AttachMetadata(ctx, inst, r.Metadata); err != nil {
 		return nil, err
 	}
