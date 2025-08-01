@@ -22,6 +22,53 @@
       },
       "revId": "cb8716496b0e7537dfc73aebed59546066c52394",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0c06bc0_f855a78f",
+        "filename": "swarming/server/scan/bots_metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-01T00:19:01Z",
+      "side": 1,
+      "message": "I have a feeling overhead on RLock/RUnlock (which does atomic ops in relatively highly parallel code) will eliminate any benefit from caching, but I don\u0027t mind much.\n\nAlternatively this cache can be moved into `r.shards[shard]` and used without a lock (each shard is its own goroutine). Then there\u0027ll be 16 copies of this cache, but there\u0027ll be no cross-thread synchronization at all, which is nice.",
+      "parentUuid": "0ba182a8_17a2a859",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "cb8716496b0e7537dfc73aebed59546066c52394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e59863f4_000ea332",
+        "filename": "swarming/server/scan/bots_metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-01T00:19:01Z",
+      "side": 1,
+      "message": "I\u0027m not sure about that one. Per-image breakdowns may be useful and it isn\u0027t changing super fast (nor has very high cardinality).",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 31
+      },
+      "revId": "cb8716496b0e7537dfc73aebed59546066c52394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
