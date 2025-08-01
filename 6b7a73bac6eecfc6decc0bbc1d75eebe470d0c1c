@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bfeb513_d5ff9ae2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-01T00:31:33Z",
+      "side": 1,
+      "message": "Hey @polarczyk@google.com! Let me know your thoughts on this approach - \n\nI had to update our fakeUseSyncedSearchParams to support having a setter, which was really tricky to make work because we had handle both setting these params from within the test and useRriFilters functionality of updating URL params.",
+      "revId": "6b7a73bac6eecfc6decc0bbc1d75eebe470d0c1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
