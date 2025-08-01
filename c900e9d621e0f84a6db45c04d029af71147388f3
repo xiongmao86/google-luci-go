@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a88cf43_9a83ff2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-01T19:21:51Z",
+      "side": 1,
+      "message": "This LGTM but please wait for a review from Mostafa before submitting as this touches a good bit of shared LUCI UI code, and I think we should also check if they have anything similar already they recommend using",
+      "revId": "c900e9d621e0f84a6db45c04d029af71147388f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
