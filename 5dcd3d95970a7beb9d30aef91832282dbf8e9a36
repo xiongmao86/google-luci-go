@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a0d6abd_b885b50e",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-01T04:16:00Z",
+      "side": 1,
+      "message": "nits: make a comment for this function and also `TestResultInfo` that it only create shallow copy in case of the same ID being requested twice?",
+      "revId": "5dcd3d95970a7beb9d30aef91832282dbf8e9a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c53e790_78398810",
+        "filename": "resultdb/internal/workunits/read_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-01T04:16:00Z",
+      "side": 1,
+      "message": "optional: add test cases `empty root invocation ID` and `empty work unit ID`",
+      "revId": "5dcd3d95970a7beb9d30aef91832282dbf8e9a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
