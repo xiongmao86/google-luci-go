@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "169861dc_46ba0f06",
+        "filename": "resultdb/pbutil/module_id.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-01T04:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baf1983b_1d9ba3bd",
+      "revId": "8b6555b81a38491512419f10e7da663fca58b403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1600f438_682685ee",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-01T04:37:30Z",
       "side": 1,
       "message": "validates a module identifier...",
+      "revId": "8b6555b81a38491512419f10e7da663fca58b403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca16e426_ace1aeae",
+        "filename": "resultdb/pbutil/module_id.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-01T04:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1600f438_682685ee",
       "revId": "8b6555b81a38491512419f10e7da663fca58b403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fc0b9e7_5a903299",
+        "filename": "resultdb/pbutil/module_id.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-01T04:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2cbbb68_b8e7e8ac",
+      "revId": "8b6555b81a38491512419f10e7da663fca58b403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77e9b88c_c86ae42d",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-08-01T04:37:30Z",
       "side": 1,
       "message": "repeated with above?",
+      "revId": "8b6555b81a38491512419f10e7da663fca58b403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8ae1b82_cd20fc89",
+        "filename": "resultdb/pbutil/module_id.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-01T04:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77e9b88c_c86ae42d",
       "revId": "8b6555b81a38491512419f10e7da663fca58b403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
