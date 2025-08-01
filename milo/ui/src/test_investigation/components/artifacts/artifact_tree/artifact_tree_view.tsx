@@ -106,6 +106,17 @@ function buildArtifactsTree(
       ++lastInsertedId,
       'result',
     );
+
+    if (!containsSummary) {
+      // If no summaryNode exists, means there is no summary_html. However, we still need a summary node to display other details.
+      result.push({
+        id: 'summary_node',
+        name: 'Summary',
+        isSummary: true,
+        children: [],
+      });
+    }
+
     result.push(resultArtifactsRoot);
   }
 
