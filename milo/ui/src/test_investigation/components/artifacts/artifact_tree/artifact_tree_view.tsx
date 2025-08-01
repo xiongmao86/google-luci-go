@@ -208,6 +208,18 @@ export function ArtifactTreeView({
     currentResult?.summaryHtml,
   ]);
 
+  const summaryNode = artifactsTree.find((node) => node.isSummary);
+  // If no summaryNode exists, means there is no summary_html. However, we still need a summary node to display other details.
+  if (!summaryNode) {
+    const newSummaryNode: ArtifactTreeNodeData = {
+      id: 'summary_node',
+      name: 'Summary',
+      isSummary: true,
+      children: [],
+    };
+    artifactsTree.push(newSummaryNode);
+  }
+
   useEffect(() => {
     if (debouncedSearchTerm) return;
     if (selectedArtifactNode) return;

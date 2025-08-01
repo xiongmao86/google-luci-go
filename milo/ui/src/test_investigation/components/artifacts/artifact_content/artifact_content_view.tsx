@@ -74,6 +74,7 @@ export function ArtifactContentView({
     if (!isTextDiff && showRawContentView) {
       setShowRawContentView(false);
     }
+    console.log(artifactContentData);
     return (
       <Box>
         <Box
