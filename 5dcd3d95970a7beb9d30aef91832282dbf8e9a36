@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfb88e8f_7ffaba94",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-01T05:19:47Z",
+      "side": 1,
+      "message": "Added a note on both this and rowsForIDsMandatory that aliasing may result, as it creates shallow copies only.\n\nDid not add comment on `TestResultInfo` as it returns a map and so it is evident from the type that the same ID will map to the same object.",
+      "parentUuid": "7a0d6abd_b885b50e",
+      "revId": "5dcd3d95970a7beb9d30aef91832282dbf8e9a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c53e790_78398810",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-01T04:16:00Z",
       "side": 1,
       "message": "optional: add test cases `empty root invocation ID` and `empty work unit ID`",
+      "revId": "5dcd3d95970a7beb9d30aef91832282dbf8e9a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ebbdc44_0dac54b0",
+        "filename": "resultdb/internal/workunits/read_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-01T05:19:47Z",
+      "side": 1,
+      "message": "Acknowledged. This is now handled by a common validation method, so I\u0027d rather not repeat the test case unnecessarily.",
+      "parentUuid": "4c53e790_78398810",
       "revId": "5dcd3d95970a7beb9d30aef91832282dbf8e9a36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
