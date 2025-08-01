@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baf1983b_1d9ba3bd",
+        "filename": "resultdb/pbutil/module_id.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-01T04:37:30Z",
+      "side": 1,
+      "message": "ValidateModuleIdentifierForStorage validatess a module identifier...",
+      "revId": "8b6555b81a38491512419f10e7da663fca58b403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1600f438_682685ee",
+        "filename": "resultdb/pbutil/module_id.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-01T04:37:30Z",
+      "side": 1,
+      "message": "validates a module identifier...",
+      "revId": "8b6555b81a38491512419f10e7da663fca58b403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2cbbb68_b8e7e8ac",
+        "filename": "resultdb/pbutil/module_id.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-01T04:37:30Z",
+      "side": 1,
+      "message": "Validate...ForStorage",
+      "revId": "8b6555b81a38491512419f10e7da663fca58b403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e9b88c_c86ae42d",
+        "filename": "resultdb/pbutil/module_id.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-01T04:37:30Z",
+      "side": 1,
+      "message": "repeated with above?",
+      "revId": "8b6555b81a38491512419f10e7da663fca58b403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
