@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b24bb8a_8ffd486f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-01T07:33:32Z",
+      "side": 1,
+      "message": "example for test case linked in bug: https://screenshot.googleplex.com/76gdxfAYQ8Mj246.png",
+      "revId": "ef8bd8f27d3789fa895c2f8b7311bb15e1351b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
