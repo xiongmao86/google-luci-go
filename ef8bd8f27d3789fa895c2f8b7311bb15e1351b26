@@ -33,6 +33,24 @@
       "message": "Can\u0027t you just remove the if condition here?\n\nWhy did you add it below, and only in the case that test result artifacts exist?",
       "revId": "ef8bd8f27d3789fa895c2f8b7311bb15e1351b26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7bfa98f_c2e3011e",
+        "filename": "milo/ui/src/test_investigation/components/artifacts/artifact_tree/artifact_tree_view.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-01T08:59:37Z",
+      "side": 1,
+      "message": "I think that the containsSummary is what should be updated to include whether or not there are other details like a failure reason to display, if that is true then containsSummary should be true.",
+      "parentUuid": "1e1b1348_479bb9d4",
+      "revId": "ef8bd8f27d3789fa895c2f8b7311bb15e1351b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
