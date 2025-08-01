@@ -16,6 +16,23 @@
       "message": "example for test case linked in bug: https://screenshot.googleplex.com/76gdxfAYQ8Mj246.png",
       "revId": "ef8bd8f27d3789fa895c2f8b7311bb15e1351b26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e1b1348_479bb9d4",
+        "filename": "milo/ui/src/test_investigation/components/artifacts/artifact_tree/artifact_tree_view.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-01T08:13:37Z",
+      "side": 1,
+      "message": "Can\u0027t you just remove the if condition here?\n\nWhy did you add it below, and only in the case that test result artifacts exist?",
+      "revId": "ef8bd8f27d3789fa895c2f8b7311bb15e1351b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
