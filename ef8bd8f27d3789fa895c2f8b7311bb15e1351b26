@@ -51,6 +51,24 @@
       "parentUuid": "1e1b1348_479bb9d4",
       "revId": "ef8bd8f27d3789fa895c2f8b7311bb15e1351b26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d70f4b3f_3788e280",
+        "filename": "milo/ui/src/test_investigation/components/artifacts/artifact_tree/artifact_tree_view.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-03T22:06:10Z",
+      "side": 1,
+      "message": "No, there is always at least the failure status and tags to display, the pane should always be present.",
+      "parentUuid": "a7bfa98f_c2e3011e",
+      "revId": "ef8bd8f27d3789fa895c2f8b7311bb15e1351b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
