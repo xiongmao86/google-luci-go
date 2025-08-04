@@ -24,7 +24,7 @@ import {
   Skeleton,
   Typography,
 } from '@mui/material';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { colors } from '@/fleet/theme/colors';
 import { SortedElement } from '@/fleet/utils/fuzzy_sort';
@@ -84,10 +84,9 @@ export function FilterDropdown<T>({
     }
   }, [anchorEl]);
 
-  const closeInnerMenu = useCallback(() => {
-    openCategory?.anchor?.focus();
+  const closeInnerMenu = () => {
     setOpenCategory(undefined);
-  }, [openCategory]);
+  };
 
   const closeMenu = () => {
     setSearchQuery('');
@@ -113,6 +112,13 @@ export function FilterDropdown<T>({
     .filter((a) => searchQuery === '' || a.score > 0)
     .sort((a, b) => b.score - a.score);
 
+  if (
+    openCategory &&
+    !filterResults.find((result) => result.el.value === openCategory.value)
+  ) {
+    closeInnerMenu();
+  }
+
   const otherFilterResults = commonOptions
     ? filterResults.filter((option) => !commonOptions.includes(option.el.value))
     : filterResults;
@@ -127,7 +133,7 @@ export function FilterDropdown<T>({
     // allow user to search when any alphanumeric key has been pressed
     if (/^[a-zA-Z0-9]\b/.test(e.key) && !hasAnyModifier(e)) {
       searchInput.current?.focus();
-      setSearchQuery((old) => old + e.key);
+      setSearchQuery(e.key); // We are clearing the input when refocusing
       e.preventDefault(); // Avoid race condition to type twice in the input
     }
   };
@@ -149,6 +155,7 @@ export function FilterDropdown<T>({
               closeMenu();
             }
             if (e.key === 'Escape' || e.key === 'ArrowLeft') {
+              openCategory.anchor.focus();
               closeInnerMenu();
             }
             if (e.key === 'Enter' && e.ctrlKey) {
@@ -303,7 +310,7 @@ export function FilterDropdown<T>({
                   />
                 ))}
               </Box>
-            ) : (
+            ) : filterResults.length > 0 ? (
               [
                 commonFilterResults && [
                   commonFilterResults.length > 0 && (
@@ -349,6 +356,21 @@ export function FilterDropdown<T>({
                 ],
                 otherFilterResults.map(renderOption),
               ]
+            ) : (
+              <div
+                css={{
+                  width: '100%',
+                  height: '100%',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  padding: '16px',
+                  boxSizing: 'border-box',
+                  color: colors.grey[600],
+                }}
+              >
+                No results
+              </div>
             )}
           </MenuList>
         </Card>
