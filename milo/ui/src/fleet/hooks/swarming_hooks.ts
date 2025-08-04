@@ -14,6 +14,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 
+import { useAuthState } from '@/common/components/auth_state_provider';
 import { DecoratedClient } from '@/common/hooks/prpc_query';
 import {
   BotInfo,
@@ -23,6 +24,8 @@ import {
   SortQuery,
   StateQuery,
   TaskResultResponse,
+  TasksClientImpl,
+  TasksWithPerfRequest,
 } from '@/proto/go.chromium.org/luci/swarming/proto/api_v2/swarming.pb';
 
 export const useBot = (
@@ -87,6 +90,55 @@ export const useTasks = ({
     refetchInterval: 60000,
     // The query will not execute until `botId` is available.
     enabled: botId !== '',
+  });
+
+  return {
+    tasks: data?.items,
+    nextPageToken: data?.cursor || '',
+    error,
+    isError,
+    isLoading,
+  };
+};
+
+export const useGetCurrentUser = (): { email: string } | null => {
+  const authState = useAuthState();
+  if (!authState.email) {
+    return null;
+  }
+  return { email: authState.email };
+};
+
+export const useUserAutorepairJobs = ({
+  client,
+  tags,
+  limit,
+  pageToken,
+}: {
+  client: DecoratedClient<TasksClientImpl>;
+  tags: string[];
+  limit: number;
+  pageToken: string;
+}): {
+  tasks: readonly TaskResultResponse[] | undefined;
+  nextPageToken: string;
+  error: unknown;
+  isError: boolean;
+  isLoading: boolean;
+} => {
+  const { data, error, isError, isLoading } = useQuery({
+    ...client.ListTasks.query(
+      TasksWithPerfRequest.fromPartial({
+        tags: tags,
+        limit: limit,
+        cursor: pageToken,
+        state: StateQuery.QUERY_ALL,
+        sort: SortQuery.QUERY_CREATED_TS,
+      }),
+    ),
+    refetchInterval: 60000,
+    // The query will not execute until tags are available.
+    enabled: tags.length > 0,
   });
 
   return {
