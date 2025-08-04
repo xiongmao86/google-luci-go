@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee87a3d_c141bfa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-04T23:57:32Z",
+      "side": 1,
+      "message": "Apologies for CQ+1, want an example tryjob for an unsubmitted UI CL to test a recipe change with.",
+      "revId": "515cf7995ef2c911525f63f6daa315d73c27d01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
