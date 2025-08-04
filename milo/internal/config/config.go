@@ -83,6 +83,15 @@ func GetSettings(c context.Context) *configpb.Settings {
 		settings = configpb.Settings{}
 	}
 
+	// Previously, the Milo settings object was constructed dynamically and only
+	// contained the Host field, which was fetched from command-line arguments.
+	// Now that a new field is read from the config file (ErrorReportingApiKey),
+	// a nil pointer exception can occur if the config is missing or empty.
+	// This check prevents that.
+	if settings.Milo == nil {
+		settings.Milo = &configpb.Settings_Milo{}
+	}
+
 	return &settings
 }
 
