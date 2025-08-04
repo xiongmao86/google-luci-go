@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f815c33c_ef3e929d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "No worries. The last thing I want to do is introduce a bug in a well worn code path.",
+      "parentUuid": "dccc2137_283fc593",
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de60b7ef_b0f96ab8",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-07-25T05:34:22Z",
       "side": 1,
       "message": "maybe insert: \"By \"invalidate a bug closure\", we mean that we have evidence that shows the bug was not actually fixed at the time a user closed the bug.\"\n\n(I can imagine that someone reading this in future might be a little perplexed what a bug closure invalidation is...)",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 16
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "596fce43_402db149",
+        "filename": "analysis/internal/bugs/activation.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de60b7ef_b0f96ab8",
       "range": {
         "startLine": 48,
         "startChar": 15,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2123459_51168173",
+        "filename": "analysis/internal/bugs/activation.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Yes, this is correct!",
+      "parentUuid": "e09fb23b_8f81f14f",
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65a5479e_5bbdca89",
@@ -88,6 +148,30 @@
       "writtenOn": "2025-07-25T05:34:22Z",
       "side": 1,
       "message": "can we update this test case to have realistic data, i.e. ThreeDay and SevenDay must have strictly greater values than for OneDay?",
+      "range": {
+        "startLine": 241,
+        "startChar": 43,
+        "endLine": 241,
+        "endChar": 68
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51c3537c_84ae990e",
+        "filename": "analysis/internal/bugs/activation_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65a5479e_5bbdca89",
       "range": {
         "startLine": 241,
         "startChar": 43,
@@ -121,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f89846dc_618f395f",
+        "filename": "analysis/internal/bugs/activation_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeaf2413_27fbb401",
+      "range": {
+        "startLine": 261,
+        "startChar": 43,
+        "endLine": 261,
+        "endChar": 69
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e177a3f_af1b2f14",
@@ -134,6 +242,30 @@
       "writtenOn": "2025-07-25T05:34:22Z",
       "side": 1,
       "message": "FYI only - no action required. There might be a subtle bug here in that if a bug is moved into \"Won\u0027t Fix\" or another resolved state, and is then updated to \"Fixed\", it is possible resolved_time will be the earlier time.\n\nBut there don\u0027t seem to be any great solutions, so let\u0027s just see how it goes (e.g. we could use the bug last update time which is more conservative but this has other compromises in that unrelated bug updates could delay fix invalidation. Other alternatives like pulling all the comments has additional query cost, etc.).",
+      "range": {
+        "startLine": 390,
+        "startChar": 17,
+        "endLine": 390,
+        "endChar": 67
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8146f140_9bf0aa81",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Ah, great catch! Thank you! I\u0027ll definitely keep an eye on this.",
+      "parentUuid": "2e177a3f_af1b2f14",
       "range": {
         "startLine": 390,
         "startChar": 17,
@@ -167,6 +299,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06c98bfa_f5e2f662",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4def3669_e2e020ea",
+      "range": {
+        "startLine": 391,
+        "startChar": 3,
+        "endLine": 393,
+        "endChar": 53
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c67b43d_ea9ff9a3",
@@ -180,6 +336,30 @@
       "writtenOn": "2025-07-25T05:34:22Z",
       "side": 1,
       "message": "I assume this is not checking the OneDay.IsInvalidated, because of the invariant discussed in my comment on activation.go, but this is not documented, so it is not clear.",
+      "range": {
+        "startLine": 400,
+        "startChar": 34,
+        "endLine": 400,
+        "endChar": 42
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c7aa3b5_33ca7976",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Yes, indeed! Let me add a comment here.",
+      "parentUuid": "9c67b43d_ea9ff9a3",
       "range": {
         "startLine": 400,
         "startChar": 34,
@@ -213,6 +393,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94a9fd13_8896c8b1",
+        "filename": "analysis/internal/bugs/interface.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b190d6b_fb3aeb2f",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "275db3ba_3ad58bf3",
@@ -226,6 +430,30 @@
       "writtenOn": "2025-07-25T05:34:22Z",
       "side": 1,
       "message": "I believe this is no longer required, delete? (the manager doesn\u0027t create new bugs?)",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 10
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6624cb8e_a3eac77d",
+        "filename": "analysis/internal/bugs/interface.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "275db3ba_3ad58bf3",
       "range": {
         "startLine": 114,
         "startChar": 1,
@@ -259,6 +487,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d0a2b81_2b68cd31",
+        "filename": "analysis/internal/bugs/interface.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0658c8b_f0b0b235",
+      "range": {
+        "startLine": 169,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 0
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f514fbdd_607f307a",
@@ -272,6 +524,30 @@
       "writtenOn": "2025-07-25T05:34:22Z",
       "side": 1,
       "message": "maybe: Whether a new bug is being created for an existing rule (e.g. in response to invalidating the fix for an existing bug), rather than filing an entirely new rule.",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 23
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3446e10a_e7976bae",
+        "filename": "analysis/internal/bugs/interface.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f514fbdd_607f307a",
       "range": {
         "startLine": 174,
         "startChar": 4,
@@ -299,6 +575,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d132933e_d37129da",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4162f7c2_583b3b27",
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5aa0ca7f_28211dd3",
@@ -312,6 +606,30 @@
       "writtenOn": "2025-07-25T05:34:22Z",
       "side": 1,
       "message": "naming: clusterByRuleID for consistency",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 1
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3dcc151_e7ed8aad",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aa0ca7f_28211dd3",
       "range": {
         "startLine": 208,
         "startChar": 0,
@@ -345,6 +663,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37bea9c1_075f0ea5",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "I will log the error and add it to the list of errors.",
+      "parentUuid": "a11c76d4_f332ff3a",
+      "range": {
+        "startLine": 518,
+        "startChar": 4,
+        "endLine": 518,
+        "endChar": 12
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "651143e3_c7957292",
@@ -358,6 +700,30 @@
       "writtenOn": "2025-07-25T05:34:22Z",
       "side": 1,
       "message": "to use the same time budget as bug updates to reserve time to commit all rule updates.",
+      "range": {
+        "startLine": 520,
+        "startChar": 24,
+        "endLine": 522,
+        "endChar": 76
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "430222e3_d7b437b2",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "651143e3_c7957292",
       "range": {
         "startLine": 520,
         "startChar": 24,
@@ -391,6 +757,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e45732ec_7278985e",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cabaa77c_1ab979e6",
+      "range": {
+        "startLine": 524,
+        "startChar": 6,
+        "endLine": 524,
+        "endChar": 9
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fccaac9_1c420f11",
@@ -404,6 +794,30 @@
       "writtenOn": "2025-07-25T05:34:22Z",
       "side": 1,
       "message": "In CreateBug we decided to update the existing rule already, but here we decide to archive it. This doesn\u0027t make sense to me.\n\nIf we are going to retain the existing rule, then let\u0027s keep all the updates in one place so we keep the existing structure:\n- read impact from BigQuery\n- update rule policy state\n- update Bug systems\n- update rules in response to above\n\nI assume this particular line ends up having no effect as our race detection down below saves us:\n```\nif rule.BugID !\u003d updateRequest.BugID {\n```",
+      "range": {
+        "startLine": 525,
+        "startChar": 4,
+        "endLine": 525,
+        "endChar": 28
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afcb465c_fd283fe8",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fccaac9_1c420f11",
       "range": {
         "startLine": 525,
         "startChar": 4,
@@ -437,6 +851,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "982b58e7_7db3cbfe",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2a1903d_e96705bf",
+      "range": {
+        "startLine": 659,
+        "startChar": 2,
+        "endLine": 661,
+        "endChar": 3
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7593024d_3e625830",
@@ -450,6 +888,30 @@
       "writtenOn": "2025-07-25T05:34:22Z",
       "side": 1,
       "message": "There is currently a bug where the counter is not incremented in the bug fix invalidation path.\n\nTo reduce risk of bugs, I\u0027d suggest we only increment the counter in one place (close to where the bugs are filed) and check it in one place (again, close to where the bugs are filed). Incrementing it in createBug and enforcing it in createBug seems like a good choice.",
+      "range": {
+        "startLine": 671,
+        "startChar": 3,
+        "endLine": 671,
+        "endChar": 24
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "184c5a8c_0909a67e",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7593024d_3e625830",
       "range": {
         "startLine": 671,
         "startChar": 3,
@@ -483,6 +945,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7860fc84_3301bf38",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3aa5337_f7f8333a",
+      "range": {
+        "startLine": 1088,
+        "startChar": 0,
+        "endLine": 1091,
+        "endChar": 1
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5054c71b_3005c1be",
@@ -496,6 +982,30 @@
       "writtenOn": "2025-07-25T05:34:22Z",
       "side": 1,
       "message": "suggestion: extract this to a variable somewhere so that callers can check for this error?\n\n```\nvar BugFilingQuotaExhaustedErr \u003d errors.New(\"already created the maximum number of bugs able to be created this run\")\n```\n\n```\nif err \u003d\u003d BugFilingQuotaExhaustedErr {\n   ...\n}\n```",
+      "range": {
+        "startLine": 1181,
+        "startChar": 16,
+        "endLine": 1181,
+        "endChar": 100
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea89f346_e08f85c4",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5054c71b_3005c1be",
       "range": {
         "startLine": 1181,
         "startChar": 16,
@@ -529,6 +1039,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50db8242_051aac18",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a269038_e78b973a",
+      "range": {
+        "startLine": 1215,
+        "startChar": 12,
+        "endLine": 1215,
+        "endChar": 46
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c11269d3_4f0e96ac",
@@ -552,6 +1086,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a52959f_1734ab8f",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c11269d3_4f0e96ac",
+      "range": {
+        "startLine": 1221,
+        "startChar": 30,
+        "endLine": 1221,
+        "endChar": 36
+      },
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0f1d431_9f0f5e0a",
@@ -565,6 +1123,24 @@
       "writtenOn": "2025-07-25T05:34:22Z",
       "side": 1,
       "message": "assert the content of the new bug?",
+      "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1798c639_6eb9f8ce",
+        "filename": "analysis/internal/bugs/updater/updater_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-08-04T21:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0f1d431_9f0f5e0a",
       "revId": "99eae1f6cdf7a19b3e65d95ab169d3266f96a723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
