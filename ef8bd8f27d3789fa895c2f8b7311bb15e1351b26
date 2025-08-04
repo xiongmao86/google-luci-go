@@ -69,6 +69,24 @@
       "parentUuid": "a7bfa98f_c2e3011e",
       "revId": "ef8bd8f27d3789fa895c2f8b7311bb15e1351b26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed88143f_28ff765d",
+        "filename": "milo/ui/src/test_investigation/components/artifacts/artifact_tree/artifact_tree_view.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-04T14:23:25Z",
+      "side": 1,
+      "message": "yep done, i think i got confused cuz I initially put this outside of the build tree. fixed",
+      "parentUuid": "d70f4b3f_3788e280",
+      "revId": "ef8bd8f27d3789fa895c2f8b7311bb15e1351b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
