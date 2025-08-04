@@ -16,6 +16,42 @@
       "message": "research if there\u0027s a way to do this in the frontend!",
       "revId": "feeddca9dddbac10efa3bdc090abc71e2ca302a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ae26d6_ef80a6d1",
+        "filename": "milo/ui/src/fleet/hooks/swarming_hooks.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-08-04T19:15:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edb2f37d_ac24207d",
+      "revId": "feeddca9dddbac10efa3bdc090abc71e2ca302a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d64b652_135f6a8f",
+        "filename": "milo/ui/src/fleet/hooks/swarming_hooks.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-08-04T19:15:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edb2f37d_ac24207d",
+      "revId": "feeddca9dddbac10efa3bdc090abc71e2ca302a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
