@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ce857ed_61a49543",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/use_rri_filters.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-08-04T08:43:14Z",
+      "side": 1,
+      "message": "actually step 3 shouldn\u0027t be necessary, we just keep the state of URL and render the hook again, which mimicks a reload of the page",
+      "parentUuid": "1fe2e6b3_82a68f5d",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 6
+      },
+      "revId": "6b7a73bac6eecfc6decc0bbc1d75eebe470d0c1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "491a06b1_4d256122",
         "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/use_rri_filters.test.tsx",
         "patchSetId": 2
