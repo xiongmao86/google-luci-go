@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b79474_fed66825",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-04T00:53:03Z",
+      "side": 1,
+      "message": "add module_id here?",
+      "revId": "831dce8dd4681e04933a7524a6bfec404b7694dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
