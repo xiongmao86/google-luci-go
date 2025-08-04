@@ -34,6 +34,23 @@
       "parentUuid": "6a88cf43_9a83ff2f",
       "revId": "c900e9d621e0f84a6db45c04d029af71147388f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90fb9445_a3d2b252",
+        "filename": "milo/ui/dev_utils/settings_js_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-04T07:17:38Z",
+      "side": 1,
+      "message": "just for my understanding, are these safe to share with the client? I think they are not being shared directly with the UI but need to make sure as the UI is publically accessible.",
+      "revId": "c900e9d621e0f84a6db45c04d029af71147388f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
