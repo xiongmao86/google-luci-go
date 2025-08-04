@@ -51,6 +51,24 @@
       "message": "just for my understanding, are these safe to share with the client? I think they are not being shared directly with the UI but need to make sure as the UI is publically accessible.",
       "revId": "c900e9d621e0f84a6db45c04d029af71147388f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6751a7a_deb68c8c",
+        "filename": "milo/ui/dev_utils/settings_js_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-08-04T07:45:50Z",
+      "side": 1,
+      "message": "This two were actually hardcoded in the [code before](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6797851/12/milo/ui/src/common/api/stackdriver_errors.ts), so I assume there was no security issue with that.",
+      "parentUuid": "90fb9445_a3d2b252",
+      "revId": "c900e9d621e0f84a6db45c04d029af71147388f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
