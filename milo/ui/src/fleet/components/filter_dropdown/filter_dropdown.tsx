@@ -24,7 +24,7 @@ import {
   Skeleton,
   Typography,
 } from '@mui/material';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { colors } from '@/fleet/theme/colors';
 import { SortedElement } from '@/fleet/utils/fuzzy_sort';
@@ -84,10 +84,9 @@ export function FilterDropdown<T>({
     }
   }, [anchorEl]);
 
-  const closeInnerMenu = useCallback(() => {
-    openCategory?.anchor?.focus();
+  const closeInnerMenu = () => {
     setOpenCategory(undefined);
-  }, [openCategory]);
+  };
 
   const closeMenu = () => {
     setSearchQuery('');
@@ -112,6 +111,13 @@ export function FilterDropdown<T>({
     })
     .filter((a) => searchQuery === '' || a.score > 0)
     .sort((a, b) => b.score - a.score);
+
+  if (
+    openCategory &&
+    !filterResults.find((result) => result.el.value === openCategory.value)
+  ) {
+    closeInnerMenu();
+  }
 
   const otherFilterResults = commonOptions
     ? filterResults.filter((option) => !commonOptions.includes(option.el.value))
@@ -149,6 +155,7 @@ export function FilterDropdown<T>({
               closeMenu();
             }
             if (e.key === 'Escape' || e.key === 'ArrowLeft') {
+              openCategory.anchor.focus();
               closeInnerMenu();
             }
             if (e.key === 'Enter' && e.ctrlKey) {
