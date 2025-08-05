@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3de4e18_ecbffed6",
+        "filename": "milo/ui/src/fleet/hooks/swarming_hooks.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-05T18:58:06Z",
+      "side": 1,
+      "message": "This is almost identical with useTasks except it takes tags - and tags are not unique to autorepair- can we instead just update useTasks to also accept tags?",
+      "revId": "ad10d01c8322616164d2320d289064b55b28bbe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "587ee255_4690962f",
+        "filename": "milo/ui/src/fleet/hooks/swarming_hooks.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-05T18:58:06Z",
+      "side": 1,
+      "message": "Not sure if this logic should be handled at the layer of the hook - this feels very specific to the business logic of a caller rather than a generic expectation of how this hook should work",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 29
+      },
+      "revId": "ad10d01c8322616164d2320d289064b55b28bbe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a9eb2fb_92faaec2",
+        "filename": "milo/ui/src/fleet/pages/admin_tasks_page/tasks_table.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-05T18:58:06Z",
+      "side": 1,
+      "message": "Nit: I was thinking of a const like USER_TAG at the top of the file similar to DEFAULT_PAGE_SIZE",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "ad10d01c8322616164d2320d289064b55b28bbe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
