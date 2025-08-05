@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b76bc6a_1edab6b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-05T07:46:39Z",
+      "side": 1,
+      "message": "This may work in the short term, but we need a better solution to this.  This is likely to be either:\n1. (preferred, but more complex) Use local private keys on the servers to sign the URLs\n2. Proxy the GCS downloads through the resultdb artifactcontent server instead of directly providing GCS download URLs.",
+      "revId": "03b406dcf1a43ae3f3320a6cd7f77406cfa15a56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb395cfd_2aa45d04",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-05T07:46:39Z",
+      "side": 1,
+      "message": "Why do we have a non-standard solution here when field mask will cover this use case?",
+      "revId": "03b406dcf1a43ae3f3320a6cd7f77406cfa15a56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
