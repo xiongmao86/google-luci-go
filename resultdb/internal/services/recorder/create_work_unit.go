@@ -93,6 +93,7 @@ func createIdempotentWorkUnit(
 		RootInvocationID: parentID.RootInvocationID,
 		WorkUnitID:       in.WorkUnitId,
 	}
+
 	_, err := mutateWorkUnit(ctx, parentID, func(ctx context.Context) error {
 		wu := in.WorkUnit
 		deduped, err := deduplicateCreateWorkUnit(ctx, wuID, in.RequestId, createdBy)
@@ -185,7 +186,10 @@ func generateWorkUnitUpdateToken(ctx context.Context, id workunits.ID) (string, 
 // Returns an error if the token is invalid, nil otherwise.
 func validateWorkUnitUpdateToken(ctx context.Context, token string, id workunits.ID) error {
 	_, err := workUnitUpdateTokenKind.Validate(ctx, token, []byte(workUnitUpdateTokenState(id)))
-	return err
+	if err != nil {
+		return appstatus.Errorf(codes.PermissionDenied, "invalid update token")
+	}
+	return nil
 }
 
 // validateWorkUnitUpdateTokenForState validates an update token for a work unit or set of work units.
@@ -212,32 +216,13 @@ func workUnitUpdateTokenState(id workunits.ID) string {
 }
 
 // mutateWorkUnit provides a transactional wrapper for modifying a work unit.
-// It ensures that any modifications happen only if the work unit is ACTIVE and
-// the caller provides a valid update token.
+// It ensures that any modifications happen only if the work unit is ACTIVE.
 //
 // It executes the provided function `f` within a read-write transaction after
-// performing these checks. This function MUST be used for all work unit
-// mutations (e.g., adding test results, artifacts) to guarantee atomicity
-// and proper authorization.
+// performing these checks.
 //
 // On success, it returns the Spanner commit timestamp.
 func mutateWorkUnit(ctx context.Context, id workunits.ID, f func(context.Context) error) (time.Time, error) {
-	// Per AIP-211, authorization should precede validation. We intentionally deviate
-	// from that pattern by performing update-token authorization inside `mutateWorkUnit`,
-	// after initial request validation. This make sure data modification is always
-	// performed with authorization check.
-	//
-	// Because the update-token is not yet validated, logic
-	// before the `mutateWorkUnit` call MUST NOT access or return any protected
-	// resource data. All preceding checks should operate only on the incoming
-	// request parameters.
-	token, err := extractUpdateToken(ctx)
-	if err != nil {
-		return time.Time{}, err
-	}
-	if err := validateWorkUnitUpdateToken(ctx, token, id); err != nil {
-		return time.Time{}, appstatus.Errorf(codes.PermissionDenied, "invalid update token")
-	}
 	commitTimestamp, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
 		state, err := workunits.ReadState(ctx, id)
 		if err != nil {
@@ -254,49 +239,149 @@ func mutateWorkUnit(ctx context.Context, id workunits.ID, f func(context.Context
 	return commitTimestamp, nil
 }
 
+// verifyCreateWorkUnitPermissions verifies the caller has the required
+// permissions to create the given work unit.
 func verifyCreateWorkUnitPermissions(ctx context.Context, req *pb.CreateWorkUnitRequest) error {
+	requestPath := ""
+	if err := beginVerifyCreateWorkUnitPermissions(ctx, req, requestPath); err != nil {
+		return err
+	}
+	// Even though this read occurs in a separate transaction, it is safe from TOC-TOU
+	// vulnerabilities as the realm of a work unit is immutable.
+	realm, err := workunits.ReadRealm(span.Single(ctx), workunits.MustParseName(req.Parent))
+	if err != nil {
+		return err // NotFound appstatus error or internal error.
+	}
+	if err := completeVerifyWorkUnitPermissions(ctx, req, requestPath, realm); err != nil {
+		return err
+	}
+	return nil
+}
+
+// beginVerifyCreateWorkUnitPermissions starts validating the
+// caller has the required permissions to create the given work unit.
+//
+// If this first validation phase does not fail, read the realm of the parent
+// work unit and pass it to completeVerifyWorkUnitPermissions to
+// complete validation.
+func beginVerifyCreateWorkUnitPermissions(ctx context.Context, req *pb.CreateWorkUnitRequest, requestPath string) error {
+	if requestPath != "" {
+		requestPath = requestPath + ": "
+	}
 	// Only perform validation that is necessary for performing authorisation checks,
 	// the full set of validation will occur if these checks pass.
 	wu := req.WorkUnit
 	if wu == nil {
-		return appstatus.BadRequest(errors.New("work_unit: unspecified"))
+		return appstatus.BadRequest(errors.Fmt("%swork_unit: unspecified", requestPath))
+	}
+	parentID, err := workunits.ParseName(req.Parent)
+	if err != nil {
+		return appstatus.BadRequest(errors.Fmt("%swork_unit: parent: %w", requestPath, err))
 	}
 	realm := wu.Realm
 	if realm == "" {
-		return appstatus.BadRequest(errors.New("work_unit: realm: unspecified"))
+		return appstatus.BadRequest(errors.Fmt("%swork_unit: realm: unspecified", requestPath))
 	}
 	if err := realms.ValidateRealmName(realm, realms.GlobalScope); err != nil {
-		return appstatus.BadRequest(errors.Fmt("work_unit: realm: %w", err))
+		return appstatus.BadRequest(errors.Fmt("%swork_unit: realm: %w", requestPath, err))
 	}
 
-	// Check we have permission to create the work unit.
-	// This permission exists to authorises the "risk to realm data integrity" posed by this operation.
-	if allowed, err := auth.HasPermission(ctx, permCreateWorkUnit, realm, nil); err != nil {
+	// Obtain the inclusion token or update token.
+	inclusionToken, updateToken, err := extractInclusionOrUpdateToken(ctx)
+	if err != nil {
+		// InvalidArgument or Unauthenticated appstatus error.
 		return err
-	} else if !allowed {
-		return appstatus.Errorf(codes.PermissionDenied, `caller does not have permission %q in realm %q`, permCreateWorkUnit, realm)
 	}
-
-	// Check we have permission to include this work unit into a root invocation (of possibly different
-	// realm). This permission authorises the "risk to realm data confidentiality" posed by this operation,
-	// because data in this new work unit may be implicitly shared with readers of the root invocation.
-	if allowed, err := auth.HasPermission(ctx, permIncludeWorkUnit, realm, nil); err != nil {
-		return err
-	} else if !allowed {
-		return appstatus.Errorf(codes.PermissionDenied, `caller does not have permission %q in realm %q`, permIncludeWorkUnit, realm)
-	}
-
-	// if an ID not starting with "u-" is specified,
-	// resultdb.workUnits.createWithReservedID permission is required.
-	if !strings.HasPrefix(req.WorkUnitId, "u-") {
-		project, _ := realms.Split(realm)
-		rootRealm := realms.Join(project, realms.RootRealm)
-		allowed, err := checkPermissionOrGroupMember(ctx, rootRealm, permCreateWorkUnitWithReservedID, trustedCreatorGroup)
-		if err != nil {
-			return err
+	if inclusionToken != "" {
+		if err := validateWorkUnitInclusionToken(ctx, inclusionToken, parentID, realm); err != nil {
+			return err // PermissionDenied appstatus error.
 		}
-		if !allowed {
-			return appstatus.Errorf(codes.PermissionDenied, `work_unit_id: only work units created by trusted systems may have id not starting with "u-"; please generate "u-{GUID}" or reach out to ResultDB owners`)
+	} else if updateToken != "" {
+		if err := validateWorkUnitUpdateToken(ctx, updateToken, parentID); err != nil {
+			return err // PermissionDenied appstatus error.
+		}
+	} else {
+		panic("logic error: either inclusion or update token should have been extracted")
+	}
+
+	return nil
+}
+
+// completeVerifyWorkUnitPermissions completes validating that the caller
+// has permission to create the given work unit.
+func completeVerifyWorkUnitPermissions(ctx context.Context, req *pb.CreateWorkUnitRequest, requestPath, parentRealm string) error {
+	// Already validated by beginVerifyCreateWorkUnitPermissions.
+	wu := req.WorkUnit
+	realm := wu.Realm
+
+	inclusionToken, updateToken, err := extractInclusionOrUpdateToken(ctx)
+	if err != nil {
+		// This should not happen here, as it was validated in beginVerifyCreateWorkUnitPermissions.
+		panic(err)
+	}
+
+	if parentRealm == "" {
+		panic("logic error: parentRealm is not supplied")
+	}
+	if requestPath != "" {
+		requestPath = requestPath + ": "
+	}
+
+	// Include tokens authorise inclusion.
+	isIncludeAuthorisedByInclusionToken := inclusionToken != ""
+
+	// Extending a work unit with another work unit in the same realm is allowed by
+	// the update token.
+	isCreateAndIncludeAuthorisedByUpdateToken := updateToken != "" && parentRealm == realm
+
+	if !isCreateAndIncludeAuthorisedByUpdateToken {
+		// Check we have permission to create the work unit.
+		// This permission exists to authorises the "risk to realm data integrity" posed by this operation.
+		if allowed, err := auth.HasPermission(ctx, permCreateWorkUnit, realm, nil); err != nil {
+			return err
+		} else if !allowed {
+			return appstatus.Errorf(codes.PermissionDenied, `%scaller does not have permission %q in realm %q`, requestPath, permCreateWorkUnit, realm)
+		}
+
+		if !isIncludeAuthorisedByInclusionToken {
+			// Check we have permission to include this work unit into a root invocation (of possibly different
+			// realm). This permission authorises the "risk to realm data confidentiality" posed by this operation,
+			// because data in this new work unit may be implicitly shared with readers of the root invocation.
+			if allowed, err := auth.HasPermission(ctx, permIncludeWorkUnit, realm, nil); err != nil {
+				return err
+			} else if !allowed {
+				return appstatus.Errorf(codes.PermissionDenied, `%scaller does not have permission %q in realm %q`, requestPath, permIncludeWorkUnit, realm)
+			}
+		}
+	}
+
+	if err := pbutil.ValidateWorkUnitID(req.WorkUnitId); err != nil {
+		return appstatus.BadRequest(errors.Fmt("%swork_unit_id: %w", requestPath, err))
+	}
+	_, isPrefixed := workUnitIDPrefix(req.WorkUnitId)
+	if isPrefixed {
+		// Already validated in beginVerifyCreateWorkUnitPermissions.
+		parentID := workunits.MustParseName(req.Parent)
+
+		// If the user has access the update token for parent work unit they
+		// can create any prefixed work unit under it (recursively), even if
+		// it is a reserved ID.
+		if err := validateWorkUnitIDPrefix(parentID.WorkUnitID, req.WorkUnitId); err != nil {
+			return appstatus.BadRequest(errors.Fmt("%swork_unit_id: %w", requestPath, err))
+		}
+	} else {
+		// if an ID not starting with "u-" is specified,
+		// resultdb.workUnits.createWithReservedID permission is required.
+		if !strings.HasPrefix(req.WorkUnitId, "u-") {
+			project, _ := realms.Split(realm)
+			rootRealm := realms.Join(project, realms.RootRealm)
+			allowed, err := checkPermissionOrGroupMember(ctx, rootRealm, permCreateWorkUnitWithReservedID, trustedCreatorGroup)
+			if err != nil {
+				return err
+			}
+			if !allowed {
+				return appstatus.Errorf(codes.PermissionDenied, `%swork_unit_id: only work units created by trusted systems may have id not starting with "u-"; please generate "u-{GUID}" or reach out to ResultDB owners`, requestPath)
+			}
 		}
 	}
 
@@ -310,7 +395,7 @@ func verifyCreateWorkUnitPermissions(ctx context.Context, req *pb.CreateWorkUnit
 			return err
 		}
 		if !allowed {
-			return appstatus.Errorf(codes.PermissionDenied, `work_unit: producer_resource: only work units created by trusted system may have a populated producer_resource field`)
+			return appstatus.Errorf(codes.PermissionDenied, `%swork_unit: producer_resource: only work units created by trusted system may have a populated producer_resource field`, requestPath)
 		}
 	}
 	return nil
@@ -321,17 +406,6 @@ func verifyCreateWorkUnitPermissions(ctx context.Context, req *pb.CreateWorkUnit
 // It should only be false for batch work unit creations where the request ID is set
 // on the parent.
 func validateCreateWorkUnitRequest(req *pb.CreateWorkUnitRequest, cfg *config.CompiledServiceConfig, requireRequestID bool) error {
-	if err := pbutil.ValidateWorkUnitName(req.Parent); err != nil {
-		return errors.Fmt("parent: %w", err)
-	}
-	if err := pbutil.ValidateWorkUnitID(req.WorkUnitId); err != nil {
-		return errors.Fmt("work_unit_id: %w", err)
-	}
-
-	parentID := workunits.MustParseName(req.Parent)
-	if err := validateWorkUnitIDPrefix(parentID.WorkUnitID, req.WorkUnitId); err != nil {
-		return errors.Fmt("work_unit_id: %w", err)
-	}
 	if err := validateNonRootWorkUnitForCreate(req.WorkUnit, cfg); err != nil {
 		return errors.Fmt("work_unit: %w", err)
 	}

@@ -31,7 +31,6 @@ import (
 	"go.chromium.org/luci/resultdb/internal/config"
 	"go.chromium.org/luci/resultdb/internal/masking"
 	"go.chromium.org/luci/resultdb/internal/permissions"
-	"go.chromium.org/luci/resultdb/internal/rootinvocations"
 	"go.chromium.org/luci/resultdb/internal/workunits"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
@@ -49,7 +48,8 @@ func (s *recorderServer) BatchCreateWorkUnits(ctx context.Context, in *pb.BatchC
 	if err := validateBatchCreateWorkUnitsRequest(in, cfg); err != nil {
 		return nil, appstatus.BadRequest(err)
 	}
-	if err := createWorkUnitsIdempotent(ctx, in, s.ExpectedResultsExpiration); err != nil {
+	ids, err := createWorkUnitsIdempotent(ctx, in, s.ExpectedResultsExpiration)
+	if err != nil {
 		return nil, err
 	}
 
@@ -59,10 +59,6 @@ func (s *recorderServer) BatchCreateWorkUnits(ctx context.Context, in *pb.BatchC
 	// While AIP-155 (https://google.aip.dev/155#stale-success-responses)
 	// permits returning the most current data, we could instead construct the
 	// response from the request data for better consistency.
-	ids := make([]workunits.ID, 0, len(in.Requests))
-	for _, r := range in.Requests {
-		ids = append(ids, extractWorkUnitIDFromRequest(r))
-	}
 	wuRows, err := workunits.ReadBatch(span.Single(ctx), ids, workunits.AllFields)
 	if err != nil {
 		return nil, err
@@ -90,17 +86,22 @@ func createWorkUnitsIdempotent(
 	ctx context.Context,
 	in *pb.BatchCreateWorkUnitsRequest,
 	uninterestingTestVerdictsExpirationTime time.Duration,
-) error {
+) (createdIDs []workunits.ID, err error) {
 	now := clock.Now(ctx)
 	createdBy := string(auth.CurrentIdentity(ctx))
 
-	ids := make([]workunits.ID, 0, len(in.Requests))
 	parentIDs := make([]workunits.ID, 0, len(in.Requests))
+	ids := make([]workunits.ID, 0, len(in.Requests))
 	for _, r := range in.Requests {
-		ids = append(ids, extractWorkUnitIDFromRequest(r))
-		parentIDs = append(parentIDs, workunits.MustParseName(r.Parent))
+		parentID := workunits.MustParseName(r.Parent)
+		createdID := workunits.ID{
+			RootInvocationID: parentID.RootInvocationID,
+			WorkUnitID:       r.WorkUnitId,
+		}
+		parentIDs = append(parentIDs, parentID)
+		ids = append(ids, createdID)
 	}
-	_, err := mutateWorkUnitsForCreate(ctx, parentIDs, ids, func(ctx context.Context) error {
+	_, err = mutateWorkUnitsForCreate(ctx, parentIDs, ids, func(ctx context.Context) error {
 		dedup, err := deduplicateCreateWorkUnits(ctx, ids, in.RequestId, createdBy)
 		if err != nil {
 			return err
@@ -143,64 +144,190 @@ func createWorkUnitsIdempotent(
 		return nil
 	})
 	if err != nil {
-		return err
+		return nil, err
 	}
-	return nil
+	return ids, nil
 }
 
 func validateBatchCreateWorkUnitsPermissions(ctx context.Context, req *pb.BatchCreateWorkUnitsRequest) error {
 	// Only perform minimal validation necessary to verify permissions. Full validation
 	// will be performed in validateBatchCreateWorkUnitsRequest.
 
+	// For denial of service reasons, drop large requests early.
 	if err := pbutil.ValidateBatchRequestCountAndSize(req.Requests); err != nil {
 		return appstatus.BadRequest(errors.Fmt("requests: %w", err))
 	}
+
+	// Make sure requests fit our basic structure:
+	// - each request must have valid parent and work unit IDs
+	// - each request must create a different work unit
+	// - if requests are 'chained' in that one work unit relies on a parent
+	//   created by another, they must be in the assumed creation order and
+	//   there can't be any cycles.
+	requestOrdering, err := validateRequestIDsUniquenessAndOrdering(req)
+	if err != nil {
+		return appstatus.BadRequest(err)
+	}
+
+	// Early validation of the update and inclusion tokens to generate
+	// more helpful errors. Full validation in beginVerifyCreateWorkUnitPermissions.
+	inclusionToken, updateToken, err := extractInclusionOrUpdateToken(ctx)
+	if err != nil {
+		// InvalidArgument or Unauthenticated appstatus error.
+		return err
+	}
+	if updateToken != "" {
+		// Ensure the requests are ones we could authorise with a single update
+		// token.
+		_, err = validateSameUpdateTokenState(requestOrdering.parentIDs)
+		if err != nil {
+			return appstatus.BadRequest(err)
+		}
+	} else if inclusionToken != "" {
+		// Ensure the requests are ones we could authorise with a single inclusion
+		// token.
+		err = validateSameInclusionTokenState(requestOrdering.parentIDs)
+		if err != nil {
+			return appstatus.BadRequest(err)
+		}
+	} else {
+		panic("logic error: either update token or inclusion token should have been extracted")
+	}
+
+	// Start validating permissions.
+	parentIDsToRead := workunits.NewIDSet()
+	knownRealms := make(map[workunits.ID]string)
 	for i, r := range req.Requests {
-		if err := verifyCreateWorkUnitPermissions(ctx, r); err != nil {
-			// Wrap the app-status error if any by inserting the wrapping text inside the error.
-			st, ok := appstatus.Get(err)
-			if ok {
-				return appstatus.Error(st.Code(), fmt.Sprintf("requests[%d]: %s", i, st.Message()))
+		requestPath := fmt.Sprintf("requests[%d]", i)
+		if err := beginVerifyCreateWorkUnitPermissions(ctx, r, requestPath); err != nil {
+			return err
+		}
+
+		parentID := requestOrdering.parentIDs[i]
+		createIdx, ok := requestOrdering.createdIDsToIndex[parentID]
+		if ok {
+			if createIdx >= i {
+				// There could be a cycle in the work unit graph that is being created.
+				// This should have been excluded already in validateRequestUniquenessAndOrdering.
+				panic("logic error: possible work unit cycle not identified by validateRequestUniquenessAndOrdering")
 			}
-			return errors.Fmt("requests[%d]: %w", i, err)
+			// This request refers to a parent created by an earlier request. Fetch the realm
+			// from that request. This access is safe as it has been validated by
+			// beginVerifyCreateWorkUnitPermissions already.
+			knownRealms[parentID] = req.Requests[createIdx].WorkUnit.Realm
+		} else {
+			parentIDsToRead.Add(parentID)
+		}
+	}
+
+	// Read the realms of parent work units which are not being created in this request.
+	// Even though this read is occurring in a different transaction, it is not susceptible to
+	// TOC-TOU vulnerabilities as the realm is immutable.
+	readRealms, err := workunits.ReadRealms(span.Single(ctx), parentIDsToRead.ToSlice())
+	if err != nil {
+		return err
+	}
+
+	// Finish validating permissions.
+	for i, r := range req.Requests {
+		var parentRealm string
+		parentID := requestOrdering.parentIDs[i]
+		parentRealm, ok := knownRealms[parentID]
+		if !ok {
+			parentRealm = readRealms[parentID]
+		}
+
+		requestPath := fmt.Sprintf("requests[%d]", i)
+		if err := completeVerifyWorkUnitPermissions(ctx, r, requestPath, parentRealm); err != nil {
+			return err
 		}
 	}
 	return nil
 }
 
+func validateBatchCreateWorkUnitsRequest(req *pb.BatchCreateWorkUnitsRequest, cfg *config.CompiledServiceConfig) error {
+	if req.RequestId == "" {
+		// Request ID is required to ensure requests are treated idempotently
+		// in case of inevitable retries.
+		return errors.Fmt("request_id: unspecified (please provide a per-request UUID to ensure idempotence)")
+	}
+	if err := pbutil.ValidateRequestID(req.RequestId); err != nil {
+		return errors.Fmt("request_id: %w", err)
+	}
+
+	for i, r := range req.Requests {
+		// Validate the sub-request.
+		// The request ID is not specified on the sub-request as it is already
+		// specified on the parent.
+		if err := validateCreateWorkUnitRequest(r, cfg, false /*requireRequestID*/); err != nil {
+			return errors.Fmt("requests[%d]: %w", i, err)
+		}
+		if r.RequestId != "" && r.RequestId != req.RequestId {
+			return errors.Fmt("requests[%d]: request_id: inconsistent with top-level request_id", i)
+		}
+	}
+	return nil
+}
+
+type batchCreateWorkUnitIDs struct {
+	parentIDs         []workunits.ID
+	createdIDsToIndex map[workunits.ID]int
+}
+
+// validateRequestIDsUniquenessAndOrdering validates:
+//   - the work units to be created are unique
+//   - there are no cycles in the work units to be created (via a request
+//     order that matches the expected creation order)
+//   - the parent and work unit IDs to be created are structurally valid
+func validateRequestIDsUniquenessAndOrdering(req *pb.BatchCreateWorkUnitsRequest) (batchCreateWorkUnitIDs, error) {
+	parentIDs := make([]workunits.ID, len(req.Requests))
+	createdIDsToIndex := make(map[workunits.ID]int, len(req.Requests))
+	for i, r := range req.Requests {
+		parentID, err := workunits.ParseName(r.Parent)
+		if err != nil {
+			return batchCreateWorkUnitIDs{}, errors.Fmt("requests[%d]: parent: %w", i, err)
+		}
+		if err := pbutil.ValidateWorkUnitID(r.WorkUnitId); err != nil {
+			return batchCreateWorkUnitIDs{}, errors.Fmt("requests[%d]: work_unit_id: %w", i, err)
+		}
+		parentIDs[i] = parentID
+		createdID := workunits.ID{
+			RootInvocationID: parentID.RootInvocationID,
+			WorkUnitID:       r.WorkUnitId,
+		}
+		if createIdx, ok := createdIDsToIndex[createdID]; ok {
+			return batchCreateWorkUnitIDs{}, errors.Fmt("requests[%d]: work_unit_id: duplicates work unit id %q from requests[%d]", i, r.WorkUnitId, createIdx)
+		}
+		if createdID == parentID {
+			return batchCreateWorkUnitIDs{}, errors.Fmt("requests[%d]: parent: cannot refer to the work unit created in requests[%d]", i, i)
+		}
+		createdIDsToIndex[createdID] = i
+	}
+	for i := range req.Requests {
+		parentID := parentIDs[i]
+		idx, ok := createdIDsToIndex[parentID]
+		if ok && idx >= i {
+			// This parent is created in the same request, but at a later offset.
+			return batchCreateWorkUnitIDs{}, errors.Fmt("requests[%d]: parent: cannot refer to work unit created in the later request requests[%d], please order requests to match expected creation order", i, idx)
+		}
+	}
+	return batchCreateWorkUnitIDs{
+		parentIDs:         parentIDs,
+		createdIDsToIndex: createdIDsToIndex,
+	}, nil
+}
+
 // mutateWorkUnitsForCreate provides a transactional wrapper for creating work units.
 //
-// It ensures that modifications happen only if the parent work unit is ACTIVE and
-// the caller provides a valid update token. For parents created in the same batch
-// request, the state check is skipped as they don't exist in the database yet.
+// It ensures that modifications happen only if the parent work unit is ACTIVE.
+// For parents created in the same batch request, the state check is skipped as they
+// don't exist in the database yet.
 //
 // Both the parentIDs and newIDs slices must be corresponding the BatchCreateWorkUnits.requests
 // (i.e. parentIDs[i] and  newIDs[i] are the parent ID and work unit ID in BatchCreateWorkUnits.requests[i])
 //
 // On success, it returns the Spanner commit timestamp.
 func mutateWorkUnitsForCreate(ctx context.Context, parentIDs []workunits.ID, newIDs []workunits.ID, f func(context.Context) error) (time.Time, error) {
-	// Per AIP-211, authorization should precede validation. We intentionally deviate
-	// from that pattern by performing update-token authorization inside `mutateWorkUnitsForCreate`,
-	// after initial request validation. This make sure data modification is always
-	// performed with authorization check.
-	//
-	// Because the update-token is not yet validated, logic
-	// before the `mutateWorkUnitsForCreate` call MUST NOT access or return any protected
-	// resource data. All preceding checks should operate only on the incoming
-	// request parameters.
-	token, err := extractUpdateToken(ctx)
-	if err != nil {
-		return time.Time{}, err
-	}
-
-	state, err := validateSameUpdateTokenState(parentIDs)
-	if err != nil {
-		return time.Time{}, appstatus.BadRequest(err)
-	}
-	if err := validateWorkUnitUpdateTokenForState(ctx, token, state); err != nil {
-		return time.Time{}, appstatus.Errorf(codes.PermissionDenied, "invalid update token")
-	}
-
 	newIDSet := workunits.NewIDSet(newIDs...)
 	parentsToCheckSet := workunits.NewIDSet(parentIDs...)
 	// Only check parents that are not being created in this batch.
@@ -260,86 +387,35 @@ func deduplicateCreateWorkUnits(ctx context.Context, ids []workunits.ID, request
 	return true, nil
 }
 
-func validateBatchCreateWorkUnitsRequest(req *pb.BatchCreateWorkUnitsRequest, cfg *config.CompiledServiceConfig) error {
-	if req.RequestId == "" {
-		// Request ID is required to ensure requests are treated idempotently
-		// in case of inevitable retries.
-		return errors.Fmt("request_id: unspecified (please provide a per-request UUID to ensure idempotence)")
-	}
-	if err := pbutil.ValidateRequestID(req.RequestId); err != nil {
-		return errors.Fmt("request_id: %w", err)
-	}
-
-	if err := pbutil.ValidateBatchRequestCountAndSize(req.Requests); err != nil {
-		return errors.Fmt("requests: %w", err)
-	}
-
-	seenIDs := workunits.NewIDSet()
-	var rootInvocationID rootinvocations.ID
-	for i, r := range req.Requests {
-		// Validate the sub-request.
-		// The request ID is not specified on the sub-request as it is already
-		// specified on the parent.
-		if err := validateCreateWorkUnitRequest(r, cfg, false /*requireRequestID*/); err != nil {
-			return errors.Fmt("requests[%d]: %w", i, err)
-		}
-		if r.RequestId != "" && r.RequestId != req.RequestId {
-			return errors.Fmt("requests[%d]: request_id: inconsistent with top-level request_id", i)
-		}
-		// Validate no duplicated work unit.
-		newID := extractWorkUnitIDFromRequest(r)
-		if ok := seenIDs.Has(newID); ok {
-			return errors.Fmt("requests[%d]: work_unit_id: duplicated work unit id %q", i, r.WorkUnitId)
-		}
-		seenIDs.Add(newID)
-		// Validate all requests have the same root invocation ID.
-		if rootInvocationID != "" && rootInvocationID != newID.RootInvocationID {
-			return errors.Fmt("requests[%d]: parent: all requests must be for creations in the same root invocation", i)
-		}
-		if rootInvocationID == "" {
-			rootInvocationID = newID.RootInvocationID
-		}
-	}
-	if err := validateRequestOrdering(req); err != nil {
-		return err
-	}
-	return nil
-}
-
-// validate request entries only refer to work units created by earlier
-// request entries. This make sure no loop in the work unit structure.
-func validateRequestOrdering(req *pb.BatchCreateWorkUnitsRequest) error {
-	idToIndex := make(map[workunits.ID]int, len(req.Requests))
-	for i, r := range req.Requests {
-		newID := extractWorkUnitIDFromRequest(r)
-		idToIndex[newID] = i
-	}
-	for i, r := range req.Requests {
-		parentID := workunits.MustParseName(r.Parent)
-		idx, ok := idToIndex[parentID]
-		if ok && idx >= i {
-			return errors.Fmt("requests[%d]: parent: cannot refer to work unit created in the later request requests[%d], please order requests to match expected creation order", i, idx)
-		}
-	}
-	return nil
-}
-
-func extractWorkUnitIDFromRequest(r *pb.CreateWorkUnitRequest) workunits.ID {
-	parentID := workunits.MustParseName(r.Parent)
-	return workunits.ID{
-		RootInvocationID: parentID.RootInvocationID,
-		WorkUnitID:       r.WorkUnitId,
-	}
-}
-
 // validateSameUpdateTokenState validates all work units share the same update token state.
 // If the method succeeds, the value of the shared state is returned.
 func validateSameUpdateTokenState(parents []workunits.ID) (state string, err error) {
 	s := workUnitUpdateTokenState(parents[0])
 	for i, p := range parents {
+		// Validate all requests have the same root invocation ID. This will catch
+		// a subset of the cases and is more understandable than the update token error below.
+		if p.RootInvocationID != parents[0].RootInvocationID {
+			return "", errors.Fmt("requests[%d]: parent: all requests must be for creations in the same root invocation", i)
+		}
+
 		if s != workUnitUpdateTokenState(p) {
 			return "", errors.Fmt("requests[%d]: parent %q requires a different update token to requests[0].parent %q, but this RPC only accepts one update token", i, p.Name(), parents[0].Name())
 		}
 	}
 	return s, nil
+}
+
+func validateSameInclusionTokenState(parents []workunits.ID) (err error) {
+	s := workUnitInclusionTokenState(parents[0])
+	for i, p := range parents {
+		// Validate all requests have the same root invocation ID. This will catch
+		// a subset of the cases and is more understandable than the inclusion token error below.
+		if p.RootInvocationID != parents[0].RootInvocationID {
+			return errors.Fmt("requests[%d]: parent: all requests must be for creations in the same root invocation", i)
+		}
+		if s != workUnitInclusionTokenState(p) {
+			return errors.Fmt("requests[%d]: parent %q requires a different inclusion token to requests[0].parent %q, but this RPC only accepts one inclusion token", i, p.Name(), parents[0].Name())
+		}
+	}
+	return nil
 }
