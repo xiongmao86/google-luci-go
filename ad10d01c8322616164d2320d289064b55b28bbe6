@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d40b324_e3347266",
+        "filename": "milo/ui/src/fleet/hooks/swarming_hooks.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-08-05T20:35:18Z",
+      "side": 1,
+      "message": "yeah I agree that they have very similar structures. I\u0027m not sure if we could just use useTasks with additional tags parameters because they call different Swarming APIs - `ListTasks` vs `ListBotTasks` per bot ID. I could rename `useTasks` hook to `useBotTasks` and change `useAutorepairJobs` to be `useTasks` to be more accurate on the functionality of the hook tho. pls lmk your thoughts!",
+      "parentUuid": "f3de4e18_ecbffed6",
+      "revId": "ad10d01c8322616164d2320d289064b55b28bbe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "587ee255_4690962f",
         "filename": "milo/ui/src/fleet/hooks/swarming_hooks.ts",
         "patchSetId": 6
@@ -31,6 +49,30 @@
       "writtenOn": "2025-08-05T18:58:06Z",
       "side": 1,
       "message": "Not sure if this logic should be handled at the layer of the hook - this feels very specific to the business logic of a caller rather than a generic expectation of how this hook should work",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 29
+      },
+      "revId": "ad10d01c8322616164d2320d289064b55b28bbe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a92234ef_262089a3",
+        "filename": "milo/ui/src/fleet/hooks/swarming_hooks.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-08-05T20:35:18Z",
+      "side": 1,
+      "message": "done - moved failure to add tags logic to main component",
+      "parentUuid": "587ee255_4690962f",
       "range": {
         "startLine": 131,
         "startChar": 0,
@@ -54,6 +96,30 @@
       "writtenOn": "2025-08-05T18:58:06Z",
       "side": 1,
       "message": "Nit: I was thinking of a const like USER_TAG at the top of the file similar to DEFAULT_PAGE_SIZE",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "ad10d01c8322616164d2320d289064b55b28bbe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f469f398_e1402aa5",
+        "filename": "milo/ui/src/fleet/pages/admin_tasks_page/tasks_table.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-08-05T20:35:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a9eb2fb_92faaec2",
       "range": {
         "startLine": 48,
         "startChar": 2,
