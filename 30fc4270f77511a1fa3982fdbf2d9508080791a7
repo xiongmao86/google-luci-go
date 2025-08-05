@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89441fc0_face5105",
+        "filename": "resultdb/proto/config/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-05T00:25:57Z",
+      "side": 1,
+      "message": "users",
+      "range": {
+        "startLine": 59,
+        "startChar": 28,
+        "endLine": 59,
+        "endChar": 32
+      },
+      "revId": "30fc4270f77511a1fa3982fdbf2d9508080791a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eda55cf_a65caa61",
+        "filename": "resultdb/proto/config/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-05T00:25:57Z",
+      "side": 1,
+      "message": "May be specific \"Google Cloud project id\" (to avoid confusion with LUCI project id)",
+      "range": {
+        "startLine": 60,
+        "startChar": 40,
+        "endLine": 60,
+        "endChar": 50
+      },
+      "revId": "30fc4270f77511a1fa3982fdbf2d9508080791a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
