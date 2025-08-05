@@ -16,6 +16,7 @@ package resultdb
 
 import (
 	"context"
+	"fmt"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
@@ -38,7 +39,19 @@ func validateQueryArtifactsRequest(req *pb.QueryArtifactsRequest) error {
 	if err := pbutil.ValidateArtifactPredicate(req.GetPredicate()); err != nil {
 		return errors.Fmt("predicate: %w", err)
 	}
+	if err := validateArtifactView(req.View); err != nil {
+		return errors.Fmt("view: %w", err)
+	}
 	return validateQueryRequest(req)
+}
+
+func validateArtifactView(view pb.ArtifactView) error {
+	switch view {
+	case pb.ArtifactView_ARTIFACT_VIEW_UNSPECIFIED, pb.ArtifactView_ARTIFACT_VIEW_BASIC, pb.ArtifactView_ARTIFACT_VIEW_FULL:
+		return nil
+	default:
+		return fmt.Errorf("unrecognizable artifact view: %q", view)
+	}
 }
 
 // QueryArtifacts implements pb.ResultDBServer.
@@ -87,13 +100,15 @@ func (s *resultDBServer) QueryArtifacts(ctx context.Context, in *pb.QueryArtifac
 		return nil, err
 	}
 
-	invocationIDToProject := make(map[invocations.ID]string, len(reachableInvs.Invocations))
-	for invID, ri := range reachableInvs.Invocations {
-		p, _ := realms.Split(ri.Realm)
-		invocationIDToProject[invID] = p
-	}
-	if err := s.populateFetchURLs(ctx, invocationIDToProject, arts...); err != nil {
-		return nil, err
+	if in.View == pb.ArtifactView_ARTIFACT_VIEW_FULL {
+		invocationIDToProject := make(map[invocations.ID]string, len(reachableInvs.Invocations))
+		for invID, ri := range reachableInvs.Invocations {
+			p, _ := realms.Split(ri.Realm)
+			invocationIDToProject[invID] = p
+		}
+		if err := s.populateFetchURLs(ctx, invocationIDToProject, arts...); err != nil {
+			return nil, err
+		}
 	}
 
 	return &pb.QueryArtifactsResponse{
