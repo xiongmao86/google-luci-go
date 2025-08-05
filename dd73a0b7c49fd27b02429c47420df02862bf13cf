@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f886e724_987d483f",
+        "filename": "milo/ui/src/fleet/hooks/swarming_hooks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-08-05T17:39:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fda2895a_9e48e689",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 2
+      },
+      "revId": "dd73a0b7c49fd27b02429c47420df02862bf13cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7ec5278_1440722c",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b379562_3aa12750",
+        "filename": "milo/ui/src/fleet/pages/admin_tasks_page/tasks_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-08-05T17:39:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7ec5278_1440722c",
+      "range": {
+        "startLine": 63,
+        "startChar": 41,
+        "endLine": 63,
+        "endChar": 53
+      },
+      "revId": "dd73a0b7c49fd27b02429c47420df02862bf13cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31db3688_9e74c97c",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-08-04T21:50:52Z",
       "side": 1,
       "message": "This code feels like a duplication of \u003cTasksTable\u003e from https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/pages/device_details_page/tasks_table.tsx- rather than reimplementing this table from scratch, can we instead extract the existing TaskTable into a shared component and use this component in both places?",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 2
+      },
+      "revId": "dd73a0b7c49fd27b02429c47420df02862bf13cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "142fdfd3_d03559f2",
+        "filename": "milo/ui/src/fleet/pages/admin_tasks_page/tasks_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-08-05T17:39:37Z",
+      "side": 1,
+      "message": "sounds good! I moved the component to tasks_grid under componenets",
+      "parentUuid": "31db3688_9e74c97c",
       "range": {
         "startLine": 110,
         "startChar": 0,
