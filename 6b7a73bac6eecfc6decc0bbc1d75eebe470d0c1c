@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a38b16_6a622f31",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/use_rri_filters.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-05T02:33:40Z",
+      "side": 1,
+      "message": "Thank you! I updated the tests~",
+      "parentUuid": "8ce857ed_61a49543",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 6
+      },
+      "revId": "6b7a73bac6eecfc6decc0bbc1d75eebe470d0c1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "491a06b1_4d256122",
@@ -78,6 +102,30 @@
       "writtenOn": "2025-08-01T12:47:29Z",
       "side": 1,
       "message": "hey Tiff! Thank you for splitting the CL into smaller chunks! I think this CL is already a big improvement. I believe it also showcases one common pattern that happens in tests and I believe with a small change we could improve the overall resiliency of these tests. It\u0027s kind of a followup on our last conversation about [Testing Implementation Details](https://kentcdodds.com/blog/testing-implementation-details)\n\nThe core thought that I have is basically - does it matter to us what exactly the url search params string looks like? The topic is a bit broad and general, so I wanted to share some article, but I haven\u0027t really found anything that directly addresses this, so I decided to write my own, based on my experience and articles/videos that I\u0027ve studied in the past (and also massive help from gemini haha)\n\n[The Front Door Principle: Writing Tests That Don\u0027t Break](https://docs.google.com/document/d/1lO18DT-eg1MhQ_qHeYVb0GYKQvotS2oKxF0CYuChjtM/edit?usp\u003dsharing)\n\nPlease let me know your thoughts, maybe I could improve the article and share with a wider group. Thank you!\n\nThe CL overall looks good to me, thanks again for taking time to work on this. We might as well discuss the potential changes in another CL if you\u0027d prefer to merge this one",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 5
+      },
+      "revId": "6b7a73bac6eecfc6decc0bbc1d75eebe470d0c1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e74acc4_dbdbb9a7",
+        "filename": "milo/ui/src/fleet/pages/resource_request_insights_page/use_rri_filters.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-05T02:33:40Z",
+      "side": 1,
+      "message": "Thank you! I like the idea, and I think it\u0027s a good one - I tried updating the tests based on this principle - let me know what you think!",
+      "parentUuid": "491a06b1_4d256122",
       "range": {
         "startLine": 139,
         "startChar": 0,
