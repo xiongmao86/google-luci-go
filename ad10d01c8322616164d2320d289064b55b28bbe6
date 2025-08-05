@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf7dbc8e_faff9776",
+        "filename": "milo/ui/src/fleet/hooks/swarming_hooks.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-05T21:17:50Z",
+      "side": 1,
+      "message": "Renaming these to useBotTasks() and useTasks() SGTM to make the scopes more clear- \n\nSide thought: Honestly, studying the code more, I\u0027m wondering if this particular set of Swarming hooks is needed at all since they seem to be very thin wrappers around using task and bot clients directly. Since if we follow the existing pattern, as you discovered in this CL, it seems to lead to a proliferation of one off wrappers. \n\nI don\u0027t think we need to update that in this CL, but it may make sense to add a TODO and with a bug in our tech improvements backlog ( http://b/issues/398775902/dependencies ) to look into potentially making that change.",
+      "parentUuid": "1d40b324_e3347266",
+      "revId": "ad10d01c8322616164d2320d289064b55b28bbe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "587ee255_4690962f",
         "filename": "milo/ui/src/fleet/hooks/swarming_hooks.ts",
         "patchSetId": 6
