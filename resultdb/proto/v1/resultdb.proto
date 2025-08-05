@@ -501,6 +501,9 @@ message QueryTestResultStatisticsResponse {
 message GetArtifactRequest {
   // The name of the artifact to request, see Artifact.name.
   string name = 1 [ (google.api.field_behavior) = REQUIRED ];
+
+  // The view to apply to the returned artifact. Defaults to BASIC.
+  ArtifactView view = 2;
 }
 
 // A request message for ListArtifacts RPC.
@@ -522,6 +525,9 @@ message ListArtifactsRequest {
   // When paginating, all other parameters provided to `ListArtifacts` MUST
   // match the call that provided the page token.
   string page_token = 3;
+
+  // The view to apply to the returned artifact. Defaults to BASIC.
+  ArtifactView view = 4;
 }
 
 // A response message for ListArtifacts RPC.
@@ -537,6 +543,7 @@ message ListArtifactsResponse {
 }
 
 // A request message for QueryArtifacts RPC.
+// Next ID: 7.
 message QueryArtifactsRequest {
   // Retrieve artifacts included in these invocations, directly or indirectly
   // (via Invocation.included_invocations and via contained test results).
@@ -561,6 +568,23 @@ message QueryArtifactsRequest {
   // When paginating, all other parameters provided to `QueryArtifacts` MUST
   // match the call that provided the page token.
   string page_token = 5;
+
+  // The view to apply to the returned artifact. Defaults to BASIC.
+  ArtifactView view = 6;
+}
+
+// ArtifactView represents the set of artifact fields to be retrieved.
+// See https://google.aip.dev/157.
+enum ArtifactView {
+  // The default / unset value. The API will default to the basic view.
+  ARTIFACT_VIEW_UNSPECIFIED = 0;
+
+  // Include basic information about the artifact. Excludes
+  // fetch_url and fetch_url_expiration.
+  ARTIFACT_VIEW_BASIC = 1;
+
+  // Include all fields, including fetch_url and fetch_url_expiration.
+  ARTIFACT_VIEW_FULL = 2;
 }
 
 // A response message for QueryArtifacts RPC.

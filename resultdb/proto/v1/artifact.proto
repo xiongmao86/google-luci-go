@@ -80,6 +80,10 @@ message Artifact {
 
   // A signed short-lived URL to fetch the contents of the artifact.
   // See also fetch_url_expiration.
+  //
+  // The rate of generating GCS fetch_url is limited by the underlying
+  // projects.serviceAccounts.signBlob call to 60,000 requests per minute.
+  // Callers must not exceed this rate when retrieving the fetch_url.
   string fetch_url = 3;
 
   // When fetch_url expires. If expired, re-request this Artifact.
