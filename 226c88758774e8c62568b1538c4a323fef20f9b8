@@ -16,6 +16,23 @@
       "message": "Added a link in Fleet Console that points to our MOMA page with newsletters.",
       "revId": "226c88758774e8c62568b1538c4a323fef20f9b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf35a3c_bfe0ec42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-05T21:29:43Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "226c88758774e8c62568b1538c4a323fef20f9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
