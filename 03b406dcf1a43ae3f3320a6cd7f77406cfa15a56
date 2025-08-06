@@ -33,6 +33,24 @@
       "message": "Why do we have a non-standard solution here when field mask will cover this use case?",
       "revId": "03b406dcf1a43ae3f3320a6cd7f77406cfa15a56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68400ba9_9cfda771",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-06T07:00:27Z",
+      "side": 1,
+      "message": "I think using View enumeration is also a standard solution in AIPs. https://google.aip.dev/157\n\nI went with this because we don\u0027t really need permutations other than these two views, and this is slightly simpler to implementation. WDYT?",
+      "parentUuid": "cb395cfd_2aa45d04",
+      "revId": "03b406dcf1a43ae3f3320a6cd7f77406cfa15a56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
