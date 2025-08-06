@@ -16,6 +16,23 @@
       "message": "sorry, I thought this change was going the other way for some reason.  I feel like this could cause bugs where people thought they were comparing to a non-empty string, which could lead to false-positive tests, although such cases would probably be quickly discovered.  -0 I guess",
       "revId": "14ec7af62b7e1e02a5dc6b9020d7cb6bb8ab4a26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc08679_88e59bef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-06T21:40:44Z",
+      "side": 1,
+      "message": "From chat: the motivation here is to make conversion of some existing table driven tests easier, but I don\u0027t think we should push this wrinkle into the core library to do it.\n\nThe problem is that the documented behavior for ErrLike[string] is that it checks that the string is a subset of the error\u0027s Error() output. `\"\"` is problematic in this scheme because it\u0027s always a subset of every error - very different than checking for no error at all.\n\nChanging \"\" to mean \"expect nil\" I think is worse than changing the callsites to just... check for nil.\n\nIn the case of table driven tests where they use a string for the error expectation, it could be OK to locally mean that \"\" is \"check for nil\" - but I don\u0027t think we necessarially want to push this out to the core assertion library.",
+      "revId": "14ec7af62b7e1e02a5dc6b9020d7cb6bb8ab4a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
