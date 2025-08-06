@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fe3b5a7_da6aba5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-06T21:03:51Z",
+      "side": 1,
+      "message": "sorry, I thought this change was going the other way for some reason.  I feel like this could cause bugs where people thought they were comparing to a non-empty string, which could lead to false-positive tests, although such cases would probably be quickly discovered.  -0 I guess",
+      "revId": "14ec7af62b7e1e02a5dc6b9020d7cb6bb8ab4a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
