@@ -16,6 +16,29 @@
       "message": "nqmtuan + mwarton: review can be scoped to the proto and schema change only.",
       "revId": "34848396d2b206f97e8f088e354fe34bb3a25e38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28ddd9b7_8ab62768",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-06T23:55:48Z",
+      "side": 1,
+      "message": "Nits: ModuleVariant?\n\nSo each will be of the form \"\u003ckey\u003e:\u003cvalue\u003e\"?",
+      "range": {
+        "startLine": 761,
+        "startChar": 2,
+        "endLine": 761,
+        "endChar": 9
+      },
+      "revId": "34848396d2b206f97e8f088e354fe34bb3a25e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
