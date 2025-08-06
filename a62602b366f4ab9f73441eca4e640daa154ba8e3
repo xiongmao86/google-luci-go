@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce02583e_74b6d76e",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-06T07:59:57Z",
+      "side": 1,
+      "message": "nits: maybe knownRealms -\u003e knownParentRealms, and parentIDsToRead -\u003e parentIDsToReadRealm, \n\nI found it\u0027s bit difficult to comprehensive whether a realm means a parent realm or new work unit realm here.",
+      "revId": "a62602b366f4ab9f73441eca4e640daa154ba8e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b863ae7c_4262bff7",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-06T07:59:57Z",
+      "side": 1,
+      "message": "optional: check if parentID exist in parentRealm and panic for logic error is not?",
+      "revId": "a62602b366f4ab9f73441eca4e640daa154ba8e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0169a9_dcf0159c",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-06T07:59:57Z",
+      "side": 1,
+      "message": "nits: it will be nice to have some comments to explain what is parentIDs and createdIDsToIndex so that I don\u0027t need to remember the logic of validateRequestIDsUniquenessAndOrdering to know what it is.",
+      "revId": "a62602b366f4ab9f73441eca4e640daa154ba8e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c45a9997_bebaf9f5",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-06T07:59:57Z",
+      "side": 1,
+      "message": "maybe you can also check whether all the realms are the same here?",
+      "revId": "a62602b366f4ab9f73441eca4e640daa154ba8e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7a56986_aded0622",
+        "filename": "resultdb/internal/services/recorder/create_work_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-06T07:59:57Z",
+      "side": 1,
+      "message": "Can you put more comments about what permission validation should put in beginVerifyCreateWorkUnitPermissions and what should be put in completeVerifyWorkUnitPermissions? \n\n\nOr maybe change the function name beginVerifyCreateWorkUnitPermissions -\u003e verifyCreateWorkUnitTokens, \ncompleteVerifyWorkUnitPermissions -\u003e verifyCreateWorkUnitPermissions?",
+      "revId": "a62602b366f4ab9f73441eca4e640daa154ba8e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95b75634_74b2a0d0",
+        "filename": "resultdb/internal/services/recorder/create_work_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-06T07:59:57Z",
+      "side": 1,
+      "message": "Why inclusionToken can\u0027t authorise createWorkUnit if parentRealm \u003d\u003d realm?",
+      "revId": "a62602b366f4ab9f73441eca4e640daa154ba8e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69901d58_d6d12850",
+        "filename": "resultdb/internal/services/recorder/create_work_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-06T07:59:57Z",
+      "side": 1,
+      "message": "Can you add more do comments about why inclusionToken can authorise inclusion and updateToken can authorise creation and inclusion when realms are the same?",
+      "revId": "a62602b366f4ab9f73441eca4e640daa154ba8e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
