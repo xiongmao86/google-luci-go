@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d31a1c33_99a6942d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-06T06:37:53Z",
+      "side": 1,
+      "message": "nqmtuan + mwarton: review can be scoped to the proto and schema change only.",
+      "revId": "34848396d2b206f97e8f088e354fe34bb3a25e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
