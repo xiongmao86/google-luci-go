@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdaa6f8d_d9edba38",
+        "filename": "milo/ui/src/test_investigation/components/redirect_back_banner/redirect_to_new_page_banner.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-06T04:30:11Z",
+      "side": 1,
+      "message": "\"UI\" - lets keep the terminology consistent",
+      "range": {
+        "startLine": 86,
+        "startChar": 24,
+        "endLine": 86,
+        "endChar": 28
+      },
+      "revId": "f23d9199c3769e397e57cc71cc1e97d7ed9f0cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
