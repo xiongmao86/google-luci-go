@@ -77,12 +77,8 @@ export function CodeMirrorEditor({
   const firstOnInit = useRef(onInit);
 
   useEffect(() => {
-    // This will never happen, but useful for type narrowing.
-    if (!textAreaRef.current) {
-      return;
-    }
-
-    if (editorRef.current) {
+    // This hook initializes the editor and runs only ONCE.
+    if (!textAreaRef.current || editorRef.current) {
       return;
     }
 
@@ -92,22 +88,24 @@ export function CodeMirrorEditor({
     );
     editorRef.current = editor;
     firstOnInit.current?.(editorRef.current);
+
+    // Force a refresh after the current event loop. This fixes
+    // layout bugs caused by the editor initializing before the DOM is ready.
+    setTimeout(() => editor.refresh(), 0);
   }, []);
 
   useEffect(() => {
-    // This will never happen, but useful for type narrowing.
+    // This hook syncs the editor with the `value` prop.
     if (!editorRef.current) {
       return;
     }
 
-    editorRef.current.setValue(value);
+    // Only set the value if it has actually changed to prevent losing cursor position.
+    if (editorRef.current.getValue() !== value) {
+      editorRef.current.setValue(value);
+    }
 
-    // Somehow codemirror does not display the content when the editor is
-    // initialized very early (it's likely that codemirror has some internal
-    // asynchronous initialization steps).
-    // Force refresh AFTER all functions in the present queue are executed to
-    // to ensure the content are rendered properly.
-    setTimeout(() => editorRef.current?.refresh());
+    setTimeout(() => editorRef.current?.refresh(), 0);
   }, [value]);
 
   return (

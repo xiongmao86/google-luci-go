@@ -17,7 +17,7 @@ import { EditorConfiguration, ModeSpec } from 'codemirror';
 import { useRef } from 'react';
 import { useLatest } from 'react-use';
 
-import CodeBlock from '@/clusters/components/codeblock/codeblock';
+// import CodeBlock from '@/clusters/components/codeblock/codeblock';
 import { PropertyViewerConfigInstance } from '@/common/store/user_config/build_config';
 import { CodeMirrorEditor } from '@/generic_libs/components/code_mirror_editor';
 
@@ -64,9 +64,9 @@ export function PropertyViewer({
     configRef.current.setFolded(line, folded);
   }
   // TODO(mdraz): revert this once the codemirror issue is fixed b/436152777.
-  if (formattedValue) {
-    return <CodeBlock code={formattedValue} />;
-  }
+  // if (formattedValue) {
+  //   return <CodeBlock code={formattedValue} />;
+  // }
 
   return (
     <CodeMirrorEditor
