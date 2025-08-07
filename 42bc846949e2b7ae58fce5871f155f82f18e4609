@@ -16,6 +16,24 @@
       "message": "This is awesome! Before we submit this, let\u0027s make sure:\n\n1. Are we fairly confident that this change reliably schedules autorepair devices, including in prod? \n2. Have all backend dependencies for this change rolled out? Note that the frontend pushes on green, so this change will be deployed within minutes of submitting it.",
       "revId": "42bc846949e2b7ae58fce5871f155f82f18e4609",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6efc3c8_d21b9781",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-08-07T21:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff6a049_5d1e6781",
+      "revId": "42bc846949e2b7ae58fce5871f155f82f18e4609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
