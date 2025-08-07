@@ -60,7 +60,13 @@ const PrefixesViewers = "cipd-prefixes-viewers"
 // Public returns publicly exposed implementation of cipd.Repository service.
 //
 // It checks ACLs.
+<<<<<<< PATCH SET (3febdc74524587331b91b725a672f3ffb9623417 cipd: call VerifySoftwareArtifact when attestation bundle at)
+func Public(internalCAS cas.StorageServer, d *tq.Dispatcher, b bcid.Client) Server {
+||||||| BASE      (707f9726e0b80fe47cac7fcf2c5d4d22cf575b77 LUCI UI: Create component gallery page with CodeMirrorEditor)
+func Public(internalCAS cas.StorageServer, d *tq.Dispatcher) Server {
+=======
 func Public(internalCAS cas.StorageServer, d *tq.Dispatcher, b *bcid.Client) Server {
+>>>>>>> BASE      (a6d1bb565d3d7d5310871d4b16e927ac98063504 cipd: call VerifySoftwareArtifact when attestation bundle at)
 	impl := &repoImpl{
 		tq:   d,
 		meta: metadata.GetStorage(),
@@ -91,7 +97,12 @@ type repoImpl struct {
 
 	meta metadata.Storage  // storage for package prefix metadata
 	cas  cas.StorageServer // non-ACLed storage for instance package files
+<<<<<<< PATCH SET (3febdc74524587331b91b725a672f3ffb9623417 cipd: call VerifySoftwareArtifact when attestation bundle at)
+	bcid bcid.Client
+||||||| BASE      (707f9726e0b80fe47cac7fcf2c5d4d22cf575b77 LUCI UI: Create component gallery page with CodeMirrorEditor)
+=======
 	bcid *bcid.Client
+>>>>>>> BASE      (a6d1bb565d3d7d5310871d4b16e927ac98063504 cipd: call VerifySoftwareArtifact when attestation bundle at)
 
 	procs    []processing.Processor          // in order of registerProcessor calls
 	procsMap map[string]processing.Processor // ID => processing.Processor
@@ -1365,6 +1376,23 @@ func (impl *repoImpl) GetInstanceURL(ctx context.Context, r *api.GetInstanceURLR
 		Package:  r.Package,
 		Instance: r.Instance,
 	})
+
+	if vsas, err := model.ListMetadataWithKeys(ctx, inst, []string{"luci.slsa.VSA"}); err != nil {
+		return nil, err
+	} else if len(vsas) == 0 {
+		if vsa := impl.bcid.VerifySoftwareArtifact(ctx, inst, ""); vsa != "" {
+			if err := model.AttachMetadata(ctx, inst, []*api.InstanceMetadata{
+				&api.InstanceMetadata{
+					Key:         "luci.slsa.VSA",
+					Value:       []byte(vsa),
+					ContentType: "application/vnd.in-toto.bundle",
+				},
+			}); err != nil {
+				return nil, err
+			}
+		}
+	}
+
 	if err := model.CheckInstanceExists(ctx, inst); err != nil {
 		return nil, err
 	}

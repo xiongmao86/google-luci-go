@@ -81,7 +81,12 @@ func Main(extra []module.Module, cb func(srv *server.Server, svc *Services) erro
 	s := &settings.Settings{}
 	s.Register(flag.CommandLine)
 
+<<<<<<< PATCH SET (3febdc74524587331b91b725a672f3ffb9623417 cipd: call VerifySoftwareArtifact when attestation bundle at)
+	b := bcid.NewClient()
+||||||| BASE      (707f9726e0b80fe47cac7fcf2c5d4d22cf575b77 LUCI UI: Create component gallery page with CodeMirrorEditor)
+=======
 	b := &bcid.Client{}
+>>>>>>> BASE      (a6d1bb565d3d7d5310871d4b16e927ac98063504 cipd: call VerifySoftwareArtifact when attestation bundle at)
 	b.Register(flag.CommandLine)
 
 	server.Main(nil, modules, func(srv *server.Server) error {
