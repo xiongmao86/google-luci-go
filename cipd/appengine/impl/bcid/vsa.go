@@ -45,8 +45,18 @@ func init() {
 	})
 }
 
+type Client interface {
+	Register(f *flag.FlagSet)
+	Init(ctx context.Context) error
+	VerifySoftwareArtifact(ctx context.Context, inst *model.Instance, bundle string) (vsa string)
+}
+
+func NewClient() Client {
+	return &client{}
+}
+
 // Client is a bcid client for invoking Exit Gate API.
-type Client struct {
+type client struct {
 	softwareVerifierHost string
 	resourcePrefix       string
 
@@ -57,7 +67,7 @@ type Client struct {
 }
 
 // Register registers bcid client configs as CLI flags.
-func (c *Client) Register(f *flag.FlagSet) {
+func (c *client) Register(f *flag.FlagSet) {
 	f.StringVar(
 		&c.softwareVerifierHost,
 		"bcid-software-verifier-host",
@@ -74,7 +84,7 @@ func (c *Client) Register(f *flag.FlagSet) {
 
 // Init prepares the bcid client based on the parsed configs. It should only be
 // called exactly once.
-func (c *Client) Init(ctx context.Context) error {
+func (c *client) Init(ctx context.Context) error {
 	if c.softwareVerifierHost == "" {
 		if c.resourcePrefix != "" {
 			return fmt.Errorf("-bcid-resource-prefix must be set with -bcid-software-verifier-host")
@@ -117,7 +127,7 @@ func (c *Client) Init(ctx context.Context) error {
 // VerifySoftwareArtifact calls bcid VerifySoftwareArtifact API with the bundle
 // provided. It returns the Verification Summary Attestation (VSA) if succeeded.
 // Errors and detailed logs will be recorded in BigQuery Table.
-func (c *Client) VerifySoftwareArtifact(ctx context.Context, inst *model.Instance, bundle string) (vsa string) {
+func (c *client) VerifySoftwareArtifact(ctx context.Context, inst *model.Instance, bundle string) (vsa string) {
 	if c.softwareVerifierHost == "" {
 		return
 	}

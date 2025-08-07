@@ -81,7 +81,7 @@ func Main(extra []module.Module, cb func(srv *server.Server, svc *Services) erro
 	s := &settings.Settings{}
 	s.Register(flag.CommandLine)
 
-	b := &bcid.Client{}
+	b := bcid.NewClient()
 	b.Register(flag.CommandLine)
 
 	server.Main(nil, modules, func(srv *server.Server) error {
