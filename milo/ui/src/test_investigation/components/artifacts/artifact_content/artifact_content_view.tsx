@@ -75,7 +75,7 @@ export function ArtifactContentView({
       setShowRawContentView(false);
     }
     return (
-      <Box>
+      <Box sx={{ display: 'flex', flexDirection: 'column', maxHeight: '100%' }}>
         <Box
           sx={{
             display: 'flex',
@@ -151,7 +151,6 @@ export function ArtifactContentView({
               sx={{
                 whiteSpace: 'pre-wrap',
                 wordBreak: 'break-all',
-                maxHeight: '400px',
                 overflowY: 'auto',
                 bgcolor: 'grey.100',
                 p: 1,

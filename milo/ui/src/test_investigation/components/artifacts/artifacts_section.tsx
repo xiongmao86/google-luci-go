@@ -271,7 +271,7 @@ export function ArtifactsSection() {
   return (
     <Box
       sx={{
-        height: '100%',
+        maxHeight: '65vh',
         display: 'flex',
         flexDirection: 'column',
       }}
