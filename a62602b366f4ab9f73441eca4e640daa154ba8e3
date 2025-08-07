@@ -141,6 +141,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b96ac9b_0eed49e1",
+        "filename": "resultdb/internal/services/recorder/create_work_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-07T06:33:45Z",
+      "side": 1,
+      "message": "This method was deleted.",
+      "range": {
+        "startLine": 244,
+        "startChar": 5,
+        "endLine": 244,
+        "endChar": 36
+      },
+      "revId": "a62602b366f4ab9f73441eca4e640daa154ba8e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7a56986_aded0622",
@@ -172,6 +195,29 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "e7a56986_aded0622",
+      "revId": "a62602b366f4ab9f73441eca4e640daa154ba8e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61e98868_5afc1cb8",
+        "filename": "resultdb/internal/services/recorder/create_work_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-07T06:33:45Z",
+      "side": 1,
+      "message": "This method and the completeVerifyWorkUnitPermissions was moved to batch_create_work_unit.go and renamed.",
+      "range": {
+        "startLine": 267,
+        "startChar": 5,
+        "endLine": 267,
+        "endChar": 41
+      },
       "revId": "a62602b366f4ab9f73441eca4e640daa154ba8e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
