@@ -11,6 +11,9 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+
+/* eslint-disable no-console */
+// The logs in this file are used to debug CD systems.
 import { createHash } from 'crypto';
 import * as path from 'path';
 
@@ -55,6 +58,7 @@ export function importMapPlugin(): PluginOption {
       importMap = {};
     },
     generateBundle(_opts, bundle) {
+      console.log('--- importMapPlugin: generateBundle ---');
       // Map old sourcemap filenames (with content hash placeholder) to new
       // sourcemap filenames (with the real content hash).
       const smFilenameMap: { [key: string]: string } = {};
@@ -62,6 +66,7 @@ export function importMapPlugin(): PluginOption {
         if (chunk.type !== 'chunk') {
           continue;
         }
+        console.log(`Processing chunk: ${chunk.fileName}`);
         // Replace the HASH_TAG in the filename with actual content hash of the
         // file so we can cache those files without running into version
         // resolution issue.
@@ -92,6 +97,8 @@ export function importMapPlugin(): PluginOption {
           url.replace(HASH_TAG, contentHash),
         );
       }
+      console.log('--- importMapPlugin: smFilenameMap ---');
+      console.log(JSON.stringify(smFilenameMap, null, 2));
       // Fill the content hash placeholder in all the sourcemap filenames.
       for (const chunk of Object.values(bundle)) {
         if (chunk.type !== 'asset' || !chunk.fileName.endsWith('.map')) {
@@ -107,6 +114,8 @@ export function importMapPlugin(): PluginOption {
         }
         chunk.fileName = newFilename;
       }
+      console.log('--- importMapPlugin: final importMap ---');
+      console.log(JSON.stringify({ imports: importMap }, undefined, 2));
     },
     transformIndexHtml: (html) => {
       return {
