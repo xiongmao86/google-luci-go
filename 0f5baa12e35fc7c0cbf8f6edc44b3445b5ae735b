@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2579fc9_13cc2ec5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-07T17:10:29Z",
+      "side": 1,
+      "message": "Thank you for adding this!",
+      "revId": "0f5baa12e35fc7c0cbf8f6edc44b3445b5ae735b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65436219_b213425e",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-07T17:10:29Z",
+      "side": 1,
+      "message": "Ack, this sounds like it might have been an adventure to figure out haha.",
+      "revId": "0f5baa12e35fc7c0cbf8f6edc44b3445b5ae735b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
