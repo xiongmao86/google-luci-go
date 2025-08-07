@@ -45,6 +45,92 @@ func init() {
 	})
 }
 
+<<<<<<< PATCH SET (3febdc74524587331b91b725a672f3ffb9623417 cipd: call VerifySoftwareArtifact when attestation bundle at)
+type Client interface {
+	Register(f *flag.FlagSet)
+	Init(ctx context.Context) error
+	VerifySoftwareArtifact(ctx context.Context, inst *model.Instance, bundle string) (vsa string)
+}
+
+func NewClient() Client {
+	return &client{}
+}
+
+// Client is a bcid client for invoking Exit Gate API.
+type client struct {
+	softwareVerifierHost string
+	resourcePrefix       string
+
+	softwareVerifierUrl *url.URL
+
+	client *http.Client
+	bqlog  func(ctx context.Context, m proto.Message)
+}
+
+// Register registers bcid client configs as CLI flags.
+func (c *client) Register(f *flag.FlagSet) {
+	f.StringVar(
+		&c.softwareVerifierHost,
+		"bcid-software-verifier-host",
+		c.softwareVerifierHost,
+		"The host of the VerifySoftwareArtifact API. If empty, VerifySoftwareArtifact for Exit Gate will not be called.",
+	)
+	f.StringVar(
+		&c.resourcePrefix,
+		"bcid-resource-prefix",
+		c.resourcePrefix,
+		"The prefix for bcid resource uri. e.g. cipd_package://chrome-infra-packages.appspot.com",
+	)
+}
+
+// Init prepares the bcid client based on the parsed configs. It should only be
+// called exactly once.
+func (c *client) Init(ctx context.Context) error {
+	if c.softwareVerifierHost == "" {
+		if c.resourcePrefix != "" {
+			return fmt.Errorf("-bcid-resource-prefix must be set with -bcid-software-verifier-host")
+		}
+		return nil
+	}
+
+	// Regulize the prefix to "scheme://<optional>".
+	if !strings.HasSuffix(c.resourcePrefix, "://") {
+		c.resourcePrefix = strings.TrimRight(c.resourcePrefix, "/")
+	}
+	// Regulize the host.
+	u, err := url.Parse(c.softwareVerifierHost)
+	if err != nil {
+		return fmt.Errorf("bad -bcid-software-verifier-host: %w", err)
+	}
+	// Parse the api endpoint.
+	u, err = url.Parse(fmt.Sprintf("https://%s/v1/software-artifact-verification-requests", u.Host))
+	if err != nil {
+		return fmt.Errorf("bad -bcid-software-verifier-host: %w", err)
+	}
+	c.softwareVerifierUrl = u
+
+	if c.client == nil {
+		tr, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithScopes(
+			"https://www.googleapis.com/auth/cloud-platform",
+			"https://www.googleapis.com/auth/bcid_verify",
+		))
+		if err != nil {
+			return fmt.Errorf("failed to get authenticating transport: %w", err)
+		}
+		c.client = &http.Client{Transport: tr}
+	}
+	if c.bqlog == nil {
+		c.bqlog = bqlog.Log
+	}
+	return nil
+}
+
+// VerifySoftwareArtifact calls bcid VerifySoftwareArtifact API with the bundle
+// provided. It returns the Verification Summary Attestation (VSA) if succeeded.
+// Errors and detailed logs will be recorded in BigQuery Table.
+func (c *client) VerifySoftwareArtifact(ctx context.Context, inst *model.Instance, bundle string) (vsa string) {
+||||||| BASE      (707f9726e0b80fe47cac7fcf2c5d4d22cf575b77 LUCI UI: Create component gallery page with CodeMirrorEditor)
+=======
 // Client is a bcid client for invoking Exit Gate API.
 type Client struct {
 	softwareVerifierHost string
@@ -118,6 +204,7 @@ func (c *Client) Init(ctx context.Context) error {
 // provided. It returns the Verification Summary Attestation (VSA) if succeeded.
 // Errors and detailed logs will be recorded in BigQuery Table.
 func (c *Client) VerifySoftwareArtifact(ctx context.Context, inst *model.Instance, bundle string) (vsa string) {
+>>>>>>> BASE      (a6d1bb565d3d7d5310871d4b16e927ac98063504 cipd: call VerifySoftwareArtifact when attestation bundle at)
 	if c.softwareVerifierHost == "" {
 		return
 	}
