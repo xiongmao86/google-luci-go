@@ -373,6 +373,9 @@ func ValidateInstanceMetadataKey(key string) error {
 	if !metadataKeyRe.MatchString(key) {
 		return validationErr("invalid metadata key %q: should match %q", key, metadataKeyReStr)
 	}
+	if strings.HasPrefix(key, "luci.") {
+		return validationErr("invalid metadata key %q: `luci.` prefix is reserved for internal use", key)
+	}
 	return nil
 }
 
