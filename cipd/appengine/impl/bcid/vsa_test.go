@@ -63,7 +63,7 @@ func TestBCIDClient(t *testing.T) {
 		defer server.Close()
 
 		var logEntry *api.VerifySoftwareArtifactLogEntry
-		clt := &Client{
+		clt := &client{
 			client: server.Client(),
 			bqlog: func(ctx context.Context, m proto.Message) {
 				logEntry = m.(*api.VerifySoftwareArtifactLogEntry)

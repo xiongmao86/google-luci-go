@@ -46,9 +46,33 @@ func init() {
 }
 
 // Client is a bcid client for invoking Exit Gate API.
-type Client struct {
-	softwareVerifierHost string
-	resourcePrefix       string
+type Client interface {
+	// Register registers bcid client configs as CLI flags.
+	Register(f *flag.FlagSet)
+
+	// Init prepares the bcid client based on the parsed configs. It should only be
+	// called exactly once.
+	Init(ctx context.Context) error
+
+	// VerifySoftwareArtifact calls bcid VerifySoftwareArtifact API with the bundle
+	// provided. It returns the Verification Summary Attestation (VSA) if succeeded.
+	// Errors and detailed logs will be recorded in BigQuery Table.
+	VerifySoftwareArtifact(ctx context.Context, inst *model.Instance, bundle string) (vsa string)
+}
+
+// NewClient creates a bcid.Client for invoking Exit Gate API. It needs to
+// call Init() after arguments parsed.
+func NewClient() Client {
+	return &client{}
+}
+
+// Client is a bcid client for invoking Exit Gate API.
+type client struct {
+	// SoftwareVerifierHost is the host for the Exit Gate API. If empty, all API
+	// calls will be noop.
+	SoftwareVerifierHost string
+	// ResourcePrefix is the prefix for bcid resource uri.
+	ResourcePrefix string
 
 	softwareVerifierUrl *url.URL
 
@@ -57,37 +81,37 @@ type Client struct {
 }
 
 // Register registers bcid client configs as CLI flags.
-func (c *Client) Register(f *flag.FlagSet) {
+func (c *client) Register(f *flag.FlagSet) {
 	f.StringVar(
-		&c.softwareVerifierHost,
+		&c.SoftwareVerifierHost,
 		"bcid-software-verifier-host",
-		c.softwareVerifierHost,
+		c.SoftwareVerifierHost,
 		"The host of the VerifySoftwareArtifact API. If empty, VerifySoftwareArtifact for Exit Gate will not be called.",
 	)
 	f.StringVar(
-		&c.resourcePrefix,
+		&c.ResourcePrefix,
 		"bcid-resource-prefix",
-		c.resourcePrefix,
+		c.ResourcePrefix,
 		"The prefix for bcid resource uri. e.g. cipd_package://chrome-infra-packages.appspot.com",
 	)
 }
 
 // Init prepares the bcid client based on the parsed configs. It should only be
 // called exactly once.
-func (c *Client) Init(ctx context.Context) error {
-	if c.softwareVerifierHost == "" {
-		if c.resourcePrefix != "" {
+func (c *client) Init(ctx context.Context) error {
+	if c.SoftwareVerifierHost == "" {
+		if c.ResourcePrefix != "" {
 			return fmt.Errorf("-bcid-resource-prefix must be set with -bcid-software-verifier-host")
 		}
 		return nil
 	}
 
 	// Regulize the prefix to "scheme://<optional>".
-	if !strings.HasSuffix(c.resourcePrefix, "://") {
-		c.resourcePrefix = strings.TrimRight(c.resourcePrefix, "/")
+	if !strings.HasSuffix(c.ResourcePrefix, "://") {
+		c.ResourcePrefix = strings.TrimRight(c.ResourcePrefix, "/")
 	}
 	// Regulize the host.
-	u, err := url.Parse(c.softwareVerifierHost)
+	u, err := url.Parse(c.SoftwareVerifierHost)
 	if err != nil {
 		return fmt.Errorf("bad -bcid-software-verifier-host: %w", err)
 	}
@@ -117,12 +141,12 @@ func (c *Client) Init(ctx context.Context) error {
 // VerifySoftwareArtifact calls bcid VerifySoftwareArtifact API with the bundle
 // provided. It returns the Verification Summary Attestation (VSA) if succeeded.
 // Errors and detailed logs will be recorded in BigQuery Table.
-func (c *Client) VerifySoftwareArtifact(ctx context.Context, inst *model.Instance, bundle string) (vsa string) {
-	if c.softwareVerifierHost == "" {
+func (c *client) VerifySoftwareArtifact(ctx context.Context, inst *model.Instance, bundle string) (vsa string) {
+	if c.SoftwareVerifierHost == "" {
 		return
 	}
 
-	uri := c.resourcePrefix + "/" + inst.Package.StringID()
+	uri := c.ResourcePrefix + "/" + inst.Package.StringID()
 	logEntry := &api.VerifySoftwareArtifactLogEntry{
 		Package:     inst.Package.StringID(),
 		Instance:    inst.InstanceID,

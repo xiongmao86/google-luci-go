@@ -60,7 +60,7 @@ const PrefixesViewers = "cipd-prefixes-viewers"
 // Public returns publicly exposed implementation of cipd.Repository service.
 //
 // It checks ACLs.
-func Public(internalCAS cas.StorageServer, d *tq.Dispatcher, b *bcid.Client) Server {
+func Public(internalCAS cas.StorageServer, d *tq.Dispatcher, b bcid.Client) Server {
 	impl := &repoImpl{
 		tq:   d,
 		meta: metadata.GetStorage(),
@@ -91,7 +91,7 @@ type repoImpl struct {
 
 	meta metadata.Storage  // storage for package prefix metadata
 	cas  cas.StorageServer // non-ACLed storage for instance package files
-	bcid *bcid.Client
+	bcid bcid.Client
 
 	procs    []processing.Processor          // in order of registerProcessor calls
 	procsMap map[string]processing.Processor // ID => processing.Processor
@@ -1365,6 +1365,23 @@ func (impl *repoImpl) GetInstanceURL(ctx context.Context, r *api.GetInstanceURLR
 		Package:  r.Package,
 		Instance: r.Instance,
 	})
+
+	if vsas, err := model.ListMetadataWithKeys(ctx, inst, []string{"luci.slsa.VSA"}); err != nil {
+		return nil, err
+	} else if len(vsas) == 0 {
+		if vsa := impl.bcid.VerifySoftwareArtifact(ctx, inst, ""); vsa != "" {
+			if err := model.AttachMetadata(ctx, inst, []*api.InstanceMetadata{
+				&api.InstanceMetadata{
+					Key:         "luci.slsa.VSA",
+					Value:       []byte(vsa),
+					ContentType: "application/vnd.in-toto.bundle",
+				},
+			}); err != nil {
+				return nil, err
+			}
+		}
+	}
+
 	if err := model.CheckInstanceExists(ctx, inst); err != nil {
 		return nil, err
 	}
