@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24486a6e_5c0672b1",
+        "filename": "milo/ui/src/common/components/property_viewer/property_viewer.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-07T00:26:19Z",
+      "side": 1,
+      "message": "Lets work out some way to test this other than breaking everyone again",
+      "revId": "f431b4de1ddc76f8dd87f883eb7aeec11ad935d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
