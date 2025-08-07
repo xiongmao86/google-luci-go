@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6143da49_2096a6fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-07T06:01:26Z",
+      "side": 1,
+      "message": "screenshot: https://screenshot.googleplex.com/8rG3TadSywmGesY.png\n\n55vh approx the max height to not have to scroll entire page in expanded view.",
+      "revId": "1c7ce8f1e529d717509ad0181471c656fb34f088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
