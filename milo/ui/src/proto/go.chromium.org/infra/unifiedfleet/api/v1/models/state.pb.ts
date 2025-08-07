@@ -41,8 +41,6 @@ export enum State {
   STATE_DECOMMISSIONED = 8,
   /** STATE_DEPLOYING - Deploying the resource with required configs just before it is READY */
   STATE_DEPLOYING = 12,
-  /** STATE_READY - Resource is ready for use or free to use */
-  STATE_READY = 13,
   /** STATE_BUILD - Resource is in the process of being built out or assembled. */
   STATE_BUILD = 14,
   /**
@@ -90,9 +88,6 @@ export function stateFromJSON(object: any): State {
     case 12:
     case "STATE_DEPLOYING":
       return State.STATE_DEPLOYING;
-    case 13:
-    case "STATE_READY":
-      return State.STATE_READY;
     case 14:
     case "STATE_BUILD":
       return State.STATE_BUILD;
@@ -130,8 +125,6 @@ export function stateToJSON(object: State): string {
       return "STATE_DECOMMISSIONED";
     case State.STATE_DEPLOYING:
       return "STATE_DEPLOYING";
-    case State.STATE_READY:
-      return "STATE_READY";
     case State.STATE_BUILD:
       return "STATE_BUILD";
     case State.STATE_MISSING:

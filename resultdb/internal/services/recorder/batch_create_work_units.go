@@ -28,6 +28,7 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/span"
 
+	"go.chromium.org/luci/resultdb/internal/config"
 	"go.chromium.org/luci/resultdb/internal/masking"
 	"go.chromium.org/luci/resultdb/internal/permissions"
 	"go.chromium.org/luci/resultdb/internal/rootinvocations"
@@ -41,7 +42,11 @@ func (s *recorderServer) BatchCreateWorkUnits(ctx context.Context, in *pb.BatchC
 	if err := validateBatchCreateWorkUnitsPermissions(ctx, in); err != nil {
 		return nil, err
 	}
-	if err := validateBatchCreateWorkUnitsRequest(in); err != nil {
+	cfg, err := config.Service(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if err := validateBatchCreateWorkUnitsRequest(in, cfg); err != nil {
 		return nil, appstatus.BadRequest(err)
 	}
 	if err := createWorkUnitsIdempotent(ctx, in, s.ExpectedResultsExpiration); err != nil {
@@ -65,17 +70,12 @@ func (s *recorderServer) BatchCreateWorkUnits(ctx context.Context, in *pb.BatchC
 	workUnits := make([]*pb.WorkUnit, len(in.Requests))
 	updateTokens := make([]string, len(in.Requests))
 	for i, id := range ids {
-		token, err := generateWorkUnitToken(ctx, id)
+		token, err := generateWorkUnitUpdateToken(ctx, id)
 		if err != nil {
 			return nil, err
 		}
 		updateTokens[i] = token
-		inputs := masking.WorkUnitFields{
-			Row: wuRows[i],
-			// TODO:populate child work unit.
-			// There should be no child invocation at this point.
-		}
-		workUnits[i] = masking.WorkUnit(inputs, permissions.FullAccess, pb.WorkUnitView_WORK_UNIT_VIEW_FULL)
+		workUnits[i] = masking.WorkUnit(wuRows[i], permissions.FullAccess, pb.WorkUnitView_WORK_UNIT_VIEW_FULL)
 	}
 	return &pb.BatchCreateWorkUnitsResponse{
 		WorkUnits:    workUnits,
@@ -128,6 +128,7 @@ func createWorkUnitsIdempotent(
 				CreatedBy:          createdBy,
 				Deadline:           deadline,
 				CreateRequestID:    in.RequestId,
+				ModuleID:           wu.ModuleId,
 				ProducerResource:   wu.ProducerResource,
 				Tags:               wu.Tags,
 				Properties:         wu.Properties,
@@ -139,7 +140,6 @@ func createWorkUnitsIdempotent(
 			}
 			span.BufferWrite(ctx, workunits.Create(wuRow, legacyCreateOpts)...)
 		}
-		// TODO: add inclusions
 		return nil
 	})
 	if err != nil {
@@ -152,7 +152,7 @@ func validateBatchCreateWorkUnitsPermissions(ctx context.Context, req *pb.BatchC
 	// Only perform minimal validation necessary to verify permissions. Full validation
 	// will be performed in validateBatchCreateWorkUnitsRequest.
 
-	if err := pbutil.ValidateBatchRequestCount(len(req.Requests)); err != nil {
+	if err := pbutil.ValidateBatchRequestCountAndSize(req.Requests); err != nil {
 		return appstatus.BadRequest(errors.Fmt("requests: %w", err))
 	}
 	for i, r := range req.Requests {
@@ -193,12 +193,11 @@ func mutateWorkUnitsForCreate(ctx context.Context, parentIDs []workunits.ID, new
 		return time.Time{}, err
 	}
 
-	if err := validateSameUpdateTokenState(parentIDs); err != nil {
+	state, err := validateSameUpdateTokenState(parentIDs)
+	if err != nil {
 		return time.Time{}, appstatus.BadRequest(err)
 	}
-
-	// We have already check all parentIDs have the same update token, so we just need to check against one of them.
-	if err := validateWorkUnitToken(ctx, token, parentIDs[0]); err != nil {
+	if err := validateWorkUnitUpdateTokenForState(ctx, token, state); err != nil {
 		return time.Time{}, appstatus.Errorf(codes.PermissionDenied, "invalid update token")
 	}
 
@@ -261,7 +260,7 @@ func deduplicateCreateWorkUnits(ctx context.Context, ids []workunits.ID, request
 	return true, nil
 }
 
-func validateBatchCreateWorkUnitsRequest(req *pb.BatchCreateWorkUnitsRequest) error {
+func validateBatchCreateWorkUnitsRequest(req *pb.BatchCreateWorkUnitsRequest, cfg *config.CompiledServiceConfig) error {
 	if req.RequestId == "" {
 		// Request ID is required to ensure requests are treated idempotently
 		// in case of inevitable retries.
@@ -271,16 +270,17 @@ func validateBatchCreateWorkUnitsRequest(req *pb.BatchCreateWorkUnitsRequest) er
 		return errors.Fmt("request_id: %w", err)
 	}
 
-	if err := pbutil.ValidateBatchRequestCount(len(req.Requests)); err != nil {
+	if err := pbutil.ValidateBatchRequestCountAndSize(req.Requests); err != nil {
 		return errors.Fmt("requests: %w", err)
 	}
+
 	seenIDs := workunits.NewIDSet()
 	var rootInvocationID rootinvocations.ID
 	for i, r := range req.Requests {
 		// Validate the sub-request.
 		// The request ID is not specified on the sub-request as it is already
 		// specified on the parent.
-		if err := validateCreateWorkUnitRequest(r, false /*requireRequestID*/); err != nil {
+		if err := validateCreateWorkUnitRequest(r, cfg, false /*requireRequestID*/); err != nil {
 			return errors.Fmt("requests[%d]: %w", i, err)
 		}
 		if r.RequestId != "" && r.RequestId != req.RequestId {
@@ -332,13 +332,14 @@ func extractWorkUnitIDFromRequest(r *pb.CreateWorkUnitRequest) workunits.ID {
 	}
 }
 
-// validate only a single update token is required.
-func validateSameUpdateTokenState(parents []workunits.ID) error {
-	s := workUnitTokenState(parents[0])
+// validateSameUpdateTokenState validates all work units share the same update token state.
+// If the method succeeds, the value of the shared state is returned.
+func validateSameUpdateTokenState(parents []workunits.ID) (state string, err error) {
+	s := workUnitUpdateTokenState(parents[0])
 	for i, p := range parents {
-		if s != workUnitTokenState(p) {
-			return errors.Fmt("requests[%d]: parent %q requires a different update token to requests[0].parent %q, but this RPC only accepts one update token", i, p.Name(), parents[0].Name())
+		if s != workUnitUpdateTokenState(p) {
+			return "", errors.Fmt("requests[%d]: parent %q requires a different update token to requests[0].parent %q, but this RPC only accepts one update token", i, p.Name(), parents[0].Name())
 		}
 	}
-	return nil
+	return s, nil
 }

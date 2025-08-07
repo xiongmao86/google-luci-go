@@ -45,7 +45,15 @@ func TestWriteWorkUnit(t *testing.T) {
 			RootInvocationID: "root-inv-id",
 			WorkUnitID:       "work-unit-id",
 		}
-		row := NewBuilder("root-inv-id", "work-unit-id").WithState(pb.WorkUnit_ACTIVE).Build()
+		parentID := ID{
+			RootInvocationID: "root-inv-id",
+			WorkUnitID:       "root",
+		}
+		row := NewBuilder("root-inv-id", "work-unit-id").
+			WithState(pb.WorkUnit_ACTIVE).
+			WithParentWorkUnitID(parentID.WorkUnitID).
+			Build()
+		parentRow := NewBuilder("root-inv-id", "root").WithState(pb.WorkUnit_ACTIVE).Build()
 
 		LegacyCreateOptions := LegacyCreateOptions{
 			ExpectedTestResultsExpirationTime: now.Add(2 * 24 * time.Hour),
@@ -57,7 +65,8 @@ func TestWriteWorkUnit(t *testing.T) {
 			rootinvocations.InsertForTesting(rootinvocations.NewBuilder("root-inv-id").Build())...,
 		)
 		commitTime, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
-			mutations := Create(row.Clone(), LegacyCreateOptions)
+			mutations := Create(parentRow.Clone(), LegacyCreateOptions)
+			mutations = append(mutations, Create(row.Clone(), LegacyCreateOptions)...)
 			span.BufferWrite(ctx, mutations...)
 			return nil
 		})
@@ -74,6 +83,11 @@ func TestWriteWorkUnit(t *testing.T) {
 		row.SecondaryIndexShardID = id.shardID(secondaryIndexShardCount)
 		assert.Loosely(t, readWorkUnit, should.Match(row))
 
+		// Validate the parent work unit has a child work units entry.
+		rootWorkUnit, err := Read(ctx, parentID, AllFields)
+		assert.Loosely(t, err, should.BeNil)
+		assert.That(t, rootWorkUnit.ChildWorkUnits, should.Match([]ID{id}))
+
 		// Validate Legacy Invocations table entry.
 		legacyInvID := invocations.ID("workunit:root-inv-id:work-unit-id")
 		readLegacyInv, err := invocations.Read(ctx, legacyInvID, invocations.AllFields)
@@ -86,13 +100,14 @@ func TestWriteWorkUnit(t *testing.T) {
 			Deadline:               pbutil.MustTimestampProto(row.Deadline),
 			CreateTime:             timestamppb.New(commitTime),
 			CreatedBy:              row.CreatedBy,
+			ModuleId:               row.ModuleID,
 			Tags:                   row.Tags,
 			ProducerResource:       row.ProducerResource,
 			Properties:             row.Properties,
 			Instructions:           row.Instructions,
 			ExtendedProperties:     row.ExtendedProperties,
 			IsExportRoot:           false,
-			TestResultVariantUnion: &pb.Variant{},
+			TestResultVariantUnion: row.ModuleID.ModuleVariant,
 		}
 		expectedLegacyInv.Instructions.Instructions[0].Name = "invocations/workunit:root-inv-id:work-unit-id/instructions/step"
 
@@ -114,6 +129,17 @@ func TestWriteWorkUnit(t *testing.T) {
 		assert.Loosely(t, invocationType, should.Equal(invocations.WorkUnit))
 		assert.Loosely(t, expectedTestResultsExpirationTime.Time, should.Match(LegacyCreateOptions.ExpectedTestResultsExpirationTime))
 		assert.Loosely(t, submitted.Valid, should.BeFalse)
+
+		// Validate IncludedInvocations entry.
+		includedIDs, err := invocations.ReadIncluded(ctx, parentID.LegacyInvocationID())
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, includedIDs, should.HaveLength(1))
+		assert.That(t, includedIDs.Has(id.LegacyInvocationID()), should.BeTrue)
+
+		includedIDs, err = invocations.ReadIncluded(ctx, parentID.RootInvocationID.LegacyInvocationID())
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, includedIDs, should.HaveLength(1))
+		assert.That(t, includedIDs.Has(parentID.LegacyInvocationID()), should.BeTrue)
 	})
 }
 

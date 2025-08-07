@@ -90,6 +90,7 @@ export function deviceStateToJSON(object: DeviceState): string {
 export enum Platform {
   ANDROID = 0,
   CHROMEOS = 1,
+  CHROMIUM = 2,
 }
 
 export function platformFromJSON(object: any): Platform {
@@ -100,6 +101,9 @@ export function platformFromJSON(object: any): Platform {
     case 1:
     case "CHROMEOS":
       return Platform.CHROMEOS;
+    case 2:
+    case "CHROMIUM":
+      return Platform.CHROMIUM;
     default:
       throw new globalThis.Error("Unrecognized enum value " + object + " for enum Platform");
   }
@@ -111,6 +115,8 @@ export function platformToJSON(object: Platform): string {
       return "ANDROID";
     case Platform.CHROMEOS:
       return "CHROMEOS";
+    case Platform.CHROMIUM:
+      return "CHROMIUM";
     default:
       throw new globalThis.Error("Unrecognized enum value " + object + " for enum Platform");
   }
@@ -305,6 +311,8 @@ export interface DeviceStateCounts {
   readonly needManualRepair: number;
   readonly needRepair: number;
   readonly repairFailed: number;
+  readonly needsDeploy: number;
+  readonly needsReplacement: number;
 }
 
 export interface RepopulateCacheRequest {
@@ -405,6 +413,12 @@ export interface ScheduleAutorepairResponse {
    * The order of the results is the same as the order of the unit_names in the request.
    */
   readonly results: readonly ScheduleAutorepairResult[];
+}
+
+export interface UpdateAndroidMetricsRequest {
+}
+
+export interface UpdateAndroidMetricsResponse {
 }
 
 export interface ListResourceRequestsRequest {
@@ -677,6 +691,18 @@ export interface GetRepairMetricsDimensionsResponse_Values {
 export interface GetRepairMetricsDimensionsResponse_DimensionsEntry {
   readonly key: string;
   readonly value: GetRepairMetricsDimensionsResponse_Values | undefined;
+}
+
+export interface ScheduleBuildRequest {
+  readonly unitId: string;
+  readonly builder: string;
+  readonly bucket: string;
+  readonly project: string;
+}
+
+export interface ScheduleBuildResponse {
+  readonly buildId: string;
+  readonly buildUrl: string;
 }
 
 function createBasePingRequest(): PingRequest {
@@ -2373,7 +2399,7 @@ export const TaskStateCounts: MessageFns<TaskStateCounts> = {
 };
 
 function createBaseDeviceStateCounts(): DeviceStateCounts {
-  return { ready: 0, needManualRepair: 0, needRepair: 0, repairFailed: 0 };
+  return { ready: 0, needManualRepair: 0, needRepair: 0, repairFailed: 0, needsDeploy: 0, needsReplacement: 0 };
 }
 
 export const DeviceStateCounts: MessageFns<DeviceStateCounts> = {
@@ -2389,6 +2415,12 @@ export const DeviceStateCounts: MessageFns<DeviceStateCounts> = {
     }
     if (message.repairFailed !== 0) {
       writer.uint32(32).int32(message.repairFailed);
+    }
+    if (message.needsDeploy !== 0) {
+      writer.uint32(40).int32(message.needsDeploy);
+    }
+    if (message.needsReplacement !== 0) {
+      writer.uint32(48).int32(message.needsReplacement);
     }
     return writer;
   },
@@ -2432,6 +2464,22 @@ export const DeviceStateCounts: MessageFns<DeviceStateCounts> = {
           message.repairFailed = reader.int32();
           continue;
         }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.needsDeploy = reader.int32();
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.needsReplacement = reader.int32();
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -2447,6 +2495,8 @@ export const DeviceStateCounts: MessageFns<DeviceStateCounts> = {
       needManualRepair: isSet(object.needManualRepair) ? globalThis.Number(object.needManualRepair) : 0,
       needRepair: isSet(object.needRepair) ? globalThis.Number(object.needRepair) : 0,
       repairFailed: isSet(object.repairFailed) ? globalThis.Number(object.repairFailed) : 0,
+      needsDeploy: isSet(object.needsDeploy) ? globalThis.Number(object.needsDeploy) : 0,
+      needsReplacement: isSet(object.needsReplacement) ? globalThis.Number(object.needsReplacement) : 0,
     };
   },
 
@@ -2464,6 +2514,12 @@ export const DeviceStateCounts: MessageFns<DeviceStateCounts> = {
     if (message.repairFailed !== 0) {
       obj.repairFailed = Math.round(message.repairFailed);
     }
+    if (message.needsDeploy !== 0) {
+      obj.needsDeploy = Math.round(message.needsDeploy);
+    }
+    if (message.needsReplacement !== 0) {
+      obj.needsReplacement = Math.round(message.needsReplacement);
+    }
     return obj;
   },
 
@@ -2476,6 +2532,8 @@ export const DeviceStateCounts: MessageFns<DeviceStateCounts> = {
     message.needManualRepair = object.needManualRepair ?? 0;
     message.needRepair = object.needRepair ?? 0;
     message.repairFailed = object.repairFailed ?? 0;
+    message.needsDeploy = object.needsDeploy ?? 0;
+    message.needsReplacement = object.needsReplacement ?? 0;
     return message;
   },
 };
@@ -3238,6 +3296,92 @@ export const ScheduleAutorepairResponse: MessageFns<ScheduleAutorepairResponse> 
     const message = createBaseScheduleAutorepairResponse() as any;
     message.sessionId = object.sessionId ?? "";
     message.results = object.results?.map((e) => ScheduleAutorepairResult.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseUpdateAndroidMetricsRequest(): UpdateAndroidMetricsRequest {
+  return {};
+}
+
+export const UpdateAndroidMetricsRequest: MessageFns<UpdateAndroidMetricsRequest> = {
+  encode(_: UpdateAndroidMetricsRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): UpdateAndroidMetricsRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseUpdateAndroidMetricsRequest() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(_: any): UpdateAndroidMetricsRequest {
+    return {};
+  },
+
+  toJSON(_: UpdateAndroidMetricsRequest): unknown {
+    const obj: any = {};
+    return obj;
+  },
+
+  create(base?: DeepPartial<UpdateAndroidMetricsRequest>): UpdateAndroidMetricsRequest {
+    return UpdateAndroidMetricsRequest.fromPartial(base ?? {});
+  },
+  fromPartial(_: DeepPartial<UpdateAndroidMetricsRequest>): UpdateAndroidMetricsRequest {
+    const message = createBaseUpdateAndroidMetricsRequest() as any;
+    return message;
+  },
+};
+
+function createBaseUpdateAndroidMetricsResponse(): UpdateAndroidMetricsResponse {
+  return {};
+}
+
+export const UpdateAndroidMetricsResponse: MessageFns<UpdateAndroidMetricsResponse> = {
+  encode(_: UpdateAndroidMetricsResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): UpdateAndroidMetricsResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseUpdateAndroidMetricsResponse() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(_: any): UpdateAndroidMetricsResponse {
+    return {};
+  },
+
+  toJSON(_: UpdateAndroidMetricsResponse): unknown {
+    const obj: any = {};
+    return obj;
+  },
+
+  create(base?: DeepPartial<UpdateAndroidMetricsResponse>): UpdateAndroidMetricsResponse {
+    return UpdateAndroidMetricsResponse.fromPartial(base ?? {});
+  },
+  fromPartial(_: DeepPartial<UpdateAndroidMetricsResponse>): UpdateAndroidMetricsResponse {
+    const message = createBaseUpdateAndroidMetricsResponse() as any;
     return message;
   },
 };
@@ -5822,6 +5966,190 @@ export const GetRepairMetricsDimensionsResponse_DimensionsEntry: MessageFns<
   },
 };
 
+function createBaseScheduleBuildRequest(): ScheduleBuildRequest {
+  return { unitId: "", builder: "", bucket: "", project: "" };
+}
+
+export const ScheduleBuildRequest: MessageFns<ScheduleBuildRequest> = {
+  encode(message: ScheduleBuildRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.unitId !== "") {
+      writer.uint32(10).string(message.unitId);
+    }
+    if (message.builder !== "") {
+      writer.uint32(18).string(message.builder);
+    }
+    if (message.bucket !== "") {
+      writer.uint32(26).string(message.bucket);
+    }
+    if (message.project !== "") {
+      writer.uint32(34).string(message.project);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ScheduleBuildRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseScheduleBuildRequest() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.unitId = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.builder = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.bucket = reader.string();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.project = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): ScheduleBuildRequest {
+    return {
+      unitId: isSet(object.unitId) ? globalThis.String(object.unitId) : "",
+      builder: isSet(object.builder) ? globalThis.String(object.builder) : "",
+      bucket: isSet(object.bucket) ? globalThis.String(object.bucket) : "",
+      project: isSet(object.project) ? globalThis.String(object.project) : "",
+    };
+  },
+
+  toJSON(message: ScheduleBuildRequest): unknown {
+    const obj: any = {};
+    if (message.unitId !== "") {
+      obj.unitId = message.unitId;
+    }
+    if (message.builder !== "") {
+      obj.builder = message.builder;
+    }
+    if (message.bucket !== "") {
+      obj.bucket = message.bucket;
+    }
+    if (message.project !== "") {
+      obj.project = message.project;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<ScheduleBuildRequest>): ScheduleBuildRequest {
+    return ScheduleBuildRequest.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<ScheduleBuildRequest>): ScheduleBuildRequest {
+    const message = createBaseScheduleBuildRequest() as any;
+    message.unitId = object.unitId ?? "";
+    message.builder = object.builder ?? "";
+    message.bucket = object.bucket ?? "";
+    message.project = object.project ?? "";
+    return message;
+  },
+};
+
+function createBaseScheduleBuildResponse(): ScheduleBuildResponse {
+  return { buildId: "0", buildUrl: "" };
+}
+
+export const ScheduleBuildResponse: MessageFns<ScheduleBuildResponse> = {
+  encode(message: ScheduleBuildResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.buildId !== "0") {
+      writer.uint32(8).int64(message.buildId);
+    }
+    if (message.buildUrl !== "") {
+      writer.uint32(18).string(message.buildUrl);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ScheduleBuildResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseScheduleBuildResponse() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.buildId = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.buildUrl = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): ScheduleBuildResponse {
+    return {
+      buildId: isSet(object.buildId) ? globalThis.String(object.buildId) : "0",
+      buildUrl: isSet(object.buildUrl) ? globalThis.String(object.buildUrl) : "",
+    };
+  },
+
+  toJSON(message: ScheduleBuildResponse): unknown {
+    const obj: any = {};
+    if (message.buildId !== "0") {
+      obj.buildId = message.buildId;
+    }
+    if (message.buildUrl !== "") {
+      obj.buildUrl = message.buildUrl;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<ScheduleBuildResponse>): ScheduleBuildResponse {
+    return ScheduleBuildResponse.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<ScheduleBuildResponse>): ScheduleBuildResponse {
+    const message = createBaseScheduleBuildResponse() as any;
+    message.buildId = object.buildId ?? "0";
+    message.buildUrl = object.buildUrl ?? "";
+    return message;
+  },
+};
+
 export interface FleetConsole {
   /** Ping does not send or receive any information. It just checks that the service is there. */
   Ping(request: PingRequest): Promise<PingResponse>;
@@ -5849,6 +6177,7 @@ export interface FleetConsole {
   ExportDevicesToCSV(request: ExportDevicesToCSVRequest): Promise<ExportDevicesToCSVResponse>;
   /** ScheduleAutorepair schedules an autorepair for the specified devices. */
   ScheduleAutorepair(request: ScheduleAutorepairRequest): Promise<ScheduleAutorepairResponse>;
+  UpdateAndroidMetrics(request: UpdateAndroidMetricsRequest): Promise<UpdateAndroidMetricsResponse>;
   /** ListResourceRequests returns Resource Requests provided by BigQuery */
   ListResourceRequests(request: ListResourceRequestsRequest): Promise<ListResourceRequestsResponse>;
   /** CountResourceRequests provides counts for RRI summary header */
@@ -5866,6 +6195,8 @@ export interface FleetConsole {
   ListRepairMetrics(request: ListRepairMetricsRequest): Promise<ListRepairMetricsResponse>;
   CountRepairMetrics(request: CountRepairMetricsRequest): Promise<CountRepairMetricsResponse>;
   GetRepairMetricsDimensions(request: GetRepairMetricsDimensionsRequest): Promise<GetRepairMetricsDimensionsResponse>;
+  /** ************* MISC ****** */
+  ScheduleBuild(request: ScheduleBuildRequest): Promise<ScheduleBuildResponse>;
 }
 
 export const FleetConsoleServiceName = "fleetconsole.FleetConsole";
@@ -5889,6 +6220,7 @@ export class FleetConsoleClientImpl implements FleetConsole {
     this.CleanExit = this.CleanExit.bind(this);
     this.ExportDevicesToCSV = this.ExportDevicesToCSV.bind(this);
     this.ScheduleAutorepair = this.ScheduleAutorepair.bind(this);
+    this.UpdateAndroidMetrics = this.UpdateAndroidMetrics.bind(this);
     this.ListResourceRequests = this.ListResourceRequests.bind(this);
     this.CountResourceRequests = this.CountResourceRequests.bind(this);
     this.GetResourceRequestsMultiselectFilterValues = this.GetResourceRequestsMultiselectFilterValues.bind(this);
@@ -5896,6 +6228,7 @@ export class FleetConsoleClientImpl implements FleetConsole {
     this.ListRepairMetrics = this.ListRepairMetrics.bind(this);
     this.CountRepairMetrics = this.CountRepairMetrics.bind(this);
     this.GetRepairMetricsDimensions = this.GetRepairMetricsDimensions.bind(this);
+    this.ScheduleBuild = this.ScheduleBuild.bind(this);
   }
   Ping(request: PingRequest): Promise<PingResponse> {
     const data = PingRequest.toJSON(request);
@@ -5975,6 +6308,12 @@ export class FleetConsoleClientImpl implements FleetConsole {
     return promise.then((data) => ScheduleAutorepairResponse.fromJSON(data));
   }
 
+  UpdateAndroidMetrics(request: UpdateAndroidMetricsRequest): Promise<UpdateAndroidMetricsResponse> {
+    const data = UpdateAndroidMetricsRequest.toJSON(request);
+    const promise = this.rpc.request(this.service, "UpdateAndroidMetrics", data);
+    return promise.then((data) => UpdateAndroidMetricsResponse.fromJSON(data));
+  }
+
   ListResourceRequests(request: ListResourceRequestsRequest): Promise<ListResourceRequestsResponse> {
     const data = ListResourceRequestsRequest.toJSON(request);
     const promise = this.rpc.request(this.service, "ListResourceRequests", data);
@@ -6017,6 +6356,12 @@ export class FleetConsoleClientImpl implements FleetConsole {
     const data = GetRepairMetricsDimensionsRequest.toJSON(request);
     const promise = this.rpc.request(this.service, "GetRepairMetricsDimensions", data);
     return promise.then((data) => GetRepairMetricsDimensionsResponse.fromJSON(data));
+  }
+
+  ScheduleBuild(request: ScheduleBuildRequest): Promise<ScheduleBuildResponse> {
+    const data = ScheduleBuildRequest.toJSON(request);
+    const promise = this.rpc.request(this.service, "ScheduleBuild", data);
+    return promise.then((data) => ScheduleBuildResponse.fromJSON(data));
   }
 }
 

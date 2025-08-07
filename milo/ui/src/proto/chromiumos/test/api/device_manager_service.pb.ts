@@ -272,9 +272,19 @@ export interface DeviceLeaseRecord {
    * Possible that the data will be removed later if established as not needed.
    */
   readonly requestParameters: { [key: string]: string };
+  /**
+   * user_payload string-based key-value pairs.
+   * This map provides relevant information may interested to users.
+   */
+  readonly userPayload: { [key: string]: string };
 }
 
 export interface DeviceLeaseRecord_RequestParametersEntry {
+  readonly key: string;
+  readonly value: string;
+}
+
+export interface DeviceLeaseRecord_UserPayloadEntry {
   readonly key: string;
   readonly value: string;
 }
@@ -682,6 +692,7 @@ function createBaseDeviceLeaseRecord(): DeviceLeaseRecord {
     expirationTime: undefined,
     lastUpdatedTime: undefined,
     requestParameters: {},
+    userPayload: {},
   };
 }
 
@@ -719,6 +730,9 @@ export const DeviceLeaseRecord: MessageFns<DeviceLeaseRecord> = {
     }
     Object.entries(message.requestParameters).forEach(([key, value]) => {
       DeviceLeaseRecord_RequestParametersEntry.encode({ key: key as any, value }, writer.uint32(82).fork()).join();
+    });
+    Object.entries(message.userPayload).forEach(([key, value]) => {
+      DeviceLeaseRecord_UserPayloadEntry.encode({ key: key as any, value }, writer.uint32(98).fork()).join();
     });
     return writer;
   },
@@ -821,6 +835,17 @@ export const DeviceLeaseRecord: MessageFns<DeviceLeaseRecord> = {
           }
           continue;
         }
+        case 12: {
+          if (tag !== 98) {
+            break;
+          }
+
+          const entry12 = DeviceLeaseRecord_UserPayloadEntry.decode(reader, reader.uint32());
+          if (entry12.value !== undefined) {
+            message.userPayload[entry12.key] = entry12.value;
+          }
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -844,6 +869,12 @@ export const DeviceLeaseRecord: MessageFns<DeviceLeaseRecord> = {
       lastUpdatedTime: isSet(object.lastUpdatedTime) ? globalThis.String(object.lastUpdatedTime) : undefined,
       requestParameters: isObject(object.requestParameters)
         ? Object.entries(object.requestParameters).reduce<{ [key: string]: string }>((acc, [key, value]) => {
+          acc[key] = String(value);
+          return acc;
+        }, {})
+        : {},
+      userPayload: isObject(object.userPayload)
+        ? Object.entries(object.userPayload).reduce<{ [key: string]: string }>((acc, [key, value]) => {
           acc[key] = String(value);
           return acc;
         }, {})
@@ -892,6 +923,15 @@ export const DeviceLeaseRecord: MessageFns<DeviceLeaseRecord> = {
         });
       }
     }
+    if (message.userPayload) {
+      const entries = Object.entries(message.userPayload);
+      if (entries.length > 0) {
+        obj.userPayload = {};
+        entries.forEach(([k, v]) => {
+          obj.userPayload[k] = v;
+        });
+      }
+    }
     return obj;
   },
 
@@ -913,6 +953,15 @@ export const DeviceLeaseRecord: MessageFns<DeviceLeaseRecord> = {
     message.expirationTime = object.expirationTime ?? undefined;
     message.lastUpdatedTime = object.lastUpdatedTime ?? undefined;
     message.requestParameters = Object.entries(object.requestParameters ?? {}).reduce<{ [key: string]: string }>(
+      (acc, [key, value]) => {
+        if (value !== undefined) {
+          acc[key] = globalThis.String(value);
+        }
+        return acc;
+      },
+      {},
+    );
+    message.userPayload = Object.entries(object.userPayload ?? {}).reduce<{ [key: string]: string }>(
       (acc, [key, value]) => {
         if (value !== undefined) {
           acc[key] = globalThis.String(value);
@@ -995,6 +1044,82 @@ export const DeviceLeaseRecord_RequestParametersEntry: MessageFns<DeviceLeaseRec
   },
   fromPartial(object: DeepPartial<DeviceLeaseRecord_RequestParametersEntry>): DeviceLeaseRecord_RequestParametersEntry {
     const message = createBaseDeviceLeaseRecord_RequestParametersEntry() as any;
+    message.key = object.key ?? "";
+    message.value = object.value ?? "";
+    return message;
+  },
+};
+
+function createBaseDeviceLeaseRecord_UserPayloadEntry(): DeviceLeaseRecord_UserPayloadEntry {
+  return { key: "", value: "" };
+}
+
+export const DeviceLeaseRecord_UserPayloadEntry: MessageFns<DeviceLeaseRecord_UserPayloadEntry> = {
+  encode(message: DeviceLeaseRecord_UserPayloadEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.key !== "") {
+      writer.uint32(10).string(message.key);
+    }
+    if (message.value !== "") {
+      writer.uint32(18).string(message.value);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): DeviceLeaseRecord_UserPayloadEntry {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseDeviceLeaseRecord_UserPayloadEntry() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.key = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.value = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): DeviceLeaseRecord_UserPayloadEntry {
+    return {
+      key: isSet(object.key) ? globalThis.String(object.key) : "",
+      value: isSet(object.value) ? globalThis.String(object.value) : "",
+    };
+  },
+
+  toJSON(message: DeviceLeaseRecord_UserPayloadEntry): unknown {
+    const obj: any = {};
+    if (message.key !== "") {
+      obj.key = message.key;
+    }
+    if (message.value !== "") {
+      obj.value = message.value;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<DeviceLeaseRecord_UserPayloadEntry>): DeviceLeaseRecord_UserPayloadEntry {
+    return DeviceLeaseRecord_UserPayloadEntry.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<DeviceLeaseRecord_UserPayloadEntry>): DeviceLeaseRecord_UserPayloadEntry {
+    const message = createBaseDeviceLeaseRecord_UserPayloadEntry() as any;
     message.key = object.key ?? "";
     message.value = object.value ?? "";
     return message;

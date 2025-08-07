@@ -540,12 +540,14 @@ export interface BatchGetTestAnalysesRequest_TestFailureIdentifier {
    */
   readonly testId: string;
   readonly variantHash: string;
-  /**
-   * TODO: Add an optional source_position field in this proto.
-   * This is the source position where a failure occurs.
-   * See go/surface-bisection-and-changepoint-analysis-som.
-   */
   readonly refHash: string;
+  /**
+   * If there is source_position specified, the bisection corresponding to the
+   * source position will be returned (if the bisection exists).
+   * If no source position is specified, the bisection for the ongoing
+   * test failure will be returned (if the bisection exists).
+   */
+  readonly sourcePosition: string;
 }
 
 export interface BatchGetTestAnalysesResponse {
@@ -3140,7 +3142,7 @@ export const BatchGetTestAnalysesRequest: MessageFns<BatchGetTestAnalysesRequest
 };
 
 function createBaseBatchGetTestAnalysesRequest_TestFailureIdentifier(): BatchGetTestAnalysesRequest_TestFailureIdentifier {
-  return { testId: "", variantHash: "", refHash: "" };
+  return { testId: "", variantHash: "", refHash: "", sourcePosition: "0" };
 }
 
 export const BatchGetTestAnalysesRequest_TestFailureIdentifier: MessageFns<
@@ -3158,6 +3160,9 @@ export const BatchGetTestAnalysesRequest_TestFailureIdentifier: MessageFns<
     }
     if (message.refHash !== "") {
       writer.uint32(26).string(message.refHash);
+    }
+    if (message.sourcePosition !== "0") {
+      writer.uint32(32).int64(message.sourcePosition);
     }
     return writer;
   },
@@ -3193,6 +3198,14 @@ export const BatchGetTestAnalysesRequest_TestFailureIdentifier: MessageFns<
           message.refHash = reader.string();
           continue;
         }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.sourcePosition = reader.int64().toString();
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -3207,6 +3220,7 @@ export const BatchGetTestAnalysesRequest_TestFailureIdentifier: MessageFns<
       testId: isSet(object.testId) ? globalThis.String(object.testId) : "",
       variantHash: isSet(object.variantHash) ? globalThis.String(object.variantHash) : "",
       refHash: isSet(object.refHash) ? globalThis.String(object.refHash) : "",
+      sourcePosition: isSet(object.sourcePosition) ? globalThis.String(object.sourcePosition) : "0",
     };
   },
 
@@ -3220,6 +3234,9 @@ export const BatchGetTestAnalysesRequest_TestFailureIdentifier: MessageFns<
     }
     if (message.refHash !== "") {
       obj.refHash = message.refHash;
+    }
+    if (message.sourcePosition !== "0") {
+      obj.sourcePosition = message.sourcePosition;
     }
     return obj;
   },
@@ -3236,6 +3253,7 @@ export const BatchGetTestAnalysesRequest_TestFailureIdentifier: MessageFns<
     message.testId = object.testId ?? "";
     message.variantHash = object.variantHash ?? "";
     message.refHash = object.refHash ?? "";
+    message.sourcePosition = object.sourcePosition ?? "0";
     return message;
   },
 };
@@ -3343,12 +3361,7 @@ export interface Analyses {
   ListTestAnalyses(request: ListTestAnalysesRequest): Promise<ListTestAnalysesResponse>;
   /** GetTestAnalysis is used to get a test analysis by its ID. */
   GetTestAnalysis(request: GetTestAnalysisRequest): Promise<TestAnalysis>;
-  /**
-   * BatchGetTestAnalyses is an RPC to batch get test analyses for test failures.
-   * At this moment it only support getting the bisection for the ongoing test failure.
-   * TODO(@beining): This endpoint can be extended to support returning bisection for
-   * any test failure by specifying source position in the request.
-   */
+  /** BatchGetTestAnalyses is an RPC to batch get test analyses for test failures. */
   BatchGetTestAnalyses(request: BatchGetTestAnalysesRequest): Promise<BatchGetTestAnalysesResponse>;
 }
 

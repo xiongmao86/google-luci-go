@@ -56,7 +56,7 @@ func TestMain(t *testing.T) {
 	// certificate is signed by some CA, but using a self-signed key is simpler
 	// in tests.
 	const machineCN = "test.example.com"
-	priv, err := rsa.GenerateKey(rand.Reader, 512)
+	priv, err := rsa.GenerateKey(rand.Reader, 1024)
 	if err != nil {
 		t.Fatal(err)
 	}

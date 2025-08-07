@@ -82,6 +82,7 @@ export enum Pasit_Device_Type {
   HEADPHONE = 9,
   SPEAKER = 10,
   IP_POWER = 11,
+  USB_TESTER = 12,
 }
 
 export function pasit_Device_TypeFromJSON(object: any): Pasit_Device_Type {
@@ -122,6 +123,9 @@ export function pasit_Device_TypeFromJSON(object: any): Pasit_Device_Type {
     case 11:
     case "IP_POWER":
       return Pasit_Device_Type.IP_POWER;
+    case 12:
+    case "USB_TESTER":
+      return Pasit_Device_Type.USB_TESTER;
     default:
       throw new globalThis.Error("Unrecognized enum value " + object + " for enum Pasit_Device_Type");
   }
@@ -153,6 +157,8 @@ export function pasit_Device_TypeToJSON(object: Pasit_Device_Type): string {
       return "SPEAKER";
     case Pasit_Device_Type.IP_POWER:
       return "IP_POWER";
+    case Pasit_Device_Type.USB_TESTER:
+      return "USB_TESTER";
     default:
       throw new globalThis.Error("Unrecognized enum value " + object + " for enum Pasit_Device_Type");
   }

@@ -1941,7 +1941,7 @@ export function hardwareCapabilities_VideoAccelerationToJSON(object: HardwareCap
  *
  * Keep sorted by field names.
  *
- * NEXT TAG: 58
+ * NEXT TAG: 59
  */
 export interface Peripherals {
   readonly audioBoard?:
@@ -2024,9 +2024,8 @@ export interface Peripherals {
    */
   readonly workingSims?: number | undefined;
   readonly rpmState?: PeripheralState | undefined;
-  readonly pasitState?:
-    | PeripheralState
-    | undefined;
+  readonly pasitState?: PeripheralState | undefined;
+  readonly connectedPort: readonly string[];
   /**
    * The overall state of all btpeer peripherals in the testbed.
    * Sourced from unifiedfleet.api.v1.models.chromeos.lab.DutState.peripheral_btpeer_state.
@@ -2656,7 +2655,7 @@ export interface ServoTopology {
 
 /**
  * Servo Topology Item describe details of one servo device on DUT set-up.
- * Next Tag : 6
+ * Next Tag : 8
  */
 export interface ServoTopologyItem {
   /**
@@ -2691,7 +2690,18 @@ export interface ServoTopologyItem {
     | string
     | undefined;
   /** This is the firmware version of servo device. */
-  readonly fwVersion?: string | undefined;
+  readonly fwVersion?:
+    | string
+    | undefined;
+  /** This is the complete path on the file system for the servo device. */
+  readonly sysfsPath?:
+    | string
+    | undefined;
+  /**
+   * This is vendor and product ids of the servo device.
+   * e.g. `18d1:5014`
+   */
+  readonly vidPid?: string | undefined;
 }
 
 /**
@@ -5225,6 +5235,7 @@ function createBasePeripherals(): Peripherals {
     workingSims: 0,
     rpmState: 0,
     pasitState: 0,
+    connectedPort: [],
     peripheralBtpeerState: 0,
     peripheralWifiState: 0,
     wifiRouterFeatures: [],
@@ -5364,6 +5375,9 @@ export const Peripherals: MessageFns<Peripherals> = {
     }
     if (message.pasitState !== undefined && message.pasitState !== 0) {
       writer.uint32(456).int32(message.pasitState);
+    }
+    for (const v of message.connectedPort) {
+      writer.uint32(466).string(v!);
     }
     if (message.peripheralBtpeerState !== undefined && message.peripheralBtpeerState !== 0) {
       writer.uint32(352).int32(message.peripheralBtpeerState);
@@ -5753,6 +5767,14 @@ export const Peripherals: MessageFns<Peripherals> = {
           message.pasitState = reader.int32() as any;
           continue;
         }
+        case 58: {
+          if (tag !== 466) {
+            break;
+          }
+
+          message.connectedPort.push(reader.string());
+          continue;
+        }
         case 44: {
           if (tag !== 352) {
             break;
@@ -5945,6 +5967,9 @@ export const Peripherals: MessageFns<Peripherals> = {
       workingSims: isSet(object.workingSims) ? globalThis.Number(object.workingSims) : 0,
       rpmState: isSet(object.rpmState) ? peripheralStateFromJSON(object.rpmState) : 0,
       pasitState: isSet(object.pasitState) ? peripheralStateFromJSON(object.pasitState) : 0,
+      connectedPort: globalThis.Array.isArray(object?.connectedPort)
+        ? object.connectedPort.map((e: any) => globalThis.String(e))
+        : [],
       peripheralBtpeerState: isSet(object.peripheralBtpeerState)
         ? peripheralStateFromJSON(object.peripheralBtpeerState)
         : 0,
@@ -6095,6 +6120,9 @@ export const Peripherals: MessageFns<Peripherals> = {
     if (message.pasitState !== undefined && message.pasitState !== 0) {
       obj.pasitState = peripheralStateToJSON(message.pasitState);
     }
+    if (message.connectedPort?.length) {
+      obj.connectedPort = message.connectedPort;
+    }
     if (message.peripheralBtpeerState !== undefined && message.peripheralBtpeerState !== 0) {
       obj.peripheralBtpeerState = peripheralStateToJSON(message.peripheralBtpeerState);
     }
@@ -6186,6 +6214,7 @@ export const Peripherals: MessageFns<Peripherals> = {
     message.workingSims = object.workingSims ?? 0;
     message.rpmState = object.rpmState ?? 0;
     message.pasitState = object.pasitState ?? 0;
+    message.connectedPort = object.connectedPort?.map((e) => e) || [];
     message.peripheralBtpeerState = object.peripheralBtpeerState ?? 0;
     message.peripheralWifiState = object.peripheralWifiState ?? 0;
     message.wifiRouterFeatures = object.wifiRouterFeatures?.map((e) => e) || [];
@@ -6285,7 +6314,7 @@ export const ServoTopology: MessageFns<ServoTopology> = {
 };
 
 function createBaseServoTopologyItem(): ServoTopologyItem {
-  return { type: "", sysfsProduct: "", serial: "", usbHubPort: "", fwVersion: "" };
+  return { type: "", sysfsProduct: "", serial: "", usbHubPort: "", fwVersion: "", sysfsPath: "", vidPid: "" };
 }
 
 export const ServoTopologyItem: MessageFns<ServoTopologyItem> = {
@@ -6304,6 +6333,12 @@ export const ServoTopologyItem: MessageFns<ServoTopologyItem> = {
     }
     if (message.fwVersion !== undefined && message.fwVersion !== "") {
       writer.uint32(42).string(message.fwVersion);
+    }
+    if (message.sysfsPath !== undefined && message.sysfsPath !== "") {
+      writer.uint32(50).string(message.sysfsPath);
+    }
+    if (message.vidPid !== undefined && message.vidPid !== "") {
+      writer.uint32(58).string(message.vidPid);
     }
     return writer;
   },
@@ -6355,6 +6390,22 @@ export const ServoTopologyItem: MessageFns<ServoTopologyItem> = {
           message.fwVersion = reader.string();
           continue;
         }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.sysfsPath = reader.string();
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.vidPid = reader.string();
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -6371,6 +6422,8 @@ export const ServoTopologyItem: MessageFns<ServoTopologyItem> = {
       serial: isSet(object.serial) ? globalThis.String(object.serial) : "",
       usbHubPort: isSet(object.usbHubPort) ? globalThis.String(object.usbHubPort) : "",
       fwVersion: isSet(object.fwVersion) ? globalThis.String(object.fwVersion) : "",
+      sysfsPath: isSet(object.sysfsPath) ? globalThis.String(object.sysfsPath) : "",
+      vidPid: isSet(object.vidPid) ? globalThis.String(object.vidPid) : "",
     };
   },
 
@@ -6391,6 +6444,12 @@ export const ServoTopologyItem: MessageFns<ServoTopologyItem> = {
     if (message.fwVersion !== undefined && message.fwVersion !== "") {
       obj.fwVersion = message.fwVersion;
     }
+    if (message.sysfsPath !== undefined && message.sysfsPath !== "") {
+      obj.sysfsPath = message.sysfsPath;
+    }
+    if (message.vidPid !== undefined && message.vidPid !== "") {
+      obj.vidPid = message.vidPid;
+    }
     return obj;
   },
 
@@ -6404,6 +6463,8 @@ export const ServoTopologyItem: MessageFns<ServoTopologyItem> = {
     message.serial = object.serial ?? "";
     message.usbHubPort = object.usbHubPort ?? "";
     message.fwVersion = object.fwVersion ?? "";
+    message.sysfsPath = object.sysfsPath ?? "";
+    message.vidPid = object.vidPid ?? "";
     return message;
   },
 };

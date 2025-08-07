@@ -105,7 +105,7 @@ export function labToJSON(object: Lab): string {
 
 /**
  * Zone refers to the different network zones under chrome org
- * Next tag: 100
+ * Next tag: 110
  */
 export enum Zone {
   ZONE_UNSPECIFIED = 0,
@@ -139,9 +139,17 @@ export enum Zone {
   ZONE_ATL97 = 11,
   /** ZONE_IAD97 - "iad97" // Building ? Room ? */
   ZONE_IAD97 = 12,
-  /** ZONE_MTV96 - "mtv96" // US-MTV-41 // 1-1M0 */
+  /**
+   * ZONE_MTV96 - DEPRECATED "mtv96" // US-MTV-41 // 1-1M0
+   *
+   * @deprecated
+   */
   ZONE_MTV96 = 13,
-  /** ZONE_MTV97 - "mtv97" // US-MTV-1950 // 1-144 */
+  /**
+   * ZONE_MTV97 - DEPRECATED "mtv97" // US-MTV-1950 // 1-144
+   *
+   * @deprecated
+   */
   ZONE_MTV97 = 14,
   /** ZONE_FUCHSIA - "lab01" // Building ? Room ? */
   ZONE_FUCHSIA = 15,
@@ -325,6 +333,16 @@ export enum Zone {
   ZONE_AT5 = 104,
   ZONE_FL1 = 105,
   ZONE_FL2 = 106,
+  /** ZONE_SFP_87 - "sfp_87" // Zone for SfP assets for partner // Testhaus ID:87; */
+  ZONE_SFP_87 = 107,
+  /**
+   * ZONE_SFP_91 - ZONE_SFP_88 - intentionally skipped
+   * ZONE_SFP_89 - intentionally skipped
+   * ZONE_SFP_90 - intentionally skipped
+   */
+  ZONE_SFP_91 = 108,
+  /** ZONE_SFP_93 - ZONE_SFP_92 - intentionally skipped */
+  ZONE_SFP_93 = 109,
 }
 
 export function zoneFromJSON(object: any): Zone {
@@ -647,6 +665,15 @@ export function zoneFromJSON(object: any): Zone {
     case 106:
     case "ZONE_FL2":
       return Zone.ZONE_FL2;
+    case 107:
+    case "ZONE_SFP_87":
+      return Zone.ZONE_SFP_87;
+    case 108:
+    case "ZONE_SFP_91":
+      return Zone.ZONE_SFP_91;
+    case 109:
+    case "ZONE_SFP_93":
+      return Zone.ZONE_SFP_93;
     default:
       throw new globalThis.Error("Unrecognized enum value " + object + " for enum Zone");
   }
@@ -866,6 +893,12 @@ export function zoneToJSON(object: Zone): string {
       return "ZONE_FL1";
     case Zone.ZONE_FL2:
       return "ZONE_FL2";
+    case Zone.ZONE_SFP_87:
+      return "ZONE_SFP_87";
+    case Zone.ZONE_SFP_91:
+      return "ZONE_SFP_91";
+    case Zone.ZONE_SFP_93:
+      return "ZONE_SFP_93";
     default:
       throw new globalThis.Error("Unrecognized enum value " + object + " for enum Zone");
   }

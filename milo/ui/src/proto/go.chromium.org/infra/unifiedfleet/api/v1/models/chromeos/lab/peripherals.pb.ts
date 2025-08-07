@@ -6,7 +6,6 @@
 
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
-import { PasitHost } from "../../../../../../../chromiumos/config/proto/chromiumos/test/lab/api/pasit_host.pb";
 import {
   WifiRouterDeviceType,
   wifiRouterDeviceTypeFromJSON,
@@ -170,11 +169,7 @@ export interface Peripherals {
     | AudioLatencyToolkit
     | undefined;
   /** Indicate if the DUT uses Dolos as a battery replacement */
-  readonly dolos:
-    | Dolos
-    | undefined;
-  /** TODO(b/415825020): Remove pasit_host2 and use pasit instead. */
-  readonly pasitHost2: PasitHost | undefined;
+  readonly dolos: Dolos | undefined;
   readonly pasit:
     | Pasit
     | undefined;
@@ -589,7 +584,6 @@ function createBasePeripherals(): Peripherals {
     humanMotionRobot: undefined,
     audioLatencyToolkit: undefined,
     dolos: undefined,
-    pasitHost2: undefined,
     pasit: undefined,
     amtManager: undefined,
   };
@@ -659,9 +653,6 @@ export const Peripherals: MessageFns<Peripherals> = {
     }
     if (message.dolos !== undefined) {
       Dolos.encode(message.dolos, writer.uint32(162).fork()).join();
-    }
-    if (message.pasitHost2 !== undefined) {
-      PasitHost.encode(message.pasitHost2, writer.uint32(194).fork()).join();
     }
     if (message.pasit !== undefined) {
       Pasit.encode(message.pasit, writer.uint32(210).fork()).join();
@@ -847,14 +838,6 @@ export const Peripherals: MessageFns<Peripherals> = {
           message.dolos = Dolos.decode(reader, reader.uint32());
           continue;
         }
-        case 24: {
-          if (tag !== 194) {
-            break;
-          }
-
-          message.pasitHost2 = PasitHost.decode(reader, reader.uint32());
-          continue;
-        }
         case 26: {
           if (tag !== 210) {
             break;
@@ -911,7 +894,6 @@ export const Peripherals: MessageFns<Peripherals> = {
         ? AudioLatencyToolkit.fromJSON(object.audioLatencyToolkit)
         : undefined,
       dolos: isSet(object.dolos) ? Dolos.fromJSON(object.dolos) : undefined,
-      pasitHost2: isSet(object.pasitHost2) ? PasitHost.fromJSON(object.pasitHost2) : undefined,
       pasit: isSet(object.pasit) ? Pasit.fromJSON(object.pasit) : undefined,
       amtManager: isSet(object.amtManager) ? AMTManager.fromJSON(object.amtManager) : undefined,
     };
@@ -982,9 +964,6 @@ export const Peripherals: MessageFns<Peripherals> = {
     if (message.dolos !== undefined) {
       obj.dolos = Dolos.toJSON(message.dolos);
     }
-    if (message.pasitHost2 !== undefined) {
-      obj.pasitHost2 = PasitHost.toJSON(message.pasitHost2);
-    }
     if (message.pasit !== undefined) {
       obj.pasit = Pasit.toJSON(message.pasit);
     }
@@ -1028,9 +1007,6 @@ export const Peripherals: MessageFns<Peripherals> = {
       ? AudioLatencyToolkit.fromPartial(object.audioLatencyToolkit)
       : undefined;
     message.dolos = (object.dolos !== undefined && object.dolos !== null) ? Dolos.fromPartial(object.dolos) : undefined;
-    message.pasitHost2 = (object.pasitHost2 !== undefined && object.pasitHost2 !== null)
-      ? PasitHost.fromPartial(object.pasitHost2)
-      : undefined;
     message.pasit = (object.pasit !== undefined && object.pasit !== null) ? Pasit.fromPartial(object.pasit) : undefined;
     message.amtManager = (object.amtManager !== undefined && object.amtManager !== null)
       ? AMTManager.fromPartial(object.amtManager)

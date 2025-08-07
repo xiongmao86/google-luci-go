@@ -93,6 +93,10 @@ serverInjectedVars.SETTINGS = Object.freeze({
   },
   milo: {
     host: assertNonNullable(process.env['VITE_MILO_HOST']),
+    project: assertNonNullable(process.env['VITE_MILO_PROJECT']),
+    errorReportingApiKey: assertNonNullable(
+      process.env['VITE_MILO_ERROR_REPORTING_API_KEY'],
+    ),
   },
   luciSourceIndex: {
     host: assertNonNullable(process.env['VITE_LUCI_SOURCE_INDEX_HOST']),
@@ -113,6 +117,35 @@ serverInjectedVars.SETTINGS = Object.freeze({
   },
   ufs: {
     host: assertNonNullable(process.env['VITE_UFS_HOST']),
+  },
+  testInvestigate: {
+    hatsPositiveRecs: {
+      apiKey: assertNonNullable(process.env['VITE_INVESTIGATE_HATS_API_KEY']),
+      triggerId: assertNonNullable(
+        process.env['VITE_INVESTIGATE_HATS_POSITIVE_RECS_TRIGGER_ID'],
+      ),
+      productId: Number(
+        assertNonNullable(process.env['VITE_INVESTIGATE_HATS_PRODUCT_ID']),
+      ),
+    },
+    hatsNegativeRecs: {
+      apiKey: assertNonNullable(process.env['VITE_INVESTIGATE_HATS_API_KEY']),
+      triggerId: assertNonNullable(
+        process.env['VITE_INVESTIGATE_HATS_NEGATIVE_RECS_TRIGGER_ID'],
+      ),
+      productId: Number(
+        assertNonNullable(process.env['VITE_INVESTIGATE_HATS_PRODUCT_ID']),
+      ),
+    },
+    hatsCuj: {
+      apiKey: assertNonNullable(process.env['VITE_INVESTIGATE_HATS_API_KEY']),
+      triggerId: assertNonNullable(
+        process.env['VITE_INVESTIGATE_HATS_CUJ_TRIGGER_ID'],
+      ),
+      productId: Number(
+        assertNonNullable(process.env['VITE_INVESTIGATE_HATS_PRODUCT_ID']),
+      ),
+    },
   },
 });
 

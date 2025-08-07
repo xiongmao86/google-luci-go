@@ -239,10 +239,10 @@ export interface TestIdentifier {
    * Hash of the module variant.
    * hex(sha256(sorted(''.join('%s:%s\n' for k, v in module_variant.items()))))[:8].
    *
-   * In result upload and download contexts, this field is OUTPUT_ONLY and will be
+   * In the context of the TestResult record, this field is OUTPUT_ONLY and will be
    * automatically computed from the provided module_variant (do not set it yourself).
-   * When specifying the tests to query in a ResultDB (not Recorder) RPC request, this field
-   * may be specified as an alternative to module_variant.
+   * In the context of ResultDB Query RPCs accepting this type as a request filter,
+   * this field may be specified as an alternative to module_variant.
    */
   readonly moduleVariantHash: string;
   /**
@@ -427,6 +427,47 @@ export interface TestIdentifierBase {
   readonly fineName: string;
   /** Equivalent of luci.resultdb.v1.TestIdentifier.case_name. */
   readonly caseName: string;
+}
+
+/** ModuleIdentifier represents the identity of a module. */
+export interface ModuleIdentifier {
+  /**
+   * The name of the module being tested. A module is a set of tests which run
+   * with the same test harness, and typically corresponds with a unit of
+   * build, such as a bazel test target.
+   *
+   * See TestIdentifier.module_name for more details.
+   */
+  readonly moduleName: string;
+  /**
+   * The scheme of the module, for example, "junit" or "gtest".
+   *
+   * Must match one of the schemes in the ResultDB service configuration (see
+   * go/resultdb-schemes). Additional values can be configured as needed.
+   *
+   * See TestIdentifier.module_scheme for more details.
+   */
+  readonly moduleScheme: string;
+  /**
+   * Description of one specific way of running the tests in a module,
+   * e.g. specific ABI (x64/x86/...), build flags and/or operating system.
+   *
+   * See TestIdentifier.module_variant for more details.
+   */
+  readonly moduleVariant:
+    | Variant
+    | undefined;
+  /**
+   * Hash of the module variant.
+   *
+   * In the context of the WorkUnit record, this field is always OUTPUT_ONLY and will be
+   * automatically computed from the provided module_variant (do not set it yourself).
+   * In the context of ResultDB Query RPCs accepting this type as a request filter,
+   * this field may be specified as an alternative to module_variant.
+   *
+   * See TestIdentifier.module_variant_hash for more details.
+   */
+  readonly moduleVariantHash: string;
 }
 
 /**
@@ -1138,6 +1179,116 @@ export const TestIdentifierBase: MessageFns<TestIdentifierBase> = {
     message.coarseName = object.coarseName ?? "";
     message.fineName = object.fineName ?? "";
     message.caseName = object.caseName ?? "";
+    return message;
+  },
+};
+
+function createBaseModuleIdentifier(): ModuleIdentifier {
+  return { moduleName: "", moduleScheme: "", moduleVariant: undefined, moduleVariantHash: "" };
+}
+
+export const ModuleIdentifier: MessageFns<ModuleIdentifier> = {
+  encode(message: ModuleIdentifier, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.moduleName !== "") {
+      writer.uint32(10).string(message.moduleName);
+    }
+    if (message.moduleScheme !== "") {
+      writer.uint32(18).string(message.moduleScheme);
+    }
+    if (message.moduleVariant !== undefined) {
+      Variant.encode(message.moduleVariant, writer.uint32(26).fork()).join();
+    }
+    if (message.moduleVariantHash !== "") {
+      writer.uint32(34).string(message.moduleVariantHash);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ModuleIdentifier {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseModuleIdentifier() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.moduleName = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.moduleScheme = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.moduleVariant = Variant.decode(reader, reader.uint32());
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.moduleVariantHash = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): ModuleIdentifier {
+    return {
+      moduleName: isSet(object.moduleName) ? globalThis.String(object.moduleName) : "",
+      moduleScheme: isSet(object.moduleScheme) ? globalThis.String(object.moduleScheme) : "",
+      moduleVariant: isSet(object.moduleVariant) ? Variant.fromJSON(object.moduleVariant) : undefined,
+      moduleVariantHash: isSet(object.moduleVariantHash) ? globalThis.String(object.moduleVariantHash) : "",
+    };
+  },
+
+  toJSON(message: ModuleIdentifier): unknown {
+    const obj: any = {};
+    if (message.moduleName !== "") {
+      obj.moduleName = message.moduleName;
+    }
+    if (message.moduleScheme !== "") {
+      obj.moduleScheme = message.moduleScheme;
+    }
+    if (message.moduleVariant !== undefined) {
+      obj.moduleVariant = Variant.toJSON(message.moduleVariant);
+    }
+    if (message.moduleVariantHash !== "") {
+      obj.moduleVariantHash = message.moduleVariantHash;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<ModuleIdentifier>): ModuleIdentifier {
+    return ModuleIdentifier.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<ModuleIdentifier>): ModuleIdentifier {
+    const message = createBaseModuleIdentifier() as any;
+    message.moduleName = object.moduleName ?? "";
+    message.moduleScheme = object.moduleScheme ?? "";
+    message.moduleVariant = (object.moduleVariant !== undefined && object.moduleVariant !== null)
+      ? Variant.fromPartial(object.moduleVariant)
+      : undefined;
+    message.moduleVariantHash = object.moduleVariantHash ?? "";
     return message;
   },
 };

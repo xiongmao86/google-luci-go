@@ -12,5 +12,19 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export { UnhandledErrorLogger } from './unhandled_error_logger';
-export { RecoverableLoggerErrorBoundary } from './recoverable_logger_error_boundary';
+import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
+
+jest.mock('@/generic_libs/hooks/synced_search_params');
+let searchParams = new URLSearchParams();
+
+export const fakeUseSyncedSearchParams = () => {
+  searchParams = new URLSearchParams(); // clear searchParams
+
+  const mockUseSyncedSearchParams = useSyncedSearchParams as jest.Mock;
+  mockUseSyncedSearchParams.mockReturnValue([
+    searchParams,
+    (newSearchParams: URLSearchParams) => {
+      searchParams = newSearchParams;
+    },
+  ]);
+};

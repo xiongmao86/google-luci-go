@@ -34,6 +34,9 @@ const (
 	// secondaryIndexShardCount is the number of values for the SecondaryIndexShardId column in the WorkUnits table
 	// used for preventing hotspots in global secondary indexes. The range of values is [0, secondaryIndexShardCount-1].
 	secondaryIndexShardCount = 100
+
+	// Work unit ID of the root work unit.
+	RootWorkUnitID = "root"
 )
 
 // Extra information to support writing to legacy invocation table.
@@ -65,9 +68,14 @@ func Create(workUnit *WorkUnitRow, opts LegacyCreateOptions) []*spanner.Mutation
 	}
 	workUnit.Normalize()
 
-	workUnitMutation := workUnit.toMutation()
-	invMutation := workUnit.toLegacyInvocationMutation(opts)
-	return []*spanner.Mutation{workUnitMutation, invMutation}
+	var ms []*spanner.Mutation
+	ms = append(ms, workUnit.toMutation())
+	if workUnit.ParentWorkUnitID.Valid {
+		ms = append(ms, workUnit.toChildWorkUnitsMutation())
+	}
+	ms = append(ms, workUnit.toLegacyInvocationMutation(opts))
+	ms = append(ms, workUnit.toLegacyInclusionMutation())
+	return ms
 }
 
 // Convert the work unit row to the canonical form.
@@ -89,11 +97,14 @@ type WorkUnitRow struct {
 	FinalizeTime          spanner.NullTime // Output only.
 	Deadline              time.Time
 	CreateRequestID       string
+	ModuleID              *pb.ModuleIdentifier
 	ProducerResource      string
 	Tags                  []*pb.StringPair
 	Properties            *structpb.Struct
 	Instructions          *pb.Instructions
 	ExtendedProperties    map[string]*structpb.Struct
+	ChildWorkUnits        []ID             // Output only.
+	ChildInvocations      []invocations.ID // Output only.
 }
 
 // Clone makes a deep copy of the row.
@@ -111,11 +122,22 @@ func (w *WorkUnitRow) Clone() *WorkUnitRow {
 	if w.Instructions != nil {
 		ret.Instructions = proto.Clone(w.Instructions).(*pb.Instructions)
 	}
+	if w.ModuleID != nil {
+		ret.ModuleID = proto.Clone(w.ModuleID).(*pb.ModuleIdentifier)
+	}
 	if w.ExtendedProperties != nil {
 		ret.ExtendedProperties = make(map[string]*structpb.Struct, len(w.ExtendedProperties))
 		for k, v := range w.ExtendedProperties {
 			ret.ExtendedProperties[k] = proto.Clone(v).(*structpb.Struct)
 		}
+	}
+	if w.ChildWorkUnits != nil {
+		ret.ChildWorkUnits = make([]ID, len(w.ChildWorkUnits))
+		copy(ret.ChildWorkUnits, w.ChildWorkUnits)
+	}
+	if w.ChildInvocations != nil {
+		ret.ChildInvocations = make([]invocations.ID, len(w.ChildInvocations))
+		copy(ret.ChildInvocations, w.ChildInvocations)
 	}
 	return &ret
 }
@@ -137,6 +159,12 @@ func (w *WorkUnitRow) toMutation() *spanner.Mutation {
 		"Properties":            spanutil.Compressed(pbutil.MustMarshal(w.Properties)),
 		"Instructions":          spanutil.Compressed(pbutil.MustMarshal(instructionutil.RemoveInstructionsName(w.Instructions))),
 	}
+	if w.ModuleID != nil {
+		row["ModuleName"] = w.ModuleID.ModuleName
+		row["ModuleScheme"] = w.ModuleID.ModuleScheme
+		row["ModuleVariant"] = w.ModuleID.ModuleVariant
+		row["ModuleVariantHash"] = pbutil.VariantHash(w.ModuleID.ModuleVariant)
+	}
 	// Wrap into luci.resultdb.internal.invocations.ExtendedProperties so that
 	// it can be serialized as a single value to spanner.
 	internalExtendedProperties := &invocationspb.ExtendedProperties{
@@ -148,6 +176,26 @@ func (w *WorkUnitRow) toMutation() *spanner.Mutation {
 		row["FinalizeStartTime"] = spanner.CommitTimestamp
 	}
 	return spanutil.InsertMap("WorkUnits", row)
+}
+
+func (w *WorkUnitRow) toChildWorkUnitsMutation() *spanner.Mutation {
+	if !w.ParentWorkUnitID.Valid {
+		if w.ID.WorkUnitID != RootWorkUnitID {
+			panic("only root work unit can have empty parent work unit ID")
+		}
+		panic("cannot create ChildWorkUnits mutation; work unit does not have a parent")
+	}
+	// Include an entry in ChildWorkUnits for the parent work unit.
+	parentID := ID{
+		RootInvocationID: w.ID.RootInvocationID,
+		WorkUnitID:       w.ParentWorkUnitID.StringVal,
+	}
+	row := map[string]interface{}{
+		"RootInvocationShardId": parentID.RootInvocationShardID(),
+		"WorkUnitId":            parentID.WorkUnitID,
+		"ChildWorkUnitId":       w.ID.WorkUnitID,
+	}
+	return spanutil.InsertMap("ChildWorkUnits", row)
 }
 
 func (w *WorkUnitRow) toLegacyInvocationMutation(opts LegacyCreateOptions) *spanner.Mutation {
@@ -172,6 +220,16 @@ func (w *WorkUnitRow) toLegacyInvocationMutation(opts LegacyCreateOptions) *span
 		"IsExportRoot": spanner.NullBool{Bool: false, Valid: true},
 		"Instructions": spanutil.Compressed(pbutil.MustMarshal(instructionutil.RemoveInstructionsName(w.Instructions))),
 	}
+	if w.ModuleID != nil {
+		row["ModuleName"] = w.ModuleID.ModuleName
+		row["ModuleScheme"] = w.ModuleID.ModuleScheme
+		row["ModuleVariant"] = w.ModuleID.ModuleVariant
+		row["ModuleVariantHash"] = pbutil.VariantHash(w.ModuleID.ModuleVariant)
+
+		// Replicate the ModuleVariant to the TestResultVariantUnion, since this is no
+		// longer computed at test result upload time.
+		row["TestResultVariantUnion"] = w.ModuleID.ModuleVariant
+	}
 
 	// Wrap into luci.resultdb.internal.invocations.ExtendedProperties so that
 	// it can be serialized as a single value to spanner.
@@ -184,6 +242,27 @@ func (w *WorkUnitRow) toLegacyInvocationMutation(opts LegacyCreateOptions) *span
 		row["FinalizeStartTime"] = spanner.CommitTimestamp
 	}
 	return spanutil.InsertMap("Invocations", row)
+}
+
+func (w *WorkUnitRow) toLegacyInclusionMutation() *spanner.Mutation {
+	var parentLegacyInvocationID invocations.ID
+	if !w.ParentWorkUnitID.Valid {
+		if w.ID.WorkUnitID != RootWorkUnitID {
+			panic("only root work unit can have empty parent work unit ID")
+		}
+		// For root work unit, the parent should be the root invocation.
+		parentLegacyInvocationID = w.ID.RootInvocationID.LegacyInvocationID()
+	} else {
+		parentID := ID{
+			RootInvocationID: w.ID.RootInvocationID,
+			WorkUnitID:       w.ParentWorkUnitID.StringVal,
+		}
+		parentLegacyInvocationID = parentID.LegacyInvocationID()
+	}
+	return spanutil.InsertMap("IncludedInvocations", map[string]any{
+		"InvocationId":         parentLegacyInvocationID,
+		"IncludedInvocationId": w.ID.LegacyInvocationID(),
+	})
 }
 
 // MarkFinalizing creates mutations to mark the given work unit as finalizing.

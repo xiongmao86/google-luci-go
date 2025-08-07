@@ -33,7 +33,7 @@ import (
 	"go.chromium.org/luci/server/span"
 
 	"go.chromium.org/luci/resultdb/internal"
-	"go.chromium.org/luci/resultdb/internal/invocations"
+	"go.chromium.org/luci/resultdb/internal/config"
 	"go.chromium.org/luci/resultdb/internal/masking"
 	"go.chromium.org/luci/resultdb/internal/permissions"
 	"go.chromium.org/luci/resultdb/internal/rootinvocations"
@@ -50,8 +50,6 @@ const (
 	// By default, finalize root invocation and work unit 2d after creation if it is still
 	// not finalized.
 	defaultDeadlineDuration = 2 * 24 * time.Hour // 2 days
-
-	rootWorkUnitID = "root"
 )
 
 // CreateRootInvocation implements pb.RecorderServer.
@@ -61,7 +59,11 @@ func (s *recorderServer) CreateRootInvocation(ctx context.Context, in *pb.Create
 	if err := verifyCreateRootInvocationPermissions(ctx, in); err != nil {
 		return nil, err
 	}
-	if err := validateCreateRootInvocationRequest(in); err != nil {
+	cfg, err := config.Service(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if err := validateCreateRootInvocationRequest(in, cfg); err != nil {
 		return nil, appstatus.BadRequest(err)
 	}
 
@@ -85,7 +87,7 @@ func (s *recorderServer) CreateRootInvocation(ctx context.Context, in *pb.Create
 
 	workUnitID := workunits.ID{
 		RootInvocationID: rootInvocationID,
-		WorkUnitID:       rootWorkUnitID,
+		WorkUnitID:       workunits.RootWorkUnitID,
 	}
 	workUnitRow, err := workunits.Read(span.Single(ctx), workUnitID, workunits.AllFields)
 	if err != nil {
@@ -96,7 +98,7 @@ func (s *recorderServer) CreateRootInvocation(ctx context.Context, in *pb.Create
 
 	// RootInvocation and root work unit share the same update token.
 	// Use the update token generated from root work unit id.
-	token, err := generateWorkUnitToken(ctx, workUnitID)
+	token, err := generateWorkUnitUpdateToken(ctx, workUnitID)
 	if err != nil {
 		return nil, err
 	}
@@ -104,14 +106,9 @@ func (s *recorderServer) CreateRootInvocation(ctx context.Context, in *pb.Create
 	md.Set(pb.UpdateTokenMetadataKey, token)
 	prpc.SetHeader(ctx, md)
 
-	workUnitFields := masking.WorkUnitFields{
-		Row:              workUnitRow,
-		ChildWorkUnits:   []workunits.ID{},   // At creation time, this is still empty.
-		ChildInvocations: []invocations.ID{}, // At creation time, this is still empty.
-	}
 	return &pb.CreateRootInvocationResponse{
 		RootInvocation: rootInvocation.ToProto(),
-		RootWorkUnit:   masking.WorkUnit(workUnitFields, permissions.FullAccess, pb.WorkUnitView_WORK_UNIT_VIEW_FULL),
+		RootWorkUnit:   masking.WorkUnit(workUnitRow, permissions.FullAccess, pb.WorkUnitView_WORK_UNIT_VIEW_FULL),
 	}, nil
 }
 
@@ -166,7 +163,7 @@ func createIdempotentRootInvocation(
 		wuRow := &workunits.WorkUnitRow{
 			ID: workunits.ID{
 				RootInvocationID: rootInvocationID,
-				WorkUnitID:       rootWorkUnitID,
+				WorkUnitID:       workunits.RootWorkUnitID,
 			},
 			// Root work unit has parent work unit set to null.
 			ParentWorkUnitID: spanner.NullString{Valid: false},
@@ -176,6 +173,7 @@ func createIdempotentRootInvocation(
 			CreatedBy:        createdBy,
 			Deadline:         rootInvocationRow.Deadline,
 			CreateRequestID:  req.RequestId,
+			ModuleID:         req.RootWorkUnit.ModuleId,
 			ProducerResource: rootInvocationRow.ProducerResource,
 			// Fields should be set with value in request.RootWorkUnit.
 			Tags:               req.RootWorkUnit.Tags,
@@ -301,14 +299,14 @@ func verifyCreateRootInvocationPermissions(ctx context.Context, req *pb.CreateRo
 	return nil
 }
 
-func validateCreateRootInvocationRequest(req *pb.CreateRootInvocationRequest) error {
+func validateCreateRootInvocationRequest(req *pb.CreateRootInvocationRequest, cfg *config.CompiledServiceConfig) error {
 	if err := pbutil.ValidateRootInvocationID(req.RootInvocationId); err != nil {
 		return errors.Fmt("root_invocation_id: %w", err)
 	}
 	if err := validateRootInvocationForCreate(req.RootInvocation); err != nil {
 		return errors.Fmt("root_invocation: %w", err)
 	}
-	if err := validateRootWorkUnitForCreate(req.RootWorkUnit); err != nil {
+	if err := validateRootWorkUnitForCreate(req.RootWorkUnit, cfg); err != nil {
 		return errors.Fmt("root_work_unit: %w", err)
 	}
 	if req.RequestId == "" {
@@ -398,7 +396,7 @@ func validateRootInvocationForCreate(inv *pb.RootInvocation) error {
 
 // validateRootWorkUnitForCreate validates the fields of a pb.WorkUnit message
 // for a creation request within a root invocation.
-func validateRootWorkUnitForCreate(wu *pb.WorkUnit) error {
+func validateRootWorkUnitForCreate(wu *pb.WorkUnit, cfg *config.CompiledServiceConfig) error {
 	if wu == nil {
 		return errors.New("unspecified")
 	}
@@ -421,31 +419,14 @@ func validateRootWorkUnitForCreate(wu *pb.WorkUnit) error {
 		return errors.New("deadline: must not be set; always inherited from root invocation")
 	}
 
-	// Parent, ChildWorkUnits, ChildInvocations are output only and should be ignored
+	// Parent, ChildWorkUnits and ChildInvocations are output only fields and should be ignored
 	// as per https://google.aip.dev/203.
 
 	if wu.ProducerResource != "" {
 		return errors.New("producer_resource: must not be set; always inherited from root invocation")
 	}
-	if err := pbutil.ValidateWorkUnitTags(wu.Tags); err != nil {
-		return errors.Fmt("tags: %w", err)
-	}
-	if wu.Properties != nil {
-		if err := pbutil.ValidateWorkUnitProperties(wu.Properties); err != nil {
-			return errors.Fmt("properties: %w", err)
-		}
-	}
-	if wu.ExtendedProperties != nil {
-		if err := pbutil.ValidateInvocationExtendedProperties(wu.ExtendedProperties); err != nil {
-			return errors.Fmt("extended_properties: %w", err)
-		}
-	}
-	if wu.Instructions != nil {
-		if err := pbutil.ValidateInstructions(wu.Instructions); err != nil {
-			return errors.Fmt("instructions: %w", err)
-		}
-	}
-	return nil
+
+	return validateWorkUnitForCreate(wu, cfg)
 }
 
 // validateDeadline validates a deadline for a root invocation or work unit.

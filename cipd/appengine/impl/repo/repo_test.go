@@ -16,6 +16,7 @@ package repo
 
 import (
 	"context"
+	"flag"
 	"fmt"
 	"io"
 	"net/http"
@@ -45,6 +46,7 @@ import (
 	"go.chromium.org/luci/server/tq"
 
 	api "go.chromium.org/luci/cipd/api/cipd/v1"
+	"go.chromium.org/luci/cipd/appengine/impl/bcid"
 	"go.chromium.org/luci/cipd/appengine/impl/gs"
 	"go.chromium.org/luci/cipd/appengine/impl/model"
 	"go.chromium.org/luci/cipd/appengine/impl/repo/processing"
@@ -449,7 +451,6 @@ func TestGetRolesInPrefixOnBehalfOf(t *testing.T) {
 				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
 			}
 		})
-
 	})
 }
 
@@ -737,7 +738,6 @@ func TestListPrefix(t *testing.T) {
 			assert.Loosely(t, resp.Packages, should.HaveLength(0))
 			assert.Loosely(t, resp.Prefixes, should.HaveLength(0))
 		})
-
 	})
 }
 
@@ -2568,7 +2568,7 @@ func TestGetInstanceURLAndDownloads(t *testing.T) {
 		})
 
 		cas := testutil.MockCAS{}
-		impl := repoImpl{meta: &meta, cas: &cas}
+		impl := repoImpl{meta: &meta, cas: &cas, bcid: bcid.NewClient()}
 
 		inst := &model.Instance{
 			InstanceID:   strings.Repeat("1", 40),
@@ -3696,5 +3696,141 @@ func TestParseDownloadPath(t *testing.T) {
 
 		_, _, err = parseDownloadPath("a/+/!!!!")
 		assert.Loosely(t, err, should.ErrLike(`bad version`))
+	})
+}
+
+type MockBCID struct {
+	VSA func() string
+}
+
+func (m *MockBCID) Register(f *flag.FlagSet)       {}
+func (m *MockBCID) Init(ctx context.Context) error { return nil }
+func (m *MockBCID) VerifySoftwareArtifact(ctx context.Context, inst *model.Instance, bundle string) (vsa string) {
+	return m.VSA()
+}
+
+func TestExitGate(t *testing.T) {
+	t.Parallel()
+
+	ftt.Run("With fakes", t, func(t *ftt.Test) {
+		ctx, _, as := testutil.TestingContext()
+		ctx = as("owner@example.com")
+
+		meta := testutil.MetadataStore{}
+		meta.Populate("a", &api.PrefixMetadata{
+			Acls: []*api.PrefixMetadata_ACL{
+				{
+					Role:       api.Role_OWNER,
+					Principals: []string{"user:owner@example.com"},
+				},
+			},
+		})
+
+		cas := testutil.MockCAS{}
+		bcid := &MockBCID{VSA: func() string { return "vsa content" }}
+		impl := repoImpl{meta: &meta, cas: &cas, bcid: bcid}
+
+		inst := &model.Instance{
+			InstanceID:   strings.Repeat("1", 40),
+			Package:      model.PackageKey(ctx, "a/pkg"),
+			RegisteredBy: "user:1@example.com",
+		}
+		assert.Loosely(t, datastore.Put(ctx, &model.Package{Name: "a/pkg"}, inst), should.BeNil)
+
+		cas.GetObjectURLImpl = func(_ context.Context, r *api.GetObjectURLRequest) (*api.ObjectURL, error) {
+			assert.Loosely(t, r.Object.HashAlgo, should.Equal(api.HashAlgo_SHA1))
+			assert.Loosely(t, r.Object.HexDigest, should.Equal(inst.InstanceID))
+			return &api.ObjectURL{
+				SignedUrl: fmt.Sprintf("http://example.com/%s?d=%s", r.Object.HexDigest, r.DownloadFilename),
+			}, nil
+		}
+
+		t.Run("AttachMetadata", func(t *ftt.Test) {
+			t.Run("OK", func(t *ftt.Test) {
+				_, err := impl.AttachMetadata(ctx, &api.AttachMetadataRequest{
+					Package:  inst.Package.StringID(),
+					Instance: inst.Proto().Instance,
+					Metadata: []*api.InstanceMetadata{
+						{Key: "attestations", Value: []uint8("attestation bundle"), ContentType: "application/vnd.in-toto.bundle"},
+					},
+				})
+				assert.Loosely(t, err, should.BeNil)
+
+				m, err := model.ListMetadata(ctx, inst)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, m, should.HaveLength(2))
+				assert.Loosely(t, m[0].Key, should.Equal("attestations"))
+				assert.Loosely(t, m[0].Value, should.Match([]uint8("attestation bundle")))
+				assert.Loosely(t, m[0].ContentType, should.Equal("application/vnd.in-toto.bundle"))
+				assert.Loosely(t, m[1].Key, should.Equal("luci.slsa.VSA"))
+				assert.Loosely(t, m[1].Value, should.Match([]uint8("vsa content")))
+
+				// Should not be called agail when package is requested.
+				bcid.VSA = func() string { panic("impossible") }
+				_, err = impl.GetInstanceURL(ctx, &api.GetInstanceURLRequest{
+					Package:  inst.Package.StringID(),
+					Instance: inst.Proto().Instance,
+				})
+				assert.Loosely(t, err, should.BeNil)
+			})
+		})
+		t.Run("Failed", func(t *ftt.Test) {
+			bcid.VSA = func() string { return "" }
+
+			_, err := impl.AttachMetadata(ctx, &api.AttachMetadataRequest{
+				Package:  inst.Package.StringID(),
+				Instance: inst.Proto().Instance,
+				Metadata: []*api.InstanceMetadata{
+					{Key: "attestations", Value: []uint8("attestation bundle"), ContentType: "application/vnd.in-toto.bundle"},
+				},
+			})
+			assert.Loosely(t, err, should.BeNil)
+
+			m, err := model.ListMetadata(ctx, inst)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, m, should.HaveLength(1))
+			assert.Loosely(t, m[0].Key, should.Equal("attestations"))
+			assert.Loosely(t, m[0].Value, should.Match([]uint8("attestation bundle")))
+			assert.Loosely(t, m[0].ContentType, should.Equal("application/vnd.in-toto.bundle"))
+		})
+
+		t.Run("GetInstanceURL", func(t *ftt.Test) {
+			t.Run("Without VSA", func(t *ftt.Test) {
+				_, err := impl.GetInstanceURL(ctx, &api.GetInstanceURLRequest{
+					Package:  inst.Package.StringID(),
+					Instance: inst.Proto().Instance,
+				})
+				assert.Loosely(t, err, should.BeNil)
+
+				m, err := model.ListMetadata(ctx, inst)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, m, should.HaveLength(1))
+				assert.Loosely(t, m[0].Key, should.Equal("luci.slsa.VSA"))
+				assert.Loosely(t, m[0].Value, should.Match([]uint8("vsa content")))
+			})
+
+			t.Run("With VSA", func(t *ftt.Test) {
+				bcid.VSA = func() string { panic("impossible") }
+				err := model.AttachMetadata(ctx, inst, []*api.InstanceMetadata{
+					{Key: "luci.slsa.VSA", Value: []uint8("something")},
+				})
+				assert.Loosely(t, err, should.BeNil)
+
+				resp, err := impl.GetInstanceURL(ctx, &api.GetInstanceURLRequest{
+					Package:  inst.Package.StringID(),
+					Instance: inst.Proto().Instance,
+				})
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, resp, should.Match(&api.ObjectURL{
+					SignedUrl: "http://example.com/1111111111111111111111111111111111111111?d=",
+				}))
+
+				m, err := model.ListMetadata(ctx, inst)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, m, should.HaveLength(1))
+				assert.Loosely(t, m[0].Key, should.Equal("luci.slsa.VSA"))
+				assert.Loosely(t, m[0].Value, should.Match([]uint8("something")))
+			})
+		})
 	})
 }

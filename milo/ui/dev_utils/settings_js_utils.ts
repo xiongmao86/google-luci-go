@@ -86,6 +86,10 @@ export function getLocalDevSettingsJs(env: Record<string, string | undefined>) {
     },
     milo: {
       host: assertNonNullable(env['VITE_MILO_HOST']),
+      project: assertNonNullable(env['VITE_MILO_PROJECT']),
+      errorReportingApiKey: assertNonNullable(
+        env['VITE_MILO_ERROR_REPORTING_API_KEY'],
+      ),
     },
     luciSourceIndex: {
       host: assertNonNullable(env['VITE_LUCI_SOURCE_INDEX_HOST']),
@@ -104,6 +108,35 @@ export function getLocalDevSettingsJs(env: Record<string, string | undefined>) {
     },
     ufs: {
       host: assertNonNullable(env['VITE_UFS_HOST']),
+    },
+    testInvestigate: {
+      hatsPositiveRecs: {
+        apiKey: assertNonNullable(env['VITE_INVESTIGATE_HATS_API_KEY']),
+        triggerId: assertNonNullable(
+          env['VITE_INVESTIGATE_HATS_POSITIVE_RECS_TRIGGER_ID'],
+        ),
+        productId: Number(
+          assertNonNullable(env['VITE_INVESTIGATE_HATS_PRODUCT_ID']),
+        ),
+      },
+      hatsNegativeRecs: {
+        apiKey: assertNonNullable(env['VITE_INVESTIGATE_HATS_API_KEY']),
+        triggerId: assertNonNullable(
+          env['VITE_INVESTIGATE_HATS_NEGATIVE_RECS_TRIGGER_ID'],
+        ),
+        productId: Number(
+          assertNonNullable(env['VITE_INVESTIGATE_HATS_PRODUCT_ID']),
+        ),
+      },
+      hatsCuj: {
+        apiKey: assertNonNullable(env['VITE_INVESTIGATE_HATS_API_KEY']),
+        triggerId: assertNonNullable(
+          env['VITE_INVESTIGATE_HATS_CUJ_TRIGGER_ID'],
+        ),
+        productId: Number(
+          assertNonNullable(env['VITE_INVESTIGATE_HATS_PRODUCT_ID']),
+        ),
+      },
     },
   };
 

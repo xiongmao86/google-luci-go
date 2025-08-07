@@ -70,20 +70,9 @@ func (s *resultDBServer) BatchGetWorkUnits(ctx context.Context, in *pb.BatchGetW
 		return nil, err
 	}
 
-	// Read the work unit children.
-	childWUs, err := workunits.ReadChildrenBatch(ctx, ids)
-	if err != nil {
-		return nil, err
-	}
-
 	protos := make([]*pb.WorkUnit, len(wus))
 	for i, wu := range wus {
-		inputs := masking.WorkUnitFields{
-			Row:            wu,
-			ChildWorkUnits: childWUs[i],
-			// TODO: Included child invocations.
-		}
-		protos[i] = masking.WorkUnit(inputs, accessLevels[i], in.View)
+		protos[i] = masking.WorkUnit(wu, accessLevels[i], in.View)
 	}
 
 	return &pb.BatchGetWorkUnitsResponse{

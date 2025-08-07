@@ -401,7 +401,11 @@ const template = (ele) => html`
       ?hidden=${ele._projectId !== "chromeos-swarming" ||
       // Fleet Console uses the `dut_name` to retrieve ChromeOS device details,
       // so hide the banner if that information isn't available.
-      !ele._bot.dimensions.some((d) => d.key === "dut_name")}
+      !(
+        ele._bot &&
+        ele._bot.dimensions &&
+        ele._bot.dimensions.some((d) => d.key === "dut_name")
+      )}
     ></fleet-console-banner>
 
     <div class=top ?hidden=${!ele.loggedInAndAuthorized}>

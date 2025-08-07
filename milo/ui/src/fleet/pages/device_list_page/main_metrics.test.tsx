@@ -31,6 +31,8 @@ const MOCK_DATA: CountDevicesResponse = {
     needManualRepair: 40,
     needRepair: 40,
     repairFailed: 40,
+    needsDeploy: 0,
+    needsReplacement: 0,
   },
 };
 
@@ -71,7 +73,6 @@ describe('<MainMetrics />', () => {
         <MainMetrics
           countQuery={mockQuery(MOCK_DATA)}
           labstationsQuery={mockQuery(MOCK_DATA)}
-          needsDeployLabstationsQuery={mockQuery(MOCK_DATA)}
         />
       </FakeContextProvider>,
     );

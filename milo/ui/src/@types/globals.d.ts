@@ -84,6 +84,8 @@ declare const SETTINGS: {
   };
   readonly milo: {
     readonly host: string;
+    readonly project: string;
+    readonly errorReportingApiKey: string;
   };
   readonly luciSourceIndex: {
     readonly host: string;
@@ -95,6 +97,12 @@ declare const SETTINGS: {
   };
   readonly ufs: {
     readonly host: string;
+  };
+  readonly testInvestigate: {
+    // To store all trigger IDs for different HaTS surveys on the test investigate page.
+    readonly hatsPositiveRecs: HaTSConfig;
+    readonly hatsNegativeRecs: HaTSConfig;
+    readonly hatsCuj: HaTSConfig;
   };
 };
 

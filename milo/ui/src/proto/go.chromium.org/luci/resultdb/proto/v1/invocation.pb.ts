@@ -8,7 +8,7 @@
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 import { Struct } from "../../../../../google/protobuf/struct.pb";
 import { Timestamp } from "../../../../../google/protobuf/timestamp.pb";
-import { CommitPosition, Sources, StringPair, Variant } from "./common.pb";
+import { CommitPosition, ModuleIdentifier, Sources, StringPair, Variant } from "./common.pb";
 import { Instructions } from "./instruction.pb";
 import { ArtifactPredicate, TestResultPredicate } from "./predicate.pb";
 
@@ -20,7 +20,7 @@ export const protobufPackage = "luci.resultdb.v1";
  * buildbucket build, CQ attempt.
  * Composable: can include other invocations, see inclusion.proto.
  *
- * Next id: 25.
+ * Next id: 26.
  */
 export interface Invocation {
   /**
@@ -129,6 +129,18 @@ export interface Invocation {
    * BigQueryExports field.
    */
   readonly isExportRoot: boolean;
+  /**
+   * The module this invocation is reporting results for.
+   *
+   * If set, test results and artifacts uploaded to this invocation will need to
+   * match this module.
+   *
+   * Once this field is set to a non-empty value, it becomes invariant and may
+   * not be changed.
+   */
+  readonly moduleId:
+    | ModuleIdentifier
+    | undefined;
   /**
    * bigquery_exports indicates what BigQuery table(s) that results in this
    * invocation should export to.
@@ -458,6 +470,7 @@ function createBaseInvocation(): Invocation {
     deadline: undefined,
     includedInvocations: [],
     isExportRoot: false,
+    moduleId: undefined,
     bigqueryExports: [],
     createdBy: "",
     producerResource: "",
@@ -501,6 +514,9 @@ export const Invocation: MessageFns<Invocation> = {
     }
     if (message.isExportRoot !== false) {
       writer.uint32(168).bool(message.isExportRoot);
+    }
+    if (message.moduleId !== undefined) {
+      ModuleIdentifier.encode(message.moduleId, writer.uint32(202).fork()).join();
     }
     for (const v of message.bigqueryExports) {
       BigQueryExport.encode(v!, writer.uint32(74).fork()).join();
@@ -620,6 +636,14 @@ export const Invocation: MessageFns<Invocation> = {
           }
 
           message.isExportRoot = reader.bool();
+          continue;
+        }
+        case 25: {
+          if (tag !== 202) {
+            break;
+          }
+
+          message.moduleId = ModuleIdentifier.decode(reader, reader.uint32());
           continue;
         }
         case 9: {
@@ -743,6 +767,7 @@ export const Invocation: MessageFns<Invocation> = {
         ? object.includedInvocations.map((e: any) => globalThis.String(e))
         : [],
       isExportRoot: isSet(object.isExportRoot) ? globalThis.Boolean(object.isExportRoot) : false,
+      moduleId: isSet(object.moduleId) ? ModuleIdentifier.fromJSON(object.moduleId) : undefined,
       bigqueryExports: globalThis.Array.isArray(object?.bigqueryExports)
         ? object.bigqueryExports.map((e: any) => BigQueryExport.fromJSON(e))
         : [],
@@ -797,6 +822,9 @@ export const Invocation: MessageFns<Invocation> = {
     }
     if (message.isExportRoot !== false) {
       obj.isExportRoot = message.isExportRoot;
+    }
+    if (message.moduleId !== undefined) {
+      obj.moduleId = ModuleIdentifier.toJSON(message.moduleId);
     }
     if (message.bigqueryExports?.length) {
       obj.bigqueryExports = message.bigqueryExports.map((e) => BigQueryExport.toJSON(e));
@@ -857,6 +885,9 @@ export const Invocation: MessageFns<Invocation> = {
     message.deadline = object.deadline ?? undefined;
     message.includedInvocations = object.includedInvocations?.map((e) => e) || [];
     message.isExportRoot = object.isExportRoot ?? false;
+    message.moduleId = (object.moduleId !== undefined && object.moduleId !== null)
+      ? ModuleIdentifier.fromPartial(object.moduleId)
+      : undefined;
     message.bigqueryExports = object.bigqueryExports?.map((e) => BigQueryExport.fromPartial(e)) || [];
     message.createdBy = object.createdBy ?? "";
     message.producerResource = object.producerResource ?? "";

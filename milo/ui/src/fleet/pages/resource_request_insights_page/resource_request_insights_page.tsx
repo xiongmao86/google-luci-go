@@ -15,7 +15,7 @@
 import styled from '@emotion/styled';
 import { useCallback, useEffect, useState } from 'react';
 
-import { RecoverableLoggerErrorBoundary } from '@/fleet/components/error_handling';
+import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { FilterButton } from '@/fleet/components/filter_dropdown/filter_button';
 import { FilterCategoryData } from '@/fleet/components/filter_dropdown/filter_dropdown';
 import { SelectedChip } from '@/fleet/components/filter_dropdown/selected_chip';
@@ -85,7 +85,10 @@ export const ResourceRequestListPage = () => {
       } satisfies FilterCategoryData<ResourceRequestInsightsOptionComponentProps>;
     });
 
-  const getSelectedChipDropdownContent = (filterKey: RriFilterKey) => {
+  const getSelectedChipDropdownContent = (
+    filterKey: RriFilterKey,
+    searchQuery: string,
+  ) => {
     const filterOption = filterComponents.find(
       (opt) => opt.value === filterKey,
     );
@@ -97,7 +100,7 @@ export const ResourceRequestListPage = () => {
 
     return (
       <OptionComponent
-        searchQuery={''}
+        searchQuery={searchQuery}
         optionComponentProps={{
           filters: currentFilters,
           onClose: clearSelections,
@@ -137,7 +140,9 @@ export const ResourceRequestListPage = () => {
             filterValue && (
               <SelectedChip
                 key={filterKey}
-                dropdownContent={getSelectedChipDropdownContent(filterKey)}
+                dropdownContent={(searchQuery) =>
+                  getSelectedChipDropdownContent(filterKey, searchQuery)
+                }
                 label={getSelectedFilterLabel(filterKey, filterValue)}
                 onApply={() => {
                   onApplyFilters();
@@ -168,7 +173,7 @@ export function Component() {
   return (
     <TrackLeafRoutePageView contentGroup="fleet-console-resource-request-list">
       <FleetHelmet pageTitle="Resource Requests" />
-      <RecoverableLoggerErrorBoundary
+      <RecoverableErrorBoundary
         // See the documentation for `<LoginPage />` for why we handle error
         // this way.
         key="fleet-resource-request-list-page"
@@ -176,7 +181,7 @@ export function Component() {
         <LoggedInBoundary>
           <ResourceRequestListPage />
         </LoggedInBoundary>
-      </RecoverableLoggerErrorBoundary>
+      </RecoverableErrorBoundary>
     </TrackLeafRoutePageView>
   );
 }

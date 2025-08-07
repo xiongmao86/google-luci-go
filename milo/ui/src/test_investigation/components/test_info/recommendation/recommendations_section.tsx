@@ -14,15 +14,20 @@
 
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
 import CallReceivedIcon from '@mui/icons-material/CallReceived';
-import { Box, Button, Card, Typography } from '@mui/material';
+import ThumbDownOutlinedIcon from '@mui/icons-material/ThumbDownOutlined';
+import ThumbUpOutlinedIcon from '@mui/icons-material/ThumbUpOutlined';
+import { Box, Button, Card, IconButton, Typography } from '@mui/material';
 import { DateTime } from 'luxon';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
-import { useInvocation } from '@/test_investigation/context';
+import { useAuthState } from '@/common/components/auth_state_provider';
+import { requestSurvey } from '@/fleet/utils/survey';
+import { useGoogleAnalytics } from '@/generic_libs/components/google_analytics';
+import { useInvocation, useProject } from '@/test_investigation/context';
+import { isPresubmitRun } from '@/test_investigation/utils/test_info_utils';
 
 import { AnalysisSubsection } from './analysis_subsection';
 import { NextStepsSubsection } from './next_steps_subsection';
-
 // Helper to convert ISO string to Luxon DateTime (can be shared or local)
 // Assuming proto timestamps are ISO strings here.
 function isoStringToLuxonDateTime(isoString?: string): DateTime | undefined {
@@ -41,6 +46,20 @@ export function RecommendationsSection({
   setExpanded,
 }: RecommendationsSectionProps) {
   const invocation = useInvocation();
+  const authState = useAuthState();
+  const { trackEvent } = useGoogleAnalytics();
+  const project = useProject();
+
+  const track = useCallback(
+    (componentName: string) => {
+      trackEvent('user_action', {
+        componentName,
+        project,
+        invocationType: isPresubmitRun(invocation) ? 'presubmit' : 'postsubmit',
+      });
+    },
+    [invocation, project, trackEvent],
+  );
 
   const now = useMemo(() => DateTime.now(), []);
   const lastUpdateTime = useMemo(() => {
@@ -72,17 +91,53 @@ export function RecommendationsSection({
         <Box
           sx={{
             display: 'flex',
-            flexDirection: 'column',
+            flexDirection: 'row',
             justifyContent: 'space-between',
-            gap: 0.5,
           }}
         >
-          <Typography variant="h6" component="div" sx={{ lineHeight: '24px' }}>
-            Suggested next steps
-          </Typography>
-          <Typography variant="body1" color="text.secondary">
-            Last update: {lastUpdateTime}
-          </Typography>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              gap: 0.5,
+            }}
+          >
+            <Typography
+              variant="h6"
+              component="div"
+              sx={{ lineHeight: '24px' }}
+            >
+              Suggested next steps
+            </Typography>
+            <Typography variant="body1" color="text.secondary">
+              Last update: {lastUpdateTime}
+            </Typography>
+          </Box>
+          {expanded && (
+            <Box sx={{ display: 'flex', flexDirection: 'row' }}>
+              <IconButton
+                onClick={() =>
+                  requestSurvey(
+                    SETTINGS.testInvestigate.hatsPositiveRecs,
+                    authState,
+                  )
+                }
+              >
+                <ThumbUpOutlinedIcon />
+              </IconButton>
+              <IconButton
+                onClick={() =>
+                  requestSurvey(
+                    SETTINGS.testInvestigate.hatsNegativeRecs,
+                    authState,
+                  )
+                }
+              >
+                <ThumbDownOutlinedIcon />
+              </IconButton>
+            </Box>
+          )}
         </Box>
         <Box
           sx={{
@@ -104,6 +159,7 @@ export function RecommendationsSection({
               startIcon={<ArrowOutwardIcon />}
               onClick={() => {
                 setExpanded(false);
+                track('hide_recommendation_details');
               }}
             >
               Hide details
@@ -116,6 +172,7 @@ export function RecommendationsSection({
             startIcon={<CallReceivedIcon />}
             onClick={() => {
               setExpanded(true);
+              track('view_recommendation_details');
             }}
           >
             View details

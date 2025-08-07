@@ -99,7 +99,7 @@ export function servoFwChannelToJSON(object: ServoFwChannel): string {
   }
 }
 
-/** NEXT TAG: 13 */
+/** NEXT TAG: 14 */
 export interface Servo {
   /** Servo-specific configs */
   readonly servoHostname: string;
@@ -118,7 +118,11 @@ export interface Servo {
   /** b/190538710 optional docker container name if servod is running in docker */
   readonly dockerContainerName: string;
   /** UsbDrive contains details of the servo's plugged USB drive. */
-  readonly usbDrive: UsbDrive | undefined;
+  readonly usbDrive:
+    | UsbDrive
+    | undefined;
+  /** Indicates the connected port label */
+  readonly connectedPort: readonly string[];
 }
 
 /**
@@ -132,7 +136,7 @@ export interface ServoTopology {
 
 /**
  * Servo Topology Item describe details of one servo device on DUT set-up.
- * Next Tag : 6
+ * Next Tag : 8
  */
 export interface ServoTopologyItem {
   /** type provides the type of servo device. Keeping as String to avoid issue with introduce new type. */
@@ -152,6 +156,13 @@ export interface ServoTopologyItem {
   readonly usbHubPort: string;
   /** This is the firmware version of servo device. */
   readonly fwVersion: string;
+  /** This is the complete path on the file system for the servo device. */
+  readonly sysfsPath: string;
+  /**
+   * This is vendor and product ids of the servo device.
+   * e.g. `18d1:5014`
+   */
+  readonly vidPid: string;
 }
 
 function createBaseServo(): Servo {
@@ -166,6 +177,7 @@ function createBaseServo(): Servo {
     servoComponent: [],
     dockerContainerName: "",
     usbDrive: undefined,
+    connectedPort: [],
   };
 }
 
@@ -200,6 +212,9 @@ export const Servo: MessageFns<Servo> = {
     }
     if (message.usbDrive !== undefined) {
       UsbDrive.encode(message.usbDrive, writer.uint32(98).fork()).join();
+    }
+    for (const v of message.connectedPort) {
+      writer.uint32(106).string(v!);
     }
     return writer;
   },
@@ -291,6 +306,14 @@ export const Servo: MessageFns<Servo> = {
           message.usbDrive = UsbDrive.decode(reader, reader.uint32());
           continue;
         }
+        case 13: {
+          if (tag !== 106) {
+            break;
+          }
+
+          message.connectedPort.push(reader.string());
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -314,6 +337,9 @@ export const Servo: MessageFns<Servo> = {
         : [],
       dockerContainerName: isSet(object.dockerContainerName) ? globalThis.String(object.dockerContainerName) : "",
       usbDrive: isSet(object.usbDrive) ? UsbDrive.fromJSON(object.usbDrive) : undefined,
+      connectedPort: globalThis.Array.isArray(object?.connectedPort)
+        ? object.connectedPort.map((e: any) => globalThis.String(e))
+        : [],
     };
   },
 
@@ -349,6 +375,9 @@ export const Servo: MessageFns<Servo> = {
     if (message.usbDrive !== undefined) {
       obj.usbDrive = UsbDrive.toJSON(message.usbDrive);
     }
+    if (message.connectedPort?.length) {
+      obj.connectedPort = message.connectedPort;
+    }
     return obj;
   },
 
@@ -371,6 +400,7 @@ export const Servo: MessageFns<Servo> = {
     message.usbDrive = (object.usbDrive !== undefined && object.usbDrive !== null)
       ? UsbDrive.fromPartial(object.usbDrive)
       : undefined;
+    message.connectedPort = object.connectedPort?.map((e) => e) || [];
     return message;
   },
 };
@@ -456,7 +486,7 @@ export const ServoTopology: MessageFns<ServoTopology> = {
 };
 
 function createBaseServoTopologyItem(): ServoTopologyItem {
-  return { type: "", sysfsProduct: "", serial: "", usbHubPort: "", fwVersion: "" };
+  return { type: "", sysfsProduct: "", serial: "", usbHubPort: "", fwVersion: "", sysfsPath: "", vidPid: "" };
 }
 
 export const ServoTopologyItem: MessageFns<ServoTopologyItem> = {
@@ -475,6 +505,12 @@ export const ServoTopologyItem: MessageFns<ServoTopologyItem> = {
     }
     if (message.fwVersion !== "") {
       writer.uint32(42).string(message.fwVersion);
+    }
+    if (message.sysfsPath !== "") {
+      writer.uint32(50).string(message.sysfsPath);
+    }
+    if (message.vidPid !== "") {
+      writer.uint32(58).string(message.vidPid);
     }
     return writer;
   },
@@ -526,6 +562,22 @@ export const ServoTopologyItem: MessageFns<ServoTopologyItem> = {
           message.fwVersion = reader.string();
           continue;
         }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.sysfsPath = reader.string();
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.vidPid = reader.string();
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -542,6 +594,8 @@ export const ServoTopologyItem: MessageFns<ServoTopologyItem> = {
       serial: isSet(object.serial) ? globalThis.String(object.serial) : "",
       usbHubPort: isSet(object.usbHubPort) ? globalThis.String(object.usbHubPort) : "",
       fwVersion: isSet(object.fwVersion) ? globalThis.String(object.fwVersion) : "",
+      sysfsPath: isSet(object.sysfsPath) ? globalThis.String(object.sysfsPath) : "",
+      vidPid: isSet(object.vidPid) ? globalThis.String(object.vidPid) : "",
     };
   },
 
@@ -562,6 +616,12 @@ export const ServoTopologyItem: MessageFns<ServoTopologyItem> = {
     if (message.fwVersion !== "") {
       obj.fwVersion = message.fwVersion;
     }
+    if (message.sysfsPath !== "") {
+      obj.sysfsPath = message.sysfsPath;
+    }
+    if (message.vidPid !== "") {
+      obj.vidPid = message.vidPid;
+    }
     return obj;
   },
 
@@ -575,6 +635,8 @@ export const ServoTopologyItem: MessageFns<ServoTopologyItem> = {
     message.serial = object.serial ?? "";
     message.usbHubPort = object.usbHubPort ?? "";
     message.fwVersion = object.fwVersion ?? "";
+    message.sysfsPath = object.sysfsPath ?? "";
+    message.vidPid = object.vidPid ?? "";
     return message;
   },
 };

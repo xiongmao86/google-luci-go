@@ -33,6 +33,7 @@ import (
 	"go.chromium.org/luci/server/span"
 	"go.chromium.org/luci/server/tokens"
 
+	"go.chromium.org/luci/resultdb/internal/config"
 	"go.chromium.org/luci/resultdb/internal/masking"
 	"go.chromium.org/luci/resultdb/internal/permissions"
 	"go.chromium.org/luci/resultdb/internal/workunits"
@@ -45,7 +46,11 @@ func (s *recorderServer) CreateWorkUnit(ctx context.Context, in *pb.CreateWorkUn
 	if err := verifyCreateWorkUnitPermissions(ctx, in); err != nil {
 		return nil, err
 	}
-	if err := validateCreateWorkUnitRequest(in, true); err != nil {
+	cfg, err := config.Service(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if err := validateCreateWorkUnitRequest(in, cfg, true); err != nil {
 		return nil, appstatus.BadRequest(err)
 	}
 
@@ -66,18 +71,14 @@ func (s *recorderServer) CreateWorkUnit(ctx context.Context, in *pb.CreateWorkUn
 	if err != nil {
 		return nil, err
 	}
-	token, err := generateWorkUnitToken(ctx, wuID)
+	token, err := generateWorkUnitUpdateToken(ctx, wuID)
 	if err != nil {
 		return nil, err
 	}
 	md := metadata.MD{}
 	md.Set(pb.UpdateTokenMetadataKey, token)
 	prpc.SetHeader(ctx, md)
-	inputs := masking.WorkUnitFields{
-		Row: workUnitRow,
-		// No child should be created at this point.
-	}
-	return masking.WorkUnit(inputs, permissions.FullAccess, pb.WorkUnitView_WORK_UNIT_VIEW_FULL), nil
+	return masking.WorkUnit(workUnitRow, permissions.FullAccess, pb.WorkUnitView_WORK_UNIT_VIEW_FULL), nil
 }
 
 func createIdempotentWorkUnit(
@@ -120,6 +121,7 @@ func createIdempotentWorkUnit(
 			CreatedBy:          createdBy,
 			Deadline:           deadline,
 			CreateRequestID:    in.RequestId,
+			ModuleID:           wu.ModuleId,
 			ProducerResource:   wu.ProducerResource,
 			Tags:               wu.Tags,
 			Properties:         wu.Properties,
@@ -129,7 +131,6 @@ func createIdempotentWorkUnit(
 		legacyCreateOpts := workunits.LegacyCreateOptions{
 			ExpectedTestResultsExpirationTime: now.Add(uninterestingTestVerdictsExpirationTime),
 		}
-		// TODO: add the child-parent relationship to IncludedInvocations table.
 		span.BufferWrite(ctx, workunits.Create(wuRow, legacyCreateOpts)...)
 		return nil
 	})
@@ -160,43 +161,53 @@ func deduplicateCreateWorkUnit(ctx context.Context, id workunits.ID, requestID, 
 	return true, nil
 }
 
-// workUnitTokenKind generates and validates tokens issued to authorize
+// workUnitUpdateTokenKind generates and validates tokens issued to authorize
 // updating a given work unit or root invocation.
-var workUnitTokenKind = tokens.TokenKind{
-	Algo:      tokens.TokenAlgoHmacSHA256,
-	SecretKey: "work_unit_tokens_secret",
+var workUnitUpdateTokenKind = tokens.TokenKind{
+	Algo: tokens.TokenAlgoHmacSHA256,
+	// The actual secret is derived by mixing the root secret with this key.
+	SecretKey: "work_unit_update_token_secret",
 	Version:   1,
 }
 
-// generateWorkUnitToken generates an update token for a given work unit or root invocation.
-func generateWorkUnitToken(ctx context.Context, id workunits.ID) (string, error) {
-	// The token should last as long as a build is allowed to run.
-	// Buildbucket has a max of 2 days, so one week should be enough even
-	// for other use cases.
-	return workUnitTokenKind.Generate(ctx, []byte(workUnitTokenState(id)), nil, 7*day) // One week.
+// generateWorkUnitUpdateToken generates an update token for a given work unit or root invocation.
+func generateWorkUnitUpdateToken(ctx context.Context, id workunits.ID) (string, error) {
+	// The token should last at least as long as a work unit is allowed to remain active.
+	// Add one day to give some margin, so that "invocation is not active" errors
+	// will occur for a while before invalid token errors.
+	return workUnitUpdateTokenKind.Generate(ctx, []byte(workUnitUpdateTokenState(id)), nil, maxDeadlineDuration+day)
 }
 
-// validateWorkUnitToken validates an update token for a work unit or root invocation.
+// validateWorkUnitUpdateToken validates an update token for a work unit or root invocation.
 //
 // For a root invocation, use the ID of its corresponding root work unit
 // (WorkUnitID: "root"), as they share the same update token.
 // Returns an error if the token is invalid, nil otherwise.
-func validateWorkUnitToken(ctx context.Context, token string, id workunits.ID) error {
-	_, err := workUnitTokenKind.Validate(ctx, token, []byte(workUnitTokenState(id)))
+func validateWorkUnitUpdateToken(ctx context.Context, token string, id workunits.ID) error {
+	_, err := workUnitUpdateTokenKind.Validate(ctx, token, []byte(workUnitUpdateTokenState(id)))
 	return err
 }
 
-func workUnitTokenState(id workunits.ID) string {
+// validateWorkUnitUpdateTokenForState validates an update token for a work unit or set of work units.
+//
+// State is the the state returned by workUnitUpdateTokenState.
+// Returns an error if the token is invalid, nil otherwise.
+func validateWorkUnitUpdateTokenForState(ctx context.Context, token string, state string) error {
+	_, err := workUnitUpdateTokenKind.Validate(ctx, token, []byte(state))
+	return err
+}
+
+func workUnitUpdateTokenState(id workunits.ID) string {
 	// A work unit can share an update token with an ancestor by using a prefixed ID
 	// format: "ancestorID:suffix". For example, a work unit with ID "wu0:s1" is
 	// should have the same update token as the work unit "wu0".
 	prefix, ok := workUnitIDPrefix(id.WorkUnitID)
 	if ok {
 		// Use %q instead of %s which convert string to escaped Go string literal.
-		// If we ever let these invocation IDs use colons, this make sure the input is unique.
-		return fmt.Sprintf("%q:%q", id.RootInvocationID, prefix)
+		// If we ever let these IDs use semicolons, this makes sure the input is unique.
+		return fmt.Sprintf("%q;%q", id.RootInvocationID, prefix)
 	} else {
-		return fmt.Sprintf("%q:%q", id.RootInvocationID, id.WorkUnitID)
+		return fmt.Sprintf("%q;%q", id.RootInvocationID, id.WorkUnitID)
 	}
 }
 
@@ -224,7 +235,7 @@ func mutateWorkUnit(ctx context.Context, id workunits.ID, f func(context.Context
 	if err != nil {
 		return time.Time{}, err
 	}
-	if err := validateWorkUnitToken(ctx, token, id); err != nil {
+	if err := validateWorkUnitUpdateToken(ctx, token, id); err != nil {
 		return time.Time{}, appstatus.Errorf(codes.PermissionDenied, "invalid update token")
 	}
 	commitTimestamp, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
@@ -309,7 +320,7 @@ func verifyCreateWorkUnitPermissions(ctx context.Context, req *pb.CreateWorkUnit
 // requireRequestID should be set to true for all single work unit creation requests.
 // It should only be false for batch work unit creations where the request ID is set
 // on the parent.
-func validateCreateWorkUnitRequest(req *pb.CreateWorkUnitRequest, requireRequestID bool) error {
+func validateCreateWorkUnitRequest(req *pb.CreateWorkUnitRequest, cfg *config.CompiledServiceConfig, requireRequestID bool) error {
 	if err := pbutil.ValidateWorkUnitName(req.Parent); err != nil {
 		return errors.Fmt("parent: %w", err)
 	}
@@ -321,7 +332,7 @@ func validateCreateWorkUnitRequest(req *pb.CreateWorkUnitRequest, requireRequest
 	if err := validateWorkUnitIDPrefix(parentID.WorkUnitID, req.WorkUnitId); err != nil {
 		return errors.Fmt("work_unit_id: %w", err)
 	}
-	if err := validateWorkUnitForCreate(req.WorkUnit); err != nil {
+	if err := validateNonRootWorkUnitForCreate(req.WorkUnit, cfg); err != nil {
 		return errors.Fmt("work_unit: %w", err)
 	}
 	if requireRequestID && req.RequestId == "" {
@@ -335,9 +346,9 @@ func validateCreateWorkUnitRequest(req *pb.CreateWorkUnitRequest, requireRequest
 	return nil
 }
 
-// validateWorkUnitForCreate validates the fields of a pb.WorkUnit message
-// for a creation request within a root invocation.
-func validateWorkUnitForCreate(wu *pb.WorkUnit) error {
+// validateNonRootWorkUnitForCreate validates the fields of a pb.WorkUnit message
+// for creation (outside of a root work unit creation).
+func validateNonRootWorkUnitForCreate(wu *pb.WorkUnit, cfg *config.CompiledServiceConfig) error {
 	if wu == nil {
 		return errors.New("unspecified")
 	}
@@ -382,6 +393,20 @@ func validateWorkUnitForCreate(wu *pb.WorkUnit) error {
 			return errors.Fmt("producer_resource: %w", err)
 		}
 	}
+	return validateWorkUnitForCreate(wu, cfg)
+}
+
+// validateWorkUnitForCreate implements common work unit validation between
+// root and non-root work unit creations.
+func validateWorkUnitForCreate(wu *pb.WorkUnit, cfg *config.CompiledServiceConfig) error {
+	if wu.ModuleId != nil {
+		if err := pbutil.ValidateModuleIdentifierForStorage(wu.ModuleId); err != nil {
+			return errors.Fmt("module_id: %w", err)
+		}
+		if err := validateModuleIdentifierAgainstConfig(wu.ModuleId, cfg); err != nil {
+			return errors.Fmt("module_id: %w", err)
+		}
+	}
 	if err := pbutil.ValidateWorkUnitTags(wu.Tags); err != nil {
 		return errors.Fmt("tags: %w", err)
 	}
@@ -399,6 +424,16 @@ func validateWorkUnitForCreate(wu *pb.WorkUnit) error {
 		if err := pbutil.ValidateInstructions(wu.Instructions); err != nil {
 			return errors.Fmt("instructions: %w", err)
 		}
+	}
+	return nil
+}
+
+// validateModuleIdentifierAgainstConfig validates the module identifier
+// against the service configuration.
+func validateModuleIdentifierAgainstConfig(moduleID *pb.ModuleIdentifier, cfg *config.CompiledServiceConfig) error {
+	_, ok := cfg.Schemes[moduleID.ModuleScheme]
+	if !ok {
+		return errors.Fmt("module_scheme: scheme %q is not a known scheme by the ResultDB deployment; see go/resultdb-schemes for instructions how to define a new scheme", moduleID.ModuleScheme)
 	}
 	return nil
 }
