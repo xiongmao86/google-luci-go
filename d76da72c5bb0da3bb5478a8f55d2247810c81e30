@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2505d5a_b91c2bce",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-07T07:26:07Z",
+      "side": 1,
+      "message": "Do you need this if check? I think only req.Invocation !\u003d \"\" is possible at this line due to the check at L89 and L84",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff2e42a_09426136",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-07T07:26:07Z",
+      "side": 1,
+      "message": "panic when parentID is not in parentInfos?",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6894a23b_003139bc",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-07T07:26:07Z",
+      "side": 1,
+      "message": "why do we allow this path? Is there any clients setting module_id after starting uploading test results?",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b2d9671_b4364b72",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-07T07:26:07Z",
+      "side": 1,
+      "message": "unmatched parent in requests?",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c75008_73efafcc",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-07T07:26:07Z",
+      "side": 1,
+      "message": "nits: also add test for cases when \n\nboth req.parent and req.Requests[0].invocation are specified, and\nboth req.invocation and req.Requests[0].parent are specified, and\nreq.invocation and req.parent are not specified but req.Requests[0].invocation is specified",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a263dc6c_a17df2c2",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-07T07:26:07Z",
+      "side": 1,
+      "message": "nits: maybe also make one test case that test the legacy invocation module_id with test id, to make sure validateTestResultAgainstWorkUnitModule is called",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a902a4_bbb76c39",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-07T07:26:07Z",
+      "side": 1,
+      "message": "nits: also a valid case when legacy test ID does not match work unit module variant.",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "372a8e4d_e0f63bef",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-07T07:26:07Z",
+      "side": 1,
+      "message": "this function not used anywhere.",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c10f08d4_804fcace",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-07T07:26:07Z",
+      "side": 1,
+      "message": "this function not used anywhere.",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df6eef91_a81aadef",
+        "filename": "resultdb/internal/testresults/test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-07T07:26:07Z",
+      "side": 1,
+      "message": "update test cases for `MustParseName`?",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
