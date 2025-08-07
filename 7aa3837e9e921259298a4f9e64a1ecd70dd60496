@@ -16,6 +16,24 @@
       "message": "might be worth expanding on what this means and an example of when you might want to do this?",
       "revId": "7aa3837e9e921259298a4f9e64a1ecd70dd60496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2abcf9a9_14fa5e99",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-07T22:58:02Z",
+      "side": 1,
+      "message": "ack, I didn\u0027t want to talk too much and invite misunderstandings/questions before we formally communicate.  Will add more docs as needed.",
+      "parentUuid": "0f32f97c_2586e81c",
+      "revId": "7aa3837e9e921259298a4f9e64a1ecd70dd60496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
