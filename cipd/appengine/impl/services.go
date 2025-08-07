@@ -36,6 +36,7 @@ import (
 	adminapi "go.chromium.org/luci/cipd/api/admin/v1"
 	cipdapi "go.chromium.org/luci/cipd/api/cipd/v1"
 	"go.chromium.org/luci/cipd/appengine/impl/admin"
+	"go.chromium.org/luci/cipd/appengine/impl/bcid"
 	"go.chromium.org/luci/cipd/appengine/impl/cas"
 	"go.chromium.org/luci/cipd/appengine/impl/model"
 	"go.chromium.org/luci/cipd/appengine/impl/repo"
@@ -80,8 +81,14 @@ func Main(extra []module.Module, cb func(srv *server.Server, svc *Services) erro
 	s := &settings.Settings{}
 	s.Register(flag.CommandLine)
 
+	b := &bcid.Client{}
+	b.Register(flag.CommandLine)
+
 	server.Main(nil, modules, func(srv *server.Server) error {
 		if err := s.Validate(); err != nil {
+			return err
+		}
+		if err := b.Init(srv.Context); err != nil {
 			return err
 		}
 
@@ -95,7 +102,7 @@ func Main(extra []module.Module, cb func(srv *server.Server, svc *Services) erro
 		return cb(srv, &Services{
 			InternalCAS: internalCAS,
 			PublicCAS:   cas.Public(internalCAS),
-			PublicRepo:  repo.Public(internalCAS, &tq.Default),
+			PublicRepo:  repo.Public(internalCAS, &tq.Default, b),
 			AdminAPI:    admin.AdminAPI(&dsmapper.Default),
 			EventLogger: ev,
 		})
