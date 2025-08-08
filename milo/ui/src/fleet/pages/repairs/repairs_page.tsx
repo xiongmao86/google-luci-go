@@ -17,10 +17,21 @@ import ErrorIcon from '@mui/icons-material/Error';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import WarningIcon from '@mui/icons-material/Warning';
 import { Alert, Chip, Typography } from '@mui/material';
-import { GridColDef } from '@mui/x-data-grid';
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import {
+  keepPreviousData,
+  useQuery,
+  type UseQueryResult,
+} from '@tanstack/react-query';
 import _ from 'lodash';
-import { useEffect, useMemo } from 'react';
+import {
+  MaterialReactTable,
+  useMaterialReactTable,
+  type MRT_ColumnDef,
+  type MRT_SortingState,
+  type MRT_Cell,
+  type MRT_Row,
+} from 'material-react-table';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
@@ -30,7 +41,6 @@ import {
   getPageToken,
   usePagerContext,
 } from '@/common/components/params_pager';
-import { Pagination } from '@/fleet/components/device_table/pagination';
 import { FilterBar } from '@/fleet/components/filter_dropdown/filter_bar';
 import {
   filtersUpdater,
@@ -39,7 +49,6 @@ import {
 } from '@/fleet/components/filter_dropdown/search_param_utils/search_param_utils';
 import { LoggedInBoundary } from '@/fleet/components/logged_in_boundary';
 import { PlatformNotAvailable } from '@/fleet/components/platform_not_available';
-import { StyledGrid } from '@/fleet/components/styled_data_grid';
 import { SingleMetric } from '@/fleet/components/summary_header/single_metric';
 import { useOrderByParam } from '@/fleet/hooks/order_by';
 import { useFleetConsoleClient } from '@/fleet/hooks/prpc_clients';
@@ -52,102 +61,15 @@ import { useWarnings, WarningNotifications } from '@/fleet/utils/use_warnings';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 import {
+  CountRepairMetricsResponse,
   Platform,
+  RepairMetric,
   RepairMetric_Priority,
   repairMetric_PriorityToJSON,
 } from '@/proto/go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/service.pb';
 
 const DEFAULT_PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 const DEFAULT_PAGE_SIZE = 100;
-
-const COLUMNS: Record<string, GridColDef> = {
-  priority: {
-    field: 'priority',
-    headerName: 'Priority',
-    flex: 1,
-    renderCell: (x) => {
-      const label = repairMetric_PriorityToJSON(x.value);
-
-      let Icon: React.ReactNode = null;
-      switch (x.value as RepairMetric_Priority) {
-        case RepairMetric_Priority.NICE:
-          Icon = <DoneIcon sx={{ color: colors.green[400] }} />;
-          break;
-        case RepairMetric_Priority.MISSING_DATA:
-        case RepairMetric_Priority.DEVICES_REMOVED:
-        case RepairMetric_Priority.WATCH:
-          Icon = <WarningIcon sx={{ color: colors.yellow[900] }} />;
-          break;
-        case RepairMetric_Priority.BREACHED:
-          Icon = <ErrorIcon sx={{ color: colors.red[500] }} />;
-          break;
-      }
-
-      return (
-        <div
-          css={{
-            gap: '4px',
-            display: 'flex',
-            alignItems: 'center',
-            height: '100%',
-          }}
-        >
-          {Icon}
-          <Typography>{label}</Typography>
-        </div>
-      );
-    },
-  },
-  labName: {
-    field: 'lab_name',
-    headerName: 'Lab Name',
-    flex: 1,
-  },
-  hostGroup: {
-    field: 'host_group',
-    headerName: 'Host Group',
-    flex: 1,
-  },
-  runTarget: {
-    field: 'run_target',
-    headerName: 'Run Target',
-    flex: 1,
-  },
-  minimumRepairs: {
-    field: 'minimum_repairs',
-    headerName: 'Minimum Repairs',
-    flex: 1,
-  },
-  devicesOfflineRatio: {
-    field: 'devices_offline_ratio',
-    headerName: 'Devices Offline / Total Devices',
-    flex: 2,
-  },
-  omnilab_link: {
-    field: 'omnilab_link',
-    headerName: 'Explore in arsenal',
-    flex: 1,
-    renderCell: (x) => {
-      // Double encodeURIComponent because omnilab is weird i guess
-      const to = `https://omnilab.corp.google.com/recovery?host=host_group:include:${encodeURIComponent(encodeURIComponent(x.row.host_group))}&device=Hardware:include:${encodeURIComponent(encodeURIComponent(x.row.run_target))}`;
-
-      return (
-        <Link
-          css={{
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            height: '100%',
-          }}
-          to={to}
-          target="_blank"
-        >
-          <OpenInNewIcon />
-        </Link>
-      );
-    },
-  },
-};
 
 export const RepairListPage = ({ platform }: { platform: Platform }) => {
   const [searchParams, setSearchParams] = useSyncedSearchParams();
@@ -163,12 +85,13 @@ export const RepairListPage = ({ platform }: { platform: Platform }) => {
   );
 
   const onSelectedOptionsChange = (newSelectedOptions: SelectedOptions) => {
-    setSearchParams(filtersUpdater(newSelectedOptions));
-
-    // Clear out all the page tokens when the filter changes.
-    // An AIP-158 page token is only valid for the filter
-    // option that generated it.
-    setSearchParams(emptyPageTokenUpdater(pagerCtx));
+    setSearchParams(
+      (prev) => {
+        const next = filtersUpdater(newSelectedOptions)(prev);
+        return emptyPageTokenUpdater(pagerCtx)(next);
+      },
+      { replace: true },
+    );
   };
 
   const stringifiedSelectedOptions = selectedOptions.error
@@ -176,6 +99,8 @@ export const RepairListPage = ({ platform }: { platform: Platform }) => {
     : stringifyFilters(selectedOptions.filters);
 
   const client = useFleetConsoleClient();
+
+  const [sorting, setSorting] = useState<MRT_SortingState>([]);
 
   const repairMetricsList = useQuery({
     ...client.ListRepairMetrics.query({
@@ -196,12 +121,113 @@ export const RepairListPage = ({ platform }: { platform: Platform }) => {
     enabled: platform !== undefined,
   });
 
+  const countQuery = useQuery({
+    ...client.CountRepairMetrics.query({
+      platform: platform,
+      filter: stringifiedSelectedOptions,
+    }),
+    enabled: platform !== undefined,
+  });
+
+  const columns = useMemo<MRT_ColumnDef<RepairMetric>[]>(
+    () => [
+      {
+        accessorKey: 'priority',
+        header: 'Priority',
+        Cell: ({ cell }: { cell: MRT_Cell<RepairMetric, unknown> }) => {
+          const label = repairMetric_PriorityToJSON(cell.getValue<number>());
+
+          let Icon: React.ReactNode = null;
+          switch (cell.getValue<RepairMetric_Priority>()) {
+            case RepairMetric_Priority.NICE:
+              Icon = <DoneIcon sx={{ color: colors.green[400] }} />;
+              break;
+            case RepairMetric_Priority.MISSING_DATA:
+            case RepairMetric_Priority.DEVICES_REMOVED:
+            case RepairMetric_Priority.WATCH:
+              Icon = <WarningIcon sx={{ color: colors.yellow[900] }} />;
+              break;
+            case RepairMetric_Priority.BREACHED:
+              Icon = <ErrorIcon sx={{ color: colors.red[500] }} />;
+              break;
+          }
+
+          return (
+            <div
+              css={{
+                gap: '4px',
+                display: 'flex',
+                alignItems: 'center',
+                height: '100%',
+              }}
+            >
+              {Icon}
+              <Typography>{label}</Typography>
+            </div>
+          );
+        },
+      },
+      {
+        accessorKey: 'labName',
+        sortKey: 'lab_name',
+        header: 'Lab Name',
+      },
+      {
+        accessorKey: 'hostGroup',
+        sortKey: 'host_group',
+        header: 'Host Group',
+      },
+      {
+        accessorKey: 'runTarget',
+        sortKey: 'run_target',
+        header: 'Run Target',
+      },
+      {
+        accessorKey: 'minimumRepairs',
+        sortKey: 'minimum_repairs',
+        header: 'Minimum Repairs',
+      },
+      {
+        id: 'devicesOfflineRatio',
+        header: 'Devices Offline / Total Devices',
+        accessorFn: (row: RepairMetric) =>
+          `${row.devicesOffline} / ${row.totalDevices}`,
+      },
+      {
+        id: 'omnilab_link',
+        header: 'Explore in arsenal',
+        enableSorting: false,
+        Cell: ({ row }: { row: MRT_Row<RepairMetric> }) => {
+          // Double encodeURIComponent because omnilab is weird i guess
+          const to = `https://omnilab.corp.google.com/recovery?host=host_group:include:${encodeURIComponent(encodeURIComponent(row.original.hostGroup))}&device=Hardware:include:${encodeURIComponent(encodeURIComponent(row.original.runTarget))}`;
+
+          return (
+            <Link
+              css={{
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                height: '100%',
+              }}
+              to={to}
+              target="_blank"
+            >
+              <OpenInNewIcon />
+            </Link>
+          );
+        },
+      },
+    ],
+    [],
+  );
+
   const [warnings, addWarning] = useWarnings();
   useEffect(() => {
     if (selectedOptions.error) return;
 
     const missingParamsFilters = Object.keys(selectedOptions.filters).filter(
-      (filterKey) => !COLUMNS[_.camelCase(filterKey)],
+      (filterKey) =>
+        !columns.some((c) => c.accessorKey === _.camelCase(filterKey)),
     );
     if (missingParamsFilters.length === 0) return;
     addWarning(
@@ -211,14 +237,80 @@ export const RepairListPage = ({ platform }: { platform: Platform }) => {
     for (const key of missingParamsFilters) {
       delete selectedOptions.filters[key];
     }
-    setSearchParams(filtersUpdater(selectedOptions.filters));
-  }, [addWarning, selectedOptions, setSearchParams]);
+    setSearchParams((prev) => filtersUpdater(selectedOptions.filters)(prev), {
+      replace: true,
+    });
+  }, [addWarning, selectedOptions, setSearchParams, columns]);
 
   useEffect(() => {
     if (!selectedOptions.error) return;
     addWarning('Invalid filters');
-    setSearchParams(filtersUpdater({}));
+    setSearchParams((prev) => filtersUpdater({})(prev), {
+      replace: true,
+    });
   }, [addWarning, selectedOptions.error, setSearchParams]);
+
+  const table = useMaterialReactTable({
+    columns: columns,
+    data: repairMetricsList.data?.repairMetrics ?? [],
+    getRowId: (row) => row.labName + row.hostGroup + row.runTarget,
+    manualPagination: true,
+    manualSorting: true,
+    enableColumnFilters: false,
+    enableGlobalFilter: false,
+    enableHiding: false,
+    enableColumnResizing: true,
+    layoutMode: 'grid',
+    defaultColumn: {
+      grow: true, // Tells columns to expand
+      size: 50, // Sets a smaller, reasonable starting size
+      minSize: 50, // Prevents columns from becoming too narrow
+      maxSize: 500, // Prevents columns from becoming too wide
+      // headerActionToolbars: false, // This hides the 3 dots by default
+    },
+    headerActionToolbars: false,
+    columnResizeMode: 'onChange',
+    onSortingChange: (updater) => {
+      const newSorting =
+        typeof updater === 'function' ? updater(sorting) : updater;
+      setSorting(newSorting);
+
+      if (newSorting.length !== 1) {
+        updateOrderByParam('');
+        setSearchParams((prev) => emptyPageTokenUpdater(pagerCtx)(prev), {
+          replace: true,
+        });
+        return;
+      }
+
+      const by =
+        newSorting[0].id === 'devicesOfflineRatio'
+          ? 'devices_offline'
+          : (table.getColumn(newSorting[0].id).columnDef.sortKey ??
+            newSorting[0].id);
+
+      const order = newSorting[0].desc ? 'desc' : '';
+      updateOrderByParam(`${by} ${order}`);
+      setSearchParams((prev) => emptyPageTokenUpdater(pagerCtx)(prev), {
+        replace: true,
+      });
+    },
+    state: {
+      sorting,
+      isLoading: repairMetricsList.isPending,
+      showAlertBanner: repairMetricsList.isError,
+    },
+
+    muiToolbarAlertBannerProps: repairMetricsList.isError
+      ? {
+          color: 'error',
+          children: getErrorMessage(
+            repairMetricsList.error,
+            'get repair metrics',
+          ),
+        }
+      : undefined,
+  });
 
   return (
     <div
@@ -227,7 +319,7 @@ export const RepairListPage = ({ platform }: { platform: Platform }) => {
       }}
     >
       <WarningNotifications warnings={warnings} />
-      <Metrics filters={stringifiedSelectedOptions} platform={platform} />
+      <Metrics countQuery={countQuery} />
       <div
         css={{
           marginTop: 24,
@@ -272,151 +364,17 @@ export const RepairListPage = ({ platform }: { platform: Platform }) => {
           marginTop: 24,
         }}
       >
-        {/* TODO add error message if repairMetricsList fails */}
-        <StyledGrid
-          columns={Object.values(COLUMNS)}
-          rows={repairMetricsList.data?.repairMetrics.map((rm) => ({
-            id: rm.labName + rm.hostGroup + rm.runTarget,
-            priority: rm.priority,
-            lab_name: rm.labName,
-            host_group: rm.hostGroup,
-            run_target: rm.runTarget,
-            minimum_repairs: rm.minimumRepairs,
-            devices_offline_ratio: `${rm.devicesOffline} / ${rm.totalDevices}`,
-          }))}
-          slots={{
-            pagination: Pagination,
-          }}
-          slotProps={{
-            pagination: {
-              pagerCtx: pagerCtx,
-              nextPageToken: repairMetricsList.data?.nextPageToken,
-            },
-          }}
-          rowSelection={false}
-          sortingMode="server"
-          onSortModelChange={(newModel) => {
-            if (newModel.length !== 1) {
-              updateOrderByParam('');
-              setSearchParams(emptyPageTokenUpdater(pagerCtx));
-              return;
-            }
-
-            const by =
-              newModel[0].field === 'devices_offline_ratio'
-                ? 'devices_offline'
-                : newModel[0].field;
-
-            const order = newModel[0].sort === 'asc' ? '' : 'desc';
-            updateOrderByParam(`${by} ${order}`);
-            setSearchParams(emptyPageTokenUpdater(pagerCtx));
-          }}
-          loading={repairMetricsList.isPending}
-        />
+        <MaterialReactTable table={table} />
       </div>
     </div>
   );
 };
 
 function Metrics({
-  filters,
-  platform,
+  countQuery,
 }: {
-  filters: string;
-  platform: Platform;
+  countQuery: UseQueryResult<CountRepairMetricsResponse, Error>;
 }) {
-  const client = useFleetConsoleClient();
-  const countQuery = useQuery({
-    ...client.CountRepairMetrics.query({
-      platform: platform,
-      filter: filters,
-    }),
-    enabled: platform !== undefined,
-  });
-
-  const getContent = () => {
-    if (countQuery.isError) {
-      return (
-        <Alert severity="error">
-          {getErrorMessage(countQuery.error, 'get the main metrics')}
-        </Alert>
-      );
-    }
-
-    return (
-      <div
-        css={{
-          display: 'flex',
-          maxWidth: 800,
-        }}
-      >
-        <div
-          css={{
-            display: 'flex',
-            flexDirection: 'column',
-            flexGrow: 1,
-            borderRight: `1px solid ${colors.grey[300]}`,
-            marginRight: 15,
-            paddingRight: 15,
-          }}
-        >
-          <Typography variant="subhead1">Hosts</Typography>
-          <div
-            css={{
-              display: 'flex',
-              justifyContent: 'space-around',
-              marginTop: 5,
-              flexWrap: 'wrap',
-            }}
-          >
-            <SingleMetric
-              name="Total Hosts"
-              value={countQuery.data?.totalHosts}
-              loading={countQuery.isPending}
-            />
-            <SingleMetric
-              name="Distinct Hosts Offline"
-              value={countQuery.data?.offlineHosts}
-              total={countQuery.data?.totalHosts}
-              Icon={<ErrorIcon sx={{ color: colors.red[600] }} />}
-              loading={countQuery.isPending}
-            />
-          </div>
-        </div>
-        <div
-          css={{
-            display: 'flex',
-            flexDirection: 'column',
-            flexGrow: 1,
-          }}
-        >
-          <Typography variant="subhead1">Devices</Typography>
-          <div
-            css={{
-              display: 'flex',
-              marginTop: 5,
-              marginLeft: 8,
-              flexWrap: 'wrap',
-            }}
-          >
-            <SingleMetric
-              name="Total"
-              value={countQuery.data?.totalDevices}
-              loading={countQuery.isPending}
-            />
-            <SingleMetric
-              name="Distinct Devices Offline"
-              value={countQuery.data?.offlineDevices}
-              total={countQuery.data?.totalDevices}
-              Icon={<ErrorIcon sx={{ color: colors.red[600] }} />}
-              loading={countQuery.isPending}
-            />
-          </div>
-        </div>
-      </div>
-    );
-  };
-
   return (
     <div
       css={{
@@ -427,7 +385,84 @@ function Metrics({
       }}
     >
       <Typography variant="h4">Repair metrics</Typography>
-      <div css={{ marginTop: 24 }}>{getContent()}</div>
+      <div css={{ marginTop: 24 }}>
+        {countQuery.isError ? (
+          <Alert severity="error">
+            {getErrorMessage(countQuery.error, 'get the main metrics')}
+          </Alert>
+        ) : (
+          <div
+            css={{
+              display: 'flex',
+              maxWidth: 800,
+            }}
+          >
+            <div
+              css={{
+                display: 'flex',
+                flexDirection: 'column',
+                flexGrow: 1,
+                borderRight: `1px solid ${colors.grey[300]}`,
+                marginRight: 15,
+                paddingRight: 15,
+              }}
+            >
+              <Typography variant="subhead1">Hosts</Typography>
+              <div
+                css={{
+                  display: 'flex',
+                  justifyContent: 'space-around',
+                  marginTop: 5,
+                  flexWrap: 'wrap',
+                }}
+              >
+                <SingleMetric
+                  name="Total Hosts"
+                  value={countQuery.data?.totalHosts}
+                  loading={countQuery.isPending}
+                />
+                <SingleMetric
+                  name="Distinct Hosts Offline"
+                  value={countQuery.data?.offlineHosts}
+                  total={countQuery.data?.totalHosts}
+                  Icon={<ErrorIcon sx={{ color: colors.red[600] }} />}
+                  loading={countQuery.isPending}
+                />
+              </div>
+            </div>
+            <div
+              css={{
+                display: 'flex',
+                flexDirection: 'column',
+                flexGrow: 1,
+              }}
+            >
+              <Typography variant="subhead1">Devices</Typography>
+              <div
+                css={{
+                  display: 'flex',
+                  marginTop: 5,
+                  marginLeft: 8,
+                  flexWrap: 'wrap',
+                }}
+              >
+                <SingleMetric
+                  name="Total"
+                  value={countQuery.data?.totalDevices}
+                  loading={countQuery.isPending}
+                />
+                <SingleMetric
+                  name="Distinct Devices Offline"
+                  value={countQuery.data?.offlineDevices}
+                  total={countQuery.data?.totalDevices}
+                  Icon={<ErrorIcon sx={{ color: colors.red[600] }} />}
+                  loading={countQuery.isPending}
+                />
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
