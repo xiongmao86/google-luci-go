@@ -155,6 +155,10 @@ type Artifact struct {
 	ArtifactId string `protobuf:"bytes,2,opt,name=artifact_id,json=artifactId,proto3" json:"artifact_id,omitempty"`
 	// A signed short-lived URL to fetch the contents of the artifact.
 	// See also fetch_url_expiration.
+	//
+	// The rate of generating GCS fetch_url is limited by the underlying
+	// projects.serviceAccounts.signBlob call to 60,000 requests per minute.
+	// Callers must not exceed this rate when retrieving the fetch_url.
 	FetchUrl string `protobuf:"bytes,3,opt,name=fetch_url,json=fetchUrl,proto3" json:"fetch_url,omitempty"`
 	// When fetch_url expires. If expired, re-request this Artifact.
 	FetchUrlExpiration *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=fetch_url_expiration,json=fetchUrlExpiration,proto3" json:"fetch_url_expiration,omitempty"`
