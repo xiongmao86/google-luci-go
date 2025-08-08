@@ -147,8 +147,20 @@ export function structuredTreeLevelData(
   switch (level) {
     case StructuredTreeLevel.Module:
       return tv.testIdStructured?.moduleName;
-    case StructuredTreeLevel.Variant:
+    case StructuredTreeLevel.Variant: {
+      const variant = tv.testIdStructured?.moduleVariant;
+      if (variant) {
+        const pairs = [];
+        for (const key in variant.def) {
+          if (key in variant.def) {
+            const value = variant.def[key];
+            pairs.push(`${key}: ${value}`);
+          }
+        }
+        return pairs.join(' | ');
+      }
       return tv.testIdStructured?.moduleVariantHash;
+    }
     case StructuredTreeLevel.Coarse:
       return tv.testIdStructured?.coarseName;
     case StructuredTreeLevel.Fine:
