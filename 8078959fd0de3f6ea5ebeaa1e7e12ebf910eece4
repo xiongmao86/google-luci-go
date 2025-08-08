@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68858d71_73ad4ffd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-08T17:14:35Z",
+      "side": 1,
+      "message": "I guess if we cache checks for VSA, I don\u0027t mind keep using ListMetadataWithKeys and **not** doing CheckedVSA, i.e.:\n\n1. Fetch `\u003cinstanceID\u003e:vsa_status` from the blob cache.\n2. If present, we are done.\n3. If absent, \n  a. Call `ListMetadataWithKeys`.\n  b. If not there, submit TQ task (still using deduplication key).\n  c. Either way, write the blob cache entry.",
+      "parentUuid": "3b02f218_116f77e5",
+      "revId": "8078959fd0de3f6ea5ebeaa1e7e12ebf910eece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92ff5fa3_7f1ba7fd",
