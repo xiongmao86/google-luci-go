@@ -33,6 +33,24 @@
       "message": "nits: add a test case for a invalid/wrong inclusion token?",
       "revId": "03c85b61747081d6f4c0519e8e059f96e1fb745e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae1adbe_ea337f1f",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-08T03:24:18Z",
+      "side": 1,
+      "message": "just saw this test case down below.",
+      "parentUuid": "aaad52bf_70488f3c",
+      "revId": "03c85b61747081d6f4c0519e8e059f96e1fb745e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
