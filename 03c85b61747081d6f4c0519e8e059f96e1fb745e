@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc9314a_c4396071",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-08T03:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da0b049b_397ecc73",
+      "revId": "03c85b61747081d6f4c0519e8e059f96e1fb745e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aaad52bf_70488f3c",
