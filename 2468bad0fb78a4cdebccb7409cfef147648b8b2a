@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4926ac4_28fce2d4",
+        "filename": "milo/ui/scripts/check_tests.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-08T14:45:53Z",
+      "side": 1,
+      "message": "Good point - thank you for the feedback. I\u0027ll submit this as is for now and work on adjusting this script to use a more standard language in the future.",
+      "parentUuid": "18746cc0_07256e07",
+      "revId": "2468bad0fb78a4cdebccb7409cfef147648b8b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a18660f_bac6bde2",
@@ -65,6 +83,42 @@
       "writtenOn": "2025-08-08T03:17:29Z",
       "side": 1,
       "message": "add \"set -euo pipefail\" here",
+      "revId": "2468bad0fb78a4cdebccb7409cfef147648b8b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e23cb5e5_a87ebbee",
+        "filename": "milo/ui/scripts/check_tests.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-08T14:45:53Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "4a18660f_bac6bde2",
+      "fixSuggestions": [
+        {
+          "fixId": "fdaf5d78_3ce1e5c8",
+          "description": "GET_AI_FIX_FOR_COMMENT prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/scripts/check_tests.sh",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "set -euo pipefail\n\n"
+            }
+          ]
+        }
+      ],
       "revId": "2468bad0fb78a4cdebccb7409cfef147648b8b2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
