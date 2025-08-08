@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1fac03_66f0d042",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-08T01:48:53Z",
+      "side": 1,
+      "message": "This has been applied to production now but still waiting for approval of the go files by @beining@google.com",
+      "range": {
+        "startLine": 769,
+        "startChar": 1,
+        "endLine": 769,
+        "endChar": 35
+      },
+      "revId": "30dd19d9cd40f603cd34eb547b0cd3ce7143dd85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
