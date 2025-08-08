@@ -33,6 +33,40 @@
       "message": "Gentle ping on this review - this is a change to a bash script I had originally created that I think I\u0027m currently the only one who uses, so I don\u0027t think it needs a super thorough review.",
       "revId": "2468bad0fb78a4cdebccb7409cfef147648b8b2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18746cc0_07256e07",
+        "filename": "milo/ui/scripts/check_tests.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-08T03:17:29Z",
+      "side": 1,
+      "message": "Generally speaking, I think this is far too complex for a bash script and we should think about rewriting this in a better language (probably go or nodejs to match the codebase).  That said it seems ok, but I have low confidence in my ability to review this code.",
+      "revId": "2468bad0fb78a4cdebccb7409cfef147648b8b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a18660f_bac6bde2",
+        "filename": "milo/ui/scripts/check_tests.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-08T03:17:29Z",
+      "side": 1,
+      "message": "add \"set -euo pipefail\" here",
+      "revId": "2468bad0fb78a4cdebccb7409cfef147648b8b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
