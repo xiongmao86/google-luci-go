@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92ff5fa3_7f1ba7fd",
+        "filename": "cipd/appengine/impl/bcid/vsa.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-08T00:49:06Z",
+      "side": 1,
+      "message": "why did these fields become public? we can\u0027t see them through the interface anyway",
+      "revId": "8078959fd0de3f6ea5ebeaa1e7e12ebf910eece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2e8361_462fd8ca",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-08T00:49:06Z",
+      "side": 1,
+      "message": "don\u0027t love the extra implicit query here :/... probably can\u0027t be helped without a bunch more effort though.",
+      "revId": "8078959fd0de3f6ea5ebeaa1e7e12ebf910eece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
