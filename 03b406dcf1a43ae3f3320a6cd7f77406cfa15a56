@@ -51,6 +51,24 @@
       "parentUuid": "cb395cfd_2aa45d04",
       "revId": "03b406dcf1a43ae3f3320a6cd7f77406cfa15a56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19000c15_87403ac1",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-08T06:46:30Z",
+      "side": 1,
+      "message": "Actually, I created another CL adding the field mask, because I can\u0027t be bothered updating all the read artifact request to include the FULL_VIEW flag. \n\nI will abandon this CL then. \n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6831913",
+      "parentUuid": "68400ba9_9cfda771",
+      "revId": "03b406dcf1a43ae3f3320a6cd7f77406cfa15a56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
