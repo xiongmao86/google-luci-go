@@ -165,7 +165,9 @@ var (
 		},
 		// Criteria:
 		// - A test fails and then passes upon retry in the same invocation
-		FilterSQL: `not f.is_ingested_invocation_blocked AND f.presubmit_run_id.id is not null`,
+		FilterSQL: `not f.is_ingested_invocation_blocked
+		AND f.presubmit_run_id.id is not null
+		AND NOT EXISTS(SELECT stringPair FROM UNNEST(f.tags) WHERE stringPair.key = 'exclude_from_luci_analysis_bug_filing')`,
 		// Count distinct builds.
 		CountSQL: `f.ingested_invocation_id`,
 	}.Build()
@@ -181,7 +183,9 @@ var (
 		},
 		// Criteria:
 		// - A test run fails in a gardened builder
-		FilterSQL: `f.is_test_run_blocked AND ARRAY_LENGTH(f.build_gardener_rotations) > 0`,
+		FilterSQL: `f.is_test_run_blocked
+		AND ARRAY_LENGTH(f.build_gardener_rotations) > 0
+		AND NOT EXISTS(SELECT stringPair FROM UNNEST(f.tags) WHERE stringPair.key = 'exclude_from_luci_analysis_bug_filing')`,
 		// Count distinct builds.
 		CountSQL: `f.ingested_invocation_id`,
 	}.Build()
