@@ -16,6 +16,24 @@
       "message": "are we going to validate the module id, scheme and variant against the work unit/invocation\u0027s module_id?",
       "revId": "72dc4bce07309c32aaeeb03d85bbe13a215556fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b558e6_a29f0d9d",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-08T04:07:37Z",
+      "side": 1,
+      "message": "Yes, but in a later in CL - this is CL is only about straightening out the RPC interface.",
+      "parentUuid": "f94f9afa_af50c36a",
+      "revId": "72dc4bce07309c32aaeeb03d85bbe13a215556fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
