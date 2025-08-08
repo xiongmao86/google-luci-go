@@ -137,13 +137,11 @@ export function TestVariantsTable({
         renderCell: (data: RowData) => {
           const rowData = data as TestNavigationTreeNode;
           const isLeafWithVariant = rowData.testVariant;
-
           if (isLeafWithVariant) {
             const testVariant = rowData.testVariant!;
             const semanticStatus = semanticStatusForTestVariant(testVariant);
             const styles = getStatusStyle(semanticStatus);
             const IconComponent = styles.icon;
-
             return (
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                 {IconComponent && (
