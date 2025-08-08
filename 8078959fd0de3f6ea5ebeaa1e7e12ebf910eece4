@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b02f218_116f77e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-08T17:00:24Z",
+      "side": 1,
+      "message": "This has great potential to blow things up and generally increase latency and costs. GetInstance is pretty hot. Also popular packages are often fetched concurrently by many-many clients. When a version of such package changes, these many clients will call GetInstance ~\u003d at the same time.\n\nIf such a popular version doesn\u0027t have VSA attachment yet, these concurrent calls will happily try to attach it at the same time, causing severe contention and blow ups in AttachMetadata.\n\nA better alternative would be to move VSA attachment to be done asynchronously, by submitting a tq.Task that has DeduplicationKey set. Then all concurrently calls to GetInstance will be quickly deduplicated into a single Task Queue task.\n\nIdeally, ListMetadataWithKeys should also be replaced with a new flag in Instance entity, since we fetch it in CheckInstanceExists anyway.\n\nSo the flow would be:\n\n1. Fetch `*Instance` to verify it exists.\n2. Look at its `CheckedVSA` boolean. If true, we are done.\n3. If false, submit a TQ task with DeduplicationKey set to instance ID.\n\nIn the TQ task, get VSA, and then transactionally attach the metadata and flip `CheckedVSA` to true.\n\nThis will work, but still not ideal. While the task is in-flight, we\u0027ll be hammering `tq.AddTask(...)` with duplicates, which should be fine, but still avoidable if we cache `task was already enqueue` in a faster cache. Luckily CIPD backend is already hooked up to Redis as its backing blob cache, so we can just use https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20250808072012-1957b5322f93/server/caching#GlobalCache to get a simple interface to cache the decision.",
+      "revId": "8078959fd0de3f6ea5ebeaa1e7e12ebf910eece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92ff5fa3_7f1ba7fd",
@@ -31,6 +48,52 @@
       "writtenOn": "2025-08-08T00:49:06Z",
       "side": 1,
       "message": "don\u0027t love the extra implicit query here :/... probably can\u0027t be helped without a bunch more effort though.",
+      "revId": "8078959fd0de3f6ea5ebeaa1e7e12ebf910eece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "921ae7c2_38b5db82",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-08T17:00:24Z",
+      "side": 1,
+      "message": "Do this after CheckInstanceExists.",
+      "range": {
+        "startLine": 1369,
+        "startChar": 23,
+        "endLine": 1369,
+        "endChar": 43
+      },
+      "revId": "8078959fd0de3f6ea5ebeaa1e7e12ebf910eece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a0ef31_a4491a08",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-08T17:00:24Z",
+      "side": 1,
+      "message": "`status.Errorf(codes.Internal, \"checking VSA: %s\", err)`",
+      "range": {
+        "startLine": 1370,
+        "startChar": 14,
+        "endLine": 1370,
+        "endChar": 17
+      },
       "revId": "8078959fd0de3f6ea5ebeaa1e7e12ebf910eece4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
