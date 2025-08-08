@@ -37,6 +37,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2962042a_896cdc9e",
+        "filename": "cipd/appengine/impl/bcid/api/software_verifier_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-08T16:42:45Z",
+      "side": 1,
+      "message": "+1, need some guide to how to update it and revision this copy correspond to",
+      "parentUuid": "d719e342_f5fb8bce",
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c08e44d_d1710a70",
+        "filename": "cipd/appengine/impl/bcid/vsa.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-08T16:42:45Z",
+      "side": 1,
+      "message": "this will need to be created, it is semi-manual, see https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/cipd/appengine/push_bq_schema.sh",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 20
+      },
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d904d8d3_4cfcc7cd",
         "filename": "cipd/appengine/impl/bcid/vsa.go",
         "patchSetId": 3
@@ -140,6 +181,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b45e63d_6b72a902",
+        "filename": "cipd/appengine/impl/bcid/vsa.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-08T16:42:45Z",
+      "side": 1,
+      "message": "Is this all best-effort? Some packages will randomly have no VSA due to e.g. timeouts.",
+      "range": {
+        "startLine": 118,
+        "startChar": 67,
+        "endLine": 118,
+        "endChar": 79
+      },
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e89a9963_39b735f4",
+        "filename": "cipd/appengine/impl/bcid/vsa.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-08T16:42:45Z",
+      "side": 1,
+      "message": "inner functions and named returns make this hard to read, please refactor into multiple functions if necessary and avoid naked returns (go/go-style/decisions#named-result-parameters)\n\nI\u0027d suggest to move actual RPC call into a separate function that does just that (accepts `VerifySoftwareArtifactRequest` and returns `(*VerifySoftwareArtifactResponse, error)`), and keep BQ logging wrapped around that in a separate function.",
+      "range": {
+        "startLine": 120,
+        "startChar": 17,
+        "endLine": 120,
+        "endChar": 39
+      },
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53d030c2_b911d2a1",
         "filename": "cipd/appengine/impl/bcid/vsa.go",
         "patchSetId": 3
@@ -214,6 +301,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a3196fb_44607280",
+        "filename": "cipd/appengine/impl/bcid/vsa.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-08T16:42:45Z",
+      "side": 1,
+      "message": "Attach `ctx` to the request to inherit the timeout from it: https://pkg.go.dev/net/http#Request.WithContext",
+      "range": {
+        "startLine": 160,
+        "startChar": 12,
+        "endLine": 160,
+        "endChar": 38
+      },
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6c54b19_3f93fcba",
         "filename": "cipd/appengine/impl/bcid/vsa_test.go",
         "patchSetId": 3
@@ -259,6 +369,29 @@
       "writtenOn": "2025-08-08T00:43:50Z",
       "side": 1,
       "message": "especially since this has exactly the same content type as the metadata we are looking for during the iteration... right now this is only not an infinite loop because (I assume) r.Metadata is small enough that the append causes a reallocation.",
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d09e557_bad5ee21",
+        "filename": "cipd/common/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-08T16:42:45Z",
+      "side": 1,
+      "message": "Adding it here will make ListMetadata RPC reject these keys as well, which I think is not what we\u0027d want. I think it would be better to checks for these directly inside AttachMetadata implementation instead.",
+      "range": {
+        "startLine": 376,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 2
+      },
       "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
