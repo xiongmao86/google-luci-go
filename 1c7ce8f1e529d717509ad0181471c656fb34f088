@@ -16,6 +16,29 @@
       "message": "screenshot: https://screenshot.googleplex.com/8rG3TadSywmGesY.png\n\n55vh approx the max height to not have to scroll entire page in expanded view.",
       "revId": "1c7ce8f1e529d717509ad0181471c656fb34f088",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fb06fff_d4a6c26f",
+        "filename": "milo/ui/src/test_investigation/components/artifacts/artifact_content/artifact_content_view.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-08T04:30:12Z",
+      "side": 1,
+      "message": "This is better, but perhaps we should use a calculation?  For users with very tall screens (e.g. portait orientation) this is still going to leave a lot of space at the bottom.\n\nok to submit this, lets see if more is needed.",
+      "range": {
+        "startLine": 154,
+        "startChar": 27,
+        "endLine": 154,
+        "endChar": 33
+      },
+      "revId": "1c7ce8f1e529d717509ad0181471c656fb34f088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
