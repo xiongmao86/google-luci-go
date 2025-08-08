@@ -1,0 +1,266 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a49362f6_13d86d58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-08T00:43:50Z",
+      "side": 1,
+      "message": "+vadimsh in case he has any additional thoughts",
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d719e342_f5fb8bce",
+        "filename": "cipd/appengine/impl/bcid/api/software_verifier_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-08T00:43:50Z",
+      "side": 1,
+      "message": "is there a source URL we can reference for this?",
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d904d8d3_4cfcc7cd",
+        "filename": "cipd/appengine/impl/bcid/vsa.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-08T00:43:50Z",
+      "side": 1,
+      "message": "Regularize? Normalize? (also below)",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 12
+      },
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35ae5e28_26921224",
+        "filename": "cipd/appengine/impl/bcid/vsa.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-08T00:43:50Z",
+      "side": 1,
+      "message": "wait... if it doesn\u0027t end with \"://\" then remove the trailing slash?\n\n```\nblar:// -\u003e blar://\nblar:/ -\u003e blar:\n```\n\n??\n\nAlso, we fully control this prefix, so why do we need to modify it in this code? Can we just validate it? Or just pass it through verbatim?",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 2
+      },
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e9bafd6_095706c8",
+        "filename": "cipd/appengine/impl/bcid/vsa.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-08T00:43:50Z",
+      "side": 1,
+      "message": "inconsistent underscore usage in oauth scope smh 😞",
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b08958_3bd5a6fe",
+        "filename": "cipd/appengine/impl/bcid/vsa.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-08T00:43:50Z",
+      "side": 1,
+      "message": "document that this should be a SLSA whatever-the-format is, and any optional encoding stuff (I assume it should be JSON, not sure if there are other valid encodings)",
+      "range": {
+        "startLine": 117,
+        "startChar": 73,
+        "endLine": 117,
+        "endChar": 79
+      },
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b347e92_702bb58e",
+        "filename": "cipd/appengine/impl/bcid/vsa.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-08T00:43:50Z",
+      "side": 1,
+      "message": "this should similarly describe/link to all relevant format information",
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53d030c2_b911d2a1",
+        "filename": "cipd/appengine/impl/bcid/vsa.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-08T00:43:50Z",
+      "side": 1,
+      "message": "should this defer to adjust logEntry instead of only adjusting logEntry only if no errors are encountered? I think this could be done inline without the `func() error`",
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98c88eab_ee666709",
+        "filename": "cipd/appengine/impl/bcid/vsa.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-08T00:43:50Z",
+      "side": 1,
+      "message": "does this need to use https://pkg.go.dev/go.chromium.org/luci/common/retry?",
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47f73a47_e175df92",
+        "filename": "cipd/appengine/impl/bcid/vsa.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-08T00:43:50Z",
+      "side": 1,
+      "message": "why? do we log/display this?",
+      "range": {
+        "startLine": 155,
+        "startChar": 37,
+        "endLine": 155,
+        "endChar": 49
+      },
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b7f2dcb_d85d5e0f",
+        "filename": "cipd/appengine/impl/bcid/vsa.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-08T00:43:50Z",
+      "side": 1,
+      "message": "does this need a timeout/timeout handling?",
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c54b19_3f93fcba",
+        "filename": "cipd/appengine/impl/bcid/vsa_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-08T00:43:50Z",
+      "side": 1,
+      "message": "nit: use assert.That when the types are simple (will get the compiler to check that type(lhs) \u003d\u003d type(rhs))\n\nnit: consider check.That to allow all the assertion failures to report, rather than giving up at the first one.",
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f24f9a6_e36c1a90",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-08T00:43:50Z",
+      "side": 1,
+      "message": "while technically allowed, I would consider accumulating additional metadata in a separate slice and then doing a single append after the loop",
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5acf2efe_c22e3b99",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-08T00:43:50Z",
+      "side": 1,
+      "message": "especially since this has exactly the same content type as the metadata we are looking for during the iteration... right now this is only not an infinite loop because (I assume) r.Metadata is small enough that the append causes a reallocation.",
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
