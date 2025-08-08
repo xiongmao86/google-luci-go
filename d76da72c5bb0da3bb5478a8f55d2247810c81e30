@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a30a83e_0807ca06",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-08T00:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2505d5a_b91c2bce",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bff2e42a_09426136",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-08-07T07:26:07Z",
       "side": 1,
       "message": "panic when parentID is not in parentInfos?",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4edf5352_85ac1831",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-08T00:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bff2e42a_09426136",
       "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d147b62_4ae567cb",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-08T00:17:45Z",
+      "side": 1,
+      "message": "Folks running old version of `rdb stream` can do it. I will add a metric that tracks how often this occurs and disallow this path for uploads to work units.\n\nAs a new version of `rdb stream` will be required to migrate to work unit anyway I think we should be able to phase this path out. The metric will allow us to verify we have done so successfully.",
+      "parentUuid": "6894a23b_003139bc",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b2d9671_b4364b72",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-08-07T07:26:07Z",
       "side": 1,
       "message": "unmatched parent in requests?",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a85a53c7_10795658",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-08T00:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b2d9671_b4364b72",
       "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b272ac5_2fd75129",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-08T00:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18c75008_73efafcc",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a263dc6c_a17df2c2",
@@ -116,6 +206,24 @@
       "writtenOn": "2025-08-07T07:26:07Z",
       "side": 1,
       "message": "nits: maybe also make one test case that test the legacy invocation module_id with test id, to make sure validateTestResultAgainstWorkUnitModule is called",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2679feb2_a85955cd",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-08T00:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a263dc6c_a17df2c2",
       "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +245,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85d05df8_c2415b88",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-08T00:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50a902a4_bbb76c39",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e7e1ec_735f77a1",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-08T00:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50a902a4_bbb76c39",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "372a8e4d_e0f63bef",
@@ -150,6 +294,24 @@
       "writtenOn": "2025-08-07T07:26:07Z",
       "side": 1,
       "message": "this function not used anywhere.",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b754d226_8a04490b",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-08T00:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "372a8e4d_e0f63bef",
       "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -171,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af3fa41f_1d96c267",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-08T00:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c10f08d4_804fcace",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df6eef91_a81aadef",
@@ -184,6 +364,24 @@
       "writtenOn": "2025-08-07T07:26:07Z",
       "side": 1,
       "message": "update test cases for `MustParseName`?",
+      "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "748a9f93_09528ea9",
+        "filename": "resultdb/internal/testresults/test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-08T00:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df6eef91_a81aadef",
       "revId": "d76da72c5bb0da3bb5478a8f55d2247810c81e30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
