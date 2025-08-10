@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/bisection/compilefailureanalysis/compilelog"
+	"go.chromium.org/luci/bisection/compilefailureanalysis/genai"
 	"go.chromium.org/luci/bisection/compilefailureanalysis/heuristic"
 	"go.chromium.org/luci/bisection/compilefailureanalysis/nthsection"
 	"go.chromium.org/luci/bisection/compilefailureanalysis/statusupdater"
@@ -101,6 +102,15 @@ func AnalyzeFailure(
 		logging.Errorf(c, err.Error())
 	}
 
+	// GenAI analysis
+	genaiResult, e := runGenAIAnalysis(c, analysis, regressionRange, compileLogs)
+	if e != nil {
+		// As this is only genai analysis, we log the error and continue with heuristic analysis
+		logging.Errorf(c, "Error during GenAI analysis for build %d: %v", firstFailedBuildID, e)
+	} else if genaiResult != nil && genaiResult.Status == pb.AnalysisStatus_FOUND {
+		logging.Infof(c, "GenAI analysis completed successfully with ID %d", genaiResult.Id)
+	}
+
 	// Heuristic analysis
 	heuristicResult, e := heuristic.Analyze(c, analysis, regressionRange, compileLogs)
 	if e != nil {
@@ -144,6 +154,20 @@ func AnalyzeFailure(
 	}
 
 	return analysis, nil
+}
+
+// runGenAIAnalysis performs LLM-powered analysis to identify culprit CLs
+func runGenAIAnalysis(c context.Context, analysis *model.CompileFailureAnalysis, regressionRange *pb.RegressionRange, compileLogs *model.CompileLogs) (*model.CompileGenAIAnalysis, error) {
+	// TODO: Get cloud project from server context or configuration
+	// For now using a placeholder - this should be replaced with actual cloud project
+	cloudProject := "luci-bisection-dev" // This should come from luciserver.Options.CloudProject
+
+	client, err := genai.NewClient(c, cloudProject)
+	if err != nil {
+		return nil, errors.Fmt("failed to create GenAI client: %w", err)
+	}
+
+	return genai.Analyze(c, client, analysis, regressionRange, compileLogs)
 }
 
 // verifyHeuristicResults verifies if the suspects of heuristic analysis are the real culprit.
