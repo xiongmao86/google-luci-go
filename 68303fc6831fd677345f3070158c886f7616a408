@@ -16,6 +16,46 @@
       "message": "well this compiles, I don\u0027t think it works though, I\u0027ll need to look into the schema conversions, I guess we need some framing at this level?",
       "revId": "68303fc6831fd677345f3070158c886f7616a408",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf03c952_9960724c",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/challenge_handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-11T23:36:25Z",
+      "side": 1,
+      "message": "I think you need to `pluginEncode(d)` here",
+      "revId": "68303fc6831fd677345f3070158c886f7616a408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f85405b_55c88b48",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/challenge_handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-11T23:36:25Z",
+      "side": 1,
+      "message": "then `pluginDecode(out)` here",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 4
+      },
+      "revId": "68303fc6831fd677345f3070158c886f7616a408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
