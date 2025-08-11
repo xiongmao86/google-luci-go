@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa92ca6f_c79a532e",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-11T03:03:18Z",
+      "side": 1,
+      "message": "This is probably too much information.  Something simpler is appropriate here, like:\n\nWhile the fetch_url will be returned by default, in some cases it may introduce significantly higher latency and potentially trigger errors if quota limits are exceeded.  Thus please mask fetch_url unless you are actually going to use it.",
+      "revId": "67ddb097a91eba340c1ff641624c8780d5a13952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "572a1f58_4432a2ce",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-11T03:03:18Z",
+      "side": 1,
+      "message": "Add:\nIn particular, the fetch_url field can slow down the request or in some cases introduce quota errors, so it is encouraged to not read the fetch_url field unless necessary.",
+      "revId": "67ddb097a91eba340c1ff641624c8780d5a13952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
