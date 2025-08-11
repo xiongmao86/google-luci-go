@@ -17,10 +17,13 @@ import { Chip, colors } from '@mui/material';
 import { useState } from 'react';
 
 import {
-  FilterDropdown,
+  FilterDropdownOld,
   FilterCategoryData as FilterCategoryData,
-} from './filter_dropdown';
+} from './filter_dropdown_old';
 
+/**
+ * @deprecated This component will be removed when all pages are migrated to go/fleet-console-unified-filter-bar
+ */
 export function FilterButton<T>({
   filterOptions,
   isLoading,
@@ -42,7 +45,7 @@ export function FilterButton<T>({
         variant="outlined"
         icon={<AddIcon sx={{ color: colors.blue[600], width: 18 }} />}
       ></Chip>
-      <FilterDropdown
+      <FilterDropdownOld
         filterOptions={filterOptions}
         anchorEl={anchorEl}
         setAnchorEL={setAnchorEL}

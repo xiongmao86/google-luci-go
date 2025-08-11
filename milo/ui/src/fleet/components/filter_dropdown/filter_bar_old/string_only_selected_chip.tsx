@@ -20,6 +20,9 @@ import { SelectedChip } from '@/fleet/components/filter_dropdown/selected_chip';
 import { OptionCategory, SelectedOptions } from '@/fleet/types/option';
 import { fuzzySort } from '@/fleet/utils/fuzzy_sort';
 
+/**
+ * @deprecated This component will be removed when all pages are migrated to go/fleet-console-unified-filter-bar
+ */
 export const StringOnlySelectedChip = ({
   filterOptions,
   selectedOptions,

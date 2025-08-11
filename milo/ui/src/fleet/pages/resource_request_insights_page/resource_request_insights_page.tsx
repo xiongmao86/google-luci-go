@@ -17,7 +17,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { FilterButton } from '@/fleet/components/filter_dropdown/filter_button';
-import { FilterCategoryData } from '@/fleet/components/filter_dropdown/filter_dropdown';
+import { FilterCategoryData } from '@/fleet/components/filter_dropdown/filter_dropdown_old';
 import { SelectedChip } from '@/fleet/components/filter_dropdown/selected_chip';
 import { LoggedInBoundary } from '@/fleet/components/logged_in_boundary';
 import { FleetHelmet } from '@/fleet/layouts/fleet_helmet';
