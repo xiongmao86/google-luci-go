@@ -15,32 +15,56 @@
 package main
 
 import (
-	"encoding/json"
+	"bytes"
+	"context"
 	"fmt"
+	"os"
+	"os/exec"
 
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/ssh"
-	"go.chromium.org/luci/common/webauthn"
 )
 
-func forwardedChallengeHandler(payload []byte) ssh.AgentMessage {
-	// TODO(b/415121564): Implement this and send payload to a local security
-	// key handler.
+// A forwardingHandler forwards challenges to a subprocess handler.
+type forwardingHandler struct {
+}
 
-	resp, err := json.Marshal(
-		webauthn.GetAssertionResponse{
-			Type:  "getResponse",
-			Error: "not implemented",
-		})
+func (forwardingHandler) pluginCmd() string {
+	return os.Getenv("GOOGLE_AUTH_WEBAUTHN_PLUGIN")
+}
 
+func (h forwardingHandler) available() bool {
+	return h.pluginCmd() != ""
+}
+
+func (h forwardingHandler) handle(payload []byte) ssh.AgentMessage {
+	output, err := h.send(context.TODO(), payload)
 	if err != nil {
 		return ssh.AgentMessage{
 			Code:    ssh.AgentExtensionFailure,
 			Payload: fmt.Appendf(nil, "agent handler failure: %v", err),
 		}
 	}
-
 	return ssh.AgentMessage{
 		Code:    ssh.AgentSuccess,
-		Payload: resp,
+		Payload: output,
 	}
+}
+
+// send sends bytes to the plugin command and returns the output.
+func (h forwardingHandler) send(ctx context.Context, d []byte) ([]byte, error) {
+	cmd := exec.CommandContext(ctx, h.pluginCmd())
+	cmd.Stdin = bytes.NewReader(d)
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
+	out, err := cmd.Output()
+	logging.Debugf(ctx, "forwarded challenge handler stderr: %q", cmd.Stderr)
+	if err != nil {
+		var exitErr *exec.ExitError
+		if errors.As(err, &exitErr) {
+			logging.Debugf(ctx, "forwarded challenge handler exit code: %v", exitErr.ExitCode())
+		}
+	}
+	return out, err
 }
