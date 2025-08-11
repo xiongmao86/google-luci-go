@@ -88,6 +88,24 @@
       "parentUuid": "2a0aeb17_863af2b2",
       "revId": "d3a937a6c73846b678fa5316b8674f70059b71d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef78b297_635b339a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-08-11T20:35:20Z",
+      "side": 1,
+      "message": "Thanks for linking that and throwing in idea! I tried it, and I believe it gave me the same spacing as center - https://screenshot.googleplex.com/5SwaR3ujdJjNtAj . I have narrowed it down to the mui button padding at the top. I also asked Gemini, and it gave me this\n\nWhile `align-content: baseline` is useful for aligning baselines of text, for the specific case of an `Alert` component in MUI where you have an icon, text, and a button, **`align-items: center`** is the more standard and effective approach for vertical centering.\n\nThe `Alert` component\u0027s `action` prop is already set up to be a flex container. The default behavior is to stretch items vertically. Setting `align-items: center` on the `Alert` component itself will tell its internal flex container to center all its children (the icon, the text, and the action button) along the cross-axis, which is the vertical axis in this case.\n\nUsing `baseline` on a container with different types of elements (text, an icon, and a button) can lead to unintended alignment because their \"baselines\" are not consistent. A button, for example, might not have the same baseline as a line of text.\n\nTherefore, the previous solution using `alignItems: \u0027center\u0027` is the recommended practice for this scenario to ensure robust and consistent vertical alignment across all elements within the alert. It aligns the entire items, not just their baselines.\n\nIf you were to use `alignItems: \u0027baseline\u0027`, you would get a different visual result. The text content and the \"View Details\" button might not appear perfectly centered relative to each other, especially if they have different font sizes or paddings.\n\nI\u0027ll go ahead and submit this for now since the off-center is only a few pixels off and go back to see if I can override the padding rule of the component",
+      "parentUuid": "884bc0f3_96f25339",
+      "revId": "d3a937a6c73846b678fa5316b8674f70059b71d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
