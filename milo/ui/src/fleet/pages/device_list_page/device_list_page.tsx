@@ -17,6 +17,7 @@ import { useQuery } from '@tanstack/react-query';
 import _ from 'lodash';
 import { useEffect, useMemo } from 'react';
 
+import { useAuthState } from '@/common/components/auth_state_provider';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import {
   emptyPageTokenUpdater,
@@ -44,6 +45,7 @@ import { FleetHelmet } from '@/fleet/layouts/fleet_helmet';
 import { MainMetricsContainer } from '@/fleet/pages/device_list_page/main_metrics';
 import { SelectedOptions } from '@/fleet/types';
 import { getWrongColumnsFromParams } from '@/fleet/utils/get_wrong_columns_from_params';
+import { requestSurvey } from '@/fleet/utils/survey';
 import { useWarnings, WarningNotifications } from '@/fleet/utils/use_warnings';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
@@ -60,6 +62,7 @@ const DEFAULT_PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 const DEFAULT_PAGE_SIZE = 100;
 
 export const DeviceListPage = () => {
+  const authState = useAuthState();
   const [searchParams, setSearchParams] = useSyncedSearchParams();
   const [orderByParam] = useOrderByParam();
   const pagerCtx = usePagerContext({
@@ -186,6 +189,8 @@ export const DeviceListPage = () => {
     addWarning('Invalid filters');
     setSearchParams(filtersUpdater({}));
   }, [addWarning, selectedOptions.error, setSearchParams]);
+
+  requestSurvey(SETTINGS.fleetConsole.hats, authState);
 
   return (
     <div
