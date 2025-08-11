@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b765bf2_367eb60b",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/device_list_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-08-11T10:39:22Z",
+      "side": 1,
+      "message": "I\u0027ve configured the survey (https://listnr2.corp.google.com/survey/Uwzf5F2Ys9VU2N9RNx5Mqd/prompting) to wait for a random value between 30s to 3 min before the survey is actually displayed to the user. See go/hats/concepts/rate-limiting#prompt-impression-delay.",
+      "revId": "9400d08221954fb8858565cf633fd4824449978d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
