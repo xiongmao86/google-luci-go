@@ -69,6 +69,24 @@
       "parentUuid": "3f7424d5_252c115e",
       "revId": "9400d08221954fb8858565cf633fd4824449978d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d3cc2d_6929473b",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/device_list_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-11T17:59:45Z",
+      "side": 1,
+      "message": "Thanks for the info! Responses:\n\n1. Okay, based on the info you shared, I think it sounds safe to also add `requestSurvey()` to the \u003cDeviceDetailsPage\u003e\n\nThat said, I think we need to make sure we have the right architecture for triggering this function. Right now, with the way this is architected, I think the UI code will make a `requestSurvey()` call every single time our \u003cDeviceListPage /\u003e component is rerendered, which seems like a lot of duplicate calls, which is both spammy and might cause some bad bugs if there are issues in things like the rate limiting. \n\nTo ensure that this is not happening and to also make it easier to track which routes are configured to load this code, can we instead handle starting this new HaTS request at the layer of our routing logic instead of the component rendering layer? \n\nI think this will be cleaner overall because HaTS integration does not need to be coupled to our rendering at all. For example, I do not want our unit and integration tests to have to worry about mocking out HaTS integration. \n\n2. This sounds good to me. \n\n3. I think it would be good to adjust this so that we can configure multiple surveys for the fleet. However, if it\u0027s easy to change this later, we can do this once we add a survey for RRI.",
+      "parentUuid": "4744681a_219513a3",
+      "revId": "9400d08221954fb8858565cf633fd4824449978d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
