@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f6a4aff_1254f4c0",
+        "filename": "milo/ui/src/fleet/components/actions/autorepair/shared.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-11T21:09:48Z",
+      "side": 1,
+      "message": "Nit: It would be better to accept the tags in a StringPair type to begin with, so we\u0027re not formatting it into a new string format just to then split it up again.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 5
+      },
+      "revId": "c311c8804ea64871a4f1411df7a1233eaa44e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
