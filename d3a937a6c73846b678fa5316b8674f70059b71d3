@@ -70,6 +70,24 @@
       "parentUuid": "1e7129cd_c5b398eb",
       "revId": "d3a937a6c73846b678fa5316b8674f70059b71d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "884bc0f3_96f25339",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-11T20:21:06Z",
+      "side": 1,
+      "message": "No worries haha - it\u0027s not a big deal - if you did want to try one last thing, I have found that using flexbox\u0027s \"align-content: baseline\" can help with this kind of centering issue: https://developer.mozilla.org/en-US/docs/Web/CSS/align-items#baseline - aligning fonts across baselines tends to look nice",
+      "parentUuid": "2a0aeb17_863af2b2",
+      "revId": "d3a937a6c73846b678fa5316b8674f70059b71d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
