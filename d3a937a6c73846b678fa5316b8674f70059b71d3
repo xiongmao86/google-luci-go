@@ -16,6 +16,24 @@
       "message": "This LGTM but one UI nit is that the blue button on the right feels a bit out of style for me. \n\nLooking at our design spec, I think it would be better to use a button without background to match the overall look and feel for the site. See: https://carbon.googleplex.com/android-tools-and-data/pages/callouts/spec#5bd87e77-0baf-4c3d-80f9-9bd2abb97159 \n\nI also think the convention is for the button in a callout to be an action verb. So I think we should call it something like \"View details\" instead of just details.",
       "revId": "d3a937a6c73846b678fa5316b8674f70059b71d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ce5b6c_ee540a7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-08-11T17:12:43Z",
+      "side": 1,
+      "message": "I agree! thanks for linking the design spec. Fixed - https://screenshot.googleplex.com/AAkfMT36vw8rnP3!",
+      "parentUuid": "3eaeab25_ec98098e",
+      "revId": "d3a937a6c73846b678fa5316b8674f70059b71d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
