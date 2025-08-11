@@ -614,6 +614,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bdab189_6c6bb876",
+        "filename": "cipd/appengine/impl/bcid/vsa_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-11T13:33:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6c54b19_3f93fcba",
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f24f9a6_e36c1a90",
@@ -627,6 +645,24 @@
       "writtenOn": "2025-08-08T00:43:50Z",
       "side": 1,
       "message": "while technically allowed, I would consider accumulating additional metadata in a separate slice and then doing a single append after the loop",
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "934457c9_49706067",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-11T13:33:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f24f9a6_e36c1a90",
       "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -648,6 +684,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91c9b136_3d7f9b0c",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-11T13:33:29Z",
+      "side": 1,
+      "message": "I think it won\u0027t get into infinite loop but may stuck with old slice which is fine...but anyway you are right this is really confusing. Fixed.",
+      "parentUuid": "5acf2efe_c22e3b99",
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d09e557_bad5ee21",
@@ -661,6 +715,30 @@
       "writtenOn": "2025-08-08T16:42:45Z",
       "side": 1,
       "message": "Adding it here will make ListMetadata RPC reject these keys as well, which I think is not what we\u0027d want. I think it would be better to checks for these directly inside AttachMetadata implementation instead.",
+      "range": {
+        "startLine": 376,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 2
+      },
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1016f0a_98f42c64",
+        "filename": "cipd/common/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-11T13:33:29Z",
+      "side": 1,
+      "message": "good catch. thanks!",
+      "parentUuid": "0d09e557_bad5ee21",
       "range": {
         "startLine": 376,
         "startChar": 0,
