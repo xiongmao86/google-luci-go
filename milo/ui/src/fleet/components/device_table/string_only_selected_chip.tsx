@@ -12,37 +12,47 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { ChipProps } from '@mui/material';
 import { useEffect, useState } from 'react';
 
 import { MenuSkeleton } from '@/fleet/components/filter_dropdown/menu_skeleton';
 import { OptionsMenu } from '@/fleet/components/filter_dropdown/options_menu';
-import { SelectedChip } from '@/fleet/components/filter_dropdown/selected_chip';
+import {
+  SelectedChip,
+  SelectedChipProps,
+} from '@/fleet/components/filter_dropdown/selected_chip';
 import { OptionCategory, SelectedOptions } from '@/fleet/types/option';
 import { fuzzySort } from '@/fleet/utils/fuzzy_sort';
 
+interface StringOnlySelectedChipProps {
+  filterOptions: OptionCategory[];
+  selectedOptions: SelectedOptions;
+  isLoading: boolean;
+  onSelectedOptionsChange: (newSelectedOptions: SelectedOptions) => void;
+  optionKey: string;
+  dimensionSeparator?: string;
+}
+
+/**
+ * @deprecated This component will be removed when all pages are migrated to go/fleet-console-unified-filter-bar
+ */
 export const StringOnlySelectedChip = ({
   filterOptions,
   selectedOptions,
   isLoading,
   onSelectedOptionsChange,
   optionKey,
-  optionValues,
   dimensionSeparator = ', ',
-}: {
-  filterOptions: OptionCategory[];
-  selectedOptions: SelectedOptions;
-  isLoading: boolean;
-  onSelectedOptionsChange: (newSelectedOptions: SelectedOptions) => void;
-  optionKey: string;
-  optionValues: string[];
-  dimensionSeparator?: string;
-}) => {
+  ...chipProps
+}: StringOnlySelectedChipProps & Partial<SelectedChipProps> & ChipProps) => {
   const [tempSelectedOptions, setTempSelectedOptions] =
     useState(selectedOptions);
 
   useEffect(() => {
     setTempSelectedOptions(selectedOptions);
   }, [selectedOptions]);
+
+  const optionValues = selectedOptions[optionKey];
 
   const getChipLabel = () => {
     const filterOption = filterOptions.find((opt) => opt.value === optionKey);
@@ -103,7 +113,8 @@ export const StringOnlySelectedChip = ({
       onApply={() => {
         onSelectedOptionsChange(tempSelectedOptions);
       }}
-      onDelete={() => {
+      onDelete={(e) => {
+        chipProps.onDelete?.(e);
         onSelectedOptionsChange({
           ...selectedOptions,
           [optionKey]: [],
