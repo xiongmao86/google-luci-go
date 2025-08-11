@@ -51,6 +51,24 @@
       "parentUuid": "2ce4f490_f20ee739",
       "revId": "9400d08221954fb8858565cf633fd4824449978d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4744681a_219513a3",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/device_list_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-08-11T15:39:12Z",
+      "side": 1,
+      "message": "1. To be honest, I\u0027m not sure what the answer is. Here is what Duckie thinks: Assuming your application is a Single Page Application (SPA), like most modern web apps built with frameworks such as Angular, the timer should NOT reset upon navigating between the device list and device detail pages.\n\nHere\u0027s why:\n\nThe \"Prompt Impression Delay\" (30s to 3 min) starts after the HaTS library successfully fetches the survey data in response to the requestSurvey call. This delay is managed by the HaTS client library.\nIn an SPA, navigation between views (like list to detail) is typically handled client-side, without full page reloads. The JavaScript environment, including services like the one managing the HaTS integration (often wrapping the Help API), persists across these navigations.\nTherefore, the timer initiated by HaTS continues to run in the background. When the delay elapses, the callback to present the survey (presentSurvey) will be invoked, and the survey will appear on whichever page the user is currently viewing.\nSo, a user could trigger the survey eligibility on the list page, navigate to the detail page, and see the survey appear there after the delay. This seems to align with the desired uniform experience.\n\nTherefore, I thinkas long as they visit the device list page they will see the survey. If they only ever visit detail pages, they might not see it. We could add the same code (fetch auth then call requestSurvey) when rendering the device detail page too. I *don\u0027t think* trigerring the same survey twice has unexpected side effects but I could check.\n2. Yes, there are various rate limits (See Targeting section in Listnr), some enforced by the HaTS team itself. I initially set a weekly recurrence frequency but will update it to a month.\n3. The current setup assumes a unique HaTS configuration for the whole Fleet. `SETTINGS.fleetConsole.hats` is a dict of configuration details for one survey. We could modify settings so that it\u0027s a namespaced dict for various surveys we have. It shouldn\u0027t be a big change.",
+      "parentUuid": "3f7424d5_252c115e",
+      "revId": "9400d08221954fb8858565cf633fd4824449978d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
