@@ -33,6 +33,24 @@
       "message": "I\u0027ve also configured it such that the survey is first displayed after 3 visits, see go/hats/concepts/rate-limiting#visits-before-first-impression.",
       "revId": "9400d08221954fb8858565cf633fd4824449978d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f7424d5_252c115e",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/device_list_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-11T15:21:47Z",
+      "side": 1,
+      "message": "Awesome, waiting to give a survey after 3 minutes and with between 30s to 3 min of use sounds good to me. \n\nI do want to check on a few things as we roll this out:\n\n1. What happens when the user navigates to the device detail page? Does that reset the 30s to 3 min timer? I\u0027m asking because I don\u0027t want us to systemically avoid getting feedback from users who use the device detail page because the device detail page is a critical part of the user journey that the user handles when working with devices in the Fleet Console - would it be possible for us to load this survey in a way where it can be triggered from either the device detail or device list page and the survey tracking experience is uniform across both pages?\n2. Are there limits to how often this survey is shown to a single user? I think in general, we probably want to avoid surveying a single user more than around once a month. \n3. How will this interact with a potential HaTS survey for RRI or other pages we might want to add in the future? ie: is this survey properly namespaced to ensure that we can still potentially add a separate survey in the future for our other pages and products without conflicts?",
+      "parentUuid": "2ce4f490_f20ee739",
+      "revId": "9400d08221954fb8858565cf633fd4824449978d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
