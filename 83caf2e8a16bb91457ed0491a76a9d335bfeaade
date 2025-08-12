@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4933164b_c8589be7",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-12T01:20:34Z",
+      "side": 1,
+      "message": "Is this a full URI or does it need to be combined with other fields?  The format seems like it won\u0027t point to a specific object, unlike the GCS URI.  If this is the case perhaps it should be called something else, like RbeInstance?",
+      "range": {
+        "startLine": 768,
+        "startChar": 5,
+        "endLine": 768,
+        "endChar": 8
+      },
+      "revId": "83caf2e8a16bb91457ed0491a76a9d335bfeaade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e453dd92_407224f1",
+        "filename": "resultdb/script/sql/spanner/2025-08-09-add-rbeuri-to-artifacts.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-12T01:20:34Z",
+      "side": 1,
+      "message": "We don\u0027t generally add migration scripts any more, we just use a bug and manually enter the DDL in Pantheon.  e.g. b/428563342\n\nThat said, if you want to do it this way I\u0027m fine with that too.\n\nAlso note that we apply DDL to dev and production at the same time to keep ResultDB always in a releasable state.",
+      "revId": "83caf2e8a16bb91457ed0491a76a9d335bfeaade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
