@@ -166,6 +166,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51d08847_249c1a60",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-08-12T17:02:23Z",
+      "side": 1,
+      "message": "the map itself is actually called in 2 different places and we need to only handle the first option here. I was also trying to figure it out, maybe some small refactor would make it cleaner?",
+      "parentUuid": "50726f8b_bccf852e",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 24
+      },
+      "revId": "110f569f3ef1a6a8a67496a5c8ca07c34bed7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eabc99df_8e96c53a",
         "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
         "patchSetId": 7
@@ -211,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2063c93f_2417c279",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-08-12T17:02:23Z",
+      "side": 1,
+      "message": "good catch!",
+      "parentUuid": "b31e547c_2cd74b21",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 33
+      },
+      "revId": "110f569f3ef1a6a8a67496a5c8ca07c34bed7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d57f0e8_1d8dad31",
@@ -234,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02349bc7_69bbacf8",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/search_bar.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-08-12T17:02:23Z",
+      "side": 1,
+      "message": "awesome, this even works with the actual type, thanks!",
+      "parentUuid": "9d57f0e8_1d8dad31",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "110f569f3ef1a6a8a67496a5c8ca07c34bed7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf00bbc5_b66100dd",
@@ -247,6 +319,30 @@
       "writtenOn": "2025-08-12T15:56:53Z",
       "side": 1,
       "message": "Nit: in case of name collision we probably want to keep ours\n\n\n\n```suggestion\n}: ChipProps \u0026 SelectedChipProps) {\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 32
+      },
+      "revId": "110f569f3ef1a6a8a67496a5c8ca07c34bed7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dae316f_e0fb50fe",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/selected_chip.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-08-12T17:02:23Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "bf00bbc5_b66100dd",
       "range": {
         "startLine": 33,
         "startChar": 3,
