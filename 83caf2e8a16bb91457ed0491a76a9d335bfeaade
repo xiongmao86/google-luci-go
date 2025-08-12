@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "14eeb657_757700b1",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-08-12T05:14:04Z",
+      "side": 1,
+      "message": "This should be the full URI string, similar to the existing GCS URI above. Updated the comment for clarify.",
+      "parentUuid": "4933164b_c8589be7",
+      "range": {
+        "startLine": 768,
+        "startChar": 5,
+        "endLine": 768,
+        "endChar": 8
+      },
+      "revId": "83caf2e8a16bb91457ed0491a76a9d335bfeaade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e453dd92_407224f1",
         "filename": "resultdb/script/sql/spanner/2025-08-09-add-rbeuri-to-artifacts.sql",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2025-08-12T01:20:34Z",
       "side": 1,
       "message": "We don\u0027t generally add migration scripts any more, we just use a bug and manually enter the DDL in Pantheon.  e.g. b/428563342\n\nThat said, if you want to do it this way I\u0027m fine with that too.\n\nAlso note that we apply DDL to dev and production at the same time to keep ResultDB always in a releasable state.",
+      "revId": "83caf2e8a16bb91457ed0491a76a9d335bfeaade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66e50055_d93988d2",
+        "filename": "resultdb/script/sql/spanner/2025-08-09-add-rbeuri-to-artifacts.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-08-12T05:14:04Z",
+      "side": 1,
+      "message": "Sounds good. Created a tracking bug b/438069827 to manage the rollout.\n\nI guess I would need to submit the proto change first before updating the schema? Is there any other dependency or prerequisite that I should handle?",
+      "parentUuid": "e453dd92_407224f1",
       "revId": "83caf2e8a16bb91457ed0491a76a9d335bfeaade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
