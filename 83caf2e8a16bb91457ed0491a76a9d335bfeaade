@@ -99,6 +99,24 @@
       "parentUuid": "66e50055_d93988d2",
       "revId": "83caf2e8a16bb91457ed0491a76a9d335bfeaade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5565e8bd_cbb54a74",
+        "filename": "resultdb/script/sql/spanner/2025-08-09-add-rbeuri-to-artifacts.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-08-12T06:41:50Z",
+      "side": 1,
+      "message": "Got it. Thanks for the explanation!",
+      "parentUuid": "e11c3c80_007cb977",
+      "revId": "83caf2e8a16bb91457ed0491a76a9d335bfeaade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
