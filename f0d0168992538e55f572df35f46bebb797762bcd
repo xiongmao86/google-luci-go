@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10e34d51_9940788f",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-12T05:23:00Z",
+      "side": 1,
+      "message": "Producer_resource is not marked immutable in the proto. UpdateInvocation doesn\u0027t support updating this field. Does it make sense to make this field mutable? \n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/proto/v1/work_unit.proto;l\u003d202",
+      "revId": "f0d0168992538e55f572df35f46bebb797762bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
