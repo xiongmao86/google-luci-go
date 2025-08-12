@@ -21,6 +21,7 @@ import {
   semanticStatusForTestVariant,
   SemanticStatusType,
 } from '@/common/styles/status_styles';
+import { CopyToClipboard } from '@/generic_libs/components/copy_to_clipboard';
 import {
   CategoryOption,
   AppliedFilterChip,
@@ -137,12 +138,20 @@ export function TestVariantsTable({
         renderCell: (data: RowData) => {
           const rowData = data as TestNavigationTreeNode;
           const isLeafWithVariant = rowData.testVariant;
+          const testVariant = rowData.testVariant!;
+
+          const isTestIdStructured =
+            !!testVariant?.testIdStructured &&
+            testVariant.testIdStructured.moduleScheme !== 'legacy';
 
           if (isLeafWithVariant) {
-            const testVariant = rowData.testVariant!;
             const semanticStatus = semanticStatusForTestVariant(testVariant);
             const styles = getStatusStyle(semanticStatus);
             const IconComponent = styles.icon;
+
+            const testTextToCopy = isTestIdStructured
+              ? rowData.label
+              : testVariant.testId;
 
             return (
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
@@ -172,6 +181,11 @@ export function TestVariantsTable({
                 >
                   {rowData.label}
                 </Link>
+                <CopyToClipboard
+                  textToCopy={testTextToCopy}
+                  aria-label="Copy test case."
+                  sx={{ ml: 0.5 }}
+                />
               </Box>
             );
           } else {
