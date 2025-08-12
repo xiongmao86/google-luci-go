@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f65e1d4b_cf674969",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-12T01:13:15Z",
+      "side": 1,
+      "message": "and rbe_uri?",
+      "range": {
+        "startLine": 105,
+        "startChar": 71,
+        "endLine": 105,
+        "endChar": 80
+      },
+      "revId": "d6f1b0a3114db6073f0de8d146649128a35344c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "739e527a_d66c3902",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-12T01:13:15Z",
+      "side": 1,
+      "message": "and gcs_uri?",
+      "range": {
+        "startLine": 117,
+        "startChar": 70,
+        "endLine": 117,
+        "endChar": 80
+      },
+      "revId": "d6f1b0a3114db6073f0de8d146649128a35344c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
