@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7816be37_c533a6ee",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/challenge_handler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-12T00:30:28Z",
+      "side": 1,
+      "message": "The comment probably needs clarification.\n\nbytes.Buffer panics internally on OOM. So the reachable error here is really just this: \n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/auth/reauth/custom_handler.go;l\u003d217-219?q\u003d-f:weblayer%2F%20-f:aosp%2F%20-f:%5C.*.java%20%20%20%20PluginWriteFrame\u0026ss\u003dchromium\n\npanic is fine, the receiving end shouldn\u0027t get a challenge that\u0027s too big to encode in the first place.",
+      "revId": "a3b07573649bad376e0d161c6a6ddbb8222b09ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e021380_9fd5b0ef",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/challenge_handler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-12T00:30:28Z",
+      "side": 1,
+      "message": "Check `err` here.\n\nWe should print some sensible error message, because this likely indicates a misconfigured plugin (e.g. plugin executed, but didn\u0027t reply according to plugin schema).",
+      "range": {
+        "startLine": 57,
+        "startChar": 13,
+        "endLine": 57,
+        "endChar": 16
+      },
+      "revId": "a3b07573649bad376e0d161c6a6ddbb8222b09ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab8bb95_b711baab",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/challenge_handler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-12T00:30:28Z",
+      "side": 1,
+      "message": "nit: I\u0027d Errorf exit code and Errorf Stderr to always surface the error.\n\n^ It will mess up interactive terminal, but better than silently failing.",
+      "range": {
+        "startLine": 75,
+        "startChar": 11,
+        "endLine": 75,
+        "endChar": 17
+      },
+      "revId": "a3b07573649bad376e0d161c6a6ddbb8222b09ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
