@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb3bdd27_f8bd838c",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-12T05:58:53Z",
+      "side": 1,
+      "message": "This has an assumption that the work unit is in active state. Perhaps we should state it somewhere?",
+      "range": {
+        "startLine": 69,
+        "startChar": 47,
+        "endLine": 69,
+        "endChar": 67
+      },
+      "revId": "fbc28604c1688c8c8daea2792ae86503eeacfef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f0d92cf_e73770b7",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-12T05:58:53Z",
+      "side": 1,
+      "message": "If we allow updating Module, what will happen with all the test results/artifacts of the work unit (which may have different module)?",
+      "range": {
+        "startLine": 83,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 27
+      },
+      "revId": "fbc28604c1688c8c8daea2792ae86503eeacfef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
