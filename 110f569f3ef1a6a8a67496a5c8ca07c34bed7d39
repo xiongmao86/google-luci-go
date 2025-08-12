@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "191eb2ad_e9dd936c",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-12T15:56:53Z",
+      "side": 1,
+      "message": "I didn\u0027t know this was possible with react, super cool!",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 0
+      },
+      "revId": "110f569f3ef1a6a8a67496a5c8ca07c34bed7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e8592b_3a36aecd",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-12T15:56:53Z",
+      "side": 1,
+      "message": "Can you not pass `onkeydown` as a prop to the element instead of imperative assigning it here?\n\n(I added a suggestion below)",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 0
+      },
+      "revId": "110f569f3ef1a6a8a67496a5c8ca07c34bed7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc9871b_c03b70d4",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-12T15:56:53Z",
+      "side": 1,
+      "message": "This is not ideal but I am assuming you already tried more proper solutions :/",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 0
+      },
+      "revId": "110f569f3ef1a6a8a67496a5c8ca07c34bed7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85c31e44_327b0998",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-12T15:56:53Z",
+      "side": 1,
+      "message": "```suggestion\n    const refProps \u003d firstOption ? { \n        ref: firstElementRef,\n        onkeydown \u003d {(e) \u003d\u003e {\n            keyboardUpDownHandler(\n                e as unknown as React.KeyboardEvent\u003cElement\u003e,\n                undefined,\n                () \u003d\u003e {\n                  onSearchBarFocus();\n                  e.preventDefault();\n                  e.stopPropagation();\n                },\n            )}},\n    } : {};\n```",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 65
+      },
+      "revId": "110f569f3ef1a6a8a67496a5c8ca07c34bed7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50726f8b_bccf852e",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-12T15:56:53Z",
+      "side": 1,
+      "message": "map passes as the second argument to the map function the element index, you can take it as input and use that instead of this variable",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 24
+      },
+      "revId": "110f569f3ef1a6a8a67496a5c8ca07c34bed7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eabc99df_8e96c53a",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-12T15:56:53Z",
+      "side": 1,
+      "message": "Left over from debugging?",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 33
+      },
+      "revId": "110f569f3ef1a6a8a67496a5c8ca07c34bed7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d57f0e8_1d8dad31",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/search_bar.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-12T15:56:53Z",
+      "side": 1,
+      "message": "```suggestion\n    ref: React.ForwardedRef\u003cany\u003e,\n  ) {\n```\nNot 100% you can take away the comment but an improvement either way",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "110f569f3ef1a6a8a67496a5c8ca07c34bed7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf00bbc5_b66100dd",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/selected_chip.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-12T15:56:53Z",
+      "side": 1,
+      "message": "Nit: in case of name collision we probably want to keep ours\n\n\n\n```suggestion\n}: ChipProps \u0026 SelectedChipProps) {\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 32
+      },
+      "revId": "110f569f3ef1a6a8a67496a5c8ca07c34bed7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e3491e1_5ef1eaa7",
+        "filename": "milo/ui/src/testing_tools/setup_after_env.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-12T15:56:53Z",
+      "side": 1,
+      "message": "Just to double check this only works for dev right?",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 0
+      },
+      "revId": "110f569f3ef1a6a8a67496a5c8ca07c34bed7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
