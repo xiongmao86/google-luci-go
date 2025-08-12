@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "326ec3ad_8617e17c",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-12T06:10:52Z",
+      "side": 1,
+      "message": "I think that\u0027s fine. This is an implicit assumption.",
+      "parentUuid": "c86c69be_fc983aec",
+      "range": {
+        "startLine": 69,
+        "startChar": 47,
+        "endLine": 69,
+        "endChar": 67
+      },
+      "revId": "fbc28604c1688c8c8daea2792ae86503eeacfef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f0d92cf_e73770b7",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "We need to inhibit updating module_id once it is set. Similar to https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/internal/services/recorder/update_invocation.go;l\u003d337?q\u003dupdate_invocation\u0026ss\u003dchromium\n\nThis will be done in the spanner transaction.",
       "parentUuid": "2f0d92cf_e73770b7",
+      "range": {
+        "startLine": 83,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 27
+      },
+      "revId": "fbc28604c1688c8c8daea2792ae86503eeacfef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7390f5de_02f80e8f",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-12T06:10:52Z",
+      "side": 1,
+      "message": "Make sense. Perhaps we can add a comment here that the check will be perform later?",
+      "parentUuid": "4b93eed8_988c6a96",
       "range": {
         "startLine": 83,
         "startChar": 19,
