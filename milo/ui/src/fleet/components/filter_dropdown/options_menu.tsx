@@ -26,12 +26,16 @@ interface OptionsMenuProps {
   elements: SortedElement<OptionValue>[];
   selectedElements: Set<string>;
   flipOption: (value: string) => void;
+  onNavigateUp?: () => void;
+  onNavigateDown?: () => void;
 }
 
 export const OptionsMenu = ({
   elements,
   selectedElements,
   flipOption,
+  onNavigateUp,
+  onNavigateDown,
 }: OptionsMenuProps) => {
   const parentRef = useRef(null);
 
@@ -100,9 +104,15 @@ export const OptionsMenu = ({
                   }
                   flipOption(elements[virtualRow.index].el.value);
                 }}
-                // eslint-disable-next-line jsx-a11y/no-autofocus
-                autoFocus={virtualRow.index === 0}
-                onKeyDown={keyboardUpDownHandler}
+                onKeyDown={(e) =>
+                  keyboardUpDownHandler(
+                    e,
+                    virtualRow.index === virtualRows.length - 1
+                      ? onNavigateDown
+                      : undefined,
+                    virtualRow.index === 0 ? onNavigateUp : undefined,
+                  )
+                }
                 css={{
                   display: 'flex',
                   alignItems: 'center',

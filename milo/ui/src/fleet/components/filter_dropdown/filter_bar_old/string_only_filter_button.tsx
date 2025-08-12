@@ -22,6 +22,9 @@ import { FilterButton } from '../filter_button';
 import { FilterCategoryData, OptionComponentProps } from '../filter_dropdown';
 import { OptionsMenu } from '../options_menu';
 
+/**
+ * @deprecated This component will be removed when all pages are migrated to go/fleet-console-unified-filter-bar
+ */
 export function StringOnlyFilterButton({
   filterOptions,
   selectedOptions,
@@ -51,7 +54,7 @@ export function StringOnlyFilterButton({
       return {
         label: option.label,
         value: option.value,
-        getSearchScore: (searchQuery: string) => {
+        getChildrenSearchScore: (searchQuery: string) => {
           const sortedChildren = fuzzySort(searchQuery)(
             option.options,
             (o) => o.label,
