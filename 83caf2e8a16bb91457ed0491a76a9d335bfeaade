@@ -81,6 +81,24 @@
       "parentUuid": "e453dd92_407224f1",
       "revId": "83caf2e8a16bb91457ed0491a76a9d335bfeaade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e11c3c80_007cb977",
+        "filename": "resultdb/script/sql/spanner/2025-08-09-add-rbeuri-to-artifacts.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-12T06:32:00Z",
+      "side": 1,
+      "message": "In this case you are just adding a column that will be ignored by existing code, there is no dependencies that I am aware of.  Note that while we use init_db.sql to track the current schema, it is only used in integration tests, and production has no dependency on it.  As such you are free to make the production change as soon as the CL is approved.\n\nRead through go/luci-test-tr#making-changes-in-production for the relevant procedures and tools.",
+      "parentUuid": "66e50055_d93988d2",
+      "revId": "83caf2e8a16bb91457ed0491a76a9d335bfeaade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
