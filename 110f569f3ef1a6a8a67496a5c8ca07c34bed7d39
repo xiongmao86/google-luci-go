@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efad2c9b_1cd825c3",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-08-12T16:36:00Z",
+      "side": 1,
+      "message": "good idea, I had to actually remove it completely, added a comment in the other thread",
+      "parentUuid": "d6e8592b_3a36aecd",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 0
+      },
+      "revId": "110f569f3ef1a6a8a67496a5c8ca07c34bed7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fc9871b_c03b70d4",
@@ -93,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c6d8a40_b6a1ce71",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-08-12T16:36:00Z",
+      "side": 1,
+      "message": "I actually removed this one and replaced with the handler on the level of the menu list. That\u0027s because when I assigned the onkeydown it actually never got removed, meaning that after the items are reordered this onkeydown will be assigned to more than 1 item",
+      "parentUuid": "85c31e44_327b0998",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 65
+      },
+      "revId": "110f569f3ef1a6a8a67496a5c8ca07c34bed7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50726f8b_bccf852e",
@@ -129,6 +177,30 @@
       "writtenOn": "2025-08-12T15:56:53Z",
       "side": 1,
       "message": "Left over from debugging?",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 33
+      },
+      "revId": "110f569f3ef1a6a8a67496a5c8ca07c34bed7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31e547c_2cd74b21",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-08-12T16:36:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eabc99df_8e96c53a",
       "range": {
         "startLine": 361,
         "startChar": 0,
@@ -198,6 +270,30 @@
       "writtenOn": "2025-08-12T15:56:53Z",
       "side": 1,
       "message": "Just to double check this only works for dev right?",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 0
+      },
+      "revId": "110f569f3ef1a6a8a67496a5c8ca07c34bed7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b4b7935_b090b4a8",
+        "filename": "milo/ui/src/testing_tools/setup_after_env.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-08-12T16:36:00Z",
+      "side": 1,
+      "message": "yes, here it\u0027s just a comparison, not assignment of the value",
+      "parentUuid": "5e3491e1_5ef1eaa7",
       "range": {
         "startLine": 117,
         "startChar": 0,
