@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c86c69be_fc983aec",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-12T06:07:44Z",
+      "side": 1,
+      "message": "The work unit can\u0027t be updated if it exit active state. As long as the request succeed, this will be applied. Do you still think we need more explanation here?",
+      "parentUuid": "eb3bdd27_f8bd838c",
+      "range": {
+        "startLine": 69,
+        "startChar": 47,
+        "endLine": 69,
+        "endChar": 67
+      },
+      "revId": "fbc28604c1688c8c8daea2792ae86503eeacfef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f0d92cf_e73770b7",
         "filename": "resultdb/internal/services/recorder/update_work_unit.go",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-12T05:58:53Z",
       "side": 1,
       "message": "If we allow updating Module, what will happen with all the test results/artifacts of the work unit (which may have different module)?",
+      "range": {
+        "startLine": 83,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 27
+      },
+      "revId": "fbc28604c1688c8c8daea2792ae86503eeacfef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b93eed8_988c6a96",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-12T06:07:44Z",
+      "side": 1,
+      "message": "We need to inhibit updating module_id once it is set. Similar to https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/internal/services/recorder/update_invocation.go;l\u003d337?q\u003dupdate_invocation\u0026ss\u003dchromium\n\nThis will be done in the spanner transaction.",
+      "parentUuid": "2f0d92cf_e73770b7",
       "range": {
         "startLine": 83,
         "startChar": 19,
