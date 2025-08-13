@@ -17,7 +17,7 @@ import { Alert, CircularProgress, MenuList } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 
-import { OptionComponentProps } from '@/fleet/components/filter_dropdown/filter_dropdown';
+import { OptionComponentProps } from '@/fleet/components/filter_dropdown/filter_dropdown_old';
 import { OptionsMenu } from '@/fleet/components/filter_dropdown/options_menu';
 import { useFleetConsoleClient } from '@/fleet/hooks/prpc_clients';
 
