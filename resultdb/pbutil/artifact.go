@@ -29,6 +29,9 @@ const (
 	// Also accept '.' as the first character to enable upload of files starting with .
 	artifactIDPattern       = `(?:[[:word:]]|\.)([\p{L}\p{M}\p{N}\p{P}\p{S}\p{Zs}]{0,508}[[:word:]])?`
 	artifactIDPrefixPattern = `(?:[[:word:]]|\.)([\p{L}\p{M}\p{N}\p{P}\p{S}\p{Zs}]{0,509})?`
+	// The RBE URI format: "projects/{project_name}/instances/{instance_name}/{resource_type}/{resource_identifier}".
+	// If it's the blob type, the resource identifier is <sha256_hash>/<size_bytes>.
+	rbeURIPatten = `projects/([^/]+)/instances/([^/]+)/([^/]+)/(.+)`
 )
 
 var (
@@ -40,6 +43,7 @@ var (
 	testResultArtifactNameRe      = regexpf("^%s$", testResultArtifactNamePattern)
 	artifactNameRe                = regexpf("^%s|%s$", testResultArtifactNamePattern, invocationArtifactNamePattern)
 	textArtifactContentTypeRe     = regexpf("^text/*")
+	rbeURIRe                      = regexpf("^%s$", rbeURIPatten)
 )
 
 // ValidateArtifactID returns a non-nil error if id is invalid.
@@ -113,6 +117,27 @@ func ParseArtifactName(name string) (invocationID, testID, resultID, artifactID 
 
 	err = validate.DoesNotMatchReErr(artifactNameRe)
 	return
+}
+
+// ParseRbeURI parse the RBE URI in the format of
+// "projects/{project_name}/instances/{instance_name}/{resource_type}/{resource_identifier}"
+// and then returns the project name, instance name, resource type and resource
+// identifier.
+func ParseRbeURI(rbeURI string) (project, instance, resourceType, resourceIdentifier string, err error) {
+	matches := rbeURIRe.FindStringSubmatch(rbeURI)
+
+	// A successful match will return a slice of 5 strings:
+	// matches[0]: The full matched string
+	// matches[1]: The project name
+	// matches[2]: The instance name
+	// matches[3]: The resource type
+	// matches[4]: The resource identifier. If it's the blob type, then there is
+	// an additional size field, e.g. <sha256_hash>/<size_bytes>.
+	if len(matches) != 5 {
+		return "", "", "", "", fmt.Errorf("invalid RBE URI format: does not match 'projects/{project}/instances/{instance}/{resource_type}/{resource_identifier}' for URI %q", rbeURI)
+	}
+
+	return matches[1], matches[2], matches[3], matches[4], nil
 }
 
 // InvocationArtifactName synthesizes a name of an invocation-level artifact.
