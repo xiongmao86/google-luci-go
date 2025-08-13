@@ -32,6 +32,15 @@ const DEFAULT_PAGE_SIZE = 50;
 const DEFAULT_PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 const USER_TAG = 'client_user';
 
+const COLUMNS: readonly TaskGridColumnKey[] = [
+  'task',
+  'buildVersion',
+  'dut_name',
+  'result',
+  'started',
+  'duration',
+];
+
 export const TasksTable = ({
   swarmingHost = DEVICE_TASKS_SWARMING_HOST,
 }: {
@@ -97,6 +106,7 @@ export const TasksTable = ({
     <TasksGrid
       tasks={taskData.tasks}
       pagerCtx={pagerCtx}
+      columnKeys={COLUMNS}
       nextPageToken={taskData.nextPageToken}
       swarmingHost={swarmingHost}
     />
