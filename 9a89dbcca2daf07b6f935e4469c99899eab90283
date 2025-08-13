@@ -16,6 +16,69 @@
       "message": "screenshots: https://screenshot.googleplex.com/8dHSN5NMx5K3q8f.png \nhttps://screenshot.googleplex.com/4JWv39DPa68R6a4.png",
       "revId": "9a89dbcca2daf07b6f935e4469c99899eab90283",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9d12315_ea2d112f",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-13T04:15:11Z",
+      "side": 1,
+      "message": "This ! seems wrong, testVariant can definitely be undefined here.",
+      "range": {
+        "startLine": 147,
+        "startChar": 49,
+        "endLine": 147,
+        "endChar": 50
+      },
+      "revId": "9a89dbcca2daf07b6f935e4469c99899eab90283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2df5e6a2_f20efdfb",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-13T04:15:11Z",
+      "side": 1,
+      "message": "This code is a bit confusing.  What happened to the other idea of recording whether a node was from a structured id or not?",
+      "revId": "9a89dbcca2daf07b6f935e4469c99899eab90283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a9d154c_463e0843",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-13T04:15:11Z",
+      "side": 1,
+      "message": "Copy text?  It isn\u0027t the test case",
+      "range": {
+        "startLine": 213,
+        "startChar": 37,
+        "endLine": 213,
+        "endChar": 46
+      },
+      "revId": "9a89dbcca2daf07b6f935e4469c99899eab90283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
