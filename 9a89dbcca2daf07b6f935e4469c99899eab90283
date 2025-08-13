@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a281c88_8ab4f89b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-13T04:16:06Z",
+      "side": 1,
+      "message": "I think the copy icon needs to come before the number failed chip, otherwise it is not clear what the copy icon will copy.",
+      "parentUuid": "e009fa93_fc3750e0",
+      "revId": "9a89dbcca2daf07b6f935e4469c99899eab90283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9d12315_ea2d112f",
