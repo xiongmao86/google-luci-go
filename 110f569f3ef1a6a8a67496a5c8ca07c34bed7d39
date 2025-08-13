@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e4edff4_2bc59455",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-13T12:04:00Z",
+      "side": 1,
+      "message": "Ann ok I missed that it was also passing through `useImperativeHandle`. Then maybe just add a comment here to explain why the `setTimeout` is needed and that\u0027s good enough.",
+      "parentUuid": "d6368691_f8d264ea",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 0
+      },
+      "revId": "110f569f3ef1a6a8a67496a5c8ca07c34bed7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85c31e44_327b0998",
         "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
         "patchSetId": 7
