@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab9aa9cd_de82dd10",
+        "filename": "milo/ui/src/test_investigation/utils/drawer_tree_utils.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-13T07:31:06Z",
+      "side": 1,
+      "message": "Anything created in this function is structured",
+      "revId": "0ea8ec993220cc2459297bb4e8f2c02e25d0806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f23fa36_2c4dacb9",
+        "filename": "milo/ui/src/test_investigation/utils/drawer_tree_utils.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-13T07:31:06Z",
+      "side": 1,
+      "message": "Likewise, anything created in this function is flat/legacy/unstructured.",
+      "revId": "0ea8ec993220cc2459297bb4e8f2c02e25d0806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
