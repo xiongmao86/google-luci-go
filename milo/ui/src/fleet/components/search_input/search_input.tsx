@@ -13,22 +13,25 @@
 // limitations under the License.
 
 import SearchIcon from '@mui/icons-material/Search';
-import { TextField, TextFieldProps } from '@mui/material';
-import _ from 'lodash';
+import { Chip, TextField, TextFieldProps } from '@mui/material';
 
 export type SearchInputProps = TextFieldProps & {
   searchInput: React.RefObject<HTMLInputElement | null>;
   searchQuery: string;
   onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  chipContents?: string[];
+  onChipDelete?: () => void;
 };
 
-export function SearchInput({
+export const SearchInput = ({
   searchInput,
   searchQuery,
   onChange,
   style,
+  chipContents,
+  onChipDelete,
   ...textFieldProps
-}: SearchInputProps) {
+}: SearchInputProps) => {
   return (
     <div
       role="menu"
@@ -45,22 +48,35 @@ export function SearchInput({
           searchInput.current?.focus();
         }
       }}
+      onFocus={() => {
+        searchInput.current?.focus();
+      }}
       id="search"
     >
       <TextField
+        {...textFieldProps}
         inputRef={searchInput}
-        placeholder="search"
+        placeholder={textFieldProps.placeholder ?? 'search'}
         variant="standard"
         onChange={onChange}
         value={searchQuery}
         fullWidth
         // eslint-disable-next-line jsx-a11y/no-autofocus
         autoFocus
+        autoComplete="off"
         onKeyDown={(e) => {
+          textFieldProps.onKeyDown?.(e);
+          if (e.defaultPrevented) {
+            return;
+          }
           e.stopPropagation();
+          if (e.key === 'Backspace' && searchQuery === '' && onChipDelete) {
+            onChipDelete();
+          }
           if (
             e.key === 'Escape' ||
             e.key === 'ArrowDown' ||
+            e.key === 'Enter' ||
             (e.key === 'j' && e.ctrlKey)
           ) {
             e.currentTarget.parentElement?.focus();
@@ -69,11 +85,24 @@ export function SearchInput({
         }}
         slotProps={{
           input: {
-            startAdornment: <SearchIcon sx={{ marginRight: '10px' }} />,
+            startAdornment: (
+              <>
+                <SearchIcon sx={{ marginRight: '10px' }} />
+                {chipContents?.map((content) => (
+                  <Chip
+                    key={content}
+                    label={content}
+                    sx={{ marginBottom: '5px', marginRight: '5px' }}
+                  />
+                ))}
+              </>
+            ),
+            sx: {
+              fontSize: 14,
+            },
           },
         }}
-        {...textFieldProps}
       />
     </div>
   );
-}
+};
