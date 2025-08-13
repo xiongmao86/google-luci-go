@@ -224,6 +224,9 @@ export function buildStructuredTree(
               (sum, child) => sum + child.totalTests,
               0,
             ),
+            isStructured: children.some((child) => child.isStructured)
+              ? true
+              : false,
           });
         }
       }
@@ -246,6 +249,9 @@ export function buildStructuredTree(
           variants[0].statusV2 === TestVerdict_Status.PRECLUDED ? 1 : 0,
         unknownTests: variants[0].statusV2 === undefined ? 1 : 0,
         testVariant: variants[0],
+        isStructured:
+          !!variants[0]?.testIdStructured &&
+          variants[0].testIdStructured.moduleScheme !== 'legacy',
       });
     });
   }
@@ -297,6 +303,9 @@ export function buildFlatTreeFromEntries(
           entry.value.statusV2 === TestVerdict_Status.PRECLUDED ? 1 : 0,
         unknownTests: entry.value.statusV2 === undefined ? 1 : 0,
         testVariant: entry.value,
+        isStructured:
+          !!entry.value?.testIdStructured &&
+          entry.value.testIdStructured.moduleScheme !== 'legacy',
       });
     } else {
       if (!groups.has(component)) {
@@ -337,7 +346,9 @@ export function buildFlatTreeFromEntries(
           (sum, child) => sum + child.unknownTests,
           0,
         ),
-
+        isStructured: children.some((child) => child.isStructured)
+          ? true
+          : false,
         children: children,
       });
     }
