@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96af5b0e_addad7c9",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-13T04:37:24Z",
+      "side": 1,
+      "message": "woops yep moved under if it is a leaf.",
+      "parentUuid": "d9d12315_ea2d112f",
+      "range": {
+        "startLine": 147,
+        "startChar": 49,
+        "endLine": 147,
+        "endChar": 50
+      },
+      "revId": "9a89dbcca2daf07b6f935e4469c99899eab90283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2df5e6a2_f20efdfb",
@@ -76,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d19c66d2_7623c5ed",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-13T04:37:24Z",
+      "side": 1,
+      "message": "I was thinking this might be simpler but maybe it is too confusing. updated tree structure now",
+      "parentUuid": "2df5e6a2_f20efdfb",
+      "revId": "9a89dbcca2daf07b6f935e4469c99899eab90283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a9d154c_463e0843",
@@ -89,6 +131,30 @@
       "writtenOn": "2025-08-13T04:15:11Z",
       "side": 1,
       "message": "Copy text?  It isn\u0027t the test case",
+      "range": {
+        "startLine": 213,
+        "startChar": 37,
+        "endLine": 213,
+        "endChar": 46
+      },
+      "revId": "9a89dbcca2daf07b6f935e4469c99899eab90283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4174b65_6bcab00e",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-13T04:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a9d154c_463e0843",
       "range": {
         "startLine": 213,
         "startChar": 37,
