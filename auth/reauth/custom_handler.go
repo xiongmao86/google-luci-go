@@ -157,7 +157,8 @@ func (h pluginHandler) authWithPlugin(ctx context.Context, req *webauthn.GetAsse
 	ctx, cancel := context.WithTimeout(ctx, 25*time.Second)
 	defer cancel()
 	logging.Debugf(ctx, "Attempting signing plugin auth with request: %+v", req)
-	fmt.Print("\nYou may need to touch the flashing security key device to proceed.\n\n")
+	h.printForUser("\nStarting plugin (this may take a while the first time)...\n")
+	h.printForUser("When your security key starts flashing, touch it to proceed.\n\n")
 	return h.sendRequest(ctx, req)
 }
 
@@ -180,6 +181,11 @@ func (h pluginHandler) sendRequest(ctx context.Context, req *webauthn.GetAsserti
 		return nil, errors.Fmt("pluginHandler.sendRequest: %w", err)
 	}
 	return resp, nil
+}
+
+// printForUser prints some notice for the user.
+func (pluginHandler) printForUser(format string, args ...any) {
+	fmt.Printf(format, args...)
 }
 
 // pluginHeaderOrder is the byte order for signing plugin message headers.
