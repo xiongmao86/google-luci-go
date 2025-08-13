@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6368691_f8d264ea",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-08-13T11:20:58Z",
+      "side": 1,
+      "message": "the problem here is not really that `openCategoryRef` is not tied down to `openCategory`. The problem is that even with `openCategoryRef` when we call `focus()` the `openCategoryRef` is forwards the focus to the MenuList item, which is not defined. So we have no way of knowing here if we can call focus on `openCategoryRef`. You could call it a problem of cascading ref mounting.\nThe solution would be to make the `openCategoryRef` handle focus by waiting for `MenuList` to mount, but that would mean that we would need to ACK the focus() inside the `useImperativeHandle` and call the MenuList focus in the next render",
+      "parentUuid": "297343cc_a17fbdb1",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 0
+      },
+      "revId": "110f569f3ef1a6a8a67496a5c8ca07c34bed7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85c31e44_327b0998",
         "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
         "patchSetId": 7
@@ -250,6 +274,30 @@
       "side": 1,
       "message": "In that case you could do something like \n```\nconst renderOption \u003d (firstOption: bool) \u003d\u003e (searchResult: SortedElement\u003cFilterCategoryData\u003cT\u003e\u003e) \u003d\u003e {...\n\n```",
       "parentUuid": "51d08847_249c1a60",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 24
+      },
+      "revId": "110f569f3ef1a6a8a67496a5c8ca07c34bed7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d866420d_c846d2a5",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-08-13T11:20:58Z",
+      "side": 1,
+      "message": "then I still need to have a separate variable for it, right? I\u0027m not sure I understand exactly, maybe we can have an offline sync",
+      "parentUuid": "6b78e942_68d31a3a",
       "range": {
         "startLine": 316,
         "startChar": 0,
