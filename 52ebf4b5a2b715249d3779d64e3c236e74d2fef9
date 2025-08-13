@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3891baaa_86f1bcab",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-13T05:55:09Z",
+      "side": 1,
+      "message": "I think you need to check for rbeURI here as well.",
+      "revId": "52ebf4b5a2b715249d3779d64e3c236e74d2fef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7093cd11_1e5a4e01",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-13T05:55:09Z",
+      "side": 1,
+      "message": "Nits: Let\u0027s change the function name to `allowedGcsBucketsForUser`, to clearly distinguish it.",
+      "range": {
+        "startLine": 463,
+        "startChar": 3,
+        "endLine": 463,
+        "endChar": 24
+      },
+      "revId": "52ebf4b5a2b715249d3779d64e3c236e74d2fef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d139c25e_672e845e",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-13T05:55:09Z",
+      "side": 1,
+      "message": "I know the same thing is in GCS, but does logging the user violate the privacy policy? @mwarton@google.com",
+      "range": {
+        "startLine": 596,
+        "startChar": 66,
+        "endLine": 596,
+        "endChar": 70
+      },
+      "revId": "52ebf4b5a2b715249d3779d64e3c236e74d2fef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
