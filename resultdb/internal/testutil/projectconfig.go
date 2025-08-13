@@ -40,7 +40,7 @@ var textPBMultiline = prototext.MarshalOptions{
 }
 
 // TestProjectConfigContext returns a context to be used in project config related tests.
-func TestProjectConfigContext(ctx context.Context, t testing.TB, project, user, bucket string) context.Context {
+func TestProjectConfigContext(ctx context.Context, t testing.TB, project, user, bucket, instance string) context.Context {
 	t.Helper()
 	ctx, _ = testclock.UseTime(ctx, testclock.TestRecentTimeUTC)
 	ctx = memory.Use(ctx)
@@ -60,6 +60,30 @@ func SetGCSAllowedBuckets(ctx context.Context, t testing.TB, project, user, buck
 	testProject.GcsAllowList[0].Users = []string{user}
 	assert.Loosely(t, len(testProject.GcsAllowList[0].Buckets), should.Equal(1), truth.LineContext())
 	testProject.GcsAllowList[0].Buckets[0] = bucket
+
+	cfgSet := config.Set(fmt.Sprintf("projects/%s", project))
+	configs := map[config.Set]cfgmem.Files{
+		cfgSet: {"${appid}.cfg": textPBMultiline.Format(testProject)},
+	}
+
+	ctx = cfgclient.Use(ctx, cfgmem.New(configs))
+	err := rdbcfg.UpdateProjects(ctx)
+	assert.Loosely(t, err, should.BeNil, truth.LineContext())
+	datastore.GetTestable(ctx).CatchupIndexes()
+
+	return ctx
+}
+
+// SetRBEAllowedInstances overrides the only existing project-config
+// RbeAllowlist entry to match the rule defined by project, realm and instance.
+func SetRBEAllowedInstances(ctx context.Context, t testing.TB, project, user, instance string) context.Context {
+	t.Helper()
+
+	testProject := rdbcfg.CreatePlaceholderProjectConfig()
+	assert.Loosely(t, len(testProject.RbeAllowList), should.Equal(1), truth.LineContext())
+	testProject.RbeAllowList[0].Users = []string{user}
+	assert.Loosely(t, len(testProject.RbeAllowList[0].Instances), should.Equal(1), truth.LineContext())
+	testProject.RbeAllowList[0].Instances[0] = instance
 
 	cfgSet := config.Set(fmt.Sprintf("projects/%s", project))
 	configs := map[config.Set]cfgmem.Files{
