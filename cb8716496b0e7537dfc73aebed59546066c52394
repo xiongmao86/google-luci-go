@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bd7c3c5_2e5c6259",
+        "filename": "swarming/server/scan/bots_metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-08-13T00:05:10Z",
+      "side": 1,
+      "message": "Done. Moved it to `r.shards[shard]` + got rid of the locking.",
+      "parentUuid": "d0c06bc0_f855a78f",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "cb8716496b0e7537dfc73aebed59546066c52394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e59863f4_000ea332",
@@ -61,6 +85,30 @@
       "writtenOn": "2025-08-01T00:19:01Z",
       "side": 1,
       "message": "I\u0027m not sure about that one. Per-image breakdowns may be useful and it isn\u0027t changing super fast (nor has very high cardinality).",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 31
+      },
+      "revId": "cb8716496b0e7537dfc73aebed59546066c52394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "669418c8_fd5bdc36",
+        "filename": "swarming/server/scan/bots_metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-08-13T00:05:10Z",
+      "side": 1,
+      "message": "Ack, restored.",
+      "parentUuid": "e59863f4_000ea332",
       "range": {
         "startLine": 123,
         "startChar": 0,
