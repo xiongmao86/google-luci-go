@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bee82e9_b7b05692",
+        "filename": "milo/ui/scripts/check_tests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-14T01:44:25Z",
+      "side": 1,
+      "message": "This doesn\u0027t do any validation of the input, but for the use case it is likely ok. (especially since there is no shell involved)",
+      "range": {
+        "startLine": 76,
+        "startChar": 35,
+        "endLine": 76,
+        "endChar": 42
+      },
+      "revId": "320eef876cb724b16f989a4b9494670c02223b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c786dc78_4458ea07",
+        "filename": "milo/ui/scripts/check_tests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-14T01:44:25Z",
+      "side": 1,
+      "message": "maybe a constant for this magic number?",
+      "range": {
+        "startLine": 91,
+        "startChar": 13,
+        "endLine": 91,
+        "endChar": 23
+      },
+      "revId": "320eef876cb724b16f989a4b9494670c02223b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
