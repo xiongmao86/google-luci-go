@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88009520_9b9ee4ad",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-08-14T05:51:23Z",
+      "side": 1,
+      "message": "Good catch! Added a check for rbeURI here.",
+      "parentUuid": "3891baaa_86f1bcab",
+      "revId": "52ebf4b5a2b715249d3779d64e3c236e74d2fef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7093cd11_1e5a4e01",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4da68f5_b01ab2cd",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-08-14T05:51:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7093cd11_1e5a4e01",
+      "range": {
+        "startLine": 463,
+        "startChar": 3,
+        "endLine": 463,
+        "endChar": 24
+      },
+      "revId": "52ebf4b5a2b715249d3779d64e3c236e74d2fef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d139c25e_672e845e",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-08-13T05:55:09Z",
       "side": 1,
       "message": "I know the same thing is in GCS, but does logging the user violate the privacy policy? @mwarton@google.com",
+      "range": {
+        "startLine": 596,
+        "startChar": 66,
+        "endLine": 596,
+        "endChar": 70
+      },
+      "revId": "52ebf4b5a2b715249d3779d64e3c236e74d2fef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9634a2ce_4bead180",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-08-14T05:51:23Z",
+      "side": 1,
+      "message": "I guess it\u0027s fine here since we\u0027re only interacting with internal users and user email is not SPII and is only available in the logs for a period of time. For our use case, the \"user email\" here is probably just a project service account.\n\nHere\u0027s the conclusion from Duckie:\n\n```\nWorkforce Data:\n- Data about internal employees (@google.com accounts) is considered Workforce Data. It can be just as sensitive as User Data, and should be treated with care. Logging of this data is generally acceptable for debugging, but it still requires careful handling.\n- It\u0027s generally OK to log usernames or email addresses for debugging purposes, if necessary, as it\u0027s considered part of \"use of Google equipment, accounts and systems\".\n```",
+      "parentUuid": "d139c25e_672e845e",
       "range": {
         "startLine": 596,
         "startChar": 66,
