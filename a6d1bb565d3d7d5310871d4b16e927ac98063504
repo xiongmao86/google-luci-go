@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b60c9d_209bf124",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-14T06:20:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3cdc232d_a51ee0e0",
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d719e342_f5fb8bce",
@@ -101,6 +119,30 @@
       "writtenOn": "2025-08-08T16:42:45Z",
       "side": 1,
       "message": "this will need to be created, it is semi-manual, see https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/cipd/appengine/push_bq_schema.sh",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 20
+      },
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc3f4d8c_9c6493b2",
+        "filename": "cipd/appengine/impl/bcid/vsa.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-14T06:20:52Z",
+      "side": 1,
+      "message": "Created in the dev project. Will create in prod project after testing.",
+      "parentUuid": "1c08e44d_d1710a70",
       "range": {
         "startLine": 44,
         "startChar": 13,
