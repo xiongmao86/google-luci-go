@@ -11,8 +11,16 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-
-import { Box, Chip, Link, CircularProgress } from '@mui/material';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import {
+  Box,
+  Chip,
+  Link,
+  CircularProgress,
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
+} from '@mui/material';
 import { useMemo, useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 
@@ -35,6 +43,8 @@ import {
 } from '@/generic_libs/components/table';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 import { TestNavigationTreeNode } from '@/test_investigation/components/test_navigation_drawer/types';
+
+import { FailureSummary } from './failure_summary';
 
 /**
  * Recursively traverses the node tree to find the IDs of all nodes.
@@ -143,31 +153,59 @@ export function TestVariantsTable({
             const IconComponent = styles.icon;
 
             return (
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                {IconComponent && (
-                  <IconComponent
-                    sx={{
-                      fontSize: '18px',
-                      color: styles.iconColor,
-                    }}
-                  />
-                )}
-                <Link
-                  href={getTestVariantURL(
-                    testVariant.testId,
-                    testVariant.variantHash,
-                  )}
-                  variant="body2"
+              <Accordion
+                sx={{
+                  p: 0,
+                  border: 'none',
+                  backgroundColor: 'rgba(0, 0, 255, 0)',
+                }}
+              >
+                <AccordionSummary
+                  expandIcon={<ExpandMoreIcon />}
                   sx={{
-                    textAlign: 'left',
-                    textTransform: 'none',
-                    textDecoration: 'none',
-                    color: styles.textColor,
+                    p: 0,
+                    flexDirection: 'row-reverse',
                   }}
                 >
-                  {rowData.label}
-                </Link>
-              </Box>
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 0.5,
+                      p: 0,
+                    }}
+                  >
+                    {IconComponent && (
+                      <IconComponent
+                        sx={{
+                          fontSize: '18px',
+                          color: styles.iconColor,
+                        }}
+                      />
+                    )}
+                    <Link
+                      href={getTestVariantURL(
+                        testVariant.testId,
+                        testVariant.variantHash,
+                      )}
+                      variant="body2"
+                      sx={{
+                        textAlign: 'left',
+                        textTransform: 'none',
+                        textDecoration: 'none',
+                        color: styles.textColor,
+                      }}
+                    >
+                      {rowData.label}
+                    </Link>
+                  </Box>
+                </AccordionSummary>
+                <AccordionDetails>
+                  <FailureSummary
+                    testVariant={rowData.testVariant}
+                  ></FailureSummary>
+                </AccordionDetails>
+              </Accordion>
             );
           } else {
             return (
