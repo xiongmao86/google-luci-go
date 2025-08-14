@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc06385_a4b5a249",
+        "filename": "milo/ui/src/test_investigation/utils/drawer_tree_utils.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-14T03:28:33Z",
+      "side": 1,
+      "message": "Oh right woops, that makes it a lot simpler",
+      "parentUuid": "ab9aa9cd_de82dd10",
+      "revId": "0ea8ec993220cc2459297bb4e8f2c02e25d0806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f23fa36_2c4dacb9",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-13T07:31:06Z",
       "side": 1,
       "message": "Likewise, anything created in this function is flat/legacy/unstructured.",
+      "revId": "0ea8ec993220cc2459297bb4e8f2c02e25d0806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac958c4c_57faabcd",
+        "filename": "milo/ui/src/test_investigation/utils/drawer_tree_utils.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-14T03:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f23fa36_2c4dacb9",
       "revId": "0ea8ec993220cc2459297bb4e8f2c02e25d0806b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
