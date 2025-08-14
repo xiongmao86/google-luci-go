@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6beca84f_ec00b473",
+        "filename": "resultdb/internal/masking/work_units.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-14T05:37:36Z",
+      "side": 1,
+      "message": "this comment is from [1], but how does the etag been used in browser cache? we don\u0027t seem to put in response header. \n\n[1]https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/analysis/rpc/rules.go;l\u003d1016?q\u003druleetag\u0026ss\u003dchromium",
+      "revId": "1f53321402e6e0b71006faf37d74efe471b59970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
