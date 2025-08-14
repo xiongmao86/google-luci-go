@@ -19,7 +19,10 @@ package masking
 
 import (
 	"fmt"
+	"regexp"
+	"time"
 
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/resultdb/internal/permissions"
 	"go.chromium.org/luci/resultdb/internal/workunits"
 	"go.chromium.org/luci/resultdb/pbutil"
@@ -46,6 +49,7 @@ func WorkUnit(row *workunits.WorkUnitRow, accessLevel permissions.AccessLevel, v
 		Deadline:         pbutil.MustTimestampProto(row.Deadline),
 		ProducerResource: row.ProducerResource,
 		IsMasked:         true,
+		Etag:             WorkUnitETag(row, accessLevel, view),
 	}
 	result.ChildWorkUnits = make([]string, 0, len(row.ChildWorkUnits))
 	for _, child := range row.ChildWorkUnits {
@@ -93,4 +97,28 @@ func WorkUnit(row *workunits.WorkUnitRow, accessLevel permissions.AccessLevel, v
 		result.FinalizeTime = pbutil.MustTimestampProto(row.FinalizeTime.Time)
 	}
 	return result
+}
+
+// WorkUnitETag returns the HTTP ETag for the given rule.
+func WorkUnitETag(wu *workunits.WorkUnitRow, accessLevel permissions.AccessLevel, view pb.WorkUnitView) string {
+	accessLevelFilter := fmt.Sprintf("+a%d", accessLevel)
+	viewFilter := fmt.Sprintf("+v%d", view.Number())
+
+	// Encode whether the definition and user were included,
+	// so that if the user is granted access to either of
+	// these fields, the browser cache is invalidated.
+	return fmt.Sprintf(`W/"%s%s/%s"`, accessLevelFilter, viewFilter, wu.LastUpdated.UTC().Format(time.RFC3339Nano))
+}
+
+// etagRegexp extracts the rule last modified timestamp from a rule ETag.
+var etagRegexp = regexp.MustCompile(`^W/"\+a[0-2]\+v[0-2]/(.*)"$`)
+
+// IsWorkUnitETagMatch determines if the Etag is consistent with the specified
+// work unit version.
+func IsWorkUnitETagMatch(wu *workunits.WorkUnitRow, etag string) (bool, error) {
+	m := etagRegexp.FindStringSubmatch(etag)
+	if len(m) < 2 {
+		return false, errors.Fmt("malformated etag")
+	}
+	return m[1] == wu.LastUpdated.UTC().Format(time.RFC3339Nano), nil
 }
