@@ -62,6 +62,24 @@
       "message": "maybe \u0027vsa_log\u0027? which would be very derivative of VerifySoftwareArtifactLogEntry?",
       "revId": "f66f9eaf485b81be570e51df352a1d37a11579b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c921a421_f6fc5578",
+        "filename": "cipd/appengine/push_bq_schema.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-14T08:28:37Z",
+      "side": 1,
+      "message": "Maybe...though vsa here means Verification Summary Attestation (VSA) not VerifySoftwareArtifact (VSA) which is confusing.",
+      "parentUuid": "40dc9ef1_356afbac",
+      "revId": "f66f9eaf485b81be570e51df352a1d37a11579b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
