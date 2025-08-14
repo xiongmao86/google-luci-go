@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06b9db71_d1bb068b",
+        "filename": "cipd/appengine/impl/bcid/api/software_verifier_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-14T07:35:31Z",
+      "side": 1,
+      "message": "I would ask the team that owns it how they want it to be exported.",
+      "parentUuid": "31bffb55_5e711225",
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c08e44d_d1710a70",
         "filename": "cipd/appengine/impl/bcid/vsa.go",
         "patchSetId": 3
@@ -237,6 +255,30 @@
       "side": 1,
       "message": "We have checked \"://\" first.\n\n\u003e Can we just validate it?\n\nmany of bcid prefixes (including us) are not valid uri schemes (surprise). \n\nhttps://datatracker.ietf.org/doc/html/rfc3986#section-3.1\n\n\u003e Scheme names consist of a sequence of characters beginning with a letter and followed by any combination of letters, digits, plus (\"+\"), period (\".\"), or hyphen (\"-\").\n\nso some level of string concating seems inevitable. I think trim right \"/\" is minimal amount of effort to normalize input since both `something://prefix/` and `something://prefix` looks good to me?",
       "parentUuid": "35ae5e28_26921224",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 2
+      },
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34fdcc9f_c1ae2b58",
+        "filename": "cipd/appengine/impl/bcid/vsa.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-14T07:35:31Z",
+      "side": 1,
+      "message": "I was meaning that instead of allowing the flag to pass an incorrect prefix (i.e. one which needs to be normalized to use), just reject it instead.",
+      "parentUuid": "c6b8d639_d57ac5bc",
       "range": {
         "startLine": 86,
         "startChar": 1,

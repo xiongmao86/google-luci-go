@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c29d0cfa_12f77e28",
+        "filename": "cipd/appengine/impl/slsa/vsa.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-14T07:35:31Z",
+      "side": 1,
+      "message": "slsa is the attestation format, not really the service here. \u0027software-verifier-host` would be fine (and elsewhere)",
+      "range": {
+        "startLine": 84,
+        "startChar": 3,
+        "endLine": 84,
+        "endChar": 8
+      },
+      "revId": "f66f9eaf485b81be570e51df352a1d37a11579b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee004555_760573ea",
+        "filename": "cipd/appengine/impl/slsa/vsa.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-14T07:35:31Z",
+      "side": 1,
+      "message": "since the oauth scope publishes the bcid term, maybe just call this stuff \u0027bcid-service\u0027?",
+      "range": {
+        "startLine": 125,
+        "startChar": 36,
+        "endLine": 125,
+        "endChar": 47
+      },
+      "revId": "f66f9eaf485b81be570e51df352a1d37a11579b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40dc9ef1_356afbac",
+        "filename": "cipd/appengine/push_bq_schema.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-14T07:35:31Z",
+      "side": 1,
+      "message": "maybe \u0027vsa_log\u0027? which would be very derivative of VerifySoftwareArtifactLogEntry?",
+      "revId": "f66f9eaf485b81be570e51df352a1d37a11579b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
