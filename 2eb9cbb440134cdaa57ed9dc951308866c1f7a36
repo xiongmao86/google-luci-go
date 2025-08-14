@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d62bc14_b9197cb9",
+        "filename": "common/gerrit/reauth_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-14T23:28:11Z",
+      "side": 0,
+      "message": "I\u0027m not sure what the original test was doing (even though I wrote it; probably I was planning to add this clear method but didn\u0027t earlier)",
+      "revId": "2eb9cbb440134cdaa57ed9dc951308866c1f7a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
