@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "363e8d5e_6873b898",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-14T23:25:03Z",
+      "side": 1,
+      "message": "vadimsh as sanity check on inherited auth code",
+      "revId": "1ae7b91152b72184a4eaa1ad887b3968c4a5660c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
