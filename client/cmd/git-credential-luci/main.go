@@ -330,7 +330,14 @@ func debugLogEnabled() bool {
 }
 
 func reAuthEnabled() bool {
-	return os.Getenv("LUCI_ENABLE_REAUTH") != ""
+	var disabled bool
+	// Always disable ReAuth for Swarming tasks
+	disabled = disabled || os.Getenv("SWARMING_HEADLESS") != ""
+	// Explicitly disabled via envvar
+	disabled = disabled || os.Getenv("LUCI_ENABLE_REAUTH") == "0"
+	// Otherwise default to enabled (we will check whether the
+	// Gerrit host+repo has ReAuth enforcement enabled first)
+	return !disabled
 }
 
 // forceReAuth will force providing a RAPT even if Gerrit reports that
