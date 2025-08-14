@@ -76,7 +76,7 @@ const getOrderByDto = (sortModel: GridSortModel) => {
   return `${sortColumnKey} desc`;
 };
 
-export const ResourceRequestTable = () => {
+export const ResourceRequestTable = ({ ...props }) => {
   const [searchParams, setSearchParams] = useSyncedSearchParams();
   const [orderByParam, updateOrderByParam] = useOrderByParam();
   const pagerCtx = usePagerContext({
@@ -158,6 +158,7 @@ export const ResourceRequestTable = () => {
 
   return (
     <div
+      {...props}
       css={{
         borderRadius: 4,
         marginTop: 24,

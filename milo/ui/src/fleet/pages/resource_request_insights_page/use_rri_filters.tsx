@@ -402,35 +402,47 @@ export const useRriFilters = () => {
   const filterComponents = [
     {
       value: 'rr_id',
-      getChildrenSearchScore: (searchQuery: string) =>
-        query.data
-          ? getSortedMultiselectElements(query.data, 'rr_id', searchQuery)[0]
-              .score
-          : 0,
+      getChildrenSearchScore: (searchQuery: string) => {
+        if (!query.data) {
+          return 0;
+        }
+        const results = getSortedMultiselectElements(
+          query.data,
+          'rr_id',
+          searchQuery,
+        );
+        return results.length > 0 ? results[0].score : 0;
+      },
       optionsComponent: MultiSelectFilter,
     },
     {
       value: 'resource_details',
-      getChildrenSearchScore: (searchQuery: string) =>
-        query.data
-          ? getSortedMultiselectElements(
-              query.data,
-              'resource_details',
-              searchQuery,
-            )[0].score
-          : 0,
+      getChildrenSearchScore: (searchQuery: string) => {
+        if (!query.data) {
+          return 0;
+        }
+        const results = getSortedMultiselectElements(
+          query.data,
+          'resource_details',
+          searchQuery,
+        );
+        return results.length > 0 ? results[0].score : 0;
+      },
       optionsComponent: MultiSelectFilter,
     },
     {
       value: 'rr_bug_status',
-      getChildrenSearchScore: (searchQuery: string) =>
-        query.data
-          ? getSortedMultiselectElements(
-              query.data,
-              'rr_bug_status',
-              searchQuery,
-            )[0]?.score
-          : 0,
+      getChildrenSearchScore: (searchQuery: string) => {
+        if (!query.data) {
+          return 0;
+        }
+        const results = getSortedMultiselectElements(
+          query.data,
+          'rr_bug_status',
+          searchQuery,
+        );
+        return results.length > 0 ? results[0].score : 0;
+      },
       optionsComponent: MultiSelectFilter,
     },
     {
@@ -465,23 +477,32 @@ export const useRriFilters = () => {
     },
     {
       value: 'customer',
-      getChildrenSearchScore: (searchQuery: string) =>
-        query.data
-          ? getSortedMultiselectElements(query.data, 'customer', searchQuery)[0]
-              ?.score
-          : 0,
+      getChildrenSearchScore: (searchQuery: string) => {
+        if (!query.data) {
+          return 0;
+        }
+        const results = getSortedMultiselectElements(
+          query.data,
+          'customer',
+          searchQuery,
+        );
+        return results.length > 0 ? results[0].score : 0;
+      },
       optionsComponent: MultiSelectFilter,
     },
     {
       value: 'resource_name',
-      getChildrenSearchScore: (searchQuery: string) =>
-        query.data
-          ? getSortedMultiselectElements(
-              query.data,
-              'resource_name',
-              searchQuery,
-            )[0]?.score
-          : 0,
+      getChildrenSearchScore: (searchQuery: string) => {
+        if (!query.data) {
+          return 0;
+        }
+        const results = getSortedMultiselectElements(
+          query.data,
+          'resource_name',
+          searchQuery,
+        );
+        return results.length > 0 ? results[0].score : 0;
+      },
       optionsComponent: MultiSelectFilter,
     },
     {
@@ -491,74 +512,92 @@ export const useRriFilters = () => {
     },
     {
       value: 'criticality',
-      getChildrenSearchScore: (searchQuery: string) =>
-        query.data
-          ? getSortedMultiselectElements(
-              query.data,
-              'criticality',
-              searchQuery,
-            )[0]?.score
-          : 0,
+      getChildrenSearchScore: (searchQuery: string) => {
+        if (!query.data) {
+          return 0;
+        }
+        const results = getSortedMultiselectElements(
+          query.data,
+          'criticality',
+          searchQuery,
+        );
+        return results.length > 0 ? results[0].score : 0;
+      },
       optionsComponent: MultiSelectFilter,
     },
     {
       value: 'request_approval',
-      getChildrenSearchScore: (searchQuery: string) =>
-        query.data
-          ? getSortedMultiselectElements(
-              query.data,
-              'request_approval',
-              searchQuery,
-            )[0]?.score
-          : 0,
+      getChildrenSearchScore: (searchQuery: string) => {
+        if (!query.data) {
+          return 0;
+        }
+        const results = getSortedMultiselectElements(
+          query.data,
+          'request_approval',
+          searchQuery,
+        );
+        return results.length > 0 ? results[0].score : 0;
+      },
       optionsComponent: MultiSelectFilter,
     },
     {
       value: 'resource_pm',
-      getChildrenSearchScore: (searchQuery: string) =>
-        query.data
-          ? getSortedMultiselectElements(
-              query.data,
-              'resource_pm',
-              searchQuery,
-            )[0]?.score
-          : 0,
+      getChildrenSearchScore: (searchQuery: string) => {
+        if (!query.data) {
+          return 0;
+        }
+        const results = getSortedMultiselectElements(
+          query.data,
+          'resource_pm',
+          searchQuery,
+        );
+        return results.length > 0 ? results[0].score : 0;
+      },
       optionsComponent: MultiSelectFilter,
     },
     {
       value: 'fulfillment_channel',
-      getChildrenSearchScore: (searchQuery: string) =>
-        query.data
-          ? getSortedMultiselectElements(
-              query.data,
-              'fulfillment_channel',
-              searchQuery,
-            )[0]?.score
-          : 0,
+      getChildrenSearchScore: (searchQuery: string) => {
+        if (!query.data) {
+          return 0;
+        }
+        const results = getSortedMultiselectElements(
+          query.data,
+          'fulfillment_channel',
+          searchQuery,
+        );
+        return results.length > 0 ? results[0].score : 0;
+      },
       optionsComponent: MultiSelectFilter,
     },
     {
       value: 'execution_status',
-      getChildrenSearchScore: (searchQuery: string) =>
-        query.data
-          ? getSortedMultiselectElements(
-              query.data,
-              'execution_status',
-              searchQuery,
-            )[0]?.score
-          : 0,
+      getChildrenSearchScore: (searchQuery: string) => {
+        if (!query.data) {
+          return 0;
+        }
+        const results = getSortedMultiselectElements(
+          query.data,
+          'execution_status',
+          searchQuery,
+        );
+        return results.length > 0 ? results[0].score : 0;
+      },
       optionsComponent: MultiSelectFilter,
     },
     {
       value: 'resource_groups',
-      getChildrenSearchScore: (searchQuery: string) =>
-        query.data
-          ? getSortedMultiselectElements(
-              query.data,
-              'resource_groups',
-              searchQuery,
-            )[0]?.score
-          : 0,
+      getChildrenSearchScore: (searchQuery: string) => {
+        if (!query.data) {
+          return 0;
+        }
+        const results = getSortedMultiselectElements(
+          query.data,
+          'resource_groups',
+          searchQuery,
+        );
+        return results.length > 0 ? results[0].score : 0;
+      },
       optionsComponent: MultiSelectFilter,
     },
   ] as RriFilterOption[];
