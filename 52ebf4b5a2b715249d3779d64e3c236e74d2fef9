@@ -128,6 +128,30 @@
       },
       "revId": "52ebf4b5a2b715249d3779d64e3c236e74d2fef9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "586824e4_c3f47af0",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-14T05:54:15Z",
+      "side": 1,
+      "message": "If Matthew confirms this is OK, then this CL LGTM.",
+      "parentUuid": "9634a2ce_4bead180",
+      "range": {
+        "startLine": 596,
+        "startChar": 66,
+        "endLine": 596,
+        "endChar": 70
+      },
+      "revId": "52ebf4b5a2b715249d3779d64e3c236e74d2fef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
