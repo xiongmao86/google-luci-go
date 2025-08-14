@@ -152,6 +152,30 @@
       },
       "revId": "52ebf4b5a2b715249d3779d64e3c236e74d2fef9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a91e572e_65878e45",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-14T07:18:47Z",
+      "side": 1,
+      "message": "We shouldn\u0027t log the user, it is not specified in our PDD.  That said, it is fine to return the username in the user response, which is what it looks like this line is doing.  Does this actually end up in the logs?\n\nIf it does end up in the logs, please remove it from here and the GCS code as well.\n\nThanks for catching this.",
+      "parentUuid": "586824e4_c3f47af0",
+      "range": {
+        "startLine": 596,
+        "startChar": 66,
+        "endLine": 596,
+        "endChar": 70
+      },
+      "revId": "52ebf4b5a2b715249d3779d64e3c236e74d2fef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
