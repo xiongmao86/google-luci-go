@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00b31ffa_a3fec9dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-14T05:23:28Z",
+      "side": 1,
+      "message": "LGTM! Excited to see this start to roll out~",
+      "revId": "5066e16c5a656952b8010cbaddddefb2aa56faa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
