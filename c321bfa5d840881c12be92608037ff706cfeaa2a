@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac970caa_3624dcd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-08-15T02:16:40Z",
+      "side": 1,
+      "message": "This should double the memory limit for the frontend service. See [docs](https://cloud.google.com/appengine/docs/standard#instance_classes).",
+      "revId": "c321bfa5d840881c12be92608037ff706cfeaa2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
