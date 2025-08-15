@@ -16,6 +16,24 @@
       "message": "nit: Probably easier to early return\n\n```\nif is_swarming {\n  return false\n}\n\nif val, is_set :\u003d os.LookupEnv(\"LUCI_ENABLE_REAUTH\") {\n  return val !\u003d \u00270\u0027\n}\n\nreturn true\n\n```",
       "revId": "e0723aab447af07c1ee3f75079cf0366a97795a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cbdd07a_7c61b757",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-15T23:03:35Z",
+      "side": 1,
+      "message": "done, stupidity on my part",
+      "parentUuid": "fcc4c914_0ba44090",
+      "revId": "e0723aab447af07c1ee3f75079cf0366a97795a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
