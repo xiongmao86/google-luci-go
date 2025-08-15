@@ -298,5 +298,32 @@ func TestQueryArtifacts(t *testing.T) {
 			assert.Loosely(t, actual[1].FetchUrl, should.Equal("https://fake-signed-url/bucket1/file1.txt?x-project=testproject"))
 			assert.Loosely(t, actual[2].FetchUrl, should.Equal("https://fake-signed-url/bucket1/testfile2.txt?x-project=testproject"))
 		})
+
+		t.Run(`Fetch URL with RbeURI`, func(t *ftt.Test) {
+			testutil.MustApply(ctx, t,
+				insert.Artifact("inv1", "", "a", map[string]any{"RbeURI": "projects/testproject/instances/default_instance/blobs/test_artifact/10"}),
+			)
+
+			actual, _ := mustFetch(t, req)
+			assert.Loosely(t, actual, should.HaveLength(1))
+			assert.Loosely(t, actual[0].FetchUrl, should.Equal("https://fake-signed-url/projects/testproject/instances/default_instance/blobs/test_artifact/10?x-project=testproject"))
+		})
+
+		t.Run(`Fetch URL wtih RbeURI from multiple projects`, func(t *ftt.Test) {
+			// This test makes sure the correct project-scoped service account is used for generating signed URL.
+			testutil.MustApply(ctx, t,
+				// Include inv3 into inv1.
+				insert.Inclusion("inv1", "inv3"),
+				insert.Artifact("inv1", "", "a", map[string]any{"RbeURI": "projects/testproject/instances/default_instance1/blobs/test_artifact/10"}),
+				insert.Artifact("inv3", "", "a", map[string]any{"RbeURI": "projects/testproject/instances/default_instance/blobs2/test_artifact/10"}),
+				insert.Artifact("inv2", "tr/test/resultid", "a", map[string]any{"RbeURI": "projects/testproject/instances/default_instance/blobs2/test_artifact/10"}),
+			)
+
+			actual, _ := mustFetch(t, req)
+			assert.Loosely(t, actual, should.HaveLength(3))
+			assert.Loosely(t, actual[0].FetchUrl, should.Equal("https://fake-signed-url/projects/testproject/instances/default_instance/blobs2/test_artifact/10?x-project=testproject2"))
+			assert.Loosely(t, actual[1].FetchUrl, should.Equal("https://fake-signed-url/projects/testproject/instances/default_instance1/blobs/test_artifact/10?x-project=testproject"))
+			assert.Loosely(t, actual[2].FetchUrl, should.Equal("https://fake-signed-url/bucket1/projects/testproject/instances/default_instance/blobs2/test_artifact/10?x-project=testproject"))
+		})
 	})
 }
