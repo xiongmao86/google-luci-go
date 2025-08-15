@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "640ff13a_e6535b39",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-15T01:38:46Z",
+      "side": 1,
+      "message": "don\u0027t document this for now.  I\u0027m not sure if we should keep this long term, since there\u0027s also the bypass/force flags.",
+      "revId": "2579cbd7f8abf11603a973eae55b457f48d24e9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
