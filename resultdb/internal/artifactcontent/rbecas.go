@@ -66,15 +66,33 @@ func RegisterRBEInstanceFlag(fs *flag.FlagSet, target *string) {
 	)
 }
 
-// handleRBECASContent serves artifact content stored in RBE-CAS.
+// handleRBECASContent serves artifact content stored in RBE-CAS via blob hash.
 func (r *contentRequest) handleRBECASContent(c *router.Context, hash string) {
+	resourceName := ResourceName(r.RBECASInstanceName, hash, r.size.Int64)
+	r.handleContent(c, resourceName)
+}
+
+// handleRBECASContentWithURI serves artifact content stored in RBE-CAS via RBE
+// URI.
+func (r *contentRequest) handleRBECASContentWithURI(c *router.Context, rbeURI string) {
+	resourceName, err := resourceNameFromURI(rbeURI)
+	if err != nil {
+		r.sendError(c.Request.Context(), appstatus.BadRequest(err))
+		return
+	}
+	r.handleContent(c, resourceName)
+}
+
+// handleContent serves artifact content stored in RBE-CAS via the full RBE
+// resouce name.
+func (r *contentRequest) handleContent(c *router.Context, resourceName string) {
 	// Protocol:
 	// https://github.com/bazelbuild/remote-apis/blob/7802003e00901b4e740fe0ebec1243c221e02ae2/build/bazel/remote/execution/v2/remote_execution.proto#L229-L233
 	// https://github.com/googleapis/googleapis/blob/c8e291e6a4d60771219205b653715d5aeec3e96b/google/bytestream/bytestream.proto#L50-L53
 
 	// Start a reading stream.
 	stream, err := r.ReadCASBlob(c.Request.Context(), &bytestream.ReadRequest{
-		ResourceName: ResourceName(r.RBECASInstanceName, hash, r.size.Int64),
+		ResourceName: resourceName,
 		ReadLimit:    r.limit,
 	})
 	if err != nil {
@@ -140,6 +158,20 @@ func (r *contentRequest) handleRBECASContent(c *router.Context, hash string) {
 			}
 		}
 	}
+}
+
+// resourceNameFromURI parses the RBE URI and returns the resource name.
+// The URI is expected to be in the format bytestream://<host>/<resource_name>.
+func resourceNameFromURI(uri string) (string, error) {
+	if !strings.HasPrefix(uri, "bytestream://") {
+		return "", errors.Fmt("invalid rbe uri scheme: %q", uri)
+	}
+	path := strings.TrimPrefix(uri, "bytestream://")
+	parts := strings.SplitN(path, "/", 2)
+	if len(parts) < 2 {
+		return "", errors.Fmt("invalid rbe uri format: %q", uri)
+	}
+	return parts[1], nil
 }
 
 func ResourceName(instance, hash string, size int64) string {

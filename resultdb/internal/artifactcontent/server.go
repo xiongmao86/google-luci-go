@@ -137,12 +137,13 @@ func (r *contentRequest) handle(c *router.Context) {
 	}
 
 	// Read the state from database.
-	var rbeCASHash spanner.NullString
+	var rbeCASHash, rbeURI spanner.NullString
 	key := r.invID.Key(r.parentID, r.artifactID)
 	err := spanutil.ReadRow(span.Single(c.Request.Context()), "Artifacts", key, map[string]any{
 		"ContentType": &r.contentType,
 		"Size":        &r.size,
 		"RBECASHash":  &rbeCASHash,
+		"rbeURI":      &rbeURI,
 	})
 
 	// Check the error and write content to the response body.
@@ -158,6 +159,11 @@ func (r *contentRequest) handle(c *router.Context) {
 		mw := NewMetricsWriter(c)
 		defer mw.Download(c.Request.Context(), r.size.Int64)
 		r.handleRBECASContent(c, rbeCASHash.StringVal)
+
+	case rbeURI.Valid:
+		mw := NewMetricsWriter(c)
+		defer mw.Download(c.Request.Context(), r.size.Int64)
+		r.handleRBECASContentWithURI(c, rbeURI.StringVal)
 
 	default:
 		err = appstatus.Attachf(err, codes.NotFound, "%s not found", r.artifactName)
