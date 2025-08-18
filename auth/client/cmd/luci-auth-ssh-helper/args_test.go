@@ -64,4 +64,12 @@ func TestSSHPluginMain(t *testing.T) {
 			"helper", "--verbose", "-p2222", "who@host"})
 		assert.ErrIsLike(t, err, "flag provided but not defined")
 	})
+
+	t.Run("standalone mode", func(t *testing.T) {
+		got, err := parseArgs([]string{
+			"helper", "--mode=standalone", "--port", "10899"})
+		assert.NoErr(t, err)
+		assert.That(t, got.Mode, should.Equal(modeStandalone))
+		assert.That(t, got.Port, should.Equal(10899))
+	})
 }
