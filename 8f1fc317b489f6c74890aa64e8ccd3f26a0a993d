@@ -16,6 +16,24 @@
       "message": "The modes here are slightly confusing.  There are two (or three) use cases we care about:\n\n1. The helper sets up the intermediate agent and starts SSH.\n2. The helper runs as the intermediate agent daemon and forwards regular SSH agent requests, but doesn\u0027t start SSH.\n3. The helper handles extension requests only in daemon mode.\n\nThe original mode is 1., this CL adds 3., but we also want 2. (which IMO can be lumped together with 3. based on a flag/whether SSH_AUTH_SOCK is set).\n\nalso naming-wise, 1. should be something like \"ssh\" or \"connect\" mode?  and 2+3 should be \"daemon\" mode.  (2. would be passthrough mode and 3. standalone FWIW).",
       "revId": "8f1fc317b489f6c74890aa64e8ccd3f26a0a993d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "823c8df6_e685661e",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/args.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-18T23:08:45Z",
+      "side": 1,
+      "message": "(I see this CL implements 2+3 but the language is confusing)",
+      "parentUuid": "f38f7227_dc3b02d0",
+      "revId": "8f1fc317b489f6c74890aa64e8ccd3f26a0a993d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
