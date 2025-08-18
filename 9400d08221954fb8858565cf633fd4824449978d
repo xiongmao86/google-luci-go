@@ -87,6 +87,42 @@
       "parentUuid": "4744681a_219513a3",
       "revId": "9400d08221954fb8858565cf633fd4824449978d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c53b5f57_78ac2c52",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/device_list_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-08-18T10:58:43Z",
+      "side": 1,
+      "message": "\u003e can we instead handle starting this new HaTS request at the layer of our routing logic instead of the component rendering layer?\n\nI\u0027ve addressed this.",
+      "parentUuid": "19d3cc2d_6929473b",
+      "revId": "9400d08221954fb8858565cf633fd4824449978d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "146b9bd7_44475f81",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/device_list_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-08-18T10:58:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b765bf2_367eb60b",
+      "revId": "9400d08221954fb8858565cf633fd4824449978d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
