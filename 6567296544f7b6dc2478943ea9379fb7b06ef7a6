@@ -16,6 +16,137 @@
       "message": "demo: https://18840-886506f-heidichan-summary-to-invocation-dot-luci-milo-dev.appspot.com/ui/",
       "revId": "6567296544f7b6dc2478943ea9379fb7b06ef7a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72d1e048_ebc4919f",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-18T06:27:13Z",
+      "side": 1,
+      "message": "is this expensive?  It might be better to wrap it in useMemo?",
+      "range": {
+        "startLine": 98,
+        "startChar": 20,
+        "endLine": 98,
+        "endChar": 35
+      },
+      "revId": "6567296544f7b6dc2478943ea9379fb7b06ef7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a059f7e_60620db4",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-18T06:27:13Z",
+      "side": 1,
+      "message": "what if results is empty?",
+      "range": {
+        "startLine": 171,
+        "startChar": 30,
+        "endLine": 171,
+        "endChar": 41
+      },
+      "revId": "6567296544f7b6dc2478943ea9379fb7b06ef7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b5e128e_072e0581",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-18T06:27:13Z",
+      "side": 1,
+      "message": "you don\u0027t need to check the status here, having a failure reason is good enough.",
+      "revId": "6567296544f7b6dc2478943ea9379fb7b06ef7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22266a0_0e48cd73",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-18T06:27:13Z",
+      "side": 1,
+      "message": "There is no else case here, meaning you can fall through and display nothing.",
+      "revId": "6567296544f7b6dc2478943ea9379fb7b06ef7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e490e35b_1b6c44b4",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-18T06:27:13Z",
+      "side": 1,
+      "message": "you don\u0027t need to check the status here, having a skipped reason is good enough.",
+      "revId": "6567296544f7b6dc2478943ea9379fb7b06ef7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35aaa88a_24857375",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-18T06:27:13Z",
+      "side": 1,
+      "message": "it seems everything above here could be simplified to:\n\nconst summary \u003d resultToDisplay.failureReason?.primaryErrorMessage || resultToDisplay.failureReason?.errors?.[0]?.message || resulToDisplay?.skippedReason.reasonMessage;",
+      "revId": "6567296544f7b6dc2478943ea9379fb7b06ef7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc7f840_2acc1050",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-18T06:27:13Z",
+      "side": 1,
+      "message": "Can you put a TODO here to fetch any text-artifact content?  This isn\u0027t going to be very interesting without it, but it is beyond the scope of this CL.",
+      "revId": "6567296544f7b6dc2478943ea9379fb7b06ef7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
