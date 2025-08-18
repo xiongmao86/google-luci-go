@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac0ed2e_fe19c4c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-18T05:28:10Z",
+      "side": 1,
+      "message": "demo: https://18840-886506f-heidichan-summary-to-invocation-dot-luci-milo-dev.appspot.com/ui/",
+      "revId": "6567296544f7b6dc2478943ea9379fb7b06ef7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
