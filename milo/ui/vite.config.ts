@@ -21,7 +21,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import tsconfigPaths from 'vite-tsconfig-paths';
 
 import { devServer } from './dev_utils/dev_server';
-import { HASH_TAG, importMapPlugin } from './dev_utils/import_map_plugin';
+import { importMapPlugin } from './dev_utils/import_map_plugin';
 import { localAuthPlugin } from './dev_utils/local_auth_plugin';
 import { preloadModulesPlugin } from './dev_utils/preload_modules_plugin';
 import { previewServer } from './dev_utils/preview_server';
@@ -99,8 +99,8 @@ export default defineConfig(({ mode }) => {
       sourcemap: true,
       rollupOptions: {
         output: {
-          chunkFileNames: `immutable/[name]-${HASH_TAG}.js`,
-          entryFileNames: `immutable/[name]-${HASH_TAG}.js`,
+          chunkFileNames: `immutable/[name].js`,
+          entryFileNames: `immutable/[name].js`,
         },
         // Silence source map generattion warning. This is a workaround for
         // https://github.com/vitejs/vite/issues/15012.
@@ -131,7 +131,6 @@ export default defineConfig(({ mode }) => {
       virtualSettingsJs,
       overrideMiloHost,
       defineRoutesRegex,
-      preloadModulesPlugin(),
       localAuthPlugin(),
       devServer(env),
       previewServer(path.join(__dirname, baseOutDir), env),
@@ -147,6 +146,7 @@ export default defineConfig(({ mode }) => {
       // several seconds, which increases the chance of user getting the new
       // version of LUCI UI when they refresh the page.
       importMapPlugin(),
+      preloadModulesPlugin(),
       // Needed to add workbox powered service workers, which enables us to
       // implement some cache strategy that's not possible with regular HTTP
       // cache due to dynamic URLs.
