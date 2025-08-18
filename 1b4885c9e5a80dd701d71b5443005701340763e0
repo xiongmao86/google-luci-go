@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f655d2b_2ea08d1c",
+        "filename": "auth/client/cmd/luci-auth-ssh-plugin/ssh_plugin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-18T23:10:14Z",
+      "side": 1,
+      "message": "Recommend breaking out the conn construction to a helper func.",
+      "revId": "1b4885c9e5a80dd701d71b5443005701340763e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
