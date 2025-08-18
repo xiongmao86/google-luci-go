@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ea7bbd_447c42bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-18T17:33:46Z",
+      "side": 1,
+      "message": "LGTM, thanks for updating how the survey is intialized!",
+      "revId": "500761e2bcd3a006eb2e158cdea5bef64ac03d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
