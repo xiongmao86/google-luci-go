@@ -33,6 +33,24 @@
       "message": "Consider adding OWNERS file to common/ssh or moving it out of `common`. This is not very common usage of ssh.",
       "revId": "41e2202ceb4cb7c4b03982f3d32546a93af21902",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e335d5b1_636eeaaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-18T23:52:20Z",
+      "side": 1,
+      "message": "Done. Need a re-stamp (vote outdated by newly added owners file)",
+      "parentUuid": "8f2bad88_9e46cbf3",
+      "revId": "41e2202ceb4cb7c4b03982f3d32546a93af21902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
