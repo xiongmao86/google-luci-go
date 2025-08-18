@@ -29,6 +29,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/common/ssh"
+	"go.chromium.org/luci/common/system/signals"
 )
 
 func main() {
@@ -43,22 +44,61 @@ func main() {
 
 	ctx := context.Background()
 	ctx = gologger.StdConfig.Use(ctx)
-	if f.Verbose {
-		ctx = logging.SetLevel(ctx, logging.Debug)
-	} else {
-		ctx = logging.SetLevel(ctx, logging.Warning)
-	}
 
-	if err := sshHelperMain(ctx, f); err != nil {
-		// Propagate exit code if available.
-		if err, ok := err.(*exec.ExitError); ok {
-			os.Exit(err.ExitCode())
+	switch f.Mode {
+	case modePassthrough:
+		if f.Verbose {
+			ctx = logging.SetLevel(ctx, logging.Debug)
+		} else {
+			ctx = logging.SetLevel(ctx, logging.Warning)
 		}
 
-		// Other errors.
-		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
+		if err := sshHelperMain(ctx, f); err != nil {
+			// Propagate exit code if available.
+			if err, ok := err.(*exec.ExitError); ok {
+				os.Exit(err.ExitCode())
+			}
+
+			// Other errors.
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+
+	case modeStandalone:
+		if err := standaloneMain(ctx, f); err != nil {
+			logging.Errorf(ctx, "Standalone mode failed with: %v", err)
+			os.Exit(2)
+		}
 	}
+
+}
+
+func standaloneMain(ctx context.Context, r runArgs) error {
+	listener, err := net.Listen("tcp", fmt.Sprintf("localhost:%v", r.Port))
+	if err != nil {
+		return err
+	}
+	defer listener.Close()
+	logging.Infof(ctx, "Standalone ReAuth handler listening on: %v", listener.Addr().String())
+
+	handler := forwardingHandler{}
+	if !handler.available() {
+		logging.Errorf(ctx, "No challenge handler available")
+		return err
+	}
+
+	agent := ssh.ExtensionAgent{
+		UpstreamDialer: ssh.UpstreamWithFallback{},
+		Listener:       listener,
+		Dispatcher: map[string]ssh.AgentExtensionHandler{
+			reauth.SSHExtensionForwardedChallenge: handler.handle,
+		},
+	}
+
+	signals.HandleInterrupt(func() { agent.Close() })
+
+	// Blocks forever until agent.Close() is called.
+	return agent.ListenLoop(ctx)
 }
 
 func sshHelperMain(ctx context.Context, r runArgs) error {
