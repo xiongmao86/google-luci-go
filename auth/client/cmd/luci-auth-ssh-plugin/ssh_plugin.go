@@ -39,8 +39,18 @@ func (_ defaultAgentDialer) Dial(ctx context.Context) (ssh.AgentConn, error) {
 		return nil, fmt.Errorf("no available SSH Agent socket, %s isn't set", reauth.EnvSSHAuthSock)
 	}
 
-	// TODO(b/415121564): Add support for dialing TCP sockets.
+	// If the address can be parsed as a TCP address, try it first.
+	if tcpAddr, err := net.ResolveTCPAddr("tcp", sshAuthSock); err == nil {
+		tcpConn, err := net.DialTCP("tcp", nil, tcpAddr)
+		if err != nil {
+			logging.Errorf(ctx, "Unable to dial TCP socket: %v", err)
+			// Continue and try dialing with unix socket.
+		} else {
+			return ssh.NewAgentConn(tcpConn), nil
+		}
+	}
 
+	// Otherwise use Unix domain socket.
 	c, err := net.Dial("unix", sshAuthSock)
 	if err != nil {
 		return nil, err
