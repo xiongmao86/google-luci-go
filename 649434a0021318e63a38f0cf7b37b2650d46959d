@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02905daa_5850ca94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-18T06:19:35Z",
+      "side": 1,
+      "message": "Is this work still required? I thought the code mirror issue was resolved? or does this fix something else?",
+      "revId": "649434a0021318e63a38f0cf7b37b2650d46959d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
