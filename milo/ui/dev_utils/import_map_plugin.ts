@@ -11,25 +11,23 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-import { createHash } from 'crypto';
-import * as path from 'path';
 
-import { PluginOption } from 'vite';
-// While it's possible that the web may have newer/different standards for
-// sourcemap URLs. In the worst case, we will only break the source map not
-// the actual production code.
-const SOURCE_MAPPING_URL_RE = /^\/\/# sourceMappingURL=(.+)$/m;
-// Note that 7d608c4 is not the actual hash, it's just a randomly generated
-// string that reduces the chance of collision.
-export const HASH_TAG = '<luci-ui-contenthash-7d608c4>';
-/**
- * Given a URL `path` from a URL `base` path, returns the absolute URL path.
- */
-function absUrlPath(base: string, path: string) {
-  const PLACEHOLDER_DOMAIN = 'http://placeholder.domain/';
-  const url = new URL(path, PLACEHOLDER_DOMAIN + base);
-  return url.toString().slice(PLACEHOLDER_DOMAIN.length);
+import { createHash } from 'crypto';
+import path from 'path';
+
+import { OutputAsset, OutputChunk } from 'rollup';
+import { Plugin } from 'vite';
+
+export function isChunk(
+  chunk: OutputAsset | OutputChunk,
+): chunk is OutputChunk {
+  return chunk.type === 'chunk';
 }
+
+function calculateHash(data: string): string {
+  return createHash('md5').update(data).digest('hex').slice(0, 8);
+}
+
 /**
  * A Vite plugin that uses the import map to support adding hashes to the
  * generated files without adding hashes to the import statements. As a result,
@@ -41,73 +39,44 @@ function absUrlPath(base: string, path: string) {
  * change symbol assignment after minification in most (all?) files causing a
  * wide spread cache invalidation. The exact trigger is unknown.
  *
- * Use `HASH_TAG` instead of [hash] in the entry and chunk filenames to
- * ensure that the hash is not resolved by the bundler at build time (and
- * therefore prevent cascading hash updates).
+ * Add the [hash] to the filenames after the build time, so we have initial
+ * file names in the imports. This way we can leverage the importmaps and
+ * prevent cascading hash updates.
  */
-export function importMapPlugin(): PluginOption {
+export function importMapPlugin(): Plugin {
   let base = '';
-  let importMap: { [key: string]: string } = {};
+  const importMap: Record<string, string> = {};
   return {
     name: 'luci-ui-import-map',
     configResolved(config) {
       base = config.base;
-      importMap = {};
     },
     generateBundle(_opts, bundle) {
-      // Map old sourcemap filenames (with content hash placeholder) to new
-      // sourcemap filenames (with the real content hash).
-      const smFilenameMap: { [key: string]: string } = {};
-      const chunkNames = Object.keys(bundle).sort();
-      for (const chunkName of chunkNames) {
-        const chunk = bundle[chunkName];
-        if (chunk.type !== 'chunk') {
-          continue;
+      for (const chunk of Object.values(bundle).filter(isChunk)) {
+        const hash = calculateHash(chunk.code);
+        const newFileName = chunk.fileName.replace('.js', `-${hash}.js`);
+
+        const mapFileName = `${chunk.fileName}.map`;
+        const sourceMapAsset = bundle[mapFileName];
+        // If the sourcemap exists adjust also it's filename
+        if (sourceMapAsset) {
+          const newMapFileName = `${newFileName}.map`;
+
+          // Manually update the sourceMappingURL comment in the JS code
+          chunk.code = chunk.code.replace(
+            `//# sourceMappingURL=${path.basename(mapFileName)}`,
+            `//# sourceMappingURL=${path.basename(newMapFileName)}`,
+          );
+
+          sourceMapAsset.fileName = newMapFileName;
         }
-        // Replace the HASH_TAG in the filename with actual content hash of the
-        // file so we can cache those files without running into version
-        // resolution issue.
-        const contentHash = createHash('md5')
-          .update(chunk.code)
-          .digest('hex')
-          .slice(0, 8);
-        const hashedFilename = chunk.fileName.replace(HASH_TAG, contentHash);
+
         importMap[path.join(base, chunk.fileName)] = path.join(
           base,
-          hashedFilename,
+          newFileName,
         );
-        // Record the sourcemap URL and fill the content hash placeholder. Store
-        // the mapping so it can be used to update sourcemap chunk filenames
-        // later.
-        const match = SOURCE_MAPPING_URL_RE.exec(chunk.code);
-        if (match) {
-          const resolvedSM = absUrlPath(chunk.fileName, match[1]);
-          smFilenameMap[resolvedSM] = absUrlPath(
-            chunk.fileName,
-            match[1].replace(HASH_TAG, contentHash),
-          );
-        }
-        // Populate the content hash placeholder in the filename and the
-        // sourcemap URL.
-        chunk.fileName = hashedFilename;
-        chunk.code = chunk.code.replace(SOURCE_MAPPING_URL_RE, (url) =>
-          url.replace(HASH_TAG, contentHash),
-        );
-      }
-      // Fill the content hash placeholder in all the sourcemap filenames.
-      for (const chunk of Object.values(bundle)) {
-        if (chunk.type !== 'asset' || !chunk.fileName.endsWith('.map')) {
-          continue;
-        }
-        const newFilename = smFilenameMap[absUrlPath('', chunk.fileName)];
-        // It's possible that another plugin can create a sourcemap for a file
-        // that's not process by the regular pipeline (e.g. virtual modules?).
-        // In that case we don't need to do anything for it if it's not using
-        // the HASH_TAG anyway.
-        if (!newFilename) {
-          continue;
-        }
-        chunk.fileName = newFilename;
+
+        chunk.fileName = newFileName;
       }
     },
     transformIndexHtml: (html) => {
