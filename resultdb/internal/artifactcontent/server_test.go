@@ -62,14 +62,14 @@ func TestGenerateSignedURL(t *testing.T) {
 		})
 
 		t.Run(`Basic case`, func(t *ftt.Test) {
-			url, exp, err := s.GenerateSignedURL(ctx, "request.example.com", "invocations/inv/artifacts/a")
+			url, exp, err := s.GenerateSignedURL(ctx, "request.example.com", "invocations/inv/artifacts/a", nil)
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, url, should.HavePrefix("https://results.usercontent.example.com/invocations/inv/artifacts/a?token="))
 			assert.Loosely(t, exp, should.Match(clock.Now(ctx).UTC().Add(time.Hour)))
 		})
 
 		t.Run(`Escaped test id`, func(t *ftt.Test) {
-			url, exp, err := s.GenerateSignedURL(ctx, "request.example.com", "invocations/inv/tests/t%2Ft/results/r/artifacts/a")
+			url, exp, err := s.GenerateSignedURL(ctx, "request.example.com", "invocations/inv/tests/t%2Ft/results/r/artifacts/a", nil)
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, url, should.HavePrefix("https://results.usercontent.example.com/invocations/inv/tests/t%2Ft/results/r/artifacts/a?token="))
 			assert.Loosely(t, exp, should.Match(clock.Now(ctx).UTC().Add(time.Hour)))
@@ -156,7 +156,7 @@ func TestServeContent(t *testing.T) {
 
 		t.Run(`Escaped test id`, func(t *ftt.Test) {
 			newArt("tr/t/r", "a", "sha256:deadbeef", []byte("contents"))
-			u, _, err := s.GenerateSignedURL(ctx, "request.example.com", "invocations/inv/tests/t/results/r/artifacts/a")
+			u, _, err := s.GenerateSignedURL(ctx, "request.example.com", "invocations/inv/tests/t/results/r/artifacts/a", nil)
 			assert.Loosely(t, err, should.BeNil)
 			res, actualContents := fetch(t, u)
 			assert.Loosely(t, res.StatusCode, should.Equal(http.StatusOK))
@@ -165,7 +165,7 @@ func TestServeContent(t *testing.T) {
 
 		t.Run(`limit`, func(t *ftt.Test) {
 			newArt("tr/t/r", "a", "sha256:deadbeef", []byte("contents"))
-			u, _, err := s.GenerateSignedURL(ctx, "request.example.com", "invocations/inv/tests/t/results/r/artifacts/a")
+			u, _, err := s.GenerateSignedURL(ctx, "request.example.com", "invocations/inv/tests/t/results/r/artifacts/a", nil)
 			assert.Loosely(t, err, should.BeNil)
 
 			t.Run(`empty`, func(t *ftt.Test) {
@@ -211,7 +211,7 @@ func TestServeContent(t *testing.T) {
 
 		t.Run(`E2E with RBE-CAS`, func(t *ftt.Test) {
 			newArt("", "rbe", "sha256:deadbeef", []byte("first "), []byte("second"))
-			u, _, err := s.GenerateSignedURL(ctx, "request.example.com", "invocations/inv/artifacts/rbe")
+			u, _, err := s.GenerateSignedURL(ctx, "request.example.com", "invocations/inv/artifacts/rbe", nil)
 			assert.Loosely(t, err, should.BeNil)
 
 			t.Run(`Not found`, func(t *ftt.Test) {
