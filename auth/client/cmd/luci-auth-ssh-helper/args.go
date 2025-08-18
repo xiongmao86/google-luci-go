@@ -27,9 +27,14 @@ import (
 type helperMode string
 
 const (
+	// Acts as a SSH binary wrapper, starts a SSH agent that listens for
+	// ReAuth challenge, and proxies other SSH agent commands to the existing
+	// SSH_AUTH_SOCK.
 	modePassthrough helperMode = "passthrough"
 
-	// TODO(b/415121564): standalone (agent daemon) mode
+	// Runs standalone, starts a TCP listener that accepts and handles ReAuth
+	// challenges.
+	modeStandalone helperMode = "standalone"
 )
 
 type runArgs struct {
@@ -40,6 +45,11 @@ type runArgs struct {
 	// SSH tty.
 	Verbose bool
 
+	// For `modeStandalone`, the TCP port to listen on.
+	//
+	// For security reason, the TCP listener always binds to `localhost`.
+	Port int
+
 	// Args to be passed to the `ssh`` binary.
 	SSHArgs []string
 }
@@ -49,10 +59,13 @@ func (f *runArgs) registerFlags(fs *flag.FlagSet) {
 		luciflag.NewChoice(
 			(*string)(&f.Mode),
 			string(modePassthrough),
+			string(modeStandalone),
 		),
 		"mode",
-		fmt.Sprintf("Operation mode, choose from: %v, default: %v", modePassthrough, modePassthrough),
+		fmt.Sprintf("Operation mode, choose from: %v, %v, default: %v", modePassthrough, modeStandalone, modePassthrough),
 	)
+
+	fs.IntVar(&f.Port, "port", 0, "When running with -mode=standalone, the TCP port to listen on for incoming connections. This port always binds to `localhost`.")
 
 	fs.BoolVar(&f.Verbose, "verbose", false, "Enables verbose logging. This might mess up the SSH terminal output")
 }
@@ -77,6 +90,10 @@ func parseArgs(osArgs []string) (runArgs, error) {
 		fmt.Fprintf(os.Stderr, "  * To replace `ssh` command: `%v -- [ssh_opts] [user@]host`\n", arg0)
 		fmt.Fprintf(os.Stderr, "    You must use \"--\" to mark the beginning of ssh arguments.\n")
 		fmt.Fprintf(os.Stderr, "\n")
+		fmt.Fprintf(os.Stderr, "  * To use this tool on its own: %v -mode=standalone -port=<PORT>\n", arg0)
+		fmt.Fprintf(os.Stderr, "    This opens a TCP listener on localhost:<PORT> to handle ReAuth challenge.\n")
+		fmt.Fprintf(os.Stderr, "    You need to setup port forwarding and send ReAuth challenges to the above port.\n")
+		fmt.Fprintf(os.Stderr, "\n")
 		fmt.Fprintf(os.Stderr, "Flags:\n")
 		fs.PrintDefaults()
 	}
@@ -88,6 +105,11 @@ func parseArgs(osArgs []string) (runArgs, error) {
 	// Defaults to passthrough mode.
 	if r.Mode == "" {
 		r.Mode = modePassthrough
+	}
+
+	// Check port range.
+	if r.Port < 0 || r.Port > 65535 {
+		return r, fmt.Errorf("Invalid port: %v, port must be within range [0, 65535].", r.Port)
 	}
 
 	r.SSHArgs = fs.Args()
