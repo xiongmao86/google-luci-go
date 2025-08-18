@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { OutputAsset, OutputChunk } from 'rollup';
+
 /**
  * Get a boolean from the envDir.
  *
@@ -30,4 +32,10 @@ export function getBoolEnv(
     return false;
   }
   return null;
+}
+
+export function isNonEntryChunk(
+  chunk: OutputAsset | OutputChunk,
+): chunk is OutputChunk {
+  return chunk.type === 'chunk' && !chunk.isEntry;
 }

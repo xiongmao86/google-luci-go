@@ -12,7 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import path from 'path';
+
 import { Plugin } from 'vite';
+
+import { isNonEntryChunk } from './utils';
 
 /**
  * Insert a `preloadModules` global function.
@@ -20,20 +24,21 @@ import { Plugin } from 'vite';
  * `preloadModules` preloads all lazy-loaded JS assets when invoked.
  */
 export function preloadModulesPlugin(): Plugin {
+  let base = '';
   return {
     // We cannot implement this as a virtual module or a replace variable
     // plugin because we need all the modules to be generated.
     name: 'luci-ui-preload-modules',
+    configResolved(config) {
+      base = config.base;
+    },
     transformIndexHtml: (html, ctx) => {
-      const jsChunks = Object.keys(ctx.bundle || {})
-        // Prefetch all JS files so users are less likely to run into errors
-        // when navigating between views after a new LUCI UI version is
-        // deployed.
-        .filter((name) => name.match(/^immutable\/.+\.js$/))
-        // Don't need to prefetch the entry file since it's loaded as a
-        // script tag already.
-        .filter((name) => name !== ctx.chunk?.fileName)
-        .map((name) => `/ui/${name}`);
+      // Prefetch all JS files so users are less likely to run into errors
+      // when navigating between views after a new LUCI UI version is
+      // deployed.
+      // Don't need to prefetch the entry file since it's loaded as a
+      // script tag already.
+      const jsChunks = Object.values(ctx.bundle || {}).filter(isNonEntryChunk);
 
       // Sort the chunks to ensure the generated prefetch tags are
       // deterministic.
@@ -41,7 +46,7 @@ export function preloadModulesPlugin(): Plugin {
 
       const preloadScript = `
         function preloadModules() {
-          ${jsChunks.map((c) => `import('${c}');\n`).join('')}
+          ${jsChunks.map((c) => `import('${path.join(base, c.fileName)}');\n`).join('')}
         }
       `;
 
