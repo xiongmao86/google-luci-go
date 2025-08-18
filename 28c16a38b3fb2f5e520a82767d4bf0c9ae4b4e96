@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "644eba44_f509c203",
+        "filename": "common/ssh/agent.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-18T22:56:15Z",
+      "side": 1,
+      "message": "s/an/a/",
+      "range": {
+        "startLine": 253,
+        "startChar": 24,
+        "endLine": 253,
+        "endChar": 26
+      },
+      "revId": "28c16a38b3fb2f5e520a82767d4bf0c9ae4b4e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
