@@ -123,6 +123,24 @@
       "parentUuid": "3b765bf2_367eb60b",
       "revId": "9400d08221954fb8858565cf633fd4824449978d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "181a2952_e3283e21",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/device_list_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-08-18T17:34:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c53b5f57_78ac2c52",
+      "revId": "9400d08221954fb8858565cf633fd4824449978d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
