@@ -51,6 +51,24 @@
       "parentUuid": "8f2bad88_9e46cbf3",
       "revId": "41e2202ceb4cb7c4b03982f3d32546a93af21902",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26e52767_6713e6ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-19T20:50:14Z",
+      "side": 1,
+      "message": "(in the future, I\u0027d recommend making a new CL to add the OWNERS so you don\u0027t lose the stamp for this one (or you can rebase this one after you land the OWNERS one so you don\u0027t need vadimsh))",
+      "parentUuid": "e335d5b1_636eeaaa",
+      "revId": "41e2202ceb4cb7c4b03982f3d32546a93af21902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
