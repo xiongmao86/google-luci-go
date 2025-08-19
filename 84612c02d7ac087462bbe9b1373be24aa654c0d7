@@ -16,6 +16,24 @@
       "message": "Optional: I think semantically, this should belong to validateUpdateRootInvocationRequest, instead of verifyUpdateRootInvocationPermissions (we will need to move validateUpdateRootInvocationRequest in front of verifyUpdateRootInvocationPermissions though)",
       "revId": "84612c02d7ac087462bbe9b1373be24aa654c0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5db7c866_738bd38e",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-19T03:53:12Z",
+      "side": 1,
+      "message": "I think we want to perform permission check before any validation (https://google.aip.dev/211). We just do minimal check here that is required for the permission check to work.",
+      "parentUuid": "07be1805_b3903e75",
+      "revId": "84612c02d7ac087462bbe9b1373be24aa654c0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
