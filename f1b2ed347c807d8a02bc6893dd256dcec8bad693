@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70aef066_3f2d3946",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-19T03:09:07Z",
+      "side": 1,
+      "message": "Should we include the LLM model here?",
+      "range": {
+        "startLine": 331,
+        "startChar": 5,
+        "endLine": 331,
+        "endChar": 25
+      },
+      "revId": "f1b2ed347c807d8a02bc6893dd256dcec8bad693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
