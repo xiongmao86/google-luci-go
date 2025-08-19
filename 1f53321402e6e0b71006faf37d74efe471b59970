@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53de7502_b289170b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T02:32:59Z",
+      "side": 1,
+      "message": "Looks good!",
+      "revId": "1f53321402e6e0b71006faf37d74efe471b59970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242ca67e_b9ce6257",
+        "filename": "resultdb/internal/masking/work_units.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T02:32:59Z",
+      "side": 1,
+      "message": "For debugging, maybe we could make this more human-readable...\n\nE.g. if it the access is masked, use \"+m\" or \"+masked\"\nIf the view is full, use \"+f\" or \"+full\".\n\nN.B. Both masked and full is a bit contradictory, it ends up being the same as just masked.\n\nNon-masked / basic is probably the default so no need to encode that.\n\nSimilarly no access path will not reach here so we can ignore it (or panic)",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 49
+      },
+      "revId": "1f53321402e6e0b71006faf37d74efe471b59970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6beca84f_ec00b473",
@@ -14,6 +54,110 @@
       "writtenOn": "2025-08-14T05:37:36Z",
       "side": 1,
       "message": "this comment is from [1], but how does the etag been used in browser cache? we don\u0027t seem to put in response header. \n\n[1]https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/analysis/rpc/rules.go;l\u003d1016?q\u003druleetag\u0026ss\u003dchromium",
+      "revId": "1f53321402e6e0b71006faf37d74efe471b59970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e78b64c4_5446cd5e",
+        "filename": "resultdb/internal/masking/work_units.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T02:32:59Z",
+      "side": 1,
+      "message": "You\u0027re right. Besides which, we do not map resource names into the URL like the assumed by aip.dev, so they will not be browser cachable anyway (the idea /prpc/luci.resultdb.v1.ResultDB/GetWorkUnit endpoint is browser cachable because it always returns the same values is nonsense... moreover pRPC uses the POST method and not GET so it will not work anyway.)\n\nMaybe you can fix up the comment, but the goal is to implement ETags correctly w.r.t AIP-154 even if the transport layer is pRPC or gRPC and not a HTTP REST API and therefore the browser will not be able to cache the resource.",
+      "parentUuid": "6beca84f_ec00b473",
+      "revId": "1f53321402e6e0b71006faf37d74efe471b59970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "066d65c3_7b86c036",
+        "filename": "resultdb/internal/masking/work_units_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T02:32:59Z",
+      "side": 1,
+      "message": "See above - this should never be hit in real life, maybe focus on more interesting test cases (masked + full or none)?",
+      "range": {
+        "startLine": 53,
+        "startChar": 10,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "1f53321402e6e0b71006faf37d74efe471b59970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0acad355_48ba50b4",
+        "filename": "resultdb/internal/services/recorder/create_work_unit_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T02:32:59Z",
+      "side": 1,
+      "message": "optional: Some test in (Batch)GetWorkUnit to confirm a value is set?",
+      "range": {
+        "startLine": 830,
+        "startChar": 4,
+        "endLine": 830,
+        "endChar": 5
+      },
+      "revId": "1f53321402e6e0b71006faf37d74efe471b59970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1bcf49c_0766312d",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T02:32:59Z",
+      "side": 1,
+      "message": "nit: drop the \u0027.\u0027 from the error to be consistent with other errors.",
+      "range": {
+        "startLine": 77,
+        "startChar": 137,
+        "endLine": 77,
+        "endChar": 138
+      },
+      "revId": "1f53321402e6e0b71006faf37d74efe471b59970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f528fa9_a43c2bca",
+        "filename": "resultdb/internal/services/recorder/update_work_unit_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T02:32:59Z",
+      "side": 1,
+      "message": "It may be cleaner to do:\n\nreq.WorkUnit.Etag \u003d masking.WorkUnitETag(expectedWURow.LastUpdated, ...)\n\nand not rely on calling UpdateWorkUnit twice, this will shorten the test and check that it can work the first time too.",
       "revId": "1f53321402e6e0b71006faf37d74efe471b59970",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
