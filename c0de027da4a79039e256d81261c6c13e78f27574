@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e2f5219_d93cf17c",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T02:39:35Z",
+      "side": 1,
+      "message": "I think we should only do something if the work unit is currently active, currently we allow the FinalizeStartTime to be set again even if it is already FINALIZING. That doesn\u0027t seem right...",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 51
+      },
+      "revId": "c0de027da4a79039e256d81261c6c13e78f27574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
