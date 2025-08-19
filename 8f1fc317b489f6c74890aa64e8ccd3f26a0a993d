@@ -34,6 +34,24 @@
       "parentUuid": "f38f7227_dc3b02d0",
       "revId": "8f1fc317b489f6c74890aa64e8ccd3f26a0a993d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a34a590_928bcf81",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/args.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-19T05:38:13Z",
+      "side": 1,
+      "message": "How about\n\n(mode \u003d \"connect\" / \"daemon\") * (SSH_AUTH_SOCK \u003d set / unset)?\n\n- connect + *: the original mode\n- daemon + SSH_AUTH_SOCK: I want to enhance my existing SSH agent\n- daemon + no SSH_AUTH_SOCK:  \"standalone\" / i want to do port forwarding",
+      "parentUuid": "823c8df6_e685661e",
+      "revId": "8f1fc317b489f6c74890aa64e8ccd3f26a0a993d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
