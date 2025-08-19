@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29464cd_8b4ce59c",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-19T05:22:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72d1e048_ebc4919f",
+      "range": {
+        "startLine": 98,
+        "startChar": 20,
+        "endLine": 98,
+        "endChar": 35
+      },
+      "revId": "6567296544f7b6dc2478943ea9379fb7b06ef7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a059f7e_60620db4",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-18T06:27:13Z",
       "side": 1,
       "message": "what if results is empty?",
+      "range": {
+        "startLine": 171,
+        "startChar": 30,
+        "endLine": 171,
+        "endChar": 41
+      },
+      "revId": "6567296544f7b6dc2478943ea9379fb7b06ef7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed6ad4e_15828a5d",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-19T05:22:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a059f7e_60620db4",
       "range": {
         "startLine": 171,
         "startChar": 30,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab20a393_7c82fe6f",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-19T05:22:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b5e128e_072e0581",
+      "revId": "6567296544f7b6dc2478943ea9379fb7b06ef7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b22266a0_0e48cd73",
@@ -94,6 +160,24 @@
       "writtenOn": "2025-08-18T06:27:13Z",
       "side": 1,
       "message": "There is no else case here, meaning you can fall through and display nothing.",
+      "revId": "6567296544f7b6dc2478943ea9379fb7b06ef7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "175481dd_96760284",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-19T05:22:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b22266a0_0e48cd73",
       "revId": "6567296544f7b6dc2478943ea9379fb7b06ef7a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +199,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e4efbe_420deaab",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-19T05:22:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e490e35b_1b6c44b4",
+      "revId": "6567296544f7b6dc2478943ea9379fb7b06ef7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35aaa88a_24857375",
@@ -132,6 +234,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "649347f2_fdabdc86",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-19T05:22:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35aaa88a_24857375",
+      "revId": "6567296544f7b6dc2478943ea9379fb7b06ef7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbc7f840_2acc1050",
@@ -145,6 +265,24 @@
       "writtenOn": "2025-08-18T06:27:13Z",
       "side": 1,
       "message": "Can you put a TODO here to fetch any text-artifact content?  This isn\u0027t going to be very interesting without it, but it is beyond the scope of this CL.",
+      "revId": "6567296544f7b6dc2478943ea9379fb7b06ef7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d66de11_aa72b948",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-19T05:22:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbc7f840_2acc1050",
       "revId": "6567296544f7b6dc2478943ea9379fb7b06ef7a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

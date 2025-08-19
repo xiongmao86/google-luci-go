@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8029c819_9bb0cccf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-19T05:22:33Z",
+      "side": 1,
+      "message": "copy button issue should be fixed as well \nhttps://screenshot.googleplex.com/9nL22FNxfB6jYZ8",
+      "revId": "d7545f518b6696d82eaf4687f5db5b842539ee8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
