@@ -60,6 +60,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5cad5c3_bb2d9c0e",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T05:15:40Z",
+      "side": 1,
+      "message": "nit: For sake of correct change detection (see `updated` below), we probably should move these updates behind a conditional that checks the new value is different to the current value. Ditto state, tags, properties, instructions.",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 12
+      },
+      "revId": "2442218be9c44b123ebb7bea65ad15c99c25f03e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62b64fd7_90eb5033",
         "filename": "resultdb/internal/services/recorder/update_work_unit_test.go",
         "patchSetId": 8
@@ -71,6 +94,29 @@
       "writtenOn": "2025-08-19T03:09:48Z",
       "side": 1,
       "message": "Add test case: finalized work unit",
+      "revId": "2442218be9c44b123ebb7bea65ad15c99c25f03e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c55da5a8_2f9d7aea",
+        "filename": "resultdb/internal/services/recorder/update_work_unit_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T05:15:40Z",
+      "side": 1,
+      "message": "everything from state (line 399) onwards seems like an end-to-end test.\n\nMaybe this should validate the \"base case\" request is valid and the other test cases only modify that request?",
+      "range": {
+        "startLine": 650,
+        "startChar": 2,
+        "endLine": 650,
+        "endChar": 34
+      },
       "revId": "2442218be9c44b123ebb7bea65ad15c99c25f03e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
