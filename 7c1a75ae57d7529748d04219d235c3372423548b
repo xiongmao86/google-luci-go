@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d8465d9_eeb98122",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T10:37:10Z",
+      "side": 1,
+      "message": "I see. This does make request retries unsafe, particularly in case of an update that transitions the resource to FINALIZING.\n\nFor reliability reasons, we want our calls to be retriable - otherwise any service flake or load shedding (even from WAI sources such as k8s or load balancer autoscaling) is going to manifest in the customer application. Ideally we have this turned on automatically in a way that will not add complexity to the customer application (e.g. via configuring the grpc client to do retries behind the scenes; we do not want to force use of etag atomic read-update loop if the use case does not require it). I believe Alan has already configured this for the go client.\n\nEven prior to this change, I think we already have a bit of a problem in this department as the first update to FINALIZING state could race with a transition to FINALIZED. This is because the API as currently written violates https://google.aip.dev/129 by making state both client and server-owned.\n\nWe also have an idempotence problem in the case of two updates racing or an update  using etags; a repeated attempt will bail even if the first one succeeded because the etag now mismatches.\n\nLet\u0027s chat tomorrow about how to resolve this. I suspect the correct approach is to add request_ids to the request and mandate their use: https://google.aip.dev/155\nSome Spanner schema may be required to support this.",
+      "parentUuid": "c4fce72d_ca7ee622",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 64
+      },
+      "revId": "7c1a75ae57d7529748d04219d235c3372423548b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c76da9af_69c6fd0d",
         "filename": "resultdb/internal/services/recorder/update_root_invocation.go",
         "patchSetId": 2
