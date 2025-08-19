@@ -16,6 +16,24 @@
       "message": "Recommend breaking out the conn construction to a helper func.",
       "revId": "1b4885c9e5a80dd701d71b5443005701340763e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14848c1c_20bec401",
+        "filename": "auth/client/cmd/luci-auth-ssh-plugin/ssh_plugin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-19T05:36:21Z",
+      "side": 1,
+      "message": "Done.\n\nTweaked a bit so TCP/Unix dial now shares a similar resolve-\u003edial/fail logic",
+      "parentUuid": "7f655d2b_2ea08d1c",
+      "revId": "1b4885c9e5a80dd701d71b5443005701340763e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
