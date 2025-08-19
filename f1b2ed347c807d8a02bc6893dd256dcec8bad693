@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8bd6960_6abac9b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-19T11:31:42Z",
+      "side": 1,
+      "message": "Nevermind, I think we still need this from LUCI Bisection side.",
+      "parentUuid": "a4ef2fb2_495be98c",
+      "revId": "f1b2ed347c807d8a02bc6893dd256dcec8bad693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70aef066_3f2d3946",
@@ -36,6 +54,53 @@
         "startChar": 5,
         "endLine": 331,
         "endChar": 25
+      },
+      "revId": "f1b2ed347c807d8a02bc6893dd256dcec8bad693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "584d4a63_33c1260c",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-19T11:31:42Z",
+      "side": 1,
+      "message": "Actually if we use the AI Server in https://docs.google.com/document/d/1DsKIpEyW0a_r_p6iOeCqZqCN_KvyobqgZ9NOP_NhTxg/edit?tab\u003dt.0,, LLM model should be recorded at the AI Server side, so I resolved this comment.",
+      "parentUuid": "70aef066_3f2d3946",
+      "range": {
+        "startLine": 331,
+        "startChar": 5,
+        "endLine": 331,
+        "endChar": 25
+      },
+      "revId": "f1b2ed347c807d8a02bc6893dd256dcec8bad693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdbf58a7_41c4f478",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-19T11:31:42Z",
+      "side": 1,
+      "message": "In which case the GenAI Analysis is canceled? It is just a call to the AI Server/Gemini right?",
+      "range": {
+        "startLine": 579,
+        "startChar": 73,
+        "endLine": 579,
+        "endChar": 99
       },
       "revId": "f1b2ed347c807d8a02bc6893dd256dcec8bad693",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
