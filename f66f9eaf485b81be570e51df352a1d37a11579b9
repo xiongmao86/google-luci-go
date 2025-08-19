@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "291caba5_0159a08d",
+        "filename": "cipd/appengine/impl/slsa/vsa.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-19T15:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c29d0cfa_12f77e28",
+      "range": {
+        "startLine": 84,
+        "startChar": 3,
+        "endLine": 84,
+        "endChar": 8
+      },
+      "revId": "f66f9eaf485b81be570e51df352a1d37a11579b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee004555_760573ea",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-14T07:35:31Z",
       "side": 1,
       "message": "since the oauth scope publishes the bcid term, maybe just call this stuff \u0027bcid-service\u0027?",
+      "range": {
+        "startLine": 125,
+        "startChar": 36,
+        "endLine": 125,
+        "endChar": 47
+      },
+      "revId": "f66f9eaf485b81be570e51df352a1d37a11579b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35c2ba81_cffe367e",
+        "filename": "cipd/appengine/impl/slsa/vsa.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-19T15:12:16Z",
+      "side": 1,
+      "message": "do you mean we can software-verifier as bcid-service or this package?",
+      "parentUuid": "ee004555_760573ea",
       "range": {
         "startLine": 125,
         "startChar": 36,
@@ -78,6 +126,24 @@
       "side": 1,
       "message": "Maybe...though vsa here means Verification Summary Attestation (VSA) not VerifySoftwareArtifact (VSA) which is confusing.",
       "parentUuid": "40dc9ef1_356afbac",
+      "revId": "f66f9eaf485b81be570e51df352a1d37a11579b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd72dc0_1a606957",
+        "filename": "cipd/appengine/push_bq_schema.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-19T15:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c921a421_f6fc5578",
       "revId": "f66f9eaf485b81be570e51df352a1d37a11579b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

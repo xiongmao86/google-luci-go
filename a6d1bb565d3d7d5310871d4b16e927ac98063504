@@ -291,6 +291,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aa903e86_831e2042",
+        "filename": "cipd/appengine/impl/bcid/vsa.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-19T15:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34fdcc9f_c1ae2b58",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 2
+      },
+      "revId": "a6d1bb565d3d7d5310871d4b16e927ac98063504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0e9bafd6_095706c8",
         "filename": "cipd/appengine/impl/bcid/vsa.go",
         "patchSetId": 3
