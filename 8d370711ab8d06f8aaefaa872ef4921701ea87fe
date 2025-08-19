@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c66db2_37c931a6",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/args.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-19T20:58:48Z",
+      "side": 1,
+      "message": "nit: s/a/an/\n\n(\"an\" is used before a vowel sound when you read it; SSH is pronounced as \"ess-ess-eitch\" so it starts with a vowel sound.) https://www.merriam-webster.com/grammar/is-it-a-or-an",
+      "range": {
+        "startLine": 38,
+        "startChar": 41,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "8d370711ab8d06f8aaefaa872ef4921701ea87fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4474a3c7_9fb80b4b",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/args.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-19T20:58:48Z",
+      "side": 1,
+      "message": "nit: extra random space",
+      "range": {
+        "startLine": 41,
+        "startChar": 40,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "8d370711ab8d06f8aaefaa872ef4921701ea87fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bd336cf_1c5ea934",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/args.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-19T20:58:48Z",
+      "side": 1,
+      "message": "nit: suggest \"choose from: A (default), B\" so you don\u0027t have to pass modeConnect twice (and makes it slightly less difficult to visually check)",
+      "revId": "8d370711ab8d06f8aaefaa872ef4921701ea87fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
