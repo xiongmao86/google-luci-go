@@ -42,7 +42,7 @@ import { FilterBarContainer } from '@/generic_libs/components/filter/filter_bar_
 import {
   ColumnDefinition,
   RowData,
-  TreeTable,
+  VirtualTreeTable,
 } from '@/generic_libs/components/table';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 import {
@@ -410,7 +410,7 @@ export function TestVariantsTable({
           <CircularProgress />
         </Box>
       )}
-      <TreeTable
+      <VirtualTreeTable
         data={rows}
         columns={columns}
         expandedRowIds={expandedNodes}
