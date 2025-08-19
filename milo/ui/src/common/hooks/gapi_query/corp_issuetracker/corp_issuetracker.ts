@@ -12,12 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { UseQueryResult } from '@tanstack/react-query';
-
 import {
   WrapperInfiniteQueryOptions,
   WrapperQueryOptions,
 } from '@/common/types/query_wrapper_options';
+import { UseQueryResult } from '@tanstack/react-query';
 
 import { useGapiQuery, useInfiniteGapiQuery } from '../gapi_query';
 
