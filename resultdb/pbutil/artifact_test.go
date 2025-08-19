@@ -169,3 +169,68 @@ func TestIsTextArtifact(t *testing.T) {
 		})
 	})
 }
+
+func TestParseRbeURI(t *testing.T) {
+	t.Parallel()
+	ftt.Run("ParseRbeURI", t, func(t *ftt.Test) {
+		t.Run("Valid URI with blob", func(t *ftt.Test) {
+			project, instance, resourceType, resourceIdentifier, err := ParseRbeURI("projects/my-proj/instances/default/blobs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/0")
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, project, should.Equal("my-proj"))
+			assert.Loosely(t, instance, should.Equal("default"))
+			assert.Loosely(t, resourceType, should.Equal("blobs"))
+			assert.Loosely(t, resourceIdentifier, should.Equal("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/0"))
+		})
+
+		t.Run("Valid URI with action", func(t *ftt.Test) {
+			project, instance, resourceType, resourceIdentifier, err := ParseRbeURI("projects/my-proj/instances/default/actions/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, project, should.Equal("my-proj"))
+			assert.Loosely(t, instance, should.Equal("default"))
+			assert.Loosely(t, resourceType, should.Equal("actions"))
+			assert.Loosely(t, resourceIdentifier, should.Equal("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"))
+		})
+
+		t.Run("Empty URI", func(t *ftt.Test) {
+			_, _, _, _, err := ParseRbeURI("")
+			assert.Loosely(t, err, should.NotBeNil)
+			assert.Loosely(t, err, should.ErrLike("invalid RBE URI format"))
+		})
+
+		t.Run("Missing projects prefix", func(t *ftt.Test) {
+			_, _, _, _, err := ParseRbeURI("my-proj/instances/default/blobs/abc/123")
+			assert.Loosely(t, err, should.NotBeNil)
+			assert.Loosely(t, err, should.ErrLike("invalid RBE URI format"))
+		})
+
+		t.Run("Missing instances", func(t *ftt.Test) {
+			_, _, _, _, err := ParseRbeURI("projects/my-proj/default/blobs/abc/123")
+			assert.Loosely(t, err, should.NotBeNil)
+			assert.Loosely(t, err, should.ErrLike("invalid RBE URI format"))
+		})
+
+		t.Run("Missing resource type", func(t *ftt.Test) {
+			_, _, _, _, err := ParseRbeURI("projects/my-proj/instances/default")
+			assert.Loosely(t, err, should.NotBeNil)
+			assert.Loosely(t, err, should.ErrLike("invalid RBE URI format"))
+		})
+
+		t.Run("Missing resource identifier", func(t *ftt.Test) {
+			_, _, _, _, err := ParseRbeURI("projects/my-proj/instances/default/blobs/")
+			assert.Loosely(t, err, should.NotBeNil)
+			assert.Loosely(t, err, should.ErrLike("invalid RBE URI format"))
+		})
+
+		t.Run("Empty project", func(t *ftt.Test) {
+			_, _, _, _, err := ParseRbeURI("projects//instances/default/blobs/abc/123")
+			assert.Loosely(t, err, should.NotBeNil)
+			assert.Loosely(t, err, should.ErrLike("invalid RBE URI format"))
+		})
+
+		t.Run("Empty instance", func(t *ftt.Test) {
+			_, _, _, _, err := ParseRbeURI("projects/my-proj/instances//blobs/abc/123")
+			assert.Loosely(t, err, should.NotBeNil)
+			assert.Loosely(t, err, should.ErrLike("invalid RBE URI format"))
+		})
+	})
+}
