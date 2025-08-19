@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8c295cd_a04a050d",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T03:04:34Z",
+      "side": 1,
+      "message": "We need to validate the root invocation is not in FINALIZED state before we attempt any update.",
+      "revId": "7c1a75ae57d7529748d04219d235c3372423548b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "898a4e2a_a7163aca",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T03:04:34Z",
+      "side": 1,
+      "message": "We should only allow a transition to FINALIZING if the root invocation is active.\nOtherwise we will update the FinalizeStartTime unnecessarily (which records the time the transition to FINALIZING occurred). We also create another task unncessarily.",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 64
+      },
+      "revId": "7c1a75ae57d7529748d04219d235c3372423548b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c76da9af_69c6fd0d",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T03:04:34Z",
+      "side": 1,
+      "message": "nit: Maybe add a comment to explain the root invocation update token is the same as the root invocation.\n\nOr add a validateRootInvocationUpdateToken that calls into validateWorkUnitUpdateToken so we capture that detail in only one place.",
+      "revId": "7c1a75ae57d7529748d04219d235c3372423548b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ebf80d5_3072538d",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T03:04:34Z",
+      "side": 1,
+      "message": "can we investigate moving away from AdvancedSemantics? Allowing them is a maintainability risk for us going forward -\u003e see https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/common/proto/mask/mask.go;l\u003d75?q\u003dAdvancedSemantics\u0026type\u003dcs\n\nDitto for UpdateWorkUnit.\n\nIIRC, the only thing that needs it is extended_properties on work units, but we might be able to design a different solution for that. (e.g. add_extended_properties, remove_extended_properties)",
+      "range": {
+        "startLine": 289,
+        "startChar": 80,
+        "endLine": 289,
+        "endChar": 97
+      },
+      "revId": "7c1a75ae57d7529748d04219d235c3372423548b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "458a353e_ec44561d",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T03:04:34Z",
+      "side": 1,
+      "message": "add test case: finalized root invocation?",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 325,
+        "endChar": 4
+      },
+      "revId": "7c1a75ae57d7529748d04219d235c3372423548b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
