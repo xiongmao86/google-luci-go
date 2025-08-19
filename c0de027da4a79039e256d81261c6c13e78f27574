@@ -22,6 +22,30 @@
       },
       "revId": "c0de027da4a79039e256d81261c6c13e78f27574",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9c71ae_b68b75bc",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-19T07:54:46Z",
+      "side": 1,
+      "message": "work unit can only be active at this point due to the check in mutateWorkUnit.",
+      "parentUuid": "8e2f5219_d93cf17c",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 51
+      },
+      "revId": "c0de027da4a79039e256d81261c6c13e78f27574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
