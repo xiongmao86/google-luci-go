@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c684e72_49ca8d27",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T10:44:55Z",
+      "side": 1,
+      "message": "By being locked into the old deserialiser I think we are going to be cut off from bug-fixes and features that come with newer protobuf versions. Migrating some previous stuff I found that the old deserialiser is more permissive than the new one (it allows timestamps with more precision than is representable with the proto), meaning migrating caused breakage (the clients that broke were generating handcrafted protoJSON). I\u0027m not sure if the old deserialiser is being maintained at all.\n\nAs we are going to have to update all the UpdateInvocation call sites this seems like a good opportunity to eliminate this piece of tech debt.",
+      "parentUuid": "be04e11e_1600f299",
+      "range": {
+        "startLine": 289,
+        "startChar": 80,
+        "endLine": 289,
+        "endChar": 97
+      },
+      "revId": "7c1a75ae57d7529748d04219d235c3372423548b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "458a353e_ec44561d",
         "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
         "patchSetId": 2
