@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "36cb09cb_d243f429",
+        "filename": "luci_notify/notify/builder_health_notifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-08-19T20:59:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5d1343e_923b45bd",
+      "revId": "515f90b5ed57dafc2dfa4c9861c8199b216d6081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6993e359_b9fd46b5",
         "filename": "luci_notify/notify/builder_health_notifier.go",
         "patchSetId": 1
@@ -48,6 +66,30 @@
       "writtenOn": "2025-08-19T04:58:05Z",
       "side": 1,
       "message": "optional: this could be extracted into a seperate function, `sortBuilderByName(builders)` or similar.",
+      "range": {
+        "startLine": 287,
+        "startChar": 2,
+        "endLine": 289,
+        "endChar": 4
+      },
+      "revId": "515f90b5ed57dafc2dfa4c9861c8199b216d6081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a2a783_e5d2b395",
+        "filename": "luci_notify/notify/builder_health_notifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-08-19T20:59:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "500bd52f_c7a5b523",
       "range": {
         "startLine": 287,
         "startChar": 2,
