@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ceb51d5_11dedcfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T03:09:48Z",
+      "side": 1,
+      "message": "Sorry for the drive-by comments...",
+      "revId": "2442218be9c44b123ebb7bea65ad15c99c25f03e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63c9c15f_e03662bd",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T03:09:48Z",
+      "side": 1,
+      "message": "Can we find a solution that would allow us to get off advanced semantics? It is a maintainability risk going forward because it anchors us to a deprecated deserializer and a set of hacks [1].\n\nI think the only thing that requires it may be extended_properties, but we may be able to design a different solution for that (e.g. add_extended_properties, remove_extended_properties collections at the UpdateWorkUnit proto level).\n\n[1] https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/common/proto/mask/mask.go;l\u003d75?q\u003dAdvancedSemantics\u0026type\u003dcs",
+      "range": {
+        "startLine": 67,
+        "startChar": 68,
+        "endLine": 67,
+        "endChar": 91
+      },
+      "revId": "2442218be9c44b123ebb7bea65ad15c99c25f03e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b64fd7_90eb5033",
+        "filename": "resultdb/internal/services/recorder/update_work_unit_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T03:09:48Z",
+      "side": 1,
+      "message": "Add test case: finalized work unit",
+      "revId": "2442218be9c44b123ebb7bea65ad15c99c25f03e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
