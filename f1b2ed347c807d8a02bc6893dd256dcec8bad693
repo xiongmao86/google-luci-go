@@ -104,6 +104,30 @@
       },
       "revId": "f1b2ed347c807d8a02bc6893dd256dcec8bad693",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a09d1419_8d65c26c",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-08-19T18:11:48Z",
+      "side": 1,
+      "message": "Yes, only nthsection analysis would be cancelled. Removed the condition which won\u0027t happen.",
+      "parentUuid": "fdbf58a7_41c4f478",
+      "range": {
+        "startLine": 579,
+        "startChar": 73,
+        "endLine": 579,
+        "endChar": 99
+      },
+      "revId": "f1b2ed347c807d8a02bc6893dd256dcec8bad693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
