@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5e6ec36_573c691b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4110386
+      },
+      "writtenOn": "2025-08-19T05:33:33Z",
+      "side": 1,
+      "message": "Comment removed by: Mike Frysinger; Reason: \u003cspam\u003e",
+      "tag": "mailMessageId\u003d\u003cCAK-v\u003dg16-MLuQAqsdNZ2cT5_jBLQyF9H8Z0+\u003df9U5Rtd_rdygw@mail.gmail.com\u003e",
+      "revId": "95bce67e77051c9003a6ef69b7dc164681677a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f032d907_c675ad86",
