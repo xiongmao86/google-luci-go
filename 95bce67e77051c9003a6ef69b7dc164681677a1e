@@ -34,6 +34,24 @@
       "message": "For sake of correct change detection (see `updated` field below), these updates should probably be behind a conditional that checks if the new value is different to the current value.",
       "revId": "95bce67e77051c9003a6ef69b7dc164681677a1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d8c593_6e716839",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-19T05:57:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f032d907_c675ad86",
+      "revId": "95bce67e77051c9003a6ef69b7dc164681677a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
