@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d9b23c_88669e9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-08-19T03:05:27Z",
+      "side": 1,
+      "message": "Verified the E2E testing with a local RDB server:\n- RPC explorer: https://screenshot.googleplex.com/4aPBfqcqECPX7Bf\n- RDB dev DB instance: http://screen/6WCsrLTJrCn25on\n\nPlease take another look at the CL again.",
+      "revId": "76d347b1ad7416866203b01c1bc4f64d43aee680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
