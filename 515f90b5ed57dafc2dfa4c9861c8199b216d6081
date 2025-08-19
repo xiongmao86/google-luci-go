@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6993e359_b9fd46b5",
+        "filename": "luci_notify/notify/builder_health_notifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-19T00:21:02Z",
+      "side": 1,
+      "message": "very optional nit: it would probably be cleaner to define a struct holding all three things and have a single channel.",
+      "revId": "515f90b5ed57dafc2dfa4c9861c8199b216d6081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
