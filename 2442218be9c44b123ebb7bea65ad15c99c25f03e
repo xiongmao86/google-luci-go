@@ -106,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba9ddc9_d6c31e58",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-20T06:36:28Z",
+      "side": 1,
+      "message": "Discussed offline. The Advance semantics is not needed for extended properties (and the standard field mask doesn\u0027t care whether the field specified in the fieldMask exist or not). So the flag is removed.",
+      "parentUuid": "b95ed5d0_afd05633",
+      "range": {
+        "startLine": 67,
+        "startChar": 68,
+        "endLine": 67,
+        "endChar": 91
+      },
+      "revId": "2442218be9c44b123ebb7bea65ad15c99c25f03e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5cad5c3_bb2d9c0e",
