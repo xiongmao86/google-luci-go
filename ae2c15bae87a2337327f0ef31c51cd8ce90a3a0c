@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4521478c_f53e35eb",
+        "filename": "milo/ui/src/generic_libs/components/table/table_tree.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-20T03:53:39Z",
+      "side": 1,
+      "message": "I think a better solution would be to have a row id generator passed in as a param and use that if the function is provided other wise just use row.id, this is a generic lib file and we are adding info which is only useful for test variants which makes it less generic.",
+      "revId": "ae2c15bae87a2337327f0ef31c51cd8ce90a3a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
