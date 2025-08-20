@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b95ed5d0_afd05633",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-20T00:25:36Z",
+      "side": 1,
+      "message": "Do you have time to action this TODO in a follow-up? If not, it may be better to delete the support for extended properties now, as it is an API breaking change to do it later.",
+      "parentUuid": "b99a5115_f8512601",
+      "range": {
+        "startLine": 67,
+        "startChar": 68,
+        "endLine": 67,
+        "endChar": 91
+      },
+      "revId": "2442218be9c44b123ebb7bea65ad15c99c25f03e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5cad5c3_bb2d9c0e",
