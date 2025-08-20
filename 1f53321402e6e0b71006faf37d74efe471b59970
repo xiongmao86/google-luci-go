@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f7b64d_0b218308",
+        "filename": "resultdb/internal/masking/work_units.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-20T01:05:39Z",
+      "side": 1,
+      "message": "Done. Add +f for full view, +l for limited access.",
+      "parentUuid": "242ca67e_b9ce6257",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 49
+      },
+      "revId": "1f53321402e6e0b71006faf37d74efe471b59970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6beca84f_ec00b473",
@@ -99,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebe1fd6b_0ef65a80",
+        "filename": "resultdb/internal/masking/work_units_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-20T01:05:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "066d65c3_7b86c036",
+      "range": {
+        "startLine": 53,
+        "startChar": 10,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "1f53321402e6e0b71006faf37d74efe471b59970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0acad355_48ba50b4",
@@ -112,6 +160,30 @@
       "writtenOn": "2025-08-19T02:32:59Z",
       "side": 1,
       "message": "optional: Some test in (Batch)GetWorkUnit to confirm a value is set?",
+      "range": {
+        "startLine": 830,
+        "startChar": 4,
+        "endLine": 830,
+        "endChar": 5
+      },
+      "revId": "1f53321402e6e0b71006faf37d74efe471b59970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b5cf07a_13e1f50b",
+        "filename": "resultdb/internal/services/recorder/create_work_unit_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-20T01:05:39Z",
+      "side": 1,
+      "message": "right, the unit test failed for (Batch)GetWorkUnit any way. Just fixed them.",
+      "parentUuid": "0acad355_48ba50b4",
       "range": {
         "startLine": 830,
         "startChar": 4,
@@ -145,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d4d587_25a93444",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-20T01:05:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1bcf49c_0766312d",
+      "range": {
+        "startLine": 77,
+        "startChar": 137,
+        "endLine": 77,
+        "endChar": 138
+      },
+      "revId": "1f53321402e6e0b71006faf37d74efe471b59970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f528fa9_a43c2bca",
@@ -158,6 +254,24 @@
       "writtenOn": "2025-08-19T02:32:59Z",
       "side": 1,
       "message": "It may be cleaner to do:\n\nreq.WorkUnit.Etag \u003d masking.WorkUnitETag(expectedWURow.LastUpdated, ...)\n\nand not rely on calling UpdateWorkUnit twice, this will shorten the test and check that it can work the first time too.",
+      "revId": "1f53321402e6e0b71006faf37d74efe471b59970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "990ae228_7f2fc173",
+        "filename": "resultdb/internal/services/recorder/update_work_unit_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-20T01:05:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f528fa9_a43c2bca",
       "revId": "1f53321402e6e0b71006faf37d74efe471b59970",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
