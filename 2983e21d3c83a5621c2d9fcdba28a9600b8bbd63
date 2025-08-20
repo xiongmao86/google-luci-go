@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a69cdc52_8d3e0f53",
+        "filename": "milo/ui/src/test_investigation/components/artifacts/artifact_content/artifact_summary_view.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-20T03:51:49Z",
+      "side": 1,
+      "message": "nit: by default it is undefined, also you can get rid of the let and make it a const:\n\n```\nconst [compactDuration] \u003d currentResult.duration \u0026\u0026 displayCompactDuration(parseProtoDuration(currentResult.duration)) || [];\n```",
+      "revId": "2983e21d3c83a5621c2d9fcdba28a9600b8bbd63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
