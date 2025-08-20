@@ -16,6 +16,24 @@
       "message": "I think a better solution would be to have a row id generator passed in as a param and use that if the function is provided other wise just use row.id, this is a generic lib file and we are adding info which is only useful for test variants which makes it less generic.",
       "revId": "ae2c15bae87a2337327f0ef31c51cd8ce90a3a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4980cf6_56299b8f",
+        "filename": "milo/ui/src/generic_libs/components/table/table_tree.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-20T04:13:16Z",
+      "side": 1,
+      "message": "hmm... I meant to make the row.id value incorporate the variant hash when it is created as the tree is built.  There shouldn\u0027t be any modifications to this file at all.",
+      "parentUuid": "4521478c_f53e35eb",
+      "revId": "ae2c15bae87a2337327f0ef31c51cd8ce90a3a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
