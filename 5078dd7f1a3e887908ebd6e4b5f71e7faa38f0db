@@ -22,6 +22,30 @@
       },
       "revId": "5078dd7f1a3e887908ebd6e4b5f71e7faa38f0db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a496dbbf_0f08e12d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-20T12:48:52Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "f947a265_452d2eed",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "5078dd7f1a3e887908ebd6e4b5f71e7faa38f0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
