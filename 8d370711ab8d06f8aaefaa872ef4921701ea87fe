@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cfcdbd8_7a3e50f7",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/args.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-20T00:22:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7c66db2_37c931a6",
+      "range": {
+        "startLine": 38,
+        "startChar": 41,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "8d370711ab8d06f8aaefaa872ef4921701ea87fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4474a3c7_9fb80b4b",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fef79303_da1cfa31",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/args.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-20T00:22:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4474a3c7_9fb80b4b",
+      "range": {
+        "startLine": 41,
+        "startChar": 40,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "8d370711ab8d06f8aaefaa872ef4921701ea87fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bd336cf_1c5ea934",
@@ -60,6 +108,24 @@
       "writtenOn": "2025-08-19T20:58:48Z",
       "side": 1,
       "message": "nit: suggest \"choose from: A (default), B\" so you don\u0027t have to pass modeConnect twice (and makes it slightly less difficult to visually check)",
+      "revId": "8d370711ab8d06f8aaefaa872ef4921701ea87fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0817ff29_9bdde8f9",
+        "filename": "auth/client/cmd/luci-auth-ssh-helper/args.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-20T00:22:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bd336cf_1c5ea934",
       "revId": "8d370711ab8d06f8aaefaa872ef4921701ea87fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
