@@ -16,6 +16,23 @@
       "message": "ptal, I wasn\u0027t very smart 😭",
       "revId": "675d5c093cac4561ea20a245708afd197acf1547",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "939a16e5_425c8627",
+        "filename": "auth/client/cmd/luci-auth-ssh-plugin/ssh_plugin_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-20T21:34:34Z",
+      "side": 1,
+      "message": "Use t.Cleanup(), defer is unreliable in (parallel) tests",
+      "revId": "675d5c093cac4561ea20a245708afd197acf1547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
