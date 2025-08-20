@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83f3104d_bebab4b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-08-20T03:57:21Z",
+      "side": 1,
+      "message": "This CL is in good shape and ready for review now.\n\nVerified it by E2E testing:\n- Test with ResultDB SA: Successfully read and fetched artifacts from the signedURL based on RbeURI: http://screen/ATEwQEz6jWZrKx5\n- Test with Android project-scoped account: Ran into a permission issue from LUCI Auth dev as expected because LUCI Auth dev doesn\u0027t support the project scoped account in RBE-CAS view access (http://gpaste/5129005803765760). Need to test project-scoped accounts in ResultDB Prod.",
+      "revId": "0010d290ea4ac90f4292a8f668789fbd5b7e7a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
