@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3f7e9f2_801571f7",
+        "filename": "milo/ui/src/generic_libs/components/table/table_tree.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-20T02:06:10Z",
+      "side": 1,
+      "message": "This disables some optimizations, can you fix the row.id instead? e.g. put the variant hash into it?",
+      "revId": "4402b09c55b6359f90d8191e1c241670802d8dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
