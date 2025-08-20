@@ -18,17 +18,22 @@
 package streamclient
 
 import (
+	"context"
 	"io"
 	"net"
 	"os"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/system/unixsock"
 
 	"go.chromium.org/luci/logdog/client/butlerlib/streamproto"
 )
 
 type unixDialer struct {
 	path string
+
+	done func() error
 }
 
 var _ dialer = (*unixDialer)(nil)
@@ -70,16 +75,39 @@ func (u *unixDialer) DialDgramStream(f streamproto.Flags) (DatagramStream, error
 	return &datagramStreamWriter{conn}, nil
 }
 
+func (u *unixDialer) Close() error {
+	if u.done != nil {
+		return u.done()
+	}
+	return nil
+}
+
 func init() {
 	protocolRegistry["unix"] = func(address string) (dialer, error) {
-		// Ensure that the supplied address exists and is a named pipe.
-		info, err := os.Lstat(address)
+		shortPath, cleanupShortPath, err := unixsock.Shorten(address)
 		if err != nil {
-			return nil, errors.Fmt("failed to stat file [%s]: %s", address, err)
+			return nil, errors.Fmt("failed to prepare Unix socket path for dialing: %w", err)
+		}
+		defer func() {
+			if err == nil {
+				return
+			}
+			// The short path is not usable, clean it up right now.
+			if err := cleanupShortPath(); err != nil {
+				logging.Warningf(context.Background(), "Failed to cleanup short path: %s", err)
+			}
+		}()
+		var info os.FileInfo
+		// Ensure that the supplied address exists and is a named pipe.
+		info, err = os.Lstat(shortPath)
+		if err != nil {
+			err = errors.Fmt("failed to stat file [%s]: %s", shortPath, err)
+			return nil, err
 		}
 		if info.Mode()&os.ModeSocket == 0 {
-			return nil, errors.Fmt("not a named pipe: [%s]", address)
+			err = errors.Fmt("not a named pipe: [%s]", shortPath)
+			return nil, err
 		}
-		return &unixDialer{address}, nil
+		return &unixDialer{path: shortPath, done: cleanupShortPath}, nil
 	}
 }

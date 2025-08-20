@@ -18,10 +18,13 @@
 package streamclient
 
 import (
+	"io/ioutil"
 	"net"
 	"os"
+	"path/filepath"
 	"testing"
 
+	"go.chromium.org/luci/common/system/unixsock"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -37,18 +40,83 @@ func TestUnixClient(t *testing.T) {
 		defer cancel()
 
 		f, err := os.CreateTemp("", "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		name := f.Name()
-		assert.Loosely(t, f.Close(), should.BeNil)
-		assert.Loosely(t, os.Remove(name), should.BeNil)
+		assert.NoErr(t, f.Close())
+		assert.NoErr(t, os.Remove(name))
 
 		dataChan := acceptOne(func() (net.Listener, error) {
 			var lc net.ListenConfig
 			return lc.Listen(ctx, "unix", name)
 		})
 		client, err := New("unix:"+name, "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		runWireProtocolTest(ctx, t, dataChan, client, true)
+	})
+
+	ftt.Run(`test unix with long path`, t, func(t *ftt.Test) {
+		defer timebomb()()
+
+		ctx, cancel := mkTestCtx()
+		defer cancel()
+
+		tmp := t.TempDir()
+		longDir := tmp
+		for i := 0; i < 20; i++ {
+			longDir = filepath.Join(longDir, "0123456789")
+		}
+		assert.NoErr(t, os.MkdirAll(longDir, 0777))
+		f, err := ioutil.TempFile(longDir, "")
+		assert.NoErr(t, err)
+		name := f.Name()
+		assert.NoErr(t, f.Close())
+		assert.NoErr(t, os.Remove(name))
+
+		short, cleanUp, err := unixsock.Shorten(name)
+		assert.NoErr(t, err)
+		defer cleanUp()
+
+		dataChan := acceptOne(func() (net.Listener, error) {
+			var lc net.ListenConfig
+			return lc.Listen(ctx, "unix", short)
+		})
+		client, err := New("unix:"+name, "")
+		assert.NoErr(t, err)
+
+		runWireProtocolTest(ctx, t, dataChan, client, true)
+	})
+
+	ftt.Run(`test unix with wrong long path`, t, func(t *ftt.Test) {
+		defer timebomb()()
+
+		ctx, cancel := mkTestCtx()
+		defer cancel()
+
+		// Path used for listening.
+		f, err := ioutil.TempFile("", "")
+		assert.NoErr(t, err)
+		name := f.Name()
+		assert.NoErr(t, f.Close())
+		assert.NoErr(t, os.Remove(name))
+
+		// Wrong path used for dialing.
+		tmp := t.TempDir()
+		longDir := tmp
+		for i := 0; i < 20; i++ {
+			longDir = filepath.Join(longDir, "0123456789")
+		}
+		assert.NoErr(t, os.MkdirAll(longDir, 0777))
+		wf, err := ioutil.TempFile(longDir, "")
+		assert.NoErr(t, err)
+		wName := wf.Name()
+		assert.NoErr(t, wf.Close())
+
+		_ = acceptOne(func() (net.Listener, error) {
+			var lc net.ListenConfig
+			return lc.Listen(ctx, "unix", name)
+		})
+		_, err = New("unix:"+wName, "")
+		assert.That(t, err, should.ErrLike("not a named pipe"))
 	})
 }

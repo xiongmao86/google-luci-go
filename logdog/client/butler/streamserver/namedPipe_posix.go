@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	log "go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/system/unixsock"
 )
 
 // maxPOSIXNamedSocketLength is the maximum length of a UNIX domain socket.
@@ -56,8 +57,9 @@ func newStreamServer(ctx context.Context, path string) (*StreamServer, error) {
 		path = abs
 	}
 
-	if len(path) > maxPOSIXNamedSocketLength {
-		return nil, errors.Fmt("path exceeds maximum length %d", maxPOSIXNamedSocketLength)
+	shortPath, cleanupShortPath, err := unixsock.Shorten(path)
+	if err != nil {
+		return nil, errors.Fmt("failed to prepare listening Unix socket path: %w", err)
 	}
 
 	ctx = log.SetField(ctx, "namedPipePath", path)
@@ -76,15 +78,16 @@ func newStreamServer(ctx context.Context, path string) (*StreamServer, error) {
 			os.Remove(path)
 
 			// Create a UNIX listener
-			l, err := net.Listen("unix", path)
+			l, err := net.Listen("unix", shortPath)
 			if err != nil {
 				return nil, err
 			}
 
 			ul := selfCleaningUNIXListener{
-				Context:  ctx,
-				Listener: l,
-				path:     path,
+				Context:          ctx,
+				Listener:         l,
+				path:             path,
+				cleanupShortPath: cleanupShortPath,
 			}
 			return mkListener(&ul), nil
 		},
@@ -101,7 +104,8 @@ type selfCleaningUNIXListener struct {
 	context.Context
 	net.Listener
 
-	path string
+	path             string
+	cleanupShortPath func() error
 }
 
 func (l *selfCleaningUNIXListener) Close() error {
@@ -110,6 +114,12 @@ func (l *selfCleaningUNIXListener) Close() error {
 			log.Fields{
 				log.ErrorKey: err,
 			}.Debugf(l, "Failed to remove named pipe file on Close().")
+		}
+
+		if err := l.cleanupShortPath(); err != nil {
+			log.Fields{
+				log.ErrorKey: err,
+			}.Debugf(l, "Failed to cleanup short POSIX server socket path on Close().")
 		}
 	}()
 

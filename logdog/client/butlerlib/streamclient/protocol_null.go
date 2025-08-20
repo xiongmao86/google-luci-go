@@ -44,6 +44,7 @@ func (nullDialerT) DialStream(forProcess bool, f streamproto.Flags) (io.WriteClo
 	}
 	return nullWriter, nil
 }
+func (nullDialerT) Close() error { return nil }
 
 func init() {
 	protocolRegistry["null"] = func(string) (dialer, error) { return nullDialer, nil }

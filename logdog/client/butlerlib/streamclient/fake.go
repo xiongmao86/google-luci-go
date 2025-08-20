@@ -148,6 +148,8 @@ func (d *fakeDialer) DialDgramStream(f streamproto.Flags) (DatagramStream, error
 	return d.getStream(f)
 }
 
+func (d *fakeDialer) Close() error { return nil }
+
 // These support NewFake and the "fake" protocol handler.
 var (
 	fakeRegistryMu sync.Mutex

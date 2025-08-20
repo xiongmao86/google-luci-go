@@ -50,6 +50,8 @@ func (d localDialer) DialDgramStream(f streamproto.Flags) (DatagramStream, error
 	return &datagramStreamWriter{w}, nil
 }
 
+func (d localDialer) Close() error { return nil }
+
 // NewLoopback makes a loopback Client attached to a Butler instance.
 //
 // The `butler` interface should be, exactly:
