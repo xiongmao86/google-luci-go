@@ -16,6 +16,24 @@
       "message": "Do we still need this one?",
       "revId": "60e2fe46eece37123d43651c37472f5c2ca7d102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd03bc0e_63f0ca85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-08-20T17:34:49Z",
+      "side": 1,
+      "message": "Ah totally forgot about it... I think it\u0027s still nice to have.",
+      "parentUuid": "f3292ece_34f709c5",
+      "revId": "60e2fe46eece37123d43651c37472f5c2ca7d102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
