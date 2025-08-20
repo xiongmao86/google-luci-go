@@ -189,7 +189,7 @@ export function TreeTable({
         <TableBody>
           {visibleRows.map((row) => (
             <TableRow
-              key={row.id}
+              key={`${row.id}${row.testVariant?.variantHash ? ` - ${row.testVariant.variantHash}` : ''}`}
               hover
               sx={{
                 minHeight: '36px',
