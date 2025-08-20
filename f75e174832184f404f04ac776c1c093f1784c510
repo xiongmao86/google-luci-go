@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac26e53_370fed52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-20T22:16:37Z",
+      "side": 1,
+      "message": "Writing a binary is straightforward, bundling it together with Swarming bot is not. Let\u0027s not write a binary that won\u0027t be used by anything.",
+      "revId": "f75e174832184f404f04ac776c1c093f1784c510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
