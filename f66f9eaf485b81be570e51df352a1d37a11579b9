@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c01334_878c57f3",
+        "filename": "cipd/appengine/impl/slsa/vsa.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-20T08:51:22Z",
+      "side": 1,
+      "message": "discussed offline",
+      "parentUuid": "35c2ba81_cffe367e",
+      "range": {
+        "startLine": 125,
+        "startChar": 36,
+        "endLine": 125,
+        "endChar": 47
+      },
+      "revId": "f66f9eaf485b81be570e51df352a1d37a11579b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40dc9ef1_356afbac",
