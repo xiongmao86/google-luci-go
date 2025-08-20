@@ -263,6 +263,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "221539f3_306ed0b2",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-20T07:30:10Z",
+      "side": 1,
+      "message": "As discussed offline, my comment here was actually partly incorrect.\n\nThe use of this library (mask.FromFieldMask) is not a problem, it is if we use anything that looks like advanced field semantics to the new deserialiser.\nTo steer clear of this, we need to change the validation criteria for extended_properties keys to exclude keys with double underscores \"__\" as they don\u0027t play nice with the protojson FieldMask serialiser/deserialiser.\n\nThen all field masks that are keying into the extended_properties map (allowed by aip.dev/161 and this RPC) will still look like normal proto field masks to the protojson deserialiser.\n\nFeel free to close and action in a follow-up.",
+      "parentUuid": "f8d83c03_14a4c8ef",
+      "range": {
+        "startLine": 289,
+        "startChar": 80,
+        "endLine": 289,
+        "endChar": 97
+      },
+      "revId": "7c1a75ae57d7529748d04219d235c3372423548b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "458a353e_ec44561d",
         "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
         "patchSetId": 2
