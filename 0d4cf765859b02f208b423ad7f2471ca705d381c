@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dfed8c4_2b95365e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-20T03:43:12Z",
+      "side": 1,
+      "message": "Demo: https://18849-69687c8-tainted-mwarton-passing-tests-dot-luci-milo-dev.appspot.com/ui/test-investigate/invocations/build-8706073250743136593",
+      "revId": "0d4cf765859b02f208b423ad7f2471ca705d381c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
