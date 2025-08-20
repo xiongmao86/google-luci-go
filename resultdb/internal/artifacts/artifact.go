@@ -80,6 +80,7 @@ func ParseParentID(parentID string) (testID, resultID string, err error) {
 // * ContentType
 // * Size
 // * GcsURI
+// * RbeURI
 // * RBECASHash
 func Read(ctx context.Context, name string) (*Artifact, error) {
 	invIDStr, testID, resultID, artifactID, err := pbutil.ParseArtifactName(name)
@@ -99,12 +100,14 @@ func Read(ctx context.Context, name string) (*Artifact, error) {
 	var contentType spanner.NullString
 	var size spanner.NullInt64
 	var gcsURI spanner.NullString
+	var rbeURI spanner.NullString
 	var rbeCASHash spanner.NullString
 	// Populate fields from Artifacts table.
 	err = spanutil.ReadRow(ctx, "Artifacts", invID.Key(parentID, artifactID), map[string]any{
 		"ContentType": &contentType,
 		"Size":        &size,
 		"GcsURI":      &gcsURI,
+		"RbeURI":      &rbeURI,
 		"RBECASHash":  &rbeCASHash,
 	})
 
@@ -118,6 +121,7 @@ func Read(ctx context.Context, name string) (*Artifact, error) {
 		ret.ContentType = contentType.StringVal
 		ret.SizeBytes = size.Int64
 		ret.GcsUri = gcsURI.StringVal
+		ret.RbeUri = rbeURI.StringVal
 		ret.RBECASHash = rbeCASHash.StringVal
 		return ret, nil
 	}
