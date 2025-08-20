@@ -22,6 +22,30 @@
       },
       "revId": "16042c33632e93224e87e9d5a785f719fb0cff91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "125f7c90_ab5cdb60",
+        "filename": "milo/ui/src/fleet/components/actions/autorepair/autorepair_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-20T09:40:51Z",
+      "side": 1,
+      "message": "There is a an enum of available platform used, for example, in the `PlatformSelector` component https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/milo/ui/src/fleet/components/platform_selector.tsx#33 we can probably re use the same one",
+      "parentUuid": "500140c5_1db47c81",
+      "range": {
+        "startLine": 56,
+        "startChar": 40,
+        "endLine": 56,
+        "endChar": 48
+      },
+      "revId": "16042c33632e93224e87e9d5a785f719fb0cff91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
