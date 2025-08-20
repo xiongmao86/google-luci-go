@@ -46,6 +46,30 @@
       },
       "revId": "16042c33632e93224e87e9d5a785f719fb0cff91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d630890d_6dcef4de",
+        "filename": "milo/ui/src/fleet/components/actions/autorepair/autorepair_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-20T20:26:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "125f7c90_ab5cdb60",
+      "range": {
+        "startLine": 56,
+        "startChar": 40,
+        "endLine": 56,
+        "endChar": 48
+      },
+      "revId": "16042c33632e93224e87e9d5a785f719fb0cff91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
