@@ -1,0 +1,339 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b70376b5_6ea59b7c",
+        "filename": "cipd/appengine/impl/repo/repo_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 3714,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-20T16:01:13Z",
+      "side": 1,
+      "message": "nit: avoid ftt for new tests, it\u0027s not needed or required. I think this could be:\n\n```\nfunc TestAttachMetadataVSA(...) {\n  t.Parallel()\n\n  withFakes :\u003d func(t testing.TB) (...) {\n    ...\n  }\n\n  t.Run(\"OK\", func(t *testing.T) {\n    t.Parallel()\n\n    fakes :\u003d withFakes(t)\n\n    // test body\n  }\n\n  t.Run(\"Fail\", ...)\n}\n```",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb669926_600cd18a",
+        "filename": "cipd/appengine/impl/repo/repo_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 3737,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-20T16:01:13Z",
+      "side": 1,
+      "message": "nit: for error checking, prefer `assert.NoErr(t, \u003cerr\u003e)` and `assert.ErrLike(t, \u003cerr\u003e, \u003cpattern/target_err\u003e)`.",
+      "range": {
+        "startLine": 3737,
+        "startChar": 2,
+        "endLine": 3737,
+        "endChar": 17
+      },
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08dd2a8_128c6454",
+        "filename": "cipd/appengine/impl/vsa/api/software_verifier_service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-20T16:01:13Z",
+      "side": 1,
+      "message": "all unused fields and enum values can be removed",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33598edf_15a02db9",
+        "filename": "cipd/appengine/impl/vsa/api/software_verifier_service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-20T16:01:13Z",
+      "side": 1,
+      "message": "add \"If/when this original proto/API becomes public, remove this copy.\"",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f73407_60f47123",
+        "filename": "cipd/appengine/impl/vsa/api/software_verifier_service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-20T16:01:13Z",
+      "side": 1,
+      "message": "reserved 1;",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d31d4e90_b2eed2c7",
+        "filename": "cipd/appengine/impl/vsa/api/software_verifier_service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-20T16:01:13Z",
+      "side": 1,
+      "message": "reserved 2;",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45c647bb_93bae4f5",
+        "filename": "cipd/appengine/impl/vsa/api/software_verifier_service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-20T16:01:13Z",
+      "side": 1,
+      "message": "reserved 4;",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e3a31c2_4d729663",
+        "filename": "cipd/appengine/impl/vsa/api/software_verifier_service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-20T16:01:13Z",
+      "side": 1,
+      "message": "separate file",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9339f2f_b5c97019",
+        "filename": "cipd/appengine/impl/vsa/vsa.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-20T16:01:13Z",
+      "side": 1,
+      "message": "is it possible to put the original cipd instance_id in here, too?",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "496acd9f_3c953e79",
+        "filename": "cipd/appengine/impl/vsa/vsa.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-20T16:01:13Z",
+      "side": 1,
+      "message": "there is no grpc endpoint? we have to use json/rest?",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdda3ac5_49018d8d",
+        "filename": "cipd/appengine/impl/vsa/vsa.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-20T16:01:13Z",
+      "side": 1,
+      "message": "VerifySoftwareArtifact: marshaling: ...",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 68
+      },
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adb5eb6a_30047a68",
+        "filename": "cipd/appengine/impl/vsa/vsa.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-20T16:01:13Z",
+      "side": 1,
+      "message": "request",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d842310_d57a6831",
+        "filename": "cipd/appengine/impl/vsa/vsa.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-20T16:01:13Z",
+      "side": 1,
+      "message": "request",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a79d58_9136c1d5",
+        "filename": "cipd/appengine/impl/vsa/vsa.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-20T16:01:13Z",
+      "side": 1,
+      "message": "VerifySoftwareArtifact: sending: ...",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c80e168_bf708093",
+        "filename": "cipd/appengine/impl/vsa/vsa.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-20T16:01:13Z",
+      "side": 1,
+      "message": "VerifySoftwareArtifact: reading response: ...",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb88b21b_391504eb",
+        "filename": "cipd/appengine/impl/vsa/vsa.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-20T16:01:13Z",
+      "side": 1,
+      "message": "VerifySoftwareArtifact: bad response status: ...",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c35832a2_bdbe4e9f",
+        "filename": "cipd/appengine/impl/vsa/vsa.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-20T16:01:13Z",
+      "side": 1,
+      "message": "VerifySoftwareArtifact: unmarshalling: ...",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da7f8c71_b6c44554",
+        "filename": "cipd/appengine/impl/vsa/vsa_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-20T16:01:13Z",
+      "side": 1,
+      "message": "same node about ftt",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0146211_223676c2",
+        "filename": "cipd/appengine/impl/vsa/vsa_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-20T16:01:13Z",
+      "side": 1,
+      "message": "(same nodes about assert.NoErr)",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
