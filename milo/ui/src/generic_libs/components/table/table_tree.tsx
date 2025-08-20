@@ -187,9 +187,9 @@ export function TreeTable({
           </TableRow>
         </TableHead>
         <TableBody>
-          {visibleRows.map((row) => (
+          {visibleRows.map((row, index) => (
             <TableRow
-              key={row.id}
+              key={`${row.id}-${index}`}
               hover
               sx={{
                 minHeight: '36px',
