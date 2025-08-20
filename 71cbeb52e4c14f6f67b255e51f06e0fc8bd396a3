@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "189882d0_61f81df9",
+        "filename": "milo/ui/src/fleet/components/info_tooltip/info_tooltip.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-20T15:18:04Z",
+      "side": 1,
+      "message": "Copied from `lease_state_info.tsx`",
+      "revId": "71cbeb52e4c14f6f67b255e51f06e0fc8bd396a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
