@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041e339a_9a82e430",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-21T04:04:12Z",
+      "side": 1,
+      "message": "can we add a test for this component?",
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d22b4e1d_cfee58dd",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-21T04:04:12Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think we need this variable, we use the provided props if they exist otherwise we use the state.",
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6dfffc9_df3e77e3",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-21T04:04:12Z",
+      "side": 1,
+      "message": "nit: use `sx` prop",
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ecb07a_bc7cc4e1",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-21T04:04:12Z",
+      "side": 1,
+      "message": "does this make it as big as the entire list?",
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad61e2f6_a34cb5e0",
+        "filename": "milo/ui/src/test_investigation/pages/invocation_page/invocation_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-21T04:04:12Z",
+      "side": 1,
+      "message": "does this mean that users would lose scroll position as the all the items will change and the new ones might be in the middle? or do we make sure that the next set items always appear after the current one?",
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a736ab08_02871c1e",
+        "filename": "milo/ui/src/test_investigation/utils/drawer_tree_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-21T04:04:12Z",
+      "side": 1,
+      "message": "is this change related?",
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
