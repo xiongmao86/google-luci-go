@@ -23,12 +23,12 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/grpc/appstatus"
-	"go.chromium.org/luci/server/span"
-
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/testutil"
 	"go.chromium.org/luci/resultdb/internal/testutil/insert"
+	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/server/span"
 )
 
 func TestMustParseName(t *testing.T) {
@@ -36,7 +36,7 @@ func TestMustParseName(t *testing.T) {
 
 	ftt.Run(`MustParseName`, t, func(t *ftt.Test) {
 		t.Run(`Parse`, func(t *ftt.Test) {
-			invID, testID, resultID, artifactID := MustParseName(
+			invID, testID, resultID, artifactID := MustParseLegacyName(
 				"invocations/a/tests/ninja:%2F%2Fchrome%2Ftest:foo_tests%2FBarTest.DoBaz/results/result5/artifacts/a")
 			assert.Loosely(t, invID, should.Equal(invocations.ID("a")))
 			assert.Loosely(t, testID, should.Equal("ninja://chrome/test:foo_tests/BarTest.DoBaz"))
@@ -50,7 +50,7 @@ func TestMustParseName(t *testing.T) {
 				"invocations/a/tests/b/exonerations/c",
 			}
 			for _, name := range invalidNames {
-				assert.Loosely(t, func() { MustParseName(name) }, should.Panic)
+				assert.Loosely(t, func() { MustParseLegacyName(name) }, should.Panic)
 			}
 		})
 	})
@@ -95,10 +95,20 @@ func TestRead(t *testing.T) {
 			a, err := Read(ctx, name)
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, a.Artifact, should.Match(&pb.Artifact{
-				Name:        name,
+				Name: name,
+				TestIdStructured: &pb.TestIdentifier{
+					ModuleName:        "legacy",
+					ModuleScheme:      "legacy",
+					ModuleVariant:     &pb.Variant{},
+					ModuleVariantHash: pbutil.VariantHash(&pb.Variant{}),
+					CaseName:          "t",
+				},
+				TestId:      "t",
+				ResultId:    "r",
 				ArtifactId:  "a",
 				ContentType: "text/plain",
 				SizeBytes:   54,
+				HasLines:    true,
 			}))
 		})
 
@@ -112,11 +122,21 @@ func TestRead(t *testing.T) {
 			a, err := Read(ctx, name)
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, a.Artifact, should.Match(&pb.Artifact{
-				Name:        name,
+				Name: name,
+				TestIdStructured: &pb.TestIdentifier{
+					ModuleName:        "legacy",
+					ModuleScheme:      "legacy",
+					ModuleVariant:     &pb.Variant{},
+					ModuleVariantHash: pbutil.VariantHash(&pb.Variant{}),
+					CaseName:          "t",
+				},
+				TestId:      "t",
 				ArtifactId:  "b",
+				ResultId:    "r",
 				ContentType: "text/plain",
 				SizeBytes:   54,
 				GcsUri:      "gs://test",
+				HasLines:    true,
 			}))
 		})
 	})
