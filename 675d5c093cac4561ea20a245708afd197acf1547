@@ -33,6 +33,24 @@
       "message": "Use t.Cleanup(), defer is unreliable in (parallel) tests",
       "revId": "675d5c093cac4561ea20a245708afd197acf1547",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e2612e_2e7c9537",
+        "filename": "auth/client/cmd/luci-auth-ssh-plugin/ssh_plugin_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-21T02:34:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "939a16e5_425c8627",
+      "revId": "675d5c093cac4561ea20a245708afd197acf1547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
