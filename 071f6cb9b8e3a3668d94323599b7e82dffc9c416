@@ -54,6 +54,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90f4f8ed_292d4803",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-21T06:09:28Z",
+      "side": 1,
+      "message": "nit: can also add to the sx prop as below",
+      "range": {
+        "startLine": 163,
+        "startChar": 16,
+        "endLine": 163,
+        "endChar": 21
+      },
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9ecb07a_bc7cc4e1",
         "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
         "patchSetId": 3
@@ -65,6 +88,121 @@
       "writtenOn": "2025-08-21T04:04:12Z",
       "side": 1,
       "message": "does this make it as big as the entire list?",
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a69a812_dd5db519",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-21T06:09:28Z",
+      "side": 1,
+      "message": "I think they\u0027re might be something wrong with the virtualize calculation / way its set up because its leaving a bunch of white space at the bottom of the table (https://screenshot.googleplex.com/AJ2sjb7a9cjyy9r). can leave it for now but can file a bug to look into it.",
+      "range": {
+        "startLine": 183,
+        "startChar": 12,
+        "endLine": 183,
+        "endChar": 18
+      },
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f1399f_dac69d8e",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-21T06:09:28Z",
+      "side": 1,
+      "message": "I (think?) we don\u0027t need this. seems to work fine on my end without.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 0
+      },
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c6da6f_eff9ea63",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-21T06:09:28Z",
+      "side": 1,
+      "message": "after fiddling with it, I think we should get rid of this line otherwise it causes white space on the right of the table and horizontal scroll. (https://screenshot.googleplex.com/C6nD2f5rL9UXqP7)",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 42
+      },
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f95cb959_4d20f035",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-21T06:09:28Z",
+      "side": 1,
+      "message": "Is this just to add an indent on the left? \nIf so, I think it might make more sense add \u002728px\u0027 instead of \u00270px\u0027 instead at line 258 below \u0026 get rid of this.",
+      "range": {
+        "startLine": 248,
+        "startChar": 27,
+        "endLine": 250,
+        "endChar": 28
+      },
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "417de2e2_8be48542",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-08-21T06:09:28Z",
+      "side": 1,
+      "message": "nit: probably not related to this CL but alignItems instead will center the row text properly",
+      "range": {
+        "startLine": 352,
+        "startChar": 42,
+        "endLine": 352,
+        "endChar": 56
+      },
       "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
