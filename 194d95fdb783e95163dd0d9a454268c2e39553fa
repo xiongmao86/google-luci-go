@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a102899f_dece1def",
+        "filename": "cipd/appengine/impl/repo/repo_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 3714,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-21T04:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b70376b5_6ea59b7c",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb669926_600cd18a",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-08-20T16:01:13Z",
       "side": 1,
       "message": "nit: for error checking, prefer `assert.NoErr(t, \u003cerr\u003e)` and `assert.ErrLike(t, \u003cerr\u003e, \u003cpattern/target_err\u003e)`.",
+      "range": {
+        "startLine": 3737,
+        "startChar": 2,
+        "endLine": 3737,
+        "endChar": 17
+      },
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed5b0daa_4ef07fda",
+        "filename": "cipd/appengine/impl/repo/repo_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 3737,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-21T04:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb669926_600cd18a",
       "range": {
         "startLine": 3737,
         "startChar": 2,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a39a77e_f525ebd0",
+        "filename": "cipd/appengine/impl/vsa/api/software_verifier_service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-21T04:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e08dd2a8_128c6454",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33598edf_15a02db9",
@@ -71,6 +131,24 @@
       "writtenOn": "2025-08-20T16:01:13Z",
       "side": 1,
       "message": "add \"If/when this original proto/API becomes public, remove this copy.\"",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f7749a_f2ea239c",
+        "filename": "cipd/appengine/impl/vsa/api/software_verifier_service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-21T04:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33598edf_15a02db9",
       "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3660983_31ca43f9",
+        "filename": "cipd/appengine/impl/vsa/api/software_verifier_service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-21T04:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19f73407_60f47123",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d31d4e90_b2eed2c7",
@@ -105,6 +201,24 @@
       "writtenOn": "2025-08-20T16:01:13Z",
       "side": 1,
       "message": "reserved 2;",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b28b1b_324a41c4",
+        "filename": "cipd/appengine/impl/vsa/api/software_verifier_service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-21T04:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d31d4e90_b2eed2c7",
       "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cdfe0c6_b03ed537",
+        "filename": "cipd/appengine/impl/vsa/api/software_verifier_service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-21T04:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45c647bb_93bae4f5",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e3a31c2_4d729663",
@@ -139,6 +271,24 @@
       "writtenOn": "2025-08-20T16:01:13Z",
       "side": 1,
       "message": "separate file",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae4f5e20_db60fac1",
+        "filename": "cipd/appengine/impl/vsa/api/software_verifier_service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-21T04:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e3a31c2_4d729663",
       "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +310,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f097ef94_f7089fb2",
+        "filename": "cipd/appengine/impl/vsa/vsa.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-21T04:05:51Z",
+      "side": 1,
+      "message": "\u003e Custom digest types are allowed. However, the builders need to ensure that:\nThe digest value is able to uniquely identify the artifact (under the domain of its digest type);\n\u003e The enforcement points that will receive the artifact are ready to handle this custom digest type, and able to verify the association between the digest values and the corresponding artifacts.\n\u003e The builder can provide multiple types of digests for a single artifact. BCID will match any {digest type, value} tuple during verification.\n\nlooks like possible. Done.",
+      "parentUuid": "a9339f2f_b5c97019",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "496acd9f_3c953e79",
@@ -173,6 +341,24 @@
       "writtenOn": "2025-08-20T16:01:13Z",
       "side": 1,
       "message": "there is no grpc endpoint? we have to use json/rest?",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd45d32_56f6cce3",
+        "filename": "cipd/appengine/impl/vsa/vsa.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-21T04:05:51Z",
+      "side": 1,
+      "message": "I can only find json/rest or stubby so seems like no grpc?",
+      "parentUuid": "496acd9f_3c953e79",
       "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -217,6 +403,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be37196_6a892aee",
+        "filename": "cipd/appengine/impl/vsa/vsa.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-21T04:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdda3ac5_49018d8d",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 68
+      },
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ce5999d_d305152c",
+        "filename": "cipd/appengine/impl/vsa/vsa.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-21T04:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adb5eb6a_30047a68",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d842310_d57a6831",
@@ -251,6 +479,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e79d1862_86e6a049",
+        "filename": "cipd/appengine/impl/vsa/vsa.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-21T04:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73a79d58_9136c1d5",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5135ef04_8ec5d96d",
+        "filename": "cipd/appengine/impl/vsa/vsa.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-21T04:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d842310_d57a6831",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c80e168_bf708093",
@@ -264,6 +528,24 @@
       "writtenOn": "2025-08-20T16:01:13Z",
       "side": 1,
       "message": "VerifySoftwareArtifact: reading response: ...",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4034993a_2685d14c",
+        "filename": "cipd/appengine/impl/vsa/vsa.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-21T04:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c80e168_bf708093",
       "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -285,6 +567,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "552da431_25f41144",
+        "filename": "cipd/appengine/impl/vsa/vsa.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-21T04:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb88b21b_391504eb",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c35832a2_bdbe4e9f",
@@ -298,6 +598,24 @@
       "writtenOn": "2025-08-20T16:01:13Z",
       "side": 1,
       "message": "VerifySoftwareArtifact: unmarshalling: ...",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10ff282b_b8ea5f61",
+        "filename": "cipd/appengine/impl/vsa/vsa.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-21T04:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c35832a2_bdbe4e9f",
       "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -319,6 +637,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56072846_62014051",
+        "filename": "cipd/appengine/impl/vsa/vsa_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-21T04:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da7f8c71_b6c44554",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0146211_223676c2",
@@ -332,6 +668,24 @@
       "writtenOn": "2025-08-20T16:01:13Z",
       "side": 1,
       "message": "(same nodes about assert.NoErr)",
+      "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4212e49_9dec6810",
+        "filename": "cipd/appengine/impl/vsa/vsa_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-21T04:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0146211_223676c2",
       "revId": "194d95fdb783e95163dd0d9a454268c2e39553fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
