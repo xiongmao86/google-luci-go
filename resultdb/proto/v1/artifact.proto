@@ -68,7 +68,8 @@ message Artifact {
 
   // This field is only populated for test-result-level artifacts.
   // MUST set if test_id_structured is set.
-  // MUST NOT set for legacy uploader where result id should be specified in the parent.
+  // MUST NOT set if test_id_structured is unset, including legacy uploader where
+  // test id and result id is specified in the parent.
   string result_id = 14 [(google.api.field_behavior) = IMMUTABLE];
 
   // A local identifier of the artifact, unique within the parent resource.
@@ -83,10 +84,10 @@ message Artifact {
   // While the fetch_url will be returned by default, in some cases it may introduce significantly
   // higher latency and potentially trigger errors if quota limits are exceeded.
   // Thus please mask fetch_url unless you are actually going to use it.
-  string fetch_url = 3;
+  string fetch_url = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // When fetch_url expires. If expired, re-request this Artifact.
-  google.protobuf.Timestamp fetch_url_expiration = 4;
+  google.protobuf.Timestamp fetch_url_expiration = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Media type of the artifact.
   // Logs are typically "text/plain" and screenshots are typically "image/png".
@@ -97,6 +98,7 @@ message Artifact {
   // Can be used in UI to decide between displaying the artifact inline or only
   // showing a link if it is too large.
   // If you are using the gcs_uri, this field is not verified, but only treated as a hint.
+  // Optional.
   int64 size_bytes = 6;
 
   // Contents of the artifact.
@@ -116,7 +118,9 @@ message Artifact {
   TestStatus test_status = 9 [ deprecated = true ];
 
   // Indicates whether ListArtifactLines RPC can be used with this artifact.
-  bool has_lines = 11;
+  //
+  // Output only.
+  bool has_lines = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // The RBE URI of the artifact if it's stored in RBE. If specified, `contents`
   // and `gcs_uri` must be empty.
