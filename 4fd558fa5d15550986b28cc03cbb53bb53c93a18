@@ -34,6 +34,24 @@
       "parentUuid": "d45bb730_546e62ab",
       "revId": "4fd558fa5d15550986b28cc03cbb53bb53c93a18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5f4f2da_2c1f7fd8",
+        "filename": "common/api/internal/gensupport/json.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-08-22T19:15:36Z",
+      "side": 1,
+      "message": "It won\u0027t be a mystery. I\u0027ll just run a golint pass after this CL lands.\n\nIt will be fine",
+      "parentUuid": "85ef556b_510bc47c",
+      "revId": "4fd558fa5d15550986b28cc03cbb53bb53c93a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
