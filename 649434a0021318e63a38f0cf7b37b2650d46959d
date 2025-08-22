@@ -34,6 +34,24 @@
       "parentUuid": "02905daa_5850ca94",
       "revId": "649434a0021318e63a38f0cf7b37b2650d46959d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7d41cdd_262a0e10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-08-22T14:03:59Z",
+      "side": 1,
+      "message": "As we discussed I removed the `importMapPlugin`, didn\u0027t touch any other things. Seems everything works fine (put a link in case you wanna check). I think it should somehow have an impact on the time of a new version reaching to the user, but I couldn\u0027t test properly how big of an impact would that be. I basically played around with the preview (like building, doing a change, building again, etc.) but didn\u0027t see any downside. (Also have no idea whether it is a proper way to test it).",
+      "parentUuid": "45450f4f_813eaf39",
+      "revId": "649434a0021318e63a38f0cf7b37b2650d46959d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
