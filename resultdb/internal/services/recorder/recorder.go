@@ -25,12 +25,11 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
-	"go.chromium.org/luci/server"
-
 	"go.chromium.org/luci/resultdb/internal"
 	"go.chromium.org/luci/resultdb/internal/artifactcontent"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/server"
 )
 
 // recorderServer implements pb.RecorderServer.
@@ -107,6 +106,7 @@ func installArtifactCreationHandler(srv *server.Server, opt *Options, rbeConn *g
 	// Ideally we define more specific routes, but
 	// "github.com/julienschmidt/httprouter" does not support routes over
 	// unescaped paths: https://github.com/julienschmidt/httprouter/issues/208
-	srv.Routes.PUT("invocations/*rest", nil, ach.Handle)
+	srv.Routes.PUT("invocations/*rest", nil, ach.HandlePUT)
+	srv.Routes.POST("rootInvocations/*rest", nil, ach.HandlePOST)
 	return nil
 }

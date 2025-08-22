@@ -35,13 +35,15 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/common/tsmon"
-	"go.chromium.org/luci/server/router"
-
+	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/resultdb/internal/config"
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/internal/testutil"
 	"go.chromium.org/luci/resultdb/internal/testutil/insert"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/server/caching"
+	"go.chromium.org/luci/server/router"
 )
 
 type fakeWriter struct {
@@ -84,8 +86,12 @@ func TestCreateArtifact(t *testing.T) {
 
 	ftt.Run(`CreateArtifact`, t, func(t *ftt.Test) {
 		ctx := testutil.SpannerTestContext(t)
+		ctx = caching.WithEmptyProcessCache(ctx) // For config in-process cache.
+		ctx = memory.Use(ctx)                    // For config datastore cache.
 		ctx, _ = tsmon.WithDummyInMemory(ctx)
 		store := tsmon.Store(ctx)
+		err := config.SetServiceConfigForTesting(ctx, config.CreatePlaceHolderServiceConfig())
+		assert.NoErr(t, err)
 
 		w := &fakeWriter{}
 		writerCreated := false
@@ -132,43 +138,43 @@ func TestCreateArtifact(t *testing.T) {
 			if contentType != "" {
 				c.Request.Header.Set(artifactContentTypeHeaderKey, contentType)
 			}
-			ach.Handle(c)
+			ach.HandlePUT(c)
 			return rec
 		}
 
 		t.Run(`Verify request`, func(t *ftt.Test) {
 			t.Run(`Artifact name is malformed`, func(t *ftt.Test) {
-				rec := send("artifact", "", 0, "", "", "")
+				rec := send("artifact", "", 0, tok, "", "")
 				assert.Loosely(t, rec.Code, should.Equal(http.StatusBadRequest))
 				assert.Loosely(t, rec.Body.String(), should.ContainSubstring("bad artifact name: does not match"))
 			})
 
 			t.Run(`Hash is missing`, func(t *ftt.Test) {
-				rec := send(art, "", 0, "", "", "")
+				rec := send(art, "", 0, tok, "", "")
 				assert.Loosely(t, rec.Code, should.Equal(http.StatusBadRequest))
 				assert.Loosely(t, rec.Body.String(), should.ContainSubstring("Content-Hash header is missing"))
 			})
 
 			t.Run(`Hash is malformed`, func(t *ftt.Test) {
-				rec := send(art, "a", 0, "", "", "")
+				rec := send(art, "a", 0, tok, "", "")
 				assert.Loosely(t, rec.Code, should.Equal(http.StatusBadRequest))
 				assert.Loosely(t, rec.Body.String(), should.ContainSubstring("Content-Hash header value does not match"))
 			})
 
 			t.Run(`Size is missing`, func(t *ftt.Test) {
-				rec := send(art, "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", -1, "", "", "")
+				rec := send(art, "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", -1, tok, "", "")
 				assert.Loosely(t, rec.Code, should.Equal(http.StatusBadRequest))
 				assert.Loosely(t, rec.Body.String(), should.ContainSubstring("Content-Length header is missing"))
 			})
 
 			t.Run(`Size is negative`, func(t *ftt.Test) {
-				rec := send(art, "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", -100, "", "", "")
+				rec := send(art, "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", -100, tok, "", "")
 				assert.Loosely(t, rec.Code, should.Equal(http.StatusBadRequest))
 				assert.Loosely(t, rec.Body.String(), should.ContainSubstring("Content-Length header must be a value between 0 and 1024"))
 			})
 
 			t.Run(`Size is too large`, func(t *ftt.Test) {
-				rec := send(art, "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", 1<<30, "", "", "")
+				rec := send(art, "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", 1<<30, tok, "", "")
 				assert.Loosely(t, rec.Code, should.Equal(http.StatusBadRequest))
 				assert.Loosely(t, rec.Body.String(), should.ContainSubstring("Content-Length header must be a value between 0 and 1024"))
 			})
@@ -200,7 +206,7 @@ func TestCreateArtifact(t *testing.T) {
 				testutil.MustApply(ctx, t, insert.Invocation("inv", pb.Invocation_FINALIZED, nil))
 				rec := send(art, "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", 0, tok, "", "")
 				assert.Loosely(t, rec.Code, should.Equal(http.StatusBadRequest))
-				assert.Loosely(t, rec.Body.String(), should.ContainSubstring("invocations/inv is not active"))
+				assert.Loosely(t, rec.Body.String(), should.ContainSubstring(`"invocations/inv" is not active`))
 			})
 
 			t.Run(`Same artifact exists`, func(t *ftt.Test) {
