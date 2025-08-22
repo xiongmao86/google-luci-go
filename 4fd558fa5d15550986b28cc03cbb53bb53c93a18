@@ -16,6 +16,24 @@
       "message": "something went wrong here",
       "revId": "4fd558fa5d15550986b28cc03cbb53bb53c93a18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85ef556b_510bc47c",
+        "filename": "common/api/internal/gensupport/json.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-22T19:12:30Z",
+      "side": 1,
+      "message": "oh, no, this is because the terrible generated api thing generates old code - this was cleaned as part of a previous cleanup pass which applied on top of the generated code.\n\nmaybe just revert this, otherwise it will be another mystery later",
+      "parentUuid": "d45bb730_546e62ab",
+      "revId": "4fd558fa5d15550986b28cc03cbb53bb53c93a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
