@@ -16,6 +16,24 @@
       "message": "Just noting that we\u0027re using [some packages](https://cs.opensource.google/search?q\u003d%22go.chromium.org%2Fluci%2F%22\u0026ss\u003dgo%2Fx%2Fbuild) from this module in golang.org/x/build which currently supports 1.24+ (see [here](https://go.dev/cl/695795) - we generally keep it aligned with Go\u0027s [release support policy](https://go.dev/doc/devel/release#policy), but that\u0027s not a strict requirement in x/build). So this is fine from my perspective: we\u0027ll either update x/build to also require 1.25.0, or if needed to keep x/build supporting 1.24 longer, maintain 1.24 support on our side for what we\u0027re using there. Thanks.",
       "revId": "1da17c99fc94973c393c336ef1a9c9c549602aed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef492de3_212b244c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-22T21:27:11Z",
+      "side": 1,
+      "message": "ACK.\n\nSo one thing we would like to do following the 1.25 update here is start splitting luci-go into multiple go modules - at the very least we would like to have a \u0027first-party-dependencies-only\u0027 go module with stuff that only needs stdlib + google first party deps. I would expect us to be able to put most stuff into that.",
+      "parentUuid": "f602c965_5f2fa773",
+      "revId": "1da17c99fc94973c393c336ef1a9c9c549602aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
