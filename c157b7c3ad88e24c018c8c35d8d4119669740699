@@ -39,6 +39,30 @@
       },
       "revId": "c157b7c3ad88e24c018c8c35d8d4119669740699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc75295c_6933a747",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-22T13:15:05Z",
+      "side": 1,
+      "message": "First time I was asked to remove a comment in a review so major props for that.\n\nI am not sure how well known `\u0026nbsp` is and it might cause a bit of confusion when reading.\nI\u0027ll ask in the chat to see what the team thinks.",
+      "parentUuid": "94ad9634_a7862b56",
+      "range": {
+        "startLine": 230,
+        "startChar": 10,
+        "endLine": 230,
+        "endChar": 46
+      },
+      "revId": "c157b7c3ad88e24c018c8c35d8d4119669740699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
