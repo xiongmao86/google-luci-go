@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3e8a63_de4b024d",
+        "filename": "cv/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2025-08-22T18:57:50Z",
+      "side": 0,
+      "message": "should we add anyone else from the team just to be safe like bryner?",
+      "revId": "f7b8ce66bb6188ed5186fa5777df8cf642aec737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
