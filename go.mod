@@ -99,6 +99,7 @@ require (
 	gonum.org/v1/gonum v0.12.0
 	google.golang.org/api v0.218.0
 	google.golang.org/appengine v1.6.8
+	google.golang.org/genai v1.18.0
 	google.golang.org/genproto v0.0.0-20250127172529-29210b9bc287
 	google.golang.org/genproto/googleapis/api v0.0.0-20250127172529-29210b9bc287
 	google.golang.org/genproto/googleapis/bytestream v0.0.0-20250127172529-29210b9bc287
@@ -150,6 +151,7 @@ require (
 	github.com/google/flatbuffers v23.5.26+incompatible // indirect
 	github.com/google/pprof v0.0.0-20240727154555-813a5fbdbec8 // indirect
 	github.com/googleapis/enterprise-certificate-proxy v0.3.4 // indirect
+	github.com/gorilla/websocket v1.5.3 // indirect
 	github.com/iancoleman/strcase v0.3.0 // indirect
 	github.com/jbenet/go-context v0.0.0-20150711004518-d14ea06fba99 // indirect
 	github.com/kballard/go-shellquote v0.0.0-20180428030007-95032a82bc51 // indirect

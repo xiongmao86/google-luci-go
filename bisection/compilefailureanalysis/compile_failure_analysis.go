@@ -28,6 +28,7 @@ import (
 
 	"go.chromium.org/luci/bisection/compilefailureanalysis/compilelog"
 	"go.chromium.org/luci/bisection/compilefailureanalysis/heuristic"
+	"go.chromium.org/luci/bisection/compilefailureanalysis/llm"
 	"go.chromium.org/luci/bisection/compilefailureanalysis/nthsection"
 	"go.chromium.org/luci/bisection/compilefailureanalysis/statusupdater"
 	"go.chromium.org/luci/bisection/culpritverification"
@@ -100,6 +101,9 @@ func AnalyzeFailure(
 		err := errors.Fmt("failed to check tree closer: %w", err)
 		logging.Errorf(c, err.Error())
 	}
+
+	// LLM analysis
+	llm.Analyze(c, analysis, regressionRange, compileLogs)
 
 	// Heuristic analysis
 	heuristicResult, e := heuristic.Analyze(c, analysis, regressionRange, compileLogs)
