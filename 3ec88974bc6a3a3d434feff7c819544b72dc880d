@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4334bbed_ff7ed990",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-22T09:30:33Z",
+      "side": 1,
+      "message": "@tidianedia@google.com I\u0027m adding you as a reviewer since konrad is OOO",
+      "revId": "3ec88974bc6a3a3d434feff7c819544b72dc880d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
