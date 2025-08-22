@@ -11,9 +11,7 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-
 import { Plugin } from 'vite';
-
 /**
  * Insert a `preloadModules` global function.
  *
@@ -34,17 +32,14 @@ export function preloadModulesPlugin(): Plugin {
         // script tag already.
         .filter((name) => name !== ctx.chunk?.fileName)
         .map((name) => `/ui/${name}`);
-
       // Sort the chunks to ensure the generated prefetch tags are
       // deterministic.
       jsChunks.sort();
-
       const preloadScript = `
         function preloadModules() {
           ${jsChunks.map((c) => `import('${c}');\n`).join('')}
         }
       `;
-
       return {
         html,
         tags: [
