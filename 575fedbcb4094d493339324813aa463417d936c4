@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edbaa891_76be1d88",
+        "filename": "resultdb/pbutil/artifact.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-22T08:15:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5301c17b_a549b4f2",
+      "revId": "575fedbcb4094d493339324813aa463417d936c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecb6d5fa_c1d73884",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-08-22T07:14:16Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Spellchecker: \"resul\" is a possible misspelling of \"result\".\n\nTo bypass Spellchecker, add a fo...\n\n\"resul\" is a possible misspelling of \"result\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 209,
+        "startChar": 59,
+        "endLine": 209,
+        "endChar": 64
+      },
+      "revId": "575fedbcb4094d493339324813aa463417d936c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef683cad_c65021a4",
+        "filename": "resultdb/pbutil/artifact.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-22T08:15:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecb6d5fa_c1d73884",
       "range": {
         "startLine": 209,
         "startChar": 59,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8913672e_74155a81",
+        "filename": "resultdb/pbutil/artifact.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-22T08:15:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f10472ab_ae497901",
+      "range": {
+        "startLine": 210,
+        "startChar": 135,
+        "endLine": 210,
+        "endChar": 140
+      },
+      "revId": "575fedbcb4094d493339324813aa463417d936c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ea03e5d_48cdb004",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-08-22T07:14:16Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Spellchecker: \"resul\" is a possible misspelling of \"result\".\n\nTo bypass Spellchecker, add a fo...\n\n\"resul\" is a possible misspelling of \"result\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 222,
+        "startChar": 56,
+        "endLine": 222,
+        "endChar": 61
+      },
+      "revId": "575fedbcb4094d493339324813aa463417d936c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a449d64c_fe140031",
+        "filename": "resultdb/pbutil/artifact.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-22T08:15:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ea03e5d_48cdb004",
       "range": {
         "startLine": 222,
         "startChar": 56,
