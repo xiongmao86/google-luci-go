@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70f39c30_8e67f000",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-22T02:11:41Z",
+      "side": 1,
+      "message": "LGTM, but I am not super familiar with this piece of code (especially the GenerateSignedURL). So perhaps getting an additional pair of eyes (either Matthew or Beining) would be great",
+      "revId": "647af84b86b65b6d16395c443acd5b6229b9bb38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a5b36c_b15b1f45",
+        "filename": "resultdb/internal/artifactcontent/rbecas.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-22T02:11:41Z",
+      "side": 1,
+      "message": "Nits: creates",
+      "range": {
+        "startLine": 53,
+        "startChar": 22,
+        "endLine": 53,
+        "endChar": 28
+      },
+      "revId": "647af84b86b65b6d16395c443acd5b6229b9bb38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d4dba4f_a7d53876",
+        "filename": "resultdb/internal/artifactcontent/rbecas.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-22T02:11:41Z",
+      "side": 1,
+      "message": "Nits: project-scoped",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 10
+      },
+      "revId": "647af84b86b65b6d16395c443acd5b6229b9bb38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f11de2d_ee80f420",
+        "filename": "resultdb/internal/artifactcontent/rbecas.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-22T02:11:41Z",
+      "side": 1,
+      "message": "Optional: Prefer full name (Connection)",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 23
+      },
+      "revId": "647af84b86b65b6d16395c443acd5b6229b9bb38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a71c0d78_6d74e8d1",
+        "filename": "resultdb/internal/artifactcontent/rbecas.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-22T02:11:41Z",
+      "side": 1,
+      "message": "nits: \"no longer\" means we are sure that it existed. Perhaps \"no longer\"-\u003e \"not\"",
+      "range": {
+        "startLine": 124,
+        "startChar": 60,
+        "endLine": 124,
+        "endChar": 69
+      },
+      "revId": "647af84b86b65b6d16395c443acd5b6229b9bb38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c8666d4_300fa51b",
+        "filename": "resultdb/internal/artifactcontent/server.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-22T02:11:41Z",
+      "side": 1,
+      "message": "Nits: with fullstop?",
+      "revId": "647af84b86b65b6d16395c443acd5b6229b9bb38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72117297_a63eba76",
+        "filename": "resultdb/internal/artifactcontent/server.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-22T02:11:41Z",
+      "side": 1,
+      "message": "Q: What does this do? Read with default service account?",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 12
+      },
+      "revId": "647af84b86b65b6d16395c443acd5b6229b9bb38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a046f3e_b3dfb4d8",
+        "filename": "resultdb/internal/artifactcontent/server.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-22T02:11:41Z",
+      "side": 1,
+      "message": "Can you comment what is the returned values here, as it is not clear.",
+      "range": {
+        "startLine": 216,
+        "startChar": 78,
+        "endLine": 216,
+        "endChar": 95
+      },
+      "revId": "647af84b86b65b6d16395c443acd5b6229b9bb38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
