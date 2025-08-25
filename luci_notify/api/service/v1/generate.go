@@ -19,3 +19,4 @@ package lucinotifypb
 //go:generate goimports -w rpc.mock.pb.go
 //go:generate svcdec -type TreeCloserServer
 //go:generate svcdec -type AlertsServer
+//go:generate svcdec -type AlertGroupsServer
