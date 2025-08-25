@@ -39,6 +39,48 @@
       },
       "revId": "223512199d32a4770a9450a3c254056909ad1773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef3c7b23_00cdc408",
+        "filename": "milo/ui/src/fleet/components/columns/use_column_management.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-08-25T08:24:54Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "e2c2eaab_c1546dd5",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7c65f1e8_0d5c256b",
+          "description": "GET_AI_FIX_FOR_COMMENT prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/columns/use_column_management.tsx",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "223512199d32a4770a9450a3c254056909ad1773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
