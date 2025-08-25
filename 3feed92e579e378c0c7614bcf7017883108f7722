@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b9f4467_6c214563",
+        "filename": "resultdb/internal/artifacts/artifact_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-25T06:56:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "756451b9_d238c470",
+      "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7999925_40c8f48b",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-08-25T05:15:54Z",
       "side": 1,
       "message": "nits: realm of the invocation",
+      "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29a52816_e33a184b",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-25T06:56:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7999925_40c8f48b",
       "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f765c2cf_bd5fccae",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-25T06:56:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bfb1fe5_41b2dab5",
+      "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2146eff_f4b22ebc",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-08-25T05:15:54Z",
       "side": 1,
       "message": "The requestId is to saved to spanner, is it the plan to save it later?",
+      "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc416447_f7249f1b",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-25T06:56:30Z",
+      "side": 1,
+      "message": "Broadly, yes. I\u0027m a bit implementation time poor but from an API design perspective having the request_id gives me confidence that we can keep the API idempotent regardless of what API evolution we need to make in future.\n\nCurrently, idempotence is achieved through artifact hash/size/... equivalence. It\u0027s not the AIP-sanctioned approach, but to change it we will need to verify no clients are uploading the same artifact twice and relying on our more generous definition of idempotence.",
+      "parentUuid": "e2146eff_f4b22ebc",
       "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e81bd950_e0fcc999",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-25T06:56:30Z",
+      "side": 1,
+      "message": "It does only a single read, this requires a batch read. But I agree having an extra level of abstraction would be nice (maybe an artifacts.BatchRead?). Will leave as-is for now as this read was pre-existing.\n\nThis will need to be rewritten at a future point when we start creating artifacts/test results under the RootInvocationShards spanner table.",
+      "parentUuid": "33225ed6_4183fa42",
+      "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ada2ba4_ccfdc58e",
@@ -116,6 +206,24 @@
       "writtenOn": "2025-08-25T05:15:54Z",
       "side": 1,
       "message": "nits: another test case for work unit not found?",
+      "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "110298e7_2cf5ec37",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-25T06:56:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ada2ba4_ccfdc58e",
       "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada1125f_e0c832ca",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-25T06:56:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1a6c57d_88e9cf19",
+      "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6af7b32e_69015cde",
@@ -150,6 +276,24 @@
       "writtenOn": "2025-08-25T05:15:54Z",
       "side": 1,
       "message": "nits: another test case on invocation not found.",
+      "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ca62573_f4eb9065",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-25T06:56:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6af7b32e_69015cde",
       "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
