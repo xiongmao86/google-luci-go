@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23c83369_eb2c30ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-25T05:46:11Z",
+      "side": 1,
+      "message": "Maybe worth checking with @nqmtuan@google.com about Android uploaders. If any of them use the non-protojson compliant field mask, especially for update invocations?",
+      "revId": "841f6d2c494d038a2faf178d7caa4435170b6143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
