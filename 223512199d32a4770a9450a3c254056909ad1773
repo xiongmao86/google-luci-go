@@ -16,6 +16,29 @@
       "message": "Adding you as Konrad is off",
       "revId": "223512199d32a4770a9450a3c254056909ad1773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2c2eaab_c1546dd5",
+        "filename": "milo/ui/src/fleet/components/columns/use_column_management.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-25T07:55:42Z",
+      "side": 1,
+      "message": "Nit: I think it\u0027s better to remove the `fontSize` from here and let the `*` be the same size as the column title.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "revId": "223512199d32a4770a9450a3c254056909ad1773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
