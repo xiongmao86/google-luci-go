@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f534820_d0cfe100",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-25T18:52:57Z",
+      "side": 1,
+      "message": "please bump version since this changes format of produced configs https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/version.go#31",
+      "revId": "19e027417617867d4cf1ee7b14d22395fccd9a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
