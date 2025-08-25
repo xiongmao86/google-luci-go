@@ -16,6 +16,142 @@
       "message": "Nill",
       "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756451b9_d238c470",
+        "filename": "resultdb/internal/artifacts/artifact_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-25T05:15:54Z",
+      "side": 1,
+      "message": "nits: add a test for WorkUnitArtifactName?",
+      "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7999925_40c8f48b",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-25T05:15:54Z",
+      "side": 1,
+      "message": "nits: realm of the invocation",
+      "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bfb1fe5_41b2dab5",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-25T05:15:54Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2146eff_f4b22ebc",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-25T05:15:54Z",
+      "side": 1,
+      "message": "The requestId is to saved to spanner, is it the plan to save it later?",
+      "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33225ed6_4183fa42",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-25T05:15:54Z",
+      "side": 1,
+      "message": "nits: maybe we can use artifacts.read here?",
+      "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ada2ba4_ccfdc58e",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-25T05:15:54Z",
+      "side": 1,
+      "message": "nits: another test case for work unit not found?",
+      "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a6c57d_88e9cf19",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-25T05:15:54Z",
+      "side": 1,
+      "message": "another test case about structured_test_id module doesn\u0027t match work unit module? Basically test `validateUploadAgainstWorkUnitModule` is called",
+      "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6af7b32e_69015cde",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-25T05:15:54Z",
+      "side": 1,
+      "message": "nits: another test case on invocation not found.",
+      "revId": "3feed92e579e378c0c7614bcf7017883108f7722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

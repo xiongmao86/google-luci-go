@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95766b4a_a349737a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-25T05:15:54Z",
+      "side": 1,
+      "message": "LGTM. Some comments are added before you last update, pls ignore them if you already fixed it.",
+      "revId": "fb0d11768618f487398f3c6c24823c6656f33f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
