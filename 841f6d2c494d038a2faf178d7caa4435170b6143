@@ -16,6 +16,24 @@
       "message": "Maybe worth checking with @nqmtuan@google.com about Android uploaders. If any of them use the non-protojson compliant field mask, especially for update invocations?",
       "revId": "841f6d2c494d038a2faf178d7caa4435170b6143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5640ae46_2e5b4abe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-25T06:12:42Z",
+      "side": 1,
+      "message": "Everything from Google3 is using gRPC (binary protos) not protojson so there can\u0027t be a problem IIUC.",
+      "parentUuid": "23c83369_eb2c30ed",
+      "revId": "841f6d2c494d038a2faf178d7caa4435170b6143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
