@@ -40,6 +40,7 @@ import { FilterBox } from './filter_box';
 import { GraphConfig } from './graph_config';
 import { StatusGraph } from './status_graph';
 import { TestIdLabel } from './test_id_label';
+import { TestIdRenameBanner } from './test_id_renamed_banner';
 import { TestPropertiesEntry } from './test_properties_entry';
 import { VariantCounts } from './variant_counts';
 import { VariantDefTable } from './variant_def_table';
@@ -151,10 +152,11 @@ export const TestHistoryPage = observer(() => {
           padding: '6px 16px',
         }}
       >
-        <TestIdLabel projectOrRealm={projectOrRealm} testId={testId} />
+        <TestIdLabel project={project} testId={testId} />
         <TestPropertiesEntry projectOrRealm={projectOrRealm} testId={testId} />
       </div>
       <LinearProgress value={100} variant="determinate" />
+      <TestIdRenameBanner project={project} testId={testId} />
       <FilterBox
         css={{ width: 'calc(100% - 10px)', margin: '5px' }}
         initialFilterText={initialFilterText}
