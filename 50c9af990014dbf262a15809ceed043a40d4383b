@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e5b8069_294ea4c8",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-25T18:40:26Z",
+      "side": 1,
+      "message": "These things are important. The client will call AttachMetadata **repeatedly** when it sees FailedPrecondition error (indicating the instance is not ready yet). It means there\u0027ll be many impl.vsa.VerifySoftwareArtifact(...) calls.\n\nIf you want to avoid that, will need to check if instance exists and ready before calling impl.vsa.VerifySoftwareArtifact\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/cipd/client/cipd/client.go;l\u003d1708",
+      "range": {
+        "startLine": 1204,
+        "startChar": 34,
+        "endLine": 1205,
+        "endChar": 65
+      },
+      "revId": "50c9af990014dbf262a15809ceed043a40d4383b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f74a958d_34be39b3",
+        "filename": "cipd/appengine/impl/vsa/vsa.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-25T18:40:26Z",
+      "side": 1,
+      "message": "requests should be constructed via https://pkg.go.dev/net/http#NewRequestWithContext",
+      "range": {
+        "startLine": 198,
+        "startChar": 8,
+        "endLine": 198,
+        "endChar": 21
+      },
+      "revId": "50c9af990014dbf262a15809ceed043a40d4383b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
