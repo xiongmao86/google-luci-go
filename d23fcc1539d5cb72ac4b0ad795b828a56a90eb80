@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f2c3e40_99517bd5",
+        "filename": "resultdb/internal/artifactcontent/rbecas.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-25T07:45:46Z",
+      "side": 1,
+      "message": "nits: you can remove the comment `if a project is given, the artifact will be accessed by a project-scoped account.`",
+      "revId": "d23fcc1539d5cb72ac4b0ad795b828a56a90eb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8032a5d0_8708025a",
+        "filename": "resultdb/internal/artifactcontent/server_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-25T07:45:46Z",
+      "side": 1,
+      "message": "If it is not too difficult, could you add some test cases for RBE URI artifact here?",
+      "revId": "d23fcc1539d5cb72ac4b0ad795b828a56a90eb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "540b8f3e_97a1704f",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-25T07:45:46Z",
+      "side": 1,
+      "message": "It seems here it sets a local `exp`, but not the `exp` on L107. \n\n\nIMO, it is probably less error prone to just set \n```\na.FetchUrl \u003d url\na.FetchUrlExpiration \u003d pbutil.MustTimestampProto(exp)\n```\nfor every case, so that you are not dealing with the variable scopes.\n\nAlternatively (or maybe do both), improve the test case so that it capture the unset FetchUrlExpiration",
+      "revId": "d23fcc1539d5cb72ac4b0ad795b828a56a90eb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d47a8129_b14541b1",
+        "filename": "resultdb/internal/services/resultdb/query_artifacts_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-25T07:45:46Z",
+      "side": 1,
+      "message": "the validation doesn\u0027t check whether the correct project is applied. I think for your case, you can call artifactcontent.cehckAccess on the generate URL, and check the embedded project.",
+      "revId": "d23fcc1539d5cb72ac4b0ad795b828a56a90eb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
