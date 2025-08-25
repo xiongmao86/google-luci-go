@@ -21,6 +21,9 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/validate"
+	"google.golang.org/protobuf/proto"
+
+	"go.chromium.org/luci/common/validate"
 
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
