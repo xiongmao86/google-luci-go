@@ -285,6 +285,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe6d365_655222ce",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-25T00:24:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "221539f3_306ed0b2",
+      "range": {
+        "startLine": 289,
+        "startChar": 80,
+        "endLine": 289,
+        "endChar": 97
+      },
+      "revId": "7c1a75ae57d7529748d04219d235c3372423548b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "458a353e_ec44561d",
