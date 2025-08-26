@@ -16,6 +16,23 @@
       "message": "Thoughts on this?\n\nThis basically prints warning when user tries to `GCL reauth` if the config isn\u0027t a well-lit path :D",
       "revId": "79d1e4e28b9140d37a1e270bcabccdd97578c053",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ca5670_9c105828",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-26T06:20:46Z",
+      "side": 1,
+      "message": "I still need to add similar logic to ssh-helper (maybe I\u0027ll move this logic somewhere else for sharing.",
+      "revId": "79d1e4e28b9140d37a1e270bcabccdd97578c053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
