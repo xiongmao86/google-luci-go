@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd99fa04_eccb9f0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-08-26T23:15:29Z",
+      "side": 1,
+      "message": "Tuan, your LGTM was gone after I updated the CL to address comments. Please take another look and add it again when you get a chance. Thanks!",
+      "parentUuid": "86970899_1d6d300e",
+      "revId": "647af84b86b65b6d16395c443acd5b6229b9bb38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78a5b36c_b15b1f45",
         "filename": "resultdb/internal/artifactcontent/rbecas.go",
         "patchSetId": 11
