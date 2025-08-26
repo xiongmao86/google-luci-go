@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10d0aea8_7c6ee19e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-26T00:16:24Z",
+      "side": 1,
+      "message": "Do you have a bug I can read for context?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "89a83937d897d83f62dc88735113c22b40dd5cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12dee5ba_1de4dc54",
+        "filename": "luci_notify/api/service/v1/alert_groups.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-26T00:16:24Z",
+      "side": 1,
+      "message": "Not quite familiar with how monitoring v2 works. So luci-notify has been the backend for monitoring v2 all along?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "89a83937d897d83f62dc88735113c22b40dd5cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0761337f_9f99b1e8",
+        "filename": "luci_notify/api/service/v1/alert_groups.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-26T00:16:24Z",
+      "side": 1,
+      "message": "Where is the rotation_id defined?",
+      "range": {
+        "startLine": 47,
+        "startChar": 23,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "89a83937d897d83f62dc88735113c22b40dd5cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb9a6cb_7b8347b3",
+        "filename": "luci_notify/api/service/v1/alert_groups.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-26T00:16:24Z",
+      "side": 1,
+      "message": "Nits: index 3\n\nDitto for all fields below.",
+      "revId": "89a83937d897d83f62dc88735113c22b40dd5cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df833cc_4f4a34f1",
+        "filename": "luci_notify/api/service/v1/alert_groups.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-26T00:16:24Z",
+      "side": 1,
+      "message": "Should we sort in some way?",
+      "range": {
+        "startLine": 61,
+        "startChar": 18,
+        "endLine": 61,
+        "endChar": 28
+      },
+      "revId": "89a83937d897d83f62dc88735113c22b40dd5cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7db74b0d_bb2ee8ce",
+        "filename": "luci_notify/api/service/v1/alert_groups.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-26T00:16:24Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `ali...\n\nPlease remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `alint -- -c CheckContents`\n\nFor more information, see go/alint.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 2
+      },
+      "revId": "89a83937d897d83f62dc88735113c22b40dd5cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de6af6ac_a65b3c29",
+        "filename": "luci_notify/api/service/v1/alert_groups.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-26T00:16:24Z",
+      "side": 1,
+      "message": "Nits: let\u0027s keep the index in order for this initial CL",
+      "range": {
+        "startLine": 118,
+        "startChar": 26,
+        "endLine": 118,
+        "endChar": 27
+      },
+      "revId": "89a83937d897d83f62dc88735113c22b40dd5cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46af8c49_c02452e8",
+        "filename": "luci_notify/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-26T00:16:24Z",
+      "side": 1,
+      "message": "Nits: Keep `modify` and `update` consistent\n\nEither change this to `ModifiedBy` or change `ModifyTime` to `UpdateTime`",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 11
+      },
+      "revId": "89a83937d897d83f62dc88735113c22b40dd5cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c90be2e9_8384d77c",
+        "filename": "luci_notify/rpc/alertgroups.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-26T00:16:24Z",
+      "side": 1,
+      "message": "In tree status, we had the permission to view PII specifically\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/tree_status/internal/perms/perms.go;l\u003d28\n\nDo we want to do the same here?",
+      "range": {
+        "startLine": 83,
+        "startChar": 28,
+        "endLine": 83,
+        "endChar": 41
+      },
+      "revId": "89a83937d897d83f62dc88735113c22b40dd5cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
