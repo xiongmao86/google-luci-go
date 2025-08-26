@@ -16,6 +16,24 @@
       "message": "nits: add test cases in query_test.go and artifact_test.go for the new field.",
       "revId": "c7a7a311137c2f518606dd15601d26a24a415774",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f31f9e30_4e736f32",
+        "filename": "resultdb/internal/artifacts/query.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-08-26T04:01:02Z",
+      "side": 1,
+      "message": "Added.",
+      "parentUuid": "26ec45ba_23192f2e",
+      "revId": "c7a7a311137c2f518606dd15601d26a24a415774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
