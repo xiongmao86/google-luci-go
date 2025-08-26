@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4193f3a_83f87c0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-26T06:19:12Z",
+      "side": 1,
+      "message": "thoughts?\n\nI think it\u0027s feasible to pick a default that works for all the configs we care about 😊\n\nSo let\u0027s not ask user to explicitly opt-in.\n\nFuture CLs adds a config checker to yell at people for obvious misconfigurations.",
+      "revId": "627e884c9ad860a2655f76029f4a29ae0eefcaa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
