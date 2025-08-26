@@ -20,6 +20,7 @@ import (
 	"io"
 	"testing"
 
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/common/webauthn"
@@ -129,8 +130,9 @@ func TestPluginHandler(t *testing.T) {
 	}
 
 	h := pluginHandler{
-		facetID: "sartre",
-		send:    p.send,
+		facetID:         "sartre",
+		send:            p.send,
+		checkEnvAndWarn: p.checkEnvAndWarn,
 	}
 	ctx := context.Background()
 	c := challenge{
@@ -180,14 +182,45 @@ func TestPluginHandler(t *testing.T) {
 	assert.That(t, p.got, should.Match(sendWant))
 }
 
+func TestPluginHandlerCheckEnv(t *testing.T) {
+	p := dummyPlugin{
+		checkEnvErr: errors.New("test checkEnvAndWarn error"),
+	}
+	h := pluginHandler{
+		facetID:         "sartre",
+		send:            p.send,
+		checkEnvAndWarn: p.checkEnvAndWarn,
+	}
+
+	ctx := context.Background()
+	c := challenge{
+		SecurityKey: skProposal{
+			AppID:          "google.com",
+			RelyingPartyID: "google.com",
+			DeviceChallenges: []deviceChallenge{{
+				KeyHandle: "dalian+//A==",
+				Challenge: "whatami+/A==",
+			}},
+		},
+	}
+	got, err := h.Handle(ctx, c)
+	assert.ErrIsLike(t, err, "checkEnvAndWarn error")
+	assert.Loosely(t, got, should.BeNil)
+}
+
 type dummyPlugin struct {
-	got  []byte
-	resp []byte
-	err  error
+	got         []byte
+	resp        []byte
+	err         error
+	checkEnvErr error
 }
 
 func (p *dummyPlugin) send(ctx context.Context, d []byte) ([]byte, error) {
 	p.got = make([]byte, len(d))
 	copy(p.got, d)
 	return p.resp, p.err
+}
+
+func (p *dummyPlugin) checkEnvAndWarn(_ context.Context) error {
+	return p.checkEnvErr
 }

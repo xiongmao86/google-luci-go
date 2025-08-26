@@ -24,6 +24,8 @@ import (
 	"math"
 	"os"
 	"os/exec"
+	"path"
+	"strings"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
@@ -33,6 +35,7 @@ import (
 
 const (
 	envPluginCmd     = "GOOGLE_AUTH_WEBAUTHN_PLUGIN"
+	envSSHAuthSock   = "SSH_AUTH_SOCK"
 	envSSHConnection = "SSH_CONNECTION"
 
 	// Executable names of the plugins we ship to users.
@@ -62,23 +65,37 @@ func newCustomSKHandler(facetID string) customSKHandler {
 		},
 	}
 	h.pluginHandler.send = h.send
+	h.pluginHandler.checkEnvAndWarn = h.checkEnvAndWarn
 	return h
 }
 
-func (customSKHandler) pluginCmd() string {
+type pluginCmdOrigin int
+
+const (
+	pluginCmdFromEnvironment pluginCmdOrigin = iota
+	pluginCmdFromDefault
+)
+
+// Returns pluginCmd based on the running environment, and a enum indicating its origin.
+func getPluginCmdFromEnv() (string, pluginCmdOrigin) {
 	// Use plugin environment variable if it's set explicitly.
 	if pluginCmd, didSet := os.LookupEnv(envPluginCmd); didSet {
-		return pluginCmd
+		return pluginCmd, pluginCmdFromEnvironment
 	}
 
 	// If we're running from a SSH session, use the SSH plugin.
 	if sshConn := os.Getenv(envSSHConnection); sshConn != "" {
-		return sshPluginExecutable
+		return sshPluginExecutable, pluginCmdFromDefault
 	}
 
 	// Otherwise, default to FIDO2 plugin (which works locally or inside remote
 	// desktop sessions).
-	return fido2PluginExecutable
+	return fido2PluginExecutable, pluginCmdFromDefault
+}
+
+func (customSKHandler) pluginCmd() string {
+	cmd, _ := getPluginCmdFromEnv()
+	return cmd
 }
 
 func (h customSKHandler) IsAvailable() bool {
@@ -103,13 +120,61 @@ func (h customSKHandler) send(ctx context.Context, d []byte) ([]byte, error) {
 	return out, err
 }
 
+// Returns if the current running environment looks like an SSH session.
+func envLooksLikeSSH() bool {
+	return os.Getenv(envSSHConnection) != ""
+}
+
+// Checks if the running environment looks correct. Returns an error if there's
+// an obvious misconfiguration (i.e. running the plugin is guaranteed to fail).
+//
+// The checks are "best-effort", and only includes the environments we support.
+func (h customSKHandler) checkEnvAndWarn(ctx context.Context) error {
+	cmd, cmdOrigin := getPluginCmdFromEnv()
+	if cmdOrigin == pluginCmdFromDefault {
+		h.printForUser("ReAuth defaults to `%v` for security key signing.\n", cmd)
+	}
+
+	logging.Debugf(ctx, "customSKHandler pluginCmd: %v", cmd)
+
+	cmdName := strings.TrimSuffix(path.Base(cmd), path.Ext(cmd))
+
+	// Using SSH plugin.
+	if strings.EqualFold(cmdName, sshPluginExecutable) {
+		// Warn if the environment doesn't look like SSH.
+		if envLooksLikeSSH() {
+			h.printForUser("\nWarning: Doesn't appear to be running in an SSH session, but SSH plugin is used.\n")
+		}
+
+		// Error if SSH_AUTH_SOCK isn't set.
+		if sshAuthSock := os.Getenv(envSSHAuthSock); sshAuthSock == "" {
+			err := errors.Fmt("%v isn't set, but SSH plugin is used.", envSSHAuthSock)
+			h.printForUser("\nError: %v\n", err)
+			h.printForUser("Please refer to <published_doc> to setup ReAuth over SSH.\n")
+			return err
+		}
+	}
+
+	if strings.EqualFold(cmd, fido2PluginExecutable) {
+		// Warn if the environment looks like SSH.
+		if envLooksLikeSSH() {
+			h.printForUser("\nWarning: Looks like you're running in an SSH session, but FIDO2 plugin is used.\n")
+			h.printForUser("If you don't install (and touch) the security key on the SSH server side, the ReAuth challenge will fail.\n")
+			h.printForUser("Please refer to <published_doc> to setup ReAuth over SSH.\n")
+		}
+	}
+
+	return nil
+}
+
 // A pluginHandler implements WebAuthn challenges via a plugin.
 //
 // The core logic is implemented, with the low level plugin
 // interaction abstracted to enable testing.
 type pluginHandler struct {
-	facetID string
-	send    func(context.Context, []byte) ([]byte, error)
+	facetID         string
+	send            func(context.Context, []byte) ([]byte, error)
+	checkEnvAndWarn func(context.Context) error
 }
 
 func (h pluginHandler) Handle(ctx context.Context, c challenge) (*proposalReply, error) {
@@ -149,6 +214,13 @@ func (h pluginHandler) Handle(ctx context.Context, c challenge) (*proposalReply,
 				"appid": c.SecurityKey.AppID,
 			},
 		},
+	}
+
+	if err := h.checkEnvAndWarn(ctx); err != nil {
+		// Add an extra line to make the error more obvious.
+		h.printForUser("\n")
+
+		return nil, errors.WrapIf(err, "pluginHandler: plugin misconfigured")
 	}
 
 	resp, err := h.authWithPlugin(ctx, req)
