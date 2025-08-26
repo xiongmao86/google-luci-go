@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "337e8e27_e5e1e097",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-26T03:32:26Z",
+      "side": 1,
+      "message": "Can you deploy a demo of this?",
+      "revId": "9997471f5345e09888c2880d784101dbd2bd7097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72ec6277_b58f2a9c",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/action_bar.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-26T03:32:26Z",
+      "side": 1,
+      "message": "I think we should block the view or something similar or show a loading spinner while the updates are happening.",
+      "revId": "9997471f5345e09888c2880d784101dbd2bd7097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10661531_5df910b0",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/headers/add_bug_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-26T03:32:26Z",
+      "side": 1,
+      "message": "nit: you can try this https://v6.mui.com/material-ui/react-button/#loading-2",
+      "revId": "9997471f5345e09888c2880d784101dbd2bd7097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb472c20_0eede454",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/headers/delete_group_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-26T03:32:26Z",
+      "side": 1,
+      "message": "same for disabled vs loading state",
+      "revId": "9997471f5345e09888c2880d784101dbd2bd7097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
