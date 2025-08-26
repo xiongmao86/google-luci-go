@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5d00a48_e943bb05",
+        "filename": "milo/ui/src/common/api/error_reporting/reporter.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-08-26T14:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6305fec_86755a02",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 66
+      },
+      "revId": "5fa891ab3bba2053f743774d2f26816c6511cdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "009cd426_337dc052",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32cf4f7e_df7de6f7",
+        "filename": "milo/ui/src/common/api/error_reporting/reporter.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-08-26T14:23:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "908d98f7_b50f9878",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 1
+      },
+      "revId": "5fa891ab3bba2053f743774d2f26816c6511cdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9a7f13a_b31bc6fe",
@@ -126,6 +174,24 @@
       "side": 1,
       "message": "Yes, for the underlying logic.",
       "parentUuid": "b9a7f13a_b31bc6fe",
+      "revId": "5fa891ab3bba2053f743774d2f26816c6511cdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "698e5096_8d457f02",
+        "filename": "milo/ui/src/common/api/error_reporting/reporter.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-08-26T14:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "297e9dcb_8202d4c1",
       "revId": "5fa891ab3bba2053f743774d2f26816c6511cdd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
