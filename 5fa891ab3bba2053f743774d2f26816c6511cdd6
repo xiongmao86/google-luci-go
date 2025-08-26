@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6305fec_86755a02",
+        "filename": "milo/ui/src/common/api/error_reporting/reporter.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-08-26T14:18:14Z",
+      "side": 1,
+      "message": "I use it to filter out the fleet console related errors in here: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6884743/1/milo/ui/src/common/api/error_reporting/reporter.ts#140",
+      "parentUuid": "119f5092_02176df8",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 66
+      },
+      "revId": "5fa891ab3bba2053f743774d2f26816c6511cdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "009cd426_337dc052",
         "filename": "milo/ui/src/common/api/error_reporting/reporter.ts",
         "patchSetId": 1
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "908d98f7_b50f9878",
+        "filename": "milo/ui/src/common/api/error_reporting/reporter.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-08-26T14:18:14Z",
+      "side": 1,
+      "message": "Moving them to env vars includes couple of CLs, which should be created sequentially, and also needs luci backend push ... (as I did with the milo configs) . So that\u0027s said as I mentioned in the comment above I will do that later if we and up keeping this solution.\nFor the second part agree. I extracted it into a function. But I don\u0027t it makes sense to refine it more as I mentioned before if we and up keeping this solution I\u0027ll extract them to env vars and this logic will no longer be needed.\nFor the last part, yep, it includes the demo instances as well. all the demo related errors will end up in the `fleet-console-dev` project",
+      "parentUuid": "009cd426_337dc052",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 1
+      },
+      "revId": "5fa891ab3bba2053f743774d2f26816c6511cdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9a7f13a_b31bc6fe",
         "filename": "milo/ui/src/common/api/error_reporting/reporter.ts",
         "patchSetId": 1
@@ -60,6 +108,24 @@
       "writtenOn": "2025-08-26T13:43:44Z",
       "side": 1,
       "message": "More general comment - do we have any tests for error reporting?",
+      "revId": "5fa891ab3bba2053f743774d2f26816c6511cdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "297e9dcb_8202d4c1",
+        "filename": "milo/ui/src/common/api/error_reporting/reporter.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-08-26T14:18:14Z",
+      "side": 1,
+      "message": "Yes, for the underlying logic.",
+      "parentUuid": "b9a7f13a_b31bc6fe",
       "revId": "5fa891ab3bba2053f743774d2f26816c6511cdd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
