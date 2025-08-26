@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7530d7a0_28d651a5",
+        "filename": "bisection/compilefailureanalysis/compile_failure_analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-26T02:03:32Z",
+      "side": 1,
+      "message": "Why luci-analysis-dev?",
+      "range": {
+        "startLine": 107,
+        "startChar": 18,
+        "endLine": 107,
+        "endChar": 35
+      },
+      "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e631e08_5f6ae501",
+        "filename": "bisection/compilefailureanalysis/llm/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-26T02:03:32Z",
+      "side": 1,
+      "message": "Why do you need web search?",
+      "range": {
+        "startLine": 60,
+        "startChar": 23,
+        "endLine": 60,
+        "endChar": 35
+      },
+      "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9dc85ff_9f652274",
+        "filename": "bisection/compilefailureanalysis/llm/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-26T02:03:32Z",
+      "side": 1,
+      "message": "Do we need to set any for Vertex AI API for LUCI Bisection to use this?\n\nJust wonder if it just make sense to do it in the new project, as you are working on it already.",
+      "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e1f879a_08b197a3",
+        "filename": "bisection/compilefailureanalysis/llm/genai_analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-26T02:03:32Z",
+      "side": 1,
+      "message": "What if there is no commit that makes sense? Or if there are more than 1 possible potential suspects?",
+      "range": {
+        "startLine": 42,
+        "startChar": 45,
+        "endLine": 42,
+        "endChar": 133
+      },
+      "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "245ed731_9b33e54f",
+        "filename": "bisection/compilefailureanalysis/llm/genai_analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-26T02:03:32Z",
+      "side": 1,
+      "message": "Can we use structured output instead of this?",
+      "range": {
+        "startLine": 42,
+        "startChar": 73,
+        "endLine": 42,
+        "endChar": 133
+      },
+      "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "400b5e67_e1f2f2b7",
+        "filename": "bisection/compilefailureanalysis/llm/genai_analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-26T02:03:32Z",
+      "side": 1,
+      "message": "Add unittest?",
+      "range": {
+        "startLine": 150,
+        "startChar": 5,
+        "endLine": 150,
+        "endChar": 22
+      },
+      "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21603a60_e927fd3e",
+        "filename": "bisection/compilefailureanalysis/llm/genai_analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-26T02:03:32Z",
+      "side": 1,
+      "message": "Add unit tests?",
+      "range": {
+        "startLine": 186,
+        "startChar": 5,
+        "endLine": 186,
+        "endChar": 21
+      },
+      "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d810883_2466eb22",
+        "filename": "bisection/compilefailureanalysis/llm/genai_analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-26T02:03:32Z",
+      "side": 1,
+      "message": "Do you need Author info?  Because it maybe PII",
+      "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
