@@ -58,6 +58,47 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c72c8c0_e9ab163e",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-26T21:21:07Z",
+      "side": 1,
+      "message": "Edit: I think adding a link for more context is fine, but I still think it should be relatively short.  e.g.\n\n```\nWarning: ReAuth failed.  If you are asked for ReAuth later, run git credential-luci reauth to retry.  For more context, see: https://link.here\n```",
+      "parentUuid": "3de4a325_33d8c067",
+      "revId": "ac95c230d3a8482797ed134df39a99fb4757e8e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3dc0b4_79191302",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-26T21:21:07Z",
+      "side": 1,
+      "message": "Same comment on \u003c\u003e custom formatting.  Just normal text is fine, e.g.:\n\n```\nPlease see the docs for ReAuth instructions:\nhttps://link.here\n```",
+      "range": {
+        "startLine": 173,
+        "startChar": 11,
+        "endLine": 173,
+        "endChar": 26
+      },
+      "revId": "ac95c230d3a8482797ed134df39a99fb4757e8e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a5c31318_fcd7c827",
