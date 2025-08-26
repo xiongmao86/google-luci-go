@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73f07e99_8784c491",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-26T04:26:51Z",
+      "side": 1,
+      "message": "I don\u0027t think there is a bug.  Mainly I am trying to move this part of the UI code into the backend so it is persistent and shared.\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/monitoringv2/components/alerts/alerts.tsx;l\u003d53?q\u003dmilo%2Fui%20monitoringv2%20alerts\u0026ss\u003dchromium",
+      "parentUuid": "10d0aea8_7c6ee19e",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "89a83937d897d83f62dc88735113c22b40dd5cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12dee5ba_1de4dc54",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-26T00:16:24Z",
       "side": 1,
       "message": "Not quite familiar with how monitoring v2 works. So luci-notify has been the backend for monitoring v2 all along?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "89a83937d897d83f62dc88735113c22b40dd5cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "884c7d70_77325450",
+        "filename": "luci_notify/api/service/v1/alert_groups.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-26T04:26:51Z",
+      "side": 1,
+      "message": "yes, LUCI Notify is the main backend for monitoring v1 and v2.  They get the list of bad builders from SOM, but that is the only interaction.",
+      "parentUuid": "12dee5ba_1de4dc54",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1a37b4d_a24641a4",
+        "filename": "luci_notify/api/service/v1/alert_groups.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-26T04:26:51Z",
+      "side": 1,
+      "message": "it is currently called \"tree\" in SOM/Monitoring UI.  I wanted to move to a less confusing term.\n\nOther than a regex there is no validation at the moment.  Eventually we probably want to move the tree configs from the monitoring ui source code to LUCI config, and then we can validate it properly.",
+      "parentUuid": "0761337f_9f99b1e8",
+      "range": {
+        "startLine": 47,
+        "startChar": 23,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "89a83937d897d83f62dc88735113c22b40dd5cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfb9a6cb_7b8347b3",
@@ -87,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "305a08c6_1412d90d",
+        "filename": "luci_notify/api/service/v1/alert_groups.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-26T04:26:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfb9a6cb_7b8347b3",
+      "revId": "89a83937d897d83f62dc88735113c22b40dd5cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6df833cc_4f4a34f1",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-08-26T00:16:24Z",
       "side": 1,
       "message": "Should we sort in some way?",
+      "range": {
+        "startLine": 61,
+        "startChar": 18,
+        "endLine": 61,
+        "endChar": 28
+      },
+      "revId": "89a83937d897d83f62dc88735113c22b40dd5cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3489f02_8f16b873",
+        "filename": "luci_notify/api/service/v1/alert_groups.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-26T04:26:51Z",
+      "side": 1,
+      "message": "The UI doesn\u0027t care, lets leave it unspecified for now, we can define something tighter later if needed.",
+      "parentUuid": "6df833cc_4f4a34f1",
       "range": {
         "startLine": 61,
         "startChar": 18,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a0c1e1_c0c73752",
+        "filename": "luci_notify/api/service/v1/alert_groups.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-26T04:26:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7db74b0d_bb2ee8ce",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 2
+      },
+      "revId": "89a83937d897d83f62dc88735113c22b40dd5cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de6af6ac_a65b3c29",
@@ -146,6 +284,30 @@
       "writtenOn": "2025-08-26T00:16:24Z",
       "side": 1,
       "message": "Nits: let\u0027s keep the index in order for this initial CL",
+      "range": {
+        "startLine": 118,
+        "startChar": 26,
+        "endLine": 118,
+        "endChar": 27
+      },
+      "revId": "89a83937d897d83f62dc88735113c22b40dd5cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "774c6950_8ec23948",
+        "filename": "luci_notify/api/service/v1/alert_groups.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-26T04:26:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de6af6ac_a65b3c29",
       "range": {
         "startLine": 118,
         "startChar": 26,
@@ -179,6 +341,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d9c8439_eef3375d",
+        "filename": "luci_notify/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-26T04:26:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46af8c49_c02452e8",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 11
+      },
+      "revId": "89a83937d897d83f62dc88735113c22b40dd5cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c90be2e9_8384d77c",
@@ -192,6 +378,30 @@
       "writtenOn": "2025-08-26T00:16:24Z",
       "side": 1,
       "message": "In tree status, we had the permission to view PII specifically\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/tree_status/internal/perms/perms.go;l\u003d28\n\nDo we want to do the same here?",
+      "range": {
+        "startLine": 83,
+        "startChar": 28,
+        "endLine": 83,
+        "endChar": 41
+      },
+      "revId": "89a83937d897d83f62dc88735113c22b40dd5cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f97324ed_c586a544",
+        "filename": "luci_notify/rpc/alertgroups.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-26T04:26:51Z",
+      "side": 1,
+      "message": "Only Googlers have access to this API, so it is immaterial for now.  Doing this might be something required if we want to open access to external users.",
+      "parentUuid": "c90be2e9_8384d77c",
       "range": {
         "startLine": 83,
         "startChar": 28,
