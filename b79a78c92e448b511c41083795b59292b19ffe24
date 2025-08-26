@@ -39,6 +39,30 @@
       },
       "revId": "b79a78c92e448b511c41083795b59292b19ffe24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "842e7f4c_2487a23a",
+        "filename": "milo/ui/src/build/legacy/build_page/timeline_tab/timeline_tab.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1546478
+      },
+      "writtenOn": "2025-08-26T22:15:08Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure, arguments could be made for both. I was going to change, then held off on it, but I think you\u0027re right.",
+      "parentUuid": "5c14881a_592d15a9",
+      "range": {
+        "startLine": 53,
+        "startChar": 23,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "b79a78c92e448b511c41083795b59292b19ffe24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
