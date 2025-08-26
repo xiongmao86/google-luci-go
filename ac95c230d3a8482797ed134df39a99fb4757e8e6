@@ -16,6 +16,29 @@
       "message": "thoughts?\n\nlogin will succeed (also i changed the stderr to clearly indicate login was successful (regardless of reauth outcome)",
       "revId": "ac95c230d3a8482797ed134df39a99fb4757e8e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c31318_fcd7c827",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-26T07:48:19Z",
+      "side": 1,
+      "message": "q: Can this realistically happen?",
+      "range": {
+        "startLine": 182,
+        "startChar": 3,
+        "endLine": 182,
+        "endChar": 94
+      },
+      "revId": "ac95c230d3a8482797ed134df39a99fb4757e8e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
