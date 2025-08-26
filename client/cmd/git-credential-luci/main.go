@@ -163,9 +163,25 @@ func main() {
 		if reAuthEnabled() {
 			ra := auth.NewReAuthenticator(a)
 			if err := ra.RenewRAPT(ctx); err != nil {
-				fmt.Fprintf(os.Stderr, "ReAuth failed: %v\n", err)
-				os.Exit(1)
+				fmt.Fprintf(os.Stderr, "\n<!> Warning: Login succeed, but ReAuth failed: %v\n", err)
+				fmt.Fprintf(os.Stderr, `
+You can continue interacting with Gerrit as usual.
+
+We recommend setting up ReAuth at your first convenience, because we will
+enforce ReAuth on Gerrit repos soon.
+
+Please see <published_doc> for ReAuth instructions.
+
+If you run into any issue that hasn't been reported, please file a bug at:
+https://issues.chromium.org/issues/new?component=1456702&template=2176581
+`)
+				os.Exit(0)
 			}
+		}
+		if email, err := a.GetEmail(); err != nil {
+			fmt.Fprintf(os.Stderr, "Login succeed, but failed to obtain user email address: %v\n", err)
+		} else {
+			fmt.Fprintf(os.Stderr, "Login succeed, logged in as: %v\n", email)
 		}
 	case "reauth":
 		// This is not part of the Git credential helper
