@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d90f30ff_ade7dfd7",
+        "filename": "resultdb/internal/services/recorder/create_artifact.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-26T06:54:03Z",
+      "side": 1,
+      "message": "nits: also need to call `removeRequestNumberFromAppStatusError` for this error?",
+      "revId": "3cedf044cad5908fb04fad9191645a272e0b9985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdba81cc_cbbbec43",
+        "filename": "resultdb/internal/services/recorder/create_artifact.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-26T06:54:03Z",
+      "side": 1,
+      "message": "The route defined as  `srv.Routes.POST(\"rootInvocations/*rest\", nil, ach.HandlePOST)`, if I understand it correct it is not possible to be a invocation name? \n\nOr you want to add another router to be `srv.Routes.POST(\"invocations/*rest\", nil, ach.HandlePOST)`",
+      "revId": "3cedf044cad5908fb04fad9191645a272e0b9985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
