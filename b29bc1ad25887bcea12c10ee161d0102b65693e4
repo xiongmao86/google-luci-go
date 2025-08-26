@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86dd0918_1af6a93a",
+        "filename": "milo/ui/src/test_verdict/legacy/test_history_page/test_id_renamed_banner.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-26T03:39:22Z",
+      "side": 1,
+      "message": "nit: rename the file to match the component name but snake_cased",
+      "revId": "b29bc1ad25887bcea12c10ee161d0102b65693e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a58c69_77c11dc5",
+        "filename": "milo/ui/src/test_verdict/legacy/test_history_page/test_id_renamed_banner.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-26T03:39:22Z",
+      "side": 1,
+      "message": "perhaps add a popover here to explain what is the previous id what is the new id, you should add this after a help icon `(!)` or a what is this?",
+      "revId": "b29bc1ad25887bcea12c10ee161d0102b65693e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
