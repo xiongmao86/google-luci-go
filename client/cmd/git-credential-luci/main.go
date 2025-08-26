@@ -163,8 +163,19 @@ func main() {
 		if reAuthEnabled() {
 			ra := auth.NewReAuthenticator(a)
 			if err := ra.RenewRAPT(ctx); err != nil {
-				fmt.Fprintf(os.Stderr, "ReAuth failed: %v\n", err)
-				os.Exit(1)
+				fmt.Fprintf(os.Stderr, "Warning: ReAuth failed: %v\n", err)
+				fmt.Fprintf(os.Stderr, `
+You can continue interacting with Gerrit as usual.
+
+We'll be enforcing ReAuth on Gerrit repos soon, so we recommend setting up
+ReAuth at your first convenience.
+
+Please see <published_doc> for ReAuth instructions.
+
+If you run into any issue that hasn't bee reported, please file a bug at:
+https://issues.chromium.org/issues/new?component=1456702&template=2176581
+`)
+				os.Exit(0)
 			}
 		}
 	case "reauth":
