@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7822ac2e_873bee2f",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-26T21:17:45Z",
+      "side": 1,
+      "message": "Recommend avoiding \"custom\" formatting like \u003c\u003e since it causes consistency issues with other parts of code, if everyone decides on their own formatting, and stick with \"normal text\".",
+      "range": {
+        "startLine": 166,
+        "startChar": 30,
+        "endLine": 166,
+        "endChar": 31
+      },
+      "revId": "ac95c230d3a8482797ed134df39a99fb4757e8e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de4a325_33d8c067",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-26T21:17:45Z",
+      "side": 1,
+      "message": "I think this warning is too noisy for most users running the command.\n\nSuggest something short like:\n\n```\nWarning: ReAuth failed.  If you are asked for ReAuth later, run git credential-luci reauth to retry.\n```\n\nIf they need ReAuth, they will hit the hard fail in `get` (which should also tell the user to run `git credential-luci reauth`).  Then we can print more info in the error output for `reauth` command instead.",
+      "revId": "ac95c230d3a8482797ed134df39a99fb4757e8e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a5c31318_fcd7c827",
@@ -37,6 +77,47 @@
         "endLine": 182,
         "endChar": 94
       },
+      "revId": "ac95c230d3a8482797ed134df39a99fb4757e8e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b348f54d_2e08d0ca",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-26T21:17:45Z",
+      "side": 1,
+      "message": "I don\u0027t think so.",
+      "parentUuid": "a5c31318_fcd7c827",
+      "range": {
+        "startLine": 182,
+        "startChar": 3,
+        "endLine": 182,
+        "endChar": 94
+      },
+      "revId": "ac95c230d3a8482797ed134df39a99fb4757e8e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8aed7bd_051fe4e3",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-26T21:17:45Z",
+      "side": 1,
+      "message": "Consider logging these instead of directly printing?",
       "revId": "ac95c230d3a8482797ed134df39a99fb4757e8e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
