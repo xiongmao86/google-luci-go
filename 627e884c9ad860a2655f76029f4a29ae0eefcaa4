@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d2fc844_1452b07b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-26T21:28:17Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"envirnoment\" is a possible misspelling of \"environment\".\n\nTo bypass Spellchecke...\n\n\"envirnoment\" is a possible misspelling of \"environment\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 7,
+        "startChar": 53,
+        "endLine": 7,
+        "endChar": 64
+      },
+      "revId": "627e884c9ad860a2655f76029f4a29ae0eefcaa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2965ca4a_77fc64d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-26T21:28:17Z",
+      "side": 1,
+      "message": "I think we should improve this error regardless.\n\nMaybe make the chainHandler return a new sentinel error `ErrNoHandlersAvailable` and then handle that in the caller with a more descriptive message like `\"no handlers available, see https://link.here for setup instructions\"`.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "627e884c9ad860a2655f76029f4a29ae0eefcaa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b4193f3a_83f87c0a",
@@ -14,6 +60,46 @@
       "writtenOn": "2025-08-26T06:19:12Z",
       "side": 1,
       "message": "thoughts?\n\nI think it\u0027s feasible to pick a default that works for all the configs we care about 😊\n\nSo let\u0027s not ask user to explicitly opt-in.\n\nFuture CLs adds a config checker to yell at people for obvious misconfigurations.",
+      "revId": "627e884c9ad860a2655f76029f4a29ae0eefcaa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6032dd8c_94240223",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-26T21:28:17Z",
+      "side": 1,
+      "message": "convention is to use `ok` for these kinds of multi-value returns.",
+      "range": {
+        "startLine": 70,
+        "startChar": 15,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "627e884c9ad860a2655f76029f4a29ae0eefcaa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6909539_37e1b39a",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-26T21:28:17Z",
+      "side": 1,
+      "message": "I think we should change this method in the interface to `CheckAvailable(context.Context) error` and then we can return more descriptive errors messages here (and also log stuff if needed).\n\ne.g., another thing that would be useful to check is whether SSH_AUTH_SOCK is set?",
       "revId": "627e884c9ad860a2655f76029f4a29ae0eefcaa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
