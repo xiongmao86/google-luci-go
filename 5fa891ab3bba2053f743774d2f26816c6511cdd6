@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "119f5092_02176df8",
+        "filename": "milo/ui/src/common/api/error_reporting/reporter.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-08-26T13:42:36Z",
+      "side": 1,
+      "message": "Does this function do anything useful now? Is it overridden somewhere else? \nIf not, I\u0027m wondering if we need it right now.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 66
+      },
+      "revId": "5fa891ab3bba2053f743774d2f26816c6511cdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "009cd426_337dc052",
+        "filename": "milo/ui/src/common/api/error_reporting/reporter.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-08-26T13:42:36Z",
+      "side": 1,
+      "message": "Can we move `ApiKey`, `ProjectId` to environment variables? We should regenerate `ApiKey` since it was committed.\nAnother thing is that, can we make it more generic? Extract this logic into a common function for example.\nLast thing - what about demo instances we\u0027re creating? It would be good to catch those errors as well, and maybe send them to dev, so if we are testing something we are able to analyse the errors.",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 1
+      },
+      "revId": "5fa891ab3bba2053f743774d2f26816c6511cdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
