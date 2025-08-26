@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 import { logging } from '@/common/tools/logging';
+import { timeout } from '@/generic_libs/tools/utils';
 
 import { unminifyError } from './unminify_stackframe';
 
@@ -20,12 +21,17 @@ const baseAPIUrl =
 
 const noop = () => {};
 
+/**
+ * Reports errors to a single Google Cloud project.
+ */
 class ErrorReporter {
   constructor(
     /** The API key for the Google Cloud project. */
     private readonly apiKey: string,
     /** The ID of the Google Cloud project. */
     private readonly projectId: string,
+    /** A function that returns true if the error should be reported. */
+    private readonly filter: (err: Error) => boolean = () => true,
   ) {
     if (!apiKey || !projectId) {
       logging.warn(
@@ -45,7 +51,7 @@ class ErrorReporter {
     const payload = {
       message: message,
       serviceContext: {
-        service: 'web',
+        service: 'ui',
       },
       context: {
         httpRequest: {
@@ -68,24 +74,69 @@ class ErrorReporter {
 
   /**
    * Normalizes the error, attempts to un-minify it,
-   * and sends it to the reporting service.
-   * @param {unknown} err - The error to be reported. Can be any type.
+   * and sends it to the reporting service if the filter passes.
+   * @param {Error} err - The error to be reported.
    */
   report = (err: Error) => {
-    if (!this.apiKey || !this.projectId) {
+    if (!this.apiKey || !this.projectId || !this.filter(err)) {
       return;
     }
-    unminifyError(err)
-      .then((unminifiedError) => {
-        this.send(unminifiedError).catch(noop);
-      })
-      .catch((_) => {
-        this.send(String(err)).catch(noop);
-      });
+
+    // Sometimes the error happens quickly and some stuff is not loaded.
+    // This timeout somehow prevents it.
+    timeout(1000).then(() =>
+      unminifyError(err)
+        .then((unminifiedError) => {
+          this.send(unminifiedError).catch(noop);
+        })
+        .catch((unminifyErr) => {
+          this.send(
+            String(err) +
+              '\n--- Failed to unminify stack trace ---\n' +
+              String(unminifyErr),
+          ).catch(noop);
+        }),
+    );
   };
 }
 
-export const errorReporter = new ErrorReporter(
-  SETTINGS.milo.errorReportingApiKey,
-  SETTINGS.milo.project,
-);
+/**
+ * A composite error reporter that can send errors to multiple reporters.
+ */
+class CompositeErrorReporter {
+  constructor(private readonly reporters: ErrorReporter[]) {
+    this.reporters = reporters;
+  }
+
+  report = (err: Error) => {
+    for (const reporter of this.reporters) {
+      reporter.report(err);
+    }
+  };
+}
+
+// TODO(vaghinak): This is a temporary solution to redirect fleet console specific
+// errors to the fleet console cloud project until there is a better solution found.
+// If we end up keeping would be better to extract the apiKey and project to the configs
+// as we did with the milo ones
+let fleetConsoleProjectApiKey = '';
+let fleetConsoleProjectId = '';
+
+if (
+  ['luci-milo.appspot.com', 'ci.chromium.org'].includes(
+    window.location.hostname,
+  )
+) {
+  fleetConsoleProjectApiKey = 'AIzaSyD8sLpokusZlnCyEDZ_b3dZmcSueo5g_-M';
+  fleetConsoleProjectId = 'fleet-console-prod';
+} else if (window.location.hostname.endsWith('luci-milo-dev.appspot.com')) {
+  fleetConsoleProjectApiKey = 'AIzaSyDxnTm4WP4mpJ5t1_S-q68vbGc8YEDPVrA';
+  fleetConsoleProjectId = 'fleet-console-dev';
+}
+
+export const errorReporter = new CompositeErrorReporter([
+  new ErrorReporter(SETTINGS.milo.errorReportingApiKey, SETTINGS.milo.project),
+  new ErrorReporter(fleetConsoleProjectApiKey, fleetConsoleProjectId, (_) =>
+    window.location.pathname.includes('ui/fleet'),
+  ),
+]);
