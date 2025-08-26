@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf0752b5_e3dd8201",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-26T04:29:56Z",
+      "side": 1,
+      "message": "I have to wait for the backend to be deployed (just started CQ+2 now)",
+      "parentUuid": "337e8e27_e5e1e097",
+      "revId": "9997471f5345e09888c2880d784101dbd2bd7097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72ec6277_b58f2a9c",
         "filename": "milo/ui/src/monitoringv2/components/alert_table/action_bar.tsx",
         "patchSetId": 3
