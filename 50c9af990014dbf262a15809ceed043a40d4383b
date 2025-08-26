@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05272d80_06fda252",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-26T02:02:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e5b8069_294ea4c8",
+      "range": {
+        "startLine": 1204,
+        "startChar": 34,
+        "endLine": 1205,
+        "endChar": 65
+      },
+      "revId": "50c9af990014dbf262a15809ceed043a40d4383b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f74a958d_34be39b3",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-25T18:40:26Z",
       "side": 1,
       "message": "requests should be constructed via https://pkg.go.dev/net/http#NewRequestWithContext",
+      "range": {
+        "startLine": 198,
+        "startChar": 8,
+        "endLine": 198,
+        "endChar": 21
+      },
+      "revId": "50c9af990014dbf262a15809ceed043a40d4383b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34b025f3_4a71c6ed",
+        "filename": "cipd/appengine/impl/vsa/vsa.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-26T02:02:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f74a958d_34be39b3",
       "range": {
         "startLine": 198,
         "startChar": 8,
