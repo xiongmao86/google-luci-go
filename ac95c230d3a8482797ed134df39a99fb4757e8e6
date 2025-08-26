@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db19236_fa5107a1",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-26T23:48:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7822ac2e_873bee2f",
+      "range": {
+        "startLine": 166,
+        "startChar": 30,
+        "endLine": 166,
+        "endChar": 31
+      },
+      "revId": "ac95c230d3a8482797ed134df39a99fb4757e8e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3de4a325_33d8c067",
@@ -76,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85188717_92a9e4ca",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-26T23:48:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c72c8c0_e9ab163e",
+      "revId": "ac95c230d3a8482797ed134df39a99fb4757e8e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df3dc0b4_79191302",
@@ -89,6 +131,30 @@
       "writtenOn": "2025-08-26T21:21:07Z",
       "side": 1,
       "message": "Same comment on \u003c\u003e custom formatting.  Just normal text is fine, e.g.:\n\n```\nPlease see the docs for ReAuth instructions:\nhttps://link.here\n```",
+      "range": {
+        "startLine": 173,
+        "startChar": 11,
+        "endLine": 173,
+        "endChar": 26
+      },
+      "revId": "ac95c230d3a8482797ed134df39a99fb4757e8e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e74f6960_2e982fe1",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-26T23:48:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df3dc0b4_79191302",
       "range": {
         "startLine": 173,
         "startChar": 11,
@@ -159,6 +225,24 @@
       "writtenOn": "2025-08-26T21:17:45Z",
       "side": 1,
       "message": "Consider logging these instead of directly printing?",
+      "revId": "ac95c230d3a8482797ed134df39a99fb4757e8e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82a6eb3e_9a733ba2",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-26T23:48:31Z",
+      "side": 1,
+      "message": "I think Fprintf is what we want (No need to include log headers here) to tell user login did complete.\n\nSucceed, failed to obtain user email addr can be logging.Warningf (because it\u0027s out of the ordinary).",
+      "parentUuid": "a8aed7bd_051fe4e3",
       "revId": "ac95c230d3a8482797ed134df39a99fb4757e8e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
