@@ -139,6 +139,24 @@
       "parentUuid": "d47a8129_b14541b1",
       "revId": "d23fcc1539d5cb72ac4b0ad795b828a56a90eb80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73344ed6_2e7c3278",
+        "filename": "resultdb/internal/services/resultdb/query_artifacts_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-27T01:26:03Z",
+      "side": 1,
+      "message": "My point was that you can validate whether the correct project is added to the token embeded in this test case. \n\nYou probably also want to remove/update the comment above \"This test makes sure the correct project-scoped service account is used for generating signed URL.\"",
+      "parentUuid": "90f622ef_2238db83",
+      "revId": "d23fcc1539d5cb72ac4b0ad795b828a56a90eb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
