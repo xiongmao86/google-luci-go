@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "215ca979_c803195e",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-27T21:04:39Z",
+      "side": 1,
+      "message": "If we do this, we should also do this for login (and login reauth) for consistency",
+      "revId": "e8304bd6cb1a0e1bc1dfb0634abe263d069bcf8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a4017a8_8ed393d7",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-27T21:04:39Z",
+      "side": 1,
+      "message": "s/ReAuth succeed./ReAuth successful/",
+      "range": {
+        "startLine": 184,
+        "startChar": 33,
+        "endLine": 184,
+        "endChar": 40
+      },
+      "revId": "e8304bd6cb1a0e1bc1dfb0634abe263d069bcf8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
