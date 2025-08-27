@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f4d3160_d5f67bc7",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-27T21:10:30Z",
+      "side": 1,
+      "message": "suggest making a helper func `isInSSHSession`.  It communicates the intent clearer and makes it simpler if we need to improve/change the detection logic.  Also I think `envSSHConnection` constant is/would be unneeded since it will only be used in one place, it adds reading overhead following the definition even though there\u0027s no reuse.",
+      "range": {
+        "startLine": 75,
+        "startChar": 15,
+        "endLine": 75,
+        "endChar": 42
+      },
+      "revId": "aec9b55ccd0d63917efb097ed086b254b2b90d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
