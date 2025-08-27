@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aef0620a_6672e6ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-27T10:01:24Z",
+      "side": 1,
+      "message": "I notice a few ui/ux tweaks that could be made:\n* The \"compact\" view is not as compact and the \"comfortable\" view is just way to large\n* Some of the default widths could be better tweaked (host group should be weider, lab name and minimum repairs should be narrower)\n* The column headers are too tall\n* The cell content doesn\u0027t have ellipsis \n* The \"Explore in arsenal\" icon should be centered in the grid cell\n\nbut overall I am a big fan of this new library.\n\nSince it is in a separate page I am good with merging this as is (except for the two small comments I left) and implement the tweaks in future CLs, up to you.\n\nI am a bit worried about the future when we will need to merge this new table back on the original page without causing any regressions, if possible I would try to keep all changes as isolated as possible.",
+      "revId": "ad1f292941c1873dd7756ec7719fc5f7d8a567bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d7aa15_29325095",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page_mrt.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-27T10:01:24Z",
+      "side": 1,
+      "message": "Could be a `useMemo` instead of a state. This way we only keep the search params as the single source of truth and we don\u0027t have to worry about keeping the two in sync.",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 0
+      },
+      "revId": "ad1f292941c1873dd7756ec7719fc5f7d8a567bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e7c9442_ffb08433",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page_mrt.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-27T10:01:24Z",
+      "side": 1,
+      "message": "Same thing here, this could be a `useMemo`",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 0
+      },
+      "revId": "ad1f292941c1873dd7756ec7719fc5f7d8a567bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
