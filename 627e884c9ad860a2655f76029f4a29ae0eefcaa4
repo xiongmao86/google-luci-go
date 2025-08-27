@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c0064ac_b127e1ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-27T00:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d2fc844_1452b07b",
+      "range": {
+        "startLine": 7,
+        "startChar": 53,
+        "endLine": 7,
+        "endChar": 64
+      },
+      "revId": "627e884c9ad860a2655f76029f4a29ae0eefcaa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2965ca4a_77fc64d3",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-26T21:28:17Z",
       "side": 1,
       "message": "I think we should improve this error regardless.\n\nMaybe make the chainHandler return a new sentinel error `ErrNoHandlersAvailable` and then handle that in the caller with a more descriptive message like `\"no handlers available, see https://link.here for setup instructions\"`.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "627e884c9ad860a2655f76029f4a29ae0eefcaa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb55cd28_fc55f196",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-27T00:45:08Z",
+      "side": 1,
+      "message": "Acknowledged (Will try to improve that in the CheckAvailable CL)",
+      "parentUuid": "2965ca4a_77fc64d3",
       "range": {
         "startLine": 12,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02dc81da_eb6cc56a",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-27T00:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6032dd8c_94240223",
+      "range": {
+        "startLine": 70,
+        "startChar": 15,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "627e884c9ad860a2655f76029f4a29ae0eefcaa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6909539_37e1b39a",
@@ -100,6 +172,24 @@
       "writtenOn": "2025-08-26T21:28:17Z",
       "side": 1,
       "message": "I think we should change this method in the interface to `CheckAvailable(context.Context) error` and then we can return more descriptive errors messages here (and also log stuff if needed).\n\ne.g., another thing that would be useful to check is whether SSH_AUTH_SOCK is set?",
+      "revId": "627e884c9ad860a2655f76029f4a29ae0eefcaa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f7138a_54131749",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-27T00:45:08Z",
+      "side": 1,
+      "message": "Ack (I assume this is for the checkEnvAndWarn CL).\n\nYes, I wanted SSH_AUTH_SOCK to be a actual ping/pong test, so we can check if the remote is indeed our helper (vs. user runs `ssh` directly without an helper)",
+      "parentUuid": "a6909539_37e1b39a",
       "revId": "627e884c9ad860a2655f76029f4a29ae0eefcaa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
