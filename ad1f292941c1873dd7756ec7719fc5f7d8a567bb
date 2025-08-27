@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d950098_e99bd4c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-08-27T11:28:47Z",
+      "side": 1,
+      "message": "- adjusted column header height\n- Explore in arsenal\" icon centered",
+      "parentUuid": "aef0620a_6672e6ae",
+      "revId": "ad1f292941c1873dd7756ec7719fc5f7d8a567bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5d7aa15_29325095",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc168d35_448a581b",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page_mrt.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-08-27T11:28:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5d7aa15_29325095",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 0
+      },
+      "revId": "ad1f292941c1873dd7756ec7719fc5f7d8a567bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e7c9442_ffb08433",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-08-27T10:01:24Z",
       "side": 1,
       "message": "Same thing here, this could be a `useMemo`",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 0
+      },
+      "revId": "ad1f292941c1873dd7756ec7719fc5f7d8a567bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5053d3f5_b47bdfbc",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page_mrt.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-08-27T11:28:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e7c9442_ffb08433",
       "range": {
         "startLine": 235,
         "startChar": 0,
