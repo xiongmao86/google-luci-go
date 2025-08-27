@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b20bc5b_23f3a887",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/action_bar.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-27T01:52:07Z",
+      "side": 1,
+      "message": "No need for this as the updates are in a modal.",
+      "parentUuid": "5b3394f4_9ac3586a",
+      "revId": "9997471f5345e09888c2880d784101dbd2bd7097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10661531_5df910b0",
