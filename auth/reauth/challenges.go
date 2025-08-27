@@ -32,7 +32,7 @@ func challengeHandlers(facetID string) map[string]challengeHandler {
 
 // A challengeHandler handles a Reauth challenge.
 type challengeHandler interface {
-	IsAvailable() bool
+	CheckAvailable(context.Context) error
 	Handle(context.Context, challenge) (*proposalReply, error)
 }
 
@@ -40,18 +40,21 @@ type chainHandler struct {
 	handlers []challengeHandler
 }
 
-func (h chainHandler) IsAvailable() bool {
+func (h chainHandler) CheckAvailable(ctx context.Context) error {
+	var handlerErrs []error
 	for _, h := range h.handlers {
-		if h.IsAvailable() {
-			return true
+		if err := h.CheckAvailable(ctx); err != nil {
+			handlerErrs = append(handlerErrs, err)
+			continue
 		}
+		return nil
 	}
-	return false
+	return errors.Fmt("no available handler: %v", errors.Join(handlerErrs...))
 }
 
 func (h chainHandler) Handle(ctx context.Context, c challenge) (*proposalReply, error) {
 	for _, h := range h.handlers {
-		if !h.IsAvailable() {
+		if err := h.CheckAvailable(ctx); err != nil {
 			continue
 		}
 		return h.Handle(ctx, c)
