@@ -191,6 +191,30 @@
       "message": "should we just log this error instead?",
       "revId": "8078959fd0de3f6ea5ebeaa1e7e12ebf910eece4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5e1301e_13703478",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-27T15:46:27Z",
+      "side": 1,
+      "message": "er, my comment ended up on the wrong line - I was meaning that ensureVSA returning an error shouldn\u0027t (initially) cause the RPC handler to fail.",
+      "parentUuid": "d1a0ef31_a4491a08",
+      "range": {
+        "startLine": 1370,
+        "startChar": 14,
+        "endLine": 1370,
+        "endChar": 17
+      },
+      "revId": "8078959fd0de3f6ea5ebeaa1e7e12ebf910eece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

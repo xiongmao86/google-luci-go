@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b5f702_1e7b22f1",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-27T15:46:27Z",
+      "side": 1,
+      "message": "vsa-requests?",
+      "revId": "402888dfa9459d56e14d58cdc7c408dda53ded3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d821c5_3ee0b377",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-27T15:46:27Z",
+      "side": 1,
+      "message": "I think it\u0027s probably worth a redis cache check to skip the List call in the majority case? We would populate the key with a short expiration (say, 30s) after we AddTask here, and we could populate the key with a long expiration when:\n  * the instance already has a VSA, as discovered by ensureVSA.\n  * a model.AttachMetadata call adds the `application/vnd.in-toto.bundle` (which should also cover the task queue task adding the metadata, and would be best-effort after the transaction lands successfully).\n  \nCould be `\u003cinstance_id\u003e:vsa_status` as vadim suggested earlier.\n  \nSo then 99.9% of calls to ensureVSA will be able to stop after consulting the cache. In the event when the enqueued task is lost from the queue, the short expiration on the redis key will allow another call to re-enqueue the task.",
+      "revId": "402888dfa9459d56e14d58cdc7c408dda53ded3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceba6454_51c53315",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-27T15:46:27Z",
+      "side": 1,
+      "message": "over here",
+      "revId": "402888dfa9459d56e14d58cdc7c408dda53ded3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
