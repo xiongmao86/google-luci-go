@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "878aa027_222e41a1",
+        "filename": "swarming/server/scan/bots_metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-27T21:23:46Z",
+      "side": 1,
+      "message": "this is not longer correct",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 32
+      },
+      "revId": "c227ee41aaa4eaa60b2f2931a6f0452a47cad91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc1a4da7_dfd25c73",
         "filename": "swarming/server/scan/bots_metrics.go",
         "patchSetId": 1
