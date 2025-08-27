@@ -181,6 +181,7 @@ func main() {
 			fmt.Fprintf(os.Stderr, "ReAuth failed: %v\n", err)
 			os.Exit(1)
 		}
+		fmt.Fprintf(os.Stderr, "ReAuth succeed\n")
 	case "info":
 		// This is not part of the Git credential helper
 		// specification, but it is provided for convenience.
