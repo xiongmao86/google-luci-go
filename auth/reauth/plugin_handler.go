@@ -43,7 +43,12 @@ const (
 	fido2PluginExecutable = "luci-auth-fido2-plugin"
 )
 
-// A customSKHandler supports WebAuthn challenge via an external tool.
+type pluginIO interface {
+	// Send sends `data` to the plugin's stdin, and returns plugin's stdout.
+	send(ctx context.Context, data []byte) ([]byte, error)
+}
+
+// A pluginHandler implements WebAuthn challenges via an external plugin.
 //
 // The signing plugin should implement the following interface:
 //
@@ -53,22 +58,18 @@ const (
 //	[4 bytes - payload size (little-endian)][variable bytes - json payload]
 //
 // The JSON payloads are defined in [webauthn].
-type customSKHandler struct {
-	pluginHandler
+type pluginHandler struct {
 	facetID string
+	io      pluginIO
 }
 
-func newCustomSKHandler(facetID string) customSKHandler {
-	h := customSKHandler{
-		pluginHandler: pluginHandler{
-			facetID: facetID,
-		},
-	}
-	h.pluginHandler.send = h.send
+func newPluginHandler(facetID string) pluginHandler {
+	h := pluginHandler{facetID: facetID}
+	h.io = &h
 	return h
 }
 
-func (customSKHandler) pluginCmd() string {
+func (pluginHandler) pluginCmd() string {
 	// Use plugin environment variable if it's set explicitly.
 	if pluginCmd, ok := os.LookupEnv(envPluginCmd); ok {
 		return pluginCmd
@@ -86,7 +87,7 @@ func (customSKHandler) pluginCmd() string {
 
 // Returns an error if continuing ReAuth will fail (i.e. there's an obvious
 // misconfiguration).
-func (h customSKHandler) CheckAvailable(ctx context.Context) error {
+func (h pluginHandler) CheckAvailable(ctx context.Context) error {
 	cmd := h.pluginCmd()
 	if cmd == "" {
 		return errors.New("security key plugin isn't set")
@@ -109,7 +110,7 @@ func (h customSKHandler) CheckAvailable(ctx context.Context) error {
 }
 
 // send sends bytes to the plugin command and returns the output.
-func (h customSKHandler) send(ctx context.Context, d []byte) ([]byte, error) {
+func (h pluginHandler) send(ctx context.Context, d []byte) ([]byte, error) {
 	cmd := exec.CommandContext(ctx, h.pluginCmd())
 	cmd.Stdin = bytes.NewReader(d)
 	var stderr bytes.Buffer
@@ -124,15 +125,6 @@ func (h customSKHandler) send(ctx context.Context, d []byte) ([]byte, error) {
 		}
 	}
 	return out, err
-}
-
-// A pluginHandler implements WebAuthn challenges via a plugin.
-//
-// The core logic is implemented, with the low level plugin
-// interaction abstracted to enable testing.
-type pluginHandler struct {
-	facetID string
-	send    func(context.Context, []byte) ([]byte, error)
 }
 
 func (h pluginHandler) Handle(ctx context.Context, c challenge) (*proposalReply, error) {
@@ -218,7 +210,7 @@ func (h pluginHandler) sendRequest(ctx context.Context, req *webauthn.GetAsserti
 		return nil, errors.Fmt("pluginHandler.sendRequest: %w", err)
 	}
 	logging.Debugf(ctx, "Sending signing plugin input: %q", ereq)
-	out, err := h.send(ctx, ereq)
+	out, err := h.io.send(ctx, ereq)
 	if err != nil {
 		return nil, errors.Fmt("pluginHandler.sendRequest: %w", err)
 	}

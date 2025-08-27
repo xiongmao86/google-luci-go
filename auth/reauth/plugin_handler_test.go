@@ -107,6 +107,23 @@ func TestPluginDecode(t *testing.T) {
 	assert.That(t, got, should.Match(want))
 }
 
+type testPluginIO struct {
+	// What's received by the plugin's stdin.
+	got []byte
+
+	// What to return as the plugin's stdout
+	resp []byte
+
+	// Error returned as the result of calling the send() method
+	err error
+}
+
+func (t *testPluginIO) send(ctx context.Context, d []byte) ([]byte, error) {
+	t.got = make([]byte, len(d))
+	copy(t.got, d)
+	return t.resp, t.err
+}
+
 func TestPluginHandler(t *testing.T) {
 	t.Parallel()
 	resp, err := PluginEncode(&webauthn.GetAssertionResponse{
@@ -124,13 +141,13 @@ func TestPluginHandler(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	p := dummyPlugin{
+
+	testIO := testPluginIO{
 		resp: resp,
 	}
-
 	h := pluginHandler{
 		facetID: "sartre",
-		send:    p.send,
+		io:      &testIO,
 	}
 	ctx := context.Background()
 	c := challenge{
@@ -176,18 +193,6 @@ func TestPluginHandler(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	t.Logf("send received request: %q", p.got)
-	assert.That(t, p.got, should.Match(sendWant))
-}
-
-type dummyPlugin struct {
-	got  []byte
-	resp []byte
-	err  error
-}
-
-func (p *dummyPlugin) send(ctx context.Context, d []byte) ([]byte, error) {
-	p.got = make([]byte, len(d))
-	copy(p.got, d)
-	return p.resp, p.err
+	t.Logf("send received request: %q", testIO.got)
+	assert.That(t, testIO.got, should.Match(sendWant))
 }
