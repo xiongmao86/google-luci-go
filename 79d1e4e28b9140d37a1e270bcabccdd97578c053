@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8c70ba1_2c3e77fa",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-27T04:57:50Z",
+      "side": 1,
+      "message": "Chatted offline, let\u0027s remove customSKHandler abstraction (seems not necessary given SKs are handled by pluginHandler)",
+      "parentUuid": "cc0ef3a0_67c4a6bc",
+      "revId": "79d1e4e28b9140d37a1e270bcabccdd97578c053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e3bd3ec_0c9e4dbc",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-08-26T21:50:16Z",
       "side": 1,
       "message": "This kind of interdependency was always a little ugly.  These methods don\u0027t really need to be on the handler, so it\u0027s cleaner to break then out into standalone functions and/or helper classes, e.g.\n\n```\nh.pluginHandler.send \u003d sendToPlugin # new func\n```",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 52
+      },
+      "revId": "79d1e4e28b9140d37a1e270bcabccdd97578c053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29cc8f1b_7816d6a8",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-27T04:57:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6e3bd3ec_0c9e4dbc",
       "range": {
         "startLine": 68,
         "startChar": 1,
@@ -88,6 +130,30 @@
       "writtenOn": "2025-08-26T21:50:16Z",
       "side": 1,
       "message": "I think this should be moved into `CheckAvailable()` per the previous CL.",
+      "range": {
+        "startLine": 219,
+        "startChar": 13,
+        "endLine": 219,
+        "endChar": 28
+      },
+      "revId": "79d1e4e28b9140d37a1e270bcabccdd97578c053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd0b903_a9216631",
+        "filename": "auth/reauth/custom_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-27T04:57:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "263676e2_59c04985",
       "range": {
         "startLine": 219,
         "startChar": 13,
