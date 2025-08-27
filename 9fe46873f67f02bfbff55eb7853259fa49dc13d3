@@ -16,6 +16,24 @@
       "message": "// Will update doc link when it\u0027s published and land this :)",
       "revId": "9fe46873f67f02bfbff55eb7853259fa49dc13d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f21b42a5_776dd657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-27T00:31:46Z",
+      "side": 1,
+      "message": "I think you can land this now and update links later.  Just so the soft fail is landed and live for early testers (like ourselves dogfooding), etc.\n\nWe should try to land and do another roll in depot_tools just to vet that it works (after fixing the issues) as intended as a no-op before we start phase one.",
+      "parentUuid": "29638dd0_9439e237",
+      "revId": "9fe46873f67f02bfbff55eb7853259fa49dc13d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
