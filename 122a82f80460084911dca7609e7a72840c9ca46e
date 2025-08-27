@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea8c4a3b_2368943d",
+        "filename": "auth/reauth/plugin_handler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-27T21:36:31Z",
+      "side": 1,
+      "message": "These types/names are kinda confusing IMO.\n\nsuggest\n\n```\ntype pluginMockConfig struct { output []byte }\ntype pluginMockResult struct { got []byte }\n```",
+      "revId": "122a82f80460084911dca7609e7a72840c9ca46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e289051_47d1819f",
+        "filename": "auth/reauth/plugin_handler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-27T21:36:31Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be stdout?  echoing my above point, the naming is confusing.",
+      "range": {
+        "startLine": 147,
+        "startChar": 40,
+        "endLine": 147,
+        "endChar": 51
+      },
+      "revId": "122a82f80460084911dca7609e7a72840c9ca46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
