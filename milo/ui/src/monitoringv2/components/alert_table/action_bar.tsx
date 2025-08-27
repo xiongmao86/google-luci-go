@@ -53,30 +53,6 @@ export const ActionBar = ({
     useState(false);
   const [menuAnchorEl, setMenuAnchorEl] = useState<null | HTMLElement>(null);
 
-  const queryClient = useQueryClient();
-  const client = useNotifyAlertsClient();
-  const silenceAllMutation = useMutation({
-    mutationFn: (alerts: StructuredAlert[]) => {
-      /* FIXME! do step and test alerts too. */
-      // eslint-disable-next-line new-cap
-      return client.BatchUpdateAlerts(
-        BatchUpdateAlertsRequest.fromPartial({
-          requests: alerts.map((a) =>
-            UpdateAlertRequest.fromPartial({
-              alert: {
-                name: `alerts/${encodeURIComponent(a.alert.key)}`,
-                // FIXME!
-                bug: '0', // a.bug || '0',
-                silenceUntil: `${a.alert.history[0].buildId || 0}`,
-              },
-            }),
-          ),
-        }),
-      );
-    },
-    onSuccess: () => queryClient.invalidateQueries(),
-  });
-
   const { update: updateGroup } = useAlertGroups();
 
   const onCreate = () => {
@@ -165,11 +141,6 @@ export const ActionBar = ({
               ) : null}
             </>
           ) : null}
-          <Tooltip title="Snooze until next build">
-            <IconButton onClick={() => silenceAllMutation.mutate(alerts)}>
-              <NotificationsPausedIcon />
-            </IconButton>
-          </Tooltip>
         </Box>
       </TableCell>
     </>
