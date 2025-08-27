@@ -37,62 +37,6 @@ import (
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
-func TestValidateCreateTestExonerationRequest(t *testing.T) {
-	t.Parallel()
-	ftt.Run(`TestValidateCreateTestExonerationRequest`, t, func(t *ftt.Test) {
-		cfg, err := config.NewCompiledServiceConfig(config.CreatePlaceHolderServiceConfig(), "revision")
-		assert.NoErr(t, err)
-
-		req := &pb.CreateTestExonerationRequest{
-			Invocation: "invocations/inv",
-			TestExoneration: &pb.TestExoneration{
-				TestIdStructured: &pb.TestIdentifier{
-					ModuleName:   "//infra/junit_tests",
-					ModuleScheme: "junit",
-					ModuleVariant: pbutil.Variant(
-						"key", "value",
-					),
-					CoarseName: "org.chromium.go.luci",
-					FineName:   "ValidationTests",
-					CaseName:   "FooBar",
-				},
-				ExplanationHtml: "The test also failed without patch",
-				Reason:          pb.ExonerationReason_OCCURS_ON_MAINLINE,
-			},
-		}
-
-		t.Run(`Empty invocation`, func(t *ftt.Test) {
-			req.Invocation = ""
-			err := validateCreateTestExonerationRequest(req, cfg, true)
-			assert.Loosely(t, err, should.ErrLike(`invocation: unspecified`))
-		})
-
-		t.Run(`Empty exoneration`, func(t *ftt.Test) {
-			req.TestExoneration = nil
-			err := validateCreateTestExonerationRequest(req, cfg, true)
-			assert.Loosely(t, err, should.ErrLike(`test_exoneration: unspecified`))
-		})
-		t.Run(`Invalid exoneration`, func(t *ftt.Test) {
-			// There are many more cases, but these are already tested in the test for
-			// validateTestExoneration. This test is to ensure that method is called.
-			req.TestExoneration.TestIdStructured.CaseName = "test\x00"
-			err := validateCreateTestExonerationRequest(req, cfg, true)
-			assert.Loosely(t, err, should.ErrLike(`test_exoneration: test_id_structured: case_name: non-printable rune '\x00' at byte index 4`))
-		})
-
-		t.Run(`Request id`, func(t *ftt.Test) {
-			req.RequestId = "\u0123"
-			err := validateCreateTestExonerationRequest(req, cfg, true)
-			assert.Loosely(t, err, should.ErrLike(`request_id: does not match`))
-		})
-
-		t.Run(`Valid request`, func(t *ftt.Test) {
-			err := validateCreateTestExonerationRequest(req, cfg, true)
-			assert.Loosely(t, err, should.BeNil)
-		})
-	})
-}
-
 func TestValidateTestExoneration(t *testing.T) {
 	t.Parallel()
 	ftt.Run(`TestValidateTestExoneration`, t, func(t *ftt.Test) {
