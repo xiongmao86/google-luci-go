@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc8c925e_f1e71607",
+        "filename": "milo/ui/src/test_investigation/components/artifacts/artifact_tree/artifact_tree_view.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-27T07:58:19Z",
+      "side": 1,
+      "message": "remove comment",
+      "revId": "dd8517f2716e89c39d6edb7ea2d87d792f569d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de21c507_9d7254e2",
+        "filename": "milo/ui/src/test_investigation/components/artifacts/artifacts_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-27T07:58:19Z",
+      "side": 1,
+      "message": "remove comment",
+      "revId": "dd8517f2716e89c39d6edb7ea2d87d792f569d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d9c238_77e92e12",
+        "filename": "milo/ui/src/test_investigation/components/artifacts/artifacts_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-27T07:58:19Z",
+      "side": 1,
+      "message": "Don\u0027t drop the comment here, it is important",
+      "revId": "dd8517f2716e89c39d6edb7ea2d87d792f569d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d52a2bb9_4322a421",
+        "filename": "milo/ui/src/test_investigation/components/artifacts/artifacts_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-27T07:58:19Z",
+      "side": 1,
+      "message": "Don\u0027t drop the comment here, it is important",
+      "revId": "dd8517f2716e89c39d6edb7ea2d87d792f569d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca30af05_7bb97df5",
+        "filename": "milo/ui/src/test_investigation/components/artifacts/clustering_controls.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-27T07:58:19Z",
+      "side": 1,
+      "message": "remove comment",
+      "revId": "dd8517f2716e89c39d6edb7ea2d87d792f569d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5862fb9c_03256924",
+        "filename": "milo/ui/src/test_investigation/components/artifacts/clustering_controls.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-08-27T07:58:19Z",
+      "side": 1,
+      "message": "This seems like a lot of changes just for a Number cast...",
+      "range": {
+        "startLine": 88,
+        "startChar": 28,
+        "endLine": 88,
+        "endChar": 34
+      },
+      "revId": "dd8517f2716e89c39d6edb7ea2d87d792f569d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
