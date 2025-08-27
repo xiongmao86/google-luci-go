@@ -34,6 +34,24 @@
       "parentUuid": "29638dd0_9439e237",
       "revId": "9fe46873f67f02bfbff55eb7853259fa49dc13d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "349b42b3_ea95f0d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-27T00:43:08Z",
+      "side": 1,
+      "message": "Ack. I shoved a link placeholder for now.",
+      "parentUuid": "f21b42a5_776dd657",
+      "revId": "9fe46873f67f02bfbff55eb7853259fa49dc13d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
