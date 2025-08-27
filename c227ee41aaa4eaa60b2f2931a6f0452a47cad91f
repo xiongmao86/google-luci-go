@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea141c08_4a22d0f6",
+        "filename": "swarming/server/scan/bots_metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-08-27T22:52:42Z",
+      "side": 1,
+      "message": "Done. Updated the comment.",
+      "parentUuid": "878aa027_222e41a1",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 32
+      },
+      "revId": "c227ee41aaa4eaa60b2f2931a6f0452a47cad91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc1a4da7_dfd25c73",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-27T21:21:27Z",
       "side": 1,
       "message": "I think the range of values of these fields are limited to the amount of chromebook types we ship to consumers, right? I can\u0027t imagine that\u0027s too many, so it\u0027s prob fine to export these two dimensions.",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 15
+      },
+      "revId": "c227ee41aaa4eaa60b2f2931a6f0452a47cad91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9294c9fc_c9f40904",
+        "filename": "swarming/server/scan/bots_metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-08-27T22:52:42Z",
+      "side": 1,
+      "message": "At the moment, there are 61 boards and 365 models. It is admittedly a lot.",
+      "parentUuid": "cc1a4da7_dfd25c73",
       "range": {
         "startLine": 141,
         "startChar": 0,
