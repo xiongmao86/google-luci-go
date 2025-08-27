@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22b14bf_4178199e",
+        "filename": "auth/reauth/challenges.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-27T21:19:22Z",
+      "side": 1,
+      "message": "add some doc comments since it\u0027s slightly less intuitive what these are supposed to do now (e.g., returns error if not available)",
+      "revId": "0ebeeab06120dc9a84f81469258e57f103aecbc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b15b1498_32e9bbd2",
+        "filename": "auth/reauth/challenges.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-27T21:19:22Z",
+      "side": 1,
+      "message": "maybe do `append(fmt.Errrof(\"%T: %v\", h, err))`",
+      "revId": "0ebeeab06120dc9a84f81469258e57f103aecbc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
