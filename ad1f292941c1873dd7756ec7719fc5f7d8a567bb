@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a4afd1b_3f64f946",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-27T11:35:20Z",
+      "side": 1,
+      "message": "The header still seem to have a lot of vertical padding if the text wraps https://screenshot.googleplex.com/zGe85kJvmE4c2Ee",
+      "parentUuid": "4d950098_e99bd4c7",
+      "revId": "ad1f292941c1873dd7756ec7719fc5f7d8a567bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5d7aa15_29325095",
         "filename": "milo/ui/src/fleet/pages/repairs/repairs_page_mrt.tsx",
         "patchSetId": 5
