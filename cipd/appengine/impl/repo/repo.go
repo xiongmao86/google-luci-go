@@ -109,6 +109,16 @@ func (impl *repoImpl) registerTasks() {
 			return impl.runProcessorsTask(ctx, m.(*tasks.RunProcessors))
 		},
 	})
+	// See queue.yaml for "vsa-requests" task queue definition.
+	impl.tq.RegisterTaskClass(tq.TaskClass{
+		ID:        "vsa-requestss",
+		Prototype: &tasks.CallVerifySoftwareArtifact{},
+		Kind:      tq.NonTransactional,
+		Queue:     "run-processors",
+		Handler: func(ctx context.Context, m proto.Message) error {
+			return impl.callVerifySoftwareArtifact(ctx, m.(*tasks.CallVerifySoftwareArtifact))
+		},
+	})
 }
 
 // registerProcessor adds a new processor.
@@ -1325,6 +1335,56 @@ func (impl *repoImpl) ListMetadata(ctx context.Context, r *api.ListMetadataReque
 	return resp, nil
 }
 
+// ensureVSA check whether the instance has a vsa. If not, it will create a
+// asynchronously task using VerifySoftwareArtifact to attach the vsa.
+func (impl *repoImpl) ensureVSA(ctx context.Context, inst *model.Instance) error {
+	vsas, err := model.ListMetadataWithKeys(ctx, inst, []string{"luci.slsa.VSA"})
+	if err != nil {
+		return err
+	}
+
+	if len(vsas) != 0 {
+		return nil
+	}
+
+	ms, err := model.ListMetadata(ctx, inst)
+	if err != nil {
+		return err
+	}
+
+	var bundle string
+	for _, m := range ms {
+		if m.ContentType == "application/vnd.in-toto.bundle" {
+			bundle = string(m.Value)
+			break
+		}
+	}
+
+	t := impl.vsa.NewVerifySoftwareArtifactTask(ctx, inst, bundle)
+	return impl.tq.AddTask(ctx, &tq.Task{
+		Title:            inst.InstanceID,
+		Payload:          t,
+		DeduplicationKey: inst.InstanceID,
+	})
+}
+
+func (impl *repoImpl) callVerifySoftwareArtifact(ctx context.Context, t *tasks.CallVerifySoftwareArtifact) error {
+	vsa := impl.vsa.CallVerifySoftwareArtifact(ctx, t)
+	if vsa == "" {
+		return nil
+	}
+	inst := (&model.Instance{}).FromProto(ctx, t.Instance)
+	if err := model.AttachMetadata(ctx, inst, []*api.InstanceMetadata{{
+		Key:         "luci.slsa.VSA",
+		Value:       []byte(vsa),
+		ContentType: "application/vnd.in-toto.bundle",
+	}}); err != nil {
+		return err
+	}
+
+	return nil
+}
+
 ////////////////////////////////////////////////////////////////////////////////
 // Version resolution and instance info fetching.
 
@@ -1378,6 +1438,10 @@ func (impl *repoImpl) GetInstanceURL(ctx context.Context, r *api.GetInstanceURLR
 		Instance: r.Instance,
 	})
 	if err := model.CheckInstanceExists(ctx, inst); err != nil {
+		return nil, err
+	}
+
+	if err := impl.ensureVSA(ctx, inst); err != nil {
 		return nil, err
 	}
 

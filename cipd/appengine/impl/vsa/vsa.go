@@ -35,6 +35,7 @@ import (
 
 	cipdapi "go.chromium.org/luci/cipd/api/cipd/v1"
 	"go.chromium.org/luci/cipd/appengine/impl/model"
+	"go.chromium.org/luci/cipd/appengine/impl/repo/tasks"
 	"go.chromium.org/luci/cipd/appengine/impl/vsa/api"
 	"go.chromium.org/luci/cipd/common"
 )
@@ -57,7 +58,18 @@ type Client interface {
 	// VerifySoftwareArtifact calls vsa VerifySoftwareArtifact API with the bundle
 	// provided. It returns the Verification Summary Attestation (VSA) if succeeded.
 	// Errors and detailed logs will be recorded in BigQuery Table.
-	VerifySoftwareArtifact(ctx context.Context, inst *model.Instance, bundle string) (vsa string)
+	// This is equivalent to use NewVerifySoftwareArtifactTask create a task then
+	// invoke CallVerifySoftwareArtifact immediately.
+	VerifySoftwareArtifact(ctx context.Context, inst *model.Instance, bundle string) string
+
+	// NewVerifySoftwareArtifactTask creates a task for VerifySoftwareArtifact
+	// which could be processed by CallVerifySoftwareArtifact.
+	NewVerifySoftwareArtifactTask(ctx context.Context, inst *model.Instance, bundle string) *tasks.CallVerifySoftwareArtifact
+
+	// CallVerifySoftwareArtifact calls vsa VerifySoftwareArtifact API with the
+	// task created by NewVerifySoftwareArtifactTask. Errors and detailed logs
+	// will be recorded in BigQuery Table.
+	CallVerifySoftwareArtifact(ctx context.Context, t *tasks.CallVerifySoftwareArtifact) string
 }
 
 // NewClient creates a vsa.Client for invoking verifier API. It needs to
@@ -129,6 +141,7 @@ func (c *client) Init(ctx context.Context) error {
 		}
 		c.client = &http.Client{Transport: tr}
 	}
+
 	if c.bqlog == nil {
 		c.bqlog = bqlog.Log
 	}
@@ -143,8 +156,19 @@ func (c *client) Init(ctx context.Context) error {
 //
 // Errors and detailed logs will be recorded in BigQuery Table.
 func (c *client) VerifySoftwareArtifact(ctx context.Context, inst *model.Instance, bundle string) string {
-	if c.softwareVerifierHost == "" {
+	t := c.NewVerifySoftwareArtifactTask(ctx, inst, bundle)
+	if t == nil {
 		return ""
+	}
+	return c.CallVerifySoftwareArtifact(ctx, t)
+}
+
+// NewVerifySoftwareArtifactTask creates a task for VerifySoftwareArtifact
+// with the bundle provided, see:
+// https://github.com/in-toto/attestation/blob/main/spec/v1/bundle.md
+func (c *client) NewVerifySoftwareArtifactTask(ctx context.Context, inst *model.Instance, bundle string) *tasks.CallVerifySoftwareArtifact {
+	if c.softwareVerifierHost == "" {
+		return nil
 	}
 
 	uri := c.resourcePrefix + inst.Package.StringID()
@@ -154,7 +178,6 @@ func (c *client) VerifySoftwareArtifact(ctx context.Context, inst *model.Instanc
 		ResourceUri: uri,
 		Timestamp:   clock.Now(ctx).UnixMicro(),
 	}
-	defer c.bqlog(ctx, logEntry)
 
 	digests := make(map[string]string)
 	switch obj := common.InstanceIDToObjectRef(inst.InstanceID); obj.HashAlgo {
@@ -178,13 +201,28 @@ func (c *client) VerifySoftwareArtifact(ctx context.Context, inst *model.Instanc
 		},
 	}
 
-	resp, err := c.callVerifySoftwareArtifact(ctx, req)
+	return &tasks.CallVerifySoftwareArtifact{
+		Instance: inst.Proto(),
+		Request:  req,
+		Log:      logEntry,
+	}
+}
+
+// CallVerifySoftwareArtifact calls vsa VerifySoftwareArtifact API with the
+// task created by NewVerifySoftwareArtifactTask.
+// It returns the Verification Summary Attestation (VSA) if succeeded, see:
+// https://slsa.dev/spec/v0.1/verification_summary
+//
+// Errors and detailed logs will be recorded in BigQuery Table.
+func (c *client) CallVerifySoftwareArtifact(ctx context.Context, t *tasks.CallVerifySoftwareArtifact) string {
+	defer c.bqlog(ctx, t.Log)
+	resp, err := c.callVerifySoftwareArtifact(ctx, t.Request)
 	if err != nil {
-		logEntry.ErrorMessage = err.Error()
+		t.Log.ErrorMessage = err.Error()
 		return ""
 	}
-	logEntry.Allowed = resp.Allowed
-	logEntry.RejectionMessage = resp.RejectionMessage
+	t.Log.Allowed = resp.Allowed
+	t.Log.RejectionMessage = resp.RejectionMessage
 
 	return resp.VerificationSummary
 }
