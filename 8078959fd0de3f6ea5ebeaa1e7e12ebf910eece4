@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a140c15_d3cfcb5d",
+        "filename": "cipd/appengine/impl/bcid/vsa.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-27T08:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92ff5fa3_7f1ba7fd",
+      "revId": "8078959fd0de3f6ea5ebeaa1e7e12ebf910eece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb2e8361_462fd8ca",
@@ -89,6 +107,48 @@
         "endLine": 1369,
         "endChar": 43
       },
+      "revId": "8078959fd0de3f6ea5ebeaa1e7e12ebf910eece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f3b25db_76b54ff9",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-27T08:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "921ae7c2_38b5db82",
+      "range": {
+        "startLine": 1369,
+        "startChar": 23,
+        "endLine": 1369,
+        "endChar": 43
+      },
+      "revId": "8078959fd0de3f6ea5ebeaa1e7e12ebf910eece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d061879_41b87b6b",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-27T08:11:07Z",
+      "side": 1,
+      "message": "I don\u0027t like either :( but anyway",
+      "parentUuid": "cb2e8361_462fd8ca",
       "revId": "8078959fd0de3f6ea5ebeaa1e7e12ebf910eece4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
