@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9c312ae_fde24dd4",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-27T05:59:45Z",
+      "side": 1,
+      "message": "I am not sure if we discussed this code in particular or another piece of code, but I think in general we should not log the user name/email?",
+      "range": {
+        "startLine": 609,
+        "startChar": 76,
+        "endLine": 609,
+        "endChar": 78
+      },
+      "revId": "ac0cae891a28b8519e2cb986a9888ae118dde81d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
