@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81abfc75_ad66a0bd",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2025-08-28T21:48:38Z",
+      "side": 1,
+      "message": "reAuthTroubleshootMsg",
+      "range": {
+        "startLine": 117,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 23
+      },
+      "revId": "c20f03e813126a028a58dae86dd0cd14eb0a52ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0ecf5b0_8112468e",
         "filename": "client/cmd/git-credential-luci/main.go",
         "patchSetId": 6
@@ -37,6 +60,40 @@
         "endLine": 132,
         "endChar": 23
       },
+      "revId": "c20f03e813126a028a58dae86dd0cd14eb0a52ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57931bf5_ca1cf819",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2025-08-28T21:48:38Z",
+      "side": 1,
+      "message": "I assume you\u0027re planning to fix this TODO before submitting? (Let\u0027s not print TODOs with internal bug numbers in terminal output.)",
+      "revId": "c20f03e813126a028a58dae86dd0cd14eb0a52ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b49d18b_4c8f1faa",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2025-08-28T21:48:38Z",
+      "side": 1,
+      "message": "same here",
       "revId": "c20f03e813126a028a58dae86dd0cd14eb0a52ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
