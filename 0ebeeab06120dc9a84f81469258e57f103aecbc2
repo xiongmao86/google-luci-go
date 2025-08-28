@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ae3679_1d37f908",
+        "filename": "auth/reauth/challenges.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-28T02:16:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e22b14bf_4178199e",
+      "revId": "0ebeeab06120dc9a84f81469258e57f103aecbc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b15b1498_32e9bbd2",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-27T21:19:22Z",
       "side": 1,
       "message": "maybe do `append(fmt.Errrof(\"%T: %v\", h, err))`",
+      "revId": "0ebeeab06120dc9a84f81469258e57f103aecbc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b357999_51006e08",
+        "filename": "auth/reauth/challenges.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-28T02:16:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b15b1498_32e9bbd2",
       "revId": "0ebeeab06120dc9a84f81469258e57f103aecbc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
