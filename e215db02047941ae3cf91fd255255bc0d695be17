@@ -16,6 +16,24 @@
       "message": "This is a very large number of parameters.\n\nWould it be better to use URL Synced params from the start?",
       "revId": "e215db02047941ae3cf91fd255255bc0d695be17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5152cc2_9f4a6d21",
+        "filename": "milo/ui/src/test_investigation/components/artifacts/artifact_tree/artifact_filters_dropdown.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-28T00:29:55Z",
+      "side": 1,
+      "message": "sure, I will make a followup CL to add all the filters including the search to the synced params.",
+      "parentUuid": "8902ee61_1caf330f",
+      "revId": "e215db02047941ae3cf91fd255255bc0d695be17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
