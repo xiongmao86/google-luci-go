@@ -16,6 +16,23 @@
       "message": "PTAL.\n\nI\u0027ll do all this for chromium-swarm-dev ASAP to verify it works, but will touch prod swarming probably no sooner than Sep 8, since I\u0027ll be OOO next week.",
       "revId": "0c9a0410743d2fc15124f59adfa7e18c6faeda01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29afea58_78340a69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-08-28T23:55:44Z",
+      "side": 1,
+      "message": "I was planning to remove the proxy code then do something like this...",
+      "revId": "0c9a0410743d2fc15124f59adfa7e18c6faeda01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
