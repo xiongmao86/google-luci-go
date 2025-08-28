@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f788557b_baa93465",
+        "filename": "bisection/compilefailureanalysis/compile_failure_analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-08-28T03:50:39Z",
+      "side": 1,
+      "message": "I see. I just tested the luci-bisection/luci-bisection-dev. The vertex API is not enabled yet. Could you help to enable the service API in both projects? Thanks! \n\nhttps://pantheon.corp.google.com/apis/library/aiplatform.googleapis.com?project\u003dluci-bisection\nhttps://pantheon.corp.google.com/apis/library/aiplatform.googleapis.com?project\u003dluci-bisection-dev\n\nBTW, do you think I should add IAM policy to grant our twosync group to be able to use serviceusage.services.enable?",
+      "parentUuid": "3ddd3843_202ffe2e",
+      "range": {
+        "startLine": 107,
+        "startChar": 18,
+        "endLine": 107,
+        "endChar": 35
+      },
+      "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e631e08_5f6ae501",
         "filename": "bisection/compilefailureanalysis/llm/client.go",
         "patchSetId": 6
