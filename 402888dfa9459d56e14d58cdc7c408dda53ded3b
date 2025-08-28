@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e928c011_f89afb25",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-28T08:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2b5f702_1e7b22f1",
+      "revId": "402888dfa9459d56e14d58cdc7c408dda53ded3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69d821c5_3ee0b377",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e31e279d_4d49dd3a",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-28T08:08:01Z",
+      "side": 1,
+      "message": "Done. I assumed we can set namespace arbitrarily.",
+      "parentUuid": "69d821c5_3ee0b377",
+      "revId": "402888dfa9459d56e14d58cdc7c408dda53ded3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ceba6454_51c53315",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-08-27T15:46:27Z",
       "side": 1,
       "message": "over here",
+      "revId": "402888dfa9459d56e14d58cdc7c408dda53ded3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dfcf8fd_b2d9d329",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-28T08:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ceba6454_51c53315",
       "revId": "402888dfa9459d56e14d58cdc7c408dda53ded3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
