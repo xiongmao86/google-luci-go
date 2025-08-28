@@ -16,6 +16,29 @@
       "message": "ptal, +jsca for wordsmithing thoughts\n\nUX flow:\n\n```\n   get             login\n   |                 |\n\"go ReAuth\"      \"reauth failed\" (ok to ignore)\n      \\             /\n          reauth\n        /      \\   \n  \"success\"   \"failed, but you can bypass with X (to unblock yourself)                         \n```",
       "revId": "c20f03e813126a028a58dae86dd0cd14eb0a52ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0ecf5b0_8112468e",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-28T21:37:50Z",
+      "side": 1,
+      "message": "suggest all caps instead since this is terminal output",
+      "range": {
+        "startLine": 132,
+        "startChar": 3,
+        "endLine": 132,
+        "endChar": 23
+      },
+      "revId": "c20f03e813126a028a58dae86dd0cd14eb0a52ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
