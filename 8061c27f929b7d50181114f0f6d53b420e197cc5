@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fa9018e_3bf21305",
+        "filename": "milo/ui/src/core/routes/routes.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-28T04:28:55Z",
+      "side": 1,
+      "message": "nit: you can use an optional param since they are both pointing to the same page `monitoring/:tree?`",
+      "revId": "8061c27f929b7d50181114f0f6d53b420e197cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
