@@ -93,6 +93,30 @@
       },
       "revId": "c227ee41aaa4eaa60b2f2931a6f0452a47cad91f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44022cd8_4e57d670",
+        "filename": "swarming/server/scan/bots_metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-08-28T00:57:05Z",
+      "side": 1,
+      "message": "Could be worse. And no matter what, this should still be an improvement prior to https://crrev.com/c/6798652, which was mostly best effort.",
+      "parentUuid": "9294c9fc_c9f40904",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 15
+      },
+      "revId": "c227ee41aaa4eaa60b2f2931a6f0452a47cad91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
