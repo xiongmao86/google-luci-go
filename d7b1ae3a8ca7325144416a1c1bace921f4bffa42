@@ -16,6 +16,24 @@
       "message": "Could you update the `protoc` and regenerate it again ?",
       "revId": "d7b1ae3a8ca7325144416a1c1bace921f4bffa42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00fbdb51_4e494090",
+        "filename": "milo/ui/src/proto/go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/service.pb.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-28T14:30:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f58cd37_64d1cf00",
+      "revId": "d7b1ae3a8ca7325144416a1c1bace921f4bffa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
