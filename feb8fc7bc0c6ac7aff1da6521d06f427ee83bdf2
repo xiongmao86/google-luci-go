@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5553426a_a641a121",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_exonerations.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-28T05:14:45Z",
+      "side": 1,
+      "message": "nits: to create the given test exonerations.",
+      "revId": "feb8fc7bc0c6ac7aff1da6521d06f427ee83bdf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fffc09e_b47a7fb1",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_exonerations_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-28T05:14:45Z",
+      "side": 1,
+      "message": "nits: another test case when invocation is not active?",
+      "revId": "feb8fc7bc0c6ac7aff1da6521d06f427ee83bdf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fced129f_1a15256e",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_exonerations_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-28T05:14:45Z",
+      "side": 1,
+      "message": "the test case belongs to the request validation group?",
+      "revId": "feb8fc7bc0c6ac7aff1da6521d06f427ee83bdf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f3cf14_4010106b",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_exonerations_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-28T05:14:45Z",
+      "side": 1,
+      "message": "the test case belongs to the request validation group?",
+      "revId": "feb8fc7bc0c6ac7aff1da6521d06f427ee83bdf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca6e7d2_8bca29b9",
+        "filename": "resultdb/internal/services/recorder/create_test_exoneration.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-28T05:14:45Z",
+      "side": 1,
+      "message": "nits: a test exoneration insertion mutation.",
+      "revId": "feb8fc7bc0c6ac7aff1da6521d06f427ee83bdf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35ad908e_8d3d88a4",
+        "filename": "resultdb/internal/services/recorder/create_test_exoneration.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-28T05:14:45Z",
+      "side": 1,
+      "message": "nits: panic when both workUnitID and invID are set or both unset to catch input problem.",
+      "revId": "feb8fc7bc0c6ac7aff1da6521d06f427ee83bdf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
