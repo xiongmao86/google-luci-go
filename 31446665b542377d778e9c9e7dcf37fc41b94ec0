@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "704f47d1_12d0b71d",
+        "filename": "bisection/compilefailureanalysis/compile_failure_analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-08-28T01:15:45Z",
+      "side": 1,
+      "message": "Once I set up the AI service, the ResultAI server will use luci-analysis\u0027s associated billing account. So I will temporarily use luci-analysis-dev project for now. And I tested with this project locally, the Gemini API is enabled. It\u0027s easier to track the billing IMO.",
+      "parentUuid": "7530d7a0_28d651a5",
+      "range": {
+        "startLine": 107,
+        "startChar": 18,
+        "endLine": 107,
+        "endChar": 35
+      },
+      "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e631e08_5f6ae501",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "558b7be4_67c4c97f",
+        "filename": "bisection/compilefailureanalysis/llm/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-08-28T01:15:45Z",
+      "side": 1,
+      "message": "Removed it.",
+      "parentUuid": "4e631e08_5f6ae501",
+      "range": {
+        "startLine": 60,
+        "startChar": 23,
+        "endLine": 60,
+        "endChar": 35
+      },
+      "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9dc85ff_9f652274",
@@ -60,6 +108,24 @@
       "writtenOn": "2025-08-26T02:03:32Z",
       "side": 1,
       "message": "Do we need to set any for Vertex AI API for LUCI Bisection to use this?\n\nJust wonder if it just make sense to do it in the new project, as you are working on it already.",
+      "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcaedc7e_17f4169e",
+        "filename": "bisection/compilefailureanalysis/llm/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-08-28T01:15:45Z",
+      "side": 1,
+      "message": "No special setup for Vertex API, the project-id just need  to have AI feature enabled. This ai client is a temp change since I\u0027d like to test the suspect finder with live data sooner. The AI server I am working on might takes more time(1~2 weeks) to productionize, once resultai server is up, I will switch over.",
+      "parentUuid": "b9dc85ff_9f652274",
       "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -110,6 +176,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5675924_09c89725",
+        "filename": "bisection/compilefailureanalysis/llm/genai_analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-08-28T01:15:45Z",
+      "side": 1,
+      "message": "Both could happen, but I will start with 1 suspect and measure the precision of it.",
+      "parentUuid": "9e1f879a_08b197a3",
+      "range": {
+        "startLine": 42,
+        "startChar": 45,
+        "endLine": 42,
+        "endChar": 133
+      },
+      "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ba228a4_308f8e35",
+        "filename": "bisection/compilefailureanalysis/llm/genai_analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-08-28T01:15:45Z",
+      "side": 1,
+      "message": "We could. But if we use a structured output from Gemini, we have to add a function process the text output carefully which add extra complexity. And Gemini might not give the same structure output every time due to LLM nature and potential future model evolvement. We could reconstruct the suspect metadata with commit ID easily.\n\nI will just keep the commit id for now. Might change to a structured output if other info like reasons from LLM are needed.",
+      "parentUuid": "245ed731_9b33e54f",
+      "range": {
+        "startLine": 42,
+        "startChar": 73,
+        "endLine": 42,
+        "endChar": 133
+      },
+      "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "400b5e67_e1f2f2b7",
@@ -123,6 +237,30 @@
       "writtenOn": "2025-08-26T02:03:32Z",
       "side": 1,
       "message": "Add unittest?",
+      "range": {
+        "startLine": 150,
+        "startChar": 5,
+        "endLine": 150,
+        "endChar": 22
+      },
+      "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a52ab720_a01d41b0",
+        "filename": "bisection/compilefailureanalysis/llm/genai_analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-08-28T01:15:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "400b5e67_e1f2f2b7",
       "range": {
         "startLine": 150,
         "startChar": 5,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "965697ed_826e36df",
+        "filename": "bisection/compilefailureanalysis/llm/genai_analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-08-28T01:15:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21603a60_e927fd3e",
+      "range": {
+        "startLine": 186,
+        "startChar": 5,
+        "endLine": 186,
+        "endChar": 21
+      },
+      "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d810883_2466eb22",
@@ -169,6 +331,24 @@
       "writtenOn": "2025-08-26T02:03:32Z",
       "side": 1,
       "message": "Do you need Author info?  Because it maybe PII",
+      "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "464389b2_d64a4297",
+        "filename": "bisection/compilefailureanalysis/llm/genai_analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-08-28T01:15:45Z",
+      "side": 1,
+      "message": "Removed it.",
+      "parentUuid": "7d810883_2466eb22",
       "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
