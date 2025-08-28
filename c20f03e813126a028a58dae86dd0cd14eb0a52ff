@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6d87fc0_b31ed166",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-28T06:53:29Z",
+      "side": 1,
+      "message": "ptal, +jsca for wordsmithing thoughts\n\nUX flow:\n\n```\n   get             login\n   |                 |\n\"go ReAuth\"      \"reauth failed\" (ok to ignore)\n      \\             /\n          reauth\n        /      \\   \n  \"success\"   \"failed, but you can bypass with X (to unblock yourself)                         \n```",
+      "revId": "c20f03e813126a028a58dae86dd0cd14eb0a52ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
