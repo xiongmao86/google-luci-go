@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a03d3550_dfc5978f",
+        "filename": "milo/ui/src/test_investigation/components/artifacts/artifact_tree/artifact_tree_view.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-28T00:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc8c925e_f1e71607",
+      "revId": "dd8517f2716e89c39d6edb7ea2d87d792f569d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de21c507_9d7254e2",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-27T07:58:19Z",
       "side": 1,
       "message": "remove comment",
+      "revId": "dd8517f2716e89c39d6edb7ea2d87d792f569d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78472494_6588c19a",
+        "filename": "milo/ui/src/test_investigation/components/artifacts/artifacts_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-28T00:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de21c507_9d7254e2",
       "revId": "dd8517f2716e89c39d6edb7ea2d87d792f569d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "991b2bf8_e964d017",
+        "filename": "milo/ui/src/test_investigation/components/artifacts/artifacts_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-28T00:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9d9c238_77e92e12",
+      "revId": "dd8517f2716e89c39d6edb7ea2d87d792f569d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d52a2bb9_4322a421",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-08-27T07:58:19Z",
       "side": 1,
       "message": "Don\u0027t drop the comment here, it is important",
+      "revId": "dd8517f2716e89c39d6edb7ea2d87d792f569d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0142bab1_85db6c6c",
+        "filename": "milo/ui/src/test_investigation/components/artifacts/artifacts_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-28T00:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d52a2bb9_4322a421",
       "revId": "dd8517f2716e89c39d6edb7ea2d87d792f569d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cce7cacd_7ed8ceb1",
+        "filename": "milo/ui/src/test_investigation/components/artifacts/clustering_controls.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-28T00:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca30af05_7bb97df5",
+      "revId": "dd8517f2716e89c39d6edb7ea2d87d792f569d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5862fb9c_03256924",
@@ -99,6 +189,30 @@
       "writtenOn": "2025-08-27T07:58:19Z",
       "side": 1,
       "message": "This seems like a lot of changes just for a Number cast...",
+      "range": {
+        "startLine": 88,
+        "startChar": 28,
+        "endLine": 88,
+        "endChar": 34
+      },
+      "revId": "dd8517f2716e89c39d6edb7ea2d87d792f569d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6bc0ff8_ecb7bce8",
+        "filename": "milo/ui/src/test_investigation/components/artifacts/clustering_controls.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-08-28T00:19:10Z",
+      "side": 1,
+      "message": "This is mainly because the context doesn\u0027t have an event handler, it just has a setter method which what we want it to have.",
+      "parentUuid": "5862fb9c_03256924",
       "range": {
         "startLine": 88,
         "startChar": 28,
