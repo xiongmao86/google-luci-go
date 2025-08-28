@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "851ba80a_a38123a9",
+        "filename": "auth/reauth/plugin_handler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-28T05:07:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea8c4a3b_2368943d",
+      "revId": "122a82f80460084911dca7609e7a72840c9ca46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e289051_47d1819f",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-08-27T21:36:31Z",
       "side": 1,
       "message": "shouldn\u0027t this be stdout?  echoing my above point, the naming is confusing.",
+      "range": {
+        "startLine": 147,
+        "startChar": 40,
+        "endLine": 147,
+        "endChar": 51
+      },
+      "revId": "122a82f80460084911dca7609e7a72840c9ca46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c509a903_fbe96a96",
+        "filename": "auth/reauth/plugin_handler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-28T05:07:06Z",
+      "side": 1,
+      "message": "Done. My typo :/",
+      "parentUuid": "7e289051_47d1819f",
       "range": {
         "startLine": 147,
         "startChar": 40,
