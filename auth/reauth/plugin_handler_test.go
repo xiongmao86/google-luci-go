@@ -18,12 +18,30 @@ import (
 	"bytes"
 	"context"
 	"io"
+	"os"
 	"testing"
 
+	"go.chromium.org/luci/common/exec/execmock"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/common/webauthn"
 )
+
+type pluginStdout []byte
+type pluginStdin []byte
+
+var pluginExecMock = execmock.Register(func(out pluginStdout) (pluginStdin, int, error) {
+	data, err := io.ReadAll(os.Stdin)
+	if err != nil {
+		return nil, 1, err
+	}
+
+	if _, err := os.Stdout.Write(out); err != nil {
+		return nil, 1, err
+	}
+
+	return data, 0, nil
+})
 
 func TestPluginReadFrame(t *testing.T) {
 	t.Parallel()
@@ -109,7 +127,7 @@ func TestPluginDecode(t *testing.T) {
 
 func TestPluginHandler(t *testing.T) {
 	t.Parallel()
-	resp, err := PluginEncode(&webauthn.GetAssertionResponse{
+	pluginStdin, err := PluginEncode(&webauthn.GetAssertionResponse{
 		Type: "getResponse",
 		ResponseData: webauthn.GetAssertionResponseData{
 			Type: "public-key",
@@ -124,15 +142,11 @@ func TestPluginHandler(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	p := dummyPlugin{
-		resp: resp,
-	}
 
-	h := pluginHandler{
-		facetID: "sartre",
-		send:    p.send,
-	}
-	ctx := context.Background()
+	ctx := execmock.Init(context.Background())
+	pluginUses := pluginExecMock.Mock(ctx, pluginStdin)
+
+	h := pluginHandler{facetID: "sartre"}
 	c := challenge{
 		SecurityKey: skProposal{
 			AppID:          "google.com",
@@ -176,18 +190,18 @@ func TestPluginHandler(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	t.Logf("send received request: %q", p.got)
-	assert.That(t, p.got, should.Match(sendWant))
+
+	pluginInvocations := pluginUses.Snapshot()
+	assert.Loosely(t, pluginInvocations, should.HaveLength(1))
+	pluginStdinGot, _, err := pluginInvocations[0].GetOutput(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("send received request: %q", pluginStdinGot)
+	assert.Loosely(t, pluginStdinGot, should.Match(sendWant))
 }
 
-type dummyPlugin struct {
-	got  []byte
-	resp []byte
-	err  error
-}
-
-func (p *dummyPlugin) send(ctx context.Context, d []byte) ([]byte, error) {
-	p.got = make([]byte, len(d))
-	copy(p.got, d)
-	return p.resp, p.err
+func TestMain(m *testing.M) {
+	execmock.Intercept(true)
+	os.Exit(m.Run())
 }
