@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ff2ad9_5200e465",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-28T03:40:19Z",
+      "side": 1,
+      "message": "LGTM. Thanks for finding and fixing the bug!",
+      "revId": "1ccd561aa29a9f4fd98f397423f7d7a72b6ceb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7928e31e_a7090e65",
+        "filename": "resultdb/pbutil/artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-28T03:40:19Z",
+      "side": 1,
+      "message": "Do we need ^ and $ here, workUnitArtifactNamePatternRe adds it again? Same question for other regex patterns.",
+      "revId": "1ccd561aa29a9f4fd98f397423f7d7a72b6ceb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "688b43ce_4ba6ac8c",
+        "filename": "resultdb/pbutil/test_exoneration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-28T03:40:19Z",
+      "side": 1,
+      "message": "How do you arrive at 150? \n\nBased on how exonerationID is computed, the max seems to be 2 + 64 + 1 + 16 \u003d  83\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/internal/services/recorder/create_test_exoneration.go;l\u003d200?q\u003dcreate_test_exoneration\u0026ss\u003dchromium",
+      "revId": "1ccd561aa29a9f4fd98f397423f7d7a72b6ceb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af7d2f06_e923f08c",
+        "filename": "resultdb/pbutil/test_exoneration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-28T03:40:19Z",
+      "side": 1,
+      "message": "nits: TestExonerationName",
+      "revId": "1ccd561aa29a9f4fd98f397423f7d7a72b6ceb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fde6400_521f5836",
+        "filename": "resultdb/pbutil/test_exoneration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-08-28T03:40:19Z",
+      "side": 1,
+      "message": "pre-existing: the test id and exoneration id should be validated here.",
+      "revId": "1ccd561aa29a9f4fd98f397423f7d7a72b6ceb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
