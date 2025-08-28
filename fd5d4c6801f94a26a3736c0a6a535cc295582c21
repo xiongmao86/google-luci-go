@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b824bd_af456970",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-28T02:27:50Z",
+      "side": 1,
+      "message": "PTAL. Tested manually locally. Will also test on chromium-swarm-dev before deploying everywhere.",
+      "revId": "fd5d4c6801f94a26a3736c0a6a535cc295582c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
