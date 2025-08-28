@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cce7cf6a_41860de6",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_exonerations.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-28T06:08:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5553426a_a641a121",
+      "revId": "feb8fc7bc0c6ac7aff1da6521d06f427ee83bdf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fffc09e_b47a7fb1",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-28T05:14:45Z",
       "side": 1,
       "message": "nits: another test case when invocation is not active?",
+      "revId": "feb8fc7bc0c6ac7aff1da6521d06f427ee83bdf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a295c24_ac2e8356",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_exonerations_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-28T06:08:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fffc09e_b47a7fb1",
       "revId": "feb8fc7bc0c6ac7aff1da6521d06f427ee83bdf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed559bb3_b75b53a5",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_exonerations_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-28T06:08:38Z",
+      "side": 1,
+      "message": "We are not setup properly to test this case in the request validation group as we need an invocation created (especially for the success case).\n\nAs this is all legacy behaviour I think it can be justified to leave it down here - this keeps the invocation ID setup close to the tests which I think is better for readability.",
+      "parentUuid": "fced129f_1a15256e",
+      "revId": "feb8fc7bc0c6ac7aff1da6521d06f427ee83bdf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68f3cf14_4010106b",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-08-28T05:14:45Z",
       "side": 1,
       "message": "the test case belongs to the request validation group?",
+      "revId": "feb8fc7bc0c6ac7aff1da6521d06f427ee83bdf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53e6c543_643c785a",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_exonerations_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-28T06:08:38Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "68f3cf14_4010106b",
       "revId": "feb8fc7bc0c6ac7aff1da6521d06f427ee83bdf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae45f247_0869d3d7",
+        "filename": "resultdb/internal/services/recorder/create_test_exoneration.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-28T06:08:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ca6e7d2_8bca29b9",
+      "revId": "feb8fc7bc0c6ac7aff1da6521d06f427ee83bdf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35ad908e_8d3d88a4",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-08-28T05:14:45Z",
       "side": 1,
       "message": "nits: panic when both workUnitID and invID are set or both unset to catch input problem.",
+      "revId": "feb8fc7bc0c6ac7aff1da6521d06f427ee83bdf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c957a3fb_3ea6934a",
+        "filename": "resultdb/internal/services/recorder/create_test_exoneration.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-28T06:08:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35ad908e_8d3d88a4",
       "revId": "feb8fc7bc0c6ac7aff1da6521d06f427ee83bdf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
