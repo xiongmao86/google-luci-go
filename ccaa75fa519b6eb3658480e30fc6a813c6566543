@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdcbae2c_df0b2d0b",
+        "filename": "auth/reauth/plugin_handler_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-28T21:30:11Z",
+      "side": 1,
+      "message": "s/plugin/plugin mock/",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "ccaa75fa519b6eb3658480e30fc6a813c6566543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adff2103_a98c5b81",
+        "filename": "auth/reauth/plugin_handler_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-28T21:30:11Z",
+      "side": 1,
+      "message": "s/plugin/plugin mock/",
+      "range": {
+        "startLine": 35,
+        "startChar": 13,
+        "endLine": 35,
+        "endChar": 19
+      },
+      "revId": "ccaa75fa519b6eb3658480e30fc6a813c6566543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
