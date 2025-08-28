@@ -83,6 +83,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa889d96_36e102cf",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-28T21:54:58Z",
+      "side": 1,
+      "message": "(for qjw, FYI you can use crbug.com/ instead of b/, bug visibility will still apply)\n\n(there should be a bot that detects and says this, but I guess it only works on issues.chromium.org URLs)",
+      "parentUuid": "57931bf5_ca1cf819",
+      "revId": "c20f03e813126a028a58dae86dd0cd14eb0a52ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b49d18b_4c8f1faa",
         "filename": "client/cmd/git-credential-luci/main.go",
         "patchSetId": 6
