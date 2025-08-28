@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ddd3843_202ffe2e",
+        "filename": "bisection/compilefailureanalysis/compile_failure_analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-28T02:59:00Z",
+      "side": 1,
+      "message": "If this is just temporary thing, can we just use luci-bisection/luci-bisection-dev instead of luci-analysis?\n\nThe luci-analysis billing account is should not be used as a permanent solution either, see comments on cl/799796180",
+      "parentUuid": "704f47d1_12d0b71d",
+      "range": {
+        "startLine": 107,
+        "startChar": 18,
+        "endLine": 107,
+        "endChar": 35
+      },
+      "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e631e08_5f6ae501",
         "filename": "bisection/compilefailureanalysis/llm/client.go",
         "patchSetId": 6
