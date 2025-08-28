@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2784531f_103eb707",
+        "filename": "bisection/compilefailureanalysis/compile_failure_analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-08-28T05:51:12Z",
+      "side": 1,
+      "message": "Luci bisection (and also LUCI AI in the future) pantheon resource is managed by Terraform.\n\nYou can send CLs to enable Vertex AI for bisection(prod/dev). Perhaps into 2 separate CLs (we can see if it works for dev).\n\nDev: https://source.corp.google.com/piper///depot/google3/configs/cloud/gong/services/chrome_cloud/chrome_ops_luci_test/luci_bisection/envs/dev/main.tf;l\u003d16\n\nProd:\nhttps://source.corp.google.com/piper///depot/google3/configs/cloud/gong/services/chrome_cloud/chrome_ops_luci_test/luci_bisection/envs/prod/main.tf;l\u003d16\n\n\u003e do you think I should add IAM policy to grant our twosync group to be able to use serviceusage.services.enable?\n\nNo, I don\u0027t think so, because we manage it via Terraform.",
+      "parentUuid": "f788557b_baa93465",
+      "range": {
+        "startLine": 107,
+        "startChar": 18,
+        "endLine": 107,
+        "endChar": 35
+      },
+      "revId": "31446665b542377d778e9c9e7dcf37fc41b94ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e631e08_5f6ae501",
         "filename": "bisection/compilefailureanalysis/llm/client.go",
         "patchSetId": 6
