@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c641f52_2a80e13c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-28T23:39:02Z",
+      "side": 1,
+      "message": "PTAL.\n\nI\u0027ll do all this for chromium-swarm-dev ASAP to verify it works, but will touch prod swarming probably no sooner than Sep 8, since I\u0027ll be OOO next week.",
+      "revId": "0c9a0410743d2fc15124f59adfa7e18c6faeda01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
