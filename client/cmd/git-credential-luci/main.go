@@ -114,6 +114,28 @@ git credential-luci reauth
 
 ` + "\u200b\n"
 
+// reauthInstructionMsg is the message to print when ReAuth failed. This
+// message will change as we roll out ReAuth enforcement.
+//
+// In most setups, Git will fallback to reading the username and
+// password, which will overwrite any preceding trailing whitespace.  Thus, we
+// add a zero width space at the end to protect the message.
+const reAuthInstructionMsg = `
+To skip ReAuth for now, set LUCI_BYPASS_REAUTH environment variable in your
+terminal:
+
+    On Linux / Mac: export LUCI_BYPASS_REAUTH=1
+    On Windows (CMD): set LUCI_BYPASS_REAUTH=1
+
+Then re-run the failed command.
+
+We *strongly encourage* you to familiarize with ReAuth. We will soon enforce
+ReAuth requirements for committers, so please do so at your first convenience
+to avoid disrupting your workflow.
+
+See TODO(b/440418327): [Update link] for ReAuth instructions.
+` + "\u200b\n"
+
 func main() {
 	flag.Parse()
 
@@ -186,6 +208,7 @@ func main() {
 		ra := auth.NewReAuthenticator(a)
 		if err := ra.RenewRAPT(ctx); err != nil {
 			fmt.Fprintf(os.Stderr, "ReAuth failed: %v\n", err)
+			fmt.Fprintf(os.Stderr, reAuthInstructionMsg)
 			os.Exit(1)
 		}
 	case "info":
@@ -281,6 +304,7 @@ func handleGet(ctx context.Context, opts auth.Options) {
 			} else {
 				fmt.Fprintf(os.Stderr, "%v\n", err)
 				fmt.Fprint(os.Stderr, reAuthRequiredMsg)
+				fmt.Fprintf(os.Stderr, reAuthInstructionMsg)
 				os.Exit(1)
 			}
 		}
@@ -322,6 +346,9 @@ soon.
 
 You can stop bypassing by removing the LUCI_BYPASS_REAUTH environment
 variable.
+
+If you haven't setup ReAuth, see the following link for instructions:
+TODO(b/440418327): [Update link]
 
 If you are bypassing ReAuth due to an issue and have not already filed
 a bug, please do so at:
