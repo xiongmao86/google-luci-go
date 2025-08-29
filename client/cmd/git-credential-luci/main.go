@@ -257,10 +257,11 @@ func handleGet(ctx context.Context, opts auth.Options) {
 
 		res, err := checkReAuth(ctx, a, opts, attrs)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "%v\n", err)
-			os.Exit(1)
+			logging.Warningf(ctx, "Failed to perform ReAuthCheck: %v", err)
+			// Fallthrough (`res != nil` below) to non-ReAuth path if we failed
+			// to check for ReAuth requirements.
 		}
-		if res.NeedsRAPT || forceReAuth() {
+		if (res != nil && res.NeedsRAPT) || forceReAuth() {
 			logging.Debugf(
 				ctx, "Proceeding with ReAuth (check=%v, force=%v)",
 				res.NeedsRAPT, forceReAuth())
