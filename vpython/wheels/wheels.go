@@ -19,6 +19,7 @@ package wheels
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -96,6 +97,7 @@ func MustSetExecutor(reexec *actions.ReexecRegistry) {
 
 func actionVPythonSpecExecutor(ctx context.Context, s *vpython.Spec, out string) error {
 	envs := environ.FromCtx(ctx)
+	_, verbose := envs.Lookup(cipd.EnvVerboseInstall)
 
 	// Parse tags file
 	var tags []*vpython.PEP425Tag
@@ -110,7 +112,7 @@ func actionVPythonSpecExecutor(ctx context.Context, s *vpython.Spec, out string)
 	}
 
 	// Translates vpython spec into a CIPD ensure file.
-	ef, err := ensureFileFromVPythonSpec(s, tags)
+	ef, err := ensureFileFromVPythonSpec(s, tags, verbose)
 	if err != nil {
 		return err
 	}
@@ -140,12 +142,18 @@ func actionVPythonSpecExecutor(ctx context.Context, s *vpython.Spec, out string)
 	return nil
 }
 
-func ensureFileFromVPythonSpec(s *vpython.Spec, tags []*vpython.PEP425Tag) (*ensure.File, error) {
+func ensureFileFromVPythonSpec(s *vpython.Spec, tags []*vpython.PEP425Tag, verbose bool) (*ensure.File, error) {
 	s = proto.Clone(s).(*vpython.Spec)
 
 	// Remove unmatched wheels from spec
 	if err := spec.NormalizeSpec(s, tags); err != nil {
 		return nil, err
+	}
+
+	if verbose {
+		for _, wheel := range s.Wheel {
+			fmt.Printf("Installing wheel: %s version: %s\n", wheel.Name, wheel.Version)
+		}
 	}
 
 	// Get vpython template from tags

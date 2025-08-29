@@ -101,6 +101,10 @@ type Application struct {
 	Help  bool
 	Usage string
 
+	// CIPDVerboseInstall, if true, logs each vpython package that is
+	// installed.
+	CIPDVerboseInstall bool
+
 	// Path to environment specification file to load. Default probes for one.
 	SpecPath string
 
@@ -208,6 +212,12 @@ func (a *Application) ParseEnvs(ctx context.Context) (err error) {
 	// Get CIPD cache directory
 	a.CIPDCacheDir = e.Get(cipd.EnvCacheDir)
 
+	// Check if we're enabling verbose logging
+	_, cipdVerboseInstall := e.Lookup(cipd.EnvVerboseInstall)
+	if cipdVerboseInstall {
+		a.CIPDVerboseInstall = true
+	}
+
 	return nil
 }
 
@@ -233,12 +243,23 @@ func (a *Application) ParseArgs(ctx context.Context) (err error) {
 	fs.Var(&a.LogLevel, "vpython-log-level",
 		"The logging level. Valid options are: debug, info, warning, error.")
 
+	fs.BoolVar(&a.CIPDVerboseInstall, "vpython-verbose-install", a.CIPDVerboseInstall,
+		"Logs each vpython package that is installed.")
+
 	vpythonArgs, pythonArgs, err := extractFlagsForSet("vpython-", a.Arguments, &fs)
 	if err != nil {
 		return errors.Fmt("failed to extract flags: %w", err)
 	}
 	if err := fs.Parse(vpythonArgs); err != nil {
 		return errors.Fmt("failed to parse flags: %w", err)
+	}
+
+	if a.CIPDVerboseInstall {
+		// This is used by wheels.vpythonSpecTransformer to propagate this option
+		// to the re-exec'd process.
+		if err := os.Setenv(cipd.EnvVerboseInstall, "1"); err != nil {
+			return errors.Fmt("failed to set VPYTHON_VERBOSE_INSTALL env var: %w", err)
+		}
 	}
 
 	if a.VpythonRoot == "" {
