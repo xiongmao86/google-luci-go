@@ -22,6 +22,30 @@
       },
       "revId": "0641c33e646c831126f15b53ea4896fbba7ce951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b67b1e84_9d91bbdb",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-29T01:26:23Z",
+      "side": 1,
+      "message": "Done.\n\nErr. luci-auth isn\u0027t easy to reuse (well. unless we\u0027re copy pasting).\n\nTweaked this to always print \"Login successful\", and then print the email if we can obtain it from the authenticator.",
+      "parentUuid": "f958831e_3ca61362",
+      "range": {
+        "startLine": 175,
+        "startChar": 44,
+        "endLine": 175,
+        "endChar": 45
+      },
+      "revId": "0641c33e646c831126f15b53ea4896fbba7ce951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
