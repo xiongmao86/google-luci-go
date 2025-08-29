@@ -124,6 +124,7 @@ const (
 	EnvAdmissionPlugin     = "CIPD_ADMISSION_PLUGIN"
 	EnvCIPDServiceURL      = "CIPD_SERVICE_URL"
 	EnvCIPDProxyURL        = "CIPD_PROXY_URL"
+	EnvVerboseInstall      = "CIPD_VERBOSE_INSTALL"
 )
 
 var (
