@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a7b6932_f433d159",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-08-29T11:30:27Z",
+      "side": 1,
+      "message": "nit: missing a dot at the end of the sentence.\n```suggestion\n              devices.\n```",
+      "range": {
+        "startLine": 259,
+        "startChar": 14,
+        "endLine": 259,
+        "endChar": 21
+      },
+      "revId": "271edab13af3c9d930dc1ea96fcd038a52876499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
