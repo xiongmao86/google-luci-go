@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef86b2b4_0acb2ef3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-08-29T15:16:44Z",
+      "side": 1,
+      "message": "WIP: I\u0027m mostly hacking around, but looking for some basic feedback. \n\nProblem: go/crossbench uses vpython3 and when pulling the latest sources folks tend to forget to run gclient sync which would also install the latest wheels from .vpython3. Thus crossbench appears to the stuck on startup – while in reality it is installing the wheels.\n\nI\u0027d like to have a flag that I can pass along so we get a user-friendly stdout that this is happening.",
+      "revId": "8e978a7b2fcff1a67fe6dddc04fc9909fabe6a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
