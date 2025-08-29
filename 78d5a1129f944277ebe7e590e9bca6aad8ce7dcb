@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c02cbbc_d81df23c",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-29T00:45:28Z",
+      "side": 1,
+      "message": "suggest",
+      "revId": "78d5a1129f944277ebe7e590e9bca6aad8ce7dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffce7672_1946bd40",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-08-29T00:45:28Z",
+      "side": 1,
+      "message": "suggest moving this logic into checkReAuth, have it do the logging and always return a result.  make checkReAuth no longer return an error",
+      "revId": "78d5a1129f944277ebe7e590e9bca6aad8ce7dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
