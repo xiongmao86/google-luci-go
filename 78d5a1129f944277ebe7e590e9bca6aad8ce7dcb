@@ -33,6 +33,42 @@
       "message": "suggest moving this logic into checkReAuth, have it do the logging and always return a result.  make checkReAuth no longer return an error",
       "revId": "78d5a1129f944277ebe7e590e9bca6aad8ce7dcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53652fb0_2476640e",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-29T01:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffce7672_1946bd40",
+      "revId": "78d5a1129f944277ebe7e590e9bca6aad8ce7dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf66ab78_f027bf67",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-08-29T01:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c02cbbc_d81df23c",
+      "revId": "78d5a1129f944277ebe7e590e9bca6aad8ce7dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
