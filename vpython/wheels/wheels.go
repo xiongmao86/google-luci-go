@@ -19,6 +19,7 @@ package wheels
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -64,15 +65,17 @@ func FromSpec(spec *vpython.Spec, pep425tags generators.Generator) generators.Ge
 	return &vpythonSpecGenerator{spec: spec, pep425tags: pep425tags}
 }
 
-func MustSetTransformer(cipdCacheDir string, ap *actions.ActionProcessor) {
+func MustSetTransformer(cipdCacheDir string, cipdVerboseInstall bool, ap *actions.ActionProcessor) {
 	v := &vpythonSpecTransformer{
-		cipdCacheDir: cipdCacheDir,
+		cipdCacheDir:       cipdCacheDir,
+		cipdVerboseInstall: cipdVerboseInstall,
 	}
 	actions.MustSetTransformer[*vpython.Spec](ap, v.Transform)
 }
 
 type vpythonSpecTransformer struct {
-	cipdCacheDir string
+	cipdCacheDir       string
+	cipdVerboseInstall bool
 }
 
 func (v *vpythonSpecTransformer) Transform(spec *vpython.Spec, deps []actions.Package) (*core.Derivation, error) {
@@ -82,6 +85,9 @@ func (v *vpythonSpecTransformer) Transform(spec *vpython.Spec, deps []actions.Pa
 	}
 	env := environ.New(drv.Env)
 	env.Set(cipd.EnvCacheDir, v.cipdCacheDir)
+	if os.Getenv("VPYTHON_VERBOSE_INSTALL") == "1" {
+		env.Set("VPYTHON_VERBOSE_INSTALL", "1")
+	}
 	for _, d := range deps {
 		drv.FixedOutput += "+" + d.DerivationID
 		env.Set(d.Action.Name, d.Handler.OutputDirectory())
@@ -96,6 +102,7 @@ func MustSetExecutor(reexec *actions.ReexecRegistry) {
 
 func actionVPythonSpecExecutor(ctx context.Context, s *vpython.Spec, out string) error {
 	envs := environ.FromCtx(ctx)
+	verbose := envs.Get(cipd.EnvVerboseInstall) == "1"
 
 	// Parse tags file
 	var tags []*vpython.PEP425Tag
@@ -110,7 +117,7 @@ func actionVPythonSpecExecutor(ctx context.Context, s *vpython.Spec, out string)
 	}
 
 	// Translates vpython spec into a CIPD ensure file.
-	ef, err := ensureFileFromVPythonSpec(s, tags)
+	ef, err := ensureFileFromVPythonSpec(s, tags, verbose)
 	if err != nil {
 		return err
 	}
@@ -140,12 +147,18 @@ func actionVPythonSpecExecutor(ctx context.Context, s *vpython.Spec, out string)
 	return nil
 }
 
-func ensureFileFromVPythonSpec(s *vpython.Spec, tags []*vpython.PEP425Tag) (*ensure.File, error) {
+func ensureFileFromVPythonSpec(s *vpython.Spec, tags []*vpython.PEP425Tag, verbose bool) (*ensure.File, error) {
 	s = proto.Clone(s).(*vpython.Spec)
 
 	// Remove unmatched wheels from spec
 	if err := spec.NormalizeSpec(s, tags); err != nil {
 		return nil, err
+	}
+
+	if verbose {
+		for _, wheel := range s.Wheel {
+			fmt.Printf("Installing wheel: %s version: %s\n", wheel.Name, wheel.Version)
+		}
 	}
 
 	// Get vpython template from tags
