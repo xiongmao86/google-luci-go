@@ -22,6 +22,30 @@
       },
       "revId": "271edab13af3c9d930dc1ea96fcd038a52876499",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd70a928_ec0d9d04",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-29T12:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a7b6932_f433d159",
+      "range": {
+        "startLine": 259,
+        "startChar": 14,
+        "endLine": 259,
+        "endChar": 21
+      },
+      "revId": "271edab13af3c9d930dc1ea96fcd038a52876499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
