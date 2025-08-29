@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26756eda_7cbc4005",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-29T01:16:56Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 114,
+        "startChar": 14,
+        "endLine": 114,
+        "endChar": 27
+      },
+      "revId": "99140cab8a5bfb3eda8fda833edc0789a3bdc59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7db68481_2e0c77a0",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-29T01:16:56Z",
+      "side": 1,
+      "message": "here too",
+      "range": {
+        "startLine": 117,
+        "startChar": 14,
+        "endLine": 117,
+        "endChar": 27
+      },
+      "revId": "99140cab8a5bfb3eda8fda833edc0789a3bdc59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb0cf01_71886a74",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-29T01:16:56Z",
+      "side": 1,
+      "message": "nit:\n\n```\nswitch s, err :\u003d ...; {\n  case err !\u003d nil:\n    return err\n  case s !\u003d vsa.CacheStatusUnknown:\n    return nil\n}\n```",
+      "range": {
+        "startLine": 1341,
+        "startChar": 1,
+        "endLine": 1346,
+        "endChar": 2
+      },
+      "revId": "99140cab8a5bfb3eda8fda833edc0789a3bdc59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8242e4bb_5f7345ab",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1367,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-29T01:16:56Z",
+      "side": 1,
+      "message": "do these metadata entries have known keys? Listing all metadata may be expensive.\n\nAlso this string suspiciously has no hits in code search.\n\nAlso this looks racy overall. GetInstanceURL can be called before this metadata is attached.",
+      "range": {
+        "startLine": 1367,
+        "startChar": 5,
+        "endLine": 1367,
+        "endChar": 54
+      },
+      "revId": "99140cab8a5bfb3eda8fda833edc0789a3bdc59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b8e2930_636f8043",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-29T01:16:56Z",
+      "side": 1,
+      "message": "nit: `return impl.tq.AddTask(...)`",
+      "range": {
+        "startLine": 1374,
+        "startChar": 0,
+        "endLine": 1382,
+        "endChar": 11
+      },
+      "revId": "99140cab8a5bfb3eda8fda833edc0789a3bdc59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12bf1f69_c2c681e6",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-29T01:16:56Z",
+      "side": 1,
+      "message": "This error should just be logged and ignored. If it is returned, the handler will be retried and we end up with another metadata entry. \n\nOr better yet, just double check with `model.ListMetadataWithKeys` that the entry haven\u0027t be attached yet before attempting to generate and attach it. That way retries are safe.",
+      "range": {
+        "startLine": 1399,
+        "startChar": 1,
+        "endLine": 1399,
+        "endChar": 63
+      },
+      "revId": "99140cab8a5bfb3eda8fda833edc0789a3bdc59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
