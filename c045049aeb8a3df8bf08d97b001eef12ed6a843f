@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e0ab412_df705ae3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-08-30T03:30:23Z",
+      "side": 1,
+      "message": "PTAL.\n\nActual request on the wire before this change:\n\n```\nPOST /prpc/swarming.v2.Bots/CountBots HTTP/1.1\nHost: 127.0.0.1:65432\nUser-Agent: swarming 0.5.3\nTransfer-Encoding: chunked\nAccept: application/prpc; encoding\u003dbinary\nContent-Type: application/prpc; encoding\u003dbinary\nX-Prpc-Grpc-Timeout: 90000000u\nX-Prpc-Max-Response-Size: 33521664\nAccept-Encoding: gzip\n\n0\n\n\n--------------\n```\n\nAfter this change:\n\n```\nPOST /prpc/swarming.v2.Bots/CountBots HTTP/1.1\nHost: 127.0.0.1:65432\nUser-Agent: swarming 0.5.3\nContent-Length: 0\nAccept: application/prpc; encoding\u003dbinary\nContent-Type: application/prpc; encoding\u003dbinary\nX-Prpc-Grpc-Timeout: 90000000u\nX-Prpc-Max-Response-Size: 33521664\nAccept-Encoding: gzip\n\n\n--------------\n```\n\nThe certain HTTP transport interpreted this \"0\" as part of the request body (looks like ignoring \"Transfer-Encoding: chunked\").",
+      "revId": "c045049aeb8a3df8bf08d97b001eef12ed6a843f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
