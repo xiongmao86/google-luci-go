@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0706201a_84779860",
+        "filename": "resultdb/internal/services/recorder/batch_get_work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-01T00:35:38Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint...\n\n\nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint run --fix resultdb/internal/services/recorder` to fix this.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "60c606d0296667422edd91c2e135510f21477858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5ac4966_18209898",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-01T00:35:38Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"seperate\" is a possible misspelling of \"separate\".\n\nTo bypass Spellchecker, add...\n\n\"seperate\" is a possible misspelling of \"separate\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 210,
+        "startChar": 61,
+        "endLine": 210,
+        "endChar": 69
+      },
+      "revId": "60c606d0296667422edd91c2e135510f21477858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e0e9be4_da35fae9",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-01T00:35:38Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"seperate\" is a possible misspelling of \"separate\".\n\nTo bypass Spellchecker, add...\n\n\"seperate\" is a possible misspelling of \"separate\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 288,
+        "startChar": 61,
+        "endLine": 288,
+        "endChar": 69
+      },
+      "revId": "60c606d0296667422edd91c2e135510f21477858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
