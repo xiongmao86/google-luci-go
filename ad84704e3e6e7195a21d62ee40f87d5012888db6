@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d608e4d_a6220594",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/tree_status_side_nav.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-01T04:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb368353_e9f280f1",
+      "revId": "ad84704e3e6e7195a21d62ee40f87d5012888db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08ee8818_35ddac1f",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-01T00:48:00Z",
       "side": 1,
       "message": "nit: add a `title` prop so that users can still see the full text.",
+      "revId": "ad84704e3e6e7195a21d62ee40f87d5012888db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "168fc287_c783cfef",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/tree_status_side_nav.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-01T04:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08ee8818_35ddac1f",
       "revId": "ad84704e3e6e7195a21d62ee40f87d5012888db6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
