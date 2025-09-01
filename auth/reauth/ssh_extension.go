@@ -14,8 +14,16 @@
 
 package reauth
 
+import "os"
+
 // Name of SSH_AUTH_SOCK environment variable.
 const EnvSSHAuthSock = "SSH_AUTH_SOCK"
 
 // SSH extension name.
 const SSHExtensionForwardedChallenge = "forwarded-challenge@reauth.luci.go.chromium.org"
+
+// Returns whether the current running environment is an SSH session by probing
+// for SSH session environment variables.
+func IsInSSHSession() bool {
+	return os.Getenv("SSH_CONNECTION") != ""
+}

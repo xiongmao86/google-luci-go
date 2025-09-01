@@ -34,18 +34,54 @@ import (
 )
 
 const (
-	envPluginCmd   = "GOOGLE_AUTH_WEBAUTHN_PLUGIN"
-	envSSHAuthSock = "SSH_AUTH_SOCK"
+	envPluginCmd = "GOOGLE_AUTH_WEBAUTHN_PLUGIN"
 
 	// Executable names of the plugins we ship to users.
 	sshPluginExecutable   = "luci-auth-ssh-plugin"
 	fido2PluginExecutable = "luci-auth-fido2-plugin"
 )
 
-// Returns whether the current running environment is an SSH session by probing
-// for SSH session environment variables.
-func isInSSHSession() bool {
-	return os.Getenv("SSH_CONNECTION") != ""
+// Abstraction for selecting and talking with a plugin.
+type PluginIO struct{}
+
+func (_ PluginIO) PluginCmd() string {
+	// Use plugin environment variable if it's set explicitly.
+	if pluginCmd, ok := os.LookupEnv(envPluginCmd); ok {
+		return pluginCmd
+	}
+
+	// If we're running from a SSH session, use the SSH plugin.
+	if IsInSSHSession() {
+		return sshPluginExecutable
+	}
+
+	// Otherwise, default to FIDO2 plugin (which works locally or inside remote
+	// desktop sessions).
+	return fido2PluginExecutable
+}
+
+// Returns an error if ReAuth with the plugin will fail (i.e. there's an
+// obvious misconfiguration).
+func (p PluginIO) CheckAvailable(ctx context.Context) error {
+	cmd := p.PluginCmd()
+	if cmd == "" {
+		return errors.New("security key plugin isn't set")
+	}
+
+	logging.Debugf(ctx, "PluginIO.PluginCmd(): %v", cmd)
+	cmdName := strings.TrimSuffix(path.Base(cmd), path.Ext(cmd))
+
+	// Using SSH plugin.
+	if strings.EqualFold(cmdName, sshPluginExecutable) {
+		// Error if SSH_AUTH_SOCK isn't set.
+		if sshAuthSock := os.Getenv(EnvSSHAuthSock); sshAuthSock == "" {
+			return errors.Fmt("SSH plugin requested, but %s isn't set", EnvSSHAuthSock)
+		}
+
+		// TODO(b/440418327): Dial SSH_AUTH_SOCK and probe the agent is running.
+	}
+
+	return nil
 }
 
 // A pluginHandler implements WebAuthn challenges via an external plugin.
@@ -59,53 +95,22 @@ func isInSSHSession() bool {
 //
 // The JSON payloads are defined in [webauthn].
 type pluginHandler struct {
+	PluginIO
 	facetID string
 }
 
-func (pluginHandler) pluginCmd() string {
-	// Use plugin environment variable if it's set explicitly.
-	if pluginCmd, ok := os.LookupEnv(envPluginCmd); ok {
-		return pluginCmd
+func newPluginHandler(facetID string) pluginHandler {
+	return pluginHandler{
+		PluginIO: PluginIO{},
+		facetID:  facetID,
 	}
 
-	// If we're running from a SSH session, use the SSH plugin.
-	if isInSSHSession() {
-		return sshPluginExecutable
-	}
-
-	// Otherwise, default to FIDO2 plugin (which works locally or inside remote
-	// desktop sessions).
-	return fido2PluginExecutable
 }
 
-// Returns an error if continuing ReAuth will fail (i.e. there's an obvious
-// misconfiguration).
-func (h pluginHandler) CheckAvailable(ctx context.Context) error {
-	cmd := h.pluginCmd()
-	if cmd == "" {
-		return errors.New("security key plugin isn't set")
-	}
-
-	logging.Debugf(ctx, "customSKHandler pluginCmd: %v", cmd)
-	cmdName := strings.TrimSuffix(path.Base(cmd), path.Ext(cmd))
-
-	// Using SSH plugin.
-	if strings.EqualFold(cmdName, sshPluginExecutable) {
-		// Error if SSH_AUTH_SOCK isn't set.
-		if sshAuthSock := os.Getenv(envSSHAuthSock); sshAuthSock == "" {
-			return errors.Fmt("SSH plugin requested, but %s isn't set", envSSHAuthSock)
-		}
-
-		// TODO(b/440418327): Dial SSH_AUTH_SOCK and probe the agent is running.
-	}
-
-	return nil
-}
-
-// send sends bytes to the plugin command and returns the output.
-func (h pluginHandler) send(ctx context.Context, d []byte) ([]byte, error) {
-	cmd := exec.CommandContext(ctx, h.pluginCmd())
-	cmd.Stdin = bytes.NewReader(d)
+// Send sends bytes to the plugin command and returns the output.
+func (p PluginIO) Send(ctx context.Context, r io.Reader) ([]byte, error) {
+	cmd := exec.CommandContext(ctx, p.PluginCmd())
+	cmd.Stdin = r
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
 	out, err := cmd.Output()
@@ -203,7 +208,7 @@ func (h pluginHandler) sendRequest(ctx context.Context, req *webauthn.GetAsserti
 		return nil, errors.Fmt("pluginHandler.sendRequest: %w", err)
 	}
 	logging.Debugf(ctx, "Sending signing plugin input: %q", ereq)
-	out, err := h.send(ctx, ereq)
+	out, err := h.Send(ctx, bytes.NewReader(ereq))
 	if err != nil {
 		return nil, errors.Fmt("pluginHandler.sendRequest: %w", err)
 	}
