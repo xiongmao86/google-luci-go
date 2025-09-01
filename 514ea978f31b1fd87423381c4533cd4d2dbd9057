@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf404cff_ad39392d",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-01T07:36:06Z",
+      "side": 1,
+      "message": "As a coding style, it is safer to reset these at the start of ReadWriteTransaction rather than reset them once outside the transaction.\n\nA read-write transaction is a retriable context and values read in earlier attempts should not contaminate later attempts. The above coding style will guarantee this is the case.\n\nIn particular `shouldFinalizeWus` is currently susceptible to contamination from earlier tries, as nothing resets it to false.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 49
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d068c33c_d19aa002",
         "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
         "patchSetId": 5
