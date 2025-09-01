@@ -192,29 +192,29 @@ func TestGetWorkUnit(t *testing.T) {
 			req.Name = "rootInvocations/root-inv-id/workUnits/non-existent"
 			_, err := srv.GetWorkUnit(ctx, req)
 			assert.That(t, err, grpccode.ShouldBe(codes.NotFound))
-			assert.That(t, err, should.ErrLike(`"rootInvocations/root-inv-id/workUnits/non-existent" not found`))
+			assert.That(t, err, should.ErrLike(`desc = "rootInvocations/root-inv-id/workUnits/non-existent" not found`))
 		})
 
-		t.Run("permission denied", func(t *ftt.Test) {
+		t.Run("request authorization", func(t *ftt.Test) {
 			authState.IdentityPermissions = nil
 			_, err := srv.GetWorkUnit(ctx, req)
 			assert.That(t, err, grpccode.ShouldBe(codes.PermissionDenied))
-			assert.That(t, err, should.ErrLike(`caller does not have permission resultdb.workUnits.get (or resultdb.workUnits.listLimited) on root invocation "rootInvocations/root-inv-id"`))
+			assert.That(t, err, should.ErrLike(`desc = caller does not have permission resultdb.workUnits.get (or resultdb.workUnits.listLimited) on root invocation "rootInvocations/root-inv-id"`))
 		})
 
-		t.Run("invalid request", func(t *ftt.Test) {
+		t.Run("request validation", func(t *ftt.Test) {
 			t.Run("name", func(t *ftt.Test) {
 				t.Run("invalid", func(t *ftt.Test) {
 					req.Name = "invalid-name"
 					_, err := srv.GetWorkUnit(ctx, req)
 					assert.That(t, err, grpccode.ShouldBe(codes.InvalidArgument))
-					assert.That(t, err, should.ErrLike("name: does not match"))
+					assert.That(t, err, should.ErrLike("bad request: name: does not match"))
 				})
 				t.Run("empty", func(t *ftt.Test) {
 					req.Name = ""
 					_, err := srv.GetWorkUnit(ctx, req)
 					assert.That(t, err, grpccode.ShouldBe(codes.InvalidArgument))
-					assert.That(t, err, should.ErrLike("name: unspecified"))
+					assert.That(t, err, should.ErrLike("bad request: name: unspecified"))
 				})
 			})
 			t.Run("view", func(t *ftt.Test) {
@@ -222,7 +222,7 @@ func TestGetWorkUnit(t *testing.T) {
 				req.View = pb.WorkUnitView(999)
 				_, err := srv.GetWorkUnit(ctx, req)
 				assert.That(t, err, grpccode.ShouldBe(codes.InvalidArgument))
-				assert.That(t, err, should.ErrLike("view: unrecognized view"))
+				assert.That(t, err, should.ErrLike("bad request: view: unrecognized view"))
 			})
 		})
 	})
