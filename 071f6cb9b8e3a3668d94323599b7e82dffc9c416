@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba2e5979_d71db650",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-01T03:05:19Z",
+      "side": 1,
+      "message": "This file is mostly styling and interaction with the react-virtual library.  Since we can\u0027t test the styling, and the library depends on many browser APIs, I don\u0027t see a high value to any tests for this.",
+      "parentUuid": "041e339a_9a82e430",
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d22b4e1d_cfee58dd",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-21T04:04:12Z",
       "side": 1,
       "message": "nit: I don\u0027t think we need this variable, we use the provided props if they exist otherwise we use the state.",
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ad1103a_21ace00c",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-01T03:05:19Z",
+      "side": 1,
+      "message": "I\u0027m going to ignore this one for now, feel free to fix itup yourself if it is a problem.",
+      "parentUuid": "d22b4e1d_cfee58dd",
       "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccd15f5c_9812bd9c",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-01T03:05:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6dfffc9_df3e77e3",
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90f4f8ed_292d4803",
@@ -65,6 +119,30 @@
       "writtenOn": "2025-08-21T06:09:28Z",
       "side": 1,
       "message": "nit: can also add to the sx prop as below",
+      "range": {
+        "startLine": 163,
+        "startChar": 16,
+        "endLine": 163,
+        "endChar": 21
+      },
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e52265_f885c88c",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-01T03:05:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90f4f8ed_292d4803",
       "range": {
         "startLine": 163,
         "startChar": 16,
@@ -115,6 +193,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6674697_18668775",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-01T03:05:19Z",
+      "side": 1,
+      "message": "That is the idea, but it doesn\u0027t seem to be working correctly.  This strategy is copied from one of the library examples.",
+      "parentUuid": "d9ecb07a_bc7cc4e1",
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4740f03_add0e62e",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-01T03:05:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a69a812_dd5db519",
+      "range": {
+        "startLine": 183,
+        "startChar": 12,
+        "endLine": 183,
+        "endChar": 18
+      },
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27f1399f_dac69d8e",
@@ -128,6 +248,30 @@
       "writtenOn": "2025-08-21T06:09:28Z",
       "side": 1,
       "message": "I (think?) we don\u0027t need this. seems to work fine on my end without.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 0
+      },
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6079d0e8_2762526b",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-01T03:05:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27f1399f_dac69d8e",
       "range": {
         "startLine": 185,
         "startChar": 0,
@@ -161,6 +305,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c32b43_1f57789d",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-01T03:05:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4c6da6f_eff9ea63",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 42
+      },
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f95cb959_4d20f035",
@@ -174,6 +342,30 @@
       "writtenOn": "2025-08-21T06:09:28Z",
       "side": 1,
       "message": "Is this just to add an indent on the left? \nIf so, I think it might make more sense add \u002728px\u0027 instead of \u00270px\u0027 instead at line 258 below \u0026 get rid of this.",
+      "range": {
+        "startLine": 248,
+        "startChar": 27,
+        "endLine": 250,
+        "endChar": 28
+      },
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e738df_89835c32",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-01T03:05:19Z",
+      "side": 1,
+      "message": "This also puts the correct height for the row, it looks off without this.",
+      "parentUuid": "f95cb959_4d20f035",
       "range": {
         "startLine": 248,
         "startChar": 27,
@@ -207,6 +399,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5b8117b_2030aea8",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-01T03:05:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "417de2e2_8be48542",
+      "range": {
+        "startLine": 352,
+        "startChar": 42,
+        "endLine": 352,
+        "endChar": 56
+      },
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad61e2f6_a34cb5e0",
@@ -224,6 +440,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d74c5e_983ca160",
+        "filename": "milo/ui/src/test_investigation/pages/invocation_page/invocation_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-01T03:05:19Z",
+      "side": 1,
+      "message": "The items are loaded in alphabetical order, so assuming the back and frontend sort the same they should load only at the end.  That said, the initial results (non-passing and non-skipped) are not in this order, so the first time the user presses load more they will lose their scroll position.",
+      "parentUuid": "ad61e2f6_a34cb5e0",
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a736ab08_02871c1e",
@@ -237,6 +471,24 @@
       "writtenOn": "2025-08-21T04:04:12Z",
       "side": 1,
       "message": "is this change related?",
+      "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ffb5fe_c236323b",
+        "filename": "milo/ui/src/test_investigation/utils/drawer_tree_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-01T03:05:19Z",
+      "side": 1,
+      "message": "Yes, this is item #1 in the CL description.",
+      "parentUuid": "a736ab08_02871c1e",
       "revId": "071f6cb9b8e3a3668d94323599b7e82dffc9c416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
