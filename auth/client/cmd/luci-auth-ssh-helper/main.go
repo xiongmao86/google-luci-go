@@ -72,10 +72,10 @@ func main() {
 	}
 }
 
-func createAgent(upstreamDialer ssh.AgentDialer, listener net.Listener) (*ssh.ExtensionAgent, error) {
+func createAgent(ctx context.Context, upstreamDialer ssh.AgentDialer, listener net.Listener) (*ssh.ExtensionAgent, error) {
 	h := forwardingHandler{}
-	if !h.available() {
-		return nil, fmt.Errorf("No challenge handler available. Please set %v.", pluginEnvVar)
+	if err := h.CheckAvailable(ctx); err != nil {
+		return nil, fmt.Errorf("Challenge handler isn't available: %v", err)
 	}
 
 	agent := ssh.ExtensionAgent{
@@ -109,7 +109,7 @@ func standaloneMain(ctx context.Context, r runArgs) error {
 	defer listener.Close()
 
 	upstreamDialer := createUpstreamDialer(ctx)
-	agent, err := createAgent(upstreamDialer, listener)
+	agent, err := createAgent(ctx, upstreamDialer, listener)
 	if err != nil {
 		return err
 	}
@@ -138,7 +138,7 @@ func sshHelperMain(ctx context.Context, r runArgs) error {
 	defer listener.Close()
 
 	upstreamDialer := createUpstreamDialer(ctx)
-	agent, err := createAgent(upstreamDialer, listener)
+	agent, err := createAgent(ctx, upstreamDialer, listener)
 	if err != nil {
 		logging.Errorf(ctx, "Failed to create SSH agent: %v", err)
 		return err
