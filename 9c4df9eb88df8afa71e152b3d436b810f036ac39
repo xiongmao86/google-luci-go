@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0853065a_49e2a1fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-09-01T01:10:16Z",
+      "side": 1,
+      "message": "We could simply log this with info and set the log level to info.\n\nAlso have you tried this actually working as intended? iiuc actionVPythonSpecExecutor is actually executed in a difference process and its stdout is discarded unless it throws any error https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/cipkg/base/workflow/builder.go;l\u003d215\n\nI think the if only thing we care here is whether vpython miss the cache or not enable info logging should already provide that info (indirectly). Otherwise the only possible way to print out log a customized executor.",
+      "revId": "9c4df9eb88df8afa71e152b3d436b810f036ac39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
