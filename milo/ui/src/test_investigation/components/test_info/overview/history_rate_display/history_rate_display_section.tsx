@@ -77,11 +77,7 @@ export function HistoryRateDisplaySection({
 
   const allTestHistoryLink = useMemo(
     () =>
-      constructTestHistoryUrl(
-        project,
-        testVariant.testId,
-        testVariant.variant?.def,
-      ),
+      constructTestHistoryUrl(project, testVariant.testId, testVariant.variant),
     [project, testVariant?.testId, testVariant?.variant],
   );
 
