@@ -241,14 +241,14 @@ func TestBatchGetWorkUnits(t *testing.T) {
 			assert.That(t, err, should.ErrLike(`"rootInvocations/root-inv-id/workUnits/non-existent" not found`))
 		})
 
-		t.Run("permission denied", func(t *ftt.Test) {
+		t.Run("request authorization", func(t *ftt.Test) {
 			authState.IdentityPermissions = nil
 			_, err := srv.BatchGetWorkUnits(ctx, req)
 			assert.That(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 			assert.That(t, err, should.ErrLike(`caller does not have permission resultdb.workUnits.get (or resultdb.workUnits.listLimited) on root invocation "rootInvocations/root-inv-id"`))
 		})
 
-		t.Run("invalid request", func(t *ftt.Test) {
+		t.Run("request validation", func(t *ftt.Test) {
 			t.Run("parent", func(t *ftt.Test) {
 				t.Run("invalid", func(t *ftt.Test) {
 					req.Parent = "invalid-name"
@@ -287,6 +287,15 @@ func TestBatchGetWorkUnits(t *testing.T) {
 					_, err := srv.BatchGetWorkUnits(ctx, req)
 					assert.That(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 					assert.That(t, err, should.ErrLike(`names[1]: does not match parent root invocation "rootInvocations/root-inv-id"`))
+				})
+				t.Run("too many", func(t *ftt.Test) {
+					req.Names = make([]string, 501)
+					for i := 0; i < 501; i++ {
+						req.Names[i] = wu1.ID.Name()
+					}
+					_, err := srv.BatchGetWorkUnits(ctx, req)
+					assert.That(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+					assert.That(t, err, should.ErrLike("names: the number of requests in the batch (501) exceeds 500"))
 				})
 			})
 			t.Run("view", func(t *ftt.Test) {
