@@ -14,6 +14,10 @@
 
 import { SemanticStatusType } from '@/common/styles/status_styles';
 import {
+  generateTestHistoryURLSearchParams,
+  getTestHistoryURLWithSearchParam,
+} from '@/common/tools/url_utils';
+import {
   StringPair,
   GerritChange,
   Variant,
@@ -141,30 +145,16 @@ export function formatAllCLs(
 export function constructTestHistoryUrl(
   project?: string,
   testId?: string,
-  variantDef?: { readonly [key: string]: string } | undefined,
+  variant?: Variant,
 ): string {
   if (!project || !testId) {
     return '#error-missing-project-or-testid';
   }
-
-  const encodedTestId = encodeURIComponent(testId);
-  let url = `/ui/test/${project}/${encodedTestId}`;
-
-  if (variantDef) {
-    const variantQueryParts: string[] = [];
-    for (const [key, value] of Object.entries(variantDef)) {
-      if (value !== undefined && value !== null) {
-        variantQueryParts.push(`V:${key}=${String(value)}`);
-      }
-    }
-
-    if (variantQueryParts.length > 0) {
-      const params = new URLSearchParams();
-      params.set('q', variantQueryParts.join(' '));
-      url += `?${params.toString()}`;
-    }
-  }
-  return url;
+  return getTestHistoryURLWithSearchParam(
+    project,
+    testId,
+    generateTestHistoryURLSearchParams(variant || { def: {} }),
+  );
 }
 
 export function constructFileBugUrl(
