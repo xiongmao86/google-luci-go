@@ -1,0 +1,406 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4039d42_d6e75497",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-01T07:13:08Z",
+      "side": 1,
+      "message": "maybe update to just `requests[0]\u0027s %q`, this will work even if fieldName is `work_units: name` as suggested below. Alternatively, some sort of strings.Replace (\".\", \": \") could be used depending on the context where fieldName is used.",
+      "range": {
+        "startLine": 529,
+        "startChar": 83,
+        "endLine": 529,
+        "endChar": 101
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d068c33c_d19aa002",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-01T07:13:08Z",
+      "side": 1,
+      "message": "The request_id (idempotence) handling is not yet implemented, is that in a follow-up?",
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f6f2025_c2306d44",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-01T07:13:08Z",
+      "side": 1,
+      "message": "naming: `wus` or `originalWUs` would be clearer (current is no longer current after you update them, so might as well drop it or use `original` if you want to emphasise which one?)\ninitialisms: Wu -\u003e WU (see go/go-style/decisions#initialisms)",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 8
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "472698ce_28840286",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-01T07:13:08Z",
+      "side": 1,
+      "message": "ditto: initialisms: go/go-style/decisions#initialisms. There are many other variables below which also need changing - please search for \"Wu\" and replace all.\n\nExamples: curWu, reqWu, curWu, updateWuRow, updatedWus, shouldFinalizeWus",
+      "range": {
+        "startLine": 79,
+        "startChar": 9,
+        "endLine": 79,
+        "endChar": 14
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f49c3a90_59348918",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-01T07:13:08Z",
+      "side": 1,
+      "message": "I would go with  either:\n\"one or more work units in the Batch were modified since they were last read; the entire update was not applied: requests[%d]: etag mismatch\"\n(but this will get you into trouble if you let the single update be implemented by the batch update as the error doesn\u0027t make sense)\n\nor\n\n\"requests[%d]: the work unit was modified since it was last read; the update was not applied\"\nwhich is clear enough (the RPC documentation specifies it is atomic).\n\nIn the latter case, the requests[%d] needs to be pulled out and moved into the top-level appstatus error.",
+      "range": {
+        "startLine": 94,
+        "startChar": 62,
+        "endLine": 94,
+        "endChar": 65
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3148666_58882364",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-01T07:13:08Z",
+      "side": 1,
+      "message": "insert: \"work_unit: name: \"",
+      "range": {
+        "startLine": 142,
+        "startChar": 35,
+        "endLine": 142,
+        "endChar": 36
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22313c6b_99990b09",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-01T07:13:08Z",
+      "side": 1,
+      "message": "not: `work_unit: name` would be more specific. This comes out a bit ugly in one of the error message formats though, so maybe update the error format as suggested above?",
+      "range": {
+        "startLine": 174,
+        "startChar": 50,
+        "endLine": 174,
+        "endChar": 59
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2b3fcd_9a2dc8fd",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-01T07:13:08Z",
+      "side": 1,
+      "message": "nit: validation",
+      "range": {
+        "startLine": 121,
+        "startChar": 17,
+        "endLine": 121,
+        "endChar": 25
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b9d0f6_63c7b04c",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-01T07:13:08Z",
+      "side": 1,
+      "message": "it might be neater to group these four under \"sub-request\" -\u003e \"work unit\"",
+      "range": {
+        "startLine": 130,
+        "startChar": 3,
+        "endLine": 163,
+        "endChar": 4
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6abba75_6bde0955",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-01T07:13:08Z",
+      "side": 1,
+      "message": "naming: \"mismatching etag\" / \"etag does not match\"",
+      "range": {
+        "startLine": 210,
+        "startChar": 10,
+        "endLine": 210,
+        "endChar": 22
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d730d10_86fc64b8",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-01T07:13:08Z",
+      "side": 1,
+      "message": "`requests[1]: the work unit was modified since it was last read; the update was not applied: ...` ?",
+      "range": {
+        "startLine": 221,
+        "startChar": 40,
+        "endLine": 221,
+        "endChar": 66
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2088f296_7cedf0ab",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-01T07:13:08Z",
+      "side": 1,
+      "message": "It\u0027s a bit hard to see cause and effect here - can we reduce the repetition of this code with some helpers? I know this is a tricky test to write.\n\nSome ideas:\n- Define some expected rows at the top-level. Each test case modifies these based on what update they expect to have applied, then passes them into an assert helper method, e.g.  `assertResponse(ctx, res, expectedRows)`.\n- The assert method constructs the expected RPC response protos from the expected rows, and asserts the RPC response matches these. It further asserts the rows in the database match them, and (if it makes sense) the legacy invocations table is consistent.\n\nfrom within your helper, `truth.LineContext()` may be useful",
+      "range": {
+        "startLine": 274,
+        "startChar": 5,
+        "endLine": 296,
+        "endChar": 72
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a75e0e4_aed92479",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-01T07:13:08Z",
+      "side": 1,
+      "message": "for later: we\u0027ll want to add an idempotence test (particularly for this sub-case) here when we implement request_id next. I believe it will fail currently.",
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7e7d124_e77fe234",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-01T07:13:08Z",
+      "side": 1,
+      "message": "optional: take it one step further, create a \n```\n\u0026BatchUpdateWorkUnitRequest{\n Requests: []*pb.UpdateWorkUnitRequest{in},\n}\n```\nand pass it to s.BatchUpdateWorkUnit.\n\nThis will allow you to delete verifyUpdateWorkUnitPermissions.",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 2
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81e6249_55a4bee9",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-01T07:13:08Z",
+      "side": 1,
+      "message": "optional: you don\u0027t need this boolean, you can just check len(updateMutations) \u003e 0?",
+      "range": {
+        "startLine": 64,
+        "startChar": 183,
+        "endLine": 64,
+        "endChar": 196
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c5b403b_4b6f4b89",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-01T07:13:08Z",
+      "side": 1,
+      "message": "Maybe delete this line, it is well intended but as it is currently written triggers unnecessary questions (my first reading was \"in the case the invocation is currently active\" which makes no sense.)",
+      "range": {
+        "startLine": 86,
+        "startChar": 3,
+        "endLine": 86,
+        "endChar": 50
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deb9ad51_1d144a4a",
+        "filename": "resultdb/internal/services/recorder/update_work_unit_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-01T07:13:08Z",
+      "side": 1,
+      "message": "You may wish to constrain this further by expecting it to be the same as wu.LastUpdated.",
+      "range": {
+        "startLine": 450,
+        "startChar": 35,
+        "endLine": 450,
+        "endChar": 55
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e1aa77_879bd8dc",
+        "filename": "resultdb/internal/services/recorder/update_work_unit_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-01T07:13:08Z",
+      "side": 1,
+      "message": "somewhere we should probably assert this is non-empty. Ditto with the times above.",
+      "range": {
+        "startLine": 452,
+        "startChar": 5,
+        "endLine": 452,
+        "endChar": 29
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
