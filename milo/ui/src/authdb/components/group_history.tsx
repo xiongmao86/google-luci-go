@@ -65,13 +65,11 @@ const theme = createTheme({
 const CHANGE_FORMATTERS = new Map([
   [
     'GROUP_MEMBERS_ADDED',
-    (change: AuthDBChange) =>
-      formatPrincipals(change.members as string[], change.changeType),
+    formatMembers,
   ],
   [
     'GROUP_MEMBERS_REMOVED',
-    (change: AuthDBChange) =>
-      formatPrincipals(change.members as string[], change.changeType),
+    formatMembers,
   ],
   [
     'GROUP_GLOBS_ADDED',
@@ -126,6 +124,15 @@ function formatList(items: string[], changeType: string) {
       ))}
     </>
   );
+}
+
+function formatMembers(change: AuthDBChange) {
+  if (change.numRedacted > 0) {
+    let plural = change.numRedacted > 1 ? 's' : '';
+    return formatList([`${change.numRedacted} member${plural}`], change.changeType);
+  }
+
+  return formatPrincipals(change.members as string[], change.changeType);
 }
 
 function formatPrincipals(principals: string[], changeType: string) {
