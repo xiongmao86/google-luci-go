@@ -16,6 +16,40 @@
       "message": "Screenshot: https://screenshot.googleplex.com/3qp7aHSCUjhAQec",
       "revId": "ad84704e3e6e7195a21d62ee40f87d5012888db6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb368353_e9f280f1",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/tree_status_side_nav.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-01T00:48:00Z",
+      "side": 1,
+      "message": "nit: perhaps use mui\u0027s Link component instead?",
+      "revId": "ad84704e3e6e7195a21d62ee40f87d5012888db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ee8818_35ddac1f",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/tree_status_side_nav.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-01T00:48:00Z",
+      "side": 1,
+      "message": "nit: add a `title` prop so that users can still see the full text.",
+      "revId": "ad84704e3e6e7195a21d62ee40f87d5012888db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
