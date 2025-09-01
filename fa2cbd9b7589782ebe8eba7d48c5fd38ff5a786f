@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed7aa3e2_5a663fe3",
+        "filename": "resultdb/internal/services/recorder/get_root_invocation_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-01T13:25:12Z",
+      "side": 1,
+      "message": "nits: maybe the compare the full rsp with a expected root invocation? This should make sure it is not missing any fields.",
+      "revId": "fa2cbd9b7589782ebe8eba7d48c5fd38ff5a786f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
