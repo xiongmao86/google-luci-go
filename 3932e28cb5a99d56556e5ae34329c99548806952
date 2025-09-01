@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d824b26a_73918a5f",
+        "filename": "analysis/internal/resultdb/resultdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-01T07:47:12Z",
+      "side": 1,
+      "message": "nits: NewCredentialForwardingClient creates....",
+      "revId": "3932e28cb5a99d56556e5ae34329c99548806952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e94d4d14_dd3ad16b",
+        "filename": "analysis/internal/resultdb/testutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-01T07:47:12Z",
+      "side": 1,
+      "message": "nits: QueryTestMetadata mocks ...",
+      "revId": "3932e28cb5a99d56556e5ae34329c99548806952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15d0758_c609a084",
+        "filename": "analysis/rpc/test_history.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-01T07:47:12Z",
+      "side": 1,
+      "message": "Do we want to fail the request entirely if user don\u0027t have the permission `resultdb.testMetadata.list`? I know it\u0027s probably unlikely that the use have analysis read permission but doesn\u0027t have resultdb read permission.",
+      "revId": "3932e28cb5a99d56556e5ae34329c99548806952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fb1ea14_bb6b582a",
+        "filename": "analysis/rpc/test_history.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-01T07:47:12Z",
+      "side": 1,
+      "message": "log warning when it returns an error? Should this be logging.Errorf?",
+      "revId": "3932e28cb5a99d56556e5ae34329c99548806952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
