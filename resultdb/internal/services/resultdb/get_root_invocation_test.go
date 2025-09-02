@@ -29,6 +29,7 @@ import (
 	"go.chromium.org/luci/resultdb/internal/rootinvocations"
 	"go.chromium.org/luci/resultdb/internal/testutil"
 	"go.chromium.org/luci/resultdb/internal/testutil/insert"
+	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/resultdb/rdbperms"
 )
@@ -60,25 +61,29 @@ func TestGetRootInvocation(t *testing.T) {
 
 		srv := newTestResultDBService()
 
-		t.Run("valid", func(t *ftt.Test) {
+		t.Run("happy path", func(t *ftt.Test) {
+			expectedRootInvocation := &pb.RootInvocation{
+				Name:              "rootInvocations/root-inv-id",
+				RootInvocationId:  "root-inv-id",
+				Realm:             realm,
+				State:             pb.RootInvocation_FINALIZED,
+				CreateTime:        pbutil.MustTimestampProto(testData.CreateTime),
+				Creator:           testData.CreatedBy,
+				LastUpdated:       pbutil.MustTimestampProto(testData.LastUpdated),
+				FinalizeTime:      pbutil.MustTimestampProto(testData.FinalizeTime.Time),
+				FinalizeStartTime: pbutil.MustTimestampProto(testData.FinalizeStartTime.Time),
+				Deadline:          pbutil.MustTimestampProto(testData.Deadline),
+				ProducerResource:  testData.ProducerResource,
+				Sources:           testData.Sources,
+				SourcesFinal:      testData.IsSourcesFinal,
+				Tags:              testData.Tags,
+				Properties:        testData.Properties,
+				BaselineId:        testData.BaselineID,
+			}
+
 			rsp, err := srv.GetRootInvocation(ctx, req)
 			assert.Loosely(t, err, should.BeNil)
-			assert.That(t, rsp.Name, should.Equal("rootInvocations/root-inv-id"))
-			assert.That(t, rsp.RootInvocationId, should.Equal("root-inv-id"))
-			assert.That(t, rsp.State, should.Equal(pb.RootInvocation_FINALIZED))
-			assert.That(t, rsp.Realm, should.Equal(realm))
-			assert.That(t, rsp.CreateTime.AsTime(), should.Match(testData.CreateTime))
-			assert.That(t, rsp.Creator, should.Equal(testData.CreatedBy))
-			assert.That(t, rsp.LastUpdated.AsTime(), should.Match(testData.LastUpdated))
-			assert.That(t, rsp.FinalizeStartTime.AsTime(), should.Match(testData.FinalizeStartTime.Time))
-			assert.That(t, rsp.FinalizeTime.AsTime(), should.Match(testData.FinalizeTime.Time))
-			assert.That(t, rsp.Deadline.AsTime(), should.Match(testData.Deadline))
-			assert.That(t, rsp.ProducerResource, should.Equal(testData.ProducerResource))
-			assert.That(t, rsp.Sources, should.Match(testData.Sources))
-			assert.That(t, rsp.SourcesFinal, should.BeTrue)
-			assert.That(t, rsp.Tags, should.Match(testData.Tags))
-			assert.That(t, rsp.Properties, should.Match(testData.Properties))
-			assert.That(t, rsp.BaselineId, should.Equal("baseline"))
+			assert.That(t, rsp, should.Match(expectedRootInvocation))
 		})
 
 		t.Run("does not exist", func(t *ftt.Test) {
