@@ -16,6 +16,23 @@
       "message": "Local env screenshot: https://screenshot.googleplex.com/6k2vm7w9DCQsu6Q",
       "revId": "c1c04ad6c0968e223e79879c0a51dc8a9dae9732",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2277db6a_3c1af474",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-09-02T03:35:15Z",
+      "side": 1,
+      "message": "AuthService changes LGTM, but there\u0027s a bunch of changes in this CL which seem unrelated e.g skylab and unified fleet. Is that intentional?",
+      "revId": "c1c04ad6c0968e223e79879c0a51dc8a9dae9732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
