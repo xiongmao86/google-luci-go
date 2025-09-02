@@ -116,6 +116,24 @@
       "parentUuid": "4b017056_fa73495b",
       "revId": "324f747bb8919a33dabfbb9ebb780608803da138",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ed798c_40289f5d",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-02T09:09:10Z",
+      "side": 1,
+      "message": "Missing:\n```\n  // The request_id field in UpdateWorkUnitRequest messages must either\n  // be empty or match this field.\n```\n?",
+      "parentUuid": "57a827a7_4e7ca178",
+      "revId": "324f747bb8919a33dabfbb9ebb780608803da138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
