@@ -66,7 +66,7 @@ func TestValidateUpdateWorkUnitRequest(t *testing.T) {
 
 		req := &pb.UpdateWorkUnitRequest{
 			WorkUnit: &pb.WorkUnit{
-				Name: "invocations/inv/workUnits/wu",
+				Name: "rootInvocations/inv/workUnits/wu",
 			},
 			UpdateMask: &field_mask.FieldMask{Paths: []string{}},
 		}
@@ -379,7 +379,7 @@ func TestUpdateWorkUnit(t *testing.T) {
 
 				_, err := recorder.UpdateWorkUnit(ctx, req)
 				assert.That(t, err, grpccode.ShouldBe(codes.InvalidArgument))
-				assert.That(t, err, should.ErrLike(`work_unit: etag: malformated etag`))
+				assert.That(t, err, should.ErrLike(`bad request: work_unit: etag: malformated etag`))
 			})
 
 			t.Run("unmatch etag", func(t *ftt.Test) {
@@ -393,7 +393,7 @@ func TestUpdateWorkUnit(t *testing.T) {
 				req.WorkUnit.Etag = expectedWU.Etag
 				_, err = recorder.UpdateWorkUnit(ctx, req)
 				assert.That(t, err, grpccode.ShouldBe(codes.Aborted))
-				assert.That(t, err, should.ErrLike(`the work unit was modified since it was last read; the update was not applied`))
+				assert.That(t, err, should.ErrLike(`desc = the work unit was modified since it was last read; the update was not applied`))
 			})
 
 			t.Run("match etag", func(t *ftt.Test) {
@@ -416,7 +416,7 @@ func TestUpdateWorkUnit(t *testing.T) {
 
 			_, err = recorder.UpdateWorkUnit(ctx, req)
 			assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
-			assert.Loosely(t, err, should.ErrLike(`"rootInvocations/rootid/workUnits/nonexist" not found`))
+			assert.Loosely(t, err, should.ErrLike(`desc = "rootInvocations/rootid/workUnits/nonexist" not found`))
 		})
 
 		t.Run("work unit not active", func(t *ftt.Test) {
@@ -429,7 +429,7 @@ func TestUpdateWorkUnit(t *testing.T) {
 
 			_, err = recorder.UpdateWorkUnit(ctx, req)
 			assert.Loosely(t, err, grpccode.ShouldBe(codes.FailedPrecondition))
-			assert.Loosely(t, err, should.ErrLike(`"rootInvocations/rootid/workUnits/wu" is not active`))
+			assert.Loosely(t, err, should.ErrLike(`desc = work unit "rootInvocations/rootid/workUnits/wu" is not active`))
 		})
 
 		t.Run("e2e", func(t *ftt.Test) {
@@ -449,6 +449,7 @@ func TestUpdateWorkUnit(t *testing.T) {
 				expectedWU.State = pb.WorkUnit_FINALIZING
 				expectedWU.FinalizeStartTime = wu.FinalizeStartTime
 				expectedWU.LastUpdated = wu.LastUpdated
+				expectedWU.Etag = wu.Etag
 				assert.That(t, wu, should.Match(expectedWU))
 
 				// Validate work unit table.
@@ -487,6 +488,7 @@ func TestUpdateWorkUnit(t *testing.T) {
 					assert.Loosely(t, err, should.BeNil)
 					expectedWU.ModuleId = newModuleID
 					expectedWU.LastUpdated = wu.LastUpdated
+					expectedWU.Etag = wu.Etag
 					pbutil.PopulateModuleIdentifierHashes(expectedWU.ModuleId)
 					assert.That(t, wu, should.Match(expectedWU))
 
@@ -512,7 +514,7 @@ func TestUpdateWorkUnit(t *testing.T) {
 						req.WorkUnit.ModuleId = nil
 						_, err = recorder.UpdateWorkUnit(ctx, req)
 						assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
-						assert.Loosely(t, err, should.ErrLike(`work_unit: module_id: cannot modify module_id once set (do you need to create a child work unit?); got nil, was non-nil`))
+						assert.Loosely(t, err, should.ErrLike(`bad request: work_unit: module_id: cannot modify module_id once set (do you need to create a child work unit?); got nil, was non-nil`))
 					})
 					t.Run("to another value", func(t *ftt.Test) {
 						req.WorkUnit.ModuleId = &pb.ModuleIdentifier{
@@ -522,7 +524,7 @@ func TestUpdateWorkUnit(t *testing.T) {
 						}
 						_, err = recorder.UpdateWorkUnit(ctx, req)
 						assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
-						assert.Loosely(t, err, should.ErrLike(`work_unit: module_id: cannot modify module_id once set`))
+						assert.Loosely(t, err, should.ErrLike(`bad request: work_unit: module_id: cannot modify module_id once set`))
 					})
 					t.Run("to the same value", func(t *ftt.Test) {
 						// This is allowed, as it is a no-op.
@@ -572,6 +574,7 @@ func TestUpdateWorkUnit(t *testing.T) {
 					wu, err := recorder.UpdateWorkUnit(ctx, req)
 					assert.Loosely(t, err, should.BeNil)
 					expectedWU.LastUpdated = wu.LastUpdated
+					expectedWU.Etag = wu.Etag
 					assert.Loosely(t, wu.ExtendedProperties, should.Match(extendedPropertiesNew))
 
 					// Validate work unit table.
@@ -613,6 +616,7 @@ func TestUpdateWorkUnit(t *testing.T) {
 					wu, err := recorder.UpdateWorkUnit(ctx, req)
 					assert.Loosely(t, err, should.BeNil)
 					expectedWU.LastUpdated = wu.LastUpdated
+					expectedWU.Etag = wu.Etag
 					assert.Loosely(t, wu.ExtendedProperties, should.Match(expectedExtendedProperties))
 
 					// Validate work unit table.
@@ -653,7 +657,7 @@ func TestUpdateWorkUnit(t *testing.T) {
 
 					wu, err := recorder.UpdateWorkUnit(ctx, req)
 					assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
-					assert.Loosely(t, err, should.ErrLike(`work_unit: extended_properties: exceeds the maximum size of`))
+					assert.Loosely(t, err, should.ErrLike(`bad request: work_unit: extended_properties: exceeds the maximum size of`))
 					assert.Loosely(t, wu, should.BeNil)
 				})
 			})
@@ -667,6 +671,7 @@ func TestUpdateWorkUnit(t *testing.T) {
 					wu, err := recorder.UpdateWorkUnit(ctx, req)
 					assert.Loosely(t, err, should.BeNil)
 					assert.That(t, wu.LastUpdated.AsTime(), should.HappenAfter(oldUpdateTime))
+					assert.That(t, wu.Etag, should.NotEqual(expectedWU.Etag))
 
 					// Check the work unit table.
 					wuRow, err := workunits.Read(span.Single(ctx), wuID, workunits.AllFields)
@@ -682,6 +687,7 @@ func TestUpdateWorkUnit(t *testing.T) {
 					wu, err := recorder.UpdateWorkUnit(ctx, req)
 					assert.Loosely(t, err, should.BeNil)
 					assert.That(t, wu.LastUpdated.AsTime(), should.Match(oldUpdateTime))
+					assert.That(t, wu.Etag, should.Equal(expectedWU.Etag))
 
 					// Check the work unit table.
 					wuRow, err := workunits.Read(span.Single(ctx), wuID, workunits.AllFields)
@@ -715,6 +721,7 @@ func TestUpdateWorkUnit(t *testing.T) {
 				expectedWU.Instructions = instructionutil.InstructionsWithNames(instruction, wuID.Name())
 				expectedWU.Tags = []*pb.StringPair{{Key: "newkey", Value: "newvalue"}}
 				expectedWU.LastUpdated = wu.LastUpdated
+				expectedWU.Etag = wu.Etag
 				assert.That(t, wu, should.Match(expectedWU))
 
 				// Validate work unit table.
