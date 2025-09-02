@@ -33,6 +33,24 @@
       "message": "AuthService changes LGTM, but there\u0027s a bunch of changes in this CL which seem unrelated e.g skylab and unified fleet. Is that intentional?",
       "revId": "c1c04ad6c0968e223e79879c0a51dc8a9dae9732",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1db7b8d2_6d556c83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-09-02T04:05:10Z",
+      "side": 1,
+      "message": "It\u0027s sort of expected. I ran the `gen_proto.sh` script within `luci/milo/ui/scripts` to pick up the Auth Service changes. This also picks up any proto changes for the other services.",
+      "parentUuid": "2277db6a_3c1af474",
+      "revId": "c1c04ad6c0968e223e79879c0a51dc8a9dae9732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
