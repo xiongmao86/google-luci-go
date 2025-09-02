@@ -22,10 +22,12 @@ import {
   AccordionSummary,
   Typography,
 } from '@mui/material';
+import { useQuery } from '@tanstack/react-query';
 import createDomPurify from 'dompurify';
 import { useMemo, useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 
+import { useResultDbClient } from '@/common/hooks/prpc_clients';
 import {
   getStatusStyle,
   semanticStatusForTestVariant,
@@ -45,6 +47,7 @@ import {
   TreeTable,
 } from '@/generic_libs/components/table';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
+import { GetArtifactRequest } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
 import {
   TestResult,
   TestResult_Status,
@@ -98,6 +101,15 @@ export function TestVariantsTable({
   const domPurify = useMemo(() => {
     return createDomPurify(window);
   }, []);
+  const client = useResultDbClient();
+
+  const useGetArtifact = (artifactName: string) => {
+    return useQuery(
+      client.GetArtifact.query(
+        GetArtifactRequest.fromPartial({ name: artifactName }),
+      ),
+    );
+  };
 
   const handleTestIdChange = useCallback(
     (testId: string | null) => {
@@ -146,52 +158,69 @@ export function TestVariantsTable({
     [invocationId],
   );
 
-  const getFailureSummary = useCallback(
-    (testVariant: TestVariant) => {
-      const resultsBundle = testVariant.results as TestResultBundle[];
-      const results: TestResult[] = resultsBundle
-        .filter((resultsBundle) => resultsBundle.result !== undefined)
-        .map((resultsBundle) => resultsBundle.result!);
-      if (!results || results.length === 0) {
-        return undefined;
-      }
-
-      // Prioritise displaying failed -> skipped -> execution errored test results.
-      const statusPriorityMap = {
-        [TestResult_Status.FAILED]: 0,
-        [TestResult_Status.SKIPPED]: 1,
-        [TestResult_Status.EXECUTION_ERRORED]: 2,
-        [TestResult_Status.PASSED]: 3,
-        [TestResult_Status.PRECLUDED]: 4,
-        [TestResult_Status.STATUS_UNSPECIFIED]: 5,
-      };
-
-      results.sort((a, b) => {
-        return statusPriorityMap[a.statusV2] - statusPriorityMap[b.statusV2];
-      });
-
-      const resultToDisplay = results[0];
-      // Show in priority of failure or skipped reason -> stack trace -> summary_html.
-      const summary =
-        resultToDisplay.failureReason?.primaryErrorMessage ||
-        resultToDisplay.failureReason?.errors?.[0]?.message ||
-        resultToDisplay?.skippedReason?.reasonMessage;
-
-      if (summary) {
-        return summary;
-      }
-      // If none of the above, display summary_html.
-      if (resultToDisplay.summaryHtml) {
-        const innerText = domPurify.sanitize(resultToDisplay.summaryHtml, {
-          ALLOWED_TAGS: ['#text'],
-        });
-        return innerText;
-      }
-      // TODO: fetch text artifact content also.
+  const useFailureSummaryData = (testVariant: TestVariant) => {
+    const resultsBundle = testVariant.results as TestResultBundle[];
+    const results: TestResult[] = resultsBundle
+      .filter((resultsBundle) => resultsBundle.result !== undefined)
+      .map((resultsBundle) => resultsBundle.result!);
+    /*
+    if (!results || results.length === 0) {
       return undefined;
-    },
-    [domPurify],
-  );
+    }
+*/
+    // Prioritise displaying failed -> skipped -> execution errored test results.
+    const statusPriorityMap = {
+      [TestResult_Status.FAILED]: 0,
+      [TestResult_Status.SKIPPED]: 1,
+      [TestResult_Status.EXECUTION_ERRORED]: 2,
+      [TestResult_Status.PASSED]: 3,
+      [TestResult_Status.PRECLUDED]: 4,
+      [TestResult_Status.STATUS_UNSPECIFIED]: 5,
+    };
+
+    results.sort((a, b) => {
+      return statusPriorityMap[a.statusV2] - statusPriorityMap[b.statusV2];
+    });
+
+    const resultToDisplay = results[0];
+    if (resultToDisplay.summaryHtml) {
+      const sanitizedHtml = domPurify.sanitize(resultToDisplay.summaryHtml, {
+        ADD_TAGS: ['text-artifact'],
+        ADD_ATTR: ['artifact-id'],
+      });
+      const tempDiv = document.createElement('div');
+      tempDiv.innerHTML = sanitizedHtml;
+
+      // Use querySelector to find the text-artifact tag
+      const textArtifactElement = tempDiv.querySelector('text-artifact');
+      let artifactID;
+      if (textArtifactElement) {
+        artifactID = textArtifactElement.getAttribute('artifact-id') || '';
+      }
+      const artifactName = `invocations/${invocationId}/tests/${testVariant.testId}/
+          results/${resultToDisplay.testId}/artifacts/${artifactID}`;
+      const textArtifact = useGetArtifact(artifactName);
+    }
+
+    // Show in priority of failure or skipped reason -> stack trace -> summary_html.
+    const summary =
+      resultToDisplay.failureReason?.primaryErrorMessage ||
+      resultToDisplay.failureReason?.errors?.[0]?.message ||
+      resultToDisplay?.skippedReason?.reasonMessage;
+
+    if (summary) {
+      return summary;
+    }
+    // If none of the above, display summary_html.
+    if (resultToDisplay.summaryHtml) {
+      const innerText = domPurify.sanitize(resultToDisplay.summaryHtml, {
+        ALLOWED_TAGS: ['#text'],
+      });
+      return innerText;
+    }
+    // TODO: fetch text artifact content also.
+    return undefined;
+  };
 
   const columns: ColumnDefinition[] = useMemo(() => {
     return [
@@ -306,7 +335,7 @@ export function TestVariantsTable({
                             overflow: 'hidden',
                             textOverflow: 'ellipsis',
                             display: '-webkit-box',
-                            WebkitLineClamp: '6',
+                            WebkitLineClamp: '10',
                             WebkitBoxOrient: 'vertical',
                           }}
                           variant="caption"
