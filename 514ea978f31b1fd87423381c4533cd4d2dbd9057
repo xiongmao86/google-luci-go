@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9c6eab9_d8df183c",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T04:12:34Z",
+      "side": 1,
+      "message": "updated to requests[0]\u0027s %q.",
+      "parentUuid": "f4039d42_d6e75497",
+      "range": {
+        "startLine": 529,
+        "startChar": 83,
+        "endLine": 529,
+        "endChar": 101
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf404cff_ad39392d",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-01T07:36:06Z",
       "side": 1,
       "message": "As a coding style, it is safer to reset these at the start of ReadWriteTransaction rather than reset them once outside the transaction.\n\nA read-write transaction is a retriable context and values read in earlier attempts should not contaminate later attempts. The above coding style will guarantee this is the case.\n\nIn particular `shouldFinalizeWus` is currently susceptible to contamination from earlier tries, as nothing resets it to false.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 49
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19900264_5c7c20e8",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T04:12:34Z",
+      "side": 1,
+      "message": "nice catch.",
+      "parentUuid": "bf404cff_ad39392d",
       "range": {
         "startLine": 66,
         "startChar": 0,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c926a36f_39a66318",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T04:12:34Z",
+      "side": 1,
+      "message": "yes, it will be handled in a separate cl.",
+      "parentUuid": "d068c33c_d19aa002",
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f6f2025_c2306d44",
@@ -94,6 +160,30 @@
       "writtenOn": "2025-09-01T07:13:08Z",
       "side": 1,
       "message": "naming: `wus` or `originalWUs` would be clearer (current is no longer current after you update them, so might as well drop it or use `original` if you want to emphasise which one?)\ninitialisms: Wu -\u003e WU (see go/go-style/decisions#initialisms)",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 8
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94a6bd89_914d1106",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T04:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f6f2025_c2306d44",
       "range": {
         "startLine": 72,
         "startChar": 2,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1deb0803_f22e29ee",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T04:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "472698ce_28840286",
+      "range": {
+        "startLine": 79,
+        "startChar": 9,
+        "endLine": 79,
+        "endChar": 14
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f49c3a90_59348918",
@@ -150,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aa40e47_3f37a974",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T04:12:34Z",
+      "side": 1,
+      "message": "updated to the second suggestion.",
+      "parentUuid": "f49c3a90_59348918",
+      "range": {
+        "startLine": 94,
+        "startChar": 62,
+        "endLine": 94,
+        "endChar": 65
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3148666_58882364",
@@ -163,6 +301,30 @@
       "writtenOn": "2025-09-01T07:13:08Z",
       "side": 1,
       "message": "insert: \"work_unit: name: \"",
+      "range": {
+        "startLine": 142,
+        "startChar": 35,
+        "endLine": 142,
+        "endChar": 36
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f1271ae_75f2dcc3",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T04:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3148666_58882364",
       "range": {
         "startLine": 142,
         "startChar": 35,
@@ -220,6 +382,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8fe7541_01e4a400",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T04:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3334bc62_11c5d13b",
+      "range": {
+        "startLine": 174,
+        "startChar": 50,
+        "endLine": 174,
+        "endChar": 59
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb2b3fcd_9a2dc8fd",
@@ -233,6 +419,30 @@
       "writtenOn": "2025-09-01T07:13:08Z",
       "side": 1,
       "message": "nit: validation",
+      "range": {
+        "startLine": 121,
+        "startChar": 17,
+        "endLine": 121,
+        "endChar": 25
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "623770c1_9d4ed713",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T04:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb2b3fcd_9a2dc8fd",
       "range": {
         "startLine": 121,
         "startChar": 17,
@@ -266,6 +476,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "511d6123_6afff5a1",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T04:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8b9d0f6_63c7b04c",
+      "range": {
+        "startLine": 130,
+        "startChar": 3,
+        "endLine": 163,
+        "endChar": 4
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6abba75_6bde0955",
@@ -279,6 +513,30 @@
       "writtenOn": "2025-09-01T07:13:08Z",
       "side": 1,
       "message": "naming: \"mismatching etag\" / \"etag does not match\"",
+      "range": {
+        "startLine": 210,
+        "startChar": 10,
+        "endLine": 210,
+        "endChar": 22
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b052f58_a084b0c1",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T04:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6abba75_6bde0955",
       "range": {
         "startLine": 210,
         "startChar": 10,
@@ -312,6 +570,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5048651_c30def44",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T04:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d730d10_86fc64b8",
+      "range": {
+        "startLine": 221,
+        "startChar": 40,
+        "endLine": 221,
+        "endChar": 66
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2088f296_7cedf0ab",
@@ -325,6 +607,30 @@
       "writtenOn": "2025-09-01T07:13:08Z",
       "side": 1,
       "message": "It\u0027s a bit hard to see cause and effect here - can we reduce the repetition of this code with some helpers? I know this is a tricky test to write.\n\nSome ideas:\n- Define some expected rows at the top-level. Each test case modifies these based on what update they expect to have applied, then passes them into an assert helper method, e.g.  `assertResponse(ctx, res, expectedRows)`.\n- The assert method constructs the expected RPC response protos from the expected rows, and asserts the RPC response matches these. It further asserts the rows in the database match them, and (if it makes sense) the legacy invocations table is consistent.\n\nfrom within your helper, `truth.LineContext()` may be useful",
+      "range": {
+        "startLine": 274,
+        "startChar": 5,
+        "endLine": 296,
+        "endChar": 72
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb80601_979047e9",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T04:12:34Z",
+      "side": 1,
+      "message": "Done. Added assertWUProtoUpdated and assertWUSpannerUpdated helper functions.",
+      "parentUuid": "2088f296_7cedf0ab",
       "range": {
         "startLine": 274,
         "startChar": 5,
@@ -375,6 +681,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "404cee35_dd4c4672",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T04:12:34Z",
+      "side": 1,
+      "message": "It was on purpose. I can\u0027t reuse `s.BatchUpdateWorkUnit` because BatchUpdateWorkUnit returns work units without extended_properties to limit response size, but UpdateWorkUnit returns work unit with extended_properties.",
+      "parentUuid": "c7e7d124_e77fe234",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 2
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a81e6249_55a4bee9",
@@ -388,6 +718,30 @@
       "writtenOn": "2025-09-01T07:13:08Z",
       "side": 1,
       "message": "optional: you don\u0027t need this boolean, you can just check len(updateMutations) \u003e 0?",
+      "range": {
+        "startLine": 64,
+        "startChar": 183,
+        "endLine": 64,
+        "endChar": 196
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a7d069d_8467cc8b",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T04:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a81e6249_55a4bee9",
       "range": {
         "startLine": 64,
         "startChar": 183,
@@ -421,6 +775,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c58a9fb4_13ceb440",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T04:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c5b403b_4b6f4b89",
+      "range": {
+        "startLine": 86,
+        "startChar": 3,
+        "endLine": 86,
+        "endChar": 50
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "deb9ad51_1d144a4a",
@@ -444,6 +822,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a5c96ea_53d69d76",
+        "filename": "resultdb/internal/services/recorder/update_work_unit_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T04:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deb9ad51_1d144a4a",
+      "range": {
+        "startLine": 450,
+        "startChar": 35,
+        "endLine": 450,
+        "endChar": 55
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18e1aa77_879bd8dc",
@@ -457,6 +859,30 @@
       "writtenOn": "2025-09-01T07:13:08Z",
       "side": 1,
       "message": "somewhere we should probably assert this is non-empty. Ditto with the times above.",
+      "range": {
+        "startLine": 452,
+        "startChar": 5,
+        "endLine": 452,
+        "endChar": 29
+      },
+      "revId": "514ea978f31b1fd87423381c4533cd4d2dbd9057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c63406f_e7025861",
+        "filename": "resultdb/internal/services/recorder/update_work_unit_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T04:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18e1aa77_879bd8dc",
       "range": {
         "startLine": 452,
         "startChar": 5,
