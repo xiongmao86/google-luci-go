@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96c120c5_609ab7cf",
+        "filename": "resultdb/internal/services/recorder/get_work_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T04:43:08Z",
+      "side": 1,
+      "message": "Remove `names[%d]: ` from the error?",
+      "revId": "0d7f2e3a30ee23b8ad4f2f57106cb236322a33d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e2b1c7_622676a0",
+        "filename": "resultdb/internal/services/resultdb/get_work_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T04:43:08Z",
+      "side": 1,
+      "message": "Remove `names[%d]: ` from the error?",
+      "revId": "0d7f2e3a30ee23b8ad4f2f57106cb236322a33d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
