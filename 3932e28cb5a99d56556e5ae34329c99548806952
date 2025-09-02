@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a48aa520_f3acbe35",
+        "filename": "analysis/internal/resultdb/resultdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-02T00:14:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d824b26a_73918a5f",
+      "revId": "3932e28cb5a99d56556e5ae34329c99548806952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e94d4d14_dd3ad16b",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-01T07:47:12Z",
       "side": 1,
       "message": "nits: QueryTestMetadata mocks ...",
+      "revId": "3932e28cb5a99d56556e5ae34329c99548806952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd8d364_f4e0d145",
+        "filename": "analysis/internal/resultdb/testutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-02T00:14:19Z",
+      "side": 1,
+      "message": "Deleted instead, this method was not ultimately used. Mocks are a pain compared to using fakes and focus too much on testing the particulars of interactions rather than behaviours.",
+      "parentUuid": "e94d4d14_dd3ad16b",
       "revId": "3932e28cb5a99d56556e5ae34329c99548806952",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99edae7_70c8c963",
+        "filename": "analysis/rpc/test_history.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-02T00:14:19Z",
+      "side": 1,
+      "message": "I was on the fence about it but overall I think it is better to fail loudly (so we know this functionality is not working) rather than silently (and rely on someone spotting a warning in the server logs). In the intended usage the caller should have both permissions and if another caller doesn\u0027t they can leave the option off.",
+      "parentUuid": "a15d0758_c609a084",
+      "revId": "3932e28cb5a99d56556e5ae34329c99548806952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fb1ea14_bb6b582a",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-09-01T07:47:12Z",
       "side": 1,
       "message": "log warning when it returns an error? Should this be logging.Errorf?",
+      "revId": "3932e28cb5a99d56556e5ae34329c99548806952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e8ed2f1_a7112d8a",
+        "filename": "analysis/rpc/test_history.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-02T00:14:19Z",
+      "side": 1,
+      "message": "Deleted and wrapped the returned error instead. It will get logged as Errorf at the top-level.",
+      "parentUuid": "4fb1ea14_bb6b582a",
       "revId": "3932e28cb5a99d56556e5ae34329c99548806952",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
