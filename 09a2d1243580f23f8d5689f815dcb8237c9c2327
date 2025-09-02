@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c6e65de_9edd1ea5",
+        "filename": "resultai/server/prompt.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-02T04:03:59Z",
+      "side": 1,
+      "message": "We need some kind of access control here.  Perhaps just a group with access for now? e.g. https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/luci_notify/rpc/decorator.go;l\u003d33",
+      "revId": "09a2d1243580f23f8d5689f815dcb8237c9c2327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
