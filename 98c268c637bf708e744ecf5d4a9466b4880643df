@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a91df8_63729357",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-09-02T20:31:13Z",
+      "side": 1,
+      "message": "Not sure, up to you, but personally I prefer the existing version (it uses simpler words, making it easier to understand).",
+      "revId": "98c268c637bf708e744ecf5d4a9466b4880643df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35873b39_9b3720c3",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-09-02T20:31:13Z",
+      "side": 1,
+      "message": "My bad English (need to look up what it is), but can we use more common word \"responsibility\"?",
+      "range": {
+        "startLine": 591,
+        "startChar": 14,
+        "endLine": 591,
+        "endChar": 18
+      },
+      "revId": "98c268c637bf708e744ecf5d4a9466b4880643df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
