@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b880643b_100fdfd6",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-02T06:13:33Z",
+      "side": 1,
+      "message": "no? It is in a foreach.  If there are no nodes, it will just return [].",
+      "parentUuid": "bad952f3_33d83b9a",
+      "revId": "1cbbcde7c0579d3f5734744766a6011a5f074fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b34b5805_7986cfe6",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99465f9f_88a10cbe",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-02T06:13:33Z",
+      "side": 1,
+      "message": "I tried, there didn\u0027t seem to be anything worthwhile that could be tested though.  You have to mock out the react-virtual library as it doesn\u0027t work in Jest, and what is left is pretty trivial.",
+      "parentUuid": "b34b5805_7986cfe6",
+      "revId": "1cbbcde7c0579d3f5734744766a6011a5f074fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "515a13f3_65c2db58",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-09-02T05:49:11Z",
       "side": 1,
       "message": "nit: for readability, extract this to it\u0027s own component",
+      "revId": "1cbbcde7c0579d3f5734744766a6011a5f074fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec180d4d_dd461409",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-02T06:13:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "515a13f3_65c2db58",
       "revId": "1cbbcde7c0579d3f5734744766a6011a5f074fd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
