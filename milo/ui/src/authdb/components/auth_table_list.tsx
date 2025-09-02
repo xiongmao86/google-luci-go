@@ -37,7 +37,7 @@ export function AuthTableList({ items, name }: TableListProps) {
         <TableBody>
           <TableRow>
             <TableCell colSpan={2} sx={{ pb: 0 }} style={{ minHeight: '45px' }}>
-              <Typography variant="h6">{name}</Typography>
+              <Typography variant="h6">{name} ({renderedItems.length})</Typography>
             </TableCell>
           </TableRow>
           {renderedItems.map((item) => (

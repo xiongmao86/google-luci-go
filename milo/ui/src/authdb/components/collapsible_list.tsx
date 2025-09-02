@@ -61,7 +61,7 @@ export function CollapsibleList({
         style={{ cursor: 'pointer' }}
       >
         <TableCell>
-          <Typography variant="h6">{title}</Typography>
+          <Typography variant="h6">{title} ({items.length})</Typography>
           <IconButton sx={{ pb: 0, pt: 0 }}>
             {expanded ? <ExpandLessIcon /> : <ExpandMoreIcon />}
           </IconButton>

@@ -301,7 +301,7 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
                   minHeight: '40px',
                 }}
               >
-                <Typography variant="h6"> {name}</Typography>
+                <Typography variant="h6">{name} ({items.length})</Typography>
                 {items.length > expansionThreshold && (
                   <IconButton
                     onClick={() => {
