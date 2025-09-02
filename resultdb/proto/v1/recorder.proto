@@ -278,6 +278,12 @@ message UpdateRootInvocationRequest {
 
   // The list of fields to be updated.
   google.protobuf.FieldMask update_mask = 2;
+
+  // A unique identifier for this request. Restricted to 36 ASCII characters.
+  // A random UUID is recommended.
+  // If the same request is replayed, the request_id guarantees idempotence.
+  // Required.
+  string request_id = 3;
 }
 
 // A request message for the FinalizeRootInvocation RPC.
@@ -510,6 +516,12 @@ message UpdateWorkUnitRequest {
 
   // The list of fields to be updated.
   google.protobuf.FieldMask update_mask = 2;
+
+  // A unique identifier for this request. Restricted to 36 ASCII characters.
+  // A random UUID is recommended.
+  // If the same request is replayed, the request_id guarantees idempotence.
+  // Required.
+  string request_id = 3;
 }
 
 // A request message for BatchUpdateWorkUnits RPC.
@@ -522,6 +534,12 @@ message BatchUpdateWorkUnitsRequest {
   //
   // A maximum of 500 work units can be modified in one request.
   repeated UpdateWorkUnitRequest requests = 1;
+
+  // A unique identifier for this request. Restricted to 36 ASCII characters.
+  // A random UUID is recommended.
+  // If the same request is replayed, the request_id guarantees idempotence.
+  // Required.
+  string request_id = 2;
 }
 
 // A response message for BatchUpdateWorkUnits RPC.
