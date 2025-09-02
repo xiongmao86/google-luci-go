@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c8bd04_401f8c2e",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T06:00:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb0db38e_13d347d3",
+      "range": {
+        "startLine": 520,
+        "startChar": 2,
+        "endLine": 522,
+        "endChar": 76
+      },
+      "revId": "324f747bb8919a33dabfbb9ebb780608803da138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6df15049_0e9c1e20",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e4f4849_834516cf",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T06:00:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6df15049_0e9c1e20",
+      "revId": "324f747bb8919a33dabfbb9ebb780608803da138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b017056_fa73495b",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-09-02T05:28:15Z",
       "side": 1,
       "message": "suggest aligning to this text from our most recent RPCs (add reference to retry policy and requirement for request_ids in child requests to match or be empty):\n```\n  // A unique identifier for this request. Restricted to 36 ASCII characters.\n  // A random UUID is recommended.\n  //\n  // If the same request is replayed (see \"Retry policy\" at the top of this doc),\n  // this request_id guarantees idempotence.\n  //\n  // The request_id field in UpdateWorkUnitRequest messages must either\n  // be empty or match this field.\n  //\n  // Required.\n```",
+      "revId": "324f747bb8919a33dabfbb9ebb780608803da138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57a827a7_4e7ca178",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-02T06:00:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b017056_fa73495b",
       "revId": "324f747bb8919a33dabfbb9ebb780608803da138",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
