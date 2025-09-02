@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bad952f3_33d83b9a",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-02T05:49:11Z",
+      "side": 1,
+      "message": "q: would this mean that we will have at least one node?",
+      "revId": "1cbbcde7c0579d3f5734744766a6011a5f074fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b34b5805_7986cfe6",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-02T05:49:11Z",
+      "side": 1,
+      "message": "can we add a test for this component?",
+      "revId": "1cbbcde7c0579d3f5734744766a6011a5f074fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "515a13f3_65c2db58",
+        "filename": "milo/ui/src/generic_libs/components/table/virtual_tree_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-02T05:49:11Z",
+      "side": 1,
+      "message": "nit: for readability, extract this to it\u0027s own component",
+      "revId": "1cbbcde7c0579d3f5734744766a6011a5f074fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
