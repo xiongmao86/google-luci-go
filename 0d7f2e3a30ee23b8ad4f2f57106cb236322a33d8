@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08485130_adab1e45",
+        "filename": "resultdb/internal/services/recorder/get_work_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-02T05:40:02Z",
+      "side": 1,
+      "message": "It is already OK, because all names-related errors are captured by ParseName above. The tests validate this.",
+      "parentUuid": "96c120c5_609ab7cf",
+      "revId": "0d7f2e3a30ee23b8ad4f2f57106cb236322a33d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2e2b1c7_622676a0",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-02T04:43:08Z",
       "side": 1,
       "message": "Remove `names[%d]: ` from the error?",
+      "revId": "0d7f2e3a30ee23b8ad4f2f57106cb236322a33d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd6e45e_e4cd54cb",
+        "filename": "resultdb/internal/services/resultdb/get_work_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-02T05:40:02Z",
+      "side": 1,
+      "message": "Ditto the above.",
+      "parentUuid": "c2e2b1c7_622676a0",
       "revId": "0d7f2e3a30ee23b8ad4f2f57106cb236322a33d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
