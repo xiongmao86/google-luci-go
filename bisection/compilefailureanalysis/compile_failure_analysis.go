@@ -57,22 +57,8 @@ func AnalyzeFailure(
 
 	logging.Infof(c, "Regression range: %v", regressionRange)
 
-	// Get failed targets
+	// Get compile logs
 	compileLogs, e := compilelog.GetCompileLogs(c, firstFailedBuildID)
-	if e != nil {
-		return nil, e
-	}
-	failedTargets := compilelog.GetFailedTargets(compileLogs)
-
-	e = datastore.RunInTransaction(c, func(c context.Context) error {
-		e := datastore.Get(c, cf)
-		if e != nil {
-			return e
-		}
-		cf.OutputTargets = failedTargets
-		return datastore.Put(c, cf)
-	}, nil)
-
 	if e != nil {
 		return nil, e
 	}
