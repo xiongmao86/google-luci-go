@@ -37,6 +37,261 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// ArtifactType defines the list of allowed artifact
+// types that clients can use.
+//
+// This list can be extended to add more types as needed.
+// To add a new type, please create a CL to modify this enum.
+type Artifact_ArtifactType int32
+
+const (
+	Artifact_ARTIFACT_TYPE_UNSPECIFIED Artifact_ArtifactType = 0
+	Artifact_UNKNOWN                   Artifact_ArtifactType = 1
+	Artifact_BMP                       Artifact_ArtifactType = 2
+	Artifact_CFG                       Artifact_ArtifactType = 3
+	Artifact_DIR                       Artifact_ArtifactType = 4
+	Artifact_EAR                       Artifact_ArtifactType = 5
+	Artifact_GZIP                      Artifact_ArtifactType = 6
+	Artifact_HTML                      Artifact_ArtifactType = 7
+	Artifact_JPEG                      Artifact_ArtifactType = 8
+	Artifact_JSON                      Artifact_ArtifactType = 9
+	Artifact_MP4                       Artifact_ArtifactType = 10
+	Artifact_PB                        Artifact_ArtifactType = 11
+	Artifact_PNG                       Artifact_ArtifactType = 12
+	Artifact_PPM                       Artifact_ArtifactType = 13
+	Artifact_TEXT                      Artifact_ArtifactType = 14
+	Artifact_TEXTPB                    Artifact_ArtifactType = 15
+	Artifact_TEXTPROTO                 Artifact_ArtifactType = 16
+	Artifact_UIX                       Artifact_ArtifactType = 17
+	Artifact_XML                       Artifact_ArtifactType = 18
+	Artifact_ZIP                       Artifact_ArtifactType = 19
+	Artifact_ANRS                      Artifact_ArtifactType = 20
+	Artifact_ATRACE                    Artifact_ArtifactType = 21
+	Artifact_BITS                      Artifact_ArtifactType = 22
+	Artifact_BUGREPORT                 Artifact_ArtifactType = 23
+	Artifact_BUGREPORTZ                Artifact_ArtifactType = 24
+	Artifact_CONNDIAG                  Artifact_ArtifactType = 25
+	Artifact_COVERAGE                  Artifact_ArtifactType = 26
+	Artifact_DUMPSYS                   Artifact_ArtifactType = 27
+	Artifact_DUMPTRACE                 Artifact_ArtifactType = 28
+	Artifact_HPROF                     Artifact_ArtifactType = 29
+	Artifact_LOGCAT                    Artifact_ArtifactType = 30
+	Artifact_PERFETTO                  Artifact_ArtifactType = 31
+	Artifact_PROCRANK                  Artifact_ArtifactType = 32
+	Artifact_SERVICES                  Artifact_ArtifactType = 33
+	Artifact_TOMBSTONEZ                Artifact_ArtifactType = 34
+	Artifact_TOP                       Artifact_ArtifactType = 35
+	Artifact_TRACE                     Artifact_ArtifactType = 36
+	Artifact_WINSCOPE                  Artifact_ArtifactType = 37
+	Artifact_ADB_HOST_LOG              Artifact_ArtifactType = 38
+	Artifact_ADB_LOG                   Artifact_ArtifactType = 39
+	Artifact_BLAZE_TEST_OUTPUT         Artifact_ArtifactType = 40
+	Artifact_BT_SNOOP_LOG              Artifact_ArtifactType = 41
+	Artifact_CB_METRICS_FILE           Artifact_ArtifactType = 42
+	Artifact_CLANG_COVERAGE            Artifact_ArtifactType = 43
+	Artifact_COMPACT_MEMINFO           Artifact_ArtifactType = 44
+	Artifact_CPU_INFO                  Artifact_ArtifactType = 45
+	Artifact_CUTTLEFISH_LOG            Artifact_ArtifactType = 46
+	Artifact_GCOV_KERNEL_COVERAGE      Artifact_ArtifactType = 47
+	Artifact_GEMINI_PROMPT             Artifact_ArtifactType = 48
+	Artifact_GEMINI_RESPONSE           Artifact_ArtifactType = 49
+	Artifact_GFX_INFO                  Artifact_ArtifactType = 50
+	Artifact_GOLDEN_RESULT_PROTO       Artifact_ArtifactType = 51
+	Artifact_HARNESS_CONFIG            Artifact_ArtifactType = 52
+	Artifact_HARNESS_STD_LOG           Artifact_ArtifactType = 53
+	Artifact_HOST_LOG                  Artifact_ArtifactType = 54
+	Artifact_JACOCO_CSV                Artifact_ArtifactType = 55
+	Artifact_JACOCO_EXEC               Artifact_ArtifactType = 56
+	Artifact_JACOCO_XML                Artifact_ArtifactType = 57
+	Artifact_KERNEL_LOG                Artifact_ArtifactType = 58
+	Artifact_KERNEL_TRACE              Artifact_ArtifactType = 59
+	Artifact_MEM_INFO                  Artifact_ArtifactType = 60
+	Artifact_MOBILE_HARNESS_GENFILE    Artifact_ArtifactType = 61
+	Artifact_MONKEY_LOG                Artifact_ArtifactType = 62
+	Artifact_MUGSHOT_LOG               Artifact_ArtifactType = 63
+	Artifact_NATIVE_COVERAGE           Artifact_ArtifactType = 64
+	Artifact_PASSED_TESTS              Artifact_ArtifactType = 65
+	Artifact_RECOVERY_MODE_LOG         Artifact_ArtifactType = 66
+	Artifact_SEVEN_Z                   Artifact_ArtifactType = 67
+	Artifact_TAR_GZ                    Artifact_ArtifactType = 68
+	Artifact_TF_EVENTS                 Artifact_ArtifactType = 69
+)
+
+// Enum value maps for Artifact_ArtifactType.
+var (
+	Artifact_ArtifactType_name = map[int32]string{
+		0:  "ARTIFACT_TYPE_UNSPECIFIED",
+		1:  "UNKNOWN",
+		2:  "BMP",
+		3:  "CFG",
+		4:  "DIR",
+		5:  "EAR",
+		6:  "GZIP",
+		7:  "HTML",
+		8:  "JPEG",
+		9:  "JSON",
+		10: "MP4",
+		11: "PB",
+		12: "PNG",
+		13: "PPM",
+		14: "TEXT",
+		15: "TEXTPB",
+		16: "TEXTPROTO",
+		17: "UIX",
+		18: "XML",
+		19: "ZIP",
+		20: "ANRS",
+		21: "ATRACE",
+		22: "BITS",
+		23: "BUGREPORT",
+		24: "BUGREPORTZ",
+		25: "CONNDIAG",
+		26: "COVERAGE",
+		27: "DUMPSYS",
+		28: "DUMPTRACE",
+		29: "HPROF",
+		30: "LOGCAT",
+		31: "PERFETTO",
+		32: "PROCRANK",
+		33: "SERVICES",
+		34: "TOMBSTONEZ",
+		35: "TOP",
+		36: "TRACE",
+		37: "WINSCOPE",
+		38: "ADB_HOST_LOG",
+		39: "ADB_LOG",
+		40: "BLAZE_TEST_OUTPUT",
+		41: "BT_SNOOP_LOG",
+		42: "CB_METRICS_FILE",
+		43: "CLANG_COVERAGE",
+		44: "COMPACT_MEMINFO",
+		45: "CPU_INFO",
+		46: "CUTTLEFISH_LOG",
+		47: "GCOV_KERNEL_COVERAGE",
+		48: "GEMINI_PROMPT",
+		49: "GEMINI_RESPONSE",
+		50: "GFX_INFO",
+		51: "GOLDEN_RESULT_PROTO",
+		52: "HARNESS_CONFIG",
+		53: "HARNESS_STD_LOG",
+		54: "HOST_LOG",
+		55: "JACOCO_CSV",
+		56: "JACOCO_EXEC",
+		57: "JACOCO_XML",
+		58: "KERNEL_LOG",
+		59: "KERNEL_TRACE",
+		60: "MEM_INFO",
+		61: "MOBILE_HARNESS_GENFILE",
+		62: "MONKEY_LOG",
+		63: "MUGSHOT_LOG",
+		64: "NATIVE_COVERAGE",
+		65: "PASSED_TESTS",
+		66: "RECOVERY_MODE_LOG",
+		67: "SEVEN_Z",
+		68: "TAR_GZ",
+		69: "TF_EVENTS",
+	}
+	Artifact_ArtifactType_value = map[string]int32{
+		"ARTIFACT_TYPE_UNSPECIFIED": 0,
+		"UNKNOWN":                   1,
+		"BMP":                       2,
+		"CFG":                       3,
+		"DIR":                       4,
+		"EAR":                       5,
+		"GZIP":                      6,
+		"HTML":                      7,
+		"JPEG":                      8,
+		"JSON":                      9,
+		"MP4":                       10,
+		"PB":                        11,
+		"PNG":                       12,
+		"PPM":                       13,
+		"TEXT":                      14,
+		"TEXTPB":                    15,
+		"TEXTPROTO":                 16,
+		"UIX":                       17,
+		"XML":                       18,
+		"ZIP":                       19,
+		"ANRS":                      20,
+		"ATRACE":                    21,
+		"BITS":                      22,
+		"BUGREPORT":                 23,
+		"BUGREPORTZ":                24,
+		"CONNDIAG":                  25,
+		"COVERAGE":                  26,
+		"DUMPSYS":                   27,
+		"DUMPTRACE":                 28,
+		"HPROF":                     29,
+		"LOGCAT":                    30,
+		"PERFETTO":                  31,
+		"PROCRANK":                  32,
+		"SERVICES":                  33,
+		"TOMBSTONEZ":                34,
+		"TOP":                       35,
+		"TRACE":                     36,
+		"WINSCOPE":                  37,
+		"ADB_HOST_LOG":              38,
+		"ADB_LOG":                   39,
+		"BLAZE_TEST_OUTPUT":         40,
+		"BT_SNOOP_LOG":              41,
+		"CB_METRICS_FILE":           42,
+		"CLANG_COVERAGE":            43,
+		"COMPACT_MEMINFO":           44,
+		"CPU_INFO":                  45,
+		"CUTTLEFISH_LOG":            46,
+		"GCOV_KERNEL_COVERAGE":      47,
+		"GEMINI_PROMPT":             48,
+		"GEMINI_RESPONSE":           49,
+		"GFX_INFO":                  50,
+		"GOLDEN_RESULT_PROTO":       51,
+		"HARNESS_CONFIG":            52,
+		"HARNESS_STD_LOG":           53,
+		"HOST_LOG":                  54,
+		"JACOCO_CSV":                55,
+		"JACOCO_EXEC":               56,
+		"JACOCO_XML":                57,
+		"KERNEL_LOG":                58,
+		"KERNEL_TRACE":              59,
+		"MEM_INFO":                  60,
+		"MOBILE_HARNESS_GENFILE":    61,
+		"MONKEY_LOG":                62,
+		"MUGSHOT_LOG":               63,
+		"NATIVE_COVERAGE":           64,
+		"PASSED_TESTS":              65,
+		"RECOVERY_MODE_LOG":         66,
+		"SEVEN_Z":                   67,
+		"TAR_GZ":                    68,
+		"TF_EVENTS":                 69,
+	}
+)
+
+func (x Artifact_ArtifactType) Enum() *Artifact_ArtifactType {
+	p := new(Artifact_ArtifactType)
+	*p = x
+	return p
+}
+
+func (x Artifact_ArtifactType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Artifact_ArtifactType) Descriptor() protoreflect.EnumDescriptor {
+	return file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_enumTypes[0].Descriptor()
+}
+
+func (Artifact_ArtifactType) Type() protoreflect.EnumType {
+	return &file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_enumTypes[0]
+}
+
+func (x Artifact_ArtifactType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Artifact_ArtifactType.Descriptor instead.
+func (Artifact_ArtifactType) EnumDescriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_rawDescGZIP(), []int{0, 0}
+}
+
 type ArtifactLine_Severity int32
 
 const (
@@ -91,11 +346,11 @@ func (x ArtifactLine_Severity) String() string {
 }
 
 func (ArtifactLine_Severity) Descriptor() protoreflect.EnumDescriptor {
-	return file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_enumTypes[0].Descriptor()
+	return file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_enumTypes[1].Descriptor()
 }
 
 func (ArtifactLine_Severity) Type() protoreflect.EnumType {
-	return &file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_enumTypes[0]
+	return &file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_enumTypes[1]
 }
 
 func (x ArtifactLine_Severity) Number() protoreflect.EnumNumber {
@@ -113,7 +368,7 @@ func (ArtifactLine_Severity) EnumDescriptor() ([]byte, []int) {
 // An invocation-level artifact might be related to tests, or it might not, for
 // example it may be used to store build step logs when streaming support is
 // added.
-// Next id: 16.
+// Next id: 17.
 type Artifact struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Can be used to refer to this artifact.
@@ -204,7 +459,17 @@ type Artifact struct {
 	// and `gcs_uri` must be empty.
 	// Format: "bytestream://<HOSTNAME>/projects/<PROJECT_ID>/instances/<INSTANCE_ID>/blobs/<HASH>/<SIZE_BYTES>"
 	// Example: "bytestream://remotebuildexecution.googleapis.com/projects/luci-resultdb-dev/instances/artifacts/blobs/abcd1234/509"
-	RbeUri        string `protobuf:"bytes,15,opt,name=rbe_uri,json=rbeUri,proto3" json:"rbe_uri,omitempty"`
+	RbeUri string `protobuf:"bytes,15,opt,name=rbe_uri,json=rbeUri,proto3" json:"rbe_uri,omitempty"`
+	// An artifact type as designated by the client.
+	// This field should not be used for the MIME content type (e.g. text/plain),
+	// for that please the content_type field.
+	//
+	// This field represents a type of artifact that a client designates
+	// to the artifacts which can then be used in futher analysis or UI function.
+	// For example, a client can use this field to designate that an artifact
+	// was generated by a certain tool or library and it can then use this type to query
+	// for all the artifacts generated by that tool.
+	ArtifactType  Artifact_ArtifactType `protobuf:"varint,16,opt,name=artifact_type,json=artifactType,proto3,enum=luci.resultdb.v1.Artifact_ArtifactType" json:"artifact_type,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -338,6 +603,13 @@ func (x *Artifact) GetRbeUri() string {
 	return ""
 }
 
+func (x *Artifact) GetArtifactType() Artifact_ArtifactType {
+	if x != nil {
+		return x.ArtifactType
+	}
+	return Artifact_ARTIFACT_TYPE_UNSPECIFIED
+}
+
 type ArtifactLine struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The position of this line in the artifact.
@@ -417,7 +689,7 @@ var File_go_chromium_org_luci_resultdb_proto_v1_artifact_proto protoreflect.File
 
 const file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_rawDesc = "" +
 	"\n" +
-	"5go.chromium.org/luci/resultdb/proto/v1/artifact.proto\x12\x10luci.resultdb.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a8go.chromium.org/luci/resultdb/proto/v1/test_result.proto\x1a3go.chromium.org/luci/resultdb/proto/v1/common.proto\"\xce\x04\n" +
+	"5go.chromium.org/luci/resultdb/proto/v1/artifact.proto\x12\x10luci.resultdb.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a8go.chromium.org/luci/resultdb/proto/v1/test_result.proto\x1a3go.chromium.org/luci/resultdb/proto/v1/common.proto\"\xbe\r\n" +
 	"\bArtifact\x12\x1a\n" +
 	"\x04name\x18\x01 \x01(\tB\x06\xe0A\x03\xe0A\x05R\x04name\x12S\n" +
 	"\x12test_id_structured\x18\f \x01(\v2 .luci.resultdb.v1.TestIdentifierB\x03\xe0A\x05R\x10testIdStructured\x12\x1f\n" +
@@ -435,7 +707,90 @@ const file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_rawDesc = "" +
 	"\vtest_status\x18\t \x01(\x0e2\x1c.luci.resultdb.v1.TestStatusB\x02\x18\x01R\n" +
 	"testStatus\x12 \n" +
 	"\thas_lines\x18\v \x01(\bB\x03\xe0A\x03R\bhasLines\x12\x17\n" +
-	"\arbe_uri\x18\x0f \x01(\tR\x06rbeUri\"\xd0\x02\n" +
+	"\arbe_uri\x18\x0f \x01(\tR\x06rbeUri\x12L\n" +
+	"\rartifact_type\x18\x10 \x01(\x0e2'.luci.resultdb.v1.Artifact.ArtifactTypeR\fartifactType\"\x9f\b\n" +
+	"\fArtifactType\x12\x1d\n" +
+	"\x19ARTIFACT_TYPE_UNSPECIFIED\x10\x00\x12\v\n" +
+	"\aUNKNOWN\x10\x01\x12\a\n" +
+	"\x03BMP\x10\x02\x12\a\n" +
+	"\x03CFG\x10\x03\x12\a\n" +
+	"\x03DIR\x10\x04\x12\a\n" +
+	"\x03EAR\x10\x05\x12\b\n" +
+	"\x04GZIP\x10\x06\x12\b\n" +
+	"\x04HTML\x10\a\x12\b\n" +
+	"\x04JPEG\x10\b\x12\b\n" +
+	"\x04JSON\x10\t\x12\a\n" +
+	"\x03MP4\x10\n" +
+	"\x12\x06\n" +
+	"\x02PB\x10\v\x12\a\n" +
+	"\x03PNG\x10\f\x12\a\n" +
+	"\x03PPM\x10\r\x12\b\n" +
+	"\x04TEXT\x10\x0e\x12\n" +
+	"\n" +
+	"\x06TEXTPB\x10\x0f\x12\r\n" +
+	"\tTEXTPROTO\x10\x10\x12\a\n" +
+	"\x03UIX\x10\x11\x12\a\n" +
+	"\x03XML\x10\x12\x12\a\n" +
+	"\x03ZIP\x10\x13\x12\b\n" +
+	"\x04ANRS\x10\x14\x12\n" +
+	"\n" +
+	"\x06ATRACE\x10\x15\x12\b\n" +
+	"\x04BITS\x10\x16\x12\r\n" +
+	"\tBUGREPORT\x10\x17\x12\x0e\n" +
+	"\n" +
+	"BUGREPORTZ\x10\x18\x12\f\n" +
+	"\bCONNDIAG\x10\x19\x12\f\n" +
+	"\bCOVERAGE\x10\x1a\x12\v\n" +
+	"\aDUMPSYS\x10\x1b\x12\r\n" +
+	"\tDUMPTRACE\x10\x1c\x12\t\n" +
+	"\x05HPROF\x10\x1d\x12\n" +
+	"\n" +
+	"\x06LOGCAT\x10\x1e\x12\f\n" +
+	"\bPERFETTO\x10\x1f\x12\f\n" +
+	"\bPROCRANK\x10 \x12\f\n" +
+	"\bSERVICES\x10!\x12\x0e\n" +
+	"\n" +
+	"TOMBSTONEZ\x10\"\x12\a\n" +
+	"\x03TOP\x10#\x12\t\n" +
+	"\x05TRACE\x10$\x12\f\n" +
+	"\bWINSCOPE\x10%\x12\x10\n" +
+	"\fADB_HOST_LOG\x10&\x12\v\n" +
+	"\aADB_LOG\x10'\x12\x15\n" +
+	"\x11BLAZE_TEST_OUTPUT\x10(\x12\x10\n" +
+	"\fBT_SNOOP_LOG\x10)\x12\x13\n" +
+	"\x0fCB_METRICS_FILE\x10*\x12\x12\n" +
+	"\x0eCLANG_COVERAGE\x10+\x12\x13\n" +
+	"\x0fCOMPACT_MEMINFO\x10,\x12\f\n" +
+	"\bCPU_INFO\x10-\x12\x12\n" +
+	"\x0eCUTTLEFISH_LOG\x10.\x12\x18\n" +
+	"\x14GCOV_KERNEL_COVERAGE\x10/\x12\x11\n" +
+	"\rGEMINI_PROMPT\x100\x12\x13\n" +
+	"\x0fGEMINI_RESPONSE\x101\x12\f\n" +
+	"\bGFX_INFO\x102\x12\x17\n" +
+	"\x13GOLDEN_RESULT_PROTO\x103\x12\x12\n" +
+	"\x0eHARNESS_CONFIG\x104\x12\x13\n" +
+	"\x0fHARNESS_STD_LOG\x105\x12\f\n" +
+	"\bHOST_LOG\x106\x12\x0e\n" +
+	"\n" +
+	"JACOCO_CSV\x107\x12\x0f\n" +
+	"\vJACOCO_EXEC\x108\x12\x0e\n" +
+	"\n" +
+	"JACOCO_XML\x109\x12\x0e\n" +
+	"\n" +
+	"KERNEL_LOG\x10:\x12\x10\n" +
+	"\fKERNEL_TRACE\x10;\x12\f\n" +
+	"\bMEM_INFO\x10<\x12\x1a\n" +
+	"\x16MOBILE_HARNESS_GENFILE\x10=\x12\x0e\n" +
+	"\n" +
+	"MONKEY_LOG\x10>\x12\x0f\n" +
+	"\vMUGSHOT_LOG\x10?\x12\x13\n" +
+	"\x0fNATIVE_COVERAGE\x10@\x12\x10\n" +
+	"\fPASSED_TESTS\x10A\x12\x15\n" +
+	"\x11RECOVERY_MODE_LOG\x10B\x12\v\n" +
+	"\aSEVEN_Z\x10C\x12\n" +
+	"\n" +
+	"\x06TAR_GZ\x10D\x12\r\n" +
+	"\tTF_EVENTS\x10E\"\xd0\x02\n" +
 	"\fArtifactLine\x12\x16\n" +
 	"\x06number\x18\x01 \x01(\x03R\x06number\x128\n" +
 	"\ttimestamp\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\ttimestamp\x12C\n" +
@@ -468,27 +823,29 @@ func file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_rawDescGZIP() []
 	return file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_rawDescData
 }
 
-var file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
 var file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_goTypes = []any{
-	(ArtifactLine_Severity)(0),    // 0: luci.resultdb.v1.ArtifactLine.Severity
-	(*Artifact)(nil),              // 1: luci.resultdb.v1.Artifact
-	(*ArtifactLine)(nil),          // 2: luci.resultdb.v1.ArtifactLine
-	(*TestIdentifier)(nil),        // 3: luci.resultdb.v1.TestIdentifier
-	(*timestamppb.Timestamp)(nil), // 4: google.protobuf.Timestamp
-	(TestStatus)(0),               // 5: luci.resultdb.v1.TestStatus
+	(Artifact_ArtifactType)(0),    // 0: luci.resultdb.v1.Artifact.ArtifactType
+	(ArtifactLine_Severity)(0),    // 1: luci.resultdb.v1.ArtifactLine.Severity
+	(*Artifact)(nil),              // 2: luci.resultdb.v1.Artifact
+	(*ArtifactLine)(nil),          // 3: luci.resultdb.v1.ArtifactLine
+	(*TestIdentifier)(nil),        // 4: luci.resultdb.v1.TestIdentifier
+	(*timestamppb.Timestamp)(nil), // 5: google.protobuf.Timestamp
+	(TestStatus)(0),               // 6: luci.resultdb.v1.TestStatus
 }
 var file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_depIdxs = []int32{
-	3, // 0: luci.resultdb.v1.Artifact.test_id_structured:type_name -> luci.resultdb.v1.TestIdentifier
-	4, // 1: luci.resultdb.v1.Artifact.fetch_url_expiration:type_name -> google.protobuf.Timestamp
-	5, // 2: luci.resultdb.v1.Artifact.test_status:type_name -> luci.resultdb.v1.TestStatus
-	4, // 3: luci.resultdb.v1.ArtifactLine.timestamp:type_name -> google.protobuf.Timestamp
-	0, // 4: luci.resultdb.v1.ArtifactLine.severity:type_name -> luci.resultdb.v1.ArtifactLine.Severity
-	5, // [5:5] is the sub-list for method output_type
-	5, // [5:5] is the sub-list for method input_type
-	5, // [5:5] is the sub-list for extension type_name
-	5, // [5:5] is the sub-list for extension extendee
-	0, // [0:5] is the sub-list for field type_name
+	4, // 0: luci.resultdb.v1.Artifact.test_id_structured:type_name -> luci.resultdb.v1.TestIdentifier
+	5, // 1: luci.resultdb.v1.Artifact.fetch_url_expiration:type_name -> google.protobuf.Timestamp
+	6, // 2: luci.resultdb.v1.Artifact.test_status:type_name -> luci.resultdb.v1.TestStatus
+	0, // 3: luci.resultdb.v1.Artifact.artifact_type:type_name -> luci.resultdb.v1.Artifact.ArtifactType
+	5, // 4: luci.resultdb.v1.ArtifactLine.timestamp:type_name -> google.protobuf.Timestamp
+	1, // 5: luci.resultdb.v1.ArtifactLine.severity:type_name -> luci.resultdb.v1.ArtifactLine.Severity
+	6, // [6:6] is the sub-list for method output_type
+	6, // [6:6] is the sub-list for method input_type
+	6, // [6:6] is the sub-list for extension type_name
+	6, // [6:6] is the sub-list for extension extendee
+	0, // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_init() }
@@ -503,7 +860,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_rawDesc), len(file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_rawDesc)),
-			NumEnums:      1,
+			NumEnums:      2,
 			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
