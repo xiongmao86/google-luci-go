@@ -23,11 +23,13 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
+	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/span"
 
 	"go.chromium.org/luci/resultdb/internal/config"
 	"go.chromium.org/luci/resultdb/internal/masking"
 	"go.chromium.org/luci/resultdb/internal/permissions"
+	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/internal/tasks"
 	"go.chromium.org/luci/resultdb/internal/workunits"
 	"go.chromium.org/luci/resultdb/pbutil"
@@ -46,7 +48,7 @@ func (s *recorderServer) BatchUpdateWorkUnits(ctx context.Context, in *pb.BatchU
 	if err := validateBatchUpdateWorkUnitsRequest(ctx, in, cfg); err != nil {
 		return nil, appstatus.BadRequest(err)
 	}
-	updatedRows, err := updateWorkUnits(ctx, in.Requests)
+	updatedRows, err := updateWorkUnits(ctx, in.Requests, in.RequestId)
 	if err != nil {
 		return nil, err
 	}
@@ -58,11 +60,13 @@ func (s *recorderServer) BatchUpdateWorkUnits(ctx context.Context, in *pb.BatchU
 	return &pb.BatchUpdateWorkUnitsResponse{WorkUnits: respWUs}, nil
 }
 
-func updateWorkUnits(ctx context.Context, requests []*pb.UpdateWorkUnitRequest) (updatedRows []*workunits.WorkUnitRow, err error) {
+func updateWorkUnits(ctx context.Context, requests []*pb.UpdateWorkUnitRequest, requestID string) (updatedRows []*workunits.WorkUnitRow, err error) {
 	wuIDs := make([]workunits.ID, len(requests))
 	for i, r := range requests {
 		wuIDs[i] = workunits.MustParseName(r.WorkUnit.Name)
 	}
+	updatedBy := string(auth.CurrentIdentity(ctx))
+
 	updatedRows = make([]*workunits.WorkUnitRow, len(requests))
 	updatedWUs := make([]bool, len(requests))
 	shouldFinalizeWUs := make([]bool, len(requests))
@@ -77,6 +81,21 @@ func updateWorkUnits(ctx context.Context, requests []*pb.UpdateWorkUnitRequest) 
 		if err != nil {
 			return err
 		}
+
+		dedup, err := deduplicateUpdateWorkUnits(ctx, wuIDs, updatedBy, requestID)
+		if err != nil {
+			return err
+		}
+		if dedup {
+			// This call should be deduplicated, do not write to database.
+			// return the original WUs.
+			// This is the best-effort to return what was returned in the previous successful request.
+			// If the work unit is updated after the previous successful request. This returns the most up-to-date record,
+			// which will be different to the previous response.
+			copy(updatedRows, originalWUs)
+			return nil
+		}
+
 		// Validate assumptions.
 		// - All work units are active.
 		// - Etag match.
@@ -100,8 +119,8 @@ func updateWorkUnits(ctx context.Context, requests []*pb.UpdateWorkUnitRequest) 
 			}
 		}
 
-		// At most 2 mutation - one for updating work unit, one for updating legacy invocation.
-		ms := make([]*spanner.Mutation, 0, len(originalWUs)*2)
+		// At most 3 mutations for each work unit - one for updating work unit, one for updating legacy invocation.
+		ms := make([]*spanner.Mutation, 0, len(originalWUs)*3)
 		for i, originalWU := range originalWUs {
 			updateMutations, updatedWURow, err := updateWorkUnitInternal(requests[i], originalWU, i)
 			if err != nil {
@@ -118,6 +137,15 @@ func updateWorkUnits(ctx context.Context, requests []*pb.UpdateWorkUnitRequest) 
 			}
 			updatedRows[i] = updatedWURow
 			updatedWUs[i] = updated
+
+			// Insert to UpdateWorkUnitRequests.
+			ms = append(ms, spanutil.InsertMap("UpdateWorkUnitRequests", map[string]interface{}{
+				"RootInvocationShardId": wuIDs[i].RootInvocationShardID(),
+				"WorkUnitId":            wuIDs[i].WorkUnitID,
+				"UpdatedBy":             updatedBy,
+				"UpdateRequestId":       requestID,
+				"CreateTime":            spanner.CommitTimestamp,
+			}))
 		}
 		span.BufferWrite(ctx, ms...)
 		return nil
@@ -136,11 +164,53 @@ func updateWorkUnits(ctx context.Context, requests []*pb.UpdateWorkUnitRequest) 
 	return updatedRows, nil
 }
 
+func deduplicateUpdateWorkUnits(ctx context.Context, ids []workunits.ID, updatedBy, requestID string) (shouldDedup bool, err error) {
+	// Check idempotency in according to request_id.
+	exists, err := workunits.ExistUpdateRequestIDAndUpdatedBys(ctx, ids, updatedBy, requestID)
+	if err != nil {
+		return false, err
+	}
+	var exampleExistWorkUnit *workunits.ID
+	existCount := 0
+	for i, id := range ids {
+		if exists[id] {
+			if exampleExistWorkUnit == nil {
+				exampleExistWorkUnit = &ids[i]
+			}
+			existCount++
+		}
+	}
+	if existCount == 0 {
+		// Do not deduplicate, none of the id exists.
+		return false, nil
+	}
+	if existCount != len(ids) {
+		// some ids already exist, but some doesn't exist.
+		// Could happen if someone sent two different but overlapping batch update
+		// requests, but reused the request_id.
+		return false, appstatus.Errorf(codes.FailedPrecondition, "request with request_id %q was already used for a different set of work units", requestID)
+	}
+	// All id exist, deduplicate this call.
+	return true, nil
+}
+
 func validateBatchUpdateWorkUnitsRequest(ctx context.Context, in *pb.BatchUpdateWorkUnitsRequest, cfg *config.CompiledServiceConfig) error {
+	if in.RequestId == "" {
+		// Request ID is required to ensure requests are treated idempotently
+		// in case of inevitable retries.
+		return errors.Fmt("request_id: unspecified (please provide a per-request UUID to ensure idempotence)")
+	}
+	if err := pbutil.ValidateRequestID(in.RequestId); err != nil {
+		return errors.Fmt("request_id: %w", err)
+	}
 	wuIdx := make(map[workunits.ID]int, len(in.Requests))
 	for i, r := range in.Requests {
-		if err := validateUpdateWorkUnitRequest(ctx, r, cfg); err != nil {
+		requireRequetID := false
+		if err := validateUpdateWorkUnitRequest(ctx, r, cfg, requireRequetID); err != nil {
 			return errors.Fmt("requests[%d]: %w", i, err)
+		}
+		if r.RequestId != "" && r.RequestId != in.RequestId {
+			return errors.Fmt("requests[%d]: request_id: inconsistent with top-level request_id", i)
 		}
 		wuID := workunits.MustParseName(r.WorkUnit.Name)
 		if dupIdx, ok := wuIdx[wuID]; ok {

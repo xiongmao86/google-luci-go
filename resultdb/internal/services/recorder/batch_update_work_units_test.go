@@ -34,6 +34,8 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/grpc/grpcutil/testing/grpccode"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/caching"
 	"go.chromium.org/luci/server/span"
 	"go.chromium.org/luci/server/tq"
@@ -57,6 +59,9 @@ import (
 func TestBatchUpdateWorkUnits(t *testing.T) {
 	ftt.Run("TestBatchUpdateWorkUnits", t, func(t *ftt.Test) {
 		ctx := testutil.SpannerTestContext(t)
+		ctx = auth.WithState(ctx, &authtest.FakeState{
+			Identity: "user:someone@example.com",
+		})
 		ctx = caching.WithEmptyProcessCache(ctx) // For config in-process cache.
 		ctx = memory.Use(ctx)                    // For config datastore cache.
 		err := config.SetServiceConfigForTesting(ctx, config.CreatePlaceHolderServiceConfig())
@@ -117,6 +122,7 @@ func TestBatchUpdateWorkUnits(t *testing.T) {
 					UpdateMask: &field_mask.FieldMask{Paths: []string{"state"}},
 				},
 			},
+			RequestId: "test-request-id",
 		}
 
 		t.Run("request validation", func(t *ftt.Test) {
@@ -157,6 +163,35 @@ func TestBatchUpdateWorkUnits(t *testing.T) {
 						assert.Loosely(t, err, should.ErrLike("bad request: requests[1]: work_unit: state: must be FINALIZING or ACTIVE"))
 					})
 
+					t.Run("request_id", func(t *ftt.Test) {
+						t.Run("empty", func(t *ftt.Test) {
+							req.RequestId = ""
+							_, err := recorder.BatchUpdateWorkUnits(ctx, req)
+							assert.That(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+							assert.Loosely(t, err, should.ErrLike("request_id: unspecified"))
+						})
+
+						t.Run("invalid", func(t *ftt.Test) {
+							req.RequestId = "😃"
+							_, err := recorder.BatchUpdateWorkUnits(ctx, req)
+							assert.That(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+							assert.Loosely(t, err, should.ErrLike("request_id: does not match"))
+						})
+
+						t.Run("mismatched child request id", func(t *ftt.Test) {
+							req.Requests[1].RequestId = "another-request-id"
+							_, err := recorder.BatchUpdateWorkUnits(ctx, req)
+							assert.That(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+							assert.That(t, err, should.ErrLike("requests[1]: request_id: inconsistent with top-level request_id"))
+						})
+						t.Run("matched child request id", func(t *ftt.Test) {
+							req.RequestId = "test-request-id"
+							req.Requests[1].RequestId = "test-request-id"
+
+							_, err := recorder.BatchUpdateWorkUnits(ctx, req)
+							assert.Loosely(t, err, should.BeNil)
+						})
+					})
 					t.Run("contain duplicated work unit", func(t *ftt.Test) {
 						req.Requests[1].WorkUnit.Name = req.Requests[0].WorkUnit.Name
 
@@ -203,6 +238,34 @@ func TestBatchUpdateWorkUnits(t *testing.T) {
 			})
 		})
 
+		t.Run("deduplicate", func(t *ftt.Test) {
+			t.Run("partial exist with the same request id", func(t *ftt.Test) {
+				// Create an update record for one of the work units.
+				testutil.MustApply(ctx, t, spanutil.InsertMap("UpdateWorkUnitRequests", map[string]interface{}{
+					"RootInvocationShardId": wuID1.RootInvocationShardID(),
+					"WorkUnitId":            wuID1.WorkUnitID,
+					"UpdatedBy":             "user:someone@example.com",
+					"UpdateRequestId":       req.RequestId,
+					"CreateTime":            spanner.CommitTimestamp,
+				}))
+
+				_, err := recorder.BatchUpdateWorkUnits(ctx, req)
+				assert.That(t, err, grpccode.ShouldBe(codes.FailedPrecondition))
+				assert.That(t, err, should.ErrLike(`request with request_id "test-request-id" was already used for a different set of work units`))
+			})
+
+			t.Run("deduplicated with request_id", func(t *ftt.Test) {
+				// First request succeeds.
+				req.Requests[1].WorkUnit.Tags = []*pb.StringPair{{Key: "updatedkey", Value: "updatedval"}}
+				req.Requests[1].UpdateMask.Paths = []string{"tags"}
+				res, err := recorder.BatchUpdateWorkUnits(ctx, req)
+				assert.Loosely(t, err, should.BeNil)
+				// Second request is deduplicated.
+				res2, err := recorder.BatchUpdateWorkUnits(ctx, req)
+				assert.Loosely(t, err, should.BeNil)
+				assert.That(t, res2, should.Match(res))
+			})
+		})
 		t.Run("etag", func(t *ftt.Test) {
 			t.Run("bad etag", func(t *ftt.Test) {
 				req.Requests[1].WorkUnit.Etag = "invalid"
@@ -220,6 +283,7 @@ func TestBatchUpdateWorkUnits(t *testing.T) {
 				assert.Loosely(t, err, should.BeNil)
 
 				// Re-sent with the old etag.
+				req.RequestId = "new-request-id"
 				req.Requests[1].WorkUnit.Etag = wu1Expected.Etag
 				_, err = recorder.BatchUpdateWorkUnits(ctx, req)
 				assert.That(t, err, grpccode.ShouldBe(codes.Aborted))
@@ -245,9 +309,9 @@ func TestBatchUpdateWorkUnits(t *testing.T) {
 			_, err = recorder.BatchUpdateWorkUnits(ctx, req)
 			assert.Loosely(t, err, should.BeNil)
 
-			// Now try to update both. The transaction should fail.
-			req.Requests[0].UpdateMask.Paths = []string{"tags"}
+			// Now try to update. The transaction should fail.
 			req.Requests[1].UpdateMask.Paths = []string{"tags"}
+			req.RequestId = "new-request-id"
 			_, err = recorder.BatchUpdateWorkUnits(ctx, req)
 			assert.That(t, err, grpccode.ShouldBe(codes.FailedPrecondition))
 			assert.That(t, err, should.ErrLike(`requests[1]: work unit "rootInvocations/rootid/workUnits/root:wu2" is not active`))
@@ -378,6 +442,8 @@ func TestBatchUpdateWorkUnits(t *testing.T) {
 						_, err := recorder.BatchUpdateWorkUnits(ctx, req)
 						assert.Loosely(t, err, should.BeNil)
 
+						// Reset the request id to another value, so that the second call is not deduplicated.
+						req.RequestId = "new-request-id"
 						t.Run("to nil", func(t *ftt.Test) {
 							req.Requests[1].WorkUnit.ModuleId = nil
 							_, err = recorder.BatchUpdateWorkUnits(ctx, req)
