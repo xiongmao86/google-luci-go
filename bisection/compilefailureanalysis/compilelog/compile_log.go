@@ -17,7 +17,6 @@ package compilelog
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
@@ -42,13 +41,13 @@ func GetCompileLogs(c context.Context, bbid int64) (*model.CompileLogs, error) {
 	if err != nil {
 		return nil, err
 	}
-	ninjaUrl := ""
+	failureSummaryUrl := ""
 	stdoutUrl := ""
 	for _, step := range build.Steps {
 		if util.IsCompileStep(step) {
 			for _, log := range step.Logs {
-				if log.Name == "json.output[ninja_info]" {
-					ninjaUrl = log.ViewUrl
+				if log.Name == "json.output[failure_summary]" || log.Name == "raw_io.output_text[failure_summary]" {
+					failureSummaryUrl = log.ViewUrl
 				}
 				if log.Name == "stdout" {
 					stdoutUrl = log.ViewUrl
@@ -58,17 +57,14 @@ func GetCompileLogs(c context.Context, bbid int64) (*model.CompileLogs, error) {
 		}
 	}
 
-	ninjaLog := &model.NinjaLog{}
+	failureSummaryLog := ""
 	stdoutLog := ""
 
 	// TODO(crbug.com/1295566): Parallelize downloading ninja & stdout logs
-	if ninjaUrl != "" {
-		log, err := logdog.GetLogFromViewUrl(c, ninjaUrl)
+	if failureSummaryUrl != "" {
+		failureSummaryLog, err = logdog.GetLogFromViewUrl(c, failureSummaryUrl)
 		if err != nil {
-			logging.Errorf(c, "Failed to get ninja log: %v", err)
-		}
-		if err = json.Unmarshal([]byte(log), ninjaLog); err != nil {
-			return nil, fmt.Errorf("Failed to unmarshal ninja log %w. Log: %s", err, log)
+			logging.Errorf(c, "Failed to get failure summary log: %v", err)
 		}
 	}
 
@@ -79,23 +75,12 @@ func GetCompileLogs(c context.Context, bbid int64) (*model.CompileLogs, error) {
 		}
 	}
 
-	if len(ninjaLog.Failures) > 0 || stdoutLog != "" {
+	if failureSummaryLog != "" || stdoutLog != "" {
 		return &model.CompileLogs{
-			NinjaLog:  ninjaLog,
-			StdOutLog: stdoutLog,
+			FailureSummaryLog: failureSummaryLog,
+			StdOutLog:         stdoutLog,
 		}, nil
 	}
 
 	return nil, fmt.Errorf("Could not get compile log from build %d", bbid)
-}
-
-func GetFailedTargets(compileLogs *model.CompileLogs) []string {
-	if compileLogs.NinjaLog == nil {
-		return []string{}
-	}
-	results := []string{}
-	for _, failure := range compileLogs.NinjaLog.Failures {
-		results = append(results, failure.OutputNodes...)
-	}
-	return results
 }

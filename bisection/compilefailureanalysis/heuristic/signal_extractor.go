@@ -62,32 +62,20 @@ const (
 
 // ExtractSignals extracts necessary signals for heuristic analysis from logs
 func ExtractSignals(c context.Context, compileLogs *model.CompileLogs) (*model.CompileFailureSignal, error) {
-	if compileLogs.NinjaLog == nil && compileLogs.StdOutLog == "" {
+	if compileLogs.FailureSummaryLog == "" && compileLogs.StdOutLog == "" {
 		return nil, fmt.Errorf("Unable to extract signals from empty logs.")
 	}
 	// Prioritise extracting signals from ninja logs instead of stdout logs
-	if compileLogs.NinjaLog != nil {
-		return ExtractSignalsFromNinjaLog(c, compileLogs.NinjaLog)
+	if compileLogs.FailureSummaryLog != "" {
+		return ExtractSignalsFromNinjaLog(c, compileLogs.FailureSummaryLog)
 	}
 	return ExtractSignalsFromStdoutLog(c, compileLogs.StdOutLog)
 }
 
 // ExtractSignalsFromNinjaLog extracts necessary signals for heuristic analysis from ninja log
-func ExtractSignalsFromNinjaLog(c context.Context, ninjaLog *model.NinjaLog) (*model.CompileFailureSignal, error) {
+func ExtractSignalsFromNinjaLog(c context.Context, failureSummaryLog string) (*model.CompileFailureSignal, error) {
 	signal := &model.CompileFailureSignal{}
-	for _, failure := range ninjaLog.Failures {
-		edge := &model.CompileFailureEdge{
-			Rule:         failure.Rule,
-			OutputNodes:  failure.OutputNodes,
-			Dependencies: normalizeDependencies(failure.Dependencies),
-		}
-		signal.Edges = append(signal.Edges, edge)
-		signal.Nodes = append(signal.Nodes, failure.OutputNodes...)
-		e := extractFiles(signal, failure.Output)
-		if e != nil {
-			return nil, e
-		}
-	}
+	// op since the ninja log approach is deprecated
 	return signal, nil
 }
 
