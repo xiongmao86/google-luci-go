@@ -22,6 +22,30 @@
       },
       "revId": "02d69714908d1661a7cdf6b9286d9c36dc3123bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b224715e_c391cba8",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-09-03T00:05:55Z",
+      "side": 1,
+      "message": "ty done",
+      "parentUuid": "9b5c8986_428a552c",
+      "range": {
+        "startLine": 160,
+        "startChar": 72,
+        "endLine": 160,
+        "endChar": 77
+      },
+      "revId": "02d69714908d1661a7cdf6b9286d9c36dc3123bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
