@@ -383,6 +383,33 @@ CREATE TABLE ChildInvocations (
 ) PRIMARY KEY (RootInvocationShardId, WorkUnitId, ChildInvocationId),
   INTERLEAVE IN PARENT WorkUnits ON DELETE CASCADE;
 
+CREATE TABLE UpdateWorkUnitRequests(
+  -- The root invocation-shard of the parent work unit.
+  RootInvocationShardId STRING(MAX) NOT NULL,
+  -- The ID of the parent work unit.
+  WorkUnitId STRING(MAX) NOT NULL,
+
+  UpdatedBy STRING(MAX) NOT NULL,
+
+  UpdateRequestId STRING(MAX) NOT NULL,
+
+  CreateTime TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp=true),
+) PRIMARY KEY (RootInvocationShardId, WorkUnitId, UpdatedBy, UpdateRequestId),
+-- Add TTL of 1d.
+  ROW DELETION POLICY (OLDER_THAN(CreateTime, INTERVAL 1 DAY));
+
+CREATE TABLE UpdateRootInvocationRequests(
+  RootInvocationId STRING(MAX) NOT NULL,
+
+  UpdatedBy STRING(MAX) NOT NULL,
+
+  UpdateRequestId STRING(MAX) NOT NULL,
+
+  CreateTime TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp=true),
+) PRIMARY KEY (RootInvocationId, UpdatedBy, UpdateRequestId),
+-- Add TTL of 1d.
+  ROW DELETION POLICY (OLDER_THAN(CreateTime, INTERVAL 1 DAY));
+
 -- Stores the invocations.
 -- Invocations are a legacy concept, representing a container of test results.
 -- This is the root table for much of the other legacy data and tables, which define

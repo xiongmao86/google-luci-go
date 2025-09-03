@@ -221,6 +221,8 @@ func cleanupDatabase(ctx context.Context, client *spanner.Client) error {
 		spanner.Delete("BaselineTestVariants", spanner.AllKeys()),
 		spanner.Delete("Checkpoints", spanner.AllKeys()),
 		spanner.Delete("RootInvocations", spanner.AllKeys()),
+		spanner.Delete("UpdateWorkUnitRequests", spanner.AllKeys()),
+		spanner.Delete("UpdateRootInvocationRequests", spanner.AllKeys()),
 
 		// All other tables are interleaved in RootInvocationShards or Invocation tables.
 		spanner.Delete("RootInvocationShards", spanner.AllKeys()),

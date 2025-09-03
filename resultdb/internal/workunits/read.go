@@ -618,3 +618,42 @@ func ReadBatch(ctx context.Context, ids []ID, mask ReadMask) (ret []*WorkUnitRow
 	}
 	return ret, err
 }
+
+// ReadRequestIDAndCreatedBy reads the request id and createdBy of the given work unit.
+// If the work unit is not found, returns a NotFound appstatus error.
+// Otherwise returns the internal error.
+func ExistUpdateRequestIDAndUpdatedBys(ctx context.Context, ids []ID, updatedBy string, requestID string) (exists map[ID]bool, err error) {
+	ctx, ts := tracing.Start(ctx, "resultdb.workunits.ReadUpdateRequestIDAndUpdatedBy")
+	defer func() { tracing.End(ts, err) }()
+
+	if err := validateIDs(ids); err != nil {
+		return nil, err
+	}
+	if len(ids) == 0 {
+		return nil, nil
+	}
+	// No need to dedup keys going into Spanner, Cloud Spanner always behaves
+	// as if the key is only specified once.
+	var spannerKeys []spanner.Key
+	for _, id := range ids {
+		spannerKeys = append(spannerKeys, id.Key(updatedBy, requestID))
+	}
+	var b spanutil.Buffer
+	columns := []string{"RootInvocationShardId", "WorkUnitId"}
+	exists = make(map[ID]bool)
+	err = span.Read(ctx, "UpdateWorkUnitRequests", spanner.KeySetFromKeys(spannerKeys...), columns).Do(func(r *spanner.Row) error {
+		var rootInvocationShardID string
+		var workUnitID string
+		err := b.FromSpanner(r, &rootInvocationShardID, &workUnitID)
+		if err != nil {
+			return err
+		}
+		readID := IDFromRowID(rootInvocationShardID, workUnitID)
+		exists[readID] = true
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	return exists, nil
+}
