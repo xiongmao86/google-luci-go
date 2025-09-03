@@ -405,6 +405,7 @@ export const RepairListPage = ({ platform }: { platform: Platform }) => {
           />
         ) : (
           <FilterBarOld
+            localStorageKey="repairs-page"
             filterOptions={Object.entries(
               repairMetricsFilterValues.data?.dimensions ?? {},
             ).map(
