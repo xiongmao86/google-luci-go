@@ -149,12 +149,13 @@ export function constructTestHistoryUrl(
 
   const encodedTestId = encodeURIComponent(testId);
   let url = `/ui/test/${project}/${encodedTestId}`;
-
   if (variantDef) {
     const variantQueryParts: string[] = [];
     for (const [key, value] of Object.entries(variantDef)) {
       if (value !== undefined && value !== null) {
-        variantQueryParts.push(`V:${key}=${String(value)}`);
+        variantQueryParts.push(
+          `V:${encodeURIComponent(key)}=${encodeURIComponent(value)}`,
+        );
       }
     }
 
