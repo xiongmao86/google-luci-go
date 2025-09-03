@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40195465_2d3ec5a4",
+        "filename": "bisection/compilefailureanalysis/compile_failure_analysis.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-09-03T23:33:20Z",
+      "side": 0,
+      "message": "Why do we need to remove this? I think nth section analysis still needs this.\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/bisection/compilefailureanalysis/nthsection/nth_section_analysis.go;l\u003d289",
+      "revId": "c247d5e4eb112f3e5a9273bb85205c4c9950a0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
