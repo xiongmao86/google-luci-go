@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a21eb673_30d97158",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-03T07:54:30Z",
+      "side": 1,
+      "message": "Why store this as a string?  This means it will need to be converted back to an enum in any get/query/list calls",
+      "revId": "cd83f3e5772ed394f798fdb81b566f1a131f4c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a51eec67_238da47a",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-03T07:54:30Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `ali...\n\nPlease remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `alint -- -c CheckContents`\n\nFor more information, see go/alint.",
+      "range": {
+        "startLine": 219,
+        "startChar": 79,
+        "endLine": 219,
+        "endChar": 80
+      },
+      "revId": "cd83f3e5772ed394f798fdb81b566f1a131f4c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2545ff_f4f1b192",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-03T07:54:30Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"futher\" is a possible misspelling of \"further\".\n\nTo bypass Spellchecker, add a ...\n\n\"futher\" is a possible misspelling of \"further\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 223,
+        "startChar": 48,
+        "endLine": 223,
+        "endChar": 54
+      },
+      "revId": "cd83f3e5772ed394f798fdb81b566f1a131f4c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
