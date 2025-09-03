@@ -16,6 +16,24 @@
       "message": "Why do we need to remove this? I think nth section analysis still needs this.\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/bisection/compilefailureanalysis/nthsection/nth_section_analysis.go;l\u003d289",
       "revId": "c247d5e4eb112f3e5a9273bb85205c4c9950a0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f8c782e_c1e74bee",
+        "filename": "bisection/compilefailureanalysis/compile_failure_analysis.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-09-03T23:46:30Z",
+      "side": 0,
+      "message": "OutputNodes never had values because Ninja logs are no longer parsed correctly by missing the field. The length of the output targets is also 0 now. (https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/bisection/compilefailureanalysis/nthsection/nth_section_analysis.go;drc\u003d2035c01f6500999f4f238aefd63a003e9c52ca23;l\u003d300). Please see the changes in bisection/compilefailureanalysis/compilelog/compile_log.go.",
+      "parentUuid": "40195465_2d3ec5a4",
+      "revId": "c247d5e4eb112f3e5a9273bb85205c4c9950a0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
