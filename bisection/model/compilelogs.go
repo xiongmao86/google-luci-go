@@ -15,17 +15,6 @@
 package model
 
 type CompileLogs struct {
-	NinjaLog  *NinjaLog
-	StdOutLog string
-}
-
-type NinjaLog struct {
-	Failures []*NinjaLogFailure `json:"failures"`
-}
-
-type NinjaLogFailure struct {
-	Dependencies []string `json:"dependencies"`
-	Output       string   `json:"output"`
-	OutputNodes  []string `json:"output_nodes"`
-	Rule         string   `json:"rule"`
+	FailureSummaryLog string
+	StdOutLog         string
 }

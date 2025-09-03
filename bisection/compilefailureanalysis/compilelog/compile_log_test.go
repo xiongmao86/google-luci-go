@@ -16,7 +16,6 @@ package compilelog
 
 import (
 	"context"
-	"encoding/json"
 	"testing"
 
 	"github.com/golang/mock/gomock"
@@ -51,7 +50,7 @@ func TestGetCompileLogs(t *testing.T) {
 				Name: "compile",
 				Logs: []*bbpb.Log{
 					{
-						Name:    "json.output[ninja_info]",
+						Name:    "json.output[failure_summary]",
 						ViewUrl: "https://logs.chromium.org/logs/ninja_log",
 					},
 					{
@@ -65,67 +64,26 @@ func TestGetCompileLogs(t *testing.T) {
 	mc.Client.EXPECT().GetBuild(gomock.Any(), gomock.Any(), gomock.Any()).Return(res, nil).AnyTimes()
 
 	ftt.Run("GetCompileLog", t, func(t *ftt.Test) {
-		ninjaLogJson := map[string]any{
-			"failures": []any{
-				map[string]any{
-					"dependencies": []string{"d1", "d2"},
-					"output":       "/opt/s/w/ir/cache/goma/client/gomacc blah blah...",
-					"output_nodes": []string{"n1", "n2"},
-					"rule":         "CXX",
-				},
-			},
-		}
-		ninjaLogStr, err := json.Marshal(ninjaLogJson)
-		assert.Loosely(t, err, should.BeNil)
+		failureSummaryLog := `ERROR Unresolved dependencies.
+//components/safe_browsing/content/browser/download:download_stats(//build/toolchain/android:android_clang_arm)
+  needs //components/safe_browsing/content/common:file_type_policies(//build/toolchain/android:android_clang_arm)
+//components/safe_browsing/content/browser/download:unittests(//build/toolchain/android:android_clang_arm)
+  needs //components/safe_browsing/content/common:file_type_policies(//build/toolchain/android:android_clang_arm)`
 
 		c = logdog.MockClientContext(c, map[string]string{
-			"https://logs.chromium.org/logs/ninja_log":  string(ninjaLogStr),
+			"https://logs.chromium.org/logs/ninja_log":  failureSummaryLog,
 			"https://logs.chromium.org/logs/stdout_log": "stdout_log",
 		})
 		logs, err := GetCompileLogs(c, 12345)
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, *logs, should.Match(model.CompileLogs{
-			NinjaLog: &model.NinjaLog{
-				Failures: []*model.NinjaLogFailure{
-					{
-						Dependencies: []string{"d1", "d2"},
-						Output:       "/opt/s/w/ir/cache/goma/client/gomacc blah blah...",
-						OutputNodes:  []string{"n1", "n2"},
-						Rule:         "CXX",
-					},
-				},
-			},
-			StdOutLog: "stdout_log",
+			FailureSummaryLog: failureSummaryLog,
+			StdOutLog:         "stdout_log",
 		}))
 	})
 	ftt.Run("GetCompileLog failed", t, func(t *ftt.Test) {
 		c = logdog.MockClientContext(c, map[string]string{})
 		_, err := GetCompileLogs(c, 12345)
 		assert.Loosely(t, err, should.NotBeNil)
-	})
-}
-
-func TestGetFailedTargets(t *testing.T) {
-	t.Parallel()
-
-	ftt.Run("No Ninja log", t, func(t *ftt.Test) {
-		compileLogs := &model.CompileLogs{}
-		assert.Loosely(t, GetFailedTargets(compileLogs), should.Match([]string{}))
-	})
-
-	ftt.Run("Have Ninja log", t, func(t *ftt.Test) {
-		compileLogs := &model.CompileLogs{
-			NinjaLog: &model.NinjaLog{
-				Failures: []*model.NinjaLogFailure{
-					{
-						OutputNodes: []string{"node1", "node2"},
-					},
-					{
-						OutputNodes: []string{"node3", "node4"},
-					},
-				},
-			},
-		}
-		assert.Loosely(t, GetFailedTargets(compileLogs), should.Match([]string{"node1", "node2", "node3", "node4"}))
 	})
 }

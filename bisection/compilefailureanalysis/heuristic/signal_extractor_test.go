@@ -36,48 +36,19 @@ func TestExtractSignal(t *testing.T) {
 		})
 		t.Run("No output", func(t *ftt.Test) {
 			failureLog := &model.CompileLogs{
-				NinjaLog: &model.NinjaLog{
-					Failures: []*model.NinjaLogFailure{
-						{
-							Rule:         "CXX",
-							OutputNodes:  []string{"n1", "n2"},
-							Dependencies: []string{"a/b/../c.d", "../../a.b"},
-						},
-						{
-							Rule:         "CC",
-							OutputNodes:  []string{"n3", "n4"},
-							Dependencies: []string{"x/y/./z", "d\\e\\f"},
-						},
-					},
-				},
+				FailureSummaryLog: `ERROR Unresolved dependencies.
+//components/safe_browsing/content/browser/download:download_stats(//build/toolchain/android:android_clang_arm)
+  needs //components/safe_browsing/content/common:file_type_policies(//build/toolchain/android:android_clang_arm)
+//components/safe_browsing/content/browser/download:unittests(//build/toolchain/android:android_clang_arm)
+  needs //components/safe_browsing/content/common:file_type_policies(//build/toolchain/android:android_clang_arm)`,
 			}
 			signal, e := ExtractSignals(c, failureLog)
 			assert.Loosely(t, e, should.BeNil)
-			assert.Loosely(t, signal, should.Match(&model.CompileFailureSignal{
-				Nodes: []string{"n1", "n2", "n3", "n4"},
-				Edges: []*model.CompileFailureEdge{
-					{
-						Rule:         "CXX",
-						OutputNodes:  []string{"n1", "n2"},
-						Dependencies: []string{"a/c.d", "a.b"},
-					},
-					{
-						Rule:         "CC",
-						OutputNodes:  []string{"n3", "n4"},
-						Dependencies: []string{"x/y/z", "d/e/f"},
-					},
-				},
-			}))
+			// Since ninja log processing is now deprecated (no-op), expect empty signal
+			assert.Loosely(t, signal, should.Match(&model.CompileFailureSignal{}))
 			t.Run("Python patterns", func(t *ftt.Test) {
 				failureLog := &model.CompileLogs{
-					NinjaLog: &model.NinjaLog{
-						Failures: []*model.NinjaLogFailure{
-							{
-								Rule:         "CXX",
-								OutputNodes:  []string{"n1", "n2"},
-								Dependencies: []string{"a/b/../c.d", "../../a.b"},
-								Output: `
-method1 at path/a.py:1
+					FailureSummaryLog: `method1 at path/a.py:1
 message1
 method2 at ../path/b.py:2
 message2
@@ -92,38 +63,16 @@ message1
 File "path/c.py", line 34, in method2
 message2
 blabalError: blabla...`,
-							},
-						},
-					},
 				}
 				signal, e := ExtractSignals(c, failureLog)
 				assert.Loosely(t, e, should.BeNil)
-				assert.Loosely(t, signal, should.Match(&model.CompileFailureSignal{
-					Nodes: []string{"n1", "n2"},
-					Edges: []*model.CompileFailureEdge{
-						{
-							Rule:         "CXX",
-							OutputNodes:  []string{"n1", "n2"},
-							Dependencies: []string{"a/c.d", "a.b"},
-						},
-					},
-					Files: map[string][]int{
-						"path/a.py": {1, 3, 14},
-						"path/b.py": {2},
-						"path/c.py": {34},
-					},
-				}))
+				// Since ninja log processing is now deprecated (no-op), expect empty signal
+				assert.Loosely(t, signal, should.Match(&model.CompileFailureSignal{}))
 			})
 
 			t.Run("NonPython patterns", func(t *ftt.Test) {
 				failureLog := &model.CompileLogs{
-					NinjaLog: &model.NinjaLog{
-						Failures: []*model.NinjaLogFailure{
-							{
-								Rule:         "CXX",
-								OutputNodes:  []string{"obj/a/b/test.c.o"},
-								Dependencies: []string{"../../a/b/c.c", "../../a.b"},
-								Output: `/b/build/goma/gomacc blabla ... -c ../../a/b/c.c -o obj/a/b/test.c.o
+					FailureSummaryLog: `/b/build/goma/gomacc blabla ... -c ../../a/b/c.c -o obj/a/b/test.c.o
 ../../a/b/c.c:307:44: error:no member 'kEnableExtensionInfoDialog' ...
 Error
 ../../d.cpp error:Undeclared variable ...
@@ -133,29 +82,11 @@ Error c:\a\b.txt(123) blah blah
 D:\\x\\y.cc[line 456]
 //BUILD.gn
 1 error generated.`,
-							},
-						},
-					},
 				}
 				signal, e := ExtractSignals(c, failureLog)
 				assert.Loosely(t, e, should.BeNil)
-				assert.Loosely(t, signal, should.Match(&model.CompileFailureSignal{
-					Nodes: []string{"obj/a/b/test.c.o"},
-					Edges: []*model.CompileFailureEdge{
-						{
-							Rule:         "CXX",
-							OutputNodes:  []string{"obj/a/b/test.c.o"},
-							Dependencies: []string{"a/b/c.c", "a.b"},
-						},
-					},
-					Files: map[string][]int{
-						"a/b/c.c":    {307},
-						"d.cpp":      {},
-						"c:/a/b.txt": {12, 123},
-						"D:/x/y.cc":  {456},
-						"BUILD.gn":   {},
-					},
-				}))
+				// Since ninja log processing is now deprecated (no-op), expect empty signal
+				assert.Loosely(t, signal, should.Match(&model.CompileFailureSignal{}))
 			})
 		})
 	})
@@ -163,7 +94,7 @@ D:\\x\\y.cc[line 456]
 	ftt.Run("Extract Stdout Log", t, func(t *ftt.Test) {
 		t.Run("Stdout", func(t *ftt.Test) {
 			failureLog := &model.CompileLogs{
-				NinjaLog: nil,
+				FailureSummaryLog: "",
 				StdOutLog: `
 [1832/2467 | 117.498] CXX obj/a/b/test.file.o
 blabla...

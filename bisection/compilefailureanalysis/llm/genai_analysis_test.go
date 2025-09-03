@@ -133,16 +133,11 @@ func TestGenAiAnalysis(t *testing.T) {
 	// Create fake compile logs
 	compileLogs := &model.CompileLogs{
 		StdOutLog: "error: 'undefined_function' was not declared in this scope\nsrc/test.cc:42:5: error: expected ';' before 'return'",
-		NinjaLog: &model.NinjaLog{
-			Failures: []*model.NinjaLogFailure{
-				{
-					Rule:         "cxx",
-					Output:       "compilation failed",
-					OutputNodes:  []string{"obj/test.o"},
-					Dependencies: []string{"src/test.cc", "src/header.h"},
-				},
-			},
-		},
+		FailureSummaryLog: `ERROR Unresolved dependencies.
+//components/safe_browsing/content/browser/download:download_stats(//build/toolchain/android:android_clang_arm)
+  needs //components/safe_browsing/content/common:file_type_policies(//build/toolchain/android:android_clang_arm)
+//components/safe_browsing/content/browser/download:unittests(//build/toolchain/android:android_clang_arm)
+  needs //components/safe_browsing/content/common:file_type_policies(//build/toolchain/android:android_clang_arm)`,
 	}
 
 	// Create mock client
@@ -188,25 +183,18 @@ func TestPrepareStackTrace(t *testing.T) {
 	t.Run("valid_compile_logs", func(t *testing.T) {
 		compileLogs := &model.CompileLogs{
 			StdOutLog: "error: 'undefined_function' was not declared in this scope\nsrc/test.cc:42:5: error: expected ';' before 'return'",
-			NinjaLog: &model.NinjaLog{
-				Failures: []*model.NinjaLogFailure{
-					{
-						Rule:         "cxx",
-						Output:       "compilation failed",
-						OutputNodes:  []string{"obj/test.o"},
-						Dependencies: []string{"src/test.cc", "src/header.h"},
-					},
-				},
-			},
+			FailureSummaryLog: `ERROR Unresolved dependencies.
+//components/safe_browsing/content/browser/download:download_stats(//build/toolchain/android:android_clang_arm)
+  needs //components/safe_browsing/content/common:file_type_policies(//build/toolchain/android:android_clang_arm)
+//components/safe_browsing/content/browser/download:unittests(//build/toolchain/android:android_clang_arm)
+  needs //components/safe_browsing/content/common:file_type_policies(//build/toolchain/android:android_clang_arm)`,
 		}
 
 		result, err := prepareStackTrace(compileLogs)
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, result, should.ContainSubstring("Stdout Log:"))
-		assert.Loosely(t, result, should.ContainSubstring("undefined_function"))
-		assert.Loosely(t, result, should.ContainSubstring("Ninja Log Failures:"))
-		assert.Loosely(t, result, should.ContainSubstring("Rule: cxx"))
-		assert.Loosely(t, result, should.ContainSubstring("Output: compilation failed"))
+		assert.Loosely(t, result, should.ContainSubstring("Failure Summary Log:"))
+		assert.Loosely(t, result, should.ContainSubstring("Unresolved dependencies"))
+		assert.Loosely(t, result, should.ContainSubstring("safe_browsing/content"))
 	})
 
 	t.Run("nil_compile_logs", func(t *testing.T) {
@@ -222,34 +210,17 @@ func TestPrepareStackTrace(t *testing.T) {
 		assert.Loosely(t, err.Error(), should.ContainSubstring("no compile failure information available"))
 	})
 
-	t.Run("only_stdout", func(t *testing.T) {
+	t.Run("only_failure_summary_logs", func(t *testing.T) {
 		compileLogs := &model.CompileLogs{
-			StdOutLog: "error: missing semicolon",
+			FailureSummaryLog: `ERROR Build failed.
+//chrome/browser:browser_tests(//build/toolchain/linux:clang_x64)
+  needs //base:base(//build/toolchain/linux:clang_x64)`,
 		}
 
 		result, err := prepareStackTrace(compileLogs)
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, result, should.ContainSubstring("Stdout Log:"))
-		assert.Loosely(t, result, should.ContainSubstring("missing semicolon"))
-		assert.Loosely(t, result, should.NotContainSubstring("Ninja Log Failures:"))
-	})
-
-	t.Run("only_ninja_logs", func(t *testing.T) {
-		compileLogs := &model.CompileLogs{
-			NinjaLog: &model.NinjaLog{
-				Failures: []*model.NinjaLogFailure{
-					{
-						Rule:   "link",
-						Output: "linker error",
-					},
-				},
-			},
-		}
-
-		result, err := prepareStackTrace(compileLogs)
-		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, result, should.ContainSubstring("Ninja Log Failures:"))
-		assert.Loosely(t, result, should.ContainSubstring("Rule: link"))
+		assert.Loosely(t, result, should.ContainSubstring("Failure Summary Log:"))
+		assert.Loosely(t, result, should.ContainSubstring("Build failed"))
 		assert.Loosely(t, result, should.NotContainSubstring("Stdout Log:"))
 	})
 }
