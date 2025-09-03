@@ -16,6 +16,24 @@
       "message": "\u003e Also the ui is not the prettiest thing ever but since this\nfeature has been requested by a number of different users, both for the\ndevice list page and for the repairs page, I wanted to get something out\nto our users\n\nIMO I think it would be best to try to polish the UX for this a bit more before we submit this - From my perspective, it both feels like the changes don\u0027t match the style of the overall site, and it\u0027s not obvious to me what these buttons are meant to do without the context of this CL. \n\nI don\u0027t think we should try to get something out quickly when it comes to UX changes like this. If we rush out something that\u0027s not usable, then users won\u0027t use it anyways which kind of defeats the purpose of implementing something quickly. \n\nAnother thing to consider when making a change like this is that, once we start supporting features like saving a filter, we\u0027re implicitly promising to users that this data will persist as they will start to depend on the fact that they saved filters for critical workflows they use in our UI. For example, if we change the format of how this data is saved, we can\u0027t break existing searches users have saved. I would definitely think carefully before rushing out a change like this and try to consider the long-term support story and how we expect this to evolve for our product overall.",
       "revId": "a63ab865029424f4515b6bf0096d269fc5ba2445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f547a661_41b68b1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-09-03T20:28:21Z",
+      "side": 1,
+      "message": "I also just want to take a step back and mention that I think this kind of user feature request is a classic example of the sort of area where I think we should do more product and use case analysis before jumping to a solution. \n\nFor all user-facing features, we should try to think deeply about what the user is trying to do when we design solutions. \n\nFor example, I\u0027m kind of curious what the use cases driving users to ask for saving filters are. If it\u0027s really just wanting personal filters saved for a page, then can\u0027t users already use bookmarks on their browser?\n\nOTOH, it\u0027s quite possible that this request is actually being driven by a desire to easily *share* filters with teammate or to have filters pre-configured when the user first visits the UI. In these cases, this particular solution would not help with the use case at all.\n\nI\u0027m highlighting this to say that I think, at an even more high level, this request probably needs more user investigation to understand why users are asking for this and how they expect to use it before we implement a solution. CUJ analysis is designed to encourage this kind of thinking, and this is the sort of analysis and research that I think we should try to practice for all product work we undertake. \n\nIf we don\u0027t understand what the user is trying to do, then we can\u0027t know that our solutions will solve their problem.",
+      "parentUuid": "0b160d91_11e7d084",
+      "revId": "a63ab865029424f4515b6bf0096d269fc5ba2445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
