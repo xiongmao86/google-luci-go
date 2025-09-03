@@ -16,6 +16,23 @@
       "message": "cc vadimsh in case there\u0027s some subtle luci-auth magic",
       "revId": "c9b14891805df5ec0b5167d35f569076f8ee29c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b14295b_8a2d0742",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-09-03T23:35:19Z",
+      "side": 1,
+      "message": "This is also functionally fine because erasing isn\u0027t going to fix \"get\", \"get\" will still fail either way.\n\nThis is more important for caching credential helpers that might fallthrough to other helpers in sequence.",
+      "revId": "c9b14891805df5ec0b5167d35f569076f8ee29c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
