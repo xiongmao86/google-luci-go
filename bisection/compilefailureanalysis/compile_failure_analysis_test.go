@@ -16,7 +16,6 @@ package compilefailureanalysis
 
 import (
 	"context"
-	"encoding/json"
 	"testing"
 
 	"github.com/golang/mock/gomock"
@@ -69,7 +68,7 @@ func TestAnalyzeFailure(t *testing.T) {
 				Name: "compile",
 				Logs: []*bbpb.Log{
 					{
-						Name:    "json.output[ninja_info]",
+						Name:    "json.output[failure_summary]",
 						ViewUrl: "https://logs.chromium.org/logs/ninja_log",
 					},
 					{
@@ -82,19 +81,12 @@ func TestAnalyzeFailure(t *testing.T) {
 	}
 	mc.Client.EXPECT().GetBuild(gomock.Any(), gomock.Any(), gomock.Any()).Return(res, nil).AnyTimes()
 
-	// Mock logdog
-	ninjaLogJson := map[string]any{
-		"failures": []map[string]any{
-			{
-				"output_nodes": []string{
-					"obj/net/net_unittests__library/ssl_server_socket_unittest.o",
-				},
-			},
-		},
-	}
-	ninjaLogStr, _ := json.Marshal(ninjaLogJson)
+	// Mock logdog with failure summary log
+	failureSummaryLog := `ERROR Unresolved dependencies.
+//net/net_unittests:net_unittests__library(//build/toolchain/android:android_clang_arm)
+  needs //net/ssl:ssl_server_socket(//build/toolchain/android:android_clang_arm)`
 	c = logdog.MockClientContext(c, map[string]string{
-		"https://logs.chromium.org/logs/ninja_log":  string(ninjaLogStr),
+		"https://logs.chromium.org/logs/ninja_log":  failureSummaryLog,
 		"https://logs.chromium.org/logs/stdout_log": "stdout_log",
 	})
 
@@ -137,7 +129,6 @@ func TestAnalyzeFailure(t *testing.T) {
 
 	err = datastore.Get(c, cf)
 	assert.Loosely(t, err, should.BeNil)
-	assert.Loosely(t, cf.OutputTargets, should.Match([]string{"obj/net/net_unittests__library/ssl_server_socket_unittest.o"}))
 
 	// Make sure that the analysis is created
 	q := datastore.NewQuery("CompileFailureAnalysis").Eq("compile_failure", datastore.KeyForObj(c, cf))
