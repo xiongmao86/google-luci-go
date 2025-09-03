@@ -17,6 +17,7 @@ package workunits
 import (
 	"testing"
 
+	"cloud.google.com/go/spanner"
 	"google.golang.org/grpc/codes"
 
 	"go.chromium.org/luci/common/testing/ftt"
@@ -603,6 +604,72 @@ func TestReadFunctions(t *testing.T) {
 				assert.Loosely(t, err, should.BeNil)
 				assert.Loosely(t, results, should.HaveLength(0))
 			})
+		})
+	})
+}
+
+func TestUpdateWorkUnitRequests(t *testing.T) {
+	ftt.Run("ExistUpdateWorkUnitRequests", t, func(t *ftt.Test) {
+		ctx := testutil.SpannerTestContext(t)
+
+		rootInvID := rootinvocations.ID("root-inv-id")
+		id := ID{RootInvocationID: rootInvID, WorkUnitID: "work-unit-id"}
+		id2 := ID{RootInvocationID: rootInvID, WorkUnitID: "work-unit-id2"}
+		id3 := ID{RootInvocationID: rootInvID, WorkUnitID: "work-unit-id3"}
+		rootInvID2 := rootinvocations.ID("root-inv-id2")
+		id20 := ID{RootInvocationID: rootInvID2, WorkUnitID: "work-unit-id20"}
+		updatedBy := "user:test@example.com"
+		requestID := "request-123"
+
+		// Insert two requests. id3 will not have a corresponding request.
+		ms := []*spanner.Mutation{
+			InsertUpdateWorkUnitRequestForTesting(id, updatedBy, requestID),
+			InsertUpdateWorkUnitRequestForTesting(id2, updatedBy, requestID),
+			InsertUpdateWorkUnitRequestForTesting(id3, "user:another@example.com", requestID),
+			InsertUpdateWorkUnitRequestForTesting(id3, updatedBy, "another-request-id"),
+			InsertUpdateWorkUnitRequestForTesting(id20, updatedBy, requestID),
+		}
+		testutil.MustApply(ctx, t, ms...)
+
+		t.Run("happy path", func(t *ftt.Test) {
+			idsToQuery := []ID{
+				id,
+				id2,
+				id3, // This one does not exist.
+				id,  // Duplicates are allowed and should be handled.
+				id20,
+			}
+			exists, err := ExistUpdateWorkUnitRequests(span.Single(ctx), idsToQuery, updatedBy, requestID)
+			assert.Loosely(t, err, should.BeNil)
+			assert.That(t, exists, should.Match(map[ID]bool{
+				id:   true,
+				id2:  true,
+				id20: true,
+			}))
+		})
+
+		t.Run("empty ids slice", func(t *ftt.Test) {
+			exists, err := ExistUpdateWorkUnitRequests(span.Single(ctx), []ID{}, updatedBy, requestID)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, exists, should.BeNil)
+		})
+
+		t.Run("empty root invocation ID", func(t *ftt.Test) {
+			ids := []ID{
+				id,
+				{WorkUnitID: "work-unit-id2"},
+			}
+			_, err := ExistUpdateWorkUnitRequests(span.Single(ctx), ids, updatedBy, requestID)
+			assert.That(t, err, should.ErrLike("ids[1]: rootInvocationID: unspecified"))
+		})
+
+		t.Run("empty work unit ID", func(t *ftt.Test) {
+			ids := []ID{
+				id,
+				{RootInvocationID: rootInvID},
+			}
+			_, err := ExistUpdateWorkUnitRequests(span.Single(ctx), ids, updatedBy, requestID)
+			assert.That(t, err, should.ErrLike("ids[1]: workUnitID: unspecified"))
 		})
 	})
 }

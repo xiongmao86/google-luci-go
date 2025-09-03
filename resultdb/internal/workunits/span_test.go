@@ -204,3 +204,26 @@ func TestFinalizationMethods(t *testing.T) {
 		})
 	})
 }
+
+func TestUpdateWorkUnitRequestMethods(t *testing.T) {
+	ctx := testutil.SpannerTestContext(t)
+	rootInvID := rootinvocations.ID("root-inv-id")
+	ftt.Run("TestUpdateWorkUnitRequestMethods", t, func(t *ftt.Test) {
+		t.Run("CreateUpdateWorkUnitRequest", func(t *ftt.Test) {
+			id := ID{RootInvocationID: rootInvID, WorkUnitID: "create-req-wu"}
+			updatedBy := "user:creator@example.com"
+			requestID := "req-id-456"
+
+			m := CreateUpdateWorkUnitRequest(id, updatedBy, requestID)
+			ct, err := span.Apply(ctx, []*spanner.Mutation{m})
+			assert.Loosely(t, err, should.BeNil)
+			// Read back the row to confirm it was inserted correctly.
+			row, err := span.ReadRow(span.Single(ctx), "UpdateWorkUnitRequests", id.Key(updatedBy, requestID), []string{"CreateTime"})
+			assert.Loosely(t, err, should.BeNil)
+			var createTime time.Time
+			err = row.Column(0, &createTime)
+			assert.Loosely(t, err, should.BeNil)
+			assert.That(t, createTime, should.Match(ct))
+		})
+	})
+}
