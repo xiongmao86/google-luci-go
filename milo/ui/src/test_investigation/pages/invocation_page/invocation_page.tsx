@@ -160,6 +160,8 @@ export function InvocationPage() {
         'results.*.result.skipped_reason',
         'results.*.result.summary_html',
         'results.*.result.status_v2',
+        'results.*.result.test_id',
+        'results.*.result.test_id_structured',
       ],
       filter,
     });
