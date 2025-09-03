@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c412dfc4_c25d3d51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-09-03T23:33:44Z",
+      "side": 1,
+      "message": "cc vadimsh in case there\u0027s some subtle luci-auth magic",
+      "revId": "c9b14891805df5ec0b5167d35f569076f8ee29c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
