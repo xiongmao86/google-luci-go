@@ -16,6 +16,24 @@
       "message": "We need some kind of access control here.  Perhaps just a group with access for now? e.g. https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/luci_notify/rpc/decorator.go;l\u003d33",
       "revId": "09a2d1243580f23f8d5689f815dcb8237c9c2327",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd456e89_e2da5f25",
+        "filename": "resultai/server/prompt.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-09-03T18:40:43Z",
+      "side": 1,
+      "message": "Add the auth Interceptor to verify luci-resultai-access in main.go. (Found svcdec-\u003ePrelude decorator was deprecated and migrating towards grpc inteceptors b:358119230).",
+      "parentUuid": "8c6e65de_9edd1ea5",
+      "revId": "09a2d1243580f23f8d5689f815dcb8237c9c2327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
