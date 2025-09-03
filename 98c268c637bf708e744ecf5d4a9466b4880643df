@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "528973ee_cc66ad64",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-03T07:26:09Z",
+      "side": 1,
+      "message": "Thanks for the feedback. I rewrote this summary description and tried to simplify the wording on the request. As the person designing the system I thought the original description was beating around the bush too much and wanted to make clear what \"authority\" is granted by the minted token.",
+      "parentUuid": "37a91df8_63729357",
+      "revId": "98c268c637bf708e744ecf5d4a9466b4880643df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35873b39_9b3720c3",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-09-02T20:31:13Z",
       "side": 1,
       "message": "My bad English (need to look up what it is), but can we use more common word \"responsibility\"?",
+      "range": {
+        "startLine": 591,
+        "startChar": 14,
+        "endLine": 591,
+        "endChar": 18
+      },
+      "revId": "98c268c637bf708e744ecf5d4a9466b4880643df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83f13ee1_d59a56e1",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-03T07:26:09Z",
+      "side": 1,
+      "message": "Done! Thank you.",
+      "parentUuid": "35873b39_9b3720c3",
       "range": {
         "startLine": 591,
         "startChar": 14,
