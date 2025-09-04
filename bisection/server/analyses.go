@@ -482,6 +482,8 @@ func GetAnalysisResult(c context.Context, analysis *model.CompileFailureAnalysis
 		}
 	}
 
+	genaiAnalysisResult, err := datastoreutil.Ge
+
 	heuristicAnalysis, err := datastoreutil.GetHeuristicAnalysis(c, analysis)
 	if err != nil {
 		return nil, err
