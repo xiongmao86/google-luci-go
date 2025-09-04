@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7451660f_16b905f0",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-04T01:57:31Z",
+      "side": 1,
+      "message": "clar: where does this list come from? Some descriptions of the different file types would be useful...",
+      "range": {
+        "startLine": 155,
+        "startChar": 7,
+        "endLine": 155,
+        "endChar": 19
+      },
+      "revId": "af69d2e0714fd5578e473e67a0babed9cba32e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "905a5f5c_f8acf7d8",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-04T01:57:31Z",
+      "side": 1,
+      "message": "These seem like aliases of the same thing.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 19
+      },
+      "revId": "af69d2e0714fd5578e473e67a0babed9cba32e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92ab9741_fd38567f",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-04T01:57:31Z",
+      "side": 1,
+      "message": "What is this?",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 25
+      },
+      "revId": "af69d2e0714fd5578e473e67a0babed9cba32e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
