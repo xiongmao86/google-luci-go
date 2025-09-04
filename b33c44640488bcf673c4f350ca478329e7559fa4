@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da99754_a9d29d4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-09-04T17:43:07Z",
+      "side": 1,
+      "message": "(there are other boilerplate to clean up, I just did cipd as a demo - if this lands, will do the rest, or could amend this to do the rest of luci-go at the same time)",
+      "revId": "b33c44640488bcf673c4f350ca478329e7559fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
