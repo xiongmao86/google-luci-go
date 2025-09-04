@@ -109,6 +109,16 @@ func (impl *repoImpl) registerTasks() {
 			return impl.runProcessorsTask(ctx, m.(*tasks.RunProcessors))
 		},
 	})
+	// See queue.yaml for "vsa-requests" task queue definition.
+	impl.tq.RegisterTaskClass(tq.TaskClass{
+		ID:        "vsa-requests",
+		Prototype: &tasks.CallVerifySoftwareArtifact{},
+		Kind:      tq.NonTransactional,
+		Queue:     "vsa-requests",
+		Handler: func(ctx context.Context, m proto.Message) error {
+			return impl.callVerifySoftwareArtifact(ctx, m.(*tasks.CallVerifySoftwareArtifact))
+		},
+	})
 }
 
 // registerProcessor adds a new processor.
@@ -1325,6 +1335,71 @@ func (impl *repoImpl) ListMetadata(ctx context.Context, r *api.ListMetadataReque
 	return resp, nil
 }
 
+// ensureVSA check whether the instance has a vsa. If not, it will create a
+// asynchronously task using VerifySoftwareArtifact to attach the vsa.
+func (impl *repoImpl) ensureVSA(ctx context.Context, inst *model.Instance) error {
+	switch s, err := impl.vsa.GetStatus(ctx, inst); {
+	case err != nil:
+		return err
+	case s != vsa.CacheStatusUnknown:
+		// We already have a vsa or we have a pending vsa request.
+		return nil
+	}
+	if err := impl.vsa.SetStatus(ctx, inst, vsa.CacheStatusPending); err != nil {
+		return err
+	}
+
+	vsas, err := model.ListMetadataWithKeys(ctx, inst, []string{"luci.slsa.VSA"})
+	if err != nil {
+		return err
+	}
+
+	if len(vsas) != 0 {
+		return impl.vsa.SetStatus(ctx, inst, vsa.CacheStatusCompleted)
+	}
+
+	ms, err := model.ListMetadata(ctx, inst)
+	if err != nil {
+		return err
+	}
+
+	var bundle string
+	for _, m := range ms {
+		if m.ContentType == "application/vnd.in-toto.bundle" {
+			bundle = string(m.Value)
+			break
+		}
+	}
+
+	t := impl.vsa.NewVerifySoftwareArtifactTask(ctx, inst, bundle)
+	return impl.tq.AddTask(ctx, &tq.Task{
+		Title:            inst.InstanceID,
+		Payload:          t,
+		DeduplicationKey: inst.InstanceID,
+	})
+}
+
+func (impl *repoImpl) callVerifySoftwareArtifact(ctx context.Context, t *tasks.CallVerifySoftwareArtifact) error {
+	vsaStr := impl.vsa.CallVerifySoftwareArtifact(ctx, t)
+	if vsaStr == "" {
+		return nil
+	}
+
+	inst := (&model.Instance{}).FromProto(ctx, t.Instance)
+	if err := model.AttachMetadata(ctx, inst, []*api.InstanceMetadata{{
+		Key:         "luci.slsa.VSA",
+		Value:       []byte(vsaStr),
+		ContentType: "application/vnd.in-toto.bundle",
+	}}); err != nil {
+		return err
+	}
+
+	if err := impl.vsa.SetStatus(ctx, inst, vsa.CacheStatusCompleted); err != nil {
+		logging.WithError(err).Warningf(ctx, "Cache VSA Status: %s", inst.Package)
+	}
+	return nil
+}
+
 ////////////////////////////////////////////////////////////////////////////////
 // Version resolution and instance info fetching.
 
@@ -1379,6 +1454,10 @@ func (impl *repoImpl) GetInstanceURL(ctx context.Context, r *api.GetInstanceURLR
 	})
 	if err := model.CheckInstanceExists(ctx, inst); err != nil {
 		return nil, err
+	}
+
+	if err := impl.ensureVSA(ctx, inst); err != nil {
+		logging.WithError(err).Warningf(ctx, "ensuring VSA: %s", inst.Package)
 	}
 
 	// Ask CAS generate an URL for us. Note that CAS does caching internally.
