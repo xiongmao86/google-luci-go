@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd2f64e3_e223088d",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-09-04T07:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26756eda_7cbc4005",
+      "range": {
+        "startLine": 114,
+        "startChar": 14,
+        "endLine": 114,
+        "endChar": 27
+      },
+      "revId": "99140cab8a5bfb3eda8fda833edc0789a3bdc59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7db68481_2e0c77a0",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea773fe_8c7b884b",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-09-04T07:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7db68481_2e0c77a0",
+      "range": {
+        "startLine": 117,
+        "startChar": 14,
+        "endLine": 117,
+        "endChar": 27
+      },
+      "revId": "99140cab8a5bfb3eda8fda833edc0789a3bdc59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bb0cf01_71886a74",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-08-29T01:16:56Z",
       "side": 1,
       "message": "nit:\n\n```\nswitch s, err :\u003d ...; {\n  case err !\u003d nil:\n    return err\n  case s !\u003d vsa.CacheStatusUnknown:\n    return nil\n}\n```",
+      "range": {
+        "startLine": 1341,
+        "startChar": 1,
+        "endLine": 1346,
+        "endChar": 2
+      },
+      "revId": "99140cab8a5bfb3eda8fda833edc0789a3bdc59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "269f9311_e05ff7de",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-09-04T07:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bb0cf01_71886a74",
       "range": {
         "startLine": 1341,
         "startChar": 1,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b83952d7_d5ca6fd2",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1367,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-09-04T07:24:07Z",
+      "side": 1,
+      "message": "We could enforce a key. Based on the standard we should use `application/vnd.in-toto.bundle`: https://github.com/in-toto/attestation/blob/main/spec/v1/bundle.md\n\nThere are a lot of usages for `application/vnd.in-toto+json` which is for individual line but jsonl bundle should use `application/vnd.in-toto.bundle`. I would guess some internal usage of `+json` should actually be bundle.\n\nAnyway we don\u0027t have existing user uploading the package so we could just mandate the mime here I think.",
+      "parentUuid": "8242e4bb_5f7345ab",
+      "range": {
+        "startLine": 1367,
+        "startChar": 5,
+        "endLine": 1367,
+        "endChar": 54
+      },
+      "revId": "99140cab8a5bfb3eda8fda833edc0789a3bdc59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b8e2930_636f8043",
         "filename": "cipd/appengine/impl/repo/repo.go",
         "patchSetId": 9
@@ -106,6 +202,30 @@
       "writtenOn": "2025-08-29T01:16:56Z",
       "side": 1,
       "message": "nit: `return impl.tq.AddTask(...)`",
+      "range": {
+        "startLine": 1374,
+        "startChar": 0,
+        "endLine": 1382,
+        "endChar": 11
+      },
+      "revId": "99140cab8a5bfb3eda8fda833edc0789a3bdc59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "243470b2_4e2277d2",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-09-04T07:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b8e2930_636f8043",
       "range": {
         "startLine": 1374,
         "startChar": 0,
@@ -129,6 +249,30 @@
       "writtenOn": "2025-08-29T01:16:56Z",
       "side": 1,
       "message": "This error should just be logged and ignored. If it is returned, the handler will be retried and we end up with another metadata entry. \n\nOr better yet, just double check with `model.ListMetadataWithKeys` that the entry haven\u0027t be attached yet before attempting to generate and attach it. That way retries are safe.",
+      "range": {
+        "startLine": 1399,
+        "startChar": 1,
+        "endLine": 1399,
+        "endChar": 63
+      },
+      "revId": "99140cab8a5bfb3eda8fda833edc0789a3bdc59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ff55575_8a58478b",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-09-04T07:24:07Z",
+      "side": 1,
+      "message": "Ignored. The next time when package is requested it will check with `model.ListMetadataWithKeys` anyway.",
+      "parentUuid": "12bf1f69_c2c681e6",
       "range": {
         "startLine": 1399,
         "startChar": 1,
