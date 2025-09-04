@@ -743,6 +743,10 @@ CREATE TABLE Artifacts (
   -- Media type of the artifact content.
   ContentType STRING(MAX),
 
+  -- Client designated type of the artifact.
+  -- See ArtifactType enum in artifact.proto for the list of allowed values.
+  ArtifactType INT64,
+
   -- Content size in bytes.
   -- In the case of a GCS artifact, this field is user supplied, optional and not verified.
   Size INT64,
