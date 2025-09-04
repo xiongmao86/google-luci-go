@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4e56e8_c8e7f262",
+        "filename": "milo/ui/src/authdb/pages/lookup_page.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-09-04T05:24:20Z",
+      "side": 1,
+      "message": "is it possible to also check permissions tab exists on this page like in the above test? await screen.findByTestId(\u0027permissions-tab\u0027);?",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 9
+      },
+      "revId": "74e9182c9d11ec29bf96b4f89ced36d3efa52e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
