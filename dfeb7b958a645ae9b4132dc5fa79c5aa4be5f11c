@@ -34,6 +34,24 @@
       "parentUuid": "00ecd241_a6ae5d13",
       "revId": "dfeb7b958a645ae9b4132dc5fa79c5aa4be5f11c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "018a5ac5_59191fcf",
+        "filename": "bisection/compilefailureanalysis/compilelog/compile_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-09-04T16:17:28Z",
+      "side": 1,
+      "message": "Looks like `json.output[ninja_info]` got dropped when the builders switched from ninja to siso. eg: https://ci.chromium.org/ui/p/chromium/builders/ci/Linux%20Builder/184044/infra has the link. But https://ci.chromium.org/ui/p/chromium/builders/ci/Linux%20Builder/184600/infra doesn\u0027t. The second build there ran on siso, the first was raw ninja. Do you need that log link restored? We can probably file a FR against the siso team to support that arg in siso, then pass it on all builders. @jwata@google.com FYI",
+      "parentUuid": "7dd19149_4f2e2c6f",
+      "revId": "dfeb7b958a645ae9b4132dc5fa79c5aa4be5f11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
