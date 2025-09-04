@@ -186,8 +186,6 @@ func (impl *repoImpl) canGetPrefixMetadata(ctx context.Context, prefix string) (
 //
 // Note: it normalizes Prefix field inside the request.
 func (impl *repoImpl) GetInheritedPrefixMetadata(ctx context.Context, r *api.PrefixRequest) (resp *api.InheritedPrefixMetadata, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	r.Prefix, err = common.ValidatePackagePrefix(r.Prefix)
 	if err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "bad 'prefix': %s", err)
@@ -206,8 +204,6 @@ func (impl *repoImpl) GetInheritedPrefixMetadata(ctx context.Context, r *api.Pre
 
 // UpdatePrefixMetadata implements the corresponding RPC method, see the proto doc.
 func (impl *repoImpl) UpdatePrefixMetadata(ctx context.Context, r *api.PrefixMetadata) (resp *api.PrefixMetadata, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	// Fill in server-assigned fields.
 	r.UpdateTime = timestamppb.New(clock.Now(ctx))
 	r.UpdateUser = string(auth.CurrentIdentity(ctx))
@@ -263,15 +259,11 @@ func (impl *repoImpl) UpdatePrefixMetadata(ctx context.Context, r *api.PrefixMet
 
 // GetRolesInPrefix implements the corresponding RPC method, see the proto doc.
 func (impl *repoImpl) GetRolesInPrefix(ctx context.Context, r *api.PrefixRequest) (resp *api.RolesInPrefixResponse, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	return impl.getRolesInPrefixImpl(ctx, auth.CurrentIdentity(ctx), nil, r)
 }
 
 // GetRolesInPrefixOnBehalfOf implements the corresponding RPC method, see the proto doc.
 func (impl *repoImpl) GetRolesInPrefixOnBehalfOf(ctx context.Context, r *api.PrefixRequestOnBehalfOf) (resp *api.RolesInPrefixResponse, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	metas, err := impl.canGetPrefixMetadata(ctx, r.PrefixRequest.Prefix)
 	if err != nil {
 		return nil, err
@@ -391,8 +383,6 @@ func noMetadataErr(prefix string) error {
 
 // ListPrefix implement the corresponding RPC method, see the proto doc.
 func (impl *repoImpl) ListPrefix(ctx context.Context, r *api.ListPrefixRequest) (resp *api.ListPrefixResponse, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	r.Prefix, err = common.ValidatePackagePrefix(r.Prefix)
 	if err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "bad 'prefix': %s", err)
@@ -549,8 +539,6 @@ func (impl *repoImpl) UnhidePackage(ctx context.Context, r *api.PackageRequest) 
 
 // setPackageHidden is common implementation of HidePackage and UnhidePackage.
 func (impl *repoImpl) setPackageHidden(ctx context.Context, r *api.PackageRequest, hidden bool) (resp *emptypb.Empty, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	if err := common.ValidatePackageName(r.Package); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "bad 'package': %s", err)
 	}
@@ -572,8 +560,6 @@ func (impl *repoImpl) setPackageHidden(ctx context.Context, r *api.PackageReques
 
 // DeletePackage implements the corresponding RPC method, see the proto doc.
 func (impl *repoImpl) DeletePackage(ctx context.Context, r *api.PackageRequest) (resp *emptypb.Empty, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	if err := common.ValidatePackageName(r.Package); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "bad 'package': %s", err)
 	}
@@ -601,8 +587,6 @@ func (impl *repoImpl) DeletePackage(ctx context.Context, r *api.PackageRequest) 
 
 // RegisterInstance implements the corresponding RPC method, see the proto doc.
 func (impl *repoImpl) RegisterInstance(ctx context.Context, r *api.Instance) (resp *api.RegisterInstanceResponse, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	// Validate the request format.
 	if err := common.ValidatePackageName(r.Package); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "bad 'package': %s", err)
@@ -919,8 +903,6 @@ func (impl *repoImpl) paginatedQuery(ctx context.Context, opts paginatedQueryOpt
 
 // ListInstances implements the corresponding RPC method, see the proto doc.
 func (impl *repoImpl) ListInstances(ctx context.Context, r *api.ListInstancesRequest) (resp *api.ListInstancesResponse, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	result, nextPage, err := impl.paginatedQuery(ctx, paginatedQueryOpts{
 		Package:   r.Package,
 		PageSize:  r.PageSize,
@@ -941,8 +923,6 @@ func (impl *repoImpl) ListInstances(ctx context.Context, r *api.ListInstancesReq
 
 // SearchInstances implements the corresponding RPC method, see the proto doc.
 func (impl *repoImpl) SearchInstances(ctx context.Context, r *api.SearchInstancesRequest) (resp *api.SearchInstancesResponse, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	who := auth.CurrentIdentity(ctx)
 	for _, t := range r.Tags {
 		logging.Infof(ctx, "SearchInstances: %s %s %s:%s", who, r.Package, t.Key, t.Value)
@@ -972,8 +952,6 @@ func (impl *repoImpl) SearchInstances(ctx context.Context, r *api.SearchInstance
 
 // CreateRef implements the corresponding RPC method, see the proto doc.
 func (impl *repoImpl) CreateRef(ctx context.Context, r *api.Ref) (resp *emptypb.Empty, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	// Validate the request.
 	if err := common.ValidatePackageRef(r.Name); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "bad 'name': %s", err)
@@ -1004,8 +982,6 @@ func (impl *repoImpl) CreateRef(ctx context.Context, r *api.Ref) (resp *emptypb.
 
 // DeleteRef implements the corresponding RPC method, see the proto doc.
 func (impl *repoImpl) DeleteRef(ctx context.Context, r *api.DeleteRefRequest) (resp *emptypb.Empty, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	// Validate the request.
 	if err := common.ValidatePackageRef(r.Name); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "bad 'name': %s", err)
@@ -1033,8 +1009,6 @@ func (impl *repoImpl) DeleteRef(ctx context.Context, r *api.DeleteRefRequest) (r
 
 // ListRefs implements the corresponding RPC method, see the proto doc.
 func (impl *repoImpl) ListRefs(ctx context.Context, r *api.ListRefsRequest) (resp *api.ListRefsResponse, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	// Validate the request.
 	if err := common.ValidatePackageName(r.Package); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "bad 'package': %s", err)
@@ -1090,8 +1064,6 @@ func validateMultiTagReq(pkg string, inst *api.ObjectRef, tags []*api.Tag) error
 
 // AttachTags implements the corresponding RPC method, see the proto doc.
 func (impl *repoImpl) AttachTags(ctx context.Context, r *api.AttachTagsRequest) (resp *emptypb.Empty, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	// Validate the request.
 	if err := validateMultiTagReq(r.Package, r.Instance, r.Tags); err != nil {
 		return nil, err
@@ -1116,8 +1088,6 @@ func (impl *repoImpl) AttachTags(ctx context.Context, r *api.AttachTagsRequest) 
 
 // DetachTags implements the corresponding RPC method, see the proto doc.
 func (impl *repoImpl) DetachTags(ctx context.Context, r *api.DetachTagsRequest) (resp *emptypb.Empty, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	// Validate the request.
 	if err := validateMultiTagReq(r.Package, r.Instance, r.Tags); err != nil {
 		return nil, err
@@ -1149,8 +1119,6 @@ func (impl *repoImpl) DetachTags(ctx context.Context, r *api.DetachTagsRequest) 
 
 // AttachMetadata implements the corresponding RPC method, see the proto doc.
 func (impl *repoImpl) AttachMetadata(ctx context.Context, r *api.AttachMetadataRequest) (resp *emptypb.Empty, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	// Validate the request.
 	if err := common.ValidatePackageName(r.Package); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "bad 'package': %s", err)
@@ -1218,8 +1186,6 @@ func (impl *repoImpl) AttachMetadata(ctx context.Context, r *api.AttachMetadataR
 
 // DetachMetadata implements the corresponding RPC method, see the proto doc.
 func (impl *repoImpl) DetachMetadata(ctx context.Context, r *api.DetachMetadataRequest) (resp *emptypb.Empty, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	// Validate the request.
 	if err := common.ValidatePackageName(r.Package); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "bad 'package': %s", err)
@@ -1278,8 +1244,6 @@ func listMetadata(ctx context.Context, inst *model.Instance, keys ...string) ([]
 
 // ListMetadata implements the corresponding RPC method, see the proto doc.
 func (impl *repoImpl) ListMetadata(ctx context.Context, r *api.ListMetadataRequest) (resp *api.ListMetadataResponse, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	// Validate the request.
 	if err := common.ValidatePackageName(r.Package); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "bad 'package': %s", err)
@@ -1330,8 +1294,6 @@ func (impl *repoImpl) ListMetadata(ctx context.Context, r *api.ListMetadataReque
 
 // ResolveVersion implements the corresponding RPC method, see the proto doc.
 func (impl *repoImpl) ResolveVersion(ctx context.Context, r *api.ResolveVersionRequest) (resp *api.Instance, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	// Validate the request.
 	if err := common.ValidatePackageName(r.Package); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "bad 'package': %s", err)
@@ -1356,8 +1318,6 @@ func (impl *repoImpl) ResolveVersion(ctx context.Context, r *api.ResolveVersionR
 
 // GetInstanceURL implements the corresponding RPC method, see the proto doc.
 func (impl *repoImpl) GetInstanceURL(ctx context.Context, r *api.GetInstanceURLRequest) (resp *api.ObjectURL, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	// Validate the request.
 	if err := common.ValidatePackageName(r.Package); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "bad 'package': %s", err)
@@ -1389,8 +1349,6 @@ func (impl *repoImpl) GetInstanceURL(ctx context.Context, r *api.GetInstanceURLR
 
 // DescribeInstance implements the corresponding RPC method, see the proto doc.
 func (impl *repoImpl) DescribeInstance(ctx context.Context, r *api.DescribeInstanceRequest) (resp *api.DescribeInstanceResponse, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	// Validate the request.
 	if err := common.ValidatePackageName(r.Package); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "bad 'package': %s", err)
@@ -1481,8 +1439,6 @@ func (impl *repoImpl) DescribeInstance(ctx context.Context, r *api.DescribeInsta
 
 // DescribeClient implements the corresponding RPC method, see the proto doc.
 func (impl *repoImpl) DescribeClient(ctx context.Context, r *api.DescribeClientRequest) (resp *api.DescribeClientResponse, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	// Validate the request.
 	if err := common.ValidatePackageName(r.Package); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "bad 'package': %s", err)
@@ -1519,11 +1475,10 @@ func (impl *repoImpl) DescribeClient(ctx context.Context, r *api.DescribeClientR
 	}
 	ref, err := proc.ToObjectRef()
 	if err != nil {
+		// refAliases (and SHA1 in particular, as hash supported by oldest code) is
+		// required to allow older clients to self-update to a newer client. See the
+		// doc for DescribeClientResponse proto message.
 		return nil, grpcutil.InternalTag.Apply(errors.
-
-			// refAliases (and SHA1 in particular, as hash supported by oldest code) is
-			// required to allow older clients to self-update to a newer client. See the
-			// doc for DescribeClientResponse proto message.
 			Fmt("malformed or unrecognized ref in the client extractor results: %w", err))
 	}
 
@@ -1561,8 +1516,6 @@ func (impl *repoImpl) DescribeClient(ctx context.Context, r *api.DescribeClientR
 }
 
 func (impl *repoImpl) DescribeBootstrapBundle(ctx context.Context, r *api.DescribeBootstrapBundleRequest) (resp *api.DescribeBootstrapBundleResponse, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	// Validate the request.
 	r.Prefix, err = common.ValidatePackagePrefix(r.Prefix)
 	if err != nil {
@@ -2072,6 +2025,7 @@ func (impl *repoImpl) handleLegacyClientInfo(ctx *router.Context) error {
 		Instance: common.InstanceIDToObjectRef(iid),
 	})
 
+	err = grpcutil.GRPCifyAndLogErr(c, err)
 	switch status.Code(err) {
 	case codes.OK:
 		return replyWithJSON(w, map[string]any{
@@ -2147,6 +2101,7 @@ func (impl *repoImpl) handleLegacyInstance(ctx *router.Context) error {
 		})
 	}
 
+	err = grpcutil.GRPCifyAndLogErr(c, err)
 	switch status.Code(err) {
 	case codes.OK:
 		return replyWithJSON(w, map[string]any{
@@ -2185,6 +2140,7 @@ func (impl *repoImpl) handleLegacyResolve(ctx *router.Context) error {
 		Version: r.FormValue("version"),
 	})
 
+	err = grpcutil.GRPCifyAndLogErr(c, err)
 	switch status.Code(err) {
 	case codes.OK:
 		return replyWithJSON(w, map[string]string{

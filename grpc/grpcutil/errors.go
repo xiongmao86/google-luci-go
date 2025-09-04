@@ -182,7 +182,8 @@ func IsTransientCode(code codes.Code) bool {
 // If err is already gRPC error (or nil), it is silently passed through, even
 // if it is Internal. There's nothing interesting to log in this case.
 //
-// Intended to be used in defer section of gRPC handlers like so:
+// Use this by installing GRPCifyAndLogErrInterceptor as a handler in your
+// service.
 //
 //	func (...) Method(...) (resp *pb.Response, err error) {
 //	  defer func() { err = grpcutil.GRPCifyAndLogErr(c, err) }()
@@ -201,3 +202,13 @@ func GRPCifyAndLogErr(ctx context.Context, err error) error {
 	}
 	return status.Error(code, err.Error())
 }
+
+// GRPCifyAndLogErrInterceptor is a UnifiedServerInterceptor which calls
+// GRPCifyAndLogErr on every returned error.
+func GRPCifyAndLogErrInterceptor(ctx context.Context, fullMethod string, handler func(ctx context.Context) error) (err error) {
+	defer func() { err = GRPCifyAndLogErr(ctx, err) }()
+	err = handler(ctx)
+	return
+}
+
+var _ UnifiedServerInterceptor = GRPCifyAndLogErrInterceptor

@@ -24,7 +24,6 @@ import (
 	"time"
 
 	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/errors"
@@ -35,6 +34,7 @@ import (
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/grpcutil"
+	"go.chromium.org/luci/grpc/grpcutil/testing/grpccode"
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/secrets/testsecrets"
 	"go.chromium.org/luci/server/tq"
@@ -88,7 +88,7 @@ func TestGetReader(t *testing.T) {
 			HashAlgo:  api.HashAlgo_SHA256,
 			HexDigest: "zzz",
 		})
-		assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+		assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 		assert.Loosely(t, err, should.ErrLike("bad ref"))
 	})
 
@@ -97,7 +97,7 @@ func TestGetReader(t *testing.T) {
 			HashAlgo:  api.HashAlgo_SHA256,
 			HexDigest: strings.Repeat("b", 64),
 		})
-		assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+		assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 		assert.Loosely(t, err, should.ErrLike("can't read the object"))
 	})
 }
@@ -138,7 +138,7 @@ func TestGetObjectURL(t *testing.T) {
 				HexDigest: "zzz",
 			},
 		})
-		assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+		assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 		assert.Loosely(t, err, should.ErrLike("bad 'object' field"))
 	})
 
@@ -150,7 +150,7 @@ func TestGetObjectURL(t *testing.T) {
 			},
 			DownloadFilename: "abc\ndef",
 		})
-		assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+		assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 		assert.Loosely(t, err, should.ErrLike("bad 'download_filename' field"))
 	})
 
@@ -162,7 +162,7 @@ func TestGetObjectURL(t *testing.T) {
 				HexDigest: strings.Repeat("a", 64),
 			},
 		})
-		assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+		assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 		assert.Loosely(t, err, should.ErrLike("blah"))
 	})
 
@@ -174,7 +174,7 @@ func TestGetObjectURL(t *testing.T) {
 				HexDigest: strings.Repeat("a", 64),
 			},
 		})
-		assert.Loosely(t, status.Code(err), should.Equal(codes.Unknown))
+		assert.Loosely(t, err, grpccode.ShouldBe(codes.Unknown))
 		assert.Loosely(t, err, should.ErrLike("internal"))
 	})
 }
@@ -321,7 +321,7 @@ func TestBeginUpload(t *testing.T) {
 					HexDigest: strings.Repeat("a", 64),
 				},
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.AlreadyExists))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.AlreadyExists))
 		})
 
 		t.Run("Bad object", func(t *ftt.Test) {
@@ -330,7 +330,7 @@ func TestBeginUpload(t *testing.T) {
 					HashAlgo: 1234,
 				},
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("bad 'object'"))
 		})
 
@@ -338,7 +338,7 @@ func TestBeginUpload(t *testing.T) {
 			_, err := impl.BeginUpload(ctx, &api.BeginUploadRequest{
 				HashAlgo: 1234,
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("bad 'hash_algo'"))
 		})
 
@@ -350,7 +350,7 @@ func TestBeginUpload(t *testing.T) {
 				},
 				HashAlgo: 333, // something else
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("'hash_algo' and 'object.hash_algo' do not match"))
 		})
 	})
@@ -465,7 +465,7 @@ func TestFinishUpload(t *testing.T) {
 						HexDigest: strings.Repeat("a", 64),
 					},
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.Internal))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.Internal))
 
 				// Status untouched.
 				entity := upload.Operation{ID: 1}
@@ -802,7 +802,7 @@ func TestFinishUpload(t *testing.T) {
 					HashAlgo: 1234,
 				},
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("bad 'force_hash' field"))
 		})
 
@@ -810,7 +810,7 @@ func TestFinishUpload(t *testing.T) {
 			_, err := impl.FinishUpload(ctx, &api.FinishUploadRequest{
 				UploadOperationId: "zzz",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 			assert.Loosely(t, err, should.ErrLike("no such upload operation"))
 		})
 	})
@@ -883,7 +883,7 @@ func TestCancelUpload(t *testing.T) {
 			_, err = impl.CancelUpload(ctx, &api.CancelUploadRequest{
 				UploadOperationId: op.OperationId,
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.FailedPrecondition))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.FailedPrecondition))
 			assert.Loosely(t, err, should.ErrLike("the operation is in state VERIFYING and can't be canceled"))
 		})
 	})

@@ -133,19 +133,19 @@ func TestMetadataFetching(t *testing.T) {
 
 		t.Run("GetPrefixMetadata bad prefix", func(t *ftt.Test) {
 			resp, err := callGet("a//", "user:top-owner@example.com")
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, resp, should.BeNil)
 		})
 
 		t.Run("GetInheritedPrefixMetadata bad prefix", func(t *ftt.Test) {
 			resp, err := callGetInherited("a//", "user:top-owner@example.com")
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, resp, should.BeNil)
 		})
 
 		t.Run("GetPrefixMetadata no metadata, caller has access", func(t *ftt.Test) {
 			resp, err := callGet("a/b", "user:top-owner@example.com")
-			assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 			assert.Loosely(t, resp, should.BeNil)
 		})
 
@@ -157,31 +157,31 @@ func TestMetadataFetching(t *testing.T) {
 
 		t.Run("GetPrefixMetadata no metadata, caller has no access", func(t *ftt.Test) {
 			resp, err := callGet("a/b", "user:someone-else@example.com")
-			assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 			assert.Loosely(t, resp, should.BeNil)
 			// Existing metadata that the caller has no access to produces same error,
 			// so unauthorized callers can't easily distinguish between the two.
 			resp, err = callGet("a/b/c/d", "user:someone-else@example.com")
-			assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 			assert.Loosely(t, resp, should.BeNil)
 			// Same for completely unknown prefix.
 			resp, err = callGet("zzz", "user:someone-else@example.com")
-			assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 			assert.Loosely(t, resp, should.BeNil)
 		})
 
 		t.Run("GetInheritedPrefixMetadata no metadata, caller has no access", func(t *ftt.Test) {
 			resp, err := callGetInherited("a/b", "user:someone-else@example.com")
-			assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 			assert.Loosely(t, resp, should.BeNil)
 			// Existing metadata that the caller has no access to produces same error,
 			// so unauthorized callers can't easily distinguish between the two.
 			resp, err = callGetInherited("a/b/c/d", "user:someone-else@example.com")
-			assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 			assert.Loosely(t, resp, should.BeNil)
 			// Same for completely unknown prefix.
 			resp, err = callGetInherited("zzz", "user:someone-else@example.com")
-			assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 			assert.Loosely(t, resp, should.BeNil)
 		})
 	})
@@ -289,7 +289,7 @@ func TestMetadataUpdating(t *testing.T) {
 			meta, err := callUpdate("user:top-owner@example.com", &api.PrefixMetadata{
 				Prefix: "a/b//",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, meta, should.BeNil)
 
 			meta, err = callUpdate("user:top-owner@example.com", &api.PrefixMetadata{
@@ -298,7 +298,7 @@ func TestMetadataUpdating(t *testing.T) {
 					{Role: api.Role_READER, Principals: []string{"huh?"}},
 				},
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, meta, should.BeNil)
 		})
 
@@ -306,14 +306,14 @@ func TestMetadataUpdating(t *testing.T) {
 			meta, err := callUpdate("user:unknown@example.com", &api.PrefixMetadata{
 				Prefix: "a/b",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 			assert.Loosely(t, meta, should.BeNil)
 
 			// Same as completely unknown prefix.
 			meta, err = callUpdate("user:unknown@example.com", &api.PrefixMetadata{
 				Prefix: "zzz",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 			assert.Loosely(t, meta, should.BeNil)
 		})
 
@@ -325,12 +325,12 @@ func TestMetadataUpdating(t *testing.T) {
 
 			// If the caller is a prefix owner, they see NotFound.
 			meta, err := callUpdate("user:top-owner@example.com", m)
-			assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 			assert.Loosely(t, meta, should.BeNil)
 
 			// Other callers just see regular PermissionDenined.
 			meta, err = callUpdate("user:unknown@example.com", m)
-			assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 			assert.Loosely(t, meta, should.BeNil)
 		})
 
@@ -341,7 +341,7 @@ func TestMetadataUpdating(t *testing.T) {
 
 			m.Fingerprint = "" // indicates the caller is expecting to create a new one
 			meta, err := callUpdate("user:top-owner@example.com", m)
-			assert.Loosely(t, status.Code(err), should.Equal(codes.AlreadyExists))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.AlreadyExists))
 			assert.Loosely(t, meta, should.BeNil)
 		})
 
@@ -357,7 +357,7 @@ func TestMetadataUpdating(t *testing.T) {
 
 			// Trying to do it again fails, 'm' is stale now.
 			_, err = callUpdate("user:top-owner@example.com", m)
-			assert.Loosely(t, status.Code(err), should.Equal(codes.FailedPrecondition))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.FailedPrecondition))
 		})
 	})
 }
@@ -432,13 +432,13 @@ func TestGetRolesInPrefixOnBehalfOf(t *testing.T) {
 
 		t.Run("Bad prefix", func(t *ftt.Test) {
 			_, err := call("///", "user:writer@example.com", true)
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("bad 'prefix'"))
 		})
 
 		t.Run("Not prefix viewer", func(t *ftt.Test) {
 			_, err := call("a/b/c/d", "user:writer@example.com", false)
-			assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 		})
 
 		t.Run("Disallowed identity types", func(t *ftt.Test) {
@@ -447,7 +447,7 @@ func TestGetRolesInPrefixOnBehalfOf(t *testing.T) {
 				assert.Loosely(t, err, should.BeNil)
 
 				_, err = call("a/b/c/d", ident, true)
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			}
 		})
 	})
@@ -518,7 +518,7 @@ func TestGetRolesInPrefix(t *testing.T) {
 
 		t.Run("Bad prefix", func(t *ftt.Test) {
 			_, err := call("///", "user:writer@example.com")
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("bad 'prefix'"))
 		})
 	})
@@ -787,19 +787,19 @@ func TestHideUnhidePackage(t *testing.T) {
 
 		t.Run("Bad package name", func(t *ftt.Test) {
 			_, err := impl.HidePackage(ctx, &api.PackageRequest{Package: "///"})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("invalid package name"))
 		})
 
 		t.Run("No access", func(t *ftt.Test) {
 			_, err := impl.HidePackage(ctx, &api.PackageRequest{Package: "zzz"})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 			assert.Loosely(t, err, should.ErrLike("not allowed to see it"))
 		})
 
 		t.Run("Missing package", func(t *ftt.Test) {
 			_, err := impl.HidePackage(ctx, &api.PackageRequest{Package: "a/b/c"})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 			assert.Loosely(t, err, should.ErrLike("no such package"))
 		})
 	})
@@ -849,7 +849,7 @@ func TestDeletePackage(t *testing.T) {
 			_, err = impl.DeletePackage(as("root@example.com"), &api.PackageRequest{
 				Package: "a/b",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 			assert.Loosely(t, err, should.ErrLike("no such package"))
 		})
 
@@ -857,7 +857,7 @@ func TestDeletePackage(t *testing.T) {
 			_, err := impl.DeletePackage(as("someone@example.com"), &api.PackageRequest{
 				Package: "a/b",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 			assert.Loosely(t, err, should.ErrLike("is not allowed to see it"))
 		})
 
@@ -865,13 +865,13 @@ func TestDeletePackage(t *testing.T) {
 			_, err := impl.DeletePackage(as("non-root-owner@example.com"), &api.PackageRequest{
 				Package: "a/b",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 			assert.Loosely(t, err, should.ErrLike("allowed only to service administrators"))
 		})
 
 		t.Run("Bad package name", func(t *ftt.Test) {
 			_, err := impl.DeletePackage(ctx, &api.PackageRequest{Package: "///"})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("invalid package name"))
 		})
 	})
@@ -1010,7 +1010,7 @@ func TestRegisterInstance(t *testing.T) {
 			_, err := impl.RegisterInstance(ctx, &api.Instance{
 				Package: "//a",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("bad 'package'"))
 		})
 
@@ -1022,7 +1022,7 @@ func TestRegisterInstance(t *testing.T) {
 					HexDigest: "abc",
 				},
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("bad 'instance'"))
 		})
 
@@ -1031,13 +1031,13 @@ func TestRegisterInstance(t *testing.T) {
 				Package:  "some/other/root",
 				Instance: inst.Instance,
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 			assert.Loosely(t, err, should.ErrLike(`prefix "some/other/root" doesn't exist or "user:owner@example.com" is not allowed to see it`))
 		})
 
 		t.Run("No owner access", func(t *ftt.Test) {
 			_, err := impl.RegisterInstance(as("reader@example.com"), inst)
-			assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 			assert.Loosely(t, err, should.ErrLike(`"user:reader@example.com" has no required WRITER role in prefix "a/b"`))
 		})
 	})
@@ -1330,7 +1330,7 @@ func TestListInstances(t *testing.T) {
 			_, err := impl.ListInstances(ctx, &api.ListInstancesRequest{
 				Package: "///",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("invalid package name"))
 		})
 
@@ -1339,7 +1339,7 @@ func TestListInstances(t *testing.T) {
 				Package:  "a/b",
 				PageSize: -1,
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("it should be non-negative"))
 		})
 
@@ -1348,7 +1348,7 @@ func TestListInstances(t *testing.T) {
 				Package:   "a/b",
 				PageToken: "zzzz",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("invalid cursor"))
 		})
 
@@ -1356,14 +1356,14 @@ func TestListInstances(t *testing.T) {
 			_, err := impl.ListInstances(ctx, &api.ListInstancesRequest{
 				Package: "z",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 		})
 
 		t.Run("No package", func(t *ftt.Test) {
 			_, err := impl.ListInstances(ctx, &api.ListInstancesRequest{
 				Package: "a/missing",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 		})
 
 		t.Run("Empty listing", func(t *ftt.Test) {
@@ -1472,7 +1472,7 @@ func TestSearchInstances(t *testing.T) {
 			_, err := impl.SearchInstances(ctx, &api.SearchInstancesRequest{
 				Package: "///",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("invalid package name"))
 		})
 
@@ -1481,7 +1481,7 @@ func TestSearchInstances(t *testing.T) {
 				Package:  "a/b",
 				PageSize: -1,
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("it should be non-negative"))
 		})
 
@@ -1490,7 +1490,7 @@ func TestSearchInstances(t *testing.T) {
 				Package:   "a/b",
 				PageToken: "zzzz",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("invalid cursor"))
 		})
 
@@ -1498,7 +1498,7 @@ func TestSearchInstances(t *testing.T) {
 			_, err := impl.SearchInstances(ctx, &api.SearchInstancesRequest{
 				Package: "a/b",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("bad 'tags': cannot be empty"))
 		})
 
@@ -1507,7 +1507,7 @@ func TestSearchInstances(t *testing.T) {
 				Package: "a/b",
 				Tags:    []*api.Tag{{Key: "", Value: "zz"}},
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike(`bad tag in 'tags': invalid tag key in ":zz"`))
 		})
 
@@ -1516,7 +1516,7 @@ func TestSearchInstances(t *testing.T) {
 				Package: "z",
 				Tags:    []*api.Tag{{Key: "a", Value: "b"}},
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 		})
 
 		t.Run("No package", func(t *ftt.Test) {
@@ -1524,7 +1524,7 @@ func TestSearchInstances(t *testing.T) {
 				Package: "a/missing",
 				Tags:    []*api.Tag{{Key: "a", Value: "b"}},
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 		})
 
 		t.Run("Empty results", func(t *ftt.Test) {
@@ -1655,7 +1655,7 @@ func TestRefs(t *testing.T) {
 						HexDigest: digest,
 					},
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("bad 'name'"))
 			})
 			t.Run("DeleteRef", func(t *ftt.Test) {
@@ -1663,7 +1663,7 @@ func TestRefs(t *testing.T) {
 					Name:    "bad:ref:name",
 					Package: "a/b/c",
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("bad 'name'"))
 			})
 		})
@@ -1678,7 +1678,7 @@ func TestRefs(t *testing.T) {
 						HexDigest: digest,
 					},
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("bad 'package'"))
 			})
 			t.Run("DeleteRef", func(t *ftt.Test) {
@@ -1686,14 +1686,14 @@ func TestRefs(t *testing.T) {
 					Name:    "latest",
 					Package: "///",
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("bad 'package'"))
 			})
 			t.Run("ListRefs", func(t *ftt.Test) {
 				_, err := impl.ListRefs(ctx, &api.ListRefsRequest{
 					Package: "///",
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("bad 'package'"))
 			})
 		})
@@ -1708,7 +1708,7 @@ func TestRefs(t *testing.T) {
 						HexDigest: digest,
 					},
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 				assert.Loosely(t, err, should.ErrLike("is not allowed to see it"))
 			})
 			t.Run("DeleteRef", func(t *ftt.Test) {
@@ -1716,14 +1716,14 @@ func TestRefs(t *testing.T) {
 					Name:    "latest",
 					Package: "z",
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 				assert.Loosely(t, err, should.ErrLike("is not allowed to see it"))
 			})
 			t.Run("ListRefs", func(t *ftt.Test) {
 				_, err := impl.ListRefs(ctx, &api.ListRefsRequest{
 					Package: "z",
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 				assert.Loosely(t, err, should.ErrLike("is not allowed to see it"))
 			})
 		})
@@ -1738,7 +1738,7 @@ func TestRefs(t *testing.T) {
 						HexDigest: digest,
 					},
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 				assert.Loosely(t, err, should.ErrLike("no such package"))
 			})
 			t.Run("DeleteRef", func(t *ftt.Test) {
@@ -1746,14 +1746,14 @@ func TestRefs(t *testing.T) {
 					Name:    "latest",
 					Package: "a/b/z",
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 				assert.Loosely(t, err, should.ErrLike("no such package"))
 			})
 			t.Run("ListRefs", func(t *ftt.Test) {
 				_, err := impl.ListRefs(ctx, &api.ListRefsRequest{
 					Package: "a/b/z",
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 				assert.Loosely(t, err, should.ErrLike("no such package"))
 			})
 		})
@@ -1767,7 +1767,7 @@ func TestRefs(t *testing.T) {
 					HexDigest: "123",
 				},
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("bad 'instance'"))
 		})
 
@@ -1780,7 +1780,7 @@ func TestRefs(t *testing.T) {
 					HexDigest: strings.Repeat("b", 40),
 				},
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 			assert.Loosely(t, err, should.ErrLike("no such instance"))
 		})
 
@@ -1794,7 +1794,7 @@ func TestRefs(t *testing.T) {
 					HexDigest: digest,
 				},
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.FailedPrecondition))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.FailedPrecondition))
 			assert.Loosely(t, err, should.ErrLike("the instance is not ready yet, pending processors: proc"))
 		})
 
@@ -1808,7 +1808,7 @@ func TestRefs(t *testing.T) {
 					HexDigest: digest,
 				},
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.Aborted))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.Aborted))
 			assert.Loosely(t, err, should.ErrLike("some processors failed to process this instance: proc"))
 		})
 	})
@@ -1914,7 +1914,7 @@ func TestTags(t *testing.T) {
 					Instance: objRef,
 					Tags:     tags("a:0"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("bad 'package'"))
 			})
 			t.Run("DetachTags", func(t *ftt.Test) {
@@ -1923,7 +1923,7 @@ func TestTags(t *testing.T) {
 					Instance: objRef,
 					Tags:     tags("a:0"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("bad 'package'"))
 			})
 		})
@@ -1934,7 +1934,7 @@ func TestTags(t *testing.T) {
 					Package: "a/b/c",
 					Tags:    tags("a:0"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("bad 'instance'"))
 			})
 			t.Run("DetachTags", func(t *ftt.Test) {
@@ -1942,7 +1942,7 @@ func TestTags(t *testing.T) {
 					Package: "a/b/c",
 					Tags:    tags("a:0"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("bad 'instance'"))
 			})
 		})
@@ -1953,7 +1953,7 @@ func TestTags(t *testing.T) {
 					Package:  "a/b/c",
 					Instance: objRef,
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("cannot be empty"))
 			})
 			t.Run("DetachTags", func(t *ftt.Test) {
@@ -1961,7 +1961,7 @@ func TestTags(t *testing.T) {
 					Package:  "a/b/c",
 					Instance: objRef,
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("cannot be empty"))
 			})
 		})
@@ -1973,7 +1973,7 @@ func TestTags(t *testing.T) {
 					Instance: objRef,
 					Tags:     []*api.Tag{{Key: ":"}},
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike(`invalid tag key`))
 			})
 			t.Run("DetachTags", func(t *ftt.Test) {
@@ -1982,7 +1982,7 @@ func TestTags(t *testing.T) {
 					Instance: objRef,
 					Tags:     []*api.Tag{{Key: ":"}},
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike(`invalid tag key`))
 			})
 		})
@@ -1994,7 +1994,7 @@ func TestTags(t *testing.T) {
 					Instance: objRef,
 					Tags:     tags("good:tag"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 				assert.Loosely(t, err, should.ErrLike("has no required WRITER role"))
 			})
 			t.Run("DetachTags", func(t *ftt.Test) {
@@ -2003,7 +2003,7 @@ func TestTags(t *testing.T) {
 					Instance: objRef,
 					Tags:     tags("good:tag"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 				assert.Loosely(t, err, should.ErrLike("has no required OWNER role"))
 			})
 		})
@@ -2015,7 +2015,7 @@ func TestTags(t *testing.T) {
 					Instance: objRef,
 					Tags:     tags("a:0"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 				assert.Loosely(t, err, should.ErrLike("no such package"))
 			})
 			t.Run("DetachTags", func(t *ftt.Test) {
@@ -2024,7 +2024,7 @@ func TestTags(t *testing.T) {
 					Instance: objRef,
 					Tags:     tags("a:0"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 				assert.Loosely(t, err, should.ErrLike("no such package"))
 			})
 		})
@@ -2040,7 +2040,7 @@ func TestTags(t *testing.T) {
 					Instance: missingRef,
 					Tags:     tags("a:0"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 				assert.Loosely(t, err, should.ErrLike("no such instance"))
 			})
 			t.Run("DetachTags", func(t *ftt.Test) {
@@ -2050,7 +2050,7 @@ func TestTags(t *testing.T) {
 					Instance: missingRef,
 					Tags:     tags("a:0"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 				assert.Loosely(t, err, should.ErrLike("no such instance"))
 			})
 		})
@@ -2187,7 +2187,7 @@ func TestInstanceMetadata(t *testing.T) {
 					Instance: objRef,
 					Metadata: md("k:0", "k:1"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("bad 'package'"))
 			})
 			t.Run("DetachMetadata", func(t *ftt.Test) {
@@ -2196,7 +2196,7 @@ func TestInstanceMetadata(t *testing.T) {
 					Instance: objRef,
 					Metadata: md("k:0", "k:1"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("bad 'package'"))
 			})
 			t.Run("ListMetadata", func(t *ftt.Test) {
@@ -2204,7 +2204,7 @@ func TestInstanceMetadata(t *testing.T) {
 					Package:  "a/b//",
 					Instance: objRef,
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("bad 'package'"))
 			})
 		})
@@ -2215,7 +2215,7 @@ func TestInstanceMetadata(t *testing.T) {
 					Package:  "a/b/c",
 					Metadata: md("k:0", "k:1"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("bad 'instance'"))
 			})
 			t.Run("DetachMetadata", func(t *ftt.Test) {
@@ -2223,14 +2223,14 @@ func TestInstanceMetadata(t *testing.T) {
 					Package:  "a/b/c",
 					Metadata: md("k:0", "k:1"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("bad 'instance'"))
 			})
 			t.Run("ListMetadata", func(t *ftt.Test) {
 				_, err := impl.ListMetadata(as("reader@example.com"), &api.ListMetadataRequest{
 					Package: "a/b/c",
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("bad 'instance'"))
 			})
 		})
@@ -2241,7 +2241,7 @@ func TestInstanceMetadata(t *testing.T) {
 					Package:  "a/b/c",
 					Instance: objRef,
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("cannot be empty"))
 			})
 			t.Run("DetachMetadata", func(t *ftt.Test) {
@@ -2249,7 +2249,7 @@ func TestInstanceMetadata(t *testing.T) {
 					Package:  "a/b/c",
 					Instance: objRef,
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("cannot be empty"))
 			})
 		})
@@ -2261,7 +2261,7 @@ func TestInstanceMetadata(t *testing.T) {
 					Instance: objRef,
 					Metadata: md("ZZZ:0"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike(`invalid metadata key`))
 			})
 			t.Run("DetachMetadata", func(t *ftt.Test) {
@@ -2270,7 +2270,7 @@ func TestInstanceMetadata(t *testing.T) {
 					Instance: objRef,
 					Metadata: md("ZZZ:0"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike(`invalid metadata key`))
 			})
 			t.Run("ListMetadata", func(t *ftt.Test) {
@@ -2279,7 +2279,7 @@ func TestInstanceMetadata(t *testing.T) {
 					Instance: objRef,
 					Keys:     []string{"ZZZ"},
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike(`invalid metadata key`))
 			})
 		})
@@ -2291,7 +2291,7 @@ func TestInstanceMetadata(t *testing.T) {
 					Instance: objRef,
 					Metadata: md("k:" + strings.Repeat("z", 512*1024+1)),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike(`metadata with key "k": the metadata value is too long`))
 			})
 			t.Run("DetachMetadata", func(t *ftt.Test) {
@@ -2300,7 +2300,7 @@ func TestInstanceMetadata(t *testing.T) {
 					Instance: objRef,
 					Metadata: md("k:" + strings.Repeat("z", 512*1024+1)),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike(`metadata with key "k": the metadata value is too long`))
 			})
 		})
@@ -2313,7 +2313,7 @@ func TestInstanceMetadata(t *testing.T) {
 				Instance: objRef,
 				Metadata: m,
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike(`metadata with key "k": bad content type "zzz zzz`))
 		})
 
@@ -2325,7 +2325,7 @@ func TestInstanceMetadata(t *testing.T) {
 					{Fingerprint: "bad"},
 				},
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike(`bad metadata fingerprint "bad"`))
 		})
 
@@ -2336,7 +2336,7 @@ func TestInstanceMetadata(t *testing.T) {
 					Instance: objRef,
 					Metadata: md("k:0", "k:1"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 				assert.Loosely(t, err, should.ErrLike("has no required WRITER role"))
 			})
 			t.Run("DetachMetadata", func(t *ftt.Test) {
@@ -2345,7 +2345,7 @@ func TestInstanceMetadata(t *testing.T) {
 					Instance: objRef,
 					Metadata: md("k:0", "k:1"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 				assert.Loosely(t, err, should.ErrLike("has no required OWNER role"))
 			})
 			t.Run("ListMetadata", func(t *ftt.Test) {
@@ -2353,7 +2353,7 @@ func TestInstanceMetadata(t *testing.T) {
 					Package:  "a/b/c",
 					Instance: objRef,
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 				assert.Loosely(t, err, should.ErrLike("is not allowed to see it"))
 			})
 		})
@@ -2365,7 +2365,7 @@ func TestInstanceMetadata(t *testing.T) {
 					Instance: objRef,
 					Metadata: md("k:0", "k:1"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 				assert.Loosely(t, err, should.ErrLike("no such package"))
 			})
 			t.Run("DetachMetadata", func(t *ftt.Test) {
@@ -2374,7 +2374,7 @@ func TestInstanceMetadata(t *testing.T) {
 					Instance: objRef,
 					Metadata: md("k:0", "k:1"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 				assert.Loosely(t, err, should.ErrLike("no such package"))
 			})
 			t.Run("ListMetadata", func(t *ftt.Test) {
@@ -2382,7 +2382,7 @@ func TestInstanceMetadata(t *testing.T) {
 					Package:  "a/b/c/missing",
 					Instance: objRef,
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 				assert.Loosely(t, err, should.ErrLike("no such package"))
 			})
 		})
@@ -2398,7 +2398,7 @@ func TestInstanceMetadata(t *testing.T) {
 					Instance: missingRef,
 					Metadata: md("k:0", "k:1"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 				assert.Loosely(t, err, should.ErrLike("no such instance"))
 			})
 			t.Run("DetachMetadata", func(t *ftt.Test) {
@@ -2407,7 +2407,7 @@ func TestInstanceMetadata(t *testing.T) {
 					Instance: missingRef,
 					Metadata: md("k:0", "k:1"),
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 				assert.Loosely(t, err, should.ErrLike("no such instance"))
 			})
 			t.Run("ListMetadata", func(t *ftt.Test) {
@@ -2415,7 +2415,7 @@ func TestInstanceMetadata(t *testing.T) {
 					Package:  "a/b/c",
 					Instance: missingRef,
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 				assert.Loosely(t, err, should.ErrLike("no such instance"))
 			})
 		})
@@ -2480,7 +2480,7 @@ func TestResolveVersion(t *testing.T) {
 				Package: "///",
 				Version: "latest",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("bad 'package'"))
 		})
 
@@ -2489,7 +2489,7 @@ func TestResolveVersion(t *testing.T) {
 				Package: "a/pkg",
 				Version: "::",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("bad 'version'"))
 		})
 
@@ -2498,7 +2498,7 @@ func TestResolveVersion(t *testing.T) {
 				Package: "b",
 				Version: "latest",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 			assert.Loosely(t, err, should.ErrLike("is not allowed to see it"))
 		})
 
@@ -2507,7 +2507,7 @@ func TestResolveVersion(t *testing.T) {
 				Package: "a/b",
 				Version: "latest",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 			assert.Loosely(t, err, should.ErrLike("no such package"))
 		})
 
@@ -2516,7 +2516,7 @@ func TestResolveVersion(t *testing.T) {
 				Package: "a/pkg",
 				Version: strings.Repeat("f", 40),
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 			assert.Loosely(t, err, should.ErrLike("no such instance"))
 		})
 
@@ -2525,7 +2525,7 @@ func TestResolveVersion(t *testing.T) {
 				Package: "a/pkg",
 				Version: "missing",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 			assert.Loosely(t, err, should.ErrLike("no such ref"))
 		})
 
@@ -2534,7 +2534,7 @@ func TestResolveVersion(t *testing.T) {
 				Package: "a/pkg",
 				Version: "ver:missing",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 			assert.Loosely(t, err, should.ErrLike("no such tag"))
 		})
 
@@ -2543,7 +2543,7 @@ func TestResolveVersion(t *testing.T) {
 				Package: "a/pkg",
 				Version: "ver:ambiguous",
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.FailedPrecondition))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.FailedPrecondition))
 			assert.Loosely(t, err, should.ErrLike("ambiguity when resolving the tag"))
 		})
 	})
@@ -2601,7 +2601,7 @@ func TestGetInstanceURLAndDownloads(t *testing.T) {
 					Package:  "///",
 					Instance: inst.Proto().Instance,
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("bad 'package'"))
 			})
 
@@ -2613,7 +2613,7 @@ func TestGetInstanceURLAndDownloads(t *testing.T) {
 						HexDigest: "huh",
 					},
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("bad 'instance'"))
 			})
 
@@ -2622,7 +2622,7 @@ func TestGetInstanceURLAndDownloads(t *testing.T) {
 					Package:  "b",
 					Instance: inst.Proto().Instance,
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 				assert.Loosely(t, err, should.ErrLike("is not allowed to see it"))
 			})
 
@@ -2631,7 +2631,7 @@ func TestGetInstanceURLAndDownloads(t *testing.T) {
 					Package:  "a/missing",
 					Instance: inst.Proto().Instance,
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 				assert.Loosely(t, err, should.ErrLike("no such package"))
 			})
 
@@ -2643,7 +2643,7 @@ func TestGetInstanceURLAndDownloads(t *testing.T) {
 						HexDigest: strings.Repeat("f", 40),
 					},
 				})
-				assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 				assert.Loosely(t, err, should.ErrLike("no such instance"))
 			})
 		})
@@ -2849,7 +2849,7 @@ func TestDescribeInstance(t *testing.T) {
 				Package:  "///",
 				Instance: inst.Proto().Instance,
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("bad 'package'"))
 		})
 
@@ -2861,7 +2861,7 @@ func TestDescribeInstance(t *testing.T) {
 					HexDigest: "huh",
 				},
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			assert.Loosely(t, err, should.ErrLike("bad 'instance'"))
 		})
 
@@ -2870,7 +2870,7 @@ func TestDescribeInstance(t *testing.T) {
 				Package:  "b",
 				Instance: inst.Proto().Instance,
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 			assert.Loosely(t, err, should.ErrLike("is not allowed to see it"))
 		})
 
@@ -2879,7 +2879,7 @@ func TestDescribeInstance(t *testing.T) {
 				Package:  "a/missing",
 				Instance: inst.Proto().Instance,
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 			assert.Loosely(t, err, should.ErrLike("no such package"))
 		})
 
@@ -2891,7 +2891,7 @@ func TestDescribeInstance(t *testing.T) {
 					HexDigest: strings.Repeat("f", 40),
 				},
 			})
-			assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 			assert.Loosely(t, err, should.ErrLike("no such instance"))
 		})
 	})
@@ -3345,26 +3345,26 @@ func TestClientBootstrap(t *testing.T) {
 
 			t.Run("Bad package name", func(t *ftt.Test) {
 				_, err := call("not/a/client", goodDigest)
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("not a CIPD client package"))
 			})
 
 			t.Run("Bad instance ref", func(t *ftt.Test) {
 				_, err := call(goodPkg, "not-an-id")
-				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 				assert.Loosely(t, err, should.ErrLike("invalid SHA256 hex digest"))
 			})
 
 			t.Run("Missing instance", func(t *ftt.Test) {
 				_, err := call(goodPkg, strings.Repeat("e", 64))
-				assert.Loosely(t, status.Code(err), should.Equal(codes.NotFound))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 				assert.Loosely(t, err, should.ErrLike("no such instance"))
 			})
 
 			t.Run("No access", func(t *ftt.Test) {
 				ctx = as("someone@example.com")
 				_, err := call(goodPkg, goodDigest)
-				assert.Loosely(t, status.Code(err), should.Equal(codes.PermissionDenied))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 				assert.Loosely(t, err, should.ErrLike("not allowed to see it"))
 			})
 
@@ -3374,7 +3374,7 @@ func TestClientBootstrap(t *testing.T) {
 				datastore.Put(ctx, inst)
 
 				_, err := call(goodPkg, goodDigest)
-				assert.Loosely(t, status.Code(err), should.Equal(codes.FailedPrecondition))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.FailedPrecondition))
 				assert.Loosely(t, err, should.ErrLike("the instance is not ready yet"))
 			})
 
@@ -3382,7 +3382,7 @@ func TestClientBootstrap(t *testing.T) {
 				setup(nil, "BOOM")
 
 				_, err := call(goodPkg, goodDigest)
-				assert.Loosely(t, status.Code(err), should.Equal(codes.Aborted))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.Aborted))
 				assert.Loosely(t, err, should.ErrLike("some processors failed to process this instance"))
 			})
 		})

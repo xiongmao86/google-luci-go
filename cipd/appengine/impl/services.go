@@ -23,6 +23,7 @@ import (
 	"flag"
 
 	"go.chromium.org/luci/config/server/cfgmodule"
+	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/bqlog"
 	"go.chromium.org/luci/server/cron"
@@ -97,6 +98,8 @@ func Main(extra []module.Module, cb func(srv *server.Server, svc *Services) erro
 			return err
 		}
 		srv.Context = ev.RegisterSink(srv.Context, &tq.Default, srv.Options.Prod)
+
+		srv.RegisterUnifiedServerInterceptors(grpcutil.GRPCifyAndLogErrInterceptor)
 
 		internalCAS := cas.Internal(&tq.Default, &bqlog.Default, s, &srv.Options)
 		return cb(srv, &Services{

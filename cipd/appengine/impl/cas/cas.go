@@ -139,8 +139,6 @@ func (s *storageImpl) registerTasks() {
 
 // GetReader is part of StorageServer interface.
 func (s *storageImpl) GetReader(ctx context.Context, ref *api.ObjectRef) (r gs.Reader, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	if err = common.ValidateObjectRef(ref, common.KnownHash); err != nil {
 		return nil, errors.Fmt("bad ref: %w", err)
 	}
@@ -158,8 +156,6 @@ func (s *storageImpl) GetReader(ctx context.Context, ref *api.ObjectRef) (r gs.R
 
 // GetObjectURL implements the corresponding RPC method, see the proto doc.
 func (s *storageImpl) GetObjectURL(ctx context.Context, r *api.GetObjectURLRequest) (resp *api.ObjectURL, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	if err := common.ValidateObjectRef(r.Object, common.KnownHash); err != nil {
 		return nil, errors.Fmt("bad 'object' field: %w", err)
 	}
@@ -180,8 +176,6 @@ func (s *storageImpl) GetObjectURL(ctx context.Context, r *api.GetObjectURLReque
 
 // BeginUpload implements the corresponding RPC method, see the proto doc.
 func (s *storageImpl) BeginUpload(ctx context.Context, r *api.BeginUploadRequest) (resp *api.UploadOperation, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	// Either Object or HashAlgo should be given. If both are, algos must match.
 	var hashAlgo api.HashAlgo
 	var hexDigest string
@@ -276,8 +270,6 @@ func (s *storageImpl) BeginUpload(ctx context.Context, r *api.BeginUploadRequest
 
 // FinishUpload implements the corresponding RPC method, see the proto doc.
 func (s *storageImpl) FinishUpload(ctx context.Context, r *api.FinishUploadRequest) (resp *api.UploadOperation, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	if r.ForceHash != nil {
 		if err := common.ValidateObjectRef(r.ForceHash, common.KnownHash); err != nil {
 			return nil, errors.Fmt("bad 'force_hash' field: %w", err)
@@ -322,8 +314,6 @@ func (s *storageImpl) FinishUpload(ctx context.Context, r *api.FinishUploadReque
 
 // CancelUpload implements the corresponding RPC method, see the proto doc.
 func (s *storageImpl) CancelUpload(ctx context.Context, r *api.CancelUploadRequest) (resp *api.UploadOperation, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	handleOpStatus := func(op *upload.Operation) (*api.UploadOperation, error) {
 		if op.Status == api.UploadStatus_ERRORED || op.Status == api.UploadStatus_CANCELED {
 			return op.ToProto(r.UploadOperationId), nil
