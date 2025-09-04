@@ -34,6 +34,24 @@
       "parentUuid": "40195465_2d3ec5a4",
       "revId": "c247d5e4eb112f3e5a9273bb85205c4c9950a0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "276c8fcb_62880d08",
+        "filename": "bisection/compilefailureanalysis/compile_failure_analysis.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-09-04T02:00:20Z",
+      "side": 0,
+      "message": "I think without the compile targets, the bisection will be slower, reducing the effectiveness of the tool. Maybe it\u0027s somewhere else.\n\n I\u0027ve commented to ask the question to Ben.",
+      "parentUuid": "1f8c782e_c1e74bee",
+      "revId": "c247d5e4eb112f3e5a9273bb85205c4c9950a0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
