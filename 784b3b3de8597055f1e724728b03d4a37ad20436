@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81759916_2c0f5176",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-04T12:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "962c257f_e42ad822",
+      "range": {
+        "startLine": 163,
+        "startChar": 26,
+        "endLine": 163,
+        "endChar": 53
+      },
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1844ea35_bcdd174e",
@@ -77,6 +101,30 @@
       "writtenOn": "2025-09-04T02:58:48Z",
       "side": 1,
       "message": "optional/FYI: reference type is not needed, the empty value of workunits.ID can be distinguished by testing if value is (workunits.ID{}), which is what we do elsewhere.",
+      "range": {
+        "startLine": 167,
+        "startChar": 26,
+        "endLine": 167,
+        "endChar": 27
+      },
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6194bfe_50008e0f",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-04T12:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1844ea35_bcdd174e",
       "range": {
         "startLine": 167,
         "startChar": 26,
@@ -110,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5637dba0_3681da01",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-04T12:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0f1c60b_a32f3116",
+      "range": {
+        "startLine": 185,
+        "startChar": 126,
+        "endLine": 185,
+        "endChar": 127
+      },
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99b09b10_70665cbd",
@@ -123,6 +195,30 @@
       "writtenOn": "2025-09-04T02:58:48Z",
       "side": 1,
       "message": "typo: Request",
+      "range": {
+        "startLine": 203,
+        "startChar": 62,
+        "endLine": 203,
+        "endChar": 68
+      },
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c90b9b_6c99d27d",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-04T12:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99b09b10_70665cbd",
       "range": {
         "startLine": 203,
         "startChar": 62,
@@ -173,6 +269,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88fb864_b430155e",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-04T12:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ab8fdd9_b35a5cad",
+      "range": {
+        "startLine": 404,
+        "startChar": 55,
+        "endLine": 404,
+        "endChar": 56
+      },
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38d12495_b17c28d9",
@@ -186,6 +306,24 @@
       "writtenOn": "2025-09-04T02:58:48Z",
       "side": 1,
       "message": "suggest to interleave inside WorkUnits table for small data locality benefit.\nsuggest to rename to WorkUnitUpdateRequests to keep the tables close together in Pantheon UI (when sorted alphabetically).",
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd56991b_1b178ebd",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-04T12:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38d12495_b17c28d9",
       "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -213,6 +351,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "591aeb55_d8b3c5c9",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-04T12:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87525726_7677a312",
+      "range": {
+        "startLine": 422,
+        "startChar": 55,
+        "endLine": 422,
+        "endChar": 56
+      },
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3014fc5_15f7b517",
@@ -230,6 +392,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d63bdf3_d1c33e88",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-04T12:00:27Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e3014fc5_15f7b517",
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ed276b2_927d245d",
@@ -243,6 +423,30 @@
       "writtenOn": "2025-09-04T02:58:48Z",
       "side": 1,
       "message": "reminder to update this if updating the method name as suggested above.",
+      "range": {
+        "startLine": 625,
+        "startChar": 51,
+        "endLine": 625,
+        "endChar": 78
+      },
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adaceae8_011dd8ed",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-04T12:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ed276b2_927d245d",
       "range": {
         "startLine": 625,
         "startChar": 51,
