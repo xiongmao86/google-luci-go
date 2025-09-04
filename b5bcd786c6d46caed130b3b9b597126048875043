@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad7d6187_81cd528e",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/main_metrics.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-09-04T13:06:43Z",
+      "side": 1,
+      "message": "This should be `chromeos`\u0027s total (And also take a look on the other total\u0027s as well).",
+      "revId": "b5bcd786c6d46caed130b3b9b597126048875043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
