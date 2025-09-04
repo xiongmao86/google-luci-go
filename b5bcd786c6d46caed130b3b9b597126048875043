@@ -34,6 +34,24 @@
       "parentUuid": "ad7d6187_81cd528e",
       "revId": "b5bcd786c6d46caed130b3b9b597126048875043",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebd87df5_661a79e5",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/main_metrics.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-09-04T18:25:05Z",
+      "side": 1,
+      "message": "That\u0027s also true. Sure that works in that case.",
+      "parentUuid": "93bdc22b_fa0a1f91",
+      "revId": "b5bcd786c6d46caed130b3b9b597126048875043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
