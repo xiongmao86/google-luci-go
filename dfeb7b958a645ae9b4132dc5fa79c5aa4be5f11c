@@ -52,6 +52,24 @@
       "parentUuid": "7dd19149_4f2e2c6f",
       "revId": "dfeb7b958a645ae9b4132dc5fa79c5aa4be5f11c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af357a8f_1e99ff25",
+        "filename": "bisection/compilefailureanalysis/compilelog/compile_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-09-04T21:19:31Z",
+      "side": 1,
+      "message": "Yes, it would be helpful to get that arg restored. @jwata@google.com will it take a lot of work?",
+      "parentUuid": "018a5ac5_59191fcf",
+      "revId": "dfeb7b958a645ae9b4132dc5fa79c5aa4be5f11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
