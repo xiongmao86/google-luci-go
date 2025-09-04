@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ae1f161_f5912dab",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/alerts_side_nav.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-04T05:47:26Z",
+      "side": 1,
+      "message": "nit: should this be stored somewhere, perhaps local storage or the url?a",
+      "revId": "587d5be1bcdf5a4700c3a9795b9f1064c14f7933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
