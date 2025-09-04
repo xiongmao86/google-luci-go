@@ -70,6 +70,24 @@
       "parentUuid": "018a5ac5_59191fcf",
       "revId": "dfeb7b958a645ae9b4132dc5fa79c5aa4be5f11c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c27a6a1_39d31792",
+        "filename": "bisection/compilefailureanalysis/compilelog/compile_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-09-04T23:51:50Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t support `ninja_info` when I switched to Siso since I couldn\u0027t find the usage. It\u0027s been a year or so since we switched, though.\n\nDoes it need to be JSON formatted? or Is `siso_output` sufficient? `siso_output` also contains all the outputs for the failed commands.\nhttps://screenshot.googleplex.com/8cqFpuWSJGejti3",
+      "parentUuid": "af357a8f_1e99ff25",
+      "revId": "dfeb7b958a645ae9b4132dc5fa79c5aa4be5f11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
