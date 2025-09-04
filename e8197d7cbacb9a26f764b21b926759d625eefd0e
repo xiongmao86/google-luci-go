@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a747fd21_38a2d0e2",
+        "filename": "resultai/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-04T21:28:51Z",
+      "side": 1,
+      "message": "I presume you don\u0027t need this anymore?  We don\u0027t want the PII in the logs.",
+      "revId": "e8197d7cbacb9a26f764b21b926759d625eefd0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa7a31bd_5d577bdf",
+        "filename": "resultai/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-04T21:28:51Z",
+      "side": 1,
+      "message": "Please remove, we don\u0027t want PII in the logs.",
+      "range": {
+        "startLine": 46,
+        "startChar": 91,
+        "endLine": 46,
+        "endChar": 116
+      },
+      "revId": "e8197d7cbacb9a26f764b21b926759d625eefd0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ca34e0d_b0ceff0e",
+        "filename": "resultai/server/prompt.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-04T21:28:51Z",
+      "side": 1,
+      "message": "You need to use a decorated server so you can grpcify the error statuses on return.",
+      "revId": "e8197d7cbacb9a26f764b21b926759d625eefd0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18223f1d_24302a22",
+        "filename": "resultai/server/prompt.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-04T21:28:51Z",
+      "side": 1,
+      "message": "nit: You probably want to parse these once on server creation rather than repeatedly for each request.",
+      "revId": "e8197d7cbacb9a26f764b21b926759d625eefd0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
