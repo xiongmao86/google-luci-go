@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "885aa826_0be4d6ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-04T02:58:48Z",
+      "side": 1,
+      "message": "Yay 😊",
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74c3f13_9b10097e",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-04T02:58:48Z",
+      "side": 1,
+      "message": "This is totally fine. If anyone complains, we have the timestamp and can use Spanner version history to read at that snapshot.",
+      "range": {
+        "startLine": 95,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 33
+      },
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962c257f_e42ad822",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-04T02:58:48Z",
+      "side": 1,
+      "message": "naming: CheckUpdateWorkUnitRequestsExist  (or something else with a verb to make the method name flow better?)",
+      "range": {
+        "startLine": 163,
+        "startChar": 26,
+        "endLine": 163,
+        "endChar": 53
+      },
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1844ea35_bcdd174e",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-04T02:58:48Z",
+      "side": 1,
+      "message": "optional/FYI: reference type is not needed, the empty value of workunits.ID can be distinguished by testing if value is (workunits.ID{}), which is what we do elsewhere.",
+      "range": {
+        "startLine": 167,
+        "startChar": 26,
+        "endLine": 167,
+        "endChar": 27
+      },
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0f1c60b_a32f3116",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-04T02:58:48Z",
+      "side": 1,
+      "message": "maybe insert: \", but not others. This suggests that the same request_id was used for requests with different parameters, which is not supported.\"",
+      "range": {
+        "startLine": 185,
+        "startChar": 126,
+        "endLine": 185,
+        "endChar": 127
+      },
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99b09b10_70665cbd",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-04T02:58:48Z",
+      "side": 1,
+      "message": "typo: Request",
+      "range": {
+        "startLine": 203,
+        "startChar": 62,
+        "endLine": 203,
+        "endChar": 68
+      },
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c381d9de_7bb1c565",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-04T02:58:48Z",
+      "side": 1,
+      "message": "Storage size check.\n\nCurrent usage is 10M update requests/month. Record size - I\u0027m guessing \u003c200 bytes (UUID is 36, the timestamps are 8, the identity is maybe 50-100, same with the ID).\n\nRetention time\n\u003d 1 day + (up to 3 days (to apply TTL [1])) + 7 days (Spanner version retention).\n\u003d 8 to 11 days.\n\nLet\u0027s assume we keep 5M rows. Stored size: 1 GB.\n\nEven if AnTS convergence increases WU/WU update count by 10x, the space used is still negligable.\n\nLGTM.\n\n[1] https://cloud.google.com/spanner/docs/ttl",
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ab8fdd9_b35a5cad",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-04T02:58:48Z",
+      "side": 1,
+      "message": "optional: I\u0027m tempted to anchor this to 6 days which is the duration update tokens last. Beyond that any idempotent RPC retry will fail anyway as it will not be authorizable. That makes documenting the idempotence interval on the API moot, even if arguably, one day is already more than long enough for currently expected uses.",
+      "range": {
+        "startLine": 404,
+        "startChar": 55,
+        "endLine": 404,
+        "endChar": 56
+      },
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d12495_b17c28d9",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-04T02:58:48Z",
+      "side": 1,
+      "message": "suggest to interleave inside WorkUnits table for small data locality benefit.\nsuggest to rename to WorkUnitUpdateRequests to keep the tables close together in Pantheon UI (when sorted alphabetically).",
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87525726_7677a312",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-04T02:58:48Z",
+      "side": 1,
+      "message": "optional: ditto here (6)",
+      "range": {
+        "startLine": 422,
+        "startChar": 55,
+        "endLine": 422,
+        "endChar": 56
+      },
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3014fc5_15f7b517",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-04T02:58:48Z",
+      "side": 1,
+      "message": "suggest to interleave inside RootInvocations table for small data locality benefit (transaction only hits on Spanner shard).\nsuggest to rename to RootInvocationUpdateRequests to keep the tables close together in Pantheon UI (when sorted alphabetically).",
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ed276b2_927d245d",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-04T02:58:48Z",
+      "side": 1,
+      "message": "reminder to update this if updating the method name as suggested above.",
+      "range": {
+        "startLine": 625,
+        "startChar": 51,
+        "endLine": 625,
+        "endChar": 78
+      },
+      "revId": "784b3b3de8597055f1e724728b03d4a37ad20436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
