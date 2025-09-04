@@ -70,6 +70,24 @@
       "parentUuid": "276c8fcb_62880d08",
       "revId": "c247d5e4eb112f3e5a9273bb85205c4c9950a0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01309974_8b311fa6",
+        "filename": "bisection/compilefailureanalysis/compile_failure_analysis.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-09-04T19:30:19Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "26edd6ba_5304c16a",
+      "revId": "c247d5e4eb112f3e5a9273bb85205c4c9950a0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
