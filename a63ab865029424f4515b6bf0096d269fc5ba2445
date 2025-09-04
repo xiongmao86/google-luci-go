@@ -34,6 +34,24 @@
       "parentUuid": "0b160d91_11e7d084",
       "revId": "a63ab865029424f4515b6bf0096d269fc5ba2445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d82a2f_5de072a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-04T10:59:54Z",
+      "side": 1,
+      "message": "Ok, there\u0027s a lot to consider then. I\u0027ll abandon this cl for the moment and I added this feature as a potential OKR for Q4",
+      "parentUuid": "f547a661_41b68b1c",
+      "revId": "a63ab865029424f4515b6bf0096d269fc5ba2445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
