@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78bba9f5_02de5895",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-09-04T21:35:05Z",
+      "side": 1,
+      "message": "I suspected that we would want to do all of those log extraction from AI Server instead of here. So please wait for Matthew to confirm first before landing this CL.\n\nI\u0027m also OK with landing the CL to verify the change before moving it to LUCI AI, if it would unblock you. But I think it\u0027s better to do this in AI server, per proposal\n\n\"LUCI ResultAI server which will gather the data for and execute the AI prompt for LUCI Bisection LLM Analysis\"\n\nAnyway, let\u0027s wait for confirmation from Matthew.",
+      "revId": "34511e8c52154451d39326a7e70ecd91d81e928d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97896f42_8dc20fd8",
+        "filename": "bisection/compilefailureanalysis/compilelog/compile_log_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-09-04T21:35:05Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint...\n\n\nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint run --fix bisection/compilefailureanalysis/compilelog` to fix this.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "34511e8c52154451d39326a7e70ecd91d81e928d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11aba68d_5d0ad612",
         "filename": "bisection/compilefailureanalysis/llm/genai_analysis.go",
         "patchSetId": 8
