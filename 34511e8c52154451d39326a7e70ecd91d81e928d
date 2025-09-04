@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "164f0c0d_ff17108e",
+        "filename": "bisection/compilefailureanalysis/compilelog/compile_log_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-09-04T22:47:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97896f42_8dc20fd8",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "34511e8c52154451d39326a7e70ecd91d81e928d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11aba68d_5d0ad612",
