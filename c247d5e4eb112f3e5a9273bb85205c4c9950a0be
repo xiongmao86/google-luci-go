@@ -52,6 +52,24 @@
       "parentUuid": "1f8c782e_c1e74bee",
       "revId": "c247d5e4eb112f3e5a9273bb85205c4c9950a0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26edd6ba_5304c16a",
+        "filename": "bisection/compilefailureanalysis/compile_failure_analysis.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-09-04T17:36:22Z",
+      "side": 0,
+      "message": "I see. Then I will just add the failure_summary log without removing the ninja log in this CL. Hopefully the build team could restore the ninja/siso logs soon.",
+      "parentUuid": "276c8fcb_62880d08",
+      "revId": "c247d5e4eb112f3e5a9273bb85205c4c9950a0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
