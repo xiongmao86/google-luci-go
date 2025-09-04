@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a27ee706_2036fd48",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-04T01:34:12Z",
+      "side": 1,
+      "message": "It might be better to create this globally somehow, but you can profile for the performance of this after you have everything working.",
+      "revId": "c3efa4914e8f0e625a635b4a0e4d390c4de48a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4215145f_6958c836",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-04T01:34:12Z",
+      "side": 1,
+      "message": "A hook should be declared outside of a component, not as an internal function.\n\nHowever this is simple enough that you should just put it inline rather than as a custom hook.",
+      "revId": "c3efa4914e8f0e625a635b4a0e4d390c4de48a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e36ff974_dc44c811",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-04T01:34:12Z",
+      "side": 1,
+      "message": "this needs to be resultId, not testId...",
+      "range": {
+        "startLine": 110,
+        "startChar": 36,
+        "endLine": 110,
+        "endChar": 42
+      },
+      "revId": "c3efa4914e8f0e625a635b4a0e4d390c4de48a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ec9b8c_a5beccb9",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-04T01:34:12Z",
+      "side": 1,
+      "message": "You can\u0027t call hooks after if statements, see the rules of hooks:\n\nhttps://react.dev/reference/rules/rules-of-hooks",
+      "range": {
+        "startLine": 114,
+        "startChar": 19,
+        "endLine": 114,
+        "endChar": 33
+      },
+      "revId": "c3efa4914e8f0e625a635b4a0e4d390c4de48a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
