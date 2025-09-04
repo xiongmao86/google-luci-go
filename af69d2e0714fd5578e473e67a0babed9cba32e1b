@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1d0e32b_18114aca",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-04T02:00:11Z",
+      "side": 1,
+      "message": "These seem to largely be MIME types, should we remove these to stay consistent with the description for artifact_type?",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 172,
+        "endChar": 19
+      },
+      "revId": "af69d2e0714fd5578e473e67a0babed9cba32e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92ab9741_fd38567f",
         "filename": "resultdb/proto/v1/artifact.proto",
         "patchSetId": 2
