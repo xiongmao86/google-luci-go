@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5feba82_f4a62043",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-04T05:51:15Z",
+      "side": 1,
+      "message": "nits: update the comment: \n\ninvocationIDToProject contains a mapping between invocation id its LUCI project, it should contains all immediate parent invocation of legacy artifacts.\n\nworkUnitIDToProject contains a mapping between work unit id its LUCI project, it should contains all immediate parent work unit of artifacts.",
+      "revId": "7682855464491243563c2896bc45f4b60a613508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f6f1a4_59dd3a41",
+        "filename": "resultdb/internal/services/resultdb/list_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-04T05:51:15Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint...\n\n\nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint run --fix resultdb/internal/services/resultdb` to fix this.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "7682855464491243563c2896bc45f4b60a613508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "859b0983_b22468fa",
+        "filename": "resultdb/internal/services/resultdb/list_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-04T05:51:15Z",
+      "side": 1,
+      "message": "nits: either an invocation name, an test result name or a work unit name.",
+      "revId": "7682855464491243563c2896bc45f4b60a613508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f4c56d_2279a276",
+        "filename": "resultdb/internal/services/resultdb/list_artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-04T05:51:15Z",
+      "side": 1,
+      "message": "pre-existing: maybe better to use `TryParseInvocationName` here.",
+      "revId": "7682855464491243563c2896bc45f4b60a613508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
