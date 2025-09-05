@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4532a9b_2bffd958",
+        "filename": "milo/ui/src/monitoringv2/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-05T10:58:08Z",
+      "side": 1,
+      "message": "This seems fairly loosely coupled to the builds and test variants.  Does it need to be in this context, or can it just be moved to a custom hook?\n\n(note this equally applies to bugs in this file, which are moved to a separate hook in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6919414 )",
+      "revId": "8c633b0aa1b6bae6a81aac9355fa605513a7ee64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e1cabd_3d0b8739",
+        "filename": "milo/ui/src/monitoringv2/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-05T10:58:08Z",
+      "side": 1,
+      "message": "This has already been fixed in another CL, please sync",
+      "revId": "8c633b0aa1b6bae6a81aac9355fa605513a7ee64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
