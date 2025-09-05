@@ -22,6 +22,7 @@ import "google/protobuf/timestamp.proto";
 import "go.chromium.org/luci/bisection/proto/v1/bugs.proto";
 import "go.chromium.org/luci/bisection/proto/v1/common.proto";
 import "go.chromium.org/luci/bisection/proto/v1/culprits.proto";
+import "go.chromium.org/luci/bisection/proto/v1/genai.proto";
 import "go.chromium.org/luci/bisection/proto/v1/heuristic.proto";
 import "go.chromium.org/luci/bisection/proto/v1/nthsection.proto";
 import "go.chromium.org/luci/buildbucket/proto/common.proto";
@@ -170,6 +171,8 @@ message Analysis {
   google.protobuf.Timestamp last_updated_time = 8;
   // Timestamp for the end time of the analysis.
   google.protobuf.Timestamp end_time = 9;
+  // Result of GenAI analysis.
+  luci.bisection.v1.GenAiAnalysisResult genai_result = 15;
   // Result of heuristic analysis.
   luci.bisection.v1.HeuristicAnalysisResult heuristic_result = 10;
   // Result of nth-section analysis.
