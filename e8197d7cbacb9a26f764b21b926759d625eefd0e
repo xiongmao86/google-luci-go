@@ -118,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a4e28d5_daf3abbc",
+        "filename": "resultai/server/prompt.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-05T10:48:59Z",
+      "side": 1,
+      "message": "I didn\u0027t know it was deprecated, perhaps @vadimsh can help.\n\nFor the record, this is how we currently use it: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/luci_notify/rpc/alerts.go;l\u003d45",
+      "parentUuid": "0e3f0ff5_38ddc185",
+      "revId": "e8197d7cbacb9a26f764b21b926759d625eefd0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "18223f1d_24302a22",

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc71f0e7_c603fd95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-05T10:48:59Z",
+      "side": 1,
+      "message": "LGTM other than the decoration thing.  Please resolve this with Vadim before submitting.",
+      "revId": "3e4b5c2b7e4c1414a97f04da5e8c27c30957d6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
