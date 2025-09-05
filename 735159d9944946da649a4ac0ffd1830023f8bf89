@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeecb517_d3c6e2fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-05T07:38:33Z",
+      "side": 1,
+      "message": "Looks good, mainly some of the tests are a bit odd? Gemini problem?",
+      "revId": "735159d9944946da649a4ac0ffd1830023f8bf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5feb02ae_a860beea",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-05T07:38:33Z",
+      "side": 1,
+      "message": "Pre-existing: Maybe this is correct, but it is a bit unclear. Maybe follow same construction as in validation method?\n\n```\nfor path, submask :\u003d range updateMask.Children() {\n  case \"baseline_id\": \n     ...\t\n}\n```",
+      "range": {
+        "startLine": 342,
+        "startChar": 1,
+        "endLine": 342,
+        "endChar": 68
+      },
+      "revId": "735159d9944946da649a4ac0ffd1830023f8bf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938811aa_c4d45efb",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-05T07:38:33Z",
+      "side": 1,
+      "message": "rename to: assertSpannerRow (I believe this actually wants to assert the row, not just that the timestamp was updated)",
+      "range": {
+        "startLine": 395,
+        "startChar": 23,
+        "endLine": 395,
+        "endChar": 30
+      },
+      "revId": "735159d9944946da649a4ac0ffd1830023f8bf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4edcb82_497301d1",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-05T07:38:33Z",
+      "side": 1,
+      "message": "this is the row we just read, not one we expect?",
+      "range": {
+        "startLine": 408,
+        "startChar": 23,
+        "endLine": 408,
+        "endChar": 33
+      },
+      "revId": "735159d9944946da649a4ac0ffd1830023f8bf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "604e56cb_1023b1bb",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-05T07:38:33Z",
+      "side": 1,
+      "message": "(This does nothing right now)",
+      "range": {
+        "startLine": 409,
+        "startChar": 4,
+        "endLine": 410,
+        "endChar": 68
+      },
+      "revId": "735159d9944946da649a4ac0ffd1830023f8bf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f68c54bd_8ffe6b66",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-05T07:38:33Z",
+      "side": 1,
+      "message": "can we pass this row into assertRootInvSpannerUpdated? ditto other test cases below",
+      "range": {
+        "startLine": 424,
+        "startChar": 4,
+        "endLine": 424,
+        "endChar": 22
+      },
+      "revId": "735159d9944946da649a4ac0ffd1830023f8bf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d58bb115_002c0289",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-05T07:38:33Z",
+      "side": 1,
+      "message": "Possibly this can be moved into assertRootInvSpannerUpdated, albeit you\u0027d need a conversion between the State field values.",
+      "range": {
+        "startLine": 427,
+        "startChar": 4,
+        "endLine": 431,
+        "endChar": 0
+      },
+      "revId": "735159d9944946da649a4ac0ffd1830023f8bf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "412b4621_e67abf31",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-05T07:38:33Z",
+      "side": 1,
+      "message": "This can probably be moved into assertRootInvSpannerUpdated - the values on expectedRootInvRow are all we need to assert these rows are updated correctly.",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 440,
+        "endChar": 5
+      },
+      "revId": "735159d9944946da649a4ac0ffd1830023f8bf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
