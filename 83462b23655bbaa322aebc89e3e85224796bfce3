@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a18b5046_017409b0",
+        "filename": "milo/ui/src/fleet/config/features_prod.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-09-05T13:50:13Z",
+      "side": 1,
+      "message": "Not blocking but wondering if it wouldn\u0027t be better to introduce enum for features.",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 22
+      },
+      "revId": "83462b23655bbaa322aebc89e3e85224796bfce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bab9be7_55b3d13d",
+        "filename": "milo/ui/src/fleet/utils/utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-09-05T13:50:13Z",
+      "side": 1,
+      "message": "You can use `MILO_PROD` from `src/fleet/utils/builds.ts`.",
+      "range": {
+        "startLine": 119,
+        "startChar": 39,
+        "endLine": 119,
+        "endChar": 54
+      },
+      "revId": "83462b23655bbaa322aebc89e3e85224796bfce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
