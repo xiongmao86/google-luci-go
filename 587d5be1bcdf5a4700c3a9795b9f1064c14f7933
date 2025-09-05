@@ -16,6 +16,24 @@
       "message": "nit: should this be stored somewhere, perhaps local storage or the url?a",
       "revId": "587d5be1bcdf5a4700c3a9795b9f1064c14f7933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a46f1f_ae9dce20",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/alerts_side_nav.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-05T00:34:39Z",
+      "side": 1,
+      "message": "I want it to default to closed, as I would usually expect it to be a pretty long list, so going to require users to open it manually.",
+      "parentUuid": "5ae1f161_f5912dab",
+      "revId": "587d5be1bcdf5a4700c3a9795b9f1064c14f7933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
