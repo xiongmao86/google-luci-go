@@ -38,3 +38,5 @@ entrypoint: >
   -random-secrets-in-datastore
   -cloud-error-reporting
   -bqlog-dataset cipd
+  -software-verifier-host "${SOFTWARE_VERIFIER_HOST}"
+  -slsa-resource-prefix "${SLSA_RESOURCE_PREFIX}"
