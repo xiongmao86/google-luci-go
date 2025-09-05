@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd332cb8_6ccef1c2",
+        "filename": "bisection/proto/v1/genai.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-09-05T22:17:32Z",
+      "side": 1,
+      "message": "The verified boolean will be still needed.\n\n// Optional, when status \u003d FOUND. Whether the culprit has been verified.\nbool verified \u003d 5;",
+      "parentUuid": "6115321a_c7503bfe",
+      "revId": "8c633b0aa1b6bae6a81aac9355fa605513a7ee64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7552a2cb_05795267",
         "filename": "bisection/proto/v1/genai.proto",
         "patchSetId": 1
