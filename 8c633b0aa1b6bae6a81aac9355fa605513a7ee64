@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb22d8a2_61f2c8f4",
+        "filename": "bisection/proto/v1/genai.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3496200
+      },
+      "writtenOn": "2025-09-05T21:46:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e20d49be_1ac29ad1",
+      "revId": "8c633b0aa1b6bae6a81aac9355fa605513a7ee64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa14835e_2b12e064",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6115321a_c7503bfe",
+        "filename": "bisection/proto/v1/genai.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3496200
+      },
+      "writtenOn": "2025-09-05T21:46:14Z",
+      "side": 1,
+      "message": "Replaced isVerified with verification_details.",
+      "parentUuid": "fa14835e_2b12e064",
+      "revId": "8c633b0aa1b6bae6a81aac9355fa605513a7ee64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7552a2cb_05795267",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-09-05T17:48:52Z",
       "side": 1,
       "message": "Also add another field:\n\n// The details of suspect verification for the suspect.\nluci.bisection.v1.SuspectVerificationDetails verification_details \u003d 5;",
+      "revId": "8c633b0aa1b6bae6a81aac9355fa605513a7ee64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89cb8816_261c83c6",
+        "filename": "bisection/proto/v1/genai.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3496200
+      },
+      "writtenOn": "2025-09-05T21:46:14Z",
+      "side": 1,
+      "message": "Replaced isVerified with verification_details.",
+      "parentUuid": "7552a2cb_05795267",
       "revId": "8c633b0aa1b6bae6a81aac9355fa605513a7ee64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0e3db1d_2b9cfc50",
+        "filename": "milo/ui/src/monitoringv2/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 3496200
+      },
+      "writtenOn": "2025-09-05T21:46:14Z",
+      "side": 1,
+      "message": "From what I can tell, it needs to be tightly coupled with the builderAlerts in order to display it within the builder alerts row. See screenshots: \nBefore: http://screen/5uiVuxKLCmZXugm\nAfter: http://screen/EB6B7U3QdNTu3Ke\n\nIncluding it in BuildAndTestVariants seemed the best way because because all the create*Alerts take that as a common input and it will be straightforward to apply it to the tests. \n\nI did see the separate hooks for bugs but they are also displayed separately from the alerts. Displaying the suspect/analyses disjoint from the alerts on `/monitoring` doesn\u0027t seem to make sense given that `/bisection` will have that anyway.\n\nWDYT?",
+      "parentUuid": "a4532a9b_2bffd958",
+      "revId": "8c633b0aa1b6bae6a81aac9355fa605513a7ee64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20e1cabd_3d0b8739",
         "filename": "milo/ui/src/monitoringv2/pages/monitoring_page/context/context.tsx",
         "patchSetId": 1
@@ -82,6 +154,24 @@
       "writtenOn": "2025-09-05T10:58:08Z",
       "side": 1,
       "message": "This has already been fixed in another CL, please sync",
+      "revId": "8c633b0aa1b6bae6a81aac9355fa605513a7ee64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced3d89c_d000f20f",
+        "filename": "milo/ui/src/monitoringv2/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 3496200
+      },
+      "writtenOn": "2025-09-05T21:46:14Z",
+      "side": 1,
+      "message": "Oops, I didn\u0027t mean to leave that in. Removed.",
+      "parentUuid": "20e1cabd_3d0b8739",
       "revId": "8c633b0aa1b6bae6a81aac9355fa605513a7ee64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
