@@ -207,6 +207,16 @@ export interface IssueJson {
    * The current state of the issue.  Will always be present.
    */
   issueState: IssueStateJson;
+
+  /**
+   * The last user to modify the issue.
+   */
+  lastModifier: IssueUserJson;
+
+  /**
+   * The time the issue was last modified.
+   */
+  modifiedTime: string;
 }
 
 export interface IssueStateJson {
