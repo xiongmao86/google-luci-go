@@ -114,3 +114,7 @@ const findNeighborsInList = (target: HTMLElement) => {
     next: navigableItems[(currentIndex + 1) % navigableItems.length],
   };
 };
+
+export const isProdEnvironment = () => {
+  return window.location.hostname === 'ci.chromium.org';
+};
