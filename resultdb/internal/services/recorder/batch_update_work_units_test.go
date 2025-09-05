@@ -329,7 +329,13 @@ func TestBatchUpdateWorkUnits(t *testing.T) {
 				assert.That(t, wu, should.Match(expectedCopy), truth.LineContext())
 			}
 
-			assertWUSpannerUpdated := func(wuID workunits.ID, expectedRow *workunits.WorkUnitRow) {
+			assertWUSpannerUpdated := func(wuID workunits.ID) {
+				var expectedRow *workunits.WorkUnitRow
+				if wuID == wuID1 {
+					expectedRow = wuRow1Expected
+				} else {
+					expectedRow = wuRow2Expected
+				}
 				wuRow, err := workunits.Read(span.Single(ctx), wuID, workunits.AllFields)
 				assert.Loosely(t, err, should.BeNil, truth.LineContext())
 				// LastUpdated time must move forward.
@@ -346,22 +352,41 @@ func TestBatchUpdateWorkUnits(t *testing.T) {
 				expectedRowCopy.LastUpdated = wuRow.LastUpdated
 				expectedRowCopy.FinalizeStartTime = wuRow.FinalizeStartTime
 				assert.That(t, wuRow, should.Match(expectedRowCopy), truth.LineContext())
+
+				// The work unit update request should be recorded.
+				exist, err := workunits.CheckWorkUnitUpdateRequestsExist(span.Single(ctx), []workunits.ID{wuID}, user, req.RequestId)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, exist[wuID], should.BeTrue)
 			}
 
+			assertNoOp := func(wuID workunits.ID, respWU *pb.WorkUnit) {
+				var expected *pb.WorkUnit
+				var expectedRow *workunits.WorkUnitRow
+				if wuID == wuID1 {
+					expected = wu1Expected
+					expectedRow = wuRow1Expected
+				} else {
+					expected = wu2Expected
+					expectedRow = wuRow2Expected
+				}
+				// Assert response.
+				assert.That(t, respWU, should.Match(expected), truth.LineContext())
+				// Assert spanner.
+				wuRow, err := workunits.Read(span.Single(ctx), wuID, workunits.AllFields)
+				assert.Loosely(t, err, should.BeNil, truth.LineContext())
+				assert.That(t, wuRow, should.Match(expectedRow), truth.LineContext())
+
+				// The work unit update request should be recorded even for no-op.
+				exist, err := workunits.CheckWorkUnitUpdateRequestsExist(span.Single(ctx), []workunits.ID{wuID}, user, "test-request-id")
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, exist[wuID], should.BeTrue)
+			}
 			t.Run("base case - no update", func(t *ftt.Test) {
 				res, err := recorder.BatchUpdateWorkUnits(ctx, req)
 				assert.Loosely(t, err, should.BeNil)
 				assert.Loosely(t, res.WorkUnits, should.HaveLength(2))
-				assert.That(t, res.WorkUnits[0], should.Match(wu1Expected))
-				assert.That(t, res.WorkUnits[1], should.Match(wu2Expected))
-
-				// Check the work unit table.
-				wuRow, err := workunits.Read(span.Single(ctx), wuID1, workunits.AllFields)
-				assert.Loosely(t, err, should.BeNil)
-				assert.That(t, wuRow, should.Match(wuRow1Expected))
-				wuRow, err = workunits.Read(span.Single(ctx), wuID2, workunits.AllFields)
-				assert.Loosely(t, err, should.BeNil)
-				assert.That(t, wuRow, should.Match(wuRow2Expected))
+				assertNoOp(wuID1, res.WorkUnits[0])
+				assertNoOp(wuID2, res.WorkUnits[1])
 			})
 
 			t.Run("update one, no-op for another", func(t *ftt.Test) {
@@ -378,7 +403,7 @@ func TestBatchUpdateWorkUnits(t *testing.T) {
 
 					// Validate work unit table.
 					wuRow2Expected.State = pb.WorkUnit_FINALIZING
-					assertWUSpannerUpdated(wuID2, wuRow2Expected)
+					assertWUSpannerUpdated(wuID2)
 
 					// Validate legacy invocation table.
 					inv, err := invocations.Read(span.Single(ctx), wuID2.LegacyInvocationID(), invocations.ExcludeExtendedProperties)
@@ -393,10 +418,7 @@ func TestBatchUpdateWorkUnits(t *testing.T) {
 					}))
 
 					// Work unit 1 is no-op.
-					assert.That(t, res.WorkUnits[0], should.Match(wu1Expected))
-					wuRow, err := workunits.Read(span.Single(ctx), wuID1, workunits.AllFields)
-					assert.Loosely(t, err, should.BeNil)
-					assert.That(t, wuRow, should.Match(wuRow1Expected))
+					assertNoOp(wuID1, res.WorkUnits[0])
 				})
 
 				t.Run("module_id", func(t *ftt.Test) {
@@ -417,7 +439,7 @@ func TestBatchUpdateWorkUnits(t *testing.T) {
 
 						// Validate work unit table.
 						wuRow2Expected.ModuleID = newModuleID
-						assertWUSpannerUpdated(wuID2, wuRow2Expected)
+						assertWUSpannerUpdated(wuID2)
 
 						// Validate legacy invocation table.
 						inv, err := invocations.Read(span.Single(ctx), wuID2.LegacyInvocationID(), invocations.ExcludeExtendedProperties)
@@ -425,16 +447,17 @@ func TestBatchUpdateWorkUnits(t *testing.T) {
 						assert.Loosely(t, inv.ModuleId, should.Match(newModuleID))
 
 						// Work unit 1 is no-op.
-						assert.That(t, res.WorkUnits[0], should.Match(wu1Expected))
-						wuRow, err := workunits.Read(span.Single(ctx), wuID1, workunits.AllFields)
-						assert.Loosely(t, err, should.BeNil)
-						assert.That(t, wuRow, should.Match(wuRow1Expected))
+						assertNoOp(wuID1, res.WorkUnits[0])
 					})
 					t.Run("updating an already set module", func(t *ftt.Test) {
 						// Set a module ID first.
-						_, err := recorder.BatchUpdateWorkUnits(ctx, req)
+						resp, err := recorder.BatchUpdateWorkUnits(ctx, req)
 						assert.Loosely(t, err, should.BeNil)
-
+						wu2Expected.ModuleId = newModuleID
+						wu2Expected.LastUpdated = resp.WorkUnits[1].LastUpdated
+						wu2Expected.Etag = resp.WorkUnits[1].Etag
+						wuRow2Expected.ModuleID = newModuleID
+						wuRow2Expected.LastUpdated = resp.WorkUnits[1].LastUpdated.AsTime()
 						// Reset the request id to another value, so that the second call is not deduplicated.
 						req.RequestId = "new-request-id"
 						t.Run("to nil", func(t *ftt.Test) {
@@ -455,8 +478,10 @@ func TestBatchUpdateWorkUnits(t *testing.T) {
 						})
 						t.Run("to the same value", func(t *ftt.Test) {
 							// This is allowed, as it is a no-op.
-							_, err = recorder.BatchUpdateWorkUnits(ctx, req)
+							res, err := recorder.BatchUpdateWorkUnits(ctx, req)
 							assert.Loosely(t, err, should.BeNil)
+							assertNoOp(wuID1, res.WorkUnits[0])
+							assertNoOp(wuID2, res.WorkUnits[1])
 						})
 					})
 				})
@@ -500,7 +525,7 @@ func TestBatchUpdateWorkUnits(t *testing.T) {
 
 						// Validate work unit table.
 						wuRow1Expected.ExtendedProperties = extendedPropertiesNew
-						assertWUSpannerUpdated(wuID1, wuRow1Expected)
+						assertWUSpannerUpdated(wuID1)
 
 						// Validate legacy invocation table.
 						inv, err := invocations.Read(span.Single(ctx), wuID1.LegacyInvocationID(), invocations.AllFields)
@@ -508,10 +533,7 @@ func TestBatchUpdateWorkUnits(t *testing.T) {
 						assert.Loosely(t, inv.ExtendedProperties, should.Match(extendedPropertiesNew))
 
 						// Work unit 2 is no-op.
-						assert.That(t, res.WorkUnits[1], should.Match(wu2Expected))
-						wuRow, err := workunits.Read(span.Single(ctx), wuID2, workunits.AllFields)
-						assert.Loosely(t, err, should.BeNil)
-						assert.That(t, wuRow, should.Match(wuRow2Expected))
+						assertNoOp(wuID2, res.WorkUnits[1])
 					})
 					t.Run("add, replace, and delete keys to existing field", func(t *ftt.Test) {
 						extendedPropertiesOrg := map[string]*structpb.Struct{
@@ -543,7 +565,7 @@ func TestBatchUpdateWorkUnits(t *testing.T) {
 
 						// Validate work unit table.
 						wuRow1Expected.ExtendedProperties = expectedExtendedProperties
-						assertWUSpannerUpdated(wuID1, wuRow1Expected)
+						assertWUSpannerUpdated(wuID1)
 
 						// Validate legacy invocation table.
 						inv, err := invocations.Read(span.Single(ctx), wuID1.LegacyInvocationID(), invocations.AllFields)
@@ -551,10 +573,7 @@ func TestBatchUpdateWorkUnits(t *testing.T) {
 						assert.Loosely(t, inv.ExtendedProperties, should.Match(expectedExtendedProperties))
 
 						// Work unit 2 is no-op.
-						assert.That(t, res.WorkUnits[1], should.Match(wu2Expected))
-						wuRow, err := workunits.Read(span.Single(ctx), wuID2, workunits.AllFields)
-						assert.Loosely(t, err, should.BeNil)
-						assert.That(t, wuRow, should.Match(wuRow2Expected))
+						assertNoOp(wuID2, res.WorkUnits[1])
 					})
 
 					t.Run("valid request but overall size exceed limit", func(t *ftt.Test) {
@@ -621,7 +640,7 @@ func TestBatchUpdateWorkUnits(t *testing.T) {
 					wuRow2Expected.Properties = newProperties
 					wuRow2Expected.Instructions = instructionutil.InstructionsWithNames(instruction, wuID2.Name())
 					wuRow2Expected.Tags = []*pb.StringPair{{Key: "newkey", Value: "newvalue"}}
-					assertWUSpannerUpdated(wuID2, wuRow2Expected)
+					assertWUSpannerUpdated(wuID2)
 
 					// Validate legacy invocation table.
 					inv, err := invocations.Read(span.Single(ctx), wuID2.LegacyInvocationID(), invocations.AllFields)
@@ -632,10 +651,7 @@ func TestBatchUpdateWorkUnits(t *testing.T) {
 					assert.Loosely(t, inv.Tags, should.Match([]*pb.StringPair{{Key: "newkey", Value: "newvalue"}}))
 
 					// Work unit 1 is no-op.
-					assert.That(t, res.WorkUnits[0], should.Match(wu1Expected))
-					wuRow, err := workunits.Read(span.Single(ctx), wuID1, workunits.AllFields)
-					assert.Loosely(t, err, should.BeNil)
-					assert.That(t, wuRow, should.Match(wuRow1Expected))
+					assertNoOp(wuID1, res.WorkUnits[0])
 				})
 			})
 			t.Run("update both", func(t *ftt.Test) {
@@ -661,11 +677,11 @@ func TestBatchUpdateWorkUnits(t *testing.T) {
 
 				// Verify Spanner state for wu1
 				wuRow1Expected.Tags = newWu1Tags
-				assertWUSpannerUpdated(wuID1, wuRow1Expected)
+				assertWUSpannerUpdated(wuID1)
 
 				// Verify Spanner state for wu2
 				wuRow2Expected.Deadline = newWu2Deadline.AsTime()
-				assertWUSpannerUpdated(wuID2, wuRow2Expected)
+				assertWUSpannerUpdated(wuID2)
 
 				// Verify legacy invocation for wu1 was also updated
 				inv, err := invocations.Read(span.Single(ctx), wuID1.LegacyInvocationID(), invocations.ExcludeExtendedProperties)
