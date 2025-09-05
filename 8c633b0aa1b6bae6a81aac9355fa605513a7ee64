@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca1724cb_e5b1656d",
+        "filename": "bisection/proto/v1/genai.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3496200
+      },
+      "writtenOn": "2025-09-05T23:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd332cb8_6ccef1c2",
+      "revId": "8c633b0aa1b6bae6a81aac9355fa605513a7ee64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7552a2cb_05795267",

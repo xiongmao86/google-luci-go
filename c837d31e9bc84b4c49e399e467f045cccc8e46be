@@ -16,6 +16,24 @@
       "message": "// Suspect     (We assume only 1 suspect now)",
       "revId": "c837d31e9bc84b4c49e399e467f045cccc8e46be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5514f2e9_4af318e5",
+        "filename": "bisection/proto/v1/genai.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3496200
+      },
+      "writtenOn": "2025-09-05T23:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a68c3f2d_08024a66",
+      "revId": "c837d31e9bc84b4c49e399e467f045cccc8e46be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
