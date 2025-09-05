@@ -16,6 +16,24 @@
       "message": "Hi Robbie, is it possible to only enable this for dev?",
       "revId": "52f4c3687cd479384b962b921b090458c0d468a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82508773_4a69f4cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-09-05T17:08:21Z",
+      "side": 1,
+      "message": "the cli flags will always be passed, but the deployment config envvars are in the infradata repo.\n\nI would make this so that the service disables the functionality when the flag values are empty (I think this is already the case?). Roll this out with empty envvars to dev and prod. Then, set the envvars for dev in infradata and let that roll out and validate. Finally, set the envvars for prod in infradata to get it going on prod.",
+      "parentUuid": "247ad411_8e8cd16f",
+      "revId": "52f4c3687cd479384b962b921b090458c0d468a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
