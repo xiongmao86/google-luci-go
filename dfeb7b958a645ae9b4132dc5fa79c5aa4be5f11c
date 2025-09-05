@@ -88,6 +88,24 @@
       "parentUuid": "af357a8f_1e99ff25",
       "revId": "dfeb7b958a645ae9b4132dc5fa79c5aa4be5f11c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4357368_ff3c8542",
+        "filename": "bisection/compilefailureanalysis/compilelog/compile_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-09-05T01:35:01Z",
+      "side": 1,
+      "message": "Marked as resolved to allow CL to be submitted. Please continue the discussion offline.",
+      "parentUuid": "9c27a6a1_39d31792",
+      "revId": "dfeb7b958a645ae9b4132dc5fa79c5aa4be5f11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
