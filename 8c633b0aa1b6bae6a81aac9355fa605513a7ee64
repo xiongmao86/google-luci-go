@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e20d49be_1ac29ad1",
+        "filename": "bisection/proto/v1/genai.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-09-05T17:46:30Z",
+      "side": 1,
+      "message": "I saw a comment in (https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/bisection/proto/v1/nthsection.proto;drc\u003d63253e9288a51c52feb9413b6f587a5bca77df6e;l\u003d86) mentioned gitiles_commit is deprecated. Just `commit` is fine.",
+      "revId": "8c633b0aa1b6bae6a81aac9355fa605513a7ee64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa14835e_2b12e064",
+        "filename": "bisection/proto/v1/genai.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-09-05T17:46:30Z",
+      "side": 1,
+      "message": "Just `verified` is fine. (e.g. https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/bisection/proto/v1/nthsection.proto;drc\u003d63253e9288a51c52feb9413b6f587a5bca77df6e;l\u003d35)",
+      "revId": "8c633b0aa1b6bae6a81aac9355fa605513a7ee64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4532a9b_2bffd958",
         "filename": "milo/ui/src/monitoringv2/pages/monitoring_page/context/context.tsx",
         "patchSetId": 1
