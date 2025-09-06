@@ -109,29 +109,7 @@ export const TestAlertRow = ({
           numHighlighted={consecutiveFailures}
         />
       </TableCell>
-      <TableCell width="120px">
-        {consecutiveFailures > 0 &&
-          consecutiveFailures < testAlert.history.length && (
-            <Link
-              href={`/b/${firstFailureId}`}
-              target="_blank"
-              rel="noreferrer"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {consecutiveFailures} build
-              {consecutiveFailures > 1 && 's'} ago
-            </Link>
-          )}
-        {consecutiveFailures === testAlert.history.length && (
-          <Link
-            href={`/ui/p/${testAlert.builderID.project}/builders/${testAlert.builderID.bucket}/${testAlert.builderID.builder}`}
-            target="_blank"
-            rel="noreferrer"
-            onClick={(e) => e.stopPropagation()}
-          >
-            See history <TruncatedHistoryExplanation />
-          </Link>
-        )}
+      <TableCell width="200px">
       </TableCell>
       <TableCell width="100px">
         {firstFailureId && consecutiveFailures < testAlert.history.length && (
