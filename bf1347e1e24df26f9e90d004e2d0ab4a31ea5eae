@@ -16,6 +16,24 @@
       "message": "Maybe add \"It should only be used if the content type is not specific enough for the purpose (e.g. text/plain).\"?",
       "revId": "bf1347e1e24df26f9e90d004e2d0ab4a31ea5eae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6215a404_143e6fd5",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-08T03:22:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b805f8a_d03a21af",
+      "revId": "bf1347e1e24df26f9e90d004e2d0ab4a31ea5eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
