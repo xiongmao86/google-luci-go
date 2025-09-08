@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e6f69e_9c44c116",
+        "filename": "milo/ui/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-08T02:04:21Z",
+      "side": 1,
+      "message": "This was causing GAPI not to load, and hence failing to allow us to talk to Buganizer.  I suspect our other Buganizer integrations are also broken, and this is the same issue that was showing up in the integration test.  I think it was probably masked by the service worker somehow, but now that the service worker is gone, it\u0027s showing up.",
+      "parentUuid": "c65db10c_521a5571",
+      "revId": "4089ed182db46317c43a62794304bbdc6d2de641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7ffef7b_1fe3be0b",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-08T01:36:23Z",
       "side": 1,
       "message": "nit: can you specific the format or what to expect here?",
+      "revId": "4089ed182db46317c43a62794304bbdc6d2de641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe5ea6fe_d6dd9d95",
+        "filename": "milo/ui/src/common/hooks/gapi_query/corp_issuetracker/corp_issuetracker.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-08T02:04:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7ffef7b_1fe3be0b",
       "revId": "4089ed182db46317c43a62794304bbdc6d2de641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "203430e3_5820e206",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/alerts.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-08T02:04:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4288cb90_3ee9b400",
+      "revId": "4089ed182db46317c43a62794304bbdc6d2de641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b43a6721_5769979f",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-09-08T01:36:23Z",
       "side": 1,
       "message": "should the organize be in a context? that way it would be available to all components added in the alerts component tree without the need to plumb through props.\n\nCan be in a follow up CL.",
+      "revId": "4089ed182db46317c43a62794304bbdc6d2de641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bae43ff_729a82fa",
+        "filename": "milo/ui/src/monitoringv2/components/bug_table/review_bugs_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-08T02:04:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b43a6721_5769979f",
       "revId": "4089ed182db46317c43a62794304bbdc6d2de641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a0beb7_d14b65fe",
+        "filename": "milo/ui/src/monitoringv2/components/bug_table/review_bugs_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-08T02:04:21Z",
+      "side": 1,
+      "message": "I prefer that too, as it shows up in autocomplete.  Will update as appropriate in this CL.",
+      "parentUuid": "331a8b35_359c44e5",
+      "revId": "4089ed182db46317c43a62794304bbdc6d2de641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed4e7788_787312d6",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-09-08T01:36:23Z",
       "side": 1,
       "message": "tiny nit: convert to function declaration similar to other hooks.",
+      "revId": "4089ed182db46317c43a62794304bbdc6d2de641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "565b18ba_ef360114",
+        "filename": "milo/ui/src/monitoringv2/hooks/bugs.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-08T02:04:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed4e7788_787312d6",
       "revId": "4089ed182db46317c43a62794304bbdc6d2de641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
