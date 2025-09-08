@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87735100_be4c5919",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-08T01:44:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5feb02ae_a860beea",
+      "range": {
+        "startLine": 342,
+        "startChar": 1,
+        "endLine": 342,
+        "endChar": 68
+      },
+      "revId": "735159d9944946da649a4ac0ffd1830023f8bf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "938811aa_c4d45efb",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-05T07:38:33Z",
       "side": 1,
       "message": "rename to: assertSpannerRow (I believe this actually wants to assert the row, not just that the timestamp was updated)",
+      "range": {
+        "startLine": 395,
+        "startChar": 23,
+        "endLine": 395,
+        "endChar": 30
+      },
+      "revId": "735159d9944946da649a4ac0ffd1830023f8bf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bf2b047_fe7ff546",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-08T01:44:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "938811aa_c4d45efb",
       "range": {
         "startLine": 395,
         "startChar": 23,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eff49fc4_5b10ffe9",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-08T01:44:10Z",
+      "side": 1,
+      "message": "my bad, nice catch!",
+      "parentUuid": "a4edcb82_497301d1",
+      "range": {
+        "startLine": 408,
+        "startChar": 23,
+        "endLine": 408,
+        "endChar": 33
+      },
+      "revId": "735159d9944946da649a4ac0ffd1830023f8bf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "604e56cb_1023b1bb",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-09-05T07:38:33Z",
       "side": 1,
       "message": "(This does nothing right now)",
+      "range": {
+        "startLine": 409,
+        "startChar": 4,
+        "endLine": 410,
+        "endChar": 68
+      },
+      "revId": "735159d9944946da649a4ac0ffd1830023f8bf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a029cb_9a4eb8ec",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-08T01:44:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "604e56cb_1023b1bb",
       "range": {
         "startLine": 409,
         "startChar": 4,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d85d9575_08572499",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-08T01:44:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f68c54bd_8ffe6b66",
+      "range": {
+        "startLine": 424,
+        "startChar": 4,
+        "endLine": 424,
+        "endChar": 22
+      },
+      "revId": "735159d9944946da649a4ac0ffd1830023f8bf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d58bb115_002c0289",
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d902feb_cf185b55",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-08T01:44:10Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "d58bb115_002c0289",
+      "range": {
+        "startLine": 427,
+        "startChar": 4,
+        "endLine": 431,
+        "endChar": 0
+      },
+      "revId": "735159d9944946da649a4ac0ffd1830023f8bf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "412b4621_e67abf31",
@@ -169,6 +313,30 @@
       "writtenOn": "2025-09-05T07:38:33Z",
       "side": 1,
       "message": "This can probably be moved into assertRootInvSpannerUpdated - the values on expectedRootInvRow are all we need to assert these rows are updated correctly.",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 440,
+        "endChar": 5
+      },
+      "revId": "735159d9944946da649a4ac0ffd1830023f8bf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7393eee_049a74bf",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-08T01:44:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "412b4621_e67abf31",
       "range": {
         "startLine": 431,
         "startChar": 0,
