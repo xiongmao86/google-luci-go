@@ -16,6 +16,23 @@
       "message": "(there are other boilerplate to clean up, I just did cipd as a demo - if this lands, will do the rest, or could amend this to do the rest of luci-go at the same time)",
       "revId": "b33c44640488bcf673c4f350ca478329e7559fa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0bf516d_193c8f70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-09-08T17:35:52Z",
+      "side": 1,
+      "message": "I\u0027m resisting adding this as an interceptor, because it is not composable with other interceptors and makes gRPC service implementations break gRPC contracts.\n\ngRPC services *must return gRPC status errors*. But if GRPCifyAndLogErr is an interceptor, it means the service it is wrapping is not returning gRPC status errors (otherwise, why would we need to grpcify-them).\n\nIf it was some more strictly typed language, we\u0027d basically be getting compilation errors by violating gRPC service interface (by changing type of errors it returns).\n\nBut no one cares, probably, so I don\u0027t know. But it does feel wrong to me. In fact, in more recent code I\u0027ve just been using status errors directly, avoiding GRPCifyAndLogErr entirely, it is not hard.",
+      "revId": "b33c44640488bcf673c4f350ca478329e7559fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
