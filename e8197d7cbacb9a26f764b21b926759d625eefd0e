@@ -138,6 +138,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2421bc61_4120bf29",
+        "filename": "resultai/server/prompt.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-09-08T23:21:56Z",
+      "side": 1,
+      "message": "Discussed with vadimsh offline. Using status.Errorf directly would be favored for error status returning for RPC calls instead of GRPCifyAndLogErr. And the decorated pattern introduced by svcdec should be deleted since it doesn\u0027t work with modern way of defining gRPC services.",
+      "parentUuid": "2a4e28d5_daf3abbc",
+      "revId": "e8197d7cbacb9a26f764b21b926759d625eefd0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "18223f1d_24302a22",
         "filename": "resultai/server/prompt.go",
         "patchSetId": 5
