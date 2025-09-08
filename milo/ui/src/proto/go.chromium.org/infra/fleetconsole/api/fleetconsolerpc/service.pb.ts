@@ -88,24 +88,20 @@ export function deviceStateToJSON(object: DeviceState): string {
 }
 
 export enum Platform {
-  UNSPECIFIED = 0,
-  ANDROID = 1,
-  CHROMEOS = 2,
-  CHROMIUM = 3,
+  ANDROID = 0,
+  CHROMEOS = 1,
+  CHROMIUM = 2,
 }
 
 export function platformFromJSON(object: any): Platform {
   switch (object) {
     case 0:
-    case "UNSPECIFIED":
-      return Platform.UNSPECIFIED;
-    case 1:
     case "ANDROID":
       return Platform.ANDROID;
-    case 2:
+    case 1:
     case "CHROMEOS":
       return Platform.CHROMEOS;
-    case 3:
+    case 2:
     case "CHROMIUM":
       return Platform.CHROMIUM;
     default:
@@ -115,8 +111,6 @@ export function platformFromJSON(object: any): Platform {
 
 export function platformToJSON(object: Platform): string {
   switch (object) {
-    case Platform.UNSPECIFIED:
-      return "UNSPECIFIED";
     case Platform.ANDROID:
       return "ANDROID";
     case Platform.CHROMEOS:
@@ -222,10 +216,7 @@ export interface Device {
   readonly address: DeviceAddress | undefined;
   readonly type: DeviceType;
   readonly state: DeviceState;
-  /**
-   * // This proto contains per-DUT hardware relevant information including
-   * labels.
-   */
+  /** // This proto contains per-DUT hardware relevant information including labels. */
   readonly deviceSpec: DeviceSpec | undefined;
 }
 
@@ -302,34 +293,12 @@ export interface CountDevicesRequest {
    * Same filter format as ListDevicesRequest
    */
   readonly filter: string;
-  readonly platform: Platform;
 }
 
 export interface CountDevicesResponse {
   readonly total: number;
-  /** DEPRECATED */
-  readonly taskState:
-    | TaskStateCounts
-    | undefined;
-  /** DEPRECATED */
-  readonly deviceState: DeviceStateCounts | undefined;
-  readonly chromeosCount?: ChromeOSCount | undefined;
-  readonly androidCount?: AndroidCount | undefined;
-}
-
-export interface ChromeOSCount {
   readonly taskState: TaskStateCounts | undefined;
   readonly deviceState: DeviceStateCounts | undefined;
-  readonly total: number;
-}
-
-export interface AndroidCount {
-  readonly totalDevices: number;
-  readonly idleDevices: number;
-  readonly busyDevices: number;
-  readonly dyingDevices: number;
-  readonly preppingDevices: number;
-  readonly missingDevices: number;
 }
 
 export interface TaskStateCounts {
@@ -441,8 +410,7 @@ export interface ScheduleAutorepairResponse {
   readonly sessionId: string;
   /**
    * The results for each device in the request
-   * The order of the results is the same as the order of the unit_names in the
-   * request.
+   * The order of the results is the same as the order of the unit_names in the request.
    */
   readonly results: readonly ScheduleAutorepairResult[];
 }
@@ -455,17 +423,16 @@ export interface UpdateAndroidMetricsResponse {
 
 export interface ListResourceRequestsRequest {
   /**
-   * The maximum number of Resource Requests to return. The service may return
-   * fewer than this value. If unspecified, at most 50 Resource Requests will be
-   * returned.
+   * The maximum number of Resource Requests to return. The service may return fewer than
+   * this value. If unspecified, at most 50 Resource Requests will be returned.
    */
   readonly pageSize: number;
   /**
-   * A page token, received from a previous `ListResourceRequests` call. Provide
-   * this to retrieve the subsequent page. Returns first page if omitted.
+   * A page token, received from a previous `ListResourceRequests` call. Provide this to
+   * retrieve the subsequent page. Returns first page if omitted.
    *
-   * When paginating, all other parameters provided to `ListResourceRequests`
-   * must match the call that provided the page token.
+   * When paginating, all other parameters provided to `ListResourceRequests` must match
+   * the call that provided the page token.
    */
   readonly pageToken: string;
   readonly orderBy: string;
@@ -610,8 +577,8 @@ export interface GetResourceRequestsMultiselectFilterValuesResponse {
   readonly fulfillmentChannel: readonly string[];
   readonly executionStatus: readonly string[];
   /**
-   * Contains all unique string values from the 'resource_groups' (repeated)
-   * field across all resource requests.
+   * Contains all unique string values from the 'resource_groups' (repeated) field
+   * across all resource requests.
    */
   readonly resourceGroups: readonly string[];
   readonly resourceRequestBugStatus: readonly string[];
@@ -642,7 +609,6 @@ export interface RepairMetric {
   readonly minimumRepairs: number;
   readonly devicesOffline: number;
   readonly totalDevices: number;
-  readonly peakUsage: number;
 }
 
 export enum RepairMetric_Priority {
@@ -2208,16 +2174,13 @@ export const LabelValues: MessageFns<LabelValues> = {
 };
 
 function createBaseCountDevicesRequest(): CountDevicesRequest {
-  return { filter: "", platform: 0 };
+  return { filter: "" };
 }
 
 export const CountDevicesRequest: MessageFns<CountDevicesRequest> = {
   encode(message: CountDevicesRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
     if (message.filter !== "") {
       writer.uint32(10).string(message.filter);
-    }
-    if (message.platform !== 0) {
-      writer.uint32(16).int32(message.platform);
     }
     return writer;
   },
@@ -2237,14 +2200,6 @@ export const CountDevicesRequest: MessageFns<CountDevicesRequest> = {
           message.filter = reader.string();
           continue;
         }
-        case 2: {
-          if (tag !== 16) {
-            break;
-          }
-
-          message.platform = reader.int32() as any;
-          continue;
-        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -2255,19 +2210,13 @@ export const CountDevicesRequest: MessageFns<CountDevicesRequest> = {
   },
 
   fromJSON(object: any): CountDevicesRequest {
-    return {
-      filter: isSet(object.filter) ? globalThis.String(object.filter) : "",
-      platform: isSet(object.platform) ? platformFromJSON(object.platform) : 0,
-    };
+    return { filter: isSet(object.filter) ? globalThis.String(object.filter) : "" };
   },
 
   toJSON(message: CountDevicesRequest): unknown {
     const obj: any = {};
     if (message.filter !== "") {
       obj.filter = message.filter;
-    }
-    if (message.platform !== 0) {
-      obj.platform = platformToJSON(message.platform);
     }
     return obj;
   },
@@ -2278,13 +2227,12 @@ export const CountDevicesRequest: MessageFns<CountDevicesRequest> = {
   fromPartial(object: DeepPartial<CountDevicesRequest>): CountDevicesRequest {
     const message = createBaseCountDevicesRequest() as any;
     message.filter = object.filter ?? "";
-    message.platform = object.platform ?? 0;
     return message;
   },
 };
 
 function createBaseCountDevicesResponse(): CountDevicesResponse {
-  return { total: 0, taskState: undefined, deviceState: undefined, chromeosCount: undefined, androidCount: undefined };
+  return { total: 0, taskState: undefined, deviceState: undefined };
 }
 
 export const CountDevicesResponse: MessageFns<CountDevicesResponse> = {
@@ -2297,12 +2245,6 @@ export const CountDevicesResponse: MessageFns<CountDevicesResponse> = {
     }
     if (message.deviceState !== undefined) {
       DeviceStateCounts.encode(message.deviceState, writer.uint32(26).fork()).join();
-    }
-    if (message.chromeosCount !== undefined) {
-      ChromeOSCount.encode(message.chromeosCount, writer.uint32(34).fork()).join();
-    }
-    if (message.androidCount !== undefined) {
-      AndroidCount.encode(message.androidCount, writer.uint32(42).fork()).join();
     }
     return writer;
   },
@@ -2338,22 +2280,6 @@ export const CountDevicesResponse: MessageFns<CountDevicesResponse> = {
           message.deviceState = DeviceStateCounts.decode(reader, reader.uint32());
           continue;
         }
-        case 4: {
-          if (tag !== 34) {
-            break;
-          }
-
-          message.chromeosCount = ChromeOSCount.decode(reader, reader.uint32());
-          continue;
-        }
-        case 5: {
-          if (tag !== 42) {
-            break;
-          }
-
-          message.androidCount = AndroidCount.decode(reader, reader.uint32());
-          continue;
-        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -2368,8 +2294,6 @@ export const CountDevicesResponse: MessageFns<CountDevicesResponse> = {
       total: isSet(object.total) ? globalThis.Number(object.total) : 0,
       taskState: isSet(object.taskState) ? TaskStateCounts.fromJSON(object.taskState) : undefined,
       deviceState: isSet(object.deviceState) ? DeviceStateCounts.fromJSON(object.deviceState) : undefined,
-      chromeosCount: isSet(object.chromeosCount) ? ChromeOSCount.fromJSON(object.chromeosCount) : undefined,
-      androidCount: isSet(object.androidCount) ? AndroidCount.fromJSON(object.androidCount) : undefined,
     };
   },
 
@@ -2383,12 +2307,6 @@ export const CountDevicesResponse: MessageFns<CountDevicesResponse> = {
     }
     if (message.deviceState !== undefined) {
       obj.deviceState = DeviceStateCounts.toJSON(message.deviceState);
-    }
-    if (message.chromeosCount !== undefined) {
-      obj.chromeosCount = ChromeOSCount.toJSON(message.chromeosCount);
-    }
-    if (message.androidCount !== undefined) {
-      obj.androidCount = AndroidCount.toJSON(message.androidCount);
     }
     return obj;
   },
@@ -2405,248 +2323,6 @@ export const CountDevicesResponse: MessageFns<CountDevicesResponse> = {
     message.deviceState = (object.deviceState !== undefined && object.deviceState !== null)
       ? DeviceStateCounts.fromPartial(object.deviceState)
       : undefined;
-    message.chromeosCount = (object.chromeosCount !== undefined && object.chromeosCount !== null)
-      ? ChromeOSCount.fromPartial(object.chromeosCount)
-      : undefined;
-    message.androidCount = (object.androidCount !== undefined && object.androidCount !== null)
-      ? AndroidCount.fromPartial(object.androidCount)
-      : undefined;
-    return message;
-  },
-};
-
-function createBaseChromeOSCount(): ChromeOSCount {
-  return { taskState: undefined, deviceState: undefined, total: 0 };
-}
-
-export const ChromeOSCount: MessageFns<ChromeOSCount> = {
-  encode(message: ChromeOSCount, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.taskState !== undefined) {
-      TaskStateCounts.encode(message.taskState, writer.uint32(10).fork()).join();
-    }
-    if (message.deviceState !== undefined) {
-      DeviceStateCounts.encode(message.deviceState, writer.uint32(18).fork()).join();
-    }
-    if (message.total !== 0) {
-      writer.uint32(24).int32(message.total);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): ChromeOSCount {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseChromeOSCount() as any;
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 10) {
-            break;
-          }
-
-          message.taskState = TaskStateCounts.decode(reader, reader.uint32());
-          continue;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.deviceState = DeviceStateCounts.decode(reader, reader.uint32());
-          continue;
-        }
-        case 3: {
-          if (tag !== 24) {
-            break;
-          }
-
-          message.total = reader.int32();
-          continue;
-        }
-      }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
-      }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
-
-  fromJSON(object: any): ChromeOSCount {
-    return {
-      taskState: isSet(object.taskState) ? TaskStateCounts.fromJSON(object.taskState) : undefined,
-      deviceState: isSet(object.deviceState) ? DeviceStateCounts.fromJSON(object.deviceState) : undefined,
-      total: isSet(object.total) ? globalThis.Number(object.total) : 0,
-    };
-  },
-
-  toJSON(message: ChromeOSCount): unknown {
-    const obj: any = {};
-    if (message.taskState !== undefined) {
-      obj.taskState = TaskStateCounts.toJSON(message.taskState);
-    }
-    if (message.deviceState !== undefined) {
-      obj.deviceState = DeviceStateCounts.toJSON(message.deviceState);
-    }
-    if (message.total !== 0) {
-      obj.total = Math.round(message.total);
-    }
-    return obj;
-  },
-
-  create(base?: DeepPartial<ChromeOSCount>): ChromeOSCount {
-    return ChromeOSCount.fromPartial(base ?? {});
-  },
-  fromPartial(object: DeepPartial<ChromeOSCount>): ChromeOSCount {
-    const message = createBaseChromeOSCount() as any;
-    message.taskState = (object.taskState !== undefined && object.taskState !== null)
-      ? TaskStateCounts.fromPartial(object.taskState)
-      : undefined;
-    message.deviceState = (object.deviceState !== undefined && object.deviceState !== null)
-      ? DeviceStateCounts.fromPartial(object.deviceState)
-      : undefined;
-    message.total = object.total ?? 0;
-    return message;
-  },
-};
-
-function createBaseAndroidCount(): AndroidCount {
-  return { totalDevices: 0, idleDevices: 0, busyDevices: 0, dyingDevices: 0, preppingDevices: 0, missingDevices: 0 };
-}
-
-export const AndroidCount: MessageFns<AndroidCount> = {
-  encode(message: AndroidCount, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.totalDevices !== 0) {
-      writer.uint32(8).int32(message.totalDevices);
-    }
-    if (message.idleDevices !== 0) {
-      writer.uint32(16).int32(message.idleDevices);
-    }
-    if (message.busyDevices !== 0) {
-      writer.uint32(24).int32(message.busyDevices);
-    }
-    if (message.dyingDevices !== 0) {
-      writer.uint32(32).int32(message.dyingDevices);
-    }
-    if (message.preppingDevices !== 0) {
-      writer.uint32(40).int32(message.preppingDevices);
-    }
-    if (message.missingDevices !== 0) {
-      writer.uint32(48).int32(message.missingDevices);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): AndroidCount {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseAndroidCount() as any;
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 8) {
-            break;
-          }
-
-          message.totalDevices = reader.int32();
-          continue;
-        }
-        case 2: {
-          if (tag !== 16) {
-            break;
-          }
-
-          message.idleDevices = reader.int32();
-          continue;
-        }
-        case 3: {
-          if (tag !== 24) {
-            break;
-          }
-
-          message.busyDevices = reader.int32();
-          continue;
-        }
-        case 4: {
-          if (tag !== 32) {
-            break;
-          }
-
-          message.dyingDevices = reader.int32();
-          continue;
-        }
-        case 5: {
-          if (tag !== 40) {
-            break;
-          }
-
-          message.preppingDevices = reader.int32();
-          continue;
-        }
-        case 6: {
-          if (tag !== 48) {
-            break;
-          }
-
-          message.missingDevices = reader.int32();
-          continue;
-        }
-      }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
-      }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
-
-  fromJSON(object: any): AndroidCount {
-    return {
-      totalDevices: isSet(object.totalDevices) ? globalThis.Number(object.totalDevices) : 0,
-      idleDevices: isSet(object.idleDevices) ? globalThis.Number(object.idleDevices) : 0,
-      busyDevices: isSet(object.busyDevices) ? globalThis.Number(object.busyDevices) : 0,
-      dyingDevices: isSet(object.dyingDevices) ? globalThis.Number(object.dyingDevices) : 0,
-      preppingDevices: isSet(object.preppingDevices) ? globalThis.Number(object.preppingDevices) : 0,
-      missingDevices: isSet(object.missingDevices) ? globalThis.Number(object.missingDevices) : 0,
-    };
-  },
-
-  toJSON(message: AndroidCount): unknown {
-    const obj: any = {};
-    if (message.totalDevices !== 0) {
-      obj.totalDevices = Math.round(message.totalDevices);
-    }
-    if (message.idleDevices !== 0) {
-      obj.idleDevices = Math.round(message.idleDevices);
-    }
-    if (message.busyDevices !== 0) {
-      obj.busyDevices = Math.round(message.busyDevices);
-    }
-    if (message.dyingDevices !== 0) {
-      obj.dyingDevices = Math.round(message.dyingDevices);
-    }
-    if (message.preppingDevices !== 0) {
-      obj.preppingDevices = Math.round(message.preppingDevices);
-    }
-    if (message.missingDevices !== 0) {
-      obj.missingDevices = Math.round(message.missingDevices);
-    }
-    return obj;
-  },
-
-  create(base?: DeepPartial<AndroidCount>): AndroidCount {
-    return AndroidCount.fromPartial(base ?? {});
-  },
-  fromPartial(object: DeepPartial<AndroidCount>): AndroidCount {
-    const message = createBaseAndroidCount() as any;
-    message.totalDevices = object.totalDevices ?? 0;
-    message.idleDevices = object.idleDevices ?? 0;
-    message.busyDevices = object.busyDevices ?? 0;
-    message.dyingDevices = object.dyingDevices ?? 0;
-    message.preppingDevices = object.preppingDevices ?? 0;
-    message.missingDevices = object.missingDevices ?? 0;
     return message;
   },
 };
@@ -5586,7 +5262,6 @@ function createBaseRepairMetric(): RepairMetric {
     minimumRepairs: 0,
     devicesOffline: 0,
     totalDevices: 0,
-    peakUsage: 0,
   };
 }
 
@@ -5612,9 +5287,6 @@ export const RepairMetric: MessageFns<RepairMetric> = {
     }
     if (message.totalDevices !== 0) {
       writer.uint32(56).int32(message.totalDevices);
-    }
-    if (message.peakUsage !== 0) {
-      writer.uint32(64).int32(message.peakUsage);
     }
     return writer;
   },
@@ -5682,14 +5354,6 @@ export const RepairMetric: MessageFns<RepairMetric> = {
           message.totalDevices = reader.int32();
           continue;
         }
-        case 8: {
-          if (tag !== 64) {
-            break;
-          }
-
-          message.peakUsage = reader.int32();
-          continue;
-        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -5708,7 +5372,6 @@ export const RepairMetric: MessageFns<RepairMetric> = {
       minimumRepairs: isSet(object.minimumRepairs) ? globalThis.Number(object.minimumRepairs) : 0,
       devicesOffline: isSet(object.devicesOffline) ? globalThis.Number(object.devicesOffline) : 0,
       totalDevices: isSet(object.totalDevices) ? globalThis.Number(object.totalDevices) : 0,
-      peakUsage: isSet(object.peakUsage) ? globalThis.Number(object.peakUsage) : 0,
     };
   },
 
@@ -5735,9 +5398,6 @@ export const RepairMetric: MessageFns<RepairMetric> = {
     if (message.totalDevices !== 0) {
       obj.totalDevices = Math.round(message.totalDevices);
     }
-    if (message.peakUsage !== 0) {
-      obj.peakUsage = Math.round(message.peakUsage);
-    }
     return obj;
   },
 
@@ -5753,7 +5413,6 @@ export const RepairMetric: MessageFns<RepairMetric> = {
     message.minimumRepairs = object.minimumRepairs ?? 0;
     message.devicesOffline = object.devicesOffline ?? 0;
     message.totalDevices = object.totalDevices ?? 0;
-    message.peakUsage = object.peakUsage ?? 0;
     return message;
   },
 };
@@ -6586,43 +6245,25 @@ export const ScheduleBuildResponse: MessageFns<ScheduleBuildResponse> = {
 };
 
 export interface FleetConsole {
-  /**
-   * Ping does not send or receive any information. It just checks that the
-   * service is there.
-   */
+  /** Ping does not send or receive any information. It just checks that the service is there. */
   Ping(request: PingRequest): Promise<PingResponse>;
-  /**
-   * PingBigQuery attempts to contact BigQuery service through Fleet Console.
-   * Useful for debugging.
-   */
+  /** PingBigQuery attempts to contact BigQuery service through Fleet Console. Useful for debugging. */
   PingBigQuery(request: PingBigQueryRequest): Promise<PingBigQueryResponse>;
-  /**
-   * PingDeviceManager attempts to contact DeviceManager through Fleet Console.
-   * Useful for debugging.
-   */
+  /** PingDeviceManager attempts to contact DeviceManager through Fleet Console. Useful for debugging. */
   PingDeviceManager(request: PingDeviceManagerRequest): Promise<PingDeviceManagerResponse>;
-  /**
-   * PingUfs attempts to contact UFS through Fleet Console. Useful for
-   * debugging.
-   */
+  /** PingUfs attempts to contact UFS through Fleet Console. Useful for debugging. */
   PingUfs(request: PingUfsRequest): Promise<PingUfsResponse>;
   /** LogFrontend used to collect logs from the frontend */
   LogFrontend(request: LogFrontendRequest): Promise<LogFrontendResponse>;
   /** ListDevices managed by Device Manager. */
   ListDevices(request: ListDevicesRequest): Promise<ListDevicesResponse>;
-  /**
-   * GetDeviceDimensions provides overview of devices dimensions and their
-   * values
-   */
+  /** GetDeviceDimensions provides overview of devices dimensions and their values */
   GetDeviceDimensions(request: Empty): Promise<GetDeviceDimensionsResponse>;
   /** CountDevices provides a count of the devices */
   CountDevices(request: CountDevicesRequest): Promise<CountDevicesResponse>;
   /** RepopulateCache repopulates the cache, meant to be triggered by cron. */
   RepopulateCache(request: RepopulateCacheRequest): Promise<RepopulateCacheResponse>;
-  /**
-   * PingDB attempts to establish contact with the database and does nothing
-   * else.
-   */
+  /** PingDB attempts to establish contact with the database and does nothing else. */
   PingDB(request: PingDBRequest): Promise<PingDBResponse>;
   /** CleanExit just exits the current process. */
   CleanExit(request: CleanExitRequest): Promise<CleanExitResponse>;
