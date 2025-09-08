@@ -301,7 +301,8 @@ type ReadTestHistoryOptions struct {
 }
 
 // statement generates a spanner statement for the specified query template.
-func (opts ReadTestHistoryOptions) statement(tmpl string, paginationParams []string) (spanner.Statement, error) {
+// timeRange specifies the range of partition times queried.
+func (opts ReadTestHistoryOptions) statement(tmpl string, paginationParams []string, timeRange TimeRange) (spanner.Statement, error) {
 	params := map[string]any{
 		"project":        opts.Project,
 		"testId":         opts.TestID,
@@ -347,16 +348,8 @@ func (opts ReadTestHistoryOptions) statement(tmpl string, paginationParams []str
 		"params":                  params,
 	}
 
-	if opts.TimeRange.GetEarliest() != nil {
-		params["afterTime"] = opts.TimeRange.GetEarliest().AsTime()
-	} else {
-		params["afterTime"] = MinSpannerTimestamp
-	}
-	if opts.TimeRange.GetLatest() != nil {
-		params["beforeTime"] = opts.TimeRange.GetLatest().AsTime()
-	} else {
-		params["beforeTime"] = MaxSpannerTimestamp
-	}
+	params["onOrAfterTime"] = timeRange.Earliest
+	params["beforeTime"] = timeRange.Latest
 
 	switch p := opts.VariantPredicate.GetPredicate().(type) {
 	case *pb.VariantPredicate_Equals:
@@ -406,7 +399,7 @@ func (opts ReadTestHistoryOptions) statement(tmpl string, paginationParams []str
 // ReadTestHistory reads verdicts from the spanner database.
 // Must be called in a spanner transactional context.
 func ReadTestHistory(ctx context.Context, opts ReadTestHistoryOptions) (verdicts []*pb.TestVerdict, nextPageToken string, err error) {
-	stmt, err := opts.statement("testHistoryQuery", []string{"paginationTime", "paginationVariantHash", "paginationInvId"})
+	stmt, err := opts.statement("testHistoryQuery", []string{"paginationTime", "paginationVariantHash", "paginationInvId"}, TimeRangeFromProto(opts.TimeRange))
 	if err != nil {
 		return nil, "", err
 	}
@@ -525,72 +518,173 @@ type verdictCountsV1 struct {
 	Expected            int64
 }
 
+type TimeRange struct {
+	// Earliest time (inclusive) to include in the range.
+	Earliest time.Time
+	// Latest time (exclusive) to include in the range.
+	Latest time.Time
+}
+
+func (d TimeRange) Intersect(other TimeRange) TimeRange {
+	// The intersection of two date ranges is the maximum of their earliest
+	// dates and the minimum of their latest dates.
+	earliest := d.Earliest
+	if other.Earliest.After(earliest) {
+		earliest = other.Earliest
+	}
+	latest := d.Latest
+	if other.Latest.Before(latest) {
+		latest = other.Latest
+	}
+	return TimeRange{
+		Earliest: earliest,
+		Latest:   latest,
+	}
+}
+
+func (d TimeRange) Partition(daysEach int) []TimeRange {
+	var result []TimeRange
+	current := d.Latest
+	for current.After(d.Earliest) {
+		next := current.Add(time.Duration(-daysEach) * 24 * time.Hour)
+		// Does `next` fall on a day boundary?
+		if !next.Truncate(24 * time.Hour).Equal(next) {
+			// No. Make it fall on a day boundary to ensure all split
+			// points other than the Earliest and Latest times are on a day
+			// boundary.
+			next = next.Truncate(24 * time.Hour)
+			// Round back up to the next day.
+			next = next.Add(24 * time.Hour)
+		}
+		if next.Before(d.Earliest) {
+			next = d.Earliest
+		}
+		result = append(result, TimeRange{Earliest: next, Latest: current})
+		current = next
+	}
+	return result
+}
+
+func TimeRangeFromProto(tr *pb.TimeRange) TimeRange {
+	var afterTime time.Time
+	if tr.GetEarliest() != nil {
+		afterTime = tr.GetEarliest().AsTime()
+	} else {
+		afterTime = MinSpannerTimestamp
+	}
+
+	var beforeTime time.Time
+	if tr.GetLatest() != nil {
+		beforeTime = tr.GetLatest().AsTime()
+	} else {
+		beforeTime = MaxSpannerTimestamp
+	}
+	return TimeRange{
+		Earliest: afterTime,
+		Latest:   beforeTime,
+	}
+}
+
 // ReadTestHistoryStats reads stats of verdicts grouped by UTC dates from the
 // spanner database.
 // Must be called in a spanner transactional context.
-func ReadTestHistoryStats(ctx context.Context, opts ReadTestHistoryOptions) (groups []*pb.QueryTestHistoryStatsResponse_Group, nextPageToken string, err error) {
-	stmt, err := opts.statement("testHistoryStatsQuery", []string{"paginationDate", "paginationVariantHash"})
-	if err != nil {
-		return nil, "", err
+func ReadTestHistoryStats(ctx context.Context, opts ReadTestHistoryOptions, now time.Time) (groups []*pb.QueryTestHistoryStatsResponse_Group, nextPageToken string, err error) {
+	// This query is expensive and tends to read all test results for a test every time.
+	// To make it more efficient, we will only query a slice of the data at a time.
+
+	queryInterval := TimeRange{
+		Latest:   now,
+		Earliest: now.Add(-91 * 24 * time.Hour),
 	}
-
-	var b spanutil.Buffer
-	groups = make([]*pb.QueryTestHistoryStatsResponse_Group, 0, opts.PageSize)
-	err = span.Query(ctx, stmt).Do(func(row *spanner.Row) error {
-		group := &pb.QueryTestHistoryStatsResponse_Group{}
-		var (
-			verdictCountsV2       verdictCountsV2
-			verdictCountsV1       verdictCountsV1
-			passedAvgDurationUsec spanner.NullInt64
-		)
-		err := b.FromSpanner(
-			row,
-			&group.PartitionTime,
-			&group.VariantHash,
-			&verdictCountsV2.Failed,
-			&verdictCountsV2.Flaky,
-			&verdictCountsV2.Passed,
-			&verdictCountsV2.Skipped,
-			&verdictCountsV2.ExecutionErrored,
-			&verdictCountsV2.Precluded,
-			&verdictCountsV2.FailedExonerated,
-			&verdictCountsV2.ExecutionErroredExonerated,
-			&verdictCountsV2.PrecludedExonerated,
-			&verdictCountsV1.Unexpected,
-			&verdictCountsV1.UnexpectedlySkipped,
-			&verdictCountsV1.Flaky,
-			&verdictCountsV1.Exonerated,
-			&verdictCountsV1.Expected,
-			&passedAvgDurationUsec,
-		)
+	if opts.PageToken != "" {
+		tokens, err := pagination.ParseToken(opts.PageToken)
 		if err != nil {
-			return err
+			return nil, "", err
+		}
+		lastGroupTime, err := time.Parse(pageTokenTimeFormat, tokens[0])
+		if err != nil {
+			return nil, "", err
+		}
+		// Latest is an exclusive time, but we want to treat lastGroupTime as an inclusive date.
+		queryInterval.Latest = lastGroupTime.Add(24 * time.Hour)
+	}
+	queryInterval = queryInterval.Intersect(TimeRangeFromProto(opts.TimeRange))
+
+	// Even in case we need to scan the full table of 91 days, we need to query at most 91/16 = 5.68 partitions.
+	const daysPerPartition = 16
+	for _, partitionRange := range queryInterval.Partition(daysPerPartition) {
+		stmt, err := opts.statement("testHistoryStatsQuery", []string{"paginationDate", "paginationVariantHash"}, partitionRange)
+		if err != nil {
+			return nil, "", err
 		}
 
-		group.VerdictCounts = &pb.QueryTestHistoryStatsResponse_Group_VerdictCounts{
-			Failed:                     int32(verdictCountsV2.Failed),
-			Flaky:                      int32(verdictCountsV2.Flaky),
-			Passed:                     int32(verdictCountsV2.Passed),
-			Skipped:                    int32(verdictCountsV2.Skipped),
-			ExecutionErrored:           int32(verdictCountsV2.ExecutionErrored),
-			Precluded:                  int32(verdictCountsV2.Precluded),
-			FailedExonerated:           int32(verdictCountsV2.FailedExonerated),
-			ExecutionErroredExonerated: int32(verdictCountsV2.ExecutionErroredExonerated),
-			PrecludedExonerated:        int32(verdictCountsV2.PrecludedExonerated),
+		var b spanutil.Buffer
+		groups = make([]*pb.QueryTestHistoryStatsResponse_Group, 0, opts.PageSize)
+		err = span.Query(ctx, stmt).Do(func(row *spanner.Row) error {
+			group := &pb.QueryTestHistoryStatsResponse_Group{}
+			var (
+				verdictCountsV2       verdictCountsV2
+				verdictCountsV1       verdictCountsV1
+				passedAvgDurationUsec spanner.NullInt64
+			)
+			err := b.FromSpanner(
+				row,
+				&group.PartitionTime,
+				&group.VariantHash,
+				&verdictCountsV2.Failed,
+				&verdictCountsV2.Flaky,
+				&verdictCountsV2.Passed,
+				&verdictCountsV2.Skipped,
+				&verdictCountsV2.ExecutionErrored,
+				&verdictCountsV2.Precluded,
+				&verdictCountsV2.FailedExonerated,
+				&verdictCountsV2.ExecutionErroredExonerated,
+				&verdictCountsV2.PrecludedExonerated,
+				&verdictCountsV1.Unexpected,
+				&verdictCountsV1.UnexpectedlySkipped,
+				&verdictCountsV1.Flaky,
+				&verdictCountsV1.Exonerated,
+				&verdictCountsV1.Expected,
+				&passedAvgDurationUsec,
+			)
+			if err != nil {
+				return err
+			}
+
+			group.VerdictCounts = &pb.QueryTestHistoryStatsResponse_Group_VerdictCounts{
+				Failed:                     int32(verdictCountsV2.Failed),
+				Flaky:                      int32(verdictCountsV2.Flaky),
+				Passed:                     int32(verdictCountsV2.Passed),
+				Skipped:                    int32(verdictCountsV2.Skipped),
+				ExecutionErrored:           int32(verdictCountsV2.ExecutionErrored),
+				Precluded:                  int32(verdictCountsV2.Precluded),
+				FailedExonerated:           int32(verdictCountsV2.FailedExonerated),
+				ExecutionErroredExonerated: int32(verdictCountsV2.ExecutionErroredExonerated),
+				PrecludedExonerated:        int32(verdictCountsV2.PrecludedExonerated),
+			}
+			group.UnexpectedCount = int32(verdictCountsV1.Unexpected)
+			group.UnexpectedlySkippedCount = int32(verdictCountsV1.UnexpectedlySkipped)
+			group.FlakyCount = int32(verdictCountsV1.Flaky)
+			group.ExoneratedCount = int32(verdictCountsV1.Exonerated)
+			group.ExpectedCount = int32(verdictCountsV1.Expected)
+			if passedAvgDurationUsec.Valid {
+				group.PassedAvgDuration = durationpb.New(time.Microsecond * time.Duration(passedAvgDurationUsec.Int64))
+			}
+
+			// Do not read more than the requested page size.
+			if len(groups) < opts.PageSize {
+				groups = append(groups, group)
+			}
+			return nil
+		})
+		if err != nil {
+			return nil, "", errors.Fmt("query test history stats: %w", err)
 		}
-		group.UnexpectedCount = int32(verdictCountsV1.Unexpected)
-		group.UnexpectedlySkippedCount = int32(verdictCountsV1.UnexpectedlySkipped)
-		group.FlakyCount = int32(verdictCountsV1.Flaky)
-		group.ExoneratedCount = int32(verdictCountsV1.Exonerated)
-		group.ExpectedCount = int32(verdictCountsV1.Expected)
-		if passedAvgDurationUsec.Valid {
-			group.PassedAvgDuration = durationpb.New(time.Microsecond * time.Duration(passedAvgDurationUsec.Int64))
+
+		if len(groups) == opts.PageSize {
+			// We have a full page. No need to read further.
+			break
 		}
-		groups = append(groups, group)
-		return nil
-	})
-	if err != nil {
-		return nil, "", errors.Fmt("query test history stats: %w", err)
 	}
 
 	if opts.PageSize != 0 && len(groups) == opts.PageSize {
@@ -788,7 +882,7 @@ var testHistoryQueryTmpl = template.Must(template.New("").Parse(`
 					OR TestId = @previousTestId
 				{{end}}
 			)
-			AND PartitionTime >= @afterTime
+			AND PartitionTime >= @onOrAfterTime
 			AND PartitionTime < @beforeTime
 			AND SubRealm IN UNNEST(@subRealms)
 			{{if .hasVariantHash}}
@@ -871,7 +965,7 @@ var testHistoryQueryTmpl = template.Must(template.New("").Parse(`
 				{{if .pagination}}
 					AND	PartitionTime < TIMESTAMP_ADD(TIMESTAMP(@paginationDate), INTERVAL 1 DAY)
 				{{end}}
-			GROUP BY PartitionTime, VariantHash, IngestedInvocationId
+			GROUP BY Project, TestId, PartitionTime, VariantHash, IngestedInvocationId
 		)
 
 		SELECT
