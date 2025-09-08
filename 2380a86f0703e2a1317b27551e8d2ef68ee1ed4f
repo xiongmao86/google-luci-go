@@ -16,6 +16,52 @@
       "message": "From chat, server interceptors get passed the method info in their params. Nonetheless, this change may still prove useful for other cases.\n\nhttps://pkg.go.dev/google.golang.org/grpc#UnaryServerInfo\nhttps://pkg.go.dev/go.chromium.org/luci/server#Server.RegisterUnaryServerInterceptors",
       "revId": "2380a86f0703e2a1317b27551e8d2ef68ee1ed4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b6f8a16_edffea05",
+        "filename": "grpc/prpc/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-09-08T17:42:55Z",
+      "side": 1,
+      "message": "SendHeader",
+      "range": {
+        "startLine": 568,
+        "startChar": 58,
+        "endLine": 568,
+        "endChar": 69
+      },
+      "revId": "2380a86f0703e2a1317b27551e8d2ef68ee1ed4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "913268c3_fe7c58fa",
+        "filename": "grpc/prpc/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-09-08T17:42:55Z",
+      "side": 1,
+      "message": "this is no longer relevant",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 583,
+        "endChar": 65
+      },
+      "revId": "2380a86f0703e2a1317b27551e8d2ef68ee1ed4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
