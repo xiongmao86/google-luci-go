@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c65db10c_521a5571",
+        "filename": "milo/ui/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-08T01:36:23Z",
+      "side": 1,
+      "message": "q: why this move?",
+      "revId": "4089ed182db46317c43a62794304bbdc6d2de641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ffef7b_1fe3be0b",
+        "filename": "milo/ui/src/common/hooks/gapi_query/corp_issuetracker/corp_issuetracker.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-08T01:36:23Z",
+      "side": 1,
+      "message": "nit: can you specific the format or what to expect here?",
+      "revId": "4089ed182db46317c43a62794304bbdc6d2de641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4288cb90_3ee9b400",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/alerts.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-08T01:36:23Z",
+      "side": 1,
+      "message": "tiny nit: remove \u003c\u003e \u003c/\u003e",
+      "revId": "4089ed182db46317c43a62794304bbdc6d2de641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b43a6721_5769979f",
+        "filename": "milo/ui/src/monitoringv2/components/bug_table/review_bugs_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-08T01:36:23Z",
+      "side": 1,
+      "message": "should the organize be in a context? that way it would be available to all components added in the alerts component tree without the need to plumb through props.\n\nCan be in a follow up CL.",
+      "revId": "4089ed182db46317c43a62794304bbdc6d2de641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "331a8b35_359c44e5",
+        "filename": "milo/ui/src/monitoringv2/components/bug_table/review_bugs_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-08T01:36:23Z",
+      "side": 1,
+      "message": "tiny nit: we should standardise the style we use for component comments, either /** */ or //. in this CL I see some are one way or the other.\n\nI would prefer /** */.",
+      "revId": "4089ed182db46317c43a62794304bbdc6d2de641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed4e7788_787312d6",
+        "filename": "milo/ui/src/monitoringv2/hooks/bugs.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-08T01:36:23Z",
+      "side": 1,
+      "message": "tiny nit: convert to function declaration similar to other hooks.",
+      "revId": "4089ed182db46317c43a62794304bbdc6d2de641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
