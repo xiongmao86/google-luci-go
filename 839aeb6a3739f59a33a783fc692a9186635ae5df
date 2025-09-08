@@ -16,6 +16,24 @@
       "message": "pre-existing: Is the baseline updater compatible with root invocation\u0027s corresponding legacy invocation ?",
       "revId": "839aeb6a3739f59a33a783fc692a9186635ae5df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c7d9b16_885782ea",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-08T00:46:57Z",
+      "side": 0,
+      "message": "baseline updater doesn\u0027t support root invocations yet but it will need to in future.",
+      "parentUuid": "2f26bdb9_8ff89580",
+      "revId": "839aeb6a3739f59a33a783fc692a9186635ae5df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
