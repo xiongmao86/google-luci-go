@@ -177,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1581f3d_d3ec17e8",
+        "filename": "milo/ui/src/monitoringv2/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-08T00:51:01Z",
+      "side": 1,
+      "message": "sounds ok for now, just wanted to raise it for consideration. \n\nAlso note that being displayed together doesn\u0027t mean it has to be incorporated into the same data structure.",
+      "parentUuid": "b0e3db1d_2b9cfc50",
+      "revId": "8c633b0aa1b6bae6a81aac9355fa605513a7ee64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20e1cabd_3d0b8739",
