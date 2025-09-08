@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3a1f469_3ff6a27b",
+        "filename": "resultdb/internal/rootinvocations/read.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-08T05:35:16Z",
+      "side": 1,
+      "message": "nit: has",
+      "range": {
+        "startLine": 246,
+        "startChar": 77,
+        "endLine": 246,
+        "endChar": 81
+      },
+      "revId": "bf22c5d77ed44426e9b9899b69b77892c6f5bdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a38c2e6e_e9e44d56",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-08T05:35:16Z",
+      "side": 1,
+      "message": "clar: could we pass the expectation here instead of the ID? I think the expectation will include the ID and that would make the data flo between the test and the assert methods clearer. Currently it requires them both aliasing the same variables...",
+      "range": {
+        "startLine": 332,
+        "startChar": 29,
+        "endLine": 332,
+        "endChar": 46
+      },
+      "revId": "bf22c5d77ed44426e9b9899b69b77892c6f5bdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a9dc01_fd66fc9a",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-08T05:35:16Z",
+      "side": 1,
+      "message": "ditto here, can we pass the expectation instead of the ID? I think the expectation will include the ID...",
+      "range": {
+        "startLine": 368,
+        "startChar": 22,
+        "endLine": 368,
+        "endChar": 39
+      },
+      "revId": "bf22c5d77ed44426e9b9899b69b77892c6f5bdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b121b943_4d1a69b0",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-08T05:35:16Z",
+      "side": 1,
+      "message": "maybe insert: the repeated",
+      "range": {
+        "startLine": 374,
+        "startChar": 35,
+        "endLine": 374,
+        "endChar": 36
+      },
+      "revId": "bf22c5d77ed44426e9b9899b69b77892c6f5bdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "885361c0_c649131a",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-08T05:35:16Z",
+      "side": 1,
+      "message": "nit: being",
+      "range": {
+        "startLine": 374,
+        "startChar": 44,
+        "endLine": 374,
+        "endChar": 48
+      },
+      "revId": "bf22c5d77ed44426e9b9899b69b77892c6f5bdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa669f9_0a08b813",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-08T05:35:16Z",
+      "side": 1,
+      "message": "nit: unmatched / non-matching",
+      "range": {
+        "startLine": 382,
+        "startChar": 10,
+        "endLine": 382,
+        "endChar": 17
+      },
+      "revId": "bf22c5d77ed44426e9b9899b69b77892c6f5bdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d5f2e25_c8e6f015",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-08T05:35:16Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 389,
+        "startChar": 31,
+        "endLine": 389,
+        "endChar": 49
+      },
+      "revId": "bf22c5d77ed44426e9b9899b69b77892c6f5bdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddaa8682_f3ab4275",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-08T05:35:16Z",
+      "side": 1,
+      "message": "optional: can we pass this as a parameter to the assert method, I think it would be clearer what the test is asserting that way...?",
+      "range": {
+        "startLine": 419,
+        "startChar": 32,
+        "endLine": 419,
+        "endChar": 47
+      },
+      "revId": "bf22c5d77ed44426e9b9899b69b77892c6f5bdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d1ff4ce_02661f4b",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-08T05:35:16Z",
+      "side": 1,
+      "message": "expected",
+      "range": {
+        "startLine": 426,
+        "startChar": 29,
+        "endLine": 426,
+        "endChar": 37
+      },
+      "revId": "bf22c5d77ed44426e9b9899b69b77892c6f5bdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
