@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d8872f8_4aebc1c0",
+        "filename": "milo/ui/src/fleet/config/features_prod.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-09-08T13:34:25Z",
+      "side": 1,
+      "message": "not sure what exactly you mean, if it\u0027s about the type safety then this solution is very similar to enum. Since it\u0027s not blocking, I\u0027ll merge as is and I\u0027ll reach out on chat to maybe iterate on it",
+      "parentUuid": "a18b5046_017409b0",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 22
+      },
+      "revId": "83462b23655bbaa322aebc89e3e85224796bfce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bab9be7_55b3d13d",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-05T13:50:13Z",
       "side": 1,
       "message": "You can use `MILO_PROD` from `src/fleet/utils/builds.ts`.",
+      "range": {
+        "startLine": 119,
+        "startChar": 39,
+        "endLine": 119,
+        "endChar": 54
+      },
+      "revId": "83462b23655bbaa322aebc89e3e85224796bfce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45da70ec_e450a3dc",
+        "filename": "milo/ui/src/fleet/utils/utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-09-08T13:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bab9be7_55b3d13d",
       "range": {
         "startLine": 119,
         "startChar": 39,
