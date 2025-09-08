@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b50a00a_fd16991a",
+        "filename": "bisection/compilefailureanalysis/llm/genai_analysis.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-09-08T20:48:24Z",
+      "side": 1,
+      "message": "Ideally we should ask gemini to give the confidence for the suspect.\n\nAlso current score range for the heuristic suspect does not make sense to use with Gemini, because for heuristic, we could not normalize the range, therefore the range is uncapped.\n\nHow about normalizing the score for Gemini (from 0-10, 0-1, or whatever)",
+      "revId": "d0413b7295826256464f0e73491b7ef8f1d96ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
