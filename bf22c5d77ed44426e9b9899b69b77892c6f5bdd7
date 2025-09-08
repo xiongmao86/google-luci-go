@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebfb2b0f_67be75dd",
+        "filename": "resultdb/internal/rootinvocations/read.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-08T11:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3a1f469_3ff6a27b",
+      "range": {
+        "startLine": 246,
+        "startChar": 77,
+        "endLine": 246,
+        "endChar": 81
+      },
+      "revId": "bf22c5d77ed44426e9b9899b69b77892c6f5bdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a38c2e6e_e9e44d56",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebdbb974_fe6232a9",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-08T11:45:39Z",
+      "side": 1,
+      "message": "Sure, updated. I see why it can be confusing now. I originally thought this will make using the function easier, by require less parameter, especially for `assertNoOp`.",
+      "parentUuid": "a38c2e6e_e9e44d56",
+      "range": {
+        "startLine": 332,
+        "startChar": 29,
+        "endLine": 332,
+        "endChar": 46
+      },
+      "revId": "bf22c5d77ed44426e9b9899b69b77892c6f5bdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4a9dc01_fd66fc9a",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-09-08T05:35:16Z",
       "side": 1,
       "message": "ditto here, can we pass the expectation instead of the ID? I think the expectation will include the ID...",
+      "range": {
+        "startLine": 368,
+        "startChar": 22,
+        "endLine": 368,
+        "endChar": 39
+      },
+      "revId": "bf22c5d77ed44426e9b9899b69b77892c6f5bdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b3d421_157a21a8",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-08T11:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4a9dc01_fd66fc9a",
       "range": {
         "startLine": 368,
         "startChar": 22,
@@ -116,6 +188,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a8c0e45_ecc4a31a",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-08T11:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "885361c0_c649131a",
+      "range": {
+        "startLine": 374,
+        "startChar": 44,
+        "endLine": 374,
+        "endChar": 48
+      },
+      "revId": "bf22c5d77ed44426e9b9899b69b77892c6f5bdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66acdf65_598f4f3d",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-08T11:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b121b943_4d1a69b0",
+      "range": {
+        "startLine": 374,
+        "startChar": 35,
+        "endLine": 374,
+        "endChar": 36
+      },
+      "revId": "bf22c5d77ed44426e9b9899b69b77892c6f5bdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fa669f9_0a08b813",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-09-08T05:35:16Z",
       "side": 1,
       "message": "nit: unmatched / non-matching",
+      "range": {
+        "startLine": 382,
+        "startChar": 10,
+        "endLine": 382,
+        "endChar": 17
+      },
+      "revId": "bf22c5d77ed44426e9b9899b69b77892c6f5bdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5e19572_6706e57f",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-08T11:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fa669f9_0a08b813",
       "range": {
         "startLine": 382,
         "startChar": 10,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1834d0b7_0aa85db9",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-08T11:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d5f2e25_c8e6f015",
+      "range": {
+        "startLine": 389,
+        "startChar": 31,
+        "endLine": 389,
+        "endChar": 49
+      },
+      "revId": "bf22c5d77ed44426e9b9899b69b77892c6f5bdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddaa8682_f3ab4275",
@@ -185,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2bef474_d1274d67",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-08T11:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddaa8682_f3ab4275",
+      "range": {
+        "startLine": 419,
+        "startChar": 32,
+        "endLine": 419,
+        "endChar": 47
+      },
+      "revId": "bf22c5d77ed44426e9b9899b69b77892c6f5bdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d1ff4ce_02661f4b",
@@ -198,6 +390,30 @@
       "writtenOn": "2025-09-08T05:35:16Z",
       "side": 1,
       "message": "expected",
+      "range": {
+        "startLine": 426,
+        "startChar": 29,
+        "endLine": 426,
+        "endChar": 37
+      },
+      "revId": "bf22c5d77ed44426e9b9899b69b77892c6f5bdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc2e0bca_8f782446",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-08T11:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d1ff4ce_02661f4b",
       "range": {
         "startLine": 426,
         "startChar": 29,
