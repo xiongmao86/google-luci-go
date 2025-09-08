@@ -171,8 +171,14 @@ export interface ArtifactPredicate_EdgeTypeSet {
  * Empty message matches all test metadata.
  */
 export interface TestMetadataPredicate {
-  /** A test metadata must have the test id in this list. */
+  /** Filters to tests with a test_id in this list. */
   readonly testIds: readonly string[];
+  /**
+   * Filters to tests which have a test_metadata.previous_test_id in this list.
+   * Use to find newer tests corresponding to a given old test ID.
+   * May not be used in conjunction with test_ids.
+   */
+  readonly previousTestIds: readonly string[];
 }
 
 function createBaseTestResultPredicate(): TestResultPredicate {
@@ -634,13 +640,16 @@ export const ArtifactPredicate_EdgeTypeSet: MessageFns<ArtifactPredicate_EdgeTyp
 };
 
 function createBaseTestMetadataPredicate(): TestMetadataPredicate {
-  return { testIds: [] };
+  return { testIds: [], previousTestIds: [] };
 }
 
 export const TestMetadataPredicate: MessageFns<TestMetadataPredicate> = {
   encode(message: TestMetadataPredicate, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
     for (const v of message.testIds) {
       writer.uint32(10).string(v!);
+    }
+    for (const v of message.previousTestIds) {
+      writer.uint32(18).string(v!);
     }
     return writer;
   },
@@ -660,6 +669,14 @@ export const TestMetadataPredicate: MessageFns<TestMetadataPredicate> = {
           message.testIds.push(reader.string());
           continue;
         }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.previousTestIds.push(reader.string());
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -672,6 +689,9 @@ export const TestMetadataPredicate: MessageFns<TestMetadataPredicate> = {
   fromJSON(object: any): TestMetadataPredicate {
     return {
       testIds: globalThis.Array.isArray(object?.testIds) ? object.testIds.map((e: any) => globalThis.String(e)) : [],
+      previousTestIds: globalThis.Array.isArray(object?.previousTestIds)
+        ? object.previousTestIds.map((e: any) => globalThis.String(e))
+        : [],
     };
   },
 
@@ -679,6 +699,9 @@ export const TestMetadataPredicate: MessageFns<TestMetadataPredicate> = {
     const obj: any = {};
     if (message.testIds?.length) {
       obj.testIds = message.testIds;
+    }
+    if (message.previousTestIds?.length) {
+      obj.previousTestIds = message.previousTestIds;
     }
     return obj;
   },
@@ -689,6 +712,7 @@ export const TestMetadataPredicate: MessageFns<TestMetadataPredicate> = {
   fromPartial(object: DeepPartial<TestMetadataPredicate>): TestMetadataPredicate {
     const message = createBaseTestMetadataPredicate() as any;
     message.testIds = object.testIds?.map((e) => e) || [];
+    message.previousTestIds = object.previousTestIds?.map((e) => e) || [];
     return message;
   },
 };
