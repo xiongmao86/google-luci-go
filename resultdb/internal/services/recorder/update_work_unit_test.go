@@ -28,6 +28,7 @@ import (
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/known/structpb"
 
+	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth"
@@ -35,6 +36,8 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/grpc/grpcutil/testing/grpccode"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/caching"
 	"go.chromium.org/luci/server/span"
 	"go.chromium.org/luci/server/tq"
@@ -332,6 +335,10 @@ func TestValidateUpdateWorkUnitRequest(t *testing.T) {
 func TestUpdateWorkUnit(t *testing.T) {
 	ftt.Run("TestUpdateWorkUnit", t, func(t *ftt.Test) {
 		ctx := testutil.SpannerTestContext(t)
+		user := "user:someone@example.com"
+		ctx = auth.WithState(ctx, &authtest.FakeState{
+			Identity: identity.Identity(user),
+		})
 		ctx = caching.WithEmptyProcessCache(ctx) // For config in-process cache.
 		ctx = memory.Use(ctx)                    // For config datastore cache.
 		err := config.SetServiceConfigForTesting(ctx, config.CreatePlaceHolderServiceConfig())
@@ -524,17 +531,31 @@ func TestUpdateWorkUnit(t *testing.T) {
 				expectedRowCopy.LastUpdated = wuRow.LastUpdated
 				expectedRowCopy.FinalizeStartTime = wuRow.FinalizeStartTime
 				assert.That(t, wuRow, should.Match(expectedRowCopy), truth.LineContext())
+
+				// The work unit update request should be recorded.
+				exist, err := workunits.CheckWorkUnitUpdateRequestsExist(span.Single(ctx), []workunits.ID{wuID}, user, "test-request-id")
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, exist[wuID], should.BeTrue)
+			}
+
+			assertNoOp := func(respWU *pb.WorkUnit) {
+				// Assert response.
+				assert.That(t, respWU, should.Match(expectedWU), truth.LineContext())
+				// Assert spanner.
+				wuRow, err := workunits.Read(span.Single(ctx), wuID, workunits.AllFields)
+				assert.Loosely(t, err, should.BeNil, truth.LineContext())
+				assert.That(t, wuRow, should.Match(expectedWURow), truth.LineContext())
+
+				// The work unit update request should be recorded even for no-op.
+				exist, err := workunits.CheckWorkUnitUpdateRequestsExist(span.Single(ctx), []workunits.ID{wuID}, user, "test-request-id")
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, exist[wuID], should.BeTrue)
 			}
 
 			t.Run("base case - no update", func(t *ftt.Test) {
 				wu, err := recorder.UpdateWorkUnit(ctx, req)
 				assert.Loosely(t, err, should.BeNil)
-				assert.That(t, wu, should.Match(expectedWU))
-
-				// Check the work unit table.
-				wuRow, err := workunits.Read(span.Single(ctx), wuID, workunits.AllFields)
-				assert.Loosely(t, err, should.BeNil)
-				assert.That(t, wuRow, should.Match(expectedWURow))
+				assertNoOp(wu)
 			})
 
 			t.Run("state", func(t *ftt.Test) {
@@ -594,6 +615,12 @@ func TestUpdateWorkUnit(t *testing.T) {
 					assert.Loosely(t, err, should.BeNil)
 					assert.Loosely(t, wu.ModuleId.ModuleName, should.Equal("module"))
 
+					expectedWU.ModuleId = newModuleID
+					expectedWU.LastUpdated = wu.LastUpdated
+					expectedWU.Etag = wu.Etag
+					expectedWURow.ModuleID = newModuleID
+					expectedWURow.LastUpdated = wu.LastUpdated.AsTime()
+
 					// Use a new request id to avoid request been deduplicated.
 					req.RequestId = "new-request-id"
 					t.Run("to nil", func(t *ftt.Test) {
@@ -616,8 +643,9 @@ func TestUpdateWorkUnit(t *testing.T) {
 					})
 					t.Run("to the same value", func(t *ftt.Test) {
 						// This is allowed, as it is a no-op.
-						_, err = recorder.UpdateWorkUnit(ctx, req)
+						respWU, err := recorder.UpdateWorkUnit(ctx, req)
 						assert.Loosely(t, err, should.BeNil)
+						assertNoOp(respWU)
 					})
 				})
 			})
