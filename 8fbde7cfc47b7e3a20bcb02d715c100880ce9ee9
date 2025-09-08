@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eebd0baa_7f48745b",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-08T04:11:41Z",
+      "side": 1,
+      "message": "Can we make the example a value that might appear in this field? \nCurrently it only defined in the negative, which is a bit confusing...\n\nSome guidance on the suggested scheme values should use (e.g. UPPER_SNAKE_CASE).",
+      "range": {
+        "startLine": 153,
+        "startChar": 70,
+        "endLine": 154,
+        "endChar": 30
+      },
+      "revId": "8fbde7cfc47b7e3a20bcb02d715c100880ce9ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf7701b2_27ec6251",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-08T04:11:41Z",
+      "side": 1,
+      "message": "Suggest to delete this line, the first part repeats the start of the description (\"An artifact type as designated by the client.\") and the latter part is true of any field (it can be used from UI or downstream analysis).",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 161,
+        "endChar": 16
+      },
+      "revId": "8fbde7cfc47b7e3a20bcb02d715c100880ce9ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f36c902_2381ef02",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-08T04:11:41Z",
+      "side": 1,
+      "message": "- Add regex that specifies the restriction on this field (e.g. ^[a-zA-Z0-9_]*$).\n- Specify the maximum field length if not encoded in the regex.",
+      "revId": "8fbde7cfc47b7e3a20bcb02d715c100880ce9ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
