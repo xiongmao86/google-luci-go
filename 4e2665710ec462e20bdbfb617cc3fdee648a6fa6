@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c253d5d_3a666766",
+        "filename": "milo/ui/src/fleet/hooks/usePlatform.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-09T15:57:25Z",
+      "side": 1,
+      "message": "Nit: I think its better to not use a default case here and instead manually handle each one. Otherwise if we add a new platform in the future it becomes very easy to forget to add it here.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "4e2665710ec462e20bdbfb617cc3fdee648a6fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041b1db5_f2b5160d",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/use_device_dimensions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-09T15:57:25Z",
+      "side": 1,
+      "message": "Nit: I think this should be a responsibility of the caller.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "4e2665710ec462e20bdbfb617cc3fdee648a6fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
