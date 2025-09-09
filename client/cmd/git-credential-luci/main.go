@@ -66,6 +66,8 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"os/exec"
+	"strings"
 	"time"
 
 	"go.chromium.org/luci/auth"
@@ -302,14 +304,23 @@ func handleGet(ctx context.Context, opts auth.Options) {
 	if reAuthEnabled() {
 		logging.Debugf(ctx, "ReAuth is enabled")
 		attrs := readAttrsOrDie(ctx)
-
 		needReAuth := checkReAuthNeeded(ctx, a, opts, attrs)
 		if needReAuth || forceReAuth() {
 			logging.Debugf(
 				ctx, "Proceeding with ReAuth (check=%v, force=%v)",
 				needReAuth, forceReAuth())
 			if !attrs.SupportsAuthtype() {
-				fmt.Fprintf(os.Stderr, "Git client does not support authtype capability, so cannot continue with ReAuth\n")
+				fmt.Fprintf(os.Stderr, "Git client does not support authtype capability, so cannot continue with ReAuth.\n")
+				cmd := exec.Command("git", "version")
+				output, err := cmd.Output()
+				if err != nil {
+					fmt.Fprintf(os.Stderr, "Failed to detect git client version: %v\n", err)
+				} else {
+					// Git version output looks like: "git version 2.xx.xx\n".
+					bareVersion := strings.TrimSpace(strings.TrimPrefix(string(output), "git version"))
+					fmt.Fprintf(os.Stderr, "Your git version is %v.\n", bareVersion)
+				}
+				fmt.Fprintf(os.Stderr, "We require git version >2.46.0, please update git.\n")
 				os.Exit(EXIT_ERROR)
 			}
 			ra := auth.NewReAuthenticator(a)
