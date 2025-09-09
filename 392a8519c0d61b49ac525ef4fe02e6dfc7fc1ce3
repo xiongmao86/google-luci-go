@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cd46261_8ca6cabc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-09T01:56:32Z",
+      "side": 1,
+      "message": "The code seems fine, please feel free to submit.\n\nI think the UX needs some work though \n- it isn\u0027t clear that this is AI suggested\n- it isn\u0027t clear that this is only a suspect and not verified\n- the status of verification + bisection is not shown.\n\nI think that because of the limited room, title is probably not the right thing to show here, rather the status with a link to the CL (perhaps identified with the Gerrit issue number instead?)",
+      "revId": "392a8519c0d61b49ac525ef4fe02e6dfc7fc1ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
