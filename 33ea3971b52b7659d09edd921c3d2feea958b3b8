@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dacc13b_9fda93a9",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-09T00:17:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f7e5206_9496c1db",
+      "range": {
+        "startLine": 153,
+        "startChar": 20,
+        "endLine": 153,
+        "endChar": 21
+      },
+      "revId": "33ea3971b52b7659d09edd921c3d2feea958b3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfca2907_59372c6d",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-08T05:11:19Z",
       "side": 1,
       "message": "delete (this example reads as it is an example for this field, which it is not?)",
+      "range": {
+        "startLine": 155,
+        "startChar": 42,
+        "endLine": 155,
+        "endChar": 74
+      },
+      "revId": "33ea3971b52b7659d09edd921c3d2feea958b3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea92e359_cbd0767c",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-09T00:17:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfca2907_59372c6d",
       "range": {
         "startLine": 155,
         "startChar": 42,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ef5037_51575eae",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-09T00:17:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8e5b2a7_2869694b",
+      "range": {
+        "startLine": 160,
+        "startChar": 9,
+        "endLine": 160,
+        "endChar": 19
+      },
+      "revId": "33ea3971b52b7659d09edd921c3d2feea958b3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fc89813_1531e9ed",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-09-08T05:11:19Z",
       "side": 1,
       "message": "insert: bytes",
+      "range": {
+        "startLine": 161,
+        "startChar": 20,
+        "endLine": 161,
+        "endChar": 21
+      },
+      "revId": "33ea3971b52b7659d09edd921c3d2feea958b3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "580451ba_c50d3963",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-09T00:17:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fc89813_1531e9ed",
       "range": {
         "startLine": 161,
         "startChar": 20,
