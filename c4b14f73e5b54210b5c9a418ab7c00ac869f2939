@@ -16,6 +16,24 @@
       "message": "Context: cl/804718674\n\nWhen I tried to synced luci-go to Google3, I got TAP presubmit error\n\nhttps://fusion2.corp.google.com/presubmit/804718674/OCL:804718674:BASE:804736109:1757396027464:dec384c2/targets/invocations/96a230c2-9118-47b7-9522-0ac293edab07/targets/%2F%2Fturquoise%2Finfra%2Ffoundation%2Fgo%2Fftxclient:ftxclient_test/log\n\nThe problem seems to be with the target in https://source.corp.google.com/piper///depot/google3/turquoise/infra/foundation/go/ftxclient/BUILD;l\u003d61\n\nAFAICT, that turquoise target does not use ResultDB directly, but depends on buildbucket, which has a dependency on resultDB.\n\n\nFrom the log, it seems to me that there are some problems with the proto generation instead of the code under test (not that it is using the .pb.go directly, instead of going through the google3 proto generation flow).\n\nI think one possible reason may be the different proto versions that buildbucket and resultDB is using are different. So I\u0027m trying to eliminate this by updating the buildbucket proto.",
       "revId": "c4b14f73e5b54210b5c9a418ab7c00ac869f2939",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cbe3530_09f4838f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-09-09T23:42:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "877f1b0c_b9ee0dfd",
+      "revId": "c4b14f73e5b54210b5c9a418ab7c00ac869f2939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
