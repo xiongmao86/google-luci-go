@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0af68201_32a54e96",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-09-09T01:34:29Z",
+      "side": 1,
+      "message": "s/We require git/ReAuth requires Git/\n\ns/, please update git//  # redundant IMO",
+      "range": {
+        "startLine": 312,
+        "startChar": 28,
+        "endLine": 312,
+        "endChar": 42
+      },
+      "revId": "14eef30eba7dce242faa87a6797e4dc91f0a8da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
