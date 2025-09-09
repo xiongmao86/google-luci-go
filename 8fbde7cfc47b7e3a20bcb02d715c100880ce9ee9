@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd52106d_10fa14f8",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-09T00:17:45Z",
+      "side": 1,
+      "message": "done in followup",
+      "parentUuid": "eebd0baa_7f48745b",
+      "range": {
+        "startLine": 153,
+        "startChar": 70,
+        "endLine": 154,
+        "endChar": 30
+      },
+      "revId": "8fbde7cfc47b7e3a20bcb02d715c100880ce9ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf7701b2_27ec6251",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "556b0682_cc2d56e8",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-09T00:17:45Z",
+      "side": 1,
+      "message": "done in followup",
+      "parentUuid": "bf7701b2_27ec6251",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 161,
+        "endChar": 16
+      },
+      "revId": "8fbde7cfc47b7e3a20bcb02d715c100880ce9ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f36c902_2381ef02",
@@ -60,6 +108,24 @@
       "writtenOn": "2025-09-08T04:11:41Z",
       "side": 1,
       "message": "- Add regex that specifies the restriction on this field (e.g. ^[a-zA-Z0-9_]*$).\n- Specify the maximum field length if not encoded in the regex.",
+      "revId": "8fbde7cfc47b7e3a20bcb02d715c100880ce9ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b472ee0_cbb2ccaf",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-09T00:17:45Z",
+      "side": 1,
+      "message": "done in followup",
+      "parentUuid": "4f36c902_2381ef02",
       "revId": "8fbde7cfc47b7e3a20bcb02d715c100880ce9ee9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
