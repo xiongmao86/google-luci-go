@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8aab90d_dd6608c7",
+        "filename": "analysis/internal/analysis/metrics/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-09T03:43:29Z",
+      "side": 1,
+      "message": "Ran a benchmark on cluster_summaries generation time with this change.\n\nElapsed time 1m19s -\u003e 1m30s, slot time 1d17h -\u003e 1d21h for the .internal table on which cluster_summaries is generated.",
+      "revId": "4e1d31d3763dbf43c5b787c9455dfbe4508dde20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
