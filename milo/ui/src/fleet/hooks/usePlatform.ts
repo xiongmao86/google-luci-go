@@ -40,7 +40,7 @@ export const platformRenderString = (p?: Platform) => {
       return 'Chrome OS';
     case Platform.CHROMIUM:
       return 'Chromium';
-    case undefined:
+    default:
       return undefined;
   }
 };
