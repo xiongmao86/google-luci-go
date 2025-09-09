@@ -46,6 +46,30 @@
       },
       "revId": "14eef30eba7dce242faa87a6797e4dc91f0a8da2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8682bb1f_be16d9bb",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-09-09T01:42:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7a10944_39acc521",
+      "range": {
+        "startLine": 312,
+        "startChar": 28,
+        "endLine": 312,
+        "endChar": 42
+      },
+      "revId": "14eef30eba7dce242faa87a6797e4dc91f0a8da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
