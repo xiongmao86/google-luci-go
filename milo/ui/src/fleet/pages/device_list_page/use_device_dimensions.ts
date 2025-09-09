@@ -12,25 +12,38 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { QueryKey, useQuery } from '@tanstack/react-query';
-
 import { useAuthState } from '@/common/components/auth_state_provider';
 import { useFleetConsoleClient } from '@/fleet/hooks/prpc_clients';
+import {
+  GetDeviceDimensionsRequest,
+  Platform,
+} from '@/proto/go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/service.pb';
+import { QueryKey, useQuery } from '@tanstack/react-query';
 
-export const useDeviceDimensions = () => {
+export const useDeviceDimensions = ({ platform }: { platform: Platform }) => {
   const { identity } = useAuthState();
   const client = useFleetConsoleClient();
+
+  // Default to CHROMEOS
+  if (platform === Platform.UNSPECIFIED) {
+    platform = Platform.CHROMEOS;
+  }
 
   const queryKey: QueryKey = [
     'fleet-console',
     identity,
     'deviceDimensions',
+    platform,
     'persist-local-storage',
   ];
 
   const devicesQuery = useQuery({
     queryKey: queryKey,
-    queryFn: client.GetDeviceDimensions.query({}).queryFn,
+    queryFn: client.GetDeviceDimensions.query(
+      GetDeviceDimensionsRequest.fromPartial({
+        platform,
+      }),
+    ).queryFn,
     // By default staleTime is zero,
     // so it updates the cache data every time.
     gcTime: Infinity,
