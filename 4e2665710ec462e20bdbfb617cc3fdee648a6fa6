@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb7c569_cce08bf5",
+        "filename": "milo/ui/src/fleet/hooks/usePlatform.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-09-09T20:14:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c253d5d_3a666766",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "4e2665710ec462e20bdbfb617cc3fdee648a6fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "041b1db5_f2b5160d",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-09T15:57:25Z",
       "side": 1,
       "message": "Nit: I think this should be a responsibility of the caller.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "4e2665710ec462e20bdbfb617cc3fdee648a6fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e58cb8db_15b8efda",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/use_device_dimensions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-09-09T20:14:34Z",
+      "side": 1,
+      "message": "Yep you are right. In fact it was already handled in the parent and this case can\u0027t even happen.",
+      "parentUuid": "041b1db5_f2b5160d",
       "range": {
         "startLine": 28,
         "startChar": 0,
