@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79cf4cde_b2dd71c7",
+        "filename": "cipd/appengine/backend/service-backend.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-09-09T16:04:21Z",
+      "side": 1,
+      "message": "these variables need to be defined in `luci_gae_vars` section above (even if they have empty values). Though it would be better to set correct values for \"chrome-infra-packages-dev\" there, if they aren\u0027t secret. That way deploying to GAE manually from the source code checkout will still work correctly (with correct variables).",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 49
+      },
+      "revId": "18f2cf183c1481e88a24d38d7491616a0c3acca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
