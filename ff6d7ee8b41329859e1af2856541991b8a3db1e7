@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc477ce6_c5b4d31f",
+        "filename": "cipd/appengine/backend/service-backend.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-09-10T00:51:06Z",
+      "side": 1,
+      "message": "I think it is fine to specify the real values here, they don\u0027t have any real secrets.",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 28
+      },
+      "revId": "ff6d7ee8b41329859e1af2856541991b8a3db1e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
