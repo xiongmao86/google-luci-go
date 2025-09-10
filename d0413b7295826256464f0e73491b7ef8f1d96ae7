@@ -16,6 +16,24 @@
       "message": "Ideally we should ask gemini to give the confidence for the suspect.\n\nAlso current score range for the heuristic suspect does not make sense to use with Gemini, because for heuristic, we could not normalize the range, therefore the range is uncapped.\n\nHow about normalizing the score for Gemini (from 0-10, 0-1, or whatever)",
       "revId": "d0413b7295826256464f0e73491b7ef8f1d96ae7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8ff822_34dbdab7",
+        "filename": "bisection/compilefailureanalysis/llm/genai_analysis.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-09-10T05:58:04Z",
+      "side": 1,
+      "message": "Yes, the score is especially useful for test bisection. I will just hardcode this by now since the culprit verification checked is highly coupled with heuritic assumption.  Will optimize this once the LLM flow works e2e and deleting the heuristic approach. Created b:444110140 to track the effort.",
+      "parentUuid": "0b50a00a_fd16991a",
+      "revId": "d0413b7295826256464f0e73491b7ef8f1d96ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
