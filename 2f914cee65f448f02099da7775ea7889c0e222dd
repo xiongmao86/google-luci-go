@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac2663b8_a73af11e",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-09-10T01:07:12Z",
+      "side": 1,
+      "message": "Since it is referenced twice, it would be better to declare it as a constant to avoid typos. Same for \"luci.slsa.VSA\", and \"application/vnd.in-toto.bundle\"",
+      "range": {
+        "startLine": 1209,
+        "startChar": 14,
+        "endLine": 1209,
+        "endChar": 35
+      },
+      "revId": "2f914cee65f448f02099da7775ea7889c0e222dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
