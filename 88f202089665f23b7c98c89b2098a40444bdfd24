@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb5d29c3_20bc043f",
+        "filename": "milo/ui/src/bisection/pages/analysis_details.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-09-10T01:29:05Z",
+      "side": 1,
+      "message": "Could we just add GenAI analysis? Assuming they could be displayed at the same time? Since we might delete the heuristic analysis eventually, having their logic less coupled could make it easier for the cleanup.",
+      "revId": "88f202089665f23b7c98c89b2098a40444bdfd24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
