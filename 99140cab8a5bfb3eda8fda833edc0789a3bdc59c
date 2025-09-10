@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30bec4ef_c54748c3",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1367,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-09-10T00:59:21Z",
+      "side": 1,
+      "message": "Use `policy-attestations` as key instead.",
+      "parentUuid": "b83952d7_d5ca6fd2",
+      "range": {
+        "startLine": 1367,
+        "startChar": 5,
+        "endLine": 1367,
+        "endChar": 54
+      },
+      "revId": "99140cab8a5bfb3eda8fda833edc0789a3bdc59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b8e2930_636f8043",
