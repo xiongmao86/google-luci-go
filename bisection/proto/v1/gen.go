@@ -15,6 +15,6 @@
 // Package bisectionpb contains the proto definitions for LUCI Bisection.
 package bisectionpb
 
-//go:generate cproto
+//go:generate cproto -use-grpc-plugin
 //go:generate svcdec -type AnalysesServer
 //go:generate svcdec -type BotUpdatesServer
