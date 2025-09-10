@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2ff68e_516ff6b9",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-10T01:55:52Z",
+      "side": 1,
+      "message": "We can leave this until we see an actual problem, but we should probably only fetch the first 1kb of the artifact?  We are fetching a lot of these, the size could really add up.",
+      "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
