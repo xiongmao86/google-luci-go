@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab98d7b2_68626d9a",
+        "filename": "milo/ui/src/bisection/components/gen_ai_analysis_table/gen_ai_analysis_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-11T01:26:19Z",
+      "side": 1,
+      "message": "Obviously too much for this CL, but it would be nice to ask the LLM for a short reason and display it here.  This might help give context for further investigation by humans if needed.  It also might help the developers (i.e. us) get ideas on how to better tune the prompt.",
+      "revId": "d6e4e53a7a960129db81d8455aeb7eef7d7f5030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c2e0333_45bc6df1",
+        "filename": "milo/ui/src/bisection/pages/analysis_details.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-11T01:26:19Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to hide this behind a feature flag - it is not a commonly used part of the UI, and showing one of the status messages is fine.",
+      "revId": "d6e4e53a7a960129db81d8455aeb7eef7d7f5030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
