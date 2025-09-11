@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e2468da_62b4ec89",
+        "filename": "resultdb/internal/artifacts/artifact_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-11T07:52:00Z",
+      "side": 1,
+      "message": "optional: Maybe just fold this into the existing Exists test, the breakout cases here are mostly for different kinds of artifacts which we cannot test in the one case.\n\nThe two cases here are ArtifactType set and ArtifactType unset, the latter of which is pretty extensively tested through the other cases...",
+      "range": {
+        "startLine": 169,
+        "startChar": 7,
+        "endLine": 169,
+        "endChar": 34
+      },
+      "revId": "88cfb72504af79dbc75e3ae00bf75540fc0b8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c998b7c_6f0b1ad6",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-11T07:52:00Z",
+      "side": 1,
+      "message": "Can we move this method to pbutil package? We have many similar methods there...\n\nThis file seems like a good place:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/pbutil/artifact.go",
+      "revId": "88cfb72504af79dbc75e3ae00bf75540fc0b8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33fadcfd_470707e6",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-11T07:52:00Z",
+      "side": 1,
+      "message": "The number here feels a bit out of place as it reads like it is the noun.\n\nmaybe: `exceeds %d bytes (got %d bytes)`",
+      "range": {
+        "startLine": 56,
+        "startChar": 21,
+        "endLine": 56,
+        "endChar": 23
+      },
+      "revId": "88cfb72504af79dbc75e3ae00bf75540fc0b8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63468ee3_bd576f35",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-11T07:52:00Z",
+      "side": 1,
+      "message": "ditto: maybe something like `does not match pattern (got %q; want %q)`\n\nPlease quote the artifactType input with %q to make clear what is user input and what is error message.",
+      "range": {
+        "startLine": 59,
+        "startChar": 21,
+        "endLine": 59,
+        "endChar": 49
+      },
+      "revId": "88cfb72504af79dbc75e3ae00bf75540fc0b8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e97c20_37f76fb2",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-11T07:52:00Z",
+      "side": 1,
+      "message": "I think this should be nested in \nif req.Artifact.ArtifactType !\u003d \"\" {\n\n}\nas the field is optional.",
+      "range": {
+        "startLine": 245,
+        "startChar": 1,
+        "endLine": 247,
+        "endChar": 2
+      },
+      "revId": "88cfb72504af79dbc75e3ae00bf75540fc0b8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be076f1_1e8d8517",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-11T07:52:00Z",
+      "side": 1,
+      "message": "Can we add ArtifactType to at least one of these artifacts and assert it is plumbed through by updating the expectedResponse below?\n\nAlso, I am under the impression these tests will not pass as the ArtifactType was made required and nothing here is setting it? See suggestion about making it optional in the validation.",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 38
+      },
+      "revId": "88cfb72504af79dbc75e3ae00bf75540fc0b8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e708a2ac_43a3013d",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-11T07:52:00Z",
+      "side": 1,
+      "message": "This should be valid",
+      "range": {
+        "startLine": 405,
+        "startChar": 5,
+        "endLine": 410,
+        "endChar": 8
+      },
+      "revId": "88cfb72504af79dbc75e3ae00bf75540fc0b8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d72709_aab778f9",
+        "filename": "resultdb/internal/services/recorder/create_artifact.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-11T07:52:00Z",
+      "side": 1,
+      "message": "optional: add comment here similar to the other header keys",
+      "revId": "88cfb72504af79dbc75e3ae00bf75540fc0b8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
