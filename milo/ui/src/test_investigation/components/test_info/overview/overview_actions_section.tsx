@@ -12,7 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { Box, Button } from '@mui/material';
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import {
+  Box,
+  Button,
+  Menu,
+  MenuItem,
+  Snackbar,
+  Typography,
+} from '@mui/material';
+import copy from 'copy-to-clipboard';
 import { useMemo, useState } from 'react';
 
 import { HtmlTooltip } from '@/common/components/html_tooltip';
@@ -24,6 +33,7 @@ import {
   constructFileBugUrl,
   constructCodesearchUrl,
   getVariantValue,
+  isAndroidInvocation,
 } from '../../../utils/test_info_utils';
 
 import { SourceInfoTooltipContent } from './source_info_tooltip_content';
@@ -33,6 +43,47 @@ export function OverviewActionsSection() {
   const invocation = useInvocation();
   const builder = getVariantValue(testVariant.variant, 'builder');
   const [open, setOpen] = useState(false);
+  const [snackbarOpen, setSnackbarOpen] = useState(false);
+  const isAndroid = isAndroidInvocation(invocation.name);
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const menuOpen = Boolean(anchorEl);
+
+  const handleClickMenu = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleCloseMenu = () => {
+    setAnchorEl(null);
+  };
+
+  const copyRerunTest = () => {
+    const testIdStructured = testVariant?.testIdStructured || undefined;
+    const coarseName = testIdStructured?.coarseName || undefined;
+    const fineName = testIdStructured?.fineName || undefined;
+    const module = testIdStructured?.moduleName || undefined;
+    const caseName = testIdStructured?.caseName || undefined;
+    if (
+      coarseName === undefined ||
+      fineName === undefined ||
+      module === undefined ||
+      caseName === undefined
+    ) {
+      return;
+    }
+    const text = `atest ${module}:${coarseName}.${fineName}#${caseName} -- --abi arm64-v8a`;
+    copy(text);
+    setSnackbarOpen(true);
+    handleCloseMenu();
+  };
+
+  const copyRerunModule = () => {
+    const testIdStructured = testVariant?.testIdStructured || undefined;
+    const module = testIdStructured?.moduleName || undefined;
+    if (module === undefined) return;
+    const text = `atest ${module} -- --abi arm64-v8a`;
+    copy(text);
+    setSnackbarOpen(true);
+    handleCloseMenu();
+  };
 
   const fileBugUrl = useMemo(
     () =>
@@ -75,15 +126,65 @@ export function OverviewActionsSection() {
         justifyContent: 'flex-start',
       }}
     >
-      <Button
-        variant="outlined"
-        size="small"
-        onClick={() => {
-          setOpen(true);
-        }}
-      >
-        Rerun
-      </Button>
+      {isAndroid ? (
+        <>
+          <Button
+            variant="outlined"
+            size="small"
+            endIcon={<ArrowDropDownIcon sx={{ p: 0, m: 0 }} />}
+            aria-controls={menuOpen ? 'rerun-menu' : undefined}
+            aria-haspopup="true"
+            aria-expanded={menuOpen ? 'true' : undefined}
+            onClick={handleClickMenu}
+          >
+            Rerun
+          </Button>
+          <Menu
+            id="basic-menu"
+            anchorEl={anchorEl}
+            open={menuOpen}
+            onClose={handleCloseMenu}
+            slotProps={{
+              list: {
+                'aria-labelledby': 'basic-button',
+              },
+            }}
+          >
+            <MenuItem onClick={copyRerunTest}>
+              <Typography
+                variant="body2"
+                sx={{ fontWeight: 'bold', color: '#1A73E8' }}
+              >
+                Rerun test case with atest
+              </Typography>
+            </MenuItem>
+            <MenuItem onClick={copyRerunModule}>
+              <Typography
+                variant="body2"
+                sx={{ fontWeight: 'bold', color: '#1A73E8' }}
+              >
+                Rerun full module with atest
+              </Typography>
+            </MenuItem>
+          </Menu>
+          <Snackbar
+            open={snackbarOpen}
+            autoHideDuration={3000}
+            onClose={() => setSnackbarOpen(false)}
+            message="atest command copied"
+          />
+        </>
+      ) : (
+        <Button
+          variant="outlined"
+          size="small"
+          onClick={() => {
+            setOpen(true);
+          }}
+        >
+          Rerun
+        </Button>
+      )}
       {testVariant.instruction?.instruction && (
         <InstructionDialog
           open={open}
