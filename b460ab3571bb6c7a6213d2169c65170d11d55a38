@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54868a39_5cf642e8",
+        "filename": "grpc/cmd/cproto/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-09-11T18:13:55Z",
+      "side": 1,
+      "message": "I think this could happen if they ask to generate grpc stubs but don\u0027t have a `service` - worth suggestion in error msg?",
+      "range": {
+        "startLine": 234,
+        "startChar": 39,
+        "endLine": 234,
+        "endChar": 44
+      },
+      "revId": "b460ab3571bb6c7a6213d2169c65170d11d55a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
