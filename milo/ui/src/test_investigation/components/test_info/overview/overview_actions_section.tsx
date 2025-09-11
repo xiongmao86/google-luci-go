@@ -24,6 +24,7 @@ import {
   constructFileBugUrl,
   constructCodesearchUrl,
   getVariantValue,
+  isAndroidInvocation,
 } from '../../../utils/test_info_utils';
 
 import { SourceInfoTooltipContent } from './source_info_tooltip_content';
@@ -34,6 +35,7 @@ export function OverviewActionsSection() {
   const builder = getVariantValue(testVariant.variant, 'builder');
   const [open, setOpen] = useState(false);
 
+  console.log(isAndroidInvocation(invocation.name));
   const fileBugUrl = useMemo(
     () =>
       constructFileBugUrl(
