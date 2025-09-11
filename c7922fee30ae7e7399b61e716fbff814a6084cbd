@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "660fdafc_55fafdfa",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-09-11T05:59:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bd7db22_1e27a198",
+      "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab01f582_b9878eb0",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-11T01:02:54Z",
       "side": 1,
       "message": "this can be moved outside of the component, see below for a recommendation.",
+      "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c9e2654_ad4fe3d2",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-09-11T05:59:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab01f582_b9878eb0",
       "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd6d316f_2dda6e8f",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-09-11T05:59:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e18f71b_e552e5c5",
+      "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c976c55_647e5c71",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32db738e_2c8b1795",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-09-11T05:59:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c976c55_647e5c71",
+      "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5e25eb4_2ec8d6ec",
@@ -82,6 +154,24 @@
       "writtenOn": "2025-09-11T01:02:54Z",
       "side": 1,
       "message": "we have a component to display the summary HTML in the test page, please use that one, the tags we allow are standardized there.",
+      "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "081cf8d8_8b7048c8",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-09-11T05:59:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5e25eb4_2ec8d6ec",
       "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -133,6 +223,24 @@
       "writtenOn": "2025-09-11T01:02:54Z",
       "side": 1,
       "message": "looks like we only display the summary HTML if there is no summary, perhaps we don\u0027t need to handle summary HTML then until we know that we won\u0027t show anything else.",
+      "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "353693e1_c899a7b0",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-09-11T05:59:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "025f151b_8c2a89e9",
       "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
