@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "341756fc_5849e2bb",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-09-11T05:20:57Z",
+      "side": 1,
+      "message": "change this because \".\" is not valid as metadata key\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/cipd/common/common.go;l\u003d67;drc\u003d2b116cbfa8b79fef7b2a2e1bd638b75d9dd9c171",
+      "revId": "6fc748517804852cb5d510addcd3f68483262ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
