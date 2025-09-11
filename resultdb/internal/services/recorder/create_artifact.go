@@ -112,6 +112,7 @@ const (
 	// The artifact ID, see also artifact_id in `CreateArtifactRequest`.
 	artifactIDHeaderKey = "Artifact-ID" // URL encoded value
 
+	artifactTypeHeaderKey = "Artifact-Type"
 )
 
 // artifactCreationHandler can handle artifact creation requests.
@@ -522,6 +523,11 @@ func parseStreamingArtifactUploadRequest(c *router.Context, isLegacyEndpoint boo
 		}
 	}
 
+	artifactType := c.Request.Header.Get(artifactTypeHeaderKey)
+	if err := validateArtifactType(artifactType); err != nil {
+		return nil, appstatus.Errorf(codes.InvalidArgument, "artifact: artifact_type: %s", err)
+	}
+
 	return &artifactCreationRequest{
 		workUnitID:       workUnitID,
 		invocationID:     invocationID,
@@ -529,6 +535,7 @@ func parseStreamingArtifactUploadRequest(c *router.Context, isLegacyEndpoint boo
 		resultID:         resultID,
 		artifactID:       artifactID,
 		contentType:      contentType,
+		artifactType:     artifactType,
 		rbeCASHash:       rbeCASHash,
 		size:             size,
 		testIDStructured: testIDStructured,

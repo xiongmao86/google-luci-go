@@ -94,7 +94,7 @@ func TestRead(t *testing.T) {
 			assert.That(t, as.Message(), should.ContainSubstring("rootInvocations/i/workUnits/wu1/artifacts/a not found"))
 		})
 
-		t.Run(`Does not exist (legecy name)`, func(t *ftt.Test) {
+		t.Run(`Does not exist (legacy name)`, func(t *ftt.Test) {
 			_, err := Read(ctx, "invocations/i/artifacts/a")
 			as, ok := appstatus.Get(err)
 			assert.That(t, ok, should.BeTrue)
@@ -163,6 +163,25 @@ func TestRead(t *testing.T) {
 				SizeBytes:   54,
 				RbeUri:      "rbe://cas/default/blobs/deadbeef/54",
 				HasLines:    true,
+			}))
+		})
+
+		t.Run(`Exists with ArtifactType`, func(t *ftt.Test) {
+			testutil.MustApply(ctx, t, insert.Artifact(wuID.LegacyInvocationID(), "", "d", map[string]any{
+				"ContentType":  "text/plain",
+				"Size":         "54",
+				"ArtifactType": "COVERAGE_REPORT",
+			}))
+			const name = "rootInvocations/root-inv-id/workUnits/work-unit-id/artifacts/d"
+			a, err := Read(ctx, name)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, a.Artifact, should.Match(&pb.Artifact{
+				Name:         name,
+				ArtifactId:   "d",
+				ContentType:  "text/plain",
+				SizeBytes:    54,
+				ArtifactType: "COVERAGE_REPORT",
+				HasLines:     true,
 			}))
 		})
 

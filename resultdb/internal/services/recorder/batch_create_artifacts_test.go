@@ -389,6 +389,26 @@ func TestBatchCreateArtifacts(t *testing.T) {
 							assert.Loosely(t, err, should.ErrLike(`requests[1]: artifact: content_type: mime: no media type`))
 						})
 					})
+					t.Run(`artifact_type`, func(t *ftt.Test) {
+						t.Run(`invalid`, func(t *ftt.Test) {
+							req.Requests[1].Artifact.ArtifactType = "invalid type"
+							_, err := recorder.BatchCreateArtifacts(ctx, req)
+							assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+							assert.Loosely(t, err, should.ErrLike(`requests[1]: artifact: artifact_type: does not match pattern`))
+						})
+						t.Run(`too long`, func(t *ftt.Test) {
+							req.Requests[1].Artifact.ArtifactType = strings.Repeat("a", 151)
+							_, err := recorder.BatchCreateArtifacts(ctx, req)
+							assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+							assert.Loosely(t, err, should.ErrLike(`requests[1]: artifact: artifact_type: exceeds 150 bytes`))
+						})
+						t.Run(`empty string`, func(t *ftt.Test) {
+							req.Requests[1].Artifact.ArtifactType = ""
+							_, err := recorder.BatchCreateArtifacts(ctx, req)
+							assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+							assert.Loosely(t, err, should.ErrLike(`requests[1]: artifact: artifact_type: does not match pattern`))
+						})
+					})
 					t.Run(`size_bytes`, func(t *ftt.Test) {
 						t.Run(`invalid`, func(t *ftt.Test) {
 							req.Requests[1].Artifact.SizeBytes = -1
