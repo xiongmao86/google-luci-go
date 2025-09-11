@@ -1,6 +1,108 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd7db22_1e27a198",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-11T01:02:54Z",
+      "side": 1,
+      "message": "please use the SummaryHTML component, more explanation below.",
+      "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab01f582_b9878eb0",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-11T01:02:54Z",
+      "side": 1,
+      "message": "this can be moved outside of the component, see below for a recommendation.",
+      "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e18f71b_e552e5c5",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-11T01:02:54Z",
+      "side": 1,
+      "message": "I think we have a utility to create the URL, if not, please create a utility and put it in a common place, that would make tit easier to update the URL later.",
+      "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c976c55_647e5c71",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-11T01:02:54Z",
+      "side": 1,
+      "message": "nit: is the TestResultBundle[] cast necessary?",
+      "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5e25eb4_2ec8d6ec",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-11T01:02:54Z",
+      "side": 1,
+      "message": "we have a component to display the summary HTML in the test page, please use that one, the tags we allow are standardized there.",
+      "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b69c3b1d_2412ec70",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-11T01:02:54Z",
+      "side": 1,
+      "message": "this assumes that the summary has only 1 text-artifact element, but result can have multiple text-artifact elements.\nIn fact, it is one of the main reasons why people use the text-artifact element, to display multiple artifacts in the same view.",
+      "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4d2ff68e_516ff6b9",
@@ -14,6 +116,40 @@
       "writtenOn": "2025-09-10T01:55:52Z",
       "side": 1,
       "message": "We can leave this until we see an actual problem, but we should probably only fetch the first 1kb of the artifact?  We are fetching a lot of these, the size could really add up.",
+      "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "025f151b_8c2a89e9",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-11T01:02:54Z",
+      "side": 1,
+      "message": "looks like we only display the summary HTML if there is no summary, perhaps we don\u0027t need to handle summary HTML then until we know that we won\u0027t show anything else.",
+      "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da7cd13_191d6e74",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-11T01:02:54Z",
+      "side": 1,
+      "message": "as mentioned it might be better to use the SummaryHTML component.",
       "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
