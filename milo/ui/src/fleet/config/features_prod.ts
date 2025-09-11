@@ -15,6 +15,6 @@
 import { FeaturesSchema } from './features_dev';
 
 export const features = {
-  UnifiedFilterBar: false,
-  ColumnFilter: false,
+  UnifiedFilterBar: true,
+  ColumnFilter: true,
 } satisfies FeaturesSchema;
