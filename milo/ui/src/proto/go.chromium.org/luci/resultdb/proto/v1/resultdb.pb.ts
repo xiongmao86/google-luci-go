@@ -8061,6 +8061,7 @@ export class ResultDBClientImpl implements ResultDB {
     return promise.then((data) => Artifact.fromJSON(data));
   }
 
+  
   ListArtifacts(request: ListArtifactsRequest): Promise<ListArtifactsResponse> {
     const data = ListArtifactsRequest.toJSON(request);
     const promise = this.rpc.request(this.service, "ListArtifacts", data);
