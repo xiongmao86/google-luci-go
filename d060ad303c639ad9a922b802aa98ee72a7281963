@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c09c577_e509d3fd",
+        "filename": "analysis/internal/testresults/partitioning.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-11T10:31:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec5fc3f2_1dce6def",
+      "revId": "d060ad303c639ad9a922b802aa98ee72a7281963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45d3741c_c6f60fd3",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-11T04:05:28Z",
       "side": 1,
       "message": "nits: maybe add another test to verify partition works correctly when the input time range is not in UTC timezone?",
+      "revId": "d060ad303c639ad9a922b802aa98ee72a7281963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c413fed_b1aa72d0",
+        "filename": "analysis/internal/testresults/partitioning_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-11T10:31:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45d3741c_c6f60fd3",
       "revId": "d060ad303c639ad9a922b802aa98ee72a7281963",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d42521d_10fdad4f",
+        "filename": "analysis/internal/testresults/span.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-11T10:31:04Z",
+      "side": 1,
+      "message": "I originally didn\u0027t want to do the hassle of creating a new error to return from this callback to terminate reading early. Done.",
+      "parentUuid": "6b487f69_cd40ed79",
+      "revId": "d060ad303c639ad9a922b802aa98ee72a7281963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fd60ef2_555cfc26",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "575f6d5f_481e0ef4",
+        "filename": "analysis/internal/testresults/span.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-11T10:31:04Z",
+      "side": 1,
+      "message": "The pagination date incorporated into the time range for the QueryStats path, but not for the test history query. I know it is checked twice now in the QueryStats path but I think it can be justified on grounds of separation of concerns.",
+      "parentUuid": "9fd60ef2_555cfc26",
+      "revId": "d060ad303c639ad9a922b802aa98ee72a7281963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f24aeca9_e3c551b8",
@@ -82,6 +154,24 @@
       "writtenOn": "2025-09-11T04:05:28Z",
       "side": 1,
       "message": "do we need `project` and `testid` in group by? Project is filtered to a single value in `{{template \"testResultFilter\" .}}`. TestID can have multiple value tho, but I guess they won\u0027t appear to be in the same invocation?",
+      "revId": "d060ad303c639ad9a922b802aa98ee72a7281963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "569a702d_41029cf8",
+        "filename": "analysis/internal/testresults/span.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-11T10:31:04Z",
+      "side": 1,
+      "message": "Knowing the grouping key is a prefix of the table primary key is allows Spanner to use a streaming aggregate instead of a hash aggregate, which is much faster.\n\nProject might be able to be deleted, but I prefer to leave it in as it requires the DB to use less reasoning so should be more reliable.\n\nWithout the Test ID it definitely reverts to hash aggregate as it doesn\u0027t know the same test ID can\u0027t appear twice in the same invocation.",
+      "parentUuid": "f24aeca9_e3c551b8",
       "revId": "d060ad303c639ad9a922b802aa98ee72a7281963",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
