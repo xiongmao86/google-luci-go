@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec5fc3f2_1dce6def",
+        "filename": "analysis/internal/testresults/partitioning.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-11T04:05:28Z",
+      "side": 1,
+      "message": "Nits: can you add some comments to make it clear that the partitioning goes backwards from the lastest time to the earliest time?",
+      "revId": "d060ad303c639ad9a922b802aa98ee72a7281963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45d3741c_c6f60fd3",
+        "filename": "analysis/internal/testresults/partitioning_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-11T04:05:28Z",
+      "side": 1,
+      "message": "nits: maybe add another test to verify partition works correctly when the input time range is not in UTC timezone?",
+      "revId": "d060ad303c639ad9a922b802aa98ee72a7281963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b487f69_cd40ed79",
+        "filename": "analysis/internal/testresults/span.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-11T04:05:28Z",
+      "side": 1,
+      "message": "nits: we can return early when the page is full? `itemsInThisLastQuery` if only needed when page is not full.",
+      "revId": "d060ad303c639ad9a922b802aa98ee72a7281963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd60ef2_555cfc26",
+        "filename": "analysis/internal/testresults/span.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-11T04:05:28Z",
+      "side": 1,
+      "message": "we can remove this filter here, since `{{template \"testResultFilter\" .}}` filters on time range which already considers the partition_time in pagination token?",
+      "revId": "d060ad303c639ad9a922b802aa98ee72a7281963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f24aeca9_e3c551b8",
+        "filename": "analysis/internal/testresults/span.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-11T04:05:28Z",
+      "side": 1,
+      "message": "do we need `project` and `testid` in group by? Project is filtered to a single value in `{{template \"testResultFilter\" .}}`. TestID can have multiple value tho, but I guess they won\u0027t appear to be in the same invocation?",
+      "revId": "d060ad303c639ad9a922b802aa98ee72a7281963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
