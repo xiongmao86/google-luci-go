@@ -22,6 +22,30 @@
       },
       "revId": "b460ab3571bb6c7a6213d2169c65170d11d55a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "187a3c2d_6a2ba4b8",
+        "filename": "grpc/cmd/cproto/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-09-11T18:25:13Z",
+      "side": 1,
+      "message": "No, this can happen if something is unexpectedly broken. There\u0027s `len(fileDesc.Service) !\u003d 0` check above for a case they don\u0027t have a service.",
+      "parentUuid": "54868a39_5cf642e8",
+      "range": {
+        "startLine": 234,
+        "startChar": 39,
+        "endLine": 234,
+        "endChar": 44
+      },
+      "revId": "b460ab3571bb6c7a6213d2169c65170d11d55a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
