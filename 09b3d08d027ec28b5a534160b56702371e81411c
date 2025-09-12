@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6621b616_67823083",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-09-12T05:01:14Z",
+      "side": 1,
+      "message": "Er: you don\u0027t need to hand write the ACL check (though you are free to do so). See https://pkg.go.dev/go.chromium.org/luci/server#Server.RegisterUnifiedServerInterceptors",
+      "revId": "09b3d08d027ec28b5a534160b56702371e81411c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
