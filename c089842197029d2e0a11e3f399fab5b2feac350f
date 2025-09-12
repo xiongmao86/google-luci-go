@@ -16,6 +16,24 @@
       "message": "LGTM, but I am not quite familiar the new way of generating code. So please wait for Robbie\u0027s review as well",
       "revId": "c089842197029d2e0a11e3f399fab5b2feac350f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cec588c_3dd5195f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-09-12T16:44:56Z",
+      "side": 1,
+      "message": "Filed b:444682047 to use server/auth/rpcacl lib instead of handwriting ACL.",
+      "parentUuid": "f336dc1c_89b0f986",
+      "revId": "c089842197029d2e0a11e3f399fab5b2feac350f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
