@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f675a4_04eee09d",
+        "filename": "milo/ui/src/fleet/pages/resource_planner_insights_page/resource_planner_insights_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-12T08:05:37Z",
+      "side": 1,
+      "message": "Using `height\u003d\"100%\"` does not account for the footer and makes it possible to scroll past it. \nThis is also a problem in the metrics page: https://screenshot.googleplex.com/nGTwwvsCKtifhU9",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "35e867addd18d7a66efbf7d8abcd0c0ee5ccc448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
