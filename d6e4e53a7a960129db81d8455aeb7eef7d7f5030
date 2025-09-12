@@ -33,6 +33,24 @@
       "message": "I don\u0027t think you need to hide this behind a feature flag - it is not a commonly used part of the UI, and showing one of the status messages is fine.",
       "revId": "d6e4e53a7a960129db81d8455aeb7eef7d7f5030",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e2e25ea_79e4d538",
+        "filename": "milo/ui/src/bisection/pages/analysis_details.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 3496200
+      },
+      "writtenOn": "2025-09-12T20:26:21Z",
+      "side": 1,
+      "message": "The data isn\u0027t available in prod yet. I think I would want at least one actual result being served before we actually show it to users.",
+      "parentUuid": "1c2e0333_45bc6df1",
+      "revId": "d6e4e53a7a960129db81d8455aeb7eef7d7f5030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
