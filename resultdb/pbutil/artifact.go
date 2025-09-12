@@ -17,6 +17,7 @@ package pbutil
 import (
 	"fmt"
 	"net/url"
+	"regexp"
 	"strconv"
 	"strings"
 
@@ -268,4 +269,16 @@ func LegacyTestResultArtifactName(invocationID, testID, resultID, artifactID str
 // text artifact.
 func IsTextArtifact(contentType string) bool {
 	return textArtifactContentTypeRe.MatchString(contentType)
+}
+
+var artifactTypeRe = regexp.MustCompile(`^[a-zA-Z0-9_]+$`)
+
+func ValidateArtifactType(artifactType string) error {
+	if len(artifactType) > 150 {
+		return errors.Fmt("exceeds 150 bytes (got %d bytes)", len(artifactType))
+	}
+	if !artifactTypeRe.MatchString(artifactType) {
+		return errors.Fmt("does not match pattern (got %q; want %q)", artifactType, artifactTypeRe.String())
+	}
+	return nil
 }
