@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a0e3dc_fe6c86d6",
+        "filename": "resultdb/pbutil/artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-12T06:20:51Z",
+      "side": 1,
+      "message": "optional: relocate to the top of the file as constant, along with the artifactTypeRe",
+      "range": {
+        "startLine": 277,
+        "startChar": 24,
+        "endLine": 277,
+        "endChar": 27
+      },
+      "revId": "0945b5570c37775af0d4701b42752a35aa059beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
