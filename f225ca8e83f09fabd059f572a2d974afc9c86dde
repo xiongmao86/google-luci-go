@@ -22,6 +22,30 @@
       },
       "revId": "f225ca8e83f09fabd059f572a2d974afc9c86dde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f05519c9_2fd62990",
+        "filename": "bisection/compilefailureanalysis/compile_failure_analysis.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-09-12T16:01:08Z",
+      "side": 1,
+      "message": "According to the API doc: \n// Deprecated - Use GetAllWithLimit instead. If database happens to have many\n// entities which matchq, GetAll can easily exhaust the available memory before\n// returning, leading to an OOM error. If you use GetAllWithLimit you can pick\n// an \u0027impossible\u0027 limit, which will still be safer by default than GetAll, and\n// easier to debug, too.\n\nIt suggests setting an \"impossible\" limit. But yes, we should have only at most 1 suspect per GenAIAnalysis. Changing it to 1 now. If more suspects are added in the future, we could alwasy change the limit.",
+      "parentUuid": "3c850398_cd80d447",
+      "range": {
+        "startLine": 174,
+        "startChar": 51,
+        "endLine": 174,
+        "endChar": 53
+      },
+      "revId": "f225ca8e83f09fabd059f572a2d974afc9c86dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
