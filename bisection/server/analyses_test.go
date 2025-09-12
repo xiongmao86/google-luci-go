@@ -41,9 +41,14 @@ import (
 	"go.chromium.org/luci/bisection/util/testutil"
 )
 
+// mockCheckAccessAnalyses is a test ACL function that allows all requests
+func mockCheckAccessAnalyses(ctx context.Context, methodName string, req proto.Message) (context.Context, error) {
+	return ctx, nil // Allow all requests in tests
+}
+
 func TestQueryAnalysis(t *testing.T) {
 	t.Parallel()
-	server := &AnalysesServer{}
+	server := &AnalysesServer{ACL: mockCheckAccessAnalyses}
 	c := memory.Use(context.Background())
 	testutil.UpdateIndices(c)
 	datastore.GetTestable(c).AutoIndex(true)
@@ -156,6 +161,13 @@ func TestQueryAnalysis(t *testing.T) {
 		assert.Loosely(t, datastore.Put(c, heuristicAnalysis), should.BeNil)
 		datastore.GetTestable(c).CatchupIndexes()
 
+		// Create genai analysis
+		genaiAnalysis := &model.CompileGenAIAnalysis{
+			ParentAnalysis: datastore.KeyForObj(c, compileFailureAnalysis),
+		}
+		assert.Loosely(t, datastore.Put(c, genaiAnalysis), should.BeNil)
+		datastore.GetTestable(c).CatchupIndexes()
+
 		// Create nth section analysis
 		nsa := &model.CompileNthSectionAnalysis{
 			ParentAnalysis: datastore.KeyForObj(c, compileFailureAnalysis),
@@ -181,6 +193,21 @@ func TestQueryAnalysis(t *testing.T) {
 			ParentAnalysis:     datastore.KeyForObj(c, nsa),
 		}
 		assert.Loosely(t, datastore.Put(c, nthSectionSuspect), should.BeNil)
+		datastore.GetTestable(c).CatchupIndexes()
+
+		// Create suspect for genai
+		genaiSuspect := &model.Suspect{
+			GitilesCommit: buildbucketpb.GitilesCommit{
+				Host:    "host1",
+				Project: "proj1",
+				Id:      "commit7",
+			},
+			ReviewUrl:          "http://this/is/review/url2",
+			ReviewTitle:        "This is review title2",
+			VerificationStatus: model.SuspectVerificationStatus_Unverified,
+			ParentAnalysis:     datastore.KeyForObj(c, genaiAnalysis),
+		}
+		assert.Loosely(t, datastore.Put(c, genaiSuspect), should.BeNil)
 		datastore.GetTestable(c).CatchupIndexes()
 
 		// Add culprit verification rerun build for suspect
@@ -568,7 +595,7 @@ func TestQueryAnalysis(t *testing.T) {
 
 func TestListAnalyses(t *testing.T) {
 	t.Parallel()
-	server := &AnalysesServer{}
+	server := &AnalysesServer{ACL: mockCheckAccessAnalyses}
 
 	ftt.Run("List existing analyses", t, func(t *ftt.Test) {
 		// Set up context and AEAD so that page tokens can be generated
@@ -649,7 +676,7 @@ func TestListAnalyses(t *testing.T) {
 
 func TestListTestAnalyses(t *testing.T) {
 	t.Parallel()
-	server := &AnalysesServer{}
+	server := &AnalysesServer{ACL: mockCheckAccessAnalyses}
 
 	ftt.Run("List existing analyses", t, func(t *ftt.Test) {
 		// Set up context and AEAD so that page tokens can be generated
@@ -729,7 +756,7 @@ func TestListTestAnalyses(t *testing.T) {
 
 func TestGetTestAnalyses(t *testing.T) {
 	t.Parallel()
-	server := &AnalysesServer{}
+	server := &AnalysesServer{ACL: mockCheckAccessAnalyses}
 
 	ftt.Run("List existing analyses", t, func(t *ftt.Test) {
 		// Set up context and AEAD so that page tokens can be generated
@@ -791,7 +818,7 @@ func TestGetTestAnalyses(t *testing.T) {
 
 func TestBatchGetTestAnalyses(t *testing.T) {
 	t.Parallel()
-	server := &AnalysesServer{LUCIAnalysisHost: "fake-host"}
+	server := &AnalysesServer{ACL: mockCheckAccessAnalyses, LUCIAnalysisHost: "fake-host"}
 	ftt.Run("With server", t, func(t *ftt.Test) {
 		ctx := memory.Use(context.Background())
 		testutil.UpdateIndices(ctx)
