@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2146654_c454b3b5",
+        "filename": "resultdb/internal/artifacts/artifact_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-12T03:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e2468da_62b4ec89",
+      "range": {
+        "startLine": 169,
+        "startChar": 7,
+        "endLine": 169,
+        "endChar": 34
+      },
+      "revId": "88cfb72504af79dbc75e3ae00bf75540fc0b8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c998b7c_6f0b1ad6",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "609852ba_f802e8cc",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-12T03:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c998b7c_6f0b1ad6",
+      "revId": "88cfb72504af79dbc75e3ae00bf75540fc0b8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33fadcfd_470707e6",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-09-11T07:52:00Z",
       "side": 1,
       "message": "The number here feels a bit out of place as it reads like it is the noun.\n\nmaybe: `exceeds %d bytes (got %d bytes)`",
+      "range": {
+        "startLine": 56,
+        "startChar": 21,
+        "endLine": 56,
+        "endChar": 23
+      },
+      "revId": "88cfb72504af79dbc75e3ae00bf75540fc0b8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0baa97f_07e612a8",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-12T03:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33fadcfd_470707e6",
       "range": {
         "startLine": 56,
         "startChar": 21,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed397cad_6f2b9dc9",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-12T03:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63468ee3_bd576f35",
+      "range": {
+        "startLine": 59,
+        "startChar": 21,
+        "endLine": 59,
+        "endChar": 49
+      },
+      "revId": "88cfb72504af79dbc75e3ae00bf75540fc0b8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18e97c20_37f76fb2",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-09-11T07:52:00Z",
       "side": 1,
       "message": "I think this should be nested in \nif req.Artifact.ArtifactType !\u003d \"\" {\n\n}\nas the field is optional.",
+      "range": {
+        "startLine": 245,
+        "startChar": 1,
+        "endLine": 247,
+        "endChar": 2
+      },
+      "revId": "88cfb72504af79dbc75e3ae00bf75540fc0b8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb1658e_ab44276d",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-12T03:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18e97c20_37f76fb2",
       "range": {
         "startLine": 245,
         "startChar": 1,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d9bc94_bf33b9bc",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-12T03:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5be076f1_1e8d8517",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 38
+      },
+      "revId": "88cfb72504af79dbc75e3ae00bf75540fc0b8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e708a2ac_43a3013d",
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca833aa0_155c4719",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-12T03:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e708a2ac_43a3013d",
+      "range": {
+        "startLine": 405,
+        "startChar": 5,
+        "endLine": 410,
+        "endChar": 8
+      },
+      "revId": "88cfb72504af79dbc75e3ae00bf75540fc0b8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19d72709_aab778f9",
@@ -169,6 +331,24 @@
       "writtenOn": "2025-09-11T07:52:00Z",
       "side": 1,
       "message": "optional: add comment here similar to the other header keys",
+      "revId": "88cfb72504af79dbc75e3ae00bf75540fc0b8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2b1c28_b4261621",
+        "filename": "resultdb/internal/services/recorder/create_artifact.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-12T03:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19d72709_aab778f9",
       "revId": "88cfb72504af79dbc75e3ae00bf75540fc0b8b00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
