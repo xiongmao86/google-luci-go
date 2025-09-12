@@ -22,6 +22,30 @@
       },
       "revId": "35e867addd18d7a66efbf7d8abcd0c0ee5ccc448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75c7eef1_24887f4b",
+        "filename": "milo/ui/src/fleet/pages/resource_planner_insights_page/resource_planner_insights_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-09-12T11:18:06Z",
+      "side": 1,
+      "message": "thanks for pointing it out, I might try to fix it, but I think it\u0027s a non blocking issue. Also I need to push it to prod to check if it works :/",
+      "parentUuid": "d4f675a4_04eee09d",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "35e867addd18d7a66efbf7d8abcd0c0ee5ccc448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
