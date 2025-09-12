@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c850398_cd80d447",
+        "filename": "bisection/compilefailureanalysis/compile_failure_analysis.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-09-12T06:28:28Z",
+      "side": 1,
+      "message": "Why 10? I thought we only have 1 suspect from GenAI?",
+      "range": {
+        "startLine": 174,
+        "startChar": 51,
+        "endLine": 174,
+        "endChar": 53
+      },
+      "revId": "f225ca8e83f09fabd059f572a2d974afc9c86dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
