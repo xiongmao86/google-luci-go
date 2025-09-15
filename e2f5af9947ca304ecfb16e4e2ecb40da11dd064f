@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa3290d_389ba135",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-15T08:25:01Z",
+      "side": 1,
+      "message": "Would have been nice to have a demo link but the unit tests look good and I trust you tested it yourself.",
+      "revId": "e2f5af9947ca304ecfb16e4e2ecb40da11dd064f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "106b6dd3_aa8cea62",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/filter_bar.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-15T08:25:01Z",
+      "side": 1,
+      "message": "Nit: you could also add here \n\n```ts\nexpect(document.activeElement).toContainElement(\n\tscreen.queryByTestId(\u0027test-option-component-button\u0027)\n);\n```",
+      "revId": "e2f5af9947ca304ecfb16e4e2ecb40da11dd064f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
