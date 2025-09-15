@@ -16,6 +16,24 @@
       "message": "Maybe you can log instead of error out (but a TODO to throw an error later), so in case something went wrong, the whole flow still works. Same for the one below.",
       "revId": "689e48bbeec8adaa03e89477c981d4b4a44c9cc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac5f2cb_683e9655",
+        "filename": "bisection/server/analyses.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-09-15T22:41:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f85bf46_d818e89d",
+      "revId": "689e48bbeec8adaa03e89477c981d4b4a44c9cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
