@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f85bf46_d818e89d",
+        "filename": "bisection/server/analyses.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-09-15T20:17:12Z",
+      "side": 1,
+      "message": "Maybe you can log instead of error out (but a TODO to throw an error later), so in case something went wrong, the whole flow still works. Same for the one below.",
+      "revId": "689e48bbeec8adaa03e89477c981d4b4a44c9cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
