@@ -27,7 +27,6 @@ import {
 } from '@/common/components/params_pager';
 import { DeviceTable } from '@/fleet/components/device_table';
 import { DeviceListFilterBar } from '@/fleet/components/device_table/device_list_filter_ft_selector';
-import { useCurrentTasks } from '@/fleet/components/device_table/use_current_tasks';
 import {
   filtersUpdater,
   getFilters,
@@ -110,12 +109,12 @@ export const DeviceListPage = ({ platform }: { platform: Platform }) => {
     pageToken: getPageToken(pagerCtx, searchParams),
     orderBy: orderByParam,
     filter: stringifiedSelectedOptions,
+    platform: platform,
   });
 
   const devicesQuery = useDevices(request);
 
   const { devices = [], nextPageToken = '' } = devicesQuery.data || {};
-  const currentTasks = useCurrentTasks(devices);
   const columns = useMemo(
     () =>
       isDimensionsQueryProperlyLoaded
@@ -245,18 +244,11 @@ export const DeviceListPage = ({ platform }: { platform: Platform }) => {
           columnIds={columns}
           nextPageToken={nextPageToken}
           pagerCtx={pagerCtx}
-          isError={
-            devicesQuery.isError ||
-            dimensionsQuery.isError ||
-            currentTasks.isError
-          }
-          error={
-            devicesQuery.error || dimensionsQuery.error || currentTasks.error
-          }
+          isError={devicesQuery.isError || dimensionsQuery.isError}
+          error={devicesQuery.error || dimensionsQuery.error}
           isLoading={devicesQuery.isFetching}
           isLoadingColumns={dimensionsQuery.isPending}
           totalRowCount={countQuery?.data?.total}
-          currentTaskMap={currentTasks.map}
           platform={platform}
         />
       </div>
