@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "927c28ff_f988bef0",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-15T00:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af267dc2_40b1abd7",
+      "range": {
+        "startLine": 257,
+        "startChar": 3,
+        "endLine": 257,
+        "endChar": 23
+      },
+      "revId": "28296f8c308454e5410250c5aa5246d96dd7c99e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d1e39c8_bc5a42b8",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3847ec38_5d5cbf35",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-15T00:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d1e39c8_bc5a42b8",
+      "range": {
+        "startLine": 270,
+        "startChar": 4,
+        "endLine": 270,
+        "endChar": 12
+      },
+      "revId": "28296f8c308454e5410250c5aa5246d96dd7c99e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "400f93c5_e50da72b",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-09-02T05:49:05Z",
       "side": 1,
       "message": "nit: the expectation changes made in this method flow out to the caller which the caller may not be expecting, copy first to keep \u0027functional\u0027 semantics?",
+      "range": {
+        "startLine": 289,
+        "startChar": 4,
+        "endLine": 289,
+        "endChar": 15
+      },
+      "revId": "28296f8c308454e5410250c5aa5246d96dd7c99e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "808e11f1_35375275",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-15T00:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "400f93c5_e50da72b",
       "range": {
         "startLine": 289,
         "startChar": 4,
