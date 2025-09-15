@@ -51,6 +51,7 @@ import {
 } from './dimensions';
 import { FleetToolbar, FleetToolbarProps } from './fleet_toolbar';
 import { Pagination } from './pagination';
+import { useCurrentTasks } from './use_current_tasks';
 
 const UNKNOWN_ROW_COUNT = -1;
 
@@ -69,20 +70,49 @@ const computeSelectedRows = (
   return rows.filter((r) => selectedSet.has(r.id));
 };
 
-const getRow = (device: Device) =>
-  Object.fromEntries<string>([
-    ...Object.entries(BASE_DIMENSIONS).map<[string, string]>(([id, dim]) => [
-      id,
-      dim.getValue?.(device) ?? labelValuesToString([id]),
-    ]),
-    ...Object.entries(device.deviceSpec?.labels ?? {}).map<[string, string]>(
-      ([label, { values }]) => [
-        label,
-        COLUMN_OVERRIDES[label]?.getValue?.(device) ??
-          labelValuesToString(values),
-      ],
-    ),
-  ]);
+const getRow = (
+  platform: Platform,
+  currentTaskMap?: Map<string, string>,
+): ((device: Device) => GridRowModel) => {
+  switch (platform) {
+    case Platform.CHROMEOS:
+    case Platform.UNSPECIFIED:
+      return (device) =>
+        Object.fromEntries<string>([
+          ...Object.entries(BASE_DIMENSIONS).map(
+            ([id, dim]) =>
+              [
+                id,
+                dim.getValue?.(device) ?? labelValuesToString([id]),
+              ] as const,
+          ),
+          ...Object.entries(device.deviceSpec?.labels ?? {}).map(
+            ([label, { values }]) =>
+              [
+                label,
+                COLUMN_OVERRIDES[label]?.getValue?.(device) ??
+                  labelValuesToString(values),
+              ] as const,
+          ),
+          ['current_task', currentTaskMap?.get(extractDutId(device)) || ''],
+        ]);
+    case Platform.ANDROID:
+      return (device) =>
+        Object.fromEntries([
+          ['id', device.id],
+          ...Object.entries(device.deviceSpec?.labels ?? {}).map(
+            ([label, { values }]) =>
+              [
+                label,
+                COLUMN_OVERRIDES[label]?.getValue?.(device) ??
+                  labelValuesToString(values),
+              ] as const,
+          ),
+        ]);
+    case Platform.CHROMIUM:
+      return (_device) => ({}); // TODO;
+  }
+};
 
 const getOrderByFromSortModel = (sortModel: GridSortModel): string => {
   if (sortModel.length !== 1) {
@@ -106,7 +136,6 @@ interface DeviceTableProps {
   isLoading: boolean;
   isLoadingColumns: boolean;
   totalRowCount?: number;
-  currentTaskMap: Map<string, string>;
   platform: Platform;
 }
 
@@ -115,12 +144,11 @@ export function DeviceTable({
   columnIds,
   nextPageToken,
   pagerCtx,
-  isError,
-  error,
+  isError: outsideIsError,
+  error: outsideError,
   isLoading,
   isLoadingColumns,
   totalRowCount,
-  currentTaskMap,
   platform,
 }: DeviceTableProps) {
   const [searchParams, setSearchParams] = useSyncedSearchParams();
@@ -129,6 +157,11 @@ export function DeviceTable({
   const [rowSelectionModel, setRowSelectionModel] =
     useState<GridRowSelectionModel>([]);
   const [showCopySuccess, setShowCopySuccess] = useState(false);
+
+  const currentTasks = useCurrentTasks(devices, {
+    enabled:
+      platform === Platform.CHROMEOS || platform === Platform.UNSPECIFIED,
+  });
 
   const getFilteredColumnIds = () => {
     const filters = getFilters(searchParams)?.filters;
@@ -152,12 +185,8 @@ export function DeviceTable({
   });
 
   const rows = useMemo(
-    () =>
-      devices.map((d) => ({
-        ...getRow(d),
-        current_task: currentTaskMap.get(extractDutId(d)) || '',
-      })),
-    [devices, currentTaskMap],
+    () => devices.map(getRow(platform, currentTasks.map)),
+    [currentTasks.map, devices, platform],
   );
 
   const onSortModelChange = (newSortModel: GridSortModel) => {
@@ -167,10 +196,11 @@ export function DeviceTable({
     setSearchParams(emptyPageTokenUpdater(pagerCtx));
   };
 
-  if (isError) {
+  if (outsideIsError || currentTasks.isError) {
     return (
       <Alert severity="error">
-        Something went wrong: {getErrorMessage(error, 'list devices')}
+        Something went wrong:{' '}
+        {getErrorMessage(outsideError || currentTasks.error, 'list devices')}
       </Alert>
     );
   }

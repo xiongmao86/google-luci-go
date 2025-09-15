@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { useQueries } from '@tanstack/react-query';
-import { useMemo } from 'react';
+import { useQueries, useQueryClient } from '@tanstack/react-query';
+import { useEffect, useMemo } from 'react';
 
 import { DEVICE_TASKS_SWARMING_HOST } from '@/fleet/utils/builds';
 import { extractDutId } from '@/fleet/utils/devices';
@@ -43,9 +43,18 @@ export interface CurrentTasksResult {
  */
 export const useCurrentTasks = (
   devices: readonly Device[],
-  chunkSize: number = 25,
-  swarmingHost: string = DEVICE_TASKS_SWARMING_HOST,
+  options?: {
+    enabled: boolean;
+    chunkSize?: number;
+    swarmingHost?: string;
+  },
 ): CurrentTasksResult => {
+  const {
+    chunkSize = 25,
+    swarmingHost = DEVICE_TASKS_SWARMING_HOST,
+    enabled = true,
+  } = options ?? {};
+
   const swarmingClient = useBotsClient(swarmingHost);
   const dutIds = useMemo(() => devices.map(extractDutId), [devices]);
 
@@ -61,6 +70,7 @@ export const useCurrentTasks = (
   }, [dutIds, chunkSize]);
 
   // 2. Use `useQueries` to create a separate query for each chunk.
+  const queryClient = useQueryClient();
   const queries = useQueries({
     queries: dutIdChunks.map((chunk) => {
       const dutIdsString = chunk.join('|');
@@ -76,9 +86,16 @@ export const useCurrentTasks = (
         },
         staleTime: 30000,
         refetchInterval: 60000,
+        enabled,
+        Client: queryClient,
       };
     }),
   });
+
+  useEffect(() => {
+    // if the query gets disable we should reset the state
+    queryClient.resetQueries();
+  }, [queryClient, enabled]);
 
   // 3. Aggregate the results from all queries into a single map and state.
   const map = new Map<string, string>();
