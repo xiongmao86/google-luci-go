@@ -513,6 +513,42 @@ func GetAnalysisResult(c context.Context, analysis *model.CompileFailureAnalysis
 		}
 	}
 
+	genaiAnalysisResult, err := datastoreutil.GetGenAIAnalysis(c, analysis)
+	if err != nil {
+		return nil, err
+	}
+
+	if genaiAnalysisResult != nil {
+		suspect, err := datastoreutil.GetSuspectsForGenAIAnalysis(c, genaiAnalysisResult)
+		if err != nil {
+			return nil, err
+		}
+
+		pbGenAIResult := &pb.GenAiAnalysisResult{
+			Status:    genaiAnalysisResult.Status,
+			StartTime: timestamppb.New(genaiAnalysisResult.StartTime),
+		}
+
+		if suspect != nil {
+			pbSuspect := &pb.GenAiSuspect{
+				Commit:      &suspect.GitilesCommit,
+				ReviewUrl:   suspect.ReviewUrl,
+				ReviewTitle: suspect.ReviewTitle,
+			}
+			verificationDetails, err := constructSuspectVerificationDetails(c, suspect)
+			if err != nil {
+				return nil, errors.Fmt("couldn't constructSuspectVerificationDetails: %w", err)
+			}
+			pbSuspect.VerificationDetails = verificationDetails
+			pbGenAIResult.Suspect = pbSuspect
+		}
+
+		if genaiAnalysisResult.HasEnded() {
+			pbGenAIResult.EndTime = timestamppb.New(genaiAnalysisResult.EndTime)
+		}
+		result.GenAiResult = pbGenAIResult
+	}
+
 	heuristicAnalysis, err := datastoreutil.GetHeuristicAnalysis(c, analysis)
 	if err != nil {
 		return nil, err
