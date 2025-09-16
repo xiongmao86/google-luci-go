@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {
+  generateTestInvestigateUrl,
   getBuilderURLPath,
   getSwarmingBotListURL,
   getTestHistoryURLPath,
@@ -62,5 +63,56 @@ describe('setSingleQueryParam', () => {
     const parameterString = 'a=b&c=d';
     const updatedParams = setSingleQueryParam(parameterString, 'a', 'f');
     expect(updatedParams.toString()).toEqual('a=f&c=d');
+  });
+});
+
+describe('generateTestInvestigateUrl', () => {
+  it('should convert a basic legacy URL', () => {
+    const oldUrl = '/ui/invocations/inv123/tests/test.name.basic/variants/abc';
+    const newUrl =
+      '/ui/test-investigate/invocation/inv123/module/legacy/scheme/legacy/variant/abc/case/test.name.basic?invMode=legacy';
+    expect(generateTestInvestigateUrl(oldUrl)).toBe(newUrl);
+  });
+
+  it('should preserve URL-encoded characters in the testId', () => {
+    const oldUrl =
+      '/ui/invocations/inv-xyz/tests/test.suite%2Ftest.name/variants/def';
+    const newUrl =
+      '/ui/test-investigate/invocation/inv-xyz/module/legacy/scheme/legacy/variant/def/case/test.suite%2Ftest.name?invMode=legacy';
+    expect(generateTestInvestigateUrl(oldUrl)).toBe(newUrl);
+  });
+
+  it('should append invMode=legacy to a URL with existing query params', () => {
+    const oldUrl =
+      '/ui/invocations/inv123/tests/test.name/variants/abc?foo=bar&baz=qux';
+    const newUrl =
+      '/ui/test-investigate/invocation/inv123/module/legacy/scheme/legacy/variant/abc/case/test.name?invMode=legacy&foo=bar&baz=qux';
+    expect(generateTestInvestigateUrl(oldUrl)).toBe(newUrl);
+  });
+
+  it('should preserve the URL hash', () => {
+    const oldUrl =
+      '/ui/invocations/inv123/tests/test.name/variants/abc#my-hash';
+    const newUrl =
+      '/ui/test-investigate/invocation/inv123/module/legacy/scheme/legacy/variant/abc/case/test.name?invMode=legacy#my-hash';
+    expect(generateTestInvestigateUrl(oldUrl)).toBe(newUrl);
+  });
+
+  it('should preserve both query params and hash', () => {
+    const oldUrl =
+      '/ui/invocations/inv123/tests/test.name/variants/abc?foo=bar#my-hash';
+    const newUrl =
+      '/ui/test-investigate/invocation/inv123/module/legacy/scheme/legacy/variant/abc/case/test.name?invMode=legacy&foo=bar#my-hash';
+    expect(generateTestInvestigateUrl(oldUrl)).toBe(newUrl);
+  });
+
+  it('should return the original URL if it does not match', () => {
+    const oldUrl = '/ui/p/chromium/builds/b12345';
+    expect(generateTestInvestigateUrl(oldUrl)).toBe(oldUrl);
+  });
+
+  it('should not match an incomplete legacy URL', () => {
+    const oldUrl = '/ui/invocations/inv123/tests/test.name';
+    expect(generateTestInvestigateUrl(oldUrl)).toBe(oldUrl);
   });
 });

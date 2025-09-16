@@ -171,3 +171,48 @@ export function getURLPathFromAuthGroup(
   }
   return `/ui/auth/groups/${groupName}?tab=${currentTab}`;
 }
+
+// Regex to capture segments from the old URL format.
+// The variant part [^/?#]+ stops at a ? or # to exclude query/hash.
+const LEGACY_URL_REGEX =
+  /^\/ui\/invocations\/([^/]+)\/tests\/([^/]+)\/variants\/([^/?#]+)/;
+
+/**
+ * Generates the new test investigate URL from a legacy URL.
+ * Assumes all old URLs are legacy and maps to the new legacy-compatible format.
+ *
+ * @param oldUrl The old URL path (e.g., /ui/invocations/inv123/tests/test.name%2Fsub/variants/abc)
+ * @returns The new URL path, or the original path if it doesn't match.
+ */
+export function generateTestInvestigateUrl(oldUrl: string): string {
+  const match = oldUrl.match(LEGACY_URL_REGEX);
+
+  if (!match) {
+    return oldUrl; // Not a match, return original
+  }
+
+  // `match[2]` will capture the URL-encoded testId, e.g., `test.name%2Fsub`.
+  // `match[3]` will capture only the variant hash, e.g., `abc`.
+  const [, invocationId, encodedTestId, variantHash] = match;
+
+  const newPath =
+    `/ui/test-investigate/invocation/${invocationId}` +
+    `/module/legacy/scheme/legacy/variant/${variantHash}/case/${encodedTestId}`;
+
+  // This captures the query and hash, e.g., "?foo=bar#hash"
+  const queryHashPart = oldUrl.substring(match[0].length);
+  const existingQuery = queryHashPart.match(/^\?([^#]+)/);
+  const existingHash = queryHashPart.match(/#(.*)$/);
+
+  let finalUrl = `${newPath}?invMode=legacy`;
+
+  if (existingQuery) {
+    // Append existing queries
+    finalUrl += `&${existingQuery[1]}`;
+  }
+  if (existingHash) {
+    finalUrl += existingHash[0];
+  }
+
+  return finalUrl;
+}

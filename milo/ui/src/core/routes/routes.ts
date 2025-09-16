@@ -18,6 +18,8 @@ import type { RouteObject } from 'react-router';
 // not supported in vite.config.ts. And we need to import those routes in
 // vite.config.ts to compute a regex at build time.
 
+import { testInvestigationRoutes } from '@/test_investigation/routes';
+
 import { authRoutes } from '../../authdb/routes';
 import { clustersRoutes } from '../../clusters/routes';
 import { fleetRoutes } from '../../fleet/routes';
@@ -324,8 +326,8 @@ export const routes: RouteObject[] = [
         lazy: () => import('@/test_investigation/pages/invocation_page'),
       },
       {
-        path: 'invocations/:invocationId/tests/:testId/variants/:variantHash',
-        lazy: () => import('@/test_investigation/pages/test_investigate_page'),
+        path: 'test-investigate',
+        children: testInvestigationRoutes,
       },
     ],
   },
