@@ -12,11 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { useQuery, useQueries } from '@tanstack/react-query';
-import { chunk, uniq, uniqBy, uniqWith } from 'lodash-es';
-import { createContext, ReactNode } from 'react';
+import {useQuery, useQueries} from '@tanstack/react-query';
+import {chunk, uniq, uniqBy, uniqWith} from 'lodash-es';
+import {createContext, ReactNode} from 'react';
 
-import { useBuildsClient } from '@/build/hooks/prpc_clients';
+import {useBuildsClient} from '@/build/hooks/prpc_clients';
 import {
   useResultDbClient,
   useAnalysesClient,
@@ -38,16 +38,20 @@ import {
   builderPath,
   TreeJson,
 } from '@/monitoringv2/util/server_json';
-import { ListAlertsRequest } from '@/proto/go.chromium.org/infra/appengine/sheriff-o-matic/proto/v1/alerts.pb';
+import {ListAlertsRequest} from '@/proto/go.chromium.org/infra/appengine/sheriff-o-matic/proto/v1/alerts.pb';
 import {
   Analysis,
   QueryAnalysisRequest,
 } from '@/proto/go.chromium.org/luci/bisection/proto/v1/analyses.pb';
-import { Build } from '@/proto/go.chromium.org/luci/buildbucket/proto/build.pb';
-import { SearchBuildsRequest } from '@/proto/go.chromium.org/luci/buildbucket/proto/builds_service.pb';
-import { Status } from '@/proto/go.chromium.org/luci/buildbucket/proto/common.pb';
-import { BatchGetAlertsRequest } from '@/proto/go.chromium.org/luci/luci_notify/api/service/v1/alerts.pb';
-import { QueryTestVariantsRequest } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
+import {
+  GenAiAnalysisResult,
+  GenAiSuspect,
+} from '@/proto/go.chromium.org/luci/bisection/proto/v1/genai.pb';
+import {Build} from '@/proto/go.chromium.org/luci/buildbucket/proto/build.pb';
+import {SearchBuildsRequest} from '@/proto/go.chromium.org/luci/buildbucket/proto/builds_service.pb';
+import {Status} from '@/proto/go.chromium.org/luci/buildbucket/proto/common.pb';
+import {BatchGetAlertsRequest} from '@/proto/go.chromium.org/luci/luci_notify/api/service/v1/alerts.pb';
+import {QueryTestVariantsRequest} from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
 import {
   TestVariant,
   TestVariantStatus,
@@ -104,7 +108,7 @@ interface Props {
   tree?: TreeJson;
 }
 
-export function MonitoringProvider({ children, treeName, tree }: Props) {
+export function MonitoringProvider({children, treeName, tree}: Props) {
   const client = useSoMAlertsClient();
   const alertsQuery = useQuery({
     ...client.ListAlerts.query(
@@ -144,7 +148,7 @@ export function MonitoringProvider({ children, treeName, tree }: Props) {
   const alertJsons = (alertsQuery.data?.alerts || []).map(
     (a) => JSON.parse(a.alertJson) as AlertJson,
   );
-  const uniqueBuilders = uniqBy(
+  let uniqueBuilders = uniqBy(
     alertJsons.flatMap((a) =>
       a.extension.builders.map((b) => ({
         project: b.project,
@@ -154,7 +158,11 @@ export function MonitoringProvider({ children, treeName, tree }: Props) {
     ),
     builderPath,
   );
-
+  uniqueBuilders = uniqueBuilders.concat({
+    project: 'chromium',
+    bucket: 'ci',
+    builder: 'Dawn Android arm Builder',
+  });
   const bbClient = useBuildsClient();
   const historiesQueries = useQueries({
     queries: uniqueBuilders.map((builderId) => {
@@ -197,7 +205,7 @@ export function MonitoringProvider({ children, treeName, tree }: Props) {
         invocations: [`invocations/build-${btv.build.id}`],
         pageSize: 50,
         resultLimit: 10,
-        predicate: { status: TestVariantStatus.UNEXPECTED },
+        predicate: {status: TestVariantStatus.UNEXPECTED},
       });
       return {
         ...rdbClient.QueryTestVariants.query(req),
@@ -209,8 +217,8 @@ export function MonitoringProvider({ children, treeName, tree }: Props) {
 
   buildHistories.forEach(
     (btv, i) =>
-      (btv.testVariants =
-        failingTestsQueries[i].data?.testVariants?.slice() || []),
+    (btv.testVariants =
+      failingTestsQueries[i].data?.testVariants?.slice() || []),
   );
 
   const bisectionClient = useAnalysesClient();
@@ -224,6 +232,8 @@ export function MonitoringProvider({ children, treeName, tree }: Props) {
       });
       return {
         ...bisectionClient.QueryAnalysis.query(req),
+        staleTime: 300000,
+        enabled: !!(treeName && tree && uniqueBuilders.length > 0),
       };
     }),
   });
@@ -276,7 +286,8 @@ export function MonitoringProvider({ children, treeName, tree }: Props) {
         alertsLoading:
           alertsQuery.isLoading ||
           extendedAlertsQuery.some((q) => q.isLoading) ||
-          historiesQueries.some((q) => q.isLoading),
+          historiesQueries.some((q) => q.isLoading) ||
+          analysesQueries.some((q) => q.isLoading),
         alertsLoadingStatus,
         builderAlerts: builderAlerts,
         stepAlerts: stepAlerts,
@@ -296,6 +307,7 @@ const createBuilderAlerts = (histories: BuildAndTestVariants[][]) => {
     const firstFailIndex = history.findIndex(
       (btv) => btv.build.status && btv.build.status !== Status.SUCCESS,
     );
+
     const alert: BuilderAlert = {
       kind: 'builder',
       key: builderPath(history[0].build.builder!),
@@ -308,7 +320,7 @@ const createBuilderAlerts = (histories: BuildAndTestVariants[][]) => {
       })),
       consecutiveFailures: firstPassIndex === -1 ? 10 : firstPassIndex,
       consecutivePasses: firstFailIndex === -1 ? 10 : firstFailIndex,
-      suspectedCulprit: history[0].analysis?.genAiResult?.suspect,
+      analysis: history[0].analysis || undefined,
     };
     return alert;
   });
@@ -354,6 +366,7 @@ const createStepAlertsforBuilder = (history: BuildAndTestVariants[]) => {
       history: stepHistory,
       consecutiveFailures: firstPassIndex === -1 ? 10 : firstPassIndex,
       consecutivePasses: firstFailIndex === -1 ? 10 : firstFailIndex,
+      analysis: history[0].analysis || undefined,
     };
     return alert;
   });
