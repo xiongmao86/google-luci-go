@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75d59544_756cf6e7",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/overview_actions_section.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-16T01:18:05Z",
+      "side": 1,
+      "message": "it\u0027s better to create another component for the rerun, it can be called \"rerun\" as the component functionality will likely grow.",
+      "revId": "0df1dbf0772df5ce8bf4687b55af8b135fd77116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9af36c7_46d3e65c",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/overview_actions_section.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-16T01:18:05Z",
+      "side": 1,
+      "message": "as Matthew mentioned there are some other cases for a rerun, see the android code.",
+      "revId": "0df1dbf0772df5ce8bf4687b55af8b135fd77116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
