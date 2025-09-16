@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d4c685_381529c8",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-09-16T08:32:22Z",
+      "side": 1,
+      "message": "I think the inputs are the host portion of a URL.",
+      "revId": "57c1f7f32a6a1724a26e2dc6bfb1cf7d9a0ca7f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
