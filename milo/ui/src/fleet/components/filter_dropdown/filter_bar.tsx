@@ -82,7 +82,7 @@ export function FilterBar<T>({
         onSearchQueryChange={(searchQuery) => {
           setValue(searchQuery);
         }}
-        onSearchBarFocus={() => {
+        onNavigateUp={() => {
           searchBarRef.current?.focus();
         }}
         // eslint-disable-next-line @typescript-eslint/no-explicit-any

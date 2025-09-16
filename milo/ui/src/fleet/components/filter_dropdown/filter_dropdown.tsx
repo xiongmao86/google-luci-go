@@ -45,7 +45,7 @@ export interface OptionComponentHandle {
 
 export type OptionComponentProps<T> = {
   childrenSearchQuery: string;
-  onSearchBarFocus?: () => void;
+  onNavigateUp?: (e: React.KeyboardEvent) => void;
   optionComponentProps: T;
 };
 
@@ -64,7 +64,7 @@ export type FilterCategoryData<T> = {
 interface FilterDropdownProps<T> {
   searchQuery: string;
   onSearchQueryChange: (searchQuery: string) => void;
-  onSearchBarFocus: () => void;
+  onNavigateUp: () => void;
   filterOptions: FilterCategoryData<T>[];
   onApply: () => void;
   anchorEl: HTMLElement | null;
@@ -85,7 +85,7 @@ export const FilterDropdown = forwardRef(function FilterDropdownNew<T>(
   {
     searchQuery,
     onSearchQueryChange,
-    onSearchBarFocus,
+    onNavigateUp,
     filterOptions,
     onApply,
     anchorEl,
@@ -239,12 +239,12 @@ export const FilterDropdown = forwardRef(function FilterDropdownNew<T>(
   ) => {
     // allows for 'select all' (ctrl/cmd + a)
     if (hasAnyModifier(e) && e.key === 'a') {
-      onSearchBarFocus();
+      onNavigateUp();
       return;
     }
     if (/^[a-zA-Z0-9]\b/.test(e.key) && !hasAnyModifier(e)) {
       // allow user to search when any alphanumeric key has been pressed
-      onSearchBarFocus();
+      onNavigateUp();
       onSearchQueryChangeInternal(searchQuery + e.key);
       e.preventDefault(); // Avoid race condition to type twice in the input
     }
@@ -277,12 +277,12 @@ export const FilterDropdown = forwardRef(function FilterDropdownNew<T>(
               onSearchQueryChangeInternal(
                 searchQuery.slice(0, searchQuery.length - 1),
               );
-              onSearchBarFocus();
+              onNavigateUp();
               e.preventDefault();
             }
             if (e.key === 'Delete' || e.key === 'Cancel') {
               onSearchQueryChangeInternal('');
-              onSearchBarFocus();
+              onNavigateUp();
             }
 
             handleRandomTextInput(e);
@@ -295,8 +295,8 @@ export const FilterDropdown = forwardRef(function FilterDropdownNew<T>(
               splitSearchQuery(searchQuery).childrenSearchQuery
             }
             optionComponentProps={openCategoryData.optionsComponentProps}
-            onSearchBarFocus={() => {
-              onSearchBarFocus();
+            onNavigateUp={() => {
+              onNavigateUp();
             }}
           />
           <Footer
@@ -408,7 +408,7 @@ export const FilterDropdown = forwardRef(function FilterDropdownNew<T>(
                   undefined,
                   isFirstElement
                     ? () => {
-                        onSearchBarFocus();
+                        onNavigateUp();
                         e.preventDefault();
                         e.stopPropagation();
                       }
@@ -419,10 +419,10 @@ export const FilterDropdown = forwardRef(function FilterDropdownNew<T>(
                   case 'Cancel':
                   case 'Backspace':
                     onSearchQueryChangeInternal('');
-                    onSearchBarFocus();
+                    onNavigateUp();
                     break;
                   case 'Escape':
-                    onSearchBarFocus();
+                    onNavigateUp();
                     closeMenu();
                     break;
                 }

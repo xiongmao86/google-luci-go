@@ -51,7 +51,7 @@ const TestOptionComponent = forwardRef<
 >(function TestOptionComponent(
   {
     childrenSearchQuery: searchQuery,
-    onSearchBarFocus,
+    onNavigateUp: onSearchBarFocus,
     optionComponentProps: { value, onAddFilter },
   },
   _ref,
