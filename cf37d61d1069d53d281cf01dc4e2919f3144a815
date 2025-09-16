@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85834c4_524abf5a",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/device_list_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-09-16T10:15:52Z",
+      "side": 1,
+      "message": "isFetching will return `true` even if we have cached data. I\u0027m actually surprised that `isPending` doesn\u0027t work correctly here. There might be something wrong with the query key actually",
+      "range": {
+        "startLine": 256,
+        "startChar": 34,
+        "endLine": 256,
+        "endChar": 44
+      },
+      "revId": "cf37d61d1069d53d281cf01dc4e2919f3144a815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
