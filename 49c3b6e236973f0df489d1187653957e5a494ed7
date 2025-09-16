@@ -16,6 +16,23 @@
       "message": "+dlf: want a stamp",
       "revId": "49c3b6e236973f0df489d1187653957e5a494ed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abbccaa0_983a2052",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-09-16T01:11:07Z",
+      "side": 1,
+      "message": "If you have some free time, you could see if it\u0027s worth refactoring this to remove the duplication between the -review variant names.  Take care around how the caching/keying is handled.",
+      "revId": "49c3b6e236973f0df489d1187653957e5a494ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
