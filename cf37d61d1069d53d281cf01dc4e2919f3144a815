@@ -22,6 +22,30 @@
       },
       "revId": "cf37d61d1069d53d281cf01dc4e2919f3144a815",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d3f324_4d1ff132",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/device_list_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-09-16T10:43:06Z",
+      "side": 1,
+      "message": "I think you want `isLoading\u003d{devicesQuery.isPending || devicesQuery.isPlaceholderData}`",
+      "parentUuid": "d85834c4_524abf5a",
+      "range": {
+        "startLine": 256,
+        "startChar": 34,
+        "endLine": 256,
+        "endChar": 44
+      },
+      "revId": "cf37d61d1069d53d281cf01dc4e2919f3144a815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
