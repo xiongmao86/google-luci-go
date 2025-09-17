@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f692a0be_6c2f61e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-09-17T15:56:55Z",
+      "side": 1,
+      "message": "Yes, and also figuring out how to avoid splitting or duplicating configs of LUCI projects themselves.",
+      "parentUuid": "d7800d95_0cc099fd",
+      "revId": "328cc0f4aff5d2d5672b2b5bdb00a45260738ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b4149ae_bfc2a406",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-17T04:17:03Z",
       "side": 1,
       "message": "document that if unset, this will fall back to `service_account_email`?",
+      "revId": "328cc0f4aff5d2d5672b2b5bdb00a45260738ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba82ba70_05b47a88",
+        "filename": "common/proto/config/service_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-09-17T15:56:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b4149ae_bfc2a406",
       "revId": "328cc0f4aff5d2d5672b2b5bdb00a45260738ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c7490f_b246cf65",
+        "filename": "tokenserver/appengine/impl/projectscope/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-09-17T15:56:55Z",
+      "side": 1,
+      "message": "Yes. There\u0027s unfortunately some existing cross-environment usage of project scoped accounts already.",
+      "parentUuid": "2ec802ab_fe0089c6",
+      "revId": "328cc0f4aff5d2d5672b2b5bdb00a45260738ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22e52517_12f59a0d",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-09-17T04:17:03Z",
       "side": 1,
       "message": "why drop the transaction here and elsewhere?\n\n(worth comment?)\n\nIs it just that each operation is self contained and the config application process is eventually consistent, so there\u0027s no need for a transaction?",
+      "revId": "328cc0f4aff5d2d5672b2b5bdb00a45260738ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee99cb3_5dcc6d4f",
+        "filename": "tokenserver/appengine/impl/utils/projectidentity/storage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-09-17T15:56:55Z",
+      "side": 1,
+      "message": "Because datastore is an implementation detail of this particular implementation of Storage interface and it should not randomly latch on to the transactions in the context (I had bugs due to this in other parts of LUCI codebase in similar cases).\n\nAn alternative way would be to dismantle Storage interface abstraction and just document that this thing does datastore ops, but whatever.\n\nLeft a comment.",
+      "parentUuid": "22e52517_12f59a0d",
       "revId": "328cc0f4aff5d2d5672b2b5bdb00a45260738ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
