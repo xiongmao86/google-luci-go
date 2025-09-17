@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "657e6078_552a10a1",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-17T06:26:15Z",
+      "side": 1,
+      "message": "Android Build folks: Is this the best way to key/namespace Android Build environments?\n\nI assume there are at least `prod` and `test` environments and we will want to namespace the data from each.",
+      "range": {
+        "startLine": 400,
+        "startChar": 0,
+        "endLine": 402,
+        "endChar": 24
+      },
+      "revId": "9e3e0af75cd2f61dac9ca2605cf2452c836cb6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
