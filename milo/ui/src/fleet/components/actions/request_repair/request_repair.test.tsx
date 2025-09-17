@@ -74,48 +74,6 @@ describe('<RequestRepair />', () => {
       case: 'no DUTs are selected',
       duts: [] as DutToRepair[],
     },
-    {
-      case: 'not all DUTs need manual repair',
-      duts: [
-        {
-          name: 'dut1',
-          dutId: '123',
-          state: 'needs_manual_repair',
-          board: 'board1',
-          model: 'model1',
-          pool: 'pool1',
-        },
-        {
-          name: 'dut2',
-          dutId: '456',
-          state: 'ready',
-          board: 'board2',
-          model: 'model2',
-          pool: 'pool2',
-        },
-      ] as DutToRepair[],
-    },
-    {
-      case: 'all DUTs are in a different state',
-      duts: [
-        {
-          name: 'dut1',
-          dutId: '123',
-          state: 'ready',
-          board: 'board1',
-          model: 'model1',
-          pool: 'pool1',
-        },
-        {
-          name: 'dut2',
-          dutId: '456',
-          state: 'repair_failed',
-          board: 'board2',
-          model: 'model2',
-          pool: 'pool2',
-        },
-      ] as DutToRepair[],
-    },
   ])('should not render the button if $case', ({ duts }) => {
     render(<RequestRepair selectedDuts={duts} />);
     const button = screen.queryByTestId('file-repair-bug-button');

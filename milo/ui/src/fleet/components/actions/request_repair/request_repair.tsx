@@ -21,7 +21,7 @@ interface RequestRepairProps {
   selectedDuts: DutToRepair[];
 }
 
-const ALLOWED_STATES = ['needs_manual_repair'];
+const ALLOWED_STATES: string[] = []; // empty=all states are allowed
 const TITLE_LOCATION_PLACEHOLDER = 'Location Unknown';
 const DESCRIPTION_LOCATION_PLACEHOLDER = '<Please add if known>';
 const REPAIR_COMPONENT_ID = '575445';
@@ -94,9 +94,10 @@ export const RequestRepair: React.FC<RequestRepairProps> = ({
 }) => {
   const showButton =
     selectedDuts?.length > 0 &&
-    selectedDuts.every((dut) =>
-      ALLOWED_STATES.includes(dut?.state?.toLowerCase() || ''),
-    );
+    (ALLOWED_STATES.length === 0 ||
+      selectedDuts.every((dut) =>
+        ALLOWED_STATES.includes(dut?.state?.toLowerCase() || ''),
+      ));
 
   if (!showButton) {
     return <></>;
