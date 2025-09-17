@@ -4367,7 +4367,7 @@ var File_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto protoreflect.File
 
 const file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_rawDesc = "" +
 	"\n" +
-	"5go.chromium.org/luci/resultdb/proto/v1/resultdb.proto\x12\x10luci.resultdb.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a google/protobuf/field_mask.proto\x1a5go.chromium.org/luci/resultdb/proto/v1/artifact.proto\x1a3go.chromium.org/luci/resultdb/proto/v1/common.proto\x1a8go.chromium.org/luci/resultdb/proto/v1/instruction.proto\x1a7go.chromium.org/luci/resultdb/proto/v1/invocation.proto\x1a6go.chromium.org/luci/resultdb/proto/v1/predicate.proto\x1a<go.chromium.org/luci/resultdb/proto/v1/root_invocation.proto\x1a=go.chromium.org/luci/resultdb/proto/v1/test_aggregation.proto\x1a8go.chromium.org/luci/resultdb/proto/v1/test_result.proto\x1a9go.chromium.org/luci/resultdb/proto/v1/test_variant.proto\x1a9go.chromium.org/luci/resultdb/proto/v1/test_verdict.proto\x1a:go.chromium.org/luci/resultdb/proto/v1/test_metadata.proto\x1a6go.chromium.org/luci/resultdb/proto/v1/work_unit.proto\"/\n" +
+	"5go.chromium.org/luci/resultdb/proto/v1/resultdb.proto\x12\x10luci.resultdb.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a google/protobuf/field_mask.proto\x1a5go.chromium.org/luci/resultdb/proto/v1/artifact.proto\x1a3go.chromium.org/luci/resultdb/proto/v1/common.proto\x1a8go.chromium.org/luci/resultdb/proto/v1/instruction.proto\x1a7go.chromium.org/luci/resultdb/proto/v1/invocation.proto\x1a6go.chromium.org/luci/resultdb/proto/v1/predicate.proto\x1a<go.chromium.org/luci/resultdb/proto/v1/root_invocation.proto\x1a=go.chromium.org/luci/resultdb/proto/v1/test_aggregation.proto\x1a=go.chromium.org/luci/resultdb/proto/v1/test_exoneration.proto\x1a8go.chromium.org/luci/resultdb/proto/v1/test_result.proto\x1a9go.chromium.org/luci/resultdb/proto/v1/test_variant.proto\x1a9go.chromium.org/luci/resultdb/proto/v1/test_verdict.proto\x1a:go.chromium.org/luci/resultdb/proto/v1/test_metadata.proto\x1a6go.chromium.org/luci/resultdb/proto/v1/work_unit.proto\"/\n" +
 	"\x14GetInvocationRequest\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\x02R\x04name\":\n" +
 	"\x1fQueryRootInvocationNamesRequest\x12\x17\n" +
@@ -4947,6 +4947,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 	file_go_chromium_org_luci_resultdb_proto_v1_predicate_proto_init()
 	file_go_chromium_org_luci_resultdb_proto_v1_root_invocation_proto_init()
 	file_go_chromium_org_luci_resultdb_proto_v1_test_aggregation_proto_init()
+	file_go_chromium_org_luci_resultdb_proto_v1_test_exoneration_proto_init()
 	file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_init()
 	file_go_chromium_org_luci_resultdb_proto_v1_test_variant_proto_init()
 	file_go_chromium_org_luci_resultdb_proto_v1_test_verdict_proto_init()

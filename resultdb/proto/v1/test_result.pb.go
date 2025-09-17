@@ -179,86 +179,6 @@ func (SkipReason) EnumDescriptor() ([]byte, []int) {
 	return file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDescGZIP(), []int{1}
 }
 
-// Reason why a test variant was exonerated.
-type ExonerationReason int32
-
-const (
-	// Reason was not specified.
-	// Not to be used in actual test exonerations; serves as a default value for
-	// an unset field.
-	ExonerationReason_EXONERATION_REASON_UNSPECIFIED ExonerationReason = 0
-	// Similar unexpected results were observed on a mainline branch
-	// (i.e. against a build without unsubmitted changes applied).
-	// (For avoidance of doubt, this includes both flakily and
-	// deterministically occurring unexpected results.)
-	// Applies to unexpected results in presubmit/CQ runs only.
-	ExonerationReason_OCCURS_ON_MAINLINE ExonerationReason = 1
-	// Similar unexpected results were observed in presubmit run(s) for other,
-	// unrelated CL(s). (This is suggestive of the issue being present
-	// on mainline but is not confirmed as there are possible confounding
-	// factors, like how tests are run on CLs vs how tests are run on
-	// mainline branches.)
-	// Applies to unexpected results in presubmit/CQ runs only.
-	ExonerationReason_OCCURS_ON_OTHER_CLS ExonerationReason = 2
-	// The tests are not critical to the test subject (e.g. CL) passing.
-	// This could be because more data is being collected to determine if
-	// the tests are stable enough to be made critical (as is often the
-	// case for experimental test suites).
-	// If information exists indicating the tests are producing unexpected
-	// results, and the tests are not critical for that reason,
-	// prefer more specific reasons OCCURS_ON_MAINLINE or OCCURS_ON_OTHER_CLS.
-	ExonerationReason_NOT_CRITICAL ExonerationReason = 3
-	// The test result was an unexpected pass. (Note that such an exoneration is
-	// not automatically created for unexpected passes, unless the option is
-	// specified to ResultSink or the project manually creates one).
-	ExonerationReason_UNEXPECTED_PASS ExonerationReason = 4
-)
-
-// Enum value maps for ExonerationReason.
-var (
-	ExonerationReason_name = map[int32]string{
-		0: "EXONERATION_REASON_UNSPECIFIED",
-		1: "OCCURS_ON_MAINLINE",
-		2: "OCCURS_ON_OTHER_CLS",
-		3: "NOT_CRITICAL",
-		4: "UNEXPECTED_PASS",
-	}
-	ExonerationReason_value = map[string]int32{
-		"EXONERATION_REASON_UNSPECIFIED": 0,
-		"OCCURS_ON_MAINLINE":             1,
-		"OCCURS_ON_OTHER_CLS":            2,
-		"NOT_CRITICAL":                   3,
-		"UNEXPECTED_PASS":                4,
-	}
-)
-
-func (x ExonerationReason) Enum() *ExonerationReason {
-	p := new(ExonerationReason)
-	*p = x
-	return p
-}
-
-func (x ExonerationReason) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (ExonerationReason) Descriptor() protoreflect.EnumDescriptor {
-	return file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_enumTypes[2].Descriptor()
-}
-
-func (ExonerationReason) Type() protoreflect.EnumType {
-	return &file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_enumTypes[2]
-}
-
-func (x ExonerationReason) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use ExonerationReason.Descriptor instead.
-func (ExonerationReason) EnumDescriptor() ([]byte, []int) {
-	return file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDescGZIP(), []int{2}
-}
-
 // The machine-readable test result statuses (v2).
 //
 // These high-level categories are further refined:
@@ -371,11 +291,11 @@ func (x TestResult_Status) String() string {
 }
 
 func (TestResult_Status) Descriptor() protoreflect.EnumDescriptor {
-	return file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_enumTypes[3].Descriptor()
+	return file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_enumTypes[2].Descriptor()
 }
 
 func (TestResult_Status) Type() protoreflect.EnumType {
-	return &file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_enumTypes[3]
+	return &file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_enumTypes[2]
 }
 
 func (x TestResult_Status) Number() protoreflect.EnumNumber {
@@ -385,98 +305,6 @@ func (x TestResult_Status) Number() protoreflect.EnumNumber {
 // Deprecated: Use TestResult_Status.Descriptor instead.
 func (TestResult_Status) EnumDescriptor() ([]byte, []int) {
 	return file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDescGZIP(), []int{0, 0}
-}
-
-// Provides structured explanation for why a test was skipped.
-// It must be populated when the status is SKIP.
-// Open to extension.
-type SkippedReason_Kind int32
-
-const (
-	// Skipped reason was not specified. Do not use this value.
-	SkippedReason_KIND_UNSPECIFIED SkippedReason_Kind = 0
-	// Skipped by an annotation at the test declaration site.
-	//
-	// This includes:
-	//   - JUnit4 @Ignore,
-	//   - JUnit5 @Disabled, @DisabledIf/For/On... @EnabledIf/For/On...
-	//     annotations.
-	//   - GoogleTest DISABLED_ text prefix.
-	//   - Tast test skips from the declared software or hardware
-	//     dependencies being unsatisfied at runtime.
-	//
-	// and similar statically defined annotations at the test
-	// declaration site.
-	SkippedReason_DISABLED_AT_DECLARATION SkippedReason_Kind = 1
-	// Test body began to run but determined the test should
-	// not finish. For example, the test did not detect a valid
-	// environment meeting the test assumptions.
-	//
-	// This covers:
-	//   - a JUnit4 or JUnit5 assumption failure in the body of a test,
-	//     from Assume.assumeThat(...) and similar methods.
-	//   - Use of the GTEST_SKIP() macro within the body of a test.
-	//   - Golang's t.Skip(...) in the body of a test.
-	SkippedReason_SKIPPED_BY_TEST_BODY SkippedReason_Kind = 2
-	// Used to indicate the test was skipped due to presubmit demotion
-	// (e.g. because the test was too flaky).
-	//
-	// You must specify a human-readable detail message if you use this status.
-	// Please explain the criteria that was met and how the user should get the
-	// test undemoted or reference a link that explains more.
-	SkippedReason_DEMOTED SkippedReason_Kind = 3
-	// The test was skipped by some other reason.
-	//
-	// This includes:
-	// - Blink web tests disabled in an expectation file.
-	//
-	// You must specify a human-readable detail message if you use this status.
-	SkippedReason_OTHER SkippedReason_Kind = 4
-)
-
-// Enum value maps for SkippedReason_Kind.
-var (
-	SkippedReason_Kind_name = map[int32]string{
-		0: "KIND_UNSPECIFIED",
-		1: "DISABLED_AT_DECLARATION",
-		2: "SKIPPED_BY_TEST_BODY",
-		3: "DEMOTED",
-		4: "OTHER",
-	}
-	SkippedReason_Kind_value = map[string]int32{
-		"KIND_UNSPECIFIED":        0,
-		"DISABLED_AT_DECLARATION": 1,
-		"SKIPPED_BY_TEST_BODY":    2,
-		"DEMOTED":                 3,
-		"OTHER":                   4,
-	}
-)
-
-func (x SkippedReason_Kind) Enum() *SkippedReason_Kind {
-	p := new(SkippedReason_Kind)
-	*p = x
-	return p
-}
-
-func (x SkippedReason_Kind) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (SkippedReason_Kind) Descriptor() protoreflect.EnumDescriptor {
-	return file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_enumTypes[4].Descriptor()
-}
-
-func (SkippedReason_Kind) Type() protoreflect.EnumType {
-	return &file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_enumTypes[4]
-}
-
-func (x SkippedReason_Kind) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use SkippedReason_Kind.Descriptor instead.
-func (SkippedReason_Kind) EnumDescriptor() ([]byte, []int) {
-	return file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDescGZIP(), []int{1, 0}
 }
 
 // An enumeration of web test status values.
@@ -530,11 +358,11 @@ func (x WebTest_Status) String() string {
 }
 
 func (WebTest_Status) Descriptor() protoreflect.EnumDescriptor {
-	return file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_enumTypes[5].Descriptor()
+	return file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_enumTypes[3].Descriptor()
 }
 
 func (WebTest_Status) Type() protoreflect.EnumType {
-	return &file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_enumTypes[5]
+	return &file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_enumTypes[3]
 }
 
 func (x WebTest_Status) Number() protoreflect.EnumNumber {
@@ -543,7 +371,7 @@ func (x WebTest_Status) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use WebTest_Status.Descriptor instead.
 func (WebTest_Status) EnumDescriptor() ([]byte, []int) {
-	return file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDescGZIP(), []int{3, 0}
+	return file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDescGZIP(), []int{2, 0}
 }
 
 // A result of a functional test case, representing a single execution attempt.
@@ -890,77 +718,6 @@ func (x *TestResult) GetFrameworkExtensions() *FrameworkExtensions {
 	return nil
 }
 
-// SkippedReason helps a developer answer the questions:
-// - Why was this test skipped?
-// - How do I stop it being skipped?
-type SkippedReason struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	Kind  SkippedReason_Kind     `protobuf:"varint,1,opt,name=kind,proto3,enum=luci.resultdb.v1.SkippedReason_Kind" json:"kind,omitempty"`
-	// A human-readable message providing more context or details about why the
-	// test was skipped. Limited to 1024 bytes of printable UTF-8.
-	//
-	// Required for skip kinds DEMOTED and OTHER, optional otherwise.
-	//
-	// For DISABLED_AT_DECLARATION, useful information would be:
-	//   - For Tast, the Tast-provided skip reason (detailing the declared
-	//     hardware/software dependencies that were unmet).
-	//
-	// For SKIPPED_BY_TEST_BODY, useful information would be:
-	//   - For JUnit, the JUnit assumption failure that led to the skip.
-	//   - For GoogleTest, the file and line where the GTEST_SKIP() macro was
-	//     invoked and the message passed to it.
-	//
-	// For DEMOTED and OTHER, the criteria that led to the skip
-	// and how the user might get the test running again.
-	ReasonMessage string `protobuf:"bytes,2,opt,name=reason_message,json=reasonMessage,proto3" json:"reason_message,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SkippedReason) Reset() {
-	*x = SkippedReason{}
-	mi := &file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SkippedReason) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SkippedReason) ProtoMessage() {}
-
-func (x *SkippedReason) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SkippedReason.ProtoReflect.Descriptor instead.
-func (*SkippedReason) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *SkippedReason) GetKind() SkippedReason_Kind {
-	if x != nil {
-		return x.Kind
-	}
-	return SkippedReason_KIND_UNSPECIFIED
-}
-
-func (x *SkippedReason) GetReasonMessage() string {
-	if x != nil {
-		return x.ReasonMessage
-	}
-	return ""
-}
-
 // Additional information about the test result in source test
 // framework-specific format. Data fields may be added here
 // before there is sufficient examples to create a standardised
@@ -976,7 +733,7 @@ type FrameworkExtensions struct {
 
 func (x *FrameworkExtensions) Reset() {
 	*x = FrameworkExtensions{}
-	mi := &file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_msgTypes[2]
+	mi := &file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -988,7 +745,7 @@ func (x *FrameworkExtensions) String() string {
 func (*FrameworkExtensions) ProtoMessage() {}
 
 func (x *FrameworkExtensions) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_msgTypes[2]
+	mi := &file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1001,7 +758,7 @@ func (x *FrameworkExtensions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FrameworkExtensions.ProtoReflect.Descriptor instead.
 func (*FrameworkExtensions) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDescGZIP(), []int{2}
+	return file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *FrameworkExtensions) GetWebTest() *WebTest {
@@ -1029,7 +786,7 @@ type WebTest struct {
 
 func (x *WebTest) Reset() {
 	*x = WebTest{}
-	mi := &file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_msgTypes[3]
+	mi := &file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1041,7 +798,7 @@ func (x *WebTest) String() string {
 func (*WebTest) ProtoMessage() {}
 
 func (x *WebTest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_msgTypes[3]
+	mi := &file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1054,7 +811,7 @@ func (x *WebTest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WebTest.ProtoReflect.Descriptor instead.
 func (*WebTest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDescGZIP(), []int{3}
+	return file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *WebTest) GetIsExpected() bool {
@@ -1071,159 +828,11 @@ func (x *WebTest) GetStatus() WebTest_Status {
 	return WebTest_STATUS_UNSPECIFIED
 }
 
-// Indicates that the test subject (e.g., a ChangeList in Gerrit) should not
-// be considered "at fault" for an failed result of a particular test variant.
-// This is often used in presubmit checks (like CQ) to prevent blaming a CL
-// for pre-existing or unrelated issues.
-// Next ID: 10.
-type TestExoneration struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Can be used to refer to this test exoneration, e.g. in
-	// ResultDB.GetTestExoneration RPC.
-	// Format:
-	// invocations/{INVOCATION_ID}/tests/{URL_ESCAPED_TEST_ID}/exonerations/{EXONERATION_ID}.
-	// URL_ESCAPED_TEST_ID uses the flat test ID format.
-	//
-	// Output only.
-	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	// The structured identifier of the test that is being exonerated.
-	TestIdStructured *TestIdentifier `protobuf:"bytes,9,opt,name=test_id_structured,json=testIdStructured,proto3" json:"test_id_structured,omitempty"`
-	// The flat test id of the test that is being exonerated.
-	// Output only. (Except for legacy uploaders.)
-	TestId string `protobuf:"bytes,2,opt,name=test_id,json=testId,proto3" json:"test_id,omitempty"`
-	// The variant of the test that is being exonerated.
-	// Output only. (Except for legacy uploaders.)
-	Variant *Variant `protobuf:"bytes,3,opt,name=variant,proto3" json:"variant,omitempty"`
-	// Identifies an exoneration in a given invocation and test id.
-	// It is server-generated.
-	ExonerationId string `protobuf:"bytes,4,opt,name=exoneration_id,json=exonerationId,proto3" json:"exoneration_id,omitempty"`
-	// Humnan readable reasoning behind the exoneration, in HTML.
-	// MUST be sanitized before rendering in the browser.
-	ExplanationHtml string `protobuf:"bytes,5,opt,name=explanation_html,json=explanationHtml,proto3" json:"explanation_html,omitempty"`
-	// SHA256 hash of the module variant key-value pairs, hex-encoded.
-	// See variant_hash on TestResult for more details.
-	// Output only.
-	VariantHash string `protobuf:"bytes,6,opt,name=variant_hash,json=variantHash,proto3" json:"variant_hash,omitempty"`
-	// Reasoning behind the exoneration, in machine-readable form.
-	// Used to assist downstream analyses, such as automatic bug-filing.
-	// This allow detection of e.g. critical tests failing in presubmit,
-	// even if they are being exonerated because they fail on other CLs.
-	Reason ExonerationReason `protobuf:"varint,7,opt,name=reason,proto3,enum=luci.resultdb.v1.ExonerationReason" json:"reason,omitempty"`
-	// Whether the test exoneration has been masked so that it includes only
-	// metadata. The metadata fields for a TestExoneration are:
-	// * name
-	// * test_id_structured
-	// * exoneration_id
-	// * variant_hash
-	// * explanation_html
-	// * reason
-	// * test_id (deprecated)
-	// * variant (deprecated)
-	//
-	// This field is output only.
-	IsMasked      bool `protobuf:"varint,8,opt,name=is_masked,json=isMasked,proto3" json:"is_masked,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TestExoneration) Reset() {
-	*x = TestExoneration{}
-	mi := &file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TestExoneration) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TestExoneration) ProtoMessage() {}
-
-func (x *TestExoneration) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TestExoneration.ProtoReflect.Descriptor instead.
-func (*TestExoneration) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *TestExoneration) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *TestExoneration) GetTestIdStructured() *TestIdentifier {
-	if x != nil {
-		return x.TestIdStructured
-	}
-	return nil
-}
-
-func (x *TestExoneration) GetTestId() string {
-	if x != nil {
-		return x.TestId
-	}
-	return ""
-}
-
-func (x *TestExoneration) GetVariant() *Variant {
-	if x != nil {
-		return x.Variant
-	}
-	return nil
-}
-
-func (x *TestExoneration) GetExonerationId() string {
-	if x != nil {
-		return x.ExonerationId
-	}
-	return ""
-}
-
-func (x *TestExoneration) GetExplanationHtml() string {
-	if x != nil {
-		return x.ExplanationHtml
-	}
-	return ""
-}
-
-func (x *TestExoneration) GetVariantHash() string {
-	if x != nil {
-		return x.VariantHash
-	}
-	return ""
-}
-
-func (x *TestExoneration) GetReason() ExonerationReason {
-	if x != nil {
-		return x.Reason
-	}
-	return ExonerationReason_EXONERATION_REASON_UNSPECIFIED
-}
-
-func (x *TestExoneration) GetIsMasked() bool {
-	if x != nil {
-		return x.IsMasked
-	}
-	return false
-}
-
 var File_go_chromium_org_luci_resultdb_proto_v1_test_result_proto protoreflect.FileDescriptor
 
 const file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDesc = "" +
 	"\n" +
-	"8go.chromium.org/luci/resultdb/proto/v1/test_result.proto\x12\x10luci.resultdb.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a3go.chromium.org/luci/resultdb/proto/v1/common.proto\x1a:go.chromium.org/luci/resultdb/proto/v1/test_metadata.proto\x1a;go.chromium.org/luci/resultdb/proto/v1/failure_reason.proto\"\xe8\t\n" +
+	"8go.chromium.org/luci/resultdb/proto/v1/test_result.proto\x12\x10luci.resultdb.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a3go.chromium.org/luci/resultdb/proto/v1/common.proto\x1a:go.chromium.org/luci/resultdb/proto/v1/test_metadata.proto\x1a;go.chromium.org/luci/resultdb/proto/v1/failure_reason.proto\x1a;go.chromium.org/luci/resultdb/proto/v1/skipped_reason.proto\"\xe8\t\n" +
 	"\n" +
 	"TestResult\x12\x1a\n" +
 	"\x04name\x18\x01 \x01(\tB\x06\xe0A\x03\xe0A\x05R\x04name\x12S\n" +
@@ -1259,16 +868,7 @@ const file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDesc = ""
 	"\x06FAILED\x10\x02\x12\v\n" +
 	"\aSKIPPED\x10\x03\x12\x15\n" +
 	"\x11EXECUTION_ERRORED\x10\x04\x12\r\n" +
-	"\tPRECLUDED\x10\x05J\x04\b\v\x10\f\"\xdd\x01\n" +
-	"\rSkippedReason\x128\n" +
-	"\x04kind\x18\x01 \x01(\x0e2$.luci.resultdb.v1.SkippedReason.KindR\x04kind\x12%\n" +
-	"\x0ereason_message\x18\x02 \x01(\tR\rreasonMessage\"k\n" +
-	"\x04Kind\x12\x14\n" +
-	"\x10KIND_UNSPECIFIED\x10\x00\x12\x1b\n" +
-	"\x17DISABLED_AT_DECLARATION\x10\x01\x12\x18\n" +
-	"\x14SKIPPED_BY_TEST_BODY\x10\x02\x12\v\n" +
-	"\aDEMOTED\x10\x03\x12\t\n" +
-	"\x05OTHER\x10\x04\"K\n" +
+	"\tPRECLUDED\x10\x05J\x04\b\v\x10\f\"K\n" +
 	"\x13FrameworkExtensions\x124\n" +
 	"\bweb_test\x18\x01 \x01(\v2\x19.luci.resultdb.v1.WebTestR\awebTest\"\xbc\x01\n" +
 	"\aWebTest\x12\x1f\n" +
@@ -1281,17 +881,7 @@ const file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDesc = ""
 	"\x04FAIL\x10\x02\x12\t\n" +
 	"\x05CRASH\x10\x03\x12\v\n" +
 	"\aTIMEOUT\x10\x04\x12\b\n" +
-	"\x04SKIP\x10\x05\"\xcb\x03\n" +
-	"\x0fTestExoneration\x12\x1a\n" +
-	"\x04name\x18\x01 \x01(\tB\x06\xe0A\x03\xe0A\x05R\x04name\x12S\n" +
-	"\x12test_id_structured\x18\t \x01(\v2 .luci.resultdb.v1.TestIdentifierB\x03\xe0A\x05R\x10testIdStructured\x12\x1f\n" +
-	"\atest_id\x18\x02 \x01(\tB\x06\xe0A\x03\xe0A\x05R\x06testId\x12;\n" +
-	"\avariant\x18\x03 \x01(\v2\x19.luci.resultdb.v1.VariantB\x06\xe0A\x03\xe0A\x05R\avariant\x12-\n" +
-	"\x0eexoneration_id\x18\x04 \x01(\tB\x06\xe0A\x03\xe0A\x05R\rexonerationId\x12.\n" +
-	"\x10explanation_html\x18\x05 \x01(\tB\x03\xe0A\x05R\x0fexplanationHtml\x12&\n" +
-	"\fvariant_hash\x18\x06 \x01(\tB\x03\xe0A\x05R\vvariantHash\x12@\n" +
-	"\x06reason\x18\a \x01(\x0e2#.luci.resultdb.v1.ExonerationReasonB\x03\xe0A\x05R\x06reason\x12 \n" +
-	"\tis_masked\x18\b \x01(\bB\x03\xe0A\x03R\bisMasked*\\\n" +
+	"\x04SKIP\x10\x05*\\\n" +
 	"\n" +
 	"TestStatus\x12\x16\n" +
 	"\x12STATUS_UNSPECIFIED\x10\x00\x12\b\n" +
@@ -1303,13 +893,7 @@ const file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDesc = ""
 	"\n" +
 	"SkipReason\x12\x1b\n" +
 	"\x17SKIP_REASON_UNSPECIFIED\x10\x00\x12(\n" +
-	"$AUTOMATICALLY_DISABLED_FOR_FLAKINESS\x10\x01\x1a\x02\x18\x01*\x8f\x01\n" +
-	"\x11ExonerationReason\x12\"\n" +
-	"\x1eEXONERATION_REASON_UNSPECIFIED\x10\x00\x12\x16\n" +
-	"\x12OCCURS_ON_MAINLINE\x10\x01\x12\x17\n" +
-	"\x13OCCURS_ON_OTHER_CLS\x10\x02\x12\x10\n" +
-	"\fNOT_CRITICAL\x10\x03\x12\x13\n" +
-	"\x0fUNEXPECTED_PASS\x10\x04BP\n" +
+	"$AUTOMATICALLY_DISABLED_FOR_FLAKINESS\x10\x01\x1a\x02\x18\x01BP\n" +
 	"\x1bcom.google.luci.resultdb.v1P\x01Z/go.chromium.org/luci/resultdb/proto/v1;resultpbb\x06proto3"
 
 var (
@@ -1324,54 +908,47 @@ func file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDescGZIP()
 	return file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDescData
 }
 
-var file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
-var file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
+var file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_goTypes = []any{
 	(TestStatus)(0),               // 0: luci.resultdb.v1.TestStatus
 	(SkipReason)(0),               // 1: luci.resultdb.v1.SkipReason
-	(ExonerationReason)(0),        // 2: luci.resultdb.v1.ExonerationReason
-	(TestResult_Status)(0),        // 3: luci.resultdb.v1.TestResult.Status
-	(SkippedReason_Kind)(0),       // 4: luci.resultdb.v1.SkippedReason.Kind
-	(WebTest_Status)(0),           // 5: luci.resultdb.v1.WebTest.Status
-	(*TestResult)(nil),            // 6: luci.resultdb.v1.TestResult
-	(*SkippedReason)(nil),         // 7: luci.resultdb.v1.SkippedReason
-	(*FrameworkExtensions)(nil),   // 8: luci.resultdb.v1.FrameworkExtensions
-	(*WebTest)(nil),               // 9: luci.resultdb.v1.WebTest
-	(*TestExoneration)(nil),       // 10: luci.resultdb.v1.TestExoneration
-	(*TestIdentifier)(nil),        // 11: luci.resultdb.v1.TestIdentifier
-	(*Variant)(nil),               // 12: luci.resultdb.v1.Variant
-	(*timestamppb.Timestamp)(nil), // 13: google.protobuf.Timestamp
-	(*durationpb.Duration)(nil),   // 14: google.protobuf.Duration
-	(*StringPair)(nil),            // 15: luci.resultdb.v1.StringPair
-	(*TestMetadata)(nil),          // 16: luci.resultdb.v1.TestMetadata
-	(*FailureReason)(nil),         // 17: luci.resultdb.v1.FailureReason
-	(*structpb.Struct)(nil),       // 18: google.protobuf.Struct
+	(TestResult_Status)(0),        // 2: luci.resultdb.v1.TestResult.Status
+	(WebTest_Status)(0),           // 3: luci.resultdb.v1.WebTest.Status
+	(*TestResult)(nil),            // 4: luci.resultdb.v1.TestResult
+	(*FrameworkExtensions)(nil),   // 5: luci.resultdb.v1.FrameworkExtensions
+	(*WebTest)(nil),               // 6: luci.resultdb.v1.WebTest
+	(*TestIdentifier)(nil),        // 7: luci.resultdb.v1.TestIdentifier
+	(*Variant)(nil),               // 8: luci.resultdb.v1.Variant
+	(*timestamppb.Timestamp)(nil), // 9: google.protobuf.Timestamp
+	(*durationpb.Duration)(nil),   // 10: google.protobuf.Duration
+	(*StringPair)(nil),            // 11: luci.resultdb.v1.StringPair
+	(*TestMetadata)(nil),          // 12: luci.resultdb.v1.TestMetadata
+	(*FailureReason)(nil),         // 13: luci.resultdb.v1.FailureReason
+	(*structpb.Struct)(nil),       // 14: google.protobuf.Struct
+	(*SkippedReason)(nil),         // 15: luci.resultdb.v1.SkippedReason
 }
 var file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_depIdxs = []int32{
-	11, // 0: luci.resultdb.v1.TestResult.test_id_structured:type_name -> luci.resultdb.v1.TestIdentifier
-	12, // 1: luci.resultdb.v1.TestResult.variant:type_name -> luci.resultdb.v1.Variant
+	7,  // 0: luci.resultdb.v1.TestResult.test_id_structured:type_name -> luci.resultdb.v1.TestIdentifier
+	8,  // 1: luci.resultdb.v1.TestResult.variant:type_name -> luci.resultdb.v1.Variant
 	0,  // 2: luci.resultdb.v1.TestResult.status:type_name -> luci.resultdb.v1.TestStatus
-	3,  // 3: luci.resultdb.v1.TestResult.status_v2:type_name -> luci.resultdb.v1.TestResult.Status
-	13, // 4: luci.resultdb.v1.TestResult.start_time:type_name -> google.protobuf.Timestamp
-	14, // 5: luci.resultdb.v1.TestResult.duration:type_name -> google.protobuf.Duration
-	15, // 6: luci.resultdb.v1.TestResult.tags:type_name -> luci.resultdb.v1.StringPair
-	16, // 7: luci.resultdb.v1.TestResult.test_metadata:type_name -> luci.resultdb.v1.TestMetadata
-	17, // 8: luci.resultdb.v1.TestResult.failure_reason:type_name -> luci.resultdb.v1.FailureReason
-	18, // 9: luci.resultdb.v1.TestResult.properties:type_name -> google.protobuf.Struct
+	2,  // 3: luci.resultdb.v1.TestResult.status_v2:type_name -> luci.resultdb.v1.TestResult.Status
+	9,  // 4: luci.resultdb.v1.TestResult.start_time:type_name -> google.protobuf.Timestamp
+	10, // 5: luci.resultdb.v1.TestResult.duration:type_name -> google.protobuf.Duration
+	11, // 6: luci.resultdb.v1.TestResult.tags:type_name -> luci.resultdb.v1.StringPair
+	12, // 7: luci.resultdb.v1.TestResult.test_metadata:type_name -> luci.resultdb.v1.TestMetadata
+	13, // 8: luci.resultdb.v1.TestResult.failure_reason:type_name -> luci.resultdb.v1.FailureReason
+	14, // 9: luci.resultdb.v1.TestResult.properties:type_name -> google.protobuf.Struct
 	1,  // 10: luci.resultdb.v1.TestResult.skip_reason:type_name -> luci.resultdb.v1.SkipReason
-	7,  // 11: luci.resultdb.v1.TestResult.skipped_reason:type_name -> luci.resultdb.v1.SkippedReason
-	8,  // 12: luci.resultdb.v1.TestResult.framework_extensions:type_name -> luci.resultdb.v1.FrameworkExtensions
-	4,  // 13: luci.resultdb.v1.SkippedReason.kind:type_name -> luci.resultdb.v1.SkippedReason.Kind
-	9,  // 14: luci.resultdb.v1.FrameworkExtensions.web_test:type_name -> luci.resultdb.v1.WebTest
-	5,  // 15: luci.resultdb.v1.WebTest.status:type_name -> luci.resultdb.v1.WebTest.Status
-	11, // 16: luci.resultdb.v1.TestExoneration.test_id_structured:type_name -> luci.resultdb.v1.TestIdentifier
-	12, // 17: luci.resultdb.v1.TestExoneration.variant:type_name -> luci.resultdb.v1.Variant
-	2,  // 18: luci.resultdb.v1.TestExoneration.reason:type_name -> luci.resultdb.v1.ExonerationReason
-	19, // [19:19] is the sub-list for method output_type
-	19, // [19:19] is the sub-list for method input_type
-	19, // [19:19] is the sub-list for extension type_name
-	19, // [19:19] is the sub-list for extension extendee
-	0,  // [0:19] is the sub-list for field type_name
+	15, // 11: luci.resultdb.v1.TestResult.skipped_reason:type_name -> luci.resultdb.v1.SkippedReason
+	5,  // 12: luci.resultdb.v1.TestResult.framework_extensions:type_name -> luci.resultdb.v1.FrameworkExtensions
+	6,  // 13: luci.resultdb.v1.FrameworkExtensions.web_test:type_name -> luci.resultdb.v1.WebTest
+	3,  // 14: luci.resultdb.v1.WebTest.status:type_name -> luci.resultdb.v1.WebTest.Status
+	15, // [15:15] is the sub-list for method output_type
+	15, // [15:15] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_init() }
@@ -1382,13 +959,14 @@ func file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_init() {
 	file_go_chromium_org_luci_resultdb_proto_v1_common_proto_init()
 	file_go_chromium_org_luci_resultdb_proto_v1_test_metadata_proto_init()
 	file_go_chromium_org_luci_resultdb_proto_v1_failure_reason_proto_init()
+	file_go_chromium_org_luci_resultdb_proto_v1_skipped_reason_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDesc), len(file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDesc)),
-			NumEnums:      6,
-			NumMessages:   5,
+			NumEnums:      4,
+			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

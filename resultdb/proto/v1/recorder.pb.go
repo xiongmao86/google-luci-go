@@ -2395,7 +2395,7 @@ var File_go_chromium_org_luci_resultdb_proto_v1_recorder_proto protoreflect.File
 
 const file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_rawDesc = "" +
 	"\n" +
-	"5go.chromium.org/luci/resultdb/proto/v1/recorder.proto\x12\x10luci.resultdb.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a google/protobuf/field_mask.proto\x1a5go.chromium.org/luci/resultdb/proto/v1/artifact.proto\x1a7go.chromium.org/luci/resultdb/proto/v1/invocation.proto\x1a<go.chromium.org/luci/resultdb/proto/v1/root_invocation.proto\x1a8go.chromium.org/luci/resultdb/proto/v1/test_result.proto\x1a6go.chromium.org/luci/resultdb/proto/v1/work_unit.proto\"\xfc\x01\n" +
+	"5go.chromium.org/luci/resultdb/proto/v1/recorder.proto\x12\x10luci.resultdb.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a google/protobuf/field_mask.proto\x1a5go.chromium.org/luci/resultdb/proto/v1/artifact.proto\x1a7go.chromium.org/luci/resultdb/proto/v1/invocation.proto\x1a<go.chromium.org/luci/resultdb/proto/v1/root_invocation.proto\x1a=go.chromium.org/luci/resultdb/proto/v1/test_exoneration.proto\x1a8go.chromium.org/luci/resultdb/proto/v1/test_result.proto\x1a6go.chromium.org/luci/resultdb/proto/v1/work_unit.proto\"\xfc\x01\n" +
 	"\x1bCreateRootInvocationRequest\x121\n" +
 	"\x12root_invocation_id\x18\x01 \x01(\tB\x03\xe0A\x02R\x10rootInvocationId\x12I\n" +
 	"\x0froot_invocation\x18\x02 \x01(\v2 .luci.resultdb.v1.RootInvocationR\x0erootInvocation\x12@\n" +
@@ -2718,6 +2718,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_init() {
 	file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_init()
 	file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_init()
 	file_go_chromium_org_luci_resultdb_proto_v1_root_invocation_proto_init()
+	file_go_chromium_org_luci_resultdb_proto_v1_test_exoneration_proto_init()
 	file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_init()
 	file_go_chromium_org_luci_resultdb_proto_v1_work_unit_proto_init()
 	type x struct{}

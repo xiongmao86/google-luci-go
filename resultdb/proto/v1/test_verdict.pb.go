@@ -283,7 +283,7 @@ var File_go_chromium_org_luci_resultdb_proto_v1_test_verdict_proto protoreflect.
 
 const file_go_chromium_org_luci_resultdb_proto_v1_test_verdict_proto_rawDesc = "" +
 	"\n" +
-	"9go.chromium.org/luci/resultdb/proto/v1/test_verdict.proto\x12\x10luci.resultdb.v1\x1a3go.chromium.org/luci/resultdb/proto/v1/common.proto\x1a:go.chromium.org/luci/resultdb/proto/v1/test_metadata.proto\x1a8go.chromium.org/luci/resultdb/proto/v1/test_result.proto\"\xaa\x05\n" +
+	"9go.chromium.org/luci/resultdb/proto/v1/test_verdict.proto\x12\x10luci.resultdb.v1\x1a3go.chromium.org/luci/resultdb/proto/v1/common.proto\x1a=go.chromium.org/luci/resultdb/proto/v1/test_exoneration.proto\x1a:go.chromium.org/luci/resultdb/proto/v1/test_metadata.proto\x1a8go.chromium.org/luci/resultdb/proto/v1/test_result.proto\"\xaa\x05\n" +
 	"\vTestVerdict\x12N\n" +
 	"\x12test_id_structured\x18\x01 \x01(\v2 .luci.resultdb.v1.TestIdentifierR\x10testIdStructured\x12\x17\n" +
 	"\atest_id\x18\x02 \x01(\tR\x06testId\x12<\n" +
@@ -353,6 +353,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_test_verdict_proto_init() {
 		return
 	}
 	file_go_chromium_org_luci_resultdb_proto_v1_common_proto_init()
+	file_go_chromium_org_luci_resultdb_proto_v1_test_exoneration_proto_init()
 	file_go_chromium_org_luci_resultdb_proto_v1_test_metadata_proto_init()
 	file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_init()
 	type x struct{}
