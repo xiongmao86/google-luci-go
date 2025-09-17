@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc410cfd_2fa769bd",
+        "filename": "tokenserver/appengine/impl/projectscope/config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-09-17T04:17:03Z",
+      "side": 0,
+      "message": "👍",
+      "revId": "5bf4c659e08e2848b659a91c323b8ca8c2d38d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49c831b_c5e3957c",
+        "filename": "tokenserver/appengine/impl/utils/projectidentity/storage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-09-17T04:17:03Z",
+      "side": 0,
+      "message": "👍",
+      "revId": "5bf4c659e08e2848b659a91c323b8ca8c2d38d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

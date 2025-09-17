@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7800d95_0cc099fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-09-17T04:17:03Z",
+      "side": 1,
+      "message": "this is as opposed to actually splitting the configs and updating all the services?",
+      "revId": "328cc0f4aff5d2d5672b2b5bdb00a45260738ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b4149ae_bfc2a406",
+        "filename": "common/proto/config/service_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-09-17T04:17:03Z",
+      "side": 1,
+      "message": "document that if unset, this will fall back to `service_account_email`?",
+      "revId": "328cc0f4aff5d2d5672b2b5bdb00a45260738ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec802ab_fe0089c6",
+        "filename": "tokenserver/appengine/impl/projectscope/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-09-17T04:17:03Z",
+      "side": 1,
+      "message": "assuming this fallback is intended",
+      "revId": "328cc0f4aff5d2d5672b2b5bdb00a45260738ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22e52517_12f59a0d",
+        "filename": "tokenserver/appengine/impl/utils/projectidentity/storage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-09-17T04:17:03Z",
+      "side": 1,
+      "message": "why drop the transaction here and elsewhere?\n\n(worth comment?)\n\nIs it just that each operation is self contained and the config application process is eventually consistent, so there\u0027s no need for a transaction?",
+      "revId": "328cc0f4aff5d2d5672b2b5bdb00a45260738ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
