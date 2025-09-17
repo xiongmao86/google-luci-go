@@ -12,7 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { Box, Button } from '@mui/material';
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import {
+  Box,
+  Button,
+  Menu,
+  MenuItem,
+  Snackbar,
+  Typography,
+} from '@mui/material';
+import copy from 'copy-to-clipboard';
 import { useMemo, useState } from 'react';
 
 import { HtmlTooltip } from '@/common/components/html_tooltip';
@@ -24,6 +33,8 @@ import {
   constructFileBugUrl,
   constructCodesearchUrl,
   getVariantValue,
+  isAndroidInvocation,
+  getInvocationTag,
 } from '../../../utils/test_info_utils';
 
 import { SourceInfoTooltipContent } from './source_info_tooltip_content';
@@ -31,8 +42,141 @@ import { SourceInfoTooltipContent } from './source_info_tooltip_content';
 export function OverviewActionsSection() {
   const testVariant = useTestVariant();
   const invocation = useInvocation();
+
   const builder = getVariantValue(testVariant.variant, 'builder');
   const [open, setOpen] = useState(false);
+  const [snackbarOpen, setSnackbarOpen] = useState(false);
+  const isAndroid = isAndroidInvocation(invocation.name);
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const menuOpen = Boolean(anchorEl);
+
+  const handleClickMenu = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleCloseMenu = () => {
+    setAnchorEl(null);
+  };
+
+  /**
+   * Determine whether to show the atest command. This is used for providing
+   * additional derived atest commands such as the command with acloud.
+   */
+  const showAtestRerun = () => {
+    if (
+      getInvocationTag(invocation.tags, 'name') === 'local_test_runner' &&
+      getInvocationTag(invocation.tags, 'value') === 'atest'
+    ) {
+      return true;
+    }
+    return false;
+  };
+
+  const showAtestAbtdRerun = () => {
+    const isValidBranch = testVariant.variant?.def['branch'] === 'git_main';
+    const VALID_TARGETS = ['cf', 'oriole', 'husky'];
+    const target = testVariant.variant?.def['target'] ?? '';
+    const isValidTarget = VALID_TARGETS.some((t) => target.includes(t));
+
+    const hasTestMappingSource = getInvocationTag(
+      testVariant.results[0].result.tags,
+      'name',
+    );
+    const testName = invocation?.name ?? '';
+    const hasTestMappingName =
+      testName.includes('test-mapping') || testName.includes('test_mapping');
+
+    return (
+      isValidBranch &&
+      isValidTarget &&
+      (hasTestMappingSource || hasTestMappingName)
+    );
+  };
+
+  /**
+   * Determines whether to show the atest command for a module.
+   *
+   * If the test result is not at the module level, the command would be
+   * different than the normal atest command, so show it.
+   */
+  const showAtestModuleRerun = () => {
+    // TODO(b/445559255): add logic here for when module level page can be shown.
+    return true;
+  };
+
+  const copyRerunTest = () => {
+    const testIdStructured = testVariant?.testIdStructured || undefined;
+    const coarseName = testIdStructured?.coarseName || undefined;
+    const fineName = testIdStructured?.fineName || undefined;
+    const module = testIdStructured?.moduleName || undefined;
+    const caseName = testIdStructured?.caseName || undefined;
+    if (
+      coarseName === undefined ||
+      fineName === undefined ||
+      module === undefined ||
+      caseName === undefined
+    ) {
+      return;
+    }
+    const text = `atest ${module}:${coarseName}.${fineName}#${caseName} -- --abi arm64-v8a`;
+    copy(text);
+    setSnackbarOpen(true);
+    handleCloseMenu();
+  };
+
+  const copyRerunModule = () => {
+    const testIdStructured = testVariant?.testIdStructured || undefined;
+    const module = testIdStructured?.moduleName || undefined;
+    if (module === undefined) return;
+    const text = `atest ${module} -- --abi arm64-v8a`;
+    copy(text);
+    setSnackbarOpen(true);
+    handleCloseMenu();
+  };
+  const VIRTUAL_TARGET_PREFIXES = [
+    'aosp_cf_',
+    'cf_',
+    'cuttlestone_',
+    'gce_',
+    'widevine_rikers_devWb_protected_cf_',
+    'widevine_rikers_devWb_unprotected_cf_',
+    'widevine_rikers_dev_protected_cf_',
+    'widevine_rikers_dev_unprotected_cf_',
+    'widevine_rikers_dogfood_protected_cf_',
+    'widevine_rikers_dogfood_unprotected_cf_',
+    'widevine_rikers_release_protected_cf_',
+    'widevine_rikers_release_unprotected_cf_',
+    'wvr_devWb_protected_cf_',
+    'wvr_devWb_unprotected_cf_',
+    'wvr_dev_protected_cf_',
+    'wvr_dev_unprotected_cf_',
+    'wvr_dogfood_protected_cf_',
+    'wvr_dogfood_unprotected_cf_',
+    'wvr_release_protected_cf_',
+    'wvr_release_unprotected_cf_',
+  ];
+
+  /**
+   * Determines if the target passed can be booted on acloud or not.
+   */
+  function isVirtualTarget(targetName: string | null | undefined) {
+    if (!targetName) {
+      return false;
+    }
+
+    return VIRTUAL_TARGET_PREFIXES.some((prefix) =>
+      targetName.startsWith(prefix),
+    );
+  }
+  /**
+   * Determines whether to show the atest command for acloud. If the target is a
+   * virtual target, then show the command.
+   */
+  const showAtestAcloudRerun = () => {
+    if (!showAtestRerun()) {
+      return false;
+    }
+    return isVirtualTarget(testVariant.variant?.def['target']);
+  };
 
   const fileBugUrl = useMemo(
     () =>
@@ -51,8 +195,6 @@ export function OverviewActionsSection() {
     [testLocation],
   );
 
-  const sourceRef = invocation.sourceSpec?.sources?.gitilesCommit?.ref;
-
   const instructionPlaceHolderData = () => {
     const resultBundle = testVariant.results || [];
     const tagDict = pairsToPlaceholderDict(resultBundle[0].result.tags);
@@ -66,6 +208,7 @@ export function OverviewActionsSection() {
     };
   };
 
+  // TODO(b/445559255): conditionally render 'test case' or 'module' in rerun button labels when module page available.
   return (
     <Box
       sx={{
@@ -75,15 +218,89 @@ export function OverviewActionsSection() {
         justifyContent: 'flex-start',
       }}
     >
-      <Button
-        variant="outlined"
-        size="small"
-        onClick={() => {
-          setOpen(true);
-        }}
-      >
-        Rerun
-      </Button>
+      {isAndroid ? (
+        <>
+          <Button
+            variant="outlined"
+            size="small"
+            endIcon={<ArrowDropDownIcon sx={{ p: 0, m: 0 }} />}
+            aria-controls={menuOpen ? 'rerun-menu' : undefined}
+            aria-haspopup="true"
+            aria-expanded={menuOpen ? 'true' : undefined}
+            data-testid="rerun-dropdown"
+            onClick={handleClickMenu}
+          >
+            Rerun
+          </Button>
+          <Menu
+            id="basic-menu"
+            anchorEl={anchorEl}
+            open={menuOpen}
+            onClose={handleCloseMenu}
+            slotProps={{
+              list: {
+                'aria-labelledby': 'basic-button',
+              },
+            }}
+          >
+            <MenuItem onClick={copyRerunTest}>
+              <Typography
+                variant="body2"
+                sx={{ fontWeight: 'bold', color: '#1A73E8' }}
+              >
+                Rerun test case with atest
+              </Typography>
+            </MenuItem>
+            {showAtestModuleRerun() && (
+              <MenuItem onClick={copyRerunModule}>
+                <Typography
+                  variant="body2"
+                  sx={{ fontWeight: 'bold', color: '#1A73E8' }}
+                >
+                  Rerun full module with atest
+                </Typography>
+              </MenuItem>
+            )}
+            {showAtestAbtdRerun() && (
+              <MenuItem onClick={copyRerunModule}>
+                <Typography
+                  variant="body2"
+                  sx={{ fontWeight: 'bold', color: '#1A73E8' }}
+                >
+                  Rerun test case with atest in ABTD
+                </Typography>
+              </MenuItem>
+            )}
+            {showAtestAcloudRerun() && (
+              <MenuItem onClick={copyRerunModule}>
+                <Typography
+                  variant="body2"
+                  sx={{ fontWeight: 'bold', color: '#1A73E8' }}
+                >
+                  Rerun test case with atest in acloud
+                </Typography>
+              </MenuItem>
+            )}
+          </Menu>
+          <Snackbar
+            open={snackbarOpen}
+            autoHideDuration={3000}
+            onClose={() => setSnackbarOpen(false)}
+            message="atest command copied"
+          />
+        </>
+      ) : (
+        <Button
+          data-testid="rerun-button"
+          variant="outlined"
+          size="small"
+          onClick={() => {
+            setOpen(true);
+          }}
+        >
+          Rerun
+        </Button>
+      )}
       {testVariant.instruction?.instruction && (
         <InstructionDialog
           open={open}
