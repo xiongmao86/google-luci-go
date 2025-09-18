@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36bb9f32_58791f5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-09-18T03:55:29Z",
+      "side": 1,
+      "message": "Done. Added new test case for genai analysis",
+      "revId": "90f5c7f8c5da7ce73650d8ceb62623c34463c428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
