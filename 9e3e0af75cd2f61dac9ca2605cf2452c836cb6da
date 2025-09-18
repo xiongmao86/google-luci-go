@@ -46,6 +46,30 @@
       },
       "revId": "9e3e0af75cd2f61dac9ca2605cf2452c836cb6da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10745918_746ae366",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-18T00:37:50Z",
+      "side": 1,
+      "message": "SGTM, but leaving open in case anyone has views on the design.",
+      "parentUuid": "83ba5a34_95d5f8b8",
+      "range": {
+        "startLine": 400,
+        "startChar": 0,
+        "endLine": 402,
+        "endChar": 24
+      },
+      "revId": "9e3e0af75cd2f61dac9ca2605cf2452c836cb6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
