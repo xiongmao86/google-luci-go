@@ -79,6 +79,23 @@
       },
       "revId": "02acd12f7980a420fc0e4bf773c7972f72ea8703",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d09f5de_721ae980",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 3319799
+      },
+      "writtenOn": "2025-09-18T18:08:13Z",
+      "side": 1,
+      "message": "Do we want to support pending, external, train, local builds? All of these have a letter prefix (e.g. P123, or E456). I see that this is called SubmittedAndroidBuildID, and see the comment below about pending builds with the additional changelists.\n\nFor the other types, not sure how these will be supported.",
+      "revId": "02acd12f7980a420fc0e4bf773c7972f72ea8703",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
