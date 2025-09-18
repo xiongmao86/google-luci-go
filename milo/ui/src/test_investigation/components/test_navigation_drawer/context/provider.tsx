@@ -1,0 +1,154 @@
+// src/test_investigation/components/test_navigation_drawer/context/provider.tsx
+
+import { useQuery } from '@tanstack/react-query';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  PropsWithChildren,
+} from 'react';
+import { useNavigate } from 'react-router';
+
+import { useResultDbClient } from '@/common/hooks/prpc_clients';
+import {
+  generateTestInvestigateUrl,
+  generateTestInvestigateUrlForLegacyInvocations,
+} from '@/common/tools/url_utils';
+import {
+  QueryTestVariantsRequest,
+  QueryTestVariantsResponse,
+} from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
+import { TestVariant } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_variant.pb';
+import { useInvocation, useTestVariant } from '@/test_investigation/context';
+import { useRawInvocationId } from '@/test_investigation/context/context';
+// This import path is now corrected
+import {
+  buildHierarchyTree,
+  buildFailureReasonTree,
+  HierarchyBuildResult,
+} from '@/test_investigation/utils/drawer_tree_utils';
+import { isRootInvocation } from '@/test_investigation/utils/invocation_utils';
+
+import { TestDrawerContext } from './context';
+
+export function TestDrawerProvider({ children }: PropsWithChildren) {
+  const navigate = useNavigate();
+
+  const invocation = useInvocation();
+  const currentTestVariant = useTestVariant();
+  const rawInvocationId = useRawInvocationId();
+  const resultDbClient = useResultDbClient();
+
+  const [expandedNodes, setExpandedNodes] = useState<Set<string>>(new Set());
+
+  const { data: testVariantsResponse, isPending: isLoadingTestVariants } =
+    useQuery<QueryTestVariantsResponse | null, Error, readonly TestVariant[]>({
+      ...resultDbClient.QueryTestVariants.query(
+        QueryTestVariantsRequest.fromPartial({
+          invocations: [invocation.name],
+          resultLimit: 100,
+          pageSize: 1000,
+          readMask: [
+            'test_id',
+            'test_id_structured',
+            'variant_hash',
+            'variant.def',
+            'test_metadata.name',
+            'results.*.result.status_v2',
+            'results.*.result.failure_reason.primary_error_message',
+            'status',
+            'results.*.result.expected',
+          ],
+          orderBy: 'status_v2_effective',
+        }),
+      ),
+      enabled: !!invocation.name,
+      staleTime: 5 * 60 * 1000,
+      select: (data) => data?.testVariants || [],
+    });
+
+  const testVariants: readonly TestVariant[] = useMemo(
+    () => testVariantsResponse || [],
+    [testVariantsResponse],
+  );
+
+  const { tree: hierarchyTreeData, idsToExpand: hierarchyIdsToExpand } =
+    useMemo((): HierarchyBuildResult => {
+      return buildHierarchyTree(testVariants);
+    }, [testVariants]);
+
+  const failureReasonTreeData = useMemo(
+    () => buildFailureReasonTree(testVariants),
+    [testVariants],
+  );
+
+  useEffect(() => {
+    if (hierarchyIdsToExpand && hierarchyIdsToExpand.length > 0) {
+      setExpandedNodes(new Set(hierarchyIdsToExpand));
+    }
+  }, [hierarchyIdsToExpand]);
+
+  const toggleNodeExpansion = useCallback((nodeId: string) => {
+    setExpandedNodes((prev) => {
+      const newSet = new Set(prev);
+      if (newSet.has(nodeId)) newSet.delete(nodeId);
+      else newSet.add(nodeId);
+      return newSet;
+    });
+  }, []);
+
+  const handleDrawerTestSelection = useCallback(
+    (selectedTestVariant: TestVariant) => {
+      if (
+        isRootInvocation(invocation) &&
+        selectedTestVariant.testIdStructured
+      ) {
+        navigate(
+          generateTestInvestigateUrl(
+            rawInvocationId,
+            selectedTestVariant.testIdStructured,
+          ),
+        );
+      } else {
+        navigate(
+          generateTestInvestigateUrlForLegacyInvocations(
+            rawInvocationId,
+            selectedTestVariant.testId,
+            selectedTestVariant.variantHash,
+          ),
+        );
+      }
+    },
+    [invocation, navigate, rawInvocationId],
+  );
+
+  const contextValue = useMemo(
+    () => ({
+      isLoading: isLoadingTestVariants,
+      hierarchyTree: hierarchyTreeData,
+      failureReasonTree: failureReasonTreeData,
+      currentTestId: currentTestVariant.testId,
+      currentVariantHash: currentTestVariant.variantHash,
+      onSelectTestVariant: handleDrawerTestSelection,
+      expandedNodes,
+      toggleNodeExpansion,
+    }),
+    [
+      isLoadingTestVariants,
+      hierarchyTreeData,
+      failureReasonTreeData,
+      currentTestVariant.testId,
+      currentTestVariant.variantHash,
+      handleDrawerTestSelection,
+      expandedNodes,
+      toggleNodeExpansion,
+    ],
+  );
+
+  return (
+    <TestDrawerContext.Provider value={contextValue}>
+      {children}
+    </TestDrawerContext.Provider>
+  );
+}
