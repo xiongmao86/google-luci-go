@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc84b9b_88bf23f2",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-18T03:09:23Z",
+      "side": 1,
+      "message": "For UI we will need some way to display or link to a blamelist.  Doesn\u0027t need to be sorted out now, but just wanted to note this.",
+      "revId": "02acd12f7980a420fc0e4bf773c7972f72ea8703",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77667e9_aa8d138b",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-18T03:09:23Z",
+      "side": 1,
+      "message": "nit: missing some words?",
+      "range": {
+        "startLine": 410,
+        "startChar": 68,
+        "endLine": 411,
+        "endChar": 17
+      },
+      "revId": "02acd12f7980a420fc0e4bf773c7972f72ea8703",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0248316b_30819f6e",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-18T03:09:23Z",
+      "side": 1,
+      "message": "data realm?",
+      "range": {
+        "startLine": 413,
+        "startChar": 46,
+        "endLine": 413,
+        "endChar": 50
+      },
+      "revId": "02acd12f7980a420fc0e4bf773c7972f72ea8703",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
