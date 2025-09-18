@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "399f5a0a_e8e94499",
+        "filename": "milo/ui/src/fleet/context/providers.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-09-18T14:42:33Z",
+      "side": 1,
+      "message": "could you explain a bit more why this line is necessary and what the issue actually was?",
+      "revId": "bd1d2c21c16187a2a1cdcc9b8ece42d529fa1403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
