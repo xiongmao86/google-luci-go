@@ -26,6 +26,7 @@ import {
   useProject,
   useTestVariant,
 } from '@/test_investigation/context';
+import { isRootInvocation } from '@/test_investigation/utils/invocation_utils';
 
 import {
   useAssociatedBugs,
@@ -48,13 +49,17 @@ export function NextStepsSubsection({ expanded }: NextStepsSubsectionProps) {
   const invocation = useInvocation();
   const testVariantBranch = useTestVariantBranch();
 
+  const sources = isRootInvocation(invocation)
+    ? invocation.sources
+    : invocation.sourceSpec?.sources;
+
   const testVariantReq =
     QueryTestVariantStabilityRequest_TestVariantPosition.fromPartial({
       testId: testVariant.testId,
       variant: {
         def: testVariant.variant?.def || {},
       },
-      sources: Sources.fromPartial(invocation?.sourceSpec?.sources || {}),
+      sources: Sources.fromPartial(sources || {}),
     });
   const { data } = useQuery({
     ...client.QueryStability.query({

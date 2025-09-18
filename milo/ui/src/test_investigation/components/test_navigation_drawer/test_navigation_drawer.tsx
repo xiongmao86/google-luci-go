@@ -19,6 +19,7 @@ import React, { useCallback, useMemo, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 
 import { useResultDbClient } from '@/common/hooks/prpc_clients';
+import { generateTestInvestigateUrlForLegacyInvocations } from '@/common/tools/url_utils';
 import {
   QueryTestVariantsRequest,
   QueryTestVariantsResponse,
@@ -117,9 +118,14 @@ export function TestNavigationDrawer() {
     selectedTestId: string,
     selectedVariantHash: string,
   ) => {
+    // TODO: Handle root invocation.
     if (rawInvocationId && selectedTestId && selectedVariantHash) {
       navigate(
-        `/ui/test-investigate/invocations/${rawInvocationId}/tests/${encodeURIComponent(selectedTestId)}/variants/${selectedVariantHash}`,
+        generateTestInvestigateUrlForLegacyInvocations(
+          rawInvocationId,
+          selectedTestId,
+          selectedVariantHash,
+        ),
       );
     }
   };
