@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96d01386_0e498153",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3319799
+      },
+      "writtenOn": "2025-09-18T18:34:10Z",
+      "side": 1,
+      "message": "Does this apply to both the test skipped and assumption failures? 2% of assumption failures would be truncated and 1% of skipped reasons would be.",
+      "revId": "f6e5132b5e8bbc7ee2024e412dbb37b2f0d97f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4bdd5034_a0f2f324",
         "filename": "resultdb/proto/v1/skipped_reason.proto",
         "patchSetId": 6
