@@ -16,6 +16,24 @@
       "message": "could you explain a bit more why this line is necessary and what the issue actually was?",
       "revId": "bd1d2c21c16187a2a1cdcc9b8ece42d529fa1403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f227e5c9_35d9fe79",
+        "filename": "milo/ui/src/fleet/context/providers.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-09-18T14:55:10Z",
+      "side": 1,
+      "message": "Oh I thought \"dehydrate\" means reading from localStorage and got confused. So this part decides whether to write to localStorage or not. I would dig deeper into that. From https://tanstack.com/query/v4/docs/framework/react/reference/hydration\n\n\u003e  It only includes currently successful queries by default.\n\nI read a little bit about redacting errors and I think it makes sense to disable it, thanks!",
+      "parentUuid": "399f5a0a_e8e94499",
+      "revId": "bd1d2c21c16187a2a1cdcc9b8ece42d529fa1403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
