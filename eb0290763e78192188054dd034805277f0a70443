@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87031746_0d25b28d",
+        "filename": "bisection/compilefailureanalysis/statusupdater/status_updater_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-18T00:31:34Z",
+      "side": 1,
+      "message": "Maybe add a test case for genai status of something other than NOT_FOUND?",
+      "revId": "eb0290763e78192188054dd034805277f0a70443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
