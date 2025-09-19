@@ -17,13 +17,17 @@ import { DateTime } from 'luxon';
 import { useMemo } from 'react';
 
 import { Segment } from '@/proto/go.chromium.org/luci/analysis/proto/v1/test_variant_branches.pb';
-import { Invocation } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/invocation.pb';
+import { GitilesCommit } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/common.pb';
 import { NO_HISTORY_DATA_TEXT } from '@/test_investigation/components/test_info/constants';
 import {
   useInvocation,
   useProject,
   useTestVariant,
 } from '@/test_investigation/context';
+import {
+  AnyInvocation,
+  isRootInvocation,
+} from '@/test_investigation/utils/invocation_utils';
 import { constructTestHistoryUrl } from '@/test_investigation/utils/test_info_utils';
 
 import { useTestVariantBranch } from '../../context';
@@ -34,12 +38,17 @@ import { TestAddedInfo } from './test_added_info';
 
 function findInvocationSegmentIndex(
   segments: readonly Segment[],
-  invocation: Invocation | null,
+  invocation: AnyInvocation | null,
 ): number {
-  const position = parseInt(
-    invocation?.sourceSpec?.sources?.gitilesCommit?.position || '',
-    10,
-  );
+  let gc: GitilesCommit | undefined | null;
+  if (isRootInvocation(invocation)) {
+    gc = invocation?.sources?.gitilesCommit;
+  } else {
+    // Must be legacy Invocation
+    gc = invocation?.sourceSpec?.sources?.gitilesCommit;
+  }
+
+  const position = parseInt(gc?.position || '', 10);
   if (isNaN(position)) {
     return -1;
   }
