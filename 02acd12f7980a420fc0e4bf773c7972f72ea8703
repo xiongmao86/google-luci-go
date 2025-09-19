@@ -96,6 +96,24 @@
       "message": "Do we want to support pending, external, train, local builds? All of these have a letter prefix (e.g. P123, or E456). I see that this is called SubmittedAndroidBuildID, and see the comment below about pending builds with the additional changelists.\n\nFor the other types, not sure how these will be supported.",
       "revId": "02acd12f7980a420fc0e4bf773c7972f72ea8703",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80511613_206e3833",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-19T06:10:58Z",
+      "side": 1,
+      "message": "First up, it is important to note that this does not replace capturing the build an invocation is testing. This is obviously interesting for the UI/analysis and will be something captured elsewhere.\n\nCapturing this build does not, however, directly give ResultDB any information about the sources being tested in an invocation, which is useful for test history, changepoint analysis, results comparison, etc.\n\nWhen I looked, there are no test results for external builds in the last 7 days.\nFor local builds, they make up around 0.005% of test results in CI (this possibly understates their importance though - I imagine these are manually kicked off so may have more eyeballs on them).\n\nAs far I can see local builds have little information that would allow us to tie them into a contiguous history of results that can be plotted by source order.\nGiven this, I am content not capturing sources for these builds and not showing them in the history of a test (at least any history that relies on results being plotted on a branch).\n\nOf course, if someone has an algorithm for finding a reference build for a local build (e.g. by finding the build with minimum commit distance) then it might be possible to approximate their sources here by using that reference build + is_dirty.",
+      "parentUuid": "9d09f5de_721ae980",
+      "revId": "02acd12f7980a420fc0e4bf773c7972f72ea8703",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
