@@ -162,6 +162,24 @@
       "parentUuid": "9d09f5de_721ae980",
       "revId": "02acd12f7980a420fc0e4bf773c7972f72ea8703",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d29a37_19946f9c",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 3319799
+      },
+      "writtenOn": "2025-09-19T16:57:16Z",
+      "side": 1,
+      "message": "Got it, I misunderstood that this was only for associating the build with the source. In this case, I don\u0027t see a problem excluding the other build types since I don\u0027t think we have that information.",
+      "parentUuid": "80511613_206e3833",
+      "revId": "02acd12f7980a420fc0e4bf773c7972f72ea8703",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
