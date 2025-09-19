@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71212ba3_9b9fe79d",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-19T06:19:20Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "96d01386_0e498153",
+      "revId": "f6e5132b5e8bbc7ee2024e412dbb37b2f0d97f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bdd5034_a0f2f324",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-18T03:28:15Z",
       "side": 1,
       "message": "Not sure if this information is available in Tradefed. It uses the first line of the trace to set `debug_info.error_message`, which doesn\u0027t necessarily contain the file and line number.",
+      "revId": "f6e5132b5e8bbc7ee2024e412dbb37b2f0d97f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde7a381_c4809da8",
+        "filename": "resultdb/proto/v1/skipped_reason.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-19T06:19:20Z",
+      "side": 1,
+      "message": "The information should be available in the trace, although it may require a little bit of parsing to extract it out.",
+      "parentUuid": "4bdd5034_a0f2f324",
       "revId": "f6e5132b5e8bbc7ee2024e412dbb37b2f0d97f71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
