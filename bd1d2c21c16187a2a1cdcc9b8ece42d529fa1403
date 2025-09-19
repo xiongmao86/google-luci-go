@@ -52,6 +52,24 @@
       "parentUuid": "f227e5c9_35d9fe79",
       "revId": "bd1d2c21c16187a2a1cdcc9b8ece42d529fa1403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8db432_3abb04e5",
+        "filename": "milo/ui/src/fleet/context/providers.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-09-19T10:07:11Z",
+      "side": 1,
+      "message": "oh that makes sense, thanks!",
+      "parentUuid": "55a1d25f_bd57adb1",
+      "revId": "bd1d2c21c16187a2a1cdcc9b8ece42d529fa1403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
