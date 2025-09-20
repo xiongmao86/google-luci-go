@@ -31,12 +31,14 @@ import (
 
 	"github.com/klauspost/compress/flate"
 	"github.com/klauspost/compress/zip"
+	"github.com/klauspost/compress/zstd"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 
 	api "go.chromium.org/luci/cipd/api/cipd/v1"
+	"go.chromium.org/luci/cipd/client/cipd/builder"
 	"go.chromium.org/luci/cipd/client/cipd/fs"
 	"go.chromium.org/luci/cipd/client/cipd/pkg"
 	"go.chromium.org/luci/cipd/client/cipd/ui"
@@ -505,6 +507,7 @@ func (inst *packageInstance) open(opts OpenInstanceOpts) error {
 	if inst.zip, err = zip.NewReader(inst.data, inst.data.Size()); err != nil {
 		return cipderr.IO.Apply(errors.Fmt("reading instance file zip header: %w", err))
 	}
+	inst.zip.RegisterDecompressor(builder.ZipCompressionMethodZstd, zstd.ZipDecompressor())
 
 	inst.files = make([]fs.File, len(inst.zip.File))
 	for i, zf := range inst.zip.File {
