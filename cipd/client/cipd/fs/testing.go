@@ -26,20 +26,22 @@ import (
 
 // TestFileOpts holds options for NewTestFile method. Used in unittests.
 type TestFileOpts struct {
-	Executable bool
-	Writable   bool
-	ModTime    time.Time
+	Executable         bool
+	Writable           bool
+	ModTime            time.Time
+	DesiredCompression DesiredCompression
 }
 
 // NewTestFile returns File implementation (Symlink == false) backed by a fake
 // in-memory data. It is useful in unit tests.
 func NewTestFile(name string, data string, opts TestFileOpts) File {
 	return &testFile{
-		name:       name,
-		data:       data,
-		executable: opts.Executable,
-		writable:   opts.Writable,
-		modTime:    opts.ModTime,
+		name:               name,
+		data:               data,
+		executable:         opts.Executable,
+		writable:           opts.Writable,
+		modTime:            opts.ModTime,
+		desiredCompression: opts.DesiredCompression,
 	}
 }
 
@@ -64,23 +66,25 @@ func NewTestSymlink(name string, target string) File {
 }
 
 type testFile struct {
-	name          string
-	data          string
-	executable    bool
-	writable      bool
-	modTime       time.Time
-	symlinkTarget string
+	name               string
+	data               string
+	executable         bool
+	writable           bool
+	modTime            time.Time
+	symlinkTarget      string
+	desiredCompression DesiredCompression
 
 	winAttrs WinAttrs
 }
 
-func (f *testFile) Name() string       { return f.name }
-func (f *testFile) Size() uint64       { return uint64(len(f.data)) }
-func (f *testFile) Executable() bool   { return f.executable }
-func (f *testFile) Writable() bool     { return f.writable }
-func (f *testFile) ModTime() time.Time { return f.modTime }
-func (f *testFile) Symlink() bool      { return f.symlinkTarget != "" }
-func (f *testFile) WinAttrs() WinAttrs { return f.winAttrs }
+func (f *testFile) Name() string                           { return f.name }
+func (f *testFile) Size() uint64                           { return uint64(len(f.data)) }
+func (f *testFile) Executable() bool                       { return f.executable }
+func (f *testFile) Writable() bool                         { return f.writable }
+func (f *testFile) ModTime() time.Time                     { return f.modTime }
+func (f *testFile) Symlink() bool                          { return f.symlinkTarget != "" }
+func (f *testFile) WinAttrs() WinAttrs                     { return f.winAttrs }
+func (f *testFile) DesiredCompression() DesiredCompression { return f.desiredCompression }
 
 func (f *testFile) SymlinkTarget() (string, error) {
 	if f.symlinkTarget == "" {

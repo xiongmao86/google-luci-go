@@ -26,7 +26,6 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/comparison"
 	"go.chromium.org/luci/common/testing/truth/failure"
@@ -36,6 +35,7 @@ import (
 	"go.chromium.org/luci/cipd/client/cipd/builder"
 	"go.chromium.org/luci/cipd/client/cipd/fs"
 	"go.chromium.org/luci/cipd/client/cipd/pkg"
+	"go.chromium.org/luci/cipd/common"
 
 	. "go.chromium.org/luci/cipd/common"
 )
@@ -106,9 +106,9 @@ func TestPackageReading(t *testing.T) {
 		// Build an empty package.
 		out := bytes.Buffer{}
 		pin, err := builder.BuildInstance(ctx, builder.Options{
-			Output:           &out,
-			PackageName:      "testing",
-			CompressionLevel: 5,
+			Output:            &out,
+			PackageName:       "testing",
+			CompressionMethod: builder.CompressionMethodDeflateDefault,
 		})
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, pin, should.Match(Pin{
@@ -156,9 +156,9 @@ func TestPackageReading(t *testing.T) {
 		// Build an empty package.
 		out := bytes.Buffer{}
 		_, err := builder.BuildInstance(ctx, builder.Options{
-			Output:           &out,
-			PackageName:      "testing",
-			CompressionLevel: 5,
+			Output:            &out,
+			PackageName:       "testing",
+			CompressionMethod: builder.CompressionMethodDeflateDefault,
 		})
 		assert.Loosely(t, err, should.BeNil)
 
@@ -208,9 +208,9 @@ func TestPackageReading(t *testing.T) {
 
 		// Write empty package to it.
 		_, err = builder.BuildInstance(ctx, builder.Options{
-			Output:           tempFile,
-			PackageName:      "testing",
-			CompressionLevel: 5,
+			Output:            tempFile,
+			PackageName:       "testing",
+			CompressionMethod: builder.CompressionMethodDeflateDefault,
 		})
 		assert.Loosely(t, err, should.BeNil)
 		tempFile.Close()
@@ -225,104 +225,128 @@ func TestPackageReading(t *testing.T) {
 		assert.Loosely(t, inst.Close(ctx, false), should.BeNil)
 	})
 
-	ftt.Run("ExtractFiles works", t, func(t *ftt.Test) {
-		testMTime := time.Date(2018, 1, 1, 0, 0, 0, 0, time.UTC)
+	type testCase struct {
+		method builder.CompressionMethod
+		iid    string
+		iidWin string
+	}
 
-		inFiles := []fs.File{
-			fs.NewTestFile("testing/qwerty", "12345", fs.TestFileOpts{}),
-			fs.NewTestFile("abc", "duh", fs.TestFileOpts{Executable: true}),
-			fs.NewTestFile("writable", "write me", fs.TestFileOpts{Writable: true}),
-			fs.NewTestFile("timestamped", "I'm old", fs.TestFileOpts{ModTime: testMTime}),
-			fs.NewTestSymlink("rel_symlink", "abc"),
-			fs.NewTestSymlink("abs_symlink", "/abc/def"),
-		}
-		if runtime.GOOS == "windows" {
-			inFiles = append(inFiles,
-				fs.NewWinTestFile("secret", "ninja", fs.WinAttrHidden),
-				fs.NewWinTestFile("system", "machine", fs.WinAttrSystem),
-			)
-		}
+	cases := []testCase{
+		{
+			builder.CompressionMethodStore,
+			"B4AhNWeZAfUtd6QFvkEA1oj1yzXYxGIf6DM1y3ZMsFQC",
+			"",
+		},
+		{
+			builder.CompressionMethodDeflateDefault,
+			"OvNF-MsVw1eXYJtjkiq7pXCm6mLYYSaN9qSqsMT3DEAC",
+			"ZM2WksvyI1lQiHnYcuLLXQSNquBPexuH-t57CkJPVDoC",
+		},
+	}
 
-		out := bytes.Buffer{}
-		_, err := builder.BuildInstance(ctx, builder.Options{
-			Input:            inFiles,
-			Output:           &out,
-			PackageName:      "testing",
-			VersionFile:      "subpath/version.json",
-			CompressionLevel: 5,
-		})
-		assert.Loosely(t, err, should.BeNil)
+	for _, tc := range cases {
+		t.Run(fmt.Sprintf("ExtractFiles works (%s)", tc.method), func(t *testing.T) {
+			testMTime := time.Date(2018, 1, 1, 0, 0, 0, 0, time.UTC)
 
-		// Extract files.
-		inst, err := OpenInstance(ctx, bytesFile(&out), OpenInstanceOpts{
-			VerificationMode: CalculateHash,
-			HashAlgo:         api.HashAlgo_SHA256,
-		})
-		assert.Loosely(t, err, should.BeNil)
-		defer inst.Close(ctx, false)
+			inFiles := []fs.File{
+				fs.NewTestFile("testing/qwerty", "12345", fs.TestFileOpts{}),
+				fs.NewTestFile("abc", "duh", fs.TestFileOpts{Executable: true}),
+				fs.NewTestFile("writable", "write me", fs.TestFileOpts{Writable: true}),
+				fs.NewTestFile("timestamped", "I'm old", fs.TestFileOpts{ModTime: testMTime}),
+				fs.NewTestSymlink("rel_symlink", "abc"),
+				fs.NewTestSymlink("abs_symlink", "/abc/def"),
+			}
+			if runtime.GOOS == "windows" {
+				inFiles = append(inFiles,
+					fs.NewWinTestFile("secret", "ninja", fs.WinAttrHidden),
+					fs.NewWinTestFile("system", "machine", fs.WinAttrSystem),
+				)
+			}
 
-		dest := &testDestination{}
-		_, err = ExtractFilesTxn(ctx, inst.Files(), dest, 16, pkg.WithManifest, "")
-		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, dest.beginCalls, should.Equal(1))
-		assert.Loosely(t, dest.endCalls, should.Equal(1))
+			out := bytes.Buffer{}
+			_, err := builder.BuildInstance(ctx, builder.Options{
+				Input:             inFiles,
+				Output:            &out,
+				PackageName:       "testing",
+				VersionFile:       "subpath/version.json",
+				CompressionMethod: tc.method,
+			})
+			assert.Loosely(t, err, should.BeNil)
 
-		// Verify file list, file data and flags are correct.
-		names := make([]string, len(dest.files))
-		for i, f := range dest.files {
-			names[i] = f.name
-		}
-		if runtime.GOOS != "windows" {
-			assert.Loosely(t, names, shouldContainSameStrings([]string{
-				"testing/qwerty",
-				"abc",
-				"writable",
-				"timestamped",
-				"rel_symlink",
-				"abs_symlink",
-				"subpath/version.json",
-				".cipdpkg/manifest.json",
-			}))
-		} else {
-			assert.Loosely(t, names, shouldContainSameStrings([]string{
-				"testing/qwerty",
-				"abc",
-				"writable",
-				"timestamped",
-				"rel_symlink",
-				"abs_symlink",
-				"secret",
-				"system",
-				"subpath/version.json",
-				".cipdpkg/manifest.json",
-			}))
-		}
+			// Extract files.
+			inst, err := OpenInstance(ctx, bytesFile(&out), OpenInstanceOpts{
+				VerificationMode: CalculateHash,
+				HashAlgo:         api.HashAlgo_SHA256,
+			})
+			assert.Loosely(t, err, should.BeNil)
+			defer inst.Close(ctx, false)
 
-		assert.Loosely(t, string(dest.fileByName("testing/qwerty").Bytes()), should.Equal("12345"))
-		assert.Loosely(t, dest.fileByName("abc").executable, should.BeTrue)
-		assert.Loosely(t, dest.fileByName("abc").writable, should.BeFalse)
-		assert.Loosely(t, dest.fileByName("writable").writable, should.BeTrue)
-		assert.Loosely(t, dest.fileByName("writable").modtime.IsZero(), should.BeTrue)
-		assert.Loosely(t, dest.fileByName("timestamped").modtime, should.Match(testMTime))
-		assert.Loosely(t, dest.fileByName("rel_symlink").symlinkTarget, should.Equal("abc"))
-		assert.Loosely(t, dest.fileByName("abs_symlink").symlinkTarget, should.Equal("/abc/def"))
+			dest := &testDestination{}
+			_, err = ExtractFilesTxn(ctx, inst.Files(), dest, 16, pkg.WithManifest, "")
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, dest.beginCalls, should.Equal(1))
+			assert.Loosely(t, dest.endCalls, should.Equal(1))
 
-		// Verify version file is correct.
-		goodVersionFile := `{
-			"instance_id": "OvNF-MsVw1eXYJtjkiq7pXCm6mLYYSaN9qSqsMT3DEAC",
-			"package_name": "testing"
-		}`
-		if runtime.GOOS == "windows" {
-			goodVersionFile = `{
-				"instance_id": "ZM2WksvyI1lQiHnYcuLLXQSNquBPexuH-t57CkJPVDoC",
-				"package_name": "testing"
-			}`
-		}
-		assert.Loosely(t, string(dest.fileByName("subpath/version.json").Bytes()),
-			shouldBeSameJSONDict(goodVersionFile))
+			// Verify file list, file data and flags are correct.
+			names := make([]string, len(dest.files))
+			for i, f := range dest.files {
+				names[i] = f.name
+			}
+			if runtime.GOOS != "windows" {
+				assert.Loosely(t, names, shouldContainSameStrings([]string{
+					"testing/qwerty",
+					"abc",
+					"writable",
+					"timestamped",
+					"rel_symlink",
+					"abs_symlink",
+					"subpath/version.json",
+					".cipdpkg/manifest.json",
+				}))
+			} else {
+				assert.Loosely(t, names, shouldContainSameStrings([]string{
+					"testing/qwerty",
+					"abc",
+					"writable",
+					"timestamped",
+					"rel_symlink",
+					"abs_symlink",
+					"secret",
+					"system",
+					"subpath/version.json",
+					".cipdpkg/manifest.json",
+				}))
+			}
 
-		// Verify manifest file is correct.
-		goodManifest := `{
+			assert.Loosely(t, dest.fileByName("testing/qwerty").String(), should.Equal("12345"))
+			assert.Loosely(t, dest.fileByName("abc").executable, should.BeTrue)
+			assert.Loosely(t, dest.fileByName("abc").writable, should.BeFalse)
+			assert.Loosely(t, dest.fileByName("writable").writable, should.BeTrue)
+			assert.Loosely(t, dest.fileByName("writable").modtime.IsZero(), should.BeTrue)
+			assert.Loosely(t, dest.fileByName("timestamped").modtime, should.Match(testMTime))
+			assert.Loosely(t, dest.fileByName("rel_symlink").symlinkTarget, should.Equal("abc"))
+			assert.Loosely(t, dest.fileByName("abs_symlink").symlinkTarget, should.Equal("/abc/def"))
+
+			// Verify version file is correct.
+			iid := tc.iid
+			if runtime.GOOS == "windows" {
+				iid = tc.iidWin
+			}
+			goodVersionFileBytes, err := json.MarshalIndent(pkg.VersionFile{
+				InstanceID:  iid,
+				PackageName: "testing",
+			}, "", "  ")
+			goodVersionFile := string(goodVersionFileBytes)
+			assert.NoErr(t, err)
+
+			hsh := common.MustNewHash(common.DefaultHashAlgo)
+			hsh.Write(goodVersionFileBytes)
+			versionFileHash := common.ObjectRefToInstanceID(common.ObjectRefFromHash(hsh))
+			assert.Loosely(t, dest.fileByName("subpath/version.json").String(),
+				shouldBeSameJSONDict(goodVersionFile))
+
+			// Verify manifest file is correct.
+			goodManifest := `{
 			"format_version": "1.1",
 			"package_name": "testing",
 			"version_file": "subpath/version.json",
@@ -362,8 +386,8 @@ func TestPackageReading(t *testing.T) {
 				},%s
 			]
 		}`
-		if runtime.GOOS == "windows" {
-			goodManifest = fmt.Sprintf(goodManifest, `{
+			if runtime.GOOS == "windows" {
+				goodManifest = fmt.Sprintf(goodManifest, `{
 				"name": "secret",
 				"size": 5,
 				"win_attrs": "H",
@@ -378,18 +402,20 @@ func TestPackageReading(t *testing.T) {
 			{
 				"name": "subpath/version.json",
 				"size": 96,
-				"hash": "LQ25MuK852zm7GjAUcBIzWpAzhcXV7L4pEVl2LCUz8YC"
+				"hash": "`+versionFileHash+`"
 			}`)
-		} else {
-			goodManifest = fmt.Sprintf(goodManifest, `{
+			} else {
+				goodManifest = fmt.Sprintf(goodManifest, `{
 				"name": "subpath/version.json",
 				"size": 96,
-				"hash": "XD6QlRyLX4Cj09wtPLAEQGacygrySk317U38Ku2d9zIC"
+				"hash": "`+versionFileHash+`"
 			}`)
-		}
-		assert.Loosely(t, string(dest.fileByName(".cipdpkg/manifest.json").Bytes()),
-			shouldBeSameJSONDict(goodManifest))
-	})
+			}
+			assert.Loosely(t, dest.fileByName(".cipdpkg/manifest.json").String(),
+				shouldBeSameJSONDict(goodManifest))
+		})
+
+	}
 
 	t.Run("ExtractFiles handles v1 packages correctly", func(t *testing.T) {
 		// ZipInfos in packages with format_version "1" always have the writable bit
@@ -415,7 +441,7 @@ func TestPackageReading(t *testing.T) {
 			Output:                &out,
 			PackageName:           "testing",
 			VersionFile:           "subpath/version.json",
-			CompressionLevel:      5,
+			CompressionMethod:     builder.CompressionMethodDeflateDefault,
 			OverrideFormatVersion: "1",
 		})
 		assert.Loosely(t, err, should.BeNil)

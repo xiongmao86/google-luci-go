@@ -34,16 +34,27 @@ import (
 	"go.chromium.org/luci/cipd/common"
 )
 
+func allMethods(yield func(CompressionMethod) bool) {
+	if !yield(compressionMethodStore{}) {
+		return
+	}
+	for lvl := range 8 {
+		if !yield(compressionMethodDeflate{lvl + 1}) {
+			return
+		}
+	}
+}
+
 func TestBuildInstance(t *testing.T) {
 	ctx := context.Background()
 
 	t.Run("Building empty package", func(t *testing.T) {
 		out := bytes.Buffer{}
 		pin, err := BuildInstance(ctx, Options{
-			Input:            []fs.File{},
-			Output:           &out,
-			PackageName:      "testing",
-			CompressionLevel: 5,
+			Input:             []fs.File{},
+			Output:            &out,
+			PackageName:       "testing",
+			CompressionMethod: CompressionMethodDeflateDefault,
 		})
 		assert.Loosely(t, err, should.BeNil)
 
@@ -74,7 +85,7 @@ func TestBuildInstance(t *testing.T) {
 
 	t.Run("Building package with a bunch of files at different deflate levels", func(t *testing.T) {
 		testMTime := time.Date(2018, 1, 1, 0, 0, 0, 0, time.UTC)
-		makeOpts := func(out io.Writer, level int) Options {
+		makeOpts := func(out io.Writer, method CompressionMethod) Options {
 			return Options{
 				Input: []fs.File{
 					fs.NewTestFile("testing/qwerty", "12345", fs.TestFileOpts{}),
@@ -86,11 +97,11 @@ func TestBuildInstance(t *testing.T) {
 					fs.NewTestSymlink("rel_symlink", "abc"),
 					fs.NewTestSymlink("abs_symlink", "/abc/def"),
 				},
-				Output:           out,
-				PackageName:      "testing",
-				VersionFile:      "version.json",
-				InstallMode:      pkg.InstallModeCopy,
-				CompressionLevel: level,
+				Output:            out,
+				PackageName:       "testing",
+				VersionFile:       "version.json",
+				InstallMode:       pkg.InstallModeCopy,
+				CompressionMethod: method,
 			}
 		}
 
@@ -161,9 +172,9 @@ func TestBuildInstance(t *testing.T) {
 			},
 		}
 
-		for lvl := 0; lvl <= 9; lvl++ {
+		for method := range allMethods {
 			out := bytes.Buffer{}
-			_, err := BuildInstance(ctx, makeOpts(&out, lvl))
+			_, err := BuildInstance(ctx, makeOpts(&out, method))
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, readZip(out.Bytes()), should.Resemble(goodFiles))
 		}
@@ -171,7 +182,7 @@ func TestBuildInstance(t *testing.T) {
 
 	t.Run("Building package with a bunch of files preserving mtime and u+w", func(t *testing.T) {
 		testMTime := time.Date(2018, 1, 1, 0, 0, 0, 0, time.UTC)
-		makeOpts := func(out io.Writer, level int) Options {
+		makeOpts := func(out io.Writer, method CompressionMethod) Options {
 			return Options{
 				Input: []fs.File{
 					fs.NewTestFile("testing/qwerty", "12345", fs.TestFileOpts{}),
@@ -183,11 +194,11 @@ func TestBuildInstance(t *testing.T) {
 					fs.NewTestSymlink("rel_symlink", "abc"),
 					fs.NewTestSymlink("abs_symlink", "/abc/def"),
 				},
-				Output:           out,
-				PackageName:      "testing",
-				VersionFile:      "version.json",
-				InstallMode:      pkg.InstallModeCopy,
-				CompressionLevel: level,
+				Output:            out,
+				PackageName:       "testing",
+				VersionFile:       "version.json",
+				InstallMode:       pkg.InstallModeCopy,
+				CompressionMethod: method,
 			}
 		}
 
@@ -258,9 +269,9 @@ func TestBuildInstance(t *testing.T) {
 			},
 		}
 
-		for lvl := 0; lvl <= 9; lvl++ {
+		for method := range allMethods {
 			out := bytes.Buffer{}
-			_, err := BuildInstance(ctx, makeOpts(&out, lvl))
+			_, err := BuildInstance(ctx, makeOpts(&out, method))
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, readZip(out.Bytes()), should.Resemble(goodFiles))
 		}
