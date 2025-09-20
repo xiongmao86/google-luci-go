@@ -60,9 +60,26 @@ const (
 	// NoCompression means that the File must not be compressed.
 	NoCompression
 
+	// HeuristicallyCompressLargeBlobs uses HeuristicallyCompress, but only for
+	// files larger than 512 bytes.
+	HeuristicallyCompressLargeBlobs
+
+	// AlwaysCompress means that the File must be compressed if its size is over
+	// 512 bytes, regardless of file extension.
+	AlwaysCompressLargeBlobs
+
 	// AlwaysCompress means that the File must be compressed.
 	AlwaysCompress
 )
+
+// OnlyLarge returns true iff this DesiredCompression only applies to large files.
+func (dc DesiredCompression) OnlyLarge() bool {
+	switch dc {
+	case AlwaysCompressLargeBlobs, HeuristicallyCompressLargeBlobs:
+		return true
+	}
+	return false
+}
 
 // ShouldCompress evaluates all criteria on `f` and returns true iff File should
 // be compressed.
@@ -79,6 +96,15 @@ func ShouldCompress(f File, likelyCompressed stringset.Set) bool {
 		return false
 	case AlwaysCompress:
 		return true
+	}
+
+	if dc.OnlyLarge() {
+		if isLarge := f.Size() > LargeBlobThreshold; !isLarge {
+			return false
+		}
+		if dc == AlwaysCompressLargeBlobs {
+			return true
+		}
 	}
 
 	// HeuristicallyCompressLargeBlobs or HeuristicallyCompress are left.
