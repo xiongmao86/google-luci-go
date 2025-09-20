@@ -1621,10 +1621,10 @@ func buildTestInstance(pkg string, blobs map[string]string) ([]byte, common.Pin)
 
 	out := bytes.Buffer{}
 	pin, err := builder.BuildInstance(context.Background(), builder.Options{
-		Input:            files,
-		Output:           &out,
-		PackageName:      pkg,
-		CompressionLevel: 5,
+		Input:             files,
+		Output:            &out,
+		PackageName:       pkg,
+		CompressionMethod: builder.CompressionMethodDeflateDefault,
 	})
 	if err != nil {
 		panic(err)
