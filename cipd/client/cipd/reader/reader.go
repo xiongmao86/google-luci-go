@@ -505,6 +505,7 @@ func (inst *packageInstance) open(opts OpenInstanceOpts) error {
 	if inst.zip, err = zip.NewReader(inst.data, inst.data.Size()); err != nil {
 		return cipderr.IO.Apply(errors.Fmt("reading instance file zip header: %w", err))
 	}
+
 	inst.files = make([]fs.File, len(inst.zip.File))
 	for i, zf := range inst.zip.File {
 		fiz := &fileInZip{z: zf}
@@ -620,23 +621,28 @@ func makeVersionFile(relPath string, versionFile pkg.VersionFile) (fs.File, erro
 	return &blobFile{
 		name: relPath,
 		blob: blob,
+		// NOTE: This should be AlwaysCompressLargeBlobs, but is kept as
+		// AlwaysCompress for compatibility with historical CIPD versions.
+		desiredCompression: fs.AlwaysCompress,
 	}, nil
 }
 
 // blobFile implements fs.File on top of byte array with file data.
 type blobFile struct {
-	name string
-	blob []byte
+	name               string
+	blob               []byte
+	desiredCompression fs.DesiredCompression
 }
 
-func (b *blobFile) Name() string                   { return b.name }
-func (b *blobFile) Size() uint64                   { return uint64(len(b.blob)) }
-func (b *blobFile) Executable() bool               { return false }
-func (b *blobFile) Writable() bool                 { return false }
-func (b *blobFile) ModTime() time.Time             { return time.Time{} }
-func (b *blobFile) Symlink() bool                  { return false }
-func (b *blobFile) SymlinkTarget() (string, error) { return "", nil }
-func (b *blobFile) WinAttrs() fs.WinAttrs          { return 0 }
+func (b *blobFile) Name() string                              { return b.name }
+func (b *blobFile) Size() uint64                              { return uint64(len(b.blob)) }
+func (b *blobFile) Executable() bool                          { return false }
+func (b *blobFile) Writable() bool                            { return false }
+func (b *blobFile) ModTime() time.Time                        { return time.Time{} }
+func (b *blobFile) Symlink() bool                             { return false }
+func (b *blobFile) SymlinkTarget() (string, error)            { return "", nil }
+func (b *blobFile) WinAttrs() fs.WinAttrs                     { return 0 }
+func (b *blobFile) DesiredCompression() fs.DesiredCompression { return b.desiredCompression }
 
 func (b *blobFile) Open() (io.ReadCloser, error) {
 	return io.NopCloser(bytes.NewReader(b.blob)), nil
@@ -725,4 +731,11 @@ func (f *fileInZip) Open() (io.ReadCloser, error) {
 		return nil, cipderr.IO.Apply(errors.Fmt("opening %q for extraction: %w", f.Name(), err))
 	}
 	return r, nil
+}
+
+func (f *fileInZip) DesiredCompression() fs.DesiredCompression {
+	if f.z.Method == zip.Store {
+		return fs.NoCompression
+	}
+	return fs.AlwaysCompress
 }
