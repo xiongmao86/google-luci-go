@@ -97,6 +97,10 @@ type PackageChunkDef struct {
 	//  already compressed. If it is, use `store`. Otherwise use the configured
 	//  compression method. This is the original mode.
 	//  * never - Always use `store`.
+	//  * heuristic_large - Like heuristic, but only compress if the file is
+	//  larger than 512 bytes.
+	//  * always_large - Compress the file if larger than 512 bytes, regardless
+	//  of file extension.
 	//  * always - Always compress the file.
 	//
 	// If unset, uses "heuristic".
@@ -115,6 +119,10 @@ func parseCompress(val string) (fs.DesiredCompression, error) {
 		return fs.HeuristicallyCompress, nil
 	case "never":
 		return fs.NoCompression, nil
+	case "heuristic_large":
+		return fs.HeuristicallyCompressLargeBlobs, nil
+	case "always_large":
+		return fs.AlwaysCompressLargeBlobs, nil
 	case "always":
 		return fs.AlwaysCompress, nil
 	}
