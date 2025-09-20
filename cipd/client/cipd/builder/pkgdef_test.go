@@ -324,7 +324,7 @@ func TestToOptions(t *testing.T) {
 			mkF("garbage/b")
 
 			assertFiles := func(pkgDef PackageDef, cwd string) {
-				opts, err := pkgDef.ToOptions(cwd)
+				opts, err := pkgDef.ToOptions(cwd, CompressionMethodDeflateDefault)
 				assert.NoErr(t, err)
 				assert.That(t, opts.PackageName, should.Match("test"))
 				assert.That(t, opts.VersionFile, should.Match(".version.json"))
