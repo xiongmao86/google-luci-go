@@ -67,6 +67,14 @@ type Options struct {
 	//
 	// This is useful for testing. Should not be normally used by other code.
 	OverrideFormatVersion string
+
+	// LikelyCompressedExtensions, if set, is used to heuristically determine if
+	// a given File should be compressed.
+	//
+	// Extensions here must include the dots, e.g. '.gz' rather than 'gz'.
+	//
+	// If empty, uses `LikelyCompressedExtensions` from this package.
+	LikelyCompressedExtensions []string
 }
 
 // BuildInstance builds a new package instance.
@@ -122,8 +130,13 @@ func BuildInstance(ctx context.Context, opts Options) (common.Pin, error) {
 		seenNames[f.Name()] = struct{}{}
 	}
 
+	extList := opts.LikelyCompressedExtensions
+	if len(extList) == 0 {
+		extList = LikelyCompressedExtensions
+	}
+
 	// Write the final zip file, calculate its hash to use for instance ID.
-	if err := zipInputFiles(ctx, files, io.MultiWriter(opts.Output, hash), opts.CompressionLevel); err != nil {
+	if err := zipInputFiles(ctx, files, io.MultiWriter(opts.Output, hash), opts.CompressionLevel, extList); err != nil {
 		return common.Pin{}, err
 	}
 	return common.Pin{
@@ -137,8 +150,13 @@ func BuildInstance(ctx context.Context, opts Options) (common.Pin, error) {
 
 // zipInputFiles deterministically builds a zip archive out of input files and
 // writes it to the writer. Files are written in the order given.
-func zipInputFiles(ctx context.Context, files []fs.File, w io.Writer, level int) error {
+func zipInputFiles(ctx context.Context, files []fs.File, w io.Writer, level int, extList []string) error {
 	logging.Infof(ctx, "About to zip %d files with compression level %d", len(files), level)
+
+	likelyCompressedSet := stringset.NewFromSlice(extList...)
+	isLikelyAlreadyCompressed := func(f fs.File) bool {
+		return likelyCompressedSet.Has(strings.ToLower(path.Ext(f.Name())))
+	}
 
 	writer := zip.NewWriter(w)
 	defer writer.Close()
@@ -241,88 +259,6 @@ func zipSymlinkFile(dst io.Writer, f fs.File) error {
 	}
 	return nil
 }
-
-////////////////////////////////////////////////////////////////////////////////
-
-// isLikelyAlreadyCompressed returns true for file format that use compression.
-//
-// It decides based only on the file name extension. For files that have an
-// optional compression, we assume it is enabled.
-func isLikelyAlreadyCompressed(f fs.File) bool {
-	// TODO(vadimsh): We can sniff MIME type based on the content, e.g. via
-	// https://bitbucket.org/taruti/mimemagic/src or http.DetectContentType. Not
-	// sure it's worth it.
-	return compressedExt.Has(strings.ToLower(path.Ext(f.Name())))
-}
-
-var compressedExt = stringset.NewFromSlice(
-	// Archives.
-	".7z",
-	".apk",
-	".bz2",
-	".cab",
-	".dmg",
-	".egg",
-	".epub",
-	".gz",
-	".jar",
-	".lz",
-	".lzma",
-	".lzo",
-	".pea",
-	".rar",
-	".rz",
-	".s7z",
-	".tbz2",
-	".tgz",
-	".tlz",
-	".war",
-	".whl",
-	".xpi",
-	".xz",
-	".z",
-	".zip",
-	".zipx",
-
-	// Images with (possibly optional) compression, which we assume is enabled.
-	".arw",
-	".cr2",
-	".dng",
-	".gif",
-	".jpeg",
-	".jpg",
-	".nef",
-	".orf",
-	".pef",
-	".pgf",
-	".png",
-	".raf",
-	".rw2",
-	".srw",
-	".tiff",
-	".webp",
-
-	// Containers with usually compressed video/audio.
-	".aac",
-	".alac",
-	".avi",
-	".flac",
-	".gifv",
-	".m4p",
-	".m4v",
-	".mka",
-	".mkv",
-	".mov",
-	".mp3",
-	".mp4",
-	".mpg",
-	".ogg",
-	".qt",
-	".vob",
-	".webm",
-	".wma",
-	".wmv",
-)
 
 ////////////////////////////////////////////////////////////////////////////////
 

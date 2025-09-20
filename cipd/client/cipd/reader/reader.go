@@ -272,10 +272,7 @@ func ExtractFiles(ctx context.Context, files []fs.File, dest fs.Destination, max
 	if maxThreads <= 0 {
 		maxThreads = runtime.NumCPU()
 	}
-	workerCount := len(filesToExtract)
-	if workerCount > maxThreads {
-		workerCount = maxThreads
-	}
+	workerCount := min(len(filesToExtract), maxThreads)
 
 	// If using multiple threads, sort the files by size (descending) so that
 	// large files are processed first. This helps distribute processing more

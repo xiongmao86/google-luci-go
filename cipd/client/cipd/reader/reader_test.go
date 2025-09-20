@@ -102,7 +102,7 @@ func bytesFile(buf *bytes.Buffer) pkg.Source {
 func TestPackageReading(t *testing.T) {
 	ctx := context.Background()
 
-	ftt.Run("Open empty package works", t, func(t *ftt.Test) {
+	t.Run("Open empty package works", func(t *testing.T) {
 		// Build an empty package.
 		out := bytes.Buffer{}
 		pin, err := builder.BuildInstance(ctx, builder.Options{
@@ -152,7 +152,7 @@ func TestPackageReading(t *testing.T) {
 		assert.Loosely(t, string(manifest), shouldBeSameJSONDict(goodManifest))
 	})
 
-	ftt.Run("Open empty package with unexpected instance ID", t, func(t *ftt.Test) {
+	t.Run("Open empty package with unexpected instance ID", func(t *testing.T) {
 		// Build an empty package.
 		out := bytes.Buffer{}
 		_, err := builder.BuildInstance(ctx, builder.Options{
@@ -199,7 +199,7 @@ func TestPackageReading(t *testing.T) {
 		}))
 	})
 
-	ftt.Run("OpenInstanceFile works", t, func(t *ftt.Test) {
+	t.Run("OpenInstanceFile works", func(t *testing.T) {
 		// Open temp file.
 		tempFile, err := os.CreateTemp("", "cipdtest")
 		assert.Loosely(t, err, should.BeNil)
@@ -391,7 +391,7 @@ func TestPackageReading(t *testing.T) {
 			shouldBeSameJSONDict(goodManifest))
 	})
 
-	ftt.Run("ExtractFiles handles v1 packages correctly", t, func(t *ftt.Test) {
+	t.Run("ExtractFiles handles v1 packages correctly", func(t *testing.T) {
 		// ZipInfos in packages with format_version "1" always have the writable bit
 		// set, and always have 0 timestamp. During the extraction of such package,
 		// the writable bit should be cleared, and the timestamp should not be reset
