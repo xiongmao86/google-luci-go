@@ -544,9 +544,9 @@ func (opts *inputOptions) registerFlags(f *flag.FlagSet) {
 
 	// Options for the builder.
 	f.StringVar(&opts.compressionLevel, "compression-level", "",
-		"Compression level: deflate[1-9], deflate[0] implies store.")
+		"Compression level: deflate[1-9], zstd[1-22,fastest,default,better,best]. deflate[0] implies store.")
 	f.StringVar((*string)(&opts.compressionMethod), "compression-method", "deflate",
-		"Compression method: store, or deflate.")
+		"Compression method: store, deflate or zstd.")
 }
 
 // prepareInput processes inputOptions by collecting all files to be added to

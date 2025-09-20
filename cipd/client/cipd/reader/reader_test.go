@@ -242,6 +242,11 @@ func TestPackageReading(t *testing.T) {
 			"OvNF-MsVw1eXYJtjkiq7pXCm6mLYYSaN9qSqsMT3DEAC",
 			"ZM2WksvyI1lQiHnYcuLLXQSNquBPexuH-t57CkJPVDoC",
 		},
+		{
+			builder.CompressionMethodZstdDefault,
+			"OA7vq5mf06DWelDCz9mXueZ3M1o_ukWNYbUjVtMGSfsC",
+			"",
+		},
 	}
 
 	for _, tc := range cases {
