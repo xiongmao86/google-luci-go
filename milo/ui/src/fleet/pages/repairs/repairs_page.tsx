@@ -241,6 +241,29 @@ const COLUMNS: Record<string, GridColDef> = {
     field: 'peak_usage',
     headerName: 'Peak Usage',
     flex: 1,
+    renderCell: (x) => (
+      <div
+        css={{
+          gap: '4px',
+          display: 'flex',
+          alignItems: 'center',
+          height: '100%',
+        }}
+      >
+        <Typography variant="body2" noWrap={true}>
+          {x.row.peakUsage}
+        </Typography>
+        <Typography variant="caption" sx={{ color: colors.grey[500] }}>
+          /{' '}
+          {x.row.peakUsage && x.row.totalDevices
+            ? (x.row.peakUsage / x.row.totalDevices).toLocaleString('en-US', {
+                style: 'percent',
+              })
+            : ''}
+        </Typography>
+      </div>
+    ),
+
     renderHeader: () => {
       return (
         <>
@@ -267,6 +290,7 @@ const COLUMNS: Record<string, GridColDef> = {
     field: 'omnilab_link',
     headerName: 'Explore in Arsenal',
     flex: 1,
+    sortable: false,
     renderCell: (x) => {
       // Double encodeURIComponent because omnilab is weird i guess
       const params = new URLSearchParams();
@@ -440,8 +464,9 @@ export const RepairListPage = ({ platform }: { platform: Platform }) => {
         <StyledGrid
           columns={Object.values(COLUMNS)}
           rows={repairMetricsList.data?.repairMetrics.map((rm) => ({
+            ...rm,
             id: rm.labName + rm.hostGroup + rm.runTarget,
-            priority: rm.priority,
+            // priority: rm.priority,
             lab_name: rm.labName,
             host_group: rm.hostGroup,
             run_target: rm.runTarget,
@@ -453,7 +478,7 @@ export const RepairListPage = ({ platform }: { platform: Platform }) => {
               style: 'percent',
               minimumFractionDigits: 1,
             }),
-            peak_usage: rm.peakUsage,
+            // peak_usage: rm.peakUsage,
           }))}
           slots={{
             pagination: Pagination,
