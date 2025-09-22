@@ -16,6 +16,57 @@
       "message": "Applied accompanying code changes to keep services compiling, test passing, and plumb new sources model through to LUCI Analysis exports.",
       "revId": "d410788eca7857e9db9455fc562ce2d8b1365cff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ac0144_a4d84833",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-22T09:37:01Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "d410788eca7857e9db9455fc562ce2d8b1365cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b5f9cd_77f57ab5",
+        "filename": "analysis/pbutil/resultdb.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-22T09:37:01Z",
+      "side": 1,
+      "message": "nits: deal with?",
+      "revId": "d410788eca7857e9db9455fc562ce2d8b1365cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92b6c644_c727240d",
+        "filename": "analysis/pbutil/resultdb.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-22T09:37:01Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "d410788eca7857e9db9455fc562ce2d8b1365cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
