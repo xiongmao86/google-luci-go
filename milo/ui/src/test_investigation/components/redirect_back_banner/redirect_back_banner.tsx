@@ -20,20 +20,51 @@ import { Link as RouterLink } from 'react-router';
 
 import { useFeatureFlag } from '@/common/feature_flags';
 import { genFeedbackUrl } from '@/common/tools/utils';
+import { OutputTestVerdict } from '@/common/types/verdict';
 import { useGoogleAnalytics } from '@/generic_libs/components/google_analytics';
-import { Invocation } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/invocation.pb';
-import { TestVariant } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_variant.pb';
 import { useProject } from '@/test_investigation/context';
 import { NEW_TEST_INVESTIGATION_PAGE_FLAG } from '@/test_investigation/pages/features';
+import {
+  AnyInvocation,
+  isLegacyInvocation,
+} from '@/test_investigation/utils/invocation_utils';
 import { isPresubmitRun } from '@/test_investigation/utils/test_info_utils';
 
+/**
+ * Extracts a build ID from an invocation.
+ * It robustly checks the producerResource (which exists on both legacy
+ * and root invocations) and falls back to the legacy name format.
+ */
+function getBuildId(invocation: AnyInvocation): string | undefined {
+  const resource = invocation.producerResource;
+
+  // Check producerResource first.
+  // e.g., "//cr-buildbucket.appspot.com/builds/1234567890"
+  if (resource) {
+    const match = resource.match(/\/builds\/(\d+)$/);
+    if (match) {
+      return match[1];
+    }
+  }
+
+  // Fallback to checking the legacy name format.
+  if (
+    isLegacyInvocation(invocation) &&
+    invocation.name.startsWith('invocations/build-')
+  ) {
+    return invocation.name.substring('invocations/build-'.length);
+  }
+
+  return undefined;
+}
+
 export interface RedirectBackBannerProps extends AlertProps {
-  invocation: Invocation;
+  invocation: AnyInvocation;
   /**
    * Optional. If supplied, the redirect will deep link directly to this test variant.
    * Takes precedence over parsedTestId/parsedVariantDef.
    */
-  testVariant?: TestVariant;
+  testVariant?: OutputTestVerdict | null;
   /** Optional. Test ID parsed from the URL. Used if testVariant is not provided. */
   parsedTestId?: string | null;
   /** Optional. Variant definition parsed from the URL. Used if testVariant is not provided. */
@@ -53,9 +84,7 @@ export function RedirectBackBanner({
   const { trackEvent } = useGoogleAnalytics();
   const project = useProject();
 
-  const buildId = invocation.name.startsWith('invocations/build-')
-    ? invocation.name.substring('invocations/build-'.length)
-    : undefined;
+  const buildId = useMemo(() => getBuildId(invocation), [invocation]);
 
   const legacyUrl = useMemo(() => {
     if (!buildId) {

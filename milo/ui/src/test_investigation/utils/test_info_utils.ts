@@ -17,14 +17,18 @@ import {
   StringPair,
   GerritChange,
   Variant,
+  GitilesCommit,
 } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/common.pb';
-import { Invocation } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/invocation.pb';
 import { TestLocation } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_metadata.pb';
 import { TestResult_Status } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_result.pb';
 import {
   TestVariant,
   TestVariantStatus,
 } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_variant.pb';
+import {
+  AnyInvocation,
+  isLegacyInvocation,
+} from '@/test_investigation/utils/invocation_utils';
 
 export interface FormattedCLInfo {
   display: string;
@@ -66,10 +70,17 @@ export function getInvocationTag(
 }
 
 export function getCommitInfoFromInvocation(
-  invocation: Invocation | null,
+  invocation: AnyInvocation | null,
 ): string | undefined {
   if (!invocation) return undefined;
-  const gc = invocation.sourceSpec?.sources?.gitilesCommit;
+
+  let gc: GitilesCommit | undefined | null;
+  if (isLegacyInvocation(invocation)) {
+    gc = invocation.sourceSpec?.sources?.gitilesCommit;
+  } else {
+    gc = invocation.sources?.gitilesCommit;
+  }
+
   if (gc) {
     let str =
       gc.ref?.replace(/^refs\/heads\//, '').replace(/^refs\/tags\//, 'tag:') ||
@@ -82,6 +93,7 @@ export function getCommitInfoFromInvocation(
     }
     return str || undefined;
   }
+
   const commitHashFromTag = getInvocationTag(
     invocation.tags,
     'git.commit.hash',
@@ -99,9 +111,15 @@ export function getCommitInfoFromInvocation(
  * @returns A fully-formed Gitiles URL string, or undefined if essential information is missing.
  */
 export function getCommitGitilesUrlFromInvocation(
-  invocation: Invocation,
+  invocation: AnyInvocation,
 ): string | undefined {
-  const gc = invocation.sourceSpec?.sources?.gitilesCommit;
+  let gc: GitilesCommit | undefined | null;
+  if (isLegacyInvocation(invocation)) {
+    gc = invocation.sourceSpec?.sources?.gitilesCommit;
+  } else {
+    gc = invocation.sources?.gitilesCommit;
+  }
+
   if (gc && gc.host && gc.project && gc.commitHash) {
     return `https://${gc.host}/${gc.project}/+/${gc.commitHash}`;
   }
@@ -168,7 +186,7 @@ export function constructTestHistoryUrl(
 }
 
 export function constructFileBugUrl(
-  invocation: Invocation | null,
+  invocation: AnyInvocation | null,
   testVariant: TestVariant | null,
   builderName?: string,
   hotlistId?: string,
@@ -211,7 +229,6 @@ export function constructFileBugUrl(
     typeof window !== 'undefined' && window.location.href !== 'about:blank'
       ? window.location.href
       : '[Current Page URL]';
-  // Note that whitespace is significant in this string.
   const description = `Test: ${testDisplayName}
 Variant: ${JSON.stringify(testVariant.variant?.def || {})}
 Failure Reason: ${primaryFailureReason}
@@ -251,7 +268,12 @@ export function constructCodesearchUrl(
 /**
  * Checks if the current invocation is for a presubmit (CL) run.
  */
-export function isPresubmitRun(invocation: Invocation | null): boolean {
+export function isPresubmitRun(invocation: AnyInvocation | null): boolean {
   if (!invocation) return false;
-  return (invocation.sourceSpec?.sources?.changelists?.length || 0) > 0;
+
+  if (isLegacyInvocation(invocation)) {
+    return (invocation.sourceSpec?.sources?.changelists?.length || 0) > 0;
+  }
+
+  return (invocation.sources?.changelists?.length || 0) > 0;
 }

@@ -2,7 +2,7 @@
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
+// You may not obtain a copy of the License at
 //
 //      http://www.apache.org/licenses/LICENSE-2.0
 //
@@ -44,10 +44,12 @@ import {
   TrackLeafRoutePageView,
   useGoogleAnalytics,
 } from '@/generic_libs/components/google_analytics';
+import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 import {
   GetInvocationRequest,
   BatchGetTestVariantsRequest,
 } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
+import { GetRootInvocationRequest } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/root_invocation.pb';
 import { TestVerdict_StatusOverride } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_verdict.pb';
 import { ArtifactsSection } from '@/test_investigation/components/artifacts/artifacts_section';
 import { RedirectBackBanner } from '@/test_investigation/components/redirect_back_banner';
@@ -60,43 +62,74 @@ import {
 import { isPresubmitRun } from '@/test_investigation/utils/test_info_utils';
 import { getProjectFromRealm } from '@/test_investigation/utils/test_variant_utils';
 
+// Define the shape of the URL parameters.
+// `coarse` and `fine` will be undefined if not in the URL.
+type TestInvestigateParams = {
+  invocationId: string;
+  module: string;
+  scheme: string;
+  variant: string;
+  coarse?: string;
+  fine?: string;
+  case: string;
+};
+
 export function TestInvestigatePage() {
-  const {
-    invocationId: rawInvocationId,
-    testId: rawTestId,
-    variantHash: rawVariantHash,
-  } = useParams<{
-    invocationId: string;
-    testId: string;
-    variantHash: string;
-  }>();
+  const params = useParams<TestInvestigateParams>();
+  const [searchParams] = useSyncedSearchParams();
+  const isLegacyMode = searchParams.get('invMode') === 'legacy';
+
   const authState = useAuthState();
   const resultDbClient = useResultDbClient();
 
-  if (!rawInvocationId || !rawTestId || !rawVariantHash) {
+  // Get IDs directly from params.
+  // `params.case` is already decoded by React Router.
+  const { invocationId: rawInvocationId, variant: rawVariantHash } = params;
+  const decodedTestId = params.case;
+
+  if (!rawInvocationId || !rawVariantHash || !decodedTestId) {
     throw new Error(
-      'Invalid URL: Missing invocationId, testId, or variantHash.',
+      'Invalid URL: Missing invocationId, variant, or case parameters.',
     );
   }
 
-  const decodedTestId = useMemo(
-    () => decodeURIComponent(rawTestId),
-    [rawTestId],
-  );
-
-  const { data: invocation, isPending: isLoadingInvocation } = useQuery({
+  // Fetch Legacy Invocation (only if in legacy mode)
+  const { data: legacyInvocation, isPending: isLoadingLegacyInv } = useQuery({
     ...resultDbClient.GetInvocation.query(
       GetInvocationRequest.fromPartial({
         name: `invocations/${rawInvocationId}`,
       }),
     ),
     staleTime: 5 * 60 * 1000, // 5 minutes
+    enabled: isLegacyMode,
   });
+
+  // Fetch Root Invocation (only if NOT in legacy mode)
+  const { data: rootInvocation, isPending: isLoadingRootInv } = useQuery({
+    ...resultDbClient.GetRootInvocation.query(
+      GetRootInvocationRequest.fromPartial({
+        name: `rootInvocations/${rawInvocationId}`,
+      }),
+    ),
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    enabled: !isLegacyMode,
+  });
+
+  // Combine invocation data and loading state
+  const invocation = isLegacyMode ? legacyInvocation : rootInvocation;
+  const isLoadingInvocation = isLegacyMode
+    ? isLoadingLegacyInv
+    : isLoadingRootInv;
+
+  // The Test Variants query needs the correct invocation name prefix.
+  const invocationNameForTestVariants = isLegacyMode
+    ? `invocations/${rawInvocationId}`
+    : `rootInvocations/${rawInvocationId}`;
 
   const { data: testVariant, isPending: isLoadingTestVariant } = useQuery({
     ...resultDbClient.BatchGetTestVariants.query(
       BatchGetTestVariantsRequest.fromPartial({
-        invocation: `invocations/${rawInvocationId}`,
+        invocation: invocationNameForTestVariants,
         testVariants: [
           {
             testId: decodedTestId,
@@ -140,6 +173,8 @@ export function TestInvestigatePage() {
   // Send an analytics event when the invocation and test variant data are loaded.
   useEffect(() => {
     if (invocation && testVariant && project) {
+      // isPresubmitRun should be generic enough to handle AnyInvocation
+      // as both protos have the `tags` field.
       const invocationType = isPresubmitRun(invocation)
         ? 'presubmit'
         : 'postsubmit';
