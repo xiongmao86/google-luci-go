@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e21a1cf7_b54888e4",
+        "filename": "analysis/internal/changepoints/sources/sources.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-22T03:28:51Z",
+      "side": 0,
+      "message": "This method was never used, so was deleted.",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "347622eeb8ab5c67474a0b6594215cfa0fb783e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0192949_5b778afa",
+        "filename": "analysis/internal/changepoints/sources/sources.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-22T03:28:51Z",
+      "side": 0,
+      "message": "This method was effectively only checking `sources.IsDirty` as it is guaranteed by virtue of sources validation (at time of ingestion into ResultDB) that a base_sources (GitilesCommit or SubmittedAndroidBuild) is set.\n\nSo I deleted and pushed the check of .IsDirty to the caller.",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 18
+      },
+      "revId": "347622eeb8ab5c67474a0b6594215cfa0fb783e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e1eb306_6e60d5da",
+        "filename": "analysis/internal/changepoints/sources/sources.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-22T03:28:51Z",
+      "side": 0,
+      "message": "This duplicates a method we already had in pbutil, so was deleted.",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "347622eeb8ab5c67474a0b6594215cfa0fb783e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
