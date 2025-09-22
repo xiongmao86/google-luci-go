@@ -28,9 +28,12 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 
 	"go.chromium.org/luci/resultdb/internal/invocations/graph"
+	"go.chromium.org/luci/resultdb/internal/rootinvocations"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
+	"go.chromium.org/luci/resultdb/internal/testresults"
 	"go.chromium.org/luci/resultdb/internal/testutil"
 	"go.chromium.org/luci/resultdb/internal/testutil/insert"
+	"go.chromium.org/luci/resultdb/internal/workunits"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/resultdb/rdbperms"
@@ -57,17 +60,21 @@ func TestBatchGetTestVariants(t *testing.T) {
 		ctx := auth.WithState(testutil.SpannerTestContext(t), &authtest.FakeState{
 			Identity: "user:someone@example.com",
 			IdentityPermissions: []authtest.RealmPermission{
-				{Realm: "testproject:testrealm", Permission: rdbperms.PermListTestResults},
-				{Realm: "testproject:testrealm", Permission: rdbperms.PermListTestExonerations},
+				{Realm: "testproject:testrealm", Permission: rdbperms.PermListTestResults},      // For legacy invocation.
+				{Realm: "testproject:testrealm", Permission: rdbperms.PermListTestExonerations}, // For legacy invocation.
+				{Realm: "testproject:rootrealm", Permission: rdbperms.PermGetTestResult},
+				{Realm: "testproject:rootrealm", Permission: rdbperms.PermGetTestExoneration},
 			},
 		})
 
+		// Set up invocation tree and test results (legacy).
+		// i0 -> i1
 		testutil.MustApply(
 			ctx, t,
 			insert.InvocationWithInclusions("i0", pb.Invocation_ACTIVE, map[string]any{
 				"Realm":   "testproject:testrealm",
 				"Sources": spanutil.Compress(pbutil.MustMarshal(testutil.TestSources())),
-			}, "i0")...,
+			}, "i1", "missinginv")...,
 		)
 		testutil.MustApply(
 			ctx, t,
@@ -85,92 +92,275 @@ func TestBatchGetTestVariants(t *testing.T) {
 			insert.TestResults(t, "i1", "test3", pbutil.Variant("c", "d"), pb.TestResult_PASSED),
 		)...)
 
+		// Set up root invocation, work unit tree and test results.
+		// root-inv1 -> root wu -> wu1
+		// root-inv2 -> root wu
+		rootInv := rootinvocations.NewBuilder("root-inv1").WithState(pb.RootInvocation_ACTIVE).WithRealm("testproject:rootrealm").Build()
+		rootWU := workunits.NewBuilder(rootInv.RootInvocationID, "root").WithState(pb.WorkUnit_ACTIVE).WithRealm("testproject:wurealm").Build()
+		wuID1 := workunits.ID{RootInvocationID: rootInv.RootInvocationID, WorkUnitID: "wu1"}
+		wu1 := workunits.NewBuilder(rootInv.RootInvocationID, "wu1").WithState(pb.WorkUnit_ACTIVE).WithRealm("testproject:wurealm").Build()
+		tr11 := insert.MakeTestResults(wuID1.LegacyInvocationID(), "test1", pbutil.Variant("a", "b"), pb.TestResult_SKIPPED)[0]
+		tr12 := insert.MakeTestResults(wuID1.LegacyInvocationID(), "test2", pbutil.Variant("c", "d"), pb.TestResult_PASSED)[0]
+		tr13 := insert.MakeTestResults(wuID1.LegacyInvocationID(), "test3", pbutil.Variant("a", "b"), pb.TestResult_FAILED)[0]
+		tr14 := insert.MakeTestResults(wuID1.LegacyInvocationID(), "test4", pbutil.Variant("g", "h"), pb.TestResult_EXECUTION_ERRORED)[0]
+		tr15 := insert.MakeTestResults(wuID1.LegacyInvocationID(), "test5", pbutil.Variant(), pb.TestResult_PRECLUDED)[0]
+
+		rootInv2 := rootinvocations.NewBuilder("root-inv2").WithState(pb.RootInvocation_ACTIVE).WithRealm("testproject:rootrealm").Build()
+		rootWU2 := workunits.NewBuilder(rootInv2.RootInvocationID, "root").WithState(pb.WorkUnit_ACTIVE).WithRealm("testproject:wurealm").Build()
+		tr21 := insert.MakeTestResults(rootWU2.ID.LegacyInvocationID(), "test1", pbutil.Variant("e", "f"), pb.TestResult_PASSED)[0]
+		tr23 := insert.MakeTestResults(rootWU2.ID.LegacyInvocationID(), "test3", pbutil.Variant("c", "d"), pb.TestResult_PASSED)[0]
+		testutil.MustApply(ctx, t, testutil.CombineMutations(
+			rootinvocations.InsertForTesting(rootInv),
+			rootinvocations.InsertForTesting(rootInv2),
+			workunits.InsertForTesting(rootWU),
+			workunits.InsertForTesting(rootWU2),
+			workunits.InsertForTesting(wu1),
+			insert.TestResultMessages(t, []*pb.TestResult{tr11, tr12, tr13, tr14, tr15, tr21, tr23}),
+		)...)
+
 		srv := newTestResultDBService()
 
+		req := &pb.BatchGetTestVariantsRequest{
+			Invocation: "invocations/i0",
+			TestVariants: []*pb.BatchGetTestVariantsRequest_TestVariantIdentifier{
+				{TestId: "test1", VariantHash: variantHash("a", "b")},
+			},
+		}
+
+		t.Run(`Request validation`, func(t *ftt.Test) {
+			t.Run(`invalid invocation name`, func(t *ftt.Test) {
+				req.Invocation = "rootInvocations/i0"
+				_, err := srv.BatchGetTestVariants(ctx, req)
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+				assert.Loosely(t, err, should.ErrLike("does not match pattern"))
+			})
+
+			t.Run(`invalid parent name`, func(t *ftt.Test) {
+				req.Parent = "invocations/i0"
+				_, err := srv.BatchGetTestVariants(ctx, req)
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+				assert.Loosely(t, err, should.ErrLike("does not match pattern"))
+			})
+
+			t.Run(`parent name and invocation name both exist`, func(t *ftt.Test) {
+				req.Invocation = "invocations/i0"
+				req.Parent = "rootInvocations/i0"
+				_, err := srv.BatchGetTestVariants(ctx, req)
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+				assert.Loosely(t, err, should.ErrLike(`invocation: must not be specified if parent is specified`))
+			})
+
+			t.Run(`parent name and invocation name both not exist`, func(t *ftt.Test) {
+				req.Invocation = ""
+				req.Parent = ""
+				_, err := srv.BatchGetTestVariants(ctx, req)
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+				assert.Loosely(t, err, should.ErrLike("either parent or invocation must be specified"))
+			})
+
+			// Other request validation is tested in TestValidateBatchGetTestVariantsRequest. Here we just make sure the function is called.
+			t.Run(`invalid test id`, func(t *ftt.Test) {
+				req.TestVariants[0].TestId = "\x00"
+				_, err := srv.BatchGetTestVariants(ctx, req)
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+				assert.Loosely(t, err, should.ErrLike(`test_id: non-printable rune`))
+			})
+		})
+
 		t.Run(`Access denied`, func(t *ftt.Test) {
-			req := &pb.BatchGetTestVariantsRequest{
-				Invocation: "invocations/i0",
-				TestVariants: []*pb.BatchGetTestVariantsRequest_TestVariantIdentifier{
-					{TestId: "test1", VariantHash: variantHash("a", "b")},
-				},
-			}
+			t.Run(`legacy invocation`, func(t *ftt.Test) {
+				t.Run(`missing ListTestResults permission`, func(t *ftt.Test) {
+					ctx = auth.WithState(ctx, &authtest.FakeState{
+						Identity: "user:someone@example.com",
+						IdentityPermissions: []authtest.RealmPermission{
+							{Realm: "testproject:testrealm", Permission: rdbperms.PermListTestExonerations},
+						},
+					})
 
-			// Verify missing ListTestResults permission results in an error.
-			ctx = auth.WithState(ctx, &authtest.FakeState{
-				Identity: "user:someone@example.com",
-				IdentityPermissions: []authtest.RealmPermission{
-					{Realm: "testproject:testrealm", Permission: rdbperms.PermListTestExonerations},
-				},
-			})
-			_, err := srv.BatchGetTestVariants(ctx, req)
-			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
-			assert.Loosely(t, err, should.ErrLike("resultdb.testResults.list"))
+					_, err := srv.BatchGetTestVariants(ctx, req)
+					assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
+					assert.Loosely(t, err, should.ErrLike(`caller does not have permission resultdb.testResults.list in realm of "invocations/i0"`))
+				})
 
-			// Verify missing ListTestExonerations permission results in an error.
-			ctx := auth.WithState(ctx, &authtest.FakeState{
-				Identity: "user:someone@example.com",
-				IdentityPermissions: []authtest.RealmPermission{
-					{Realm: "testproject:testrealm", Permission: rdbperms.PermListTestResults},
-				},
+				t.Run(`missing ListTestExonerations permission`, func(t *ftt.Test) {
+					ctx := auth.WithState(ctx, &authtest.FakeState{
+						Identity: "user:someone@example.com",
+						IdentityPermissions: []authtest.RealmPermission{
+							{Realm: "testproject:testrealm", Permission: rdbperms.PermListTestResults},
+						},
+					})
+
+					_, err := srv.BatchGetTestVariants(ctx, req)
+					assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
+					assert.Loosely(t, err, should.ErrLike(`caller does not have permission resultdb.testExonerations.list in realm of "invocations/i0"`))
+				})
 			})
-			_, err = srv.BatchGetTestVariants(ctx, req)
-			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
-			assert.Loosely(t, err, should.ErrLike("resultdb.testExonerations.list"))
+
+			t.Run(`parent`, func(t *ftt.Test) {
+				req.Invocation = ""
+				req.Parent = "rootInvocations/root-inv1"
+				t.Run(`missing ListLimitedTestResults permission`, func(t *ftt.Test) {
+					ctx := auth.WithState(ctx, &authtest.FakeState{
+						Identity: "user:someone@example.com",
+						IdentityPermissions: []authtest.RealmPermission{
+							{Realm: "testproject:rootrealm", Permission: rdbperms.PermListLimitedTestExonerations},
+						},
+					})
+
+					_, err := srv.BatchGetTestVariants(ctx, req)
+					assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
+					assert.Loosely(t, err, should.ErrLike(`caller does not have permission resultdb.testResults.listLimited in realm of "rootInvocations/root-inv1"`))
+				})
+				t.Run(`missing ListLimitedTestExonerations permission`, func(t *ftt.Test) {
+					ctx := auth.WithState(ctx, &authtest.FakeState{
+						Identity: "user:someone@example.com",
+						IdentityPermissions: []authtest.RealmPermission{
+							{Realm: "testproject:rootrealm", Permission: rdbperms.PermListLimitedTestResults},
+						},
+					})
+
+					_, err := srv.BatchGetTestVariants(ctx, req)
+					assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
+					assert.Loosely(t, err, should.ErrLike(`caller does not have permission resultdb.testExonerations.listLimited in realm of "rootInvocations/root-inv1"`))
+				})
+			})
 		})
-		t.Run(`Valid request with included invocation`, func(t *ftt.Test) {
-			res, err := srv.BatchGetTestVariants(ctx, &pb.BatchGetTestVariantsRequest{
-				Invocation: "invocations/i0",
-				TestVariants: []*pb.BatchGetTestVariantsRequest_TestVariantIdentifier{
-					{TestId: "test1", VariantHash: variantHash("a", "b")},
-					{TestId: "test3", VariantHash: variantHash("a", "b")},
-					{TestId: "test4", VariantHash: variantHash("g", "h")},
-				},
+		t.Run("not found", func(t *ftt.Test) {
+			t.Run("parent", func(t *ftt.Test) {
+				req.Invocation = ""
+				req.Parent = "rootInvocations/missingroot"
+
+				_, err := srv.BatchGetTestVariants(ctx, req)
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
+				assert.Loosely(t, err, should.ErrLike(`"rootInvocations/missingroot" not found`))
 			})
-			assert.Loosely(t, err, should.BeNil)
+			t.Run("invocation (legacy)", func(t *ftt.Test) {
+				req.Invocation = "invocations/missinginv"
+				req.Parent = ""
 
-			// NOTE: The order isn't important here, we just don't have a
-			// matcher that does an unordered comparison.
-			assert.Loosely(t, tvStrings(res.TestVariants), should.Match([]string{
-				fmt.Sprintf("10/test3/%s/FAILED", variantHash("a", "b")),
-				fmt.Sprintf("20/test4/%s/EXECUTION_ERRORED", variantHash("g", "h")),
-				fmt.Sprintf("50/test1/%s/SKIPPED", variantHash("a", "b")),
-			}))
-
-			expectedResults := []*pb.TestResult{
-				insert.MakeTestResults("i0", "test3", pbutil.Variant("a", "b"), pb.TestResult_FAILED)[0],
-				insert.MakeTestResults("i0", "test4", pbutil.Variant("g", "h"), pb.TestResult_EXECUTION_ERRORED)[0],
-				insert.MakeTestResults("i0", "test1", pbutil.Variant("a", "b"), pb.TestResult_SKIPPED)[0],
-			}
-
-			for i, tv := range res.TestVariants {
-				assert.Loosely(t, tv.IsMasked, should.BeFalse)
-				assert.Loosely(t, tv.SourcesId, should.Equal(graph.HashSources(testutil.TestSources()).String()))
-
-				expectedResult := expectedResults[i]
-				assert.Loosely(t, tv.TestId, should.Equal(expectedResult.TestId))
-				assert.Loosely(t, tv.TestMetadata, should.Match(expectedResult.TestMetadata))
-				assert.Loosely(t, tv.TestIdStructured, should.Match(expectedResult.TestIdStructured))
-				assert.Loosely(t, tv.Variant, should.Match(expectedResult.Variant))
-				assert.Loosely(t, tv.VariantHash, should.Equal(expectedResult.VariantHash))
-
-				// Drop fields which are lifted to the test variant level.
-				expectedResult.TestId = ""
-				expectedResult.TestIdStructured = nil
-				expectedResult.TestMetadata = nil
-				expectedResult.Variant = nil
-				expectedResult.VariantHash = ""
-
-				assert.Loosely(t, tv.Results, should.HaveLength(1))
-				assert.Loosely(t, tv.Results[0].Result, should.Match(expectedResult))
-			}
-
-			assert.Loosely(t, res.Sources, should.HaveLength(1))
-			assert.Loosely(t, res.Sources[graph.HashSources(testutil.TestSources()).String()], should.Match(testutil.TestSources()))
+				_, err := srv.BatchGetTestVariants(ctx, req)
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
+				assert.Loosely(t, err, should.ErrLike(`invocations/missinginv not found`))
+			})
 		})
-		t.Run(`Valid request with structured test IDs`, func(t *ftt.Test) {
-			res, err := srv.BatchGetTestVariants(ctx, &pb.BatchGetTestVariantsRequest{
-				Invocation: "invocations/i0",
-				TestVariants: []*pb.BatchGetTestVariantsRequest_TestVariantIdentifier{
+		t.Run("e2e", func(t *ftt.Test) {
+			req.Invocation = ""
+			req.Parent = "rootInvocations/root-inv1"
+			req.TestVariants = []*pb.BatchGetTestVariantsRequest_TestVariantIdentifier{
+				{TestId: "test1", VariantHash: variantHash("a", "b")},
+				{TestId: "test1", VariantHash: variantHash("g", "h")}, // test variant doesn't exist, make sure combines test ID and variant hash correctly.
+				{TestId: "test1", VariantHash: variantHash("e", "f")}, // Exist, but in another root invocation.
+				{TestId: "test3", VariantHash: variantHash("a", "b")},
+				{TestId: "test3", VariantHash: variantHash("g", "h")}, // test variant doesn't exist.
+				{TestId: "test3", VariantHash: variantHash("c", "d")}, // Exist, but in another root invocation.
+				{TestId: "test4", VariantHash: variantHash("g", "h")},
+				{TestId: "test4", VariantHash: variantHash("a", "b")}, // test variant doesn't exist.
+			}
+
+			t.Run(`empty test variants`, func(t *ftt.Test) {
+				req.TestVariants = []*pb.BatchGetTestVariantsRequest_TestVariantIdentifier{}
+				res, err := srv.BatchGetTestVariants(ctx, req)
+				assert.Loosely(t, err, should.BeNil)
+				assert.That(t, res, should.Match(&pb.BatchGetTestVariantsResponse{}))
+			})
+
+			t.Run(`baseline`, func(t *ftt.Test) {
+				res, err := srv.BatchGetTestVariants(ctx, req)
+				assert.Loosely(t, err, should.BeNil)
+
+				// NOTE: The order isn't important here, we just don't have a
+				// matcher that does an unordered comparison.
+				assert.Loosely(t, tvStrings(res.TestVariants), should.Match([]string{
+					fmt.Sprintf("10/test3/%s/FAILED", variantHash("a", "b")),
+					fmt.Sprintf("20/test4/%s/EXECUTION_ERRORED", variantHash("g", "h")),
+					fmt.Sprintf("50/test1/%s/SKIPPED", variantHash("a", "b")),
+				}))
+
+				expectedResults := []*pb.TestResult{tr13, tr14, tr11}
+
+				for i, tv := range res.TestVariants {
+					assert.Loosely(t, tv.IsMasked, should.BeFalse)
+					assert.Loosely(t, tv.SourcesId, should.Equal(graph.HashSources(rootInv.Sources).String()))
+
+					expectedResult := expectedResults[i]
+					assert.Loosely(t, tv.TestId, should.Equal(expectedResult.TestId))
+					assert.Loosely(t, tv.TestMetadata, should.Match(expectedResult.TestMetadata))
+					assert.Loosely(t, tv.TestIdStructured, should.Match(expectedResult.TestIdStructured))
+					assert.Loosely(t, tv.Variant, should.Match(expectedResult.Variant))
+					assert.Loosely(t, tv.VariantHash, should.Equal(expectedResult.VariantHash))
+
+					// Drop fields which are lifted to the test variant level.
+					expectedResult.TestId = ""
+					expectedResult.TestIdStructured = nil
+					expectedResult.TestMetadata = nil
+					expectedResult.Variant = nil
+					expectedResult.VariantHash = ""
+
+					assert.Loosely(t, tv.Results, should.HaveLength(1))
+					assert.Loosely(t, tv.Results[0].Result, should.Match(expectedResult))
+				}
+
+				// Check Sources field.
+				assert.Loosely(t, res.Sources, should.HaveLength(1))
+				assert.Loosely(t, res.Sources[graph.HashSources(rootInv.Sources).String()], should.Match(rootInv.Sources))
+			})
+
+			t.Run(`Limited access`, func(t *ftt.Test) {
+				ctx := auth.WithState(ctx, &authtest.FakeState{
+					Identity: "user:someone@example.com",
+					IdentityPermissions: []authtest.RealmPermission{
+						{Realm: "testproject:rootrealm", Permission: rdbperms.PermListLimitedTestResults},
+						{Realm: "testproject:rootrealm", Permission: rdbperms.PermListLimitedTestExonerations},
+					},
+				})
+
+				res, err := srv.BatchGetTestVariants(ctx, req)
+				assert.Loosely(t, err, should.BeNil)
+
+				// NOTE: The order isn't important here, we just don't have a
+				// matcher that does an unordered comparison.
+				assert.Loosely(t, tvStrings(res.TestVariants), should.Match([]string{
+					fmt.Sprintf("10/test3/%s/FAILED", variantHash("a", "b")),
+					fmt.Sprintf("20/test4/%s/EXECUTION_ERRORED", variantHash("g", "h")),
+					fmt.Sprintf("50/test1/%s/SKIPPED", variantHash("a", "b")),
+				}))
+
+				expectedResults := []*pb.TestResult{tr13, tr14, tr11}
+
+				for i, tv := range res.TestVariants {
+					assert.Loosely(t, tv.IsMasked, should.BeTrue)
+					assert.Loosely(t, tv.SourcesId, should.Equal(graph.HashSources(rootInv.Sources).String()))
+
+					expectedResult := expectedResults[i]
+					// Masked fields.
+					assert.Loosely(t, tv.Variant, should.BeNil)
+					assert.Loosely(t, tv.TestMetadata, should.BeNil)
+
+					// Unmasked fields.
+					assert.Loosely(t, tv.TestId, should.Equal(expectedResult.TestId))
+					expectedResult.TestIdStructured.ModuleVariant = nil
+					assert.Loosely(t, tv.TestIdStructured, should.Match(expectedResult.TestIdStructured))
+					assert.Loosely(t, tv.VariantHash, should.Equal(expectedResult.VariantHash))
+
+					// Drop fields which are lifted to the test variant level.
+					expectedResult.TestId = ""
+					expectedResult.TestIdStructured = nil
+					expectedResult.TestMetadata = nil
+					expectedResult.Variant = nil
+					expectedResult.VariantHash = ""
+					err := testresults.ToLimitedData(ctx, expectedResult)
+					assert.Loosely(t, err, should.BeNil)
+					assert.Loosely(t, tv.Results, should.HaveLength(1))
+					assert.Loosely(t, tv.Results[0].Result, should.Match(expectedResult))
+				}
+
+				// Check Sources field.
+				assert.Loosely(t, res.Sources, should.HaveLength(1))
+				assert.Loosely(t, res.Sources[graph.HashSources(rootInv.Sources).String()], should.Match(rootInv.Sources))
+			})
+
+			t.Run(`Valid request with structured test IDs`, func(t *ftt.Test) {
+				req.TestVariants = []*pb.BatchGetTestVariantsRequest_TestVariantIdentifier{
 					{TestIdStructured: &pb.TestIdentifier{
 						ModuleName:        "legacy",
 						ModuleScheme:      "legacy",
@@ -196,151 +386,98 @@ func TestBatchGetTestVariants(t *testing.T) {
 						ModuleVariant: &pb.Variant{},
 						CaseName:      "test5",
 					}},
-				},
+				}
+
+				res, err := srv.BatchGetTestVariants(ctx, req)
+				assert.Loosely(t, err, should.BeNil)
+				// NOTE: The order isn't important here, we just don't have a
+				// matcher that does an unordered comparison.
+				assert.Loosely(t, tvStrings(res.TestVariants), should.Match([]string{
+					fmt.Sprintf("10/test3/%s/FAILED", variantHash("a", "b")),
+					fmt.Sprintf("20/test4/%s/EXECUTION_ERRORED", variantHash("g", "h")),
+					fmt.Sprintf("20/test5/%s/PRECLUDED", variantHash()),
+					fmt.Sprintf("50/test1/%s/SKIPPED", variantHash("a", "b")),
+				}))
 			})
-			assert.Loosely(t, err, should.BeNil)
-
-			// NOTE: The order isn't important here, we just don't have a
-			// matcher that does an unordered comparison.
-			assert.Loosely(t, tvStrings(res.TestVariants), should.Match([]string{
-				fmt.Sprintf("10/test3/%s/FAILED", variantHash("a", "b")),
-				fmt.Sprintf("20/test4/%s/EXECUTION_ERRORED", variantHash("g", "h")),
-				fmt.Sprintf("20/test5/%s/PRECLUDED", variantHash()),
-				fmt.Sprintf("50/test1/%s/SKIPPED", variantHash("a", "b")),
-			}))
-		})
-		t.Run(`Valid request without included invocation`, func(t *ftt.Test) {
-			res, err := srv.BatchGetTestVariants(ctx, &pb.BatchGetTestVariantsRequest{
-				Invocation: "invocations/i1",
-				TestVariants: []*pb.BatchGetTestVariantsRequest_TestVariantIdentifier{
-					{TestId: "test1", VariantHash: variantHash("e", "f")},
-					{TestId: "test3", VariantHash: variantHash("c", "d")},
-				},
-			})
-			assert.Loosely(t, err, should.BeNil)
-
-			// NOTE: The order isn't important here, we just don't have a
-			// matcher that does an unordered comparison.
-			assert.Loosely(t, tvStrings(res.TestVariants), should.Match([]string{
-				fmt.Sprintf("50/test1/%s/PASSED", variantHash("e", "f")),
-				fmt.Sprintf("50/test3/%s/PASSED", variantHash("c", "d")),
-			}))
-
-			for _, tv := range res.TestVariants {
-				assert.Loosely(t, tv.IsMasked, should.BeFalse)
-				assert.Loosely(t, tv.SourcesId, should.BeEmpty)
-			}
-
-			assert.Loosely(t, res.Sources, should.HaveLength(0))
 		})
 
-		t.Run(`Valid request with missing included invocation`, func(t *ftt.Test) {
-			testutil.MustApply(
-				ctx, t,
-				// The invocation missinginv is missing in Invocations table.
-				insert.Inclusion("i0", "missinginv"),
-			)
-			res, err := srv.BatchGetTestVariants(ctx, &pb.BatchGetTestVariantsRequest{
-				Invocation: "invocations/i0",
-				TestVariants: []*pb.BatchGetTestVariantsRequest_TestVariantIdentifier{
+		t.Run("e2e legacy", func(t *ftt.Test) {
+			req.Invocation = "invocations/i0"
+			req.Parent = ""
+			t.Run("baseline", func(t *ftt.Test) {
+				req.TestVariants = []*pb.BatchGetTestVariantsRequest_TestVariantIdentifier{
 					{TestId: "test1", VariantHash: variantHash("a", "b")},
 					{TestId: "test3", VariantHash: variantHash("a", "b")},
 					{TestId: "test4", VariantHash: variantHash("g", "h")},
-				},
-			})
-			assert.Loosely(t, err, should.BeNil)
-
-			// NOTE: The order isn't important here, we just don't have a
-			// matcher that does an unordered comparison.
-			assert.Loosely(t, tvStrings(res.TestVariants), should.Match([]string{
-				fmt.Sprintf("10/test3/%s/FAILED", variantHash("a", "b")),
-				fmt.Sprintf("20/test4/%s/EXECUTION_ERRORED", variantHash("g", "h")),
-				fmt.Sprintf("50/test1/%s/SKIPPED", variantHash("a", "b")),
-			}))
-
-			for _, tv := range res.TestVariants {
-				assert.Loosely(t, tv.IsMasked, should.BeFalse)
-				assert.Loosely(t, tv.SourcesId, should.Equal(graph.HashSources(testutil.TestSources()).String()))
-			}
-			assert.Loosely(t, res.Sources, should.HaveLength(1))
-			assert.Loosely(t, res.Sources[graph.HashSources(testutil.TestSources()).String()], should.Match(testutil.TestSources()))
-		})
-
-		t.Run(`Requesting > 500 variants fails`, func(t *ftt.Test) {
-			req := pb.BatchGetTestVariantsRequest{
-				Invocation:   "invocations/i0",
-				TestVariants: make([]*pb.BatchGetTestVariantsRequest_TestVariantIdentifier, 501),
-			}
-			for i := 0; i < 500; i += 1 {
-				req.TestVariants[i] = &pb.BatchGetTestVariantsRequest_TestVariantIdentifier{
-					TestId:      "test1",
-					VariantHash: variantHash("a", "b"),
 				}
-			}
 
-			_, err := srv.BatchGetTestVariants(ctx, &req)
-			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
-			assert.Loosely(t, err, should.ErrLike("a maximum of 500 test variants can be requested at once"))
-		})
+				res, err := srv.BatchGetTestVariants(ctx, req)
+				assert.Loosely(t, err, should.BeNil)
+				// NOTE: The order isn't important here, we just don't have a
+				// matcher that does an unordered comparison.
+				assert.Loosely(t, tvStrings(res.TestVariants), should.Match([]string{
+					fmt.Sprintf("10/test3/%s/FAILED", variantHash("a", "b")),
+					fmt.Sprintf("20/test4/%s/EXECUTION_ERRORED", variantHash("g", "h")),
+					fmt.Sprintf("50/test1/%s/SKIPPED", variantHash("a", "b")),
+				}))
 
-		t.Run(`Request including missing variants omits said variants`, func(t *ftt.Test) {
-			res, err := srv.BatchGetTestVariants(ctx, &pb.BatchGetTestVariantsRequest{
-				Invocation: "invocations/i0",
-				TestVariants: []*pb.BatchGetTestVariantsRequest_TestVariantIdentifier{
-					{TestId: "test1", VariantHash: variantHash("a", "b")},
-					{TestId: "test1", VariantHash: variantHash("x", "y")},
-				},
+				expectedResults := []*pb.TestResult{
+					insert.MakeTestResults("i0", "test3", pbutil.Variant("a", "b"), pb.TestResult_FAILED)[0],
+					insert.MakeTestResults("i0", "test4", pbutil.Variant("g", "h"), pb.TestResult_EXECUTION_ERRORED)[0],
+					insert.MakeTestResults("i0", "test1", pbutil.Variant("a", "b"), pb.TestResult_SKIPPED)[0],
+				}
+
+				for i, tv := range res.TestVariants {
+					assert.Loosely(t, tv.IsMasked, should.BeFalse)
+					assert.Loosely(t, tv.SourcesId, should.Equal(graph.HashSources(testutil.TestSources()).String()))
+
+					expectedResult := expectedResults[i]
+					assert.Loosely(t, tv.TestId, should.Equal(expectedResult.TestId))
+					assert.Loosely(t, tv.TestMetadata, should.Match(expectedResult.TestMetadata))
+					assert.Loosely(t, tv.TestIdStructured, should.Match(expectedResult.TestIdStructured))
+					assert.Loosely(t, tv.Variant, should.Match(expectedResult.Variant))
+					assert.Loosely(t, tv.VariantHash, should.Equal(expectedResult.VariantHash))
+
+					// Drop fields which are lifted to the test variant level.
+					expectedResult.TestId = ""
+					expectedResult.TestIdStructured = nil
+					expectedResult.TestMetadata = nil
+					expectedResult.Variant = nil
+					expectedResult.VariantHash = ""
+
+					assert.Loosely(t, tv.Results, should.HaveLength(1))
+					assert.Loosely(t, tv.Results[0].Result, should.Match(expectedResult))
+				}
+
+				// Check Sources field.
+				assert.Loosely(t, res.Sources, should.HaveLength(1))
+				assert.Loosely(t, res.Sources[graph.HashSources(testutil.TestSources()).String()], should.Match(testutil.TestSources()))
+
 			})
-			assert.Loosely(t, err, should.BeNil)
+			t.Run(`Valid request without included invocation`, func(t *ftt.Test) {
+				res, err := srv.BatchGetTestVariants(ctx, &pb.BatchGetTestVariantsRequest{
+					Invocation: "invocations/i1",
+					TestVariants: []*pb.BatchGetTestVariantsRequest_TestVariantIdentifier{
+						{TestId: "test1", VariantHash: variantHash("e", "f")},
+						{TestId: "test3", VariantHash: variantHash("c", "d")},
+					},
+				})
+				assert.Loosely(t, err, should.BeNil)
 
-			assert.Loosely(t, tvStrings(res.TestVariants), should.Match([]string{
-				fmt.Sprintf("50/test1/%s/SKIPPED", variantHash("a", "b")),
-			}))
+				// NOTE: The order isn't important here, we just don't have a
+				// matcher that does an unordered comparison.
+				assert.Loosely(t, tvStrings(res.TestVariants), should.Match([]string{
+					fmt.Sprintf("50/test1/%s/PASSED", variantHash("e", "f")),
+					fmt.Sprintf("50/test3/%s/PASSED", variantHash("c", "d")),
+				}))
 
-			for _, tv := range res.TestVariants {
-				assert.Loosely(t, tv.IsMasked, should.BeFalse)
-				assert.Loosely(t, tv.SourcesId, should.Equal(graph.HashSources(testutil.TestSources()).String()))
-			}
-			assert.Loosely(t, res.Sources, should.HaveLength(1))
-			assert.Loosely(t, res.Sources[graph.HashSources(testutil.TestSources()).String()], should.Match(testutil.TestSources()))
-		})
+				for _, tv := range res.TestVariants {
+					assert.Loosely(t, tv.IsMasked, should.BeFalse)
+					assert.Loosely(t, tv.SourcesId, should.BeEmpty)
+				}
 
-		t.Run(`Request doesn't return variants from other invocations`, func(t *ftt.Test) {
-			res, err := srv.BatchGetTestVariants(ctx, &pb.BatchGetTestVariantsRequest{
-				Invocation: "invocations/i0",
-				TestVariants: []*pb.BatchGetTestVariantsRequest_TestVariantIdentifier{
-					{TestId: "test1", VariantHash: variantHash("e", "f")},
-					{TestId: "test3", VariantHash: variantHash("c", "d")},
-				},
+				assert.Loosely(t, res.Sources, should.HaveLength(0))
 			})
-			assert.Loosely(t, err, should.BeNil)
-
-			assert.Loosely(t, res.TestVariants, should.BeEmpty)
-			assert.Loosely(t, res.Sources, should.HaveLength(0))
-		})
-
-		t.Run(`Request combines test ID and variant hash correctly`, func(t *ftt.Test) {
-			res, err := srv.BatchGetTestVariants(ctx, &pb.BatchGetTestVariantsRequest{
-				Invocation: "invocations/i0",
-				TestVariants: []*pb.BatchGetTestVariantsRequest_TestVariantIdentifier{
-					{TestId: "test1", VariantHash: variantHash("a", "b")},
-					{TestId: "test3", VariantHash: variantHash("c", "d")},
-				},
-			})
-			assert.Loosely(t, err, should.BeNil)
-
-			// Testing that we don't match test3, a:b, even though we've
-			// requested that test id and variant hash separately.
-			assert.Loosely(t, tvStrings(res.TestVariants), should.Match([]string{
-				fmt.Sprintf("50/test1/%s/SKIPPED", variantHash("a", "b")),
-			}))
-
-			for _, tv := range res.TestVariants {
-				assert.Loosely(t, tv.IsMasked, should.BeFalse)
-				assert.Loosely(t, tv.SourcesId, should.Equal(graph.HashSources(testutil.TestSources()).String()))
-			}
-			assert.Loosely(t, res.Sources, should.HaveLength(1))
-			assert.Loosely(t, res.Sources[graph.HashSources(testutil.TestSources()).String()], should.Match(testutil.TestSources()))
 		})
 	})
 }
