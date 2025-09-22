@@ -31,6 +31,10 @@ import {
   semanticStatusForTestVariant,
   SemanticStatusType,
 } from '@/common/styles/status_styles';
+import {
+  generateTestInvestigateUrl,
+  generateTestInvestigateUrlForLegacyInvocations,
+} from '@/common/tools/url_utils';
 import { CopyToClipboard } from '@/generic_libs/components/copy_to_clipboard';
 import {
   CategoryOption,
@@ -76,6 +80,7 @@ interface TestVariantsTableProps {
   parsedVariantDef: Readonly<Record<string, string>> | null;
   selectedStatuses: Set<SemanticStatusType>;
   setSelectedStatuses: (newSelection: Set<SemanticStatusType>) => void;
+  isLegacyMode: boolean;
 }
 
 /**
@@ -90,8 +95,13 @@ export function TestVariantsTable({
   parsedVariantDef,
   selectedStatuses,
   setSelectedStatuses,
+  isLegacyMode,
 }: TestVariantsTableProps) {
   const { invocationId } = useParams<{ invocationId: string }>();
+  if (!invocationId) {
+    throw new Error('Invocation ID is required');
+  }
+
   const [expandedNodes, setExpandedNodes] = useState<Set<string>>(new Set());
   const [_, setSearchParams] = useSyncedSearchParams();
   const filteredHierarchyTreeData = treeData;
@@ -135,15 +145,29 @@ export function TestVariantsTable({
   );
 
   const getTestVariantURL = useCallback(
-    (testId: string, variantHash: string) => {
-      if (invocationId && testId && variantHash) {
-        return `/ui/test-investigate/invocations/${invocationId}/tests/${encodeURIComponent(
-          testId,
-        )}/variants/${variantHash}`;
+    (testVariant: TestVariant) => {
+      if (isLegacyMode) {
+        return generateTestInvestigateUrlForLegacyInvocations(
+          invocationId,
+          testVariant.testId,
+          testVariant.variantHash,
+        );
       }
-      return '#';
+      // Not legacy mode, use structured URL if possible
+      if (testVariant.testIdStructured) {
+        return generateTestInvestigateUrl(
+          invocationId,
+          testVariant.testIdStructured,
+        );
+      }
+      // Fallback for root invs that somehow have non-structured test variants
+      return generateTestInvestigateUrlForLegacyInvocations(
+        invocationId,
+        testVariant.testId,
+        testVariant.variantHash,
+      );
     },
-    [invocationId],
+    [invocationId, isLegacyMode],
   );
 
   const getFailureSummary = useCallback(
@@ -256,10 +280,7 @@ export function TestVariantsTable({
                           }}
                         >
                           <Link
-                            href={getTestVariantURL(
-                              testVariant.testId,
-                              testVariant.variantHash,
-                            )}
+                            href={getTestVariantURL(testVariant)}
                             variant="body2"
                             sx={{
                               textAlign: 'left',
@@ -334,10 +355,7 @@ export function TestVariantsTable({
                       />
                     )}
                     <Link
-                      href={getTestVariantURL(
-                        testVariant.testId,
-                        testVariant.variantHash,
-                      )}
+                      href={getTestVariantURL(testVariant)}
                       variant="body2"
                       sx={{
                         textAlign: 'left',

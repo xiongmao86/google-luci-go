@@ -16,6 +16,7 @@ import CodeIcon from '@mui/icons-material/Code';
 import CommitIcon from '@mui/icons-material/Commit';
 import { Link } from '@mui/material';
 import { DateTime } from 'luxon';
+import { useMemo } from 'react';
 
 import {
   PageSummaryLine,
@@ -23,27 +24,68 @@ import {
 } from '@/common/components/page_summary_line';
 import { PageTitle } from '@/common/components/page_title';
 import { Timestamp } from '@/common/components/timestamp';
-import { Invocation } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/invocation.pb';
+import { Sources } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/common.pb';
+import {
+  AnyInvocation,
+  isRootInvocation,
+} from '@/test_investigation/utils/invocation_utils';
 import {
   formatAllCLs,
   getCommitGitilesUrlFromInvocation,
   getCommitInfoFromInvocation,
 } from '@/test_investigation/utils/test_info_utils';
 
+/**
+ * Extracts a build ID from an invocation.
+ * It robustly checks the producerResource (which exists on both legacy
+ * and root invocations) and falls back to the legacy name format.
+ */
+function getBuildId(invocation: AnyInvocation): string | undefined {
+  const resource = invocation.producerResource;
+
+  if (resource) {
+    const match = resource.match(/\/builds\/(\d+)$/);
+    if (match) {
+      return match[1];
+    }
+  }
+
+  // Fallback to checking the legacy name format.
+  if (
+    !isRootInvocation(invocation) &&
+    invocation.name.startsWith('invocations/build-')
+  ) {
+    return invocation.name.substring('invocations/build-'.length);
+  }
+
+  return undefined;
+}
+
 interface InvocationHeaderProps {
-  invocation: Invocation;
+  invocation: AnyInvocation;
 }
 
 export function InvocationHeader({ invocation }: InvocationHeaderProps) {
-  const displayInvocationId = invocation.name.startsWith('invocations/')
-    ? invocation.name.substring('invocations/'.length)
-    : invocation.name;
-  const buildbucketId = displayInvocationId.startsWith('build-')
-    ? displayInvocationId.substring('build-'.length)
-    : undefined;
+  const displayInvocationId = invocation.name.substring(
+    invocation.name.indexOf('/') + 1,
+  );
+  const buildbucketId = getBuildId(invocation);
+
   const commitInfo = getCommitInfoFromInvocation(invocation);
   const commitLink = getCommitGitilesUrlFromInvocation(invocation);
-  const cls = formatAllCLs(invocation.sourceSpec?.sources?.changelists);
+
+  // Get the correct 'Sources' object based on invocation type
+  const sources: Sources | undefined | null = useMemo(() => {
+    if (!invocation) {
+      return undefined;
+    }
+    return isRootInvocation(invocation)
+      ? invocation.sources
+      : invocation.sourceSpec?.sources;
+  }, [invocation]);
+
+  const cls = formatAllCLs(sources?.changelists);
+
   return (
     <>
       <PageTitle viewName="Invocation" resourceName={displayInvocationId} />
