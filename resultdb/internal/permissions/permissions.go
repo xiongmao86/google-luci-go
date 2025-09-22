@@ -57,8 +57,13 @@ func VerifyInvocations(ctx context.Context, ids invocations.IDSet, permissions .
 		return err
 	}
 
+	realmMap := make(map[string]string, len(realms))
+	for id, realm := range realms {
+		realmMap[id.Name()] = realm
+	}
+
 	// Note: HasPermissionsInRealms does not make RPCs.
-	verified, desc, err := HasPermissionsInRealms(ctx, realms, permissions...)
+	verified, desc, err := HasPermissionsInRealms(ctx, realmMap, permissions...)
 	if err != nil {
 		return err
 	}
@@ -249,15 +254,17 @@ func VerifyInvocationByName(ctx context.Context, invName string, permissions ...
 	return VerifyInvocationsByName(ctx, []string{invName}, permissions...)
 }
 
-// HasPermissionsInRealms checks multiple invocations' realms for the specified
-// permissions. Returns:
-//   - whether the caller has all permissions in all invocations' realms
-//   - description of the first identified missing permission for an invocation
+// HasPermissionsInRealms checks multiple invocations/rootInvocations/workunits realms for the specified
+// permissions. Realms should be a map of invocations/rootInvocations/workunits name to realm.
+//
+// Returns:
+//   - whether the caller has all permissions in all realms
+//   - description of the first identified missing permission for an invocations/rootInvocations/workunits.
 //     (if applicable)
 //   - an error if one occurred
-func HasPermissionsInRealms(ctx context.Context, realms map[invocations.ID]string, permissions ...realms.Permission) (bool, string, error) {
+func HasPermissionsInRealms(ctx context.Context, realms map[string]string, permissions ...realms.Permission) (bool, string, error) {
 	checked := stringset.New(1)
-	for id, realm := range realms {
+	for name, realm := range realms {
 		if !checked.Add(realm) {
 			continue
 		}
@@ -267,7 +274,7 @@ func HasPermissionsInRealms(ctx context.Context, realms map[invocations.ID]strin
 			case err != nil:
 				return false, "", err
 			case !allowed:
-				return false, fmt.Sprintf(`caller does not have permission %s in realm of invocation %s`, permission, id), nil
+				return false, fmt.Sprintf(`caller does not have permission %s in realm of %q`, permission, name), nil
 			}
 		}
 	}

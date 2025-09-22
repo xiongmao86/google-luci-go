@@ -43,7 +43,6 @@ cd cmd/resultdb
 luci-auth login -scopes "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email"
 go run main.go \
  -cloud-project luci-resultdb-dev \
- -spanner-database projects/chops-spanner-testing/instances/testing/databases/luci-resultdb-staging \
- -auth-service-host chrome-infra-auth-dev.appspot.com \
+ -spanner-database projects/chops-spanner-testing/instances/testing/databases/luci-resultdb-staging \ -auth-service-host chrome-infra-auth-dev.appspot.com \
  -artifact-rbe-instance projects/luci-resultdb-dev/instances/artifacts
 ```
