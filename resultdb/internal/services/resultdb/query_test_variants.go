@@ -58,9 +58,12 @@ func determineListAccessLevel(ctx context.Context, ids invocations.IDSet) (a tes
 	if err != nil {
 		return testvariants.AccessLevelInvalid, err
 	}
-
+	realmMap := make(map[string]string, len(realms))
+	for id, realm := range realms {
+		realmMap[id.Name()] = realm
+	}
 	// Check for unrestricted access
-	hasUnrestricted, _, err := permissions.HasPermissionsInRealms(ctx, realms,
+	hasUnrestricted, _, err := permissions.HasPermissionsInRealms(ctx, realmMap,
 		rdbperms.PermListTestResults, rdbperms.PermListTestExonerations)
 	if err != nil {
 		return testvariants.AccessLevelInvalid, err
@@ -70,7 +73,7 @@ func determineListAccessLevel(ctx context.Context, ids invocations.IDSet) (a tes
 	}
 
 	// Check for limited access
-	hasLimited, desc, err := permissions.HasPermissionsInRealms(ctx, realms,
+	hasLimited, desc, err := permissions.HasPermissionsInRealms(ctx, realmMap,
 		rdbperms.PermListLimitedTestResults, rdbperms.PermListLimitedTestExonerations)
 	if err != nil {
 		return testvariants.AccessLevelInvalid, err
