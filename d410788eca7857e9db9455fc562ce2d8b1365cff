@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f333d69f_613c3175",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-22T03:25:22Z",
+      "side": 1,
+      "message": "Applied accompanying code changes to keep services compiling, test passing, and plumb new sources model through to LUCI Analysis exports.",
+      "revId": "d410788eca7857e9db9455fc562ce2d8b1365cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
