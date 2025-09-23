@@ -27,8 +27,7 @@ export function StartPointInfo({
 }: StartPointInfoProps) {
   const commitCount =
     parseInt(segment.startPositionUpperBound99th) -
-    parseInt(segment.startPositionLowerBound99th) +
-    1;
+    parseInt(segment.startPositionLowerBound99th);
   return (
     <table>
       <thead>
@@ -44,7 +43,7 @@ export function StartPointInfo({
           <td>Commits:</td>
           <td>
             {segment.startPositionUpperBound99th}...
-            {segment.startPositionLowerBound99th}~ ({commitCount} commits)
+            {segment.startPositionLowerBound99th + 1}~ ({commitCount} commits)
           </td>
         </tr>
       </tbody>
