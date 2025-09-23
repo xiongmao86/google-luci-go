@@ -145,7 +145,11 @@ export function StartPointSpan({
   ];
 
   const start = commitMap[segment.startPositionUpperBound99th];
-  const end = commitMap[segment.startPositionLowerBound99th] + 1;
+  // The lower bound is an exclusive position, so use the cell for lower_bound + 1.
+  // Add +1 as we want to extend the span to the end of the cell, not the start.
+  const end =
+    commitMap[(parseInt(segment.startPositionLowerBound99th) + 1).toString()] +
+    1;
   const y =
     rowHeight / 2 +
     (position === 'top'
@@ -153,8 +157,7 @@ export function StartPointSpan({
       : SEGMENT_SPAN_HEIGHT / 2);
   const commitCount =
     parseInt(segment.startPositionUpperBound99th) -
-    parseInt(segment.startPositionLowerBound99th) +
-    1;
+    parseInt(segment.startPositionLowerBound99th);
 
   return (
     <foreignObject
