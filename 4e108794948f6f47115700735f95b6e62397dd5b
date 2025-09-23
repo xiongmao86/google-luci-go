@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d13bfd6a_b1f421dc",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/column_headers.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-23T22:21:41Z",
+      "side": 1,
+      "message": "Probably want this more generic, so \"Analysis\"?",
+      "range": {
+        "startLine": 57,
+        "startChar": 33,
+        "endLine": 57,
+        "endChar": 53
+      },
+      "revId": "4e108794948f6f47115700735f95b6e62397dd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0da69ffb_6dcd747c",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/gen_ai_culprit_analysis.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-23T22:21:41Z",
+      "side": 1,
+      "message": "The title will take too much space, please move the title into a tooltip.",
+      "revId": "4e108794948f6f47115700735f95b6e62397dd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
