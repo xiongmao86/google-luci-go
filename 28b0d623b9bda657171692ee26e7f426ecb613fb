@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bcae236_36b54ece",
+        "filename": "milo/ui/src/core/routes/routes.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-09-23T13:10:53Z",
+      "side": 1,
+      "message": "do we need to add corresponding tests in routes.test? (maybe can do in follow up?)",
+      "range": {
+        "startLine": 320,
+        "startChar": 4,
+        "endLine": 320,
+        "endChar": 12
+      },
+      "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e823cdc_7635db7f",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/invocation_header.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-09-23T13:10:53Z",
+      "side": 1,
+      "message": "maybe this should be in a common utils file as it is also used below. I think it is the same ..?",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 19
+      },
+      "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f98e284_42077f1f",
+        "filename": "milo/ui/src/test_investigation/components/test_info/context/provider.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-09-23T13:10:53Z",
+      "side": 1,
+      "message": "nit: may",
+      "range": {
+        "startLine": 5,
+        "startChar": 7,
+        "endLine": 5,
+        "endChar": 13
+      },
+      "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
