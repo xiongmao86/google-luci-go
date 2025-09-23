@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e244739b_4d6d8464",
+        "filename": "resultdb/internal/permissions/permissions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-23T05:16:18Z",
+      "side": 1,
+      "message": "insert: resource (to make \"resource name\")",
+      "range": {
+        "startLine": 258,
+        "startChar": 90,
+        "endLine": 258,
+        "endChar": 91
+      },
+      "revId": "5610be26f20d0be13c2b275e5c97bf527e3c4713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc550af2_7d316d81",
+        "filename": "resultdb/internal/permissions/permissions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-23T05:16:18Z",
+      "side": 1,
+      "message": "nit: names",
+      "range": {
+        "startLine": 258,
+        "startChar": 91,
+        "endLine": 258,
+        "endChar": 95
+      },
+      "revId": "5610be26f20d0be13c2b275e5c97bf527e3c4713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e77228_4530d70e",
+        "filename": "resultdb/internal/permissions/permissions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-23T05:16:18Z",
+      "side": 1,
+      "message": "optional: use generics\n\n```\n// Represents a resource, such as root invocation or work unit.\ntype namedResource interface {\n    // Name returns the resource name of the resource.\n    // See also: google.aip.dev/122.\n    Name() string\n}\n\nHasPermissionsInRealms[T namedResource](ctx context.Context, realms map[T]string, permissions ... )\n```\n\nThis is a trade-off between complexity for the caller vs complexity of this method.",
+      "range": {
+        "startLine": 265,
+        "startChar": 27,
+        "endLine": 265,
+        "endChar": 28
+      },
+      "revId": "5610be26f20d0be13c2b275e5c97bf527e3c4713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42bdf466_fe247ad8",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-23T05:16:18Z",
+      "side": 1,
+      "message": "nit: Permissions",
+      "range": {
+        "startLine": 182,
+        "startChar": 30,
+        "endLine": 182,
+        "endChar": 40
+      },
+      "revId": "5610be26f20d0be13c2b275e5c97bf527e3c4713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4193dd3_6e2ac259",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-23T05:16:18Z",
+      "side": 1,
+      "message": "testvariants.AccessLevelInvalid,\n ditto all the other cases where there is a zero in this method",
+      "range": {
+        "startLine": 189,
+        "startChar": 10,
+        "endLine": 189,
+        "endChar": 12
+      },
+      "revId": "5610be26f20d0be13c2b275e5c97bf527e3c4713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6cf7917_7666f4a3",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-23T05:16:18Z",
+      "side": 1,
+      "message": "optional: `// Internal error` (make clear the access denied path does not lead here)",
+      "range": {
+        "startLine": 225,
+        "startChar": 13,
+        "endLine": 225,
+        "endChar": 16
+      },
+      "revId": "5610be26f20d0be13c2b275e5c97bf527e3c4713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd388394_8334aa8b",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-23T05:16:18Z",
+      "side": 1,
+      "message": "If it is easy, can we move this setup into the `e2e (legacy)` subcase to keep related code together and reduce the amount of setup before the tests start?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 7
+      },
+      "revId": "5610be26f20d0be13c2b275e5c97bf527e3c4713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "028aa21a_4889083c",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-23T05:16:18Z",
+      "side": 1,
+      "message": "clar: are any verdicts with instructions returned? I vaguely recall the instructions contain resource names too and I can\u0027t see anywhere where they are updated to the correct format. (`invocations/workunit:...` is not valid)",
+      "range": {
+        "startLine": 267,
+        "startChar": 10,
+        "endLine": 267,
+        "endChar": 18
+      },
+      "revId": "5610be26f20d0be13c2b275e5c97bf527e3c4713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
