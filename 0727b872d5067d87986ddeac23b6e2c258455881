@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83cdd709_822d53ab",
+        "filename": "milo/ui/src/test_verdict/components/blamelist_table/segment_column/start_point_span.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-23T07:03:56Z",
+      "side": 1,
+      "message": "optional nit: I assume cp means changePoint? can we use the full variable name?",
+      "revId": "0727b872d5067d87986ddeac23b6e2c258455881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
