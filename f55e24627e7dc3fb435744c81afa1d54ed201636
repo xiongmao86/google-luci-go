@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b1b3ce6_05a40412",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/rerun_button.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-23T04:26:46Z",
+      "side": 1,
+      "message": "nit wrap in useMemo",
+      "revId": "f55e24627e7dc3fb435744c81afa1d54ed201636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad072dab_cdf71274",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/rerun_button.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-23T04:26:46Z",
+      "side": 1,
+      "message": "nit: wrap in useMemo",
+      "revId": "f55e24627e7dc3fb435744c81afa1d54ed201636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1cf2196_da8d5975",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/rerun_button.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-23T04:26:46Z",
+      "side": 1,
+      "message": "nit: This can memoized and this function can also be moved outside as it is not using anything in the component, this will cause the component to always rerender",
+      "revId": "f55e24627e7dc3fb435744c81afa1d54ed201636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a5c38ae_7a684391",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/rerun_button.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-23T04:26:46Z",
+      "side": 1,
+      "message": "This should probably be isAnTS rather than `isAndroid`, AnTS has several uploaders",
+      "revId": "f55e24627e7dc3fb435744c81afa1d54ed201636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec7e05dc_e59a9e2c",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/rerun_button.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-23T04:26:46Z",
+      "side": 1,
+      "message": "this should be a memoized value, ditto below",
+      "revId": "f55e24627e7dc3fb435744c81afa1d54ed201636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31807388_8411ef57",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/rerun_button.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-23T04:26:46Z",
+      "side": 1,
+      "message": "Use mui link component instead to ensure consistent style. Also we do not need this link at all, you can display a button that is actually a link in mui using the `component` prop. Also it is quite uncommon to use a `a` inside a button",
+      "revId": "f55e24627e7dc3fb435744c81afa1d54ed201636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff425eb_396f883a",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/rerun_button.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-23T04:26:46Z",
+      "side": 1,
+      "message": "function call return value here should also be memoized.",
+      "revId": "f55e24627e7dc3fb435744c81afa1d54ed201636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5c3004b_620935cf",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-23T04:26:46Z",
+      "side": 1,
+      "message": "nit: rename to isAnTSInvocation()",
+      "revId": "f55e24627e7dc3fb435744c81afa1d54ed201636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29fdc3fd_d4cbc9ba",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-09-23T04:26:46Z",
+      "side": 1,
+      "message": "nit: to make it more robust check `ants-`",
+      "revId": "f55e24627e7dc3fb435744c81afa1d54ed201636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
