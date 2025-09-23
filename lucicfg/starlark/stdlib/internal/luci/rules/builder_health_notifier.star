@@ -24,7 +24,8 @@ def _builder_health_notifier(
         ignore_buckets = None,
         disable = None,
         additional_emails = None,
-        notify_all_healthy = None):
+        notify_all_healthy = None,
+        notify_only_gardened_builders = None):
     """ Defines a builder health notifier configuration.
 
     The configuration will be used to aggregate all builders
@@ -43,12 +44,15 @@ def _builder_health_notifier(
        the summary of builders' health. Optional.
       notify_all_healthy: Notify_all_healthy is a bool which dictates whether to send an email
        summary stating that all builders are healthy. Default is false. Optional.
+      notify_only_gardened_builders: Boolean which if set True, will only send a summary on
+       builders that are currently being gardened. Default is False. Optional.
     """
     owner_email = validate.string("owner_email", owner_email, required = True)
     ignore_buckets = validate.list("ignore_buckets", ignore_buckets, required = False)
     disable = validate.bool("disable", disable, required = False)
     additional_emails = validate.list("additional_emails", additional_emails, required = False)
     notify_all_healthy = validate.bool("notify_all_healthy", notify_all_healthy, required = False)
+    notify_only_gardened_builders = validate.bool("notify_only_gardened_builders", notify_only_gardened_builders, required = False)
 
     for e in additional_emails:
         validate.string("additional_email", e)
@@ -61,6 +65,7 @@ def _builder_health_notifier(
             "disable": disable,
             "additional_emails": additional_emails,
             "notify_all_healthy": notify_all_healthy,
+            "notify_only_gardened_builders": notify_only_gardened_builders,
         },
     )
 
