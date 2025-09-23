@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a6f610_7df35a37",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder_health_notifier.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-23T05:46:25Z",
+      "side": 1,
+      "message": "maybe: filter_to_gardened_builders  or gardened_builders_only\n\nCurrently, it is reading a bit like an alternative choice: notify_all_healthy or notify_only_gardened_builders ... though I don\u0027t think that is the intent / reading the detail it is not the case.\n\n(if renaming, please also rename in props below)",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "94afc40ec4ee50cdfb649a8c2535189559ba25b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
