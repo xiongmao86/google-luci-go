@@ -21,6 +21,8 @@ import {
   useMaterialReactTable,
 } from 'material-react-table';
 
+import { EllipsisTooltip } from '@/fleet/components/ellipsis_tooltip';
+
 import { useSettings } from './use_settings';
 
 export const useFCDataTable = <TData extends MRT_RowData>(
@@ -36,8 +38,9 @@ export const useFCDataTable = <TData extends MRT_RowData>(
     enableColumnActions: false,
     layoutMode: 'grid',
     defaultColumn: {
-      grow: true,
-      minSize: 10,
+      grow: 1,
+      size: 40,
+      Cell: (c) => <EllipsisTooltip>{c.renderedCellValue}</EllipsisTooltip>,
     },
     onDensityChange: (updater) => {
       const newDensity =
@@ -52,6 +55,7 @@ export const useFCDataTable = <TData extends MRT_RowData>(
     state: {
       density: settings.tableMRT.density,
     },
+
     muiPaginationProps: {
       rowsPerPageOptions: [10, 25, 50, 100, 500, 1000],
       showFirstButton: false,
@@ -73,6 +77,9 @@ export const useFCDataTable = <TData extends MRT_RowData>(
         },
         [`& .MuiTableSortLabel-icon`]: {
           opacity: 0,
+        },
+        [`& .Mui-TableHeadCell-Content-Wrapper`]: {
+          textWrap: 'wrap',
         },
       },
     },
