@@ -195,6 +195,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e9d3af2e_8c91457b",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-09-24T03:03:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b69c3b1d_2412ec70",
+      "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4d2ff68e_516ff6b9",
         "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
         "patchSetId": 11
@@ -258,6 +276,24 @@
       "writtenOn": "2025-09-11T01:02:54Z",
       "side": 1,
       "message": "as mentioned it might be better to use the SummaryHTML component.",
+      "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a8fb8b_a1c59c13",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/failure_summary.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-09-24T03:03:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5da7cd13_191d6e74",
       "revId": "c7922fee30ae7e7399b61e716fbff814a6084cbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
