@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f70b7ea2_a17f62b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-09-24T01:13:22Z",
+      "side": 1,
+      "message": "Could we add more info on what the ESLint changes being made here are and what the benefits of this upgrade are?",
+      "revId": "36e96b1b59a341abe70175d35393a97624052c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
