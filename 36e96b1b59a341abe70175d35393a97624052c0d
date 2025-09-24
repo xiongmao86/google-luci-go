@@ -16,6 +16,23 @@
       "message": "Could we add more info on what the ESLint changes being made here are and what the benefits of this upgrade are?",
       "revId": "36e96b1b59a341abe70175d35393a97624052c0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7df73b11_ca6ed9d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-24T01:18:16Z",
+      "side": 1,
+      "message": "I looked through the changes and there\u0027s only three kinds of them.\n\n1) adding `void` before an expression whose value is discarded.\n2) changing `catch (err)` to `catch (_)` when the exception isn\u0027t being used\n3) adding or removing magic ESLint comments.",
+      "revId": "36e96b1b59a341abe70175d35393a97624052c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
