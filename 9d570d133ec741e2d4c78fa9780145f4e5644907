@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de672073_f1ff1074",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-09-24T16:59:47Z",
+      "side": 1,
+      "message": "Nice! Overall, this looks pretty good, but I have a few high level UX nits that I think we should try to address before switching things over: \n\n1. I think the up/down arrows that show up when columns are not sorted are visually distracting, and it would be better to hide these when a column is not sorted.\n2. On my laptop screen, I am noticing that a lot more column headers seem to be cut off than in the previous repair page implementation -  https://screenshot.googleplex.com/Bogw2Fg7eVaKYW7 - I think this is a pretty significant UX regression since not being able to see column header names by default makes a table much harder to use. I think part of the reason this is happening is because the new density selector seems to add more vertical padding to the column headers whereas the old one didn\u0027t.",
+      "revId": "9d570d133ec741e2d4c78fa9780145f4e5644907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32a05d61_8a31cfaf",
         "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
         "patchSetId": 2
