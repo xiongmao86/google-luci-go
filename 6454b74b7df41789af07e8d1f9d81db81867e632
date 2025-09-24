@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "394467de_27a64ecc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-24T06:27:41Z",
+      "side": 1,
+      "message": "I am not very familiar with the changepoint analysis code and it\u0027s complicated. Maybe you want to ask Tuan to review them?",
+      "revId": "6454b74b7df41789af07e8d1f9d81db81867e632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76a4e51a_ef31b045",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-24T06:27:41Z",
+      "side": 1,
+      "message": "nits: the updated explanation of domain is mentioned below, maybe we can remove this?",
+      "revId": "6454b74b7df41789af07e8d1f9d81db81867e632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ade2d32e_8affa654",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-24T06:27:41Z",
+      "side": 1,
+      "message": "nits: (startPosition, endPosition]",
+      "revId": "6454b74b7df41789af07e8d1f9d81db81867e632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176b56c5_89d9212d",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-24T06:27:41Z",
+      "side": 1,
+      "message": "The comment says 101...200, but the distribution is 100...200, add some comment to explain the difference?",
+      "revId": "6454b74b7df41789af07e8d1f9d81db81867e632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
