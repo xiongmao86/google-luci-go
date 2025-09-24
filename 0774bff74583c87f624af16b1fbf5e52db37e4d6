@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25200244_33276a3e",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-24T14:19:36Z",
+      "side": 1,
+      "message": "I had to add the \"static-\" prefix to denote columns that don\u0027t make use of the row field otherwise the type checker wouldn\u0027t be able to distinguish between the two.",
+      "range": {
+        "startLine": 411,
+        "startChar": 22,
+        "endLine": 411,
+        "endChar": 41
+      },
+      "revId": "0774bff74583c87f624af16b1fbf5e52db37e4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
