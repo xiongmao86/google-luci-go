@@ -255,3 +255,12 @@ export function isPresubmitRun(invocation: Invocation | null): boolean {
   if (!invocation) return false;
   return (invocation.sourceSpec?.sources?.changelists?.length || 0) > 0;
 }
+
+export function isAnTSInvocation(invocationName: string) {
+  const prefix = 'invocations/';
+  if (invocationName.startsWith(prefix)) {
+    const invocation = invocationName.substring(prefix.length);
+    return invocation.startsWith('ants-');
+  }
+  return false;
+}
