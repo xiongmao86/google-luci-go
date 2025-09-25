@@ -68,6 +68,23 @@
       "message": "This updates eslint to version 9, this keeps us aligned with the latest versions of eslint and also prevents from using deprecated package versions which will soon deprecate their support for old eslint config.\nAdditionally, several rules were not being captured correctly as the previous version had some bugs, but now they work correctly, such as the use of undefined.\n\nAlso version 8 has now reached EOL about a year ago, and version 9 has been released for over a year now.",
       "revId": "36e96b1b59a341abe70175d35393a97624052c0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94985326_7394f38a",
+        "filename": "milo/ui/src/clusters/components/rules_table/rule_row/rule_row.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-25T03:34:07Z",
+      "side": 1,
+      "message": "remove?",
+      "revId": "36e96b1b59a341abe70175d35393a97624052c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
