@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f677849f_33b02921",
+        "filename": "resultdb/internal/services/resultdb/query_test_variants_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-25T07:33:27Z",
+      "side": 1,
+      "message": "I just moved all the pre-existing e2e test case here. It seems testing more than it needs, duplicate some tests coverage already in the testvariants package, and the flow for Root invocation and legacy invocation is mostly the same, so I didn\u0027t bother to refactor it.",
+      "revId": "1be5c1d79100dc208708c1de3c17be6f8e17b572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
