@@ -18,6 +18,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/golang/protobuf/proto"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/structpb"
@@ -32,13 +33,14 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 
-	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/invocations/graph"
 	"go.chromium.org/luci/resultdb/internal/pagination"
+	"go.chromium.org/luci/resultdb/internal/rootinvocations"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/internal/testutil"
 	"go.chromium.org/luci/resultdb/internal/testutil/insert"
 	"go.chromium.org/luci/resultdb/internal/testvariants"
+	"go.chromium.org/luci/resultdb/internal/workunits"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/resultdb/rdbperms"
@@ -59,111 +61,259 @@ func TestQueryTestVariants(t *testing.T) {
 		})
 		ctx, _ = tsmon.WithDummyInMemory(ctx)
 
-		// inv0 -> inv1.
-		testutil.MustApply(
-			ctx, t,
-			insert.InvocationWithInclusions("inv0", pb.Invocation_ACTIVE, map[string]any{
-				"Realm":   "testproject:testrealm",
-				"Sources": spanutil.Compress(pbutil.MustMarshal(testutil.TestSourcesWithChangelistNumbers(1))),
-				"Instructions": spanutil.Compress(pbutil.MustMarshal(&pb.Instructions{
-					Instructions: []*pb.Instruction{
-						{
-							Id:   "test",
-							Type: pb.InstructionType_TEST_RESULT_INSTRUCTION,
-						},
-					},
-				})),
-			}, "inv1", "invmissing")...,
-		)
-		testutil.MustApply(
-			ctx, t,
-			insert.Invocation("inv1", pb.Invocation_ACTIVE, map[string]any{
-				"Realm":          "testproject:testrealm",
-				"InheritSources": true,
-			}),
-		)
-		testutil.MustApply(ctx, t, testutil.CombineMutations(
-			insert.TestResults(t, "inv0", "T1", nil, pb.TestResult_FAILED),
-			insert.TestResultsLegacy(t, "inv0", "T2", nil, pb.TestStatus_FAIL),
-			insert.TestResults(t, "inv1", "T3", nil, pb.TestResult_PASSED),
-			insert.TestResults(t, "inv1", "T4", nil, pb.TestResult_SKIPPED),
-			insert.TestResults(t, "inv1", "T1", pbutil.Variant("a", "b"), pb.TestResult_FAILED, pb.TestResult_PASSED),
-			insert.TestExonerations("inv0", "T1", nil, pb.ExonerationReason_OCCURS_ON_OTHER_CLS),
-		)...)
+		srv := newTestResultDBService()
 
-		// inv2 -> [inv3, inv4, inv5].
-		testutil.MustApply(
-			ctx, t,
-			insert.InvocationWithInclusions("inv2", pb.Invocation_ACTIVE, map[string]any{
-				"Realm":   "testproject:testlimitedrealm",
-				"Sources": spanutil.Compress(pbutil.MustMarshal(testutil.TestSourcesWithChangelistNumbers(2))),
-				"Instructions": spanutil.Compress(pbutil.MustMarshal(&pb.Instructions{
-					Instructions: []*pb.Instruction{
-						{
-							Id:   "test",
-							Type: pb.InstructionType_TEST_RESULT_INSTRUCTION,
-							InstructionFilter: &pb.InstructionFilter{
-								FilterType: &pb.InstructionFilter_InvocationIds{
-									InvocationIds: &pb.InstructionFilterByInvocationID{
-										InvocationIds: []string{"inv3"},
+		// Set up a single root invocation.
+		req := &pb.QueryTestVariantsRequest{
+			Parent: "rootInvocations/root-inv1",
+		}
+		rootInv := rootinvocations.NewBuilder("root-inv1").WithState(pb.RootInvocation_ACTIVE).WithRealm("testproject:testrealm").Build()
+		testutil.MustApply(ctx, t, rootinvocations.InsertForTesting(rootInv)...)
+
+		t.Run(`Request validation`, func(t *ftt.Test) {
+			t.Run(`invalid invocation name`, func(t *ftt.Test) {
+				req.Parent = ""
+				req.Invocations = []string{"rootInvocations/i0/workunits/wu0"}
+				_, err := srv.QueryTestVariants(ctx, req)
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+				assert.Loosely(t, err, should.ErrLike("does not match pattern"))
+			})
+
+			t.Run(`invalid parent name`, func(t *ftt.Test) {
+				req.Parent = "invocations/i0"
+				_, err := srv.QueryTestVariants(ctx, req)
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+				assert.Loosely(t, err, should.ErrLike("does not match pattern"))
+			})
+
+			t.Run(`parent name and invocation name both exist`, func(t *ftt.Test) {
+				req.Invocations = []string{"invocations/i0"}
+				req.Parent = "rootInvocations/i0"
+				_, err := srv.QueryTestVariants(ctx, req)
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+				assert.Loosely(t, err, should.ErrLike(`invocations: must not be specified if parent is specified`))
+			})
+
+			t.Run(`parent name and invocation name both not exist`, func(t *ftt.Test) {
+				req.Invocations = []string{}
+				req.Parent = ""
+				_, err := srv.QueryTestVariants(ctx, req)
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+				assert.Loosely(t, err, should.ErrLike("must specify either parent or invocations"))
+			})
+
+			// Other request validation is tested in TestValidateQueryTestVariantsRequest. Here we just make sure the function is called.
+			t.Run(`negative result_limit`, func(t *ftt.Test) {
+				req.ResultLimit = -1
+				_, err := srv.QueryTestVariants(ctx, req)
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+				assert.Loosely(t, err, should.ErrLike(`result_limit: negative`))
+			})
+		})
+
+		// Permision is check in TestDetermineListAccessLevel. Here we just make sure the function is called.
+		t.Run(`Permission denied`, func(t *ftt.Test) {
+			rootInv := rootinvocations.NewBuilder("root-invsecret").WithState(pb.RootInvocation_ACTIVE).WithRealm("testproject:secret").Build()
+			testutil.MustApply(ctx, t, rootinvocations.InsertForTesting(rootInv)...)
+			req.Parent = "rootInvocations/root-invsecret"
+
+			_, err := srv.QueryTestVariants(ctx, req)
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
+			assert.Loosely(t, err, should.ErrLike("resultdb.testResults.listLimited"))
+		})
+
+		t.Run(`e2e`, func(t *ftt.Test) {
+			testInstructions := &pb.Instructions{
+				Instructions: []*pb.Instruction{
+					{
+						Id:   "test",
+						Type: pb.InstructionType_TEST_RESULT_INSTRUCTION,
+					},
+				},
+			}
+			// Set up root invocation, work units and their test results.
+			// root-inv1 -> root wu -> wu1
+			rootWU := workunits.NewBuilder(rootInv.RootInvocationID, "root").WithState(pb.WorkUnit_ACTIVE).WithRealm("testproject:wurealm").Build()
+			wu1 := workunits.
+				NewBuilder(rootInv.RootInvocationID, "wu1").
+				WithState(pb.WorkUnit_ACTIVE).
+				WithRealm("testproject:wurealm").
+				WithInstructions(testInstructions).
+				Build()
+			tr11 := insert.MakeTestResults(wu1.ID.LegacyInvocationID(), "test1", pbutil.Variant("a", "b"), pb.TestResult_SKIPPED)[0]
+			tr12 := insert.MakeTestResults(wu1.ID.LegacyInvocationID(), "test2", pbutil.Variant("c", "d"), pb.TestResult_PASSED)[0]
+			tr13 := insert.MakeTestResults(wu1.ID.LegacyInvocationID(), "test3", pbutil.Variant("a", "b"), pb.TestResult_FAILED)[0]
+			tr14 := insert.MakeTestResults(wu1.ID.LegacyInvocationID(), "test4", pbutil.Variant("g", "h"), pb.TestResult_EXECUTION_ERRORED)[0]
+			tr15 := insert.MakeTestResults(wu1.ID.LegacyInvocationID(), "test5", pbutil.Variant(), pb.TestResult_PRECLUDED)[0]
+
+			rootInv2 := rootinvocations.NewBuilder("root-inv2").WithState(pb.RootInvocation_ACTIVE).WithRealm("testproject:rootrealm").Build()
+			rootWU2 := workunits.NewBuilder(rootInv2.RootInvocationID, "root").WithState(pb.WorkUnit_ACTIVE).WithRealm("testproject:wurealm").Build()
+			tr21 := insert.MakeTestResults(rootWU2.ID.LegacyInvocationID(), "test1", pbutil.Variant("e", "f"), pb.TestResult_PASSED)[0]
+			tr23 := insert.MakeTestResults(rootWU2.ID.LegacyInvocationID(), "test3", pbutil.Variant("c", "d"), pb.TestResult_PASSED)[0]
+			testutil.MustApply(ctx, t, testutil.CombineMutations(
+				rootinvocations.InsertForTesting(rootInv2),
+				workunits.InsertForTesting(rootWU),
+				workunits.InsertForTesting(rootWU2),
+				workunits.InsertForTesting(wu1),
+				insert.TestResultMessages(t, []*pb.TestResult{tr11, tr12, tr13, tr14, tr15, tr21, tr23}),
+			)...)
+
+			expectedResults := []*pb.TestResult{tr13, tr14, tr11}
+			expectedStatus := []struct {
+				Status         pb.TestVariantStatus
+				StatusOverride pb.TestVerdict_StatusOverride
+				StatusV2       pb.TestVerdict_Status
+			}{
+				{
+					Status:         pb.TestVariantStatus_UNEXPECTED,
+					StatusOverride: pb.TestVerdict_NOT_OVERRIDDEN,
+					StatusV2:       pb.TestVerdict_FAILED,
+				},
+				{
+					Status:         pb.TestVariantStatus_UNEXPECTEDLY_SKIPPED,
+					StatusOverride: pb.TestVerdict_NOT_OVERRIDDEN,
+					StatusV2:       pb.TestVerdict_EXECUTION_ERRORED,
+				},
+				{
+					Status:         pb.TestVariantStatus_EXPECTED,
+					StatusOverride: pb.TestVerdict_NOT_OVERRIDDEN,
+					StatusV2:       pb.TestVerdict_SKIPPED,
+				},
+			}
+
+			t.Run(`baseline (full access)`, func(t *ftt.Test) {
+				req.Parent = "rootInvocations/root-inv1"
+				resp, err := srv.QueryTestVariants(ctx, req)
+				assert.Loosely(t, err, should.BeNil)
+
+				for i, tv := range resp.TestVariants {
+					result := expectedResults[i]
+
+					// Drop fields which are lifted to the test variant level.
+					expectedResult := proto.Clone(result).(*pb.TestResult)
+					expectedResult.TestId = ""
+					expectedResult.TestIdStructured = nil
+					expectedResult.TestMetadata = nil
+					expectedResult.Variant = nil
+					expectedResult.VariantHash = ""
+
+					assert.Loosely(t, tv, should.Match(&pb.TestVariant{
+						TestIdStructured: result.TestIdStructured,
+						TestId:           result.TestId,
+						Variant:          result.Variant,
+						VariantHash:      result.VariantHash,
+						Status:           expectedStatus[i].Status,
+						StatusOverride:   expectedStatus[i].StatusOverride,
+						StatusV2:         expectedStatus[i].StatusV2,
+						Results:          []*pb.TestResultBundle{{Result: expectedResult}},
+						TestMetadata:     result.TestMetadata,
+						Instruction:      &pb.VerdictInstruction{Instruction: "rootInvocations/root-inv1/workUnits/wu1/instructions/test"},
+						SourcesId:        graph.HashSources(rootInv.Sources).String(),
+					}))
+				}
+
+				// Check Sources field.
+				assert.Loosely(t, resp.Sources, should.HaveLength(1))
+				assert.Loosely(t, resp.Sources[graph.HashSources(rootInv.Sources).String()], should.Match(rootInv.Sources))
+				// Check token
+			})
+
+			t.Run(`limited access`, func(t *ftt.Test) {
+				// verify source
+
+				// verify token
+
+				// verify test variants
+
+			})
+			t.Run(`Valid with status v2 sort order`, func(t *ftt.Test) {
+				// page, err := srv.QueryTestVariants(ctx, &pb.QueryTestVariantsRequest{
+				// 	Invocations: []string{"rootInvocations/root-inv"},
+				// 	OrderBy:     "status_v2_effective",
+				// })
+				// TODO
+			})
+
+			t.Run(`pagination`, func(t *ftt.Test) {
+				// TODO
+			})
+		})
+
+		t.Run(`e2e legacy`, func(t *ftt.Test) {
+			// inv0 -> inv1.
+			testutil.MustApply(
+				ctx, t,
+				insert.InvocationWithInclusions("inv0", pb.Invocation_ACTIVE, map[string]any{
+					"Realm":   "testproject:testrealm",
+					"Sources": spanutil.Compress(pbutil.MustMarshal(testutil.TestSourcesWithChangelistNumbers(1))),
+					"Instructions": spanutil.Compress(pbutil.MustMarshal(&pb.Instructions{
+						Instructions: []*pb.Instruction{
+							{
+								Id:   "test",
+								Type: pb.InstructionType_TEST_RESULT_INSTRUCTION,
+							},
+						},
+					})),
+				}, "inv1", "invmissing")...,
+			)
+			testutil.MustApply(
+				ctx, t,
+				insert.Invocation("inv1", pb.Invocation_ACTIVE, map[string]any{
+					"Realm":          "testproject:testrealm",
+					"InheritSources": true,
+				}),
+			)
+			testutil.MustApply(ctx, t, testutil.CombineMutations(
+				insert.TestResults(t, "inv0", "T1", nil, pb.TestResult_FAILED),
+				insert.TestResultsLegacy(t, "inv0", "T2", nil, pb.TestStatus_FAIL),
+				insert.TestResults(t, "inv1", "T3", nil, pb.TestResult_PASSED),
+				insert.TestResults(t, "inv1", "T4", nil, pb.TestResult_SKIPPED),
+				insert.TestResults(t, "inv1", "T1", pbutil.Variant("a", "b"), pb.TestResult_FAILED, pb.TestResult_PASSED),
+				insert.TestExonerations("inv0", "T1", nil, pb.ExonerationReason_OCCURS_ON_OTHER_CLS),
+			)...)
+
+			// inv2 -> [inv3, inv4, inv5].
+			testutil.MustApply(
+				ctx, t,
+				insert.InvocationWithInclusions("inv2", pb.Invocation_ACTIVE, map[string]any{
+					"Realm":   "testproject:testlimitedrealm",
+					"Sources": spanutil.Compress(pbutil.MustMarshal(testutil.TestSourcesWithChangelistNumbers(2))),
+					"Instructions": spanutil.Compress(pbutil.MustMarshal(&pb.Instructions{
+						Instructions: []*pb.Instruction{
+							{
+								Id:   "test",
+								Type: pb.InstructionType_TEST_RESULT_INSTRUCTION,
+								InstructionFilter: &pb.InstructionFilter{
+									FilterType: &pb.InstructionFilter_InvocationIds{
+										InvocationIds: &pb.InstructionFilterByInvocationID{
+											InvocationIds: []string{"inv3"},
+										},
 									},
 								},
 							},
 						},
-					},
-				})),
-			}, "inv3", "inv4", "inv5")...,
-		)
-		testutil.MustApply(
-			ctx, t,
-			insert.Invocation("inv3", pb.Invocation_ACTIVE, map[string]any{"Realm": "testproject:testresultrealm", "InheritSources": true}),
-			insert.Invocation("inv4", pb.Invocation_ACTIVE, map[string]any{
-				"Realm":   "testproject:testexonerationrealm",
-				"Sources": spanutil.Compress(pbutil.MustMarshal(testutil.TestSourcesWithChangelistNumbers(4))),
-			}),
-			insert.Invocation("inv5", pb.Invocation_ACTIVE, map[string]any{"Realm": "testproject:testlimitedrealm"}),
-		)
-		testutil.MustApply(ctx, t, testutil.CombineMutations(
-			insert.TestResults(t, "inv2", "T1002", pbutil.Variant("k0", "v0"), pb.TestResult_FAILED),
-			insert.TestResults(t, "inv3", "T1003", pbutil.Variant("k1", "v1"), pb.TestResult_FAILED),
-			insert.TestResultsLegacy(t, "inv4", "T1004", pbutil.Variant("k2", "v2"), pb.TestStatus_FAIL),
-			insert.TestResults(t, "inv5", "T1005", pbutil.Variant("k3", "v3"), pb.TestResult_FAILED),
-			insert.TestExonerations("inv3", "T1003", pbutil.Variant("k1", "v1"), pb.ExonerationReason_OCCURS_ON_OTHER_CLS),
-			insert.TestExonerations("inv4", "T1004", pbutil.Variant("k2", "v2"), pb.ExonerationReason_OCCURS_ON_OTHER_CLS),
-			insert.TestExonerations("inv5", "T1005", pbutil.Variant("k3", "v3"), pb.ExonerationReason_OCCURS_ON_OTHER_CLS),
-		)...)
+					})),
+				}, "inv3", "inv4", "inv5")...,
+			)
+			testutil.MustApply(
+				ctx, t,
+				insert.Invocation("inv3", pb.Invocation_ACTIVE, map[string]any{"Realm": "testproject:testresultrealm", "InheritSources": true}),
+				insert.Invocation("inv4", pb.Invocation_ACTIVE, map[string]any{
+					"Realm":   "testproject:testexonerationrealm",
+					"Sources": spanutil.Compress(pbutil.MustMarshal(testutil.TestSourcesWithChangelistNumbers(4))),
+				}),
+				insert.Invocation("inv5", pb.Invocation_ACTIVE, map[string]any{"Realm": "testproject:testlimitedrealm"}),
+			)
+			testutil.MustApply(ctx, t, testutil.CombineMutations(
+				insert.TestResults(t, "inv2", "T1002", pbutil.Variant("k0", "v0"), pb.TestResult_FAILED),
+				insert.TestResults(t, "inv3", "T1003", pbutil.Variant("k1", "v1"), pb.TestResult_FAILED),
+				insert.TestResultsLegacy(t, "inv4", "T1004", pbutil.Variant("k2", "v2"), pb.TestStatus_FAIL),
+				insert.TestResults(t, "inv5", "T1005", pbutil.Variant("k3", "v3"), pb.TestResult_FAILED),
+				insert.TestExonerations("inv3", "T1003", pbutil.Variant("k1", "v1"), pb.ExonerationReason_OCCURS_ON_OTHER_CLS),
+				insert.TestExonerations("inv4", "T1004", pbutil.Variant("k2", "v2"), pb.ExonerationReason_OCCURS_ON_OTHER_CLS),
+				insert.TestExonerations("inv5", "T1005", pbutil.Variant("k3", "v3"), pb.ExonerationReason_OCCURS_ON_OTHER_CLS),
+			)...)
 
-		srv := newTestResultDBService()
-
-		t.Run(`Permission denied`, func(t *ftt.Test) {
-			req := &pb.QueryTestVariantsRequest{
-				Invocations: []string{"invocations/inv0"},
-			}
-			// Test PermListLimitedTestResults is required if the user does not have
-			// both PermListTestResults and PermListTestExonerations.
-			ctx = auth.WithState(ctx, &authtest.FakeState{
-				Identity: "user:someone@example.com",
-				IdentityPermissions: []authtest.RealmPermission{
-					{Realm: "testproject:testrealm", Permission: rdbperms.PermListTestResults},
-					{Realm: "testproject:testrealm", Permission: rdbperms.PermListLimitedTestExonerations},
-				},
-			})
-			_, err := srv.QueryTestVariants(ctx, req)
-			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
-			assert.Loosely(t, err, should.ErrLike("resultdb.testResults.listLimited"))
-
-			// Test PermListLimitedTestExonerations is required if the user does not
-			// have both PermListTestResults and PermListTestExonerations.
-			ctx = auth.WithState(ctx, &authtest.FakeState{
-				Identity: "user:someone@example.com",
-				IdentityPermissions: []authtest.RealmPermission{
-					{Realm: "testproject:testrealm", Permission: rdbperms.PermListTestExonerations},
-					{Realm: "testproject:testrealm", Permission: rdbperms.PermListLimitedTestResults},
-				},
-			})
-			_, err = srv.QueryTestVariants(ctx, req)
-			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
-			assert.Loosely(t, err, should.ErrLike("resultdb.testExonerations.listLimited"))
 		})
 
 		t.Run(`Valid with limited list permission`, func(t *ftt.Test) {
@@ -556,60 +706,144 @@ func TestValidateQueryTestVariantsRequest(t *testing.T) {
 
 func TestDetermineListAccessLevel(t *testing.T) {
 	ftt.Run("determineListAccessLevel", t, func(t *ftt.Test) {
-		ctx := auth.WithState(testutil.SpannerTestContext(t), &authtest.FakeState{
-			Identity: "user:someone@example.com",
-			IdentityPermissions: []authtest.RealmPermission{
-				{Realm: "testproject:r1", Permission: rdbperms.PermListArtifacts},
-				{Realm: "testproject:r1", Permission: rdbperms.PermListTestExonerations},
-				{Realm: "testproject:r1", Permission: rdbperms.PermListTestResults},
-				{Realm: "testproject:r2", Permission: rdbperms.PermListLimitedTestExonerations},
-				{Realm: "testproject:r2", Permission: rdbperms.PermListLimitedTestResults},
-				{Realm: "testproject:r2", Permission: rdbperms.PermListTestExonerations},
-				{Realm: "testproject:r2", Permission: rdbperms.PermListTestResults},
-				{Realm: "testproject:r3", Permission: rdbperms.PermListLimitedTestExonerations},
-				{Realm: "testproject:r3", Permission: rdbperms.PermListLimitedTestResults},
-			},
-		})
-		testutil.MustApply(
-			ctx, t,
-			insert.Invocation("i0", pb.Invocation_ACTIVE, map[string]any{"Realm": "testproject:r0"}),
-			insert.Invocation("i1", pb.Invocation_ACTIVE, map[string]any{"Realm": "testproject:r1"}),
-			insert.Invocation("i2", pb.Invocation_ACTIVE, map[string]any{"Realm": "testproject:r2"}),
-			insert.Invocation("i2b", pb.Invocation_ACTIVE, map[string]any{"Realm": "testproject:r2"}),
-			insert.Invocation("i3", pb.Invocation_ACTIVE, map[string]any{"Realm": "testproject:r3"}),
-			insert.Invocation("i3b", pb.Invocation_ACTIVE, map[string]any{"Realm": "testproject:r3"}),
-		)
+		t.Run(`root invocation`, func(t *ftt.Test) {
+			ctx := testutil.SpannerTestContext(t)
+			testutil.MustApply(
+				ctx, t,
+				rootinvocations.InsertForTesting(rootinvocations.NewBuilder("root-inv1").WithRealm("testproject:rootrealm").Build())...,
+			)
+			req := &pb.QueryTestVariantsRequest{
+				Parent: "rootInvocations/root-inv",
+			}
 
-		t.Run("Access denied", func(t *ftt.Test) {
-			ids := invocations.NewIDSet(invocations.ID("i0"), invocations.ID("i2"))
-			accessLevel, err := determineListAccessLevel(ctx, ids)
-			assert.Loosely(t, appstatus.Code(err), should.Equal(codes.PermissionDenied))
-			assert.Loosely(t, accessLevel, should.Equal(testvariants.AccessLevelInvalid))
+			t.Run("not found", func(t *ftt.Test) {
+				req.Parent = "rootInvocations/root-missing"
+				accessLevel, err := determineListAccessLevel(ctx, req)
+				assert.Loosely(t, appstatus.Code(err), should.Equal(codes.NotFound))
+				assert.Loosely(t, accessLevel, should.Equal(testvariants.AccessLevelInvalid))
+			})
+			t.Run("Access denied", func(t *ftt.Test) {
+				t.Run("missing permissionListLimitedTestResults", func(t *ftt.Test) {
+					ctx := auth.WithState(ctx, &authtest.FakeState{
+						Identity: "user:someone@example.com",
+						IdentityPermissions: []authtest.RealmPermission{
+							{Realm: "testproject:rootrealm", Permission: rdbperms.PermListLimitedTestExonerations},
+						},
+					})
+					req.Parent = "rootInvocations/root-inv1"
+					accessLevel, err := determineListAccessLevel(ctx, req)
+					assert.Loosely(t, appstatus.Code(err), should.Equal(codes.PermissionDenied))
+					assert.Loosely(t, accessLevel, should.Equal(testvariants.AccessLevelInvalid))
+				})
+				t.Run("missing permissionListLimitedTestExonerations", func(t *ftt.Test) {
+					ctx := auth.WithState(ctx, &authtest.FakeState{
+						Identity: "user:someone@example.com",
+						IdentityPermissions: []authtest.RealmPermission{
+							{Realm: "testproject:rootrealm", Permission: rdbperms.PermListLimitedTestResults},
+						},
+					})
+					req.Parent = "rootInvocations/root-inv1"
+					accessLevel, err := determineListAccessLevel(ctx, req)
+					assert.Loosely(t, appstatus.Code(err), should.Equal(codes.PermissionDenied))
+					assert.Loosely(t, accessLevel, should.Equal(testvariants.AccessLevelInvalid))
+				})
+			})
+			t.Run("Limited access", func(t *ftt.Test) {
+				ctx := auth.WithState(ctx, &authtest.FakeState{
+					Identity: "user:someone@example.com",
+					IdentityPermissions: []authtest.RealmPermission{
+						{Realm: "testproject:rootrealm", Permission: rdbperms.PermListLimitedTestResults},
+						{Realm: "testproject:rootrealm", Permission: rdbperms.PermListLimitedTestExonerations},
+					},
+				})
+				req.Parent = "rootInvocations/root-inv1"
+				accessLevel, err := determineListAccessLevel(ctx, req)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, accessLevel, should.Equal(testvariants.AccessLevelLimited))
+			})
+			t.Run("Unrestricted access", func(t *ftt.Test) {
+				ctx := auth.WithState(ctx, &authtest.FakeState{
+					Identity: "user:someone@example.com",
+					IdentityPermissions: []authtest.RealmPermission{
+						{Realm: "testproject:rootrealm", Permission: rdbperms.PermListTestResults},
+						{Realm: "testproject:rootrealm", Permission: rdbperms.PermListTestExonerations},
+					},
+				})
+				req.Parent = "rootInvocations/root-inv1"
+				accessLevel, err := determineListAccessLevel(ctx, req)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, accessLevel, should.Equal(testvariants.AccessLevelUnrestricted))
+			})
 		})
-		t.Run("No common access level", func(t *ftt.Test) {
-			ids := invocations.NewIDSet(invocations.ID("i1"), invocations.ID("i3"))
-			accessLevel, err := determineListAccessLevel(ctx, ids)
-			assert.Loosely(t, appstatus.Code(err), should.Equal(codes.PermissionDenied))
-			assert.Loosely(t, accessLevel, should.Equal(testvariants.AccessLevelInvalid))
-		})
-		t.Run("Limited access", func(t *ftt.Test) {
-			ids := invocations.NewIDSet(invocations.ID("i2"), invocations.ID("i2b"),
-				invocations.ID("i3"), invocations.ID("i3b"))
-			accessLevel, err := determineListAccessLevel(ctx, ids)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, accessLevel, should.Equal(testvariants.AccessLevelLimited))
-		})
-		t.Run("Full access", func(t *ftt.Test) {
-			ids := invocations.NewIDSet(invocations.ID("i1"), invocations.ID("i2"),
-				invocations.ID("i2b"))
-			accessLevel, err := determineListAccessLevel(ctx, ids)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, accessLevel, should.Equal(testvariants.AccessLevelUnrestricted))
-		})
-		t.Run("No invocations", func(t *ftt.Test) {
-			accessLevel, err := determineListAccessLevel(ctx, invocations.NewIDSet())
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, accessLevel, should.Equal(testvariants.AccessLevelInvalid))
+
+		t.Run(`invocations`, func(t *ftt.Test) {
+			ctx := auth.WithState(testutil.SpannerTestContext(t), &authtest.FakeState{
+				Identity: "user:someone@example.com",
+				IdentityPermissions: []authtest.RealmPermission{
+					{Realm: "testproject:r1", Permission: rdbperms.PermListArtifacts},
+					{Realm: "testproject:r1", Permission: rdbperms.PermListTestExonerations},
+					{Realm: "testproject:r1", Permission: rdbperms.PermListTestResults},
+					{Realm: "testproject:r2", Permission: rdbperms.PermListLimitedTestExonerations},
+					{Realm: "testproject:r2", Permission: rdbperms.PermListLimitedTestResults},
+					{Realm: "testproject:r2", Permission: rdbperms.PermListTestExonerations},
+					{Realm: "testproject:r2", Permission: rdbperms.PermListTestResults},
+					{Realm: "testproject:r3", Permission: rdbperms.PermListLimitedTestExonerations},
+					{Realm: "testproject:r3", Permission: rdbperms.PermListLimitedTestResults},
+				},
+			})
+			testutil.MustApply(
+				ctx, t,
+				insert.Invocation("i0", pb.Invocation_ACTIVE, map[string]any{"Realm": "testproject:r0"}),
+				insert.Invocation("i1", pb.Invocation_ACTIVE, map[string]any{"Realm": "testproject:r1"}),
+				insert.Invocation("i2", pb.Invocation_ACTIVE, map[string]any{"Realm": "testproject:r2"}),
+				insert.Invocation("i2b", pb.Invocation_ACTIVE, map[string]any{"Realm": "testproject:r2"}),
+				insert.Invocation("i3", pb.Invocation_ACTIVE, map[string]any{"Realm": "testproject:r3"}),
+				insert.Invocation("i3b", pb.Invocation_ACTIVE, map[string]any{"Realm": "testproject:r3"}),
+			)
+			req := &pb.QueryTestVariantsRequest{
+				Invocations: []string{"invocations/inv0"},
+			}
+			t.Run("not found", func(t *ftt.Test) {
+				req.Invocations = []string{"invocations/i2", "invocations/missing"}
+				accessLevel, err := determineListAccessLevel(ctx, req)
+				assert.Loosely(t, appstatus.Code(err), should.Equal(codes.NotFound))
+				assert.Loosely(t, accessLevel, should.Equal(testvariants.AccessLevelInvalid))
+			})
+			t.Run("Access denied", func(t *ftt.Test) {
+				req.Invocations = []string{"invocations/i0", "invocations/i2"}
+
+				accessLevel, err := determineListAccessLevel(ctx, req)
+				assert.Loosely(t, appstatus.Code(err), should.Equal(codes.PermissionDenied))
+				assert.Loosely(t, accessLevel, should.Equal(testvariants.AccessLevelInvalid))
+			})
+			t.Run("No common access level", func(t *ftt.Test) {
+				req.Invocations = []string{"invocations/i1", "invocations/i3"}
+
+				accessLevel, err := determineListAccessLevel(ctx, req)
+				assert.Loosely(t, appstatus.Code(err), should.Equal(codes.PermissionDenied))
+				assert.Loosely(t, accessLevel, should.Equal(testvariants.AccessLevelInvalid))
+			})
+			t.Run("Limited access", func(t *ftt.Test) {
+				req.Invocations = []string{"invocations/i2", "invocations/i2b", "invocations/i3", "invocations/i3b"}
+
+				accessLevel, err := determineListAccessLevel(ctx, req)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, accessLevel, should.Equal(testvariants.AccessLevelLimited))
+			})
+			t.Run("Full access", func(t *ftt.Test) {
+				req.Invocations = []string{"invocations/i1", "invocations/i2", "invocations/i2b"}
+
+				accessLevel, err := determineListAccessLevel(ctx, req)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, accessLevel, should.Equal(testvariants.AccessLevelUnrestricted))
+			})
+			t.Run("No invocations", func(t *ftt.Test) {
+				req.Invocations = []string{}
+
+				accessLevel, err := determineListAccessLevel(ctx, req)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, accessLevel, should.Equal(testvariants.AccessLevelInvalid))
+			})
 		})
 	})
 }
