@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d021e754_4bb262b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-25T21:02:04Z",
+      "side": 1,
+      "message": "You are correct on the deployment - just make sure you wait some time after this is submitted before running the deployment command for the new tarballs to be built and the tarball references for dev to be updated.",
+      "revId": "7260f315c21dd79766538e50c58bc5483749eeca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b0da632_dc14d7ef",
+        "filename": "logdog/appengine/cmd/coordinator/static/static/js/test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-25T21:02:04Z",
+      "side": 1,
+      "message": "remove debug print",
+      "revId": "7260f315c21dd79766538e50c58bc5483749eeca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8d10d19_0056f8a5",
+        "filename": "logdog/appengine/coordinator/flex/logs/http.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-25T21:02:04Z",
+      "side": 1,
+      "message": "Can you please add a brief comment explaining why this is here?  Perhaps also a TODO bug reference.",
+      "revId": "7260f315c21dd79766538e50c58bc5483749eeca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
