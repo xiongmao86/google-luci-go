@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a44d9888_65890409",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-25T15:04:39Z",
+      "side": 1,
+      "message": "I did quite a lot of cssing and I think now it\u0027s better than the original IMO. Let me know what do you think",
+      "parentUuid": "de672073_f1ff1074",
+      "revId": "9d570d133ec741e2d4c78fa9780145f4e5644907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32a05d61_8a31cfaf",
         "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2025-09-24T16:41:37Z",
       "side": 1,
       "message": "When sorting by multiple columns, some numbers are being cropped: https://screenshot.googleplex.com/9zaytQc4eFdMxTp",
+      "range": {
+        "startLine": 532,
+        "startChar": 7,
+        "endLine": 532,
+        "endChar": 14
+      },
+      "revId": "9d570d133ec741e2d4c78fa9780145f4e5644907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a46677a_7199fc6e",
+        "filename": "milo/ui/src/fleet/pages/repairs/repairs_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-25T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32a05d61_8a31cfaf",
       "range": {
         "startLine": 532,
         "startChar": 7,
