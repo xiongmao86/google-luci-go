@@ -330,6 +330,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60b13e8e_ef66fab2",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-25T01:45:50Z",
+      "side": 1,
+      "message": "Sorry, I meant \"amount of setup\" in the software engineer mental load-to-understand-the-test sense 😊. This stuff ends up running again and again for every sub-case but that\u0027s fine.",
+      "parentUuid": "161170e2_aafef2d2",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 7
+      },
+      "revId": "5610be26f20d0be13c2b275e5c97bf527e3c4713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "028aa21a_4889083c",
