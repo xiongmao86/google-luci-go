@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aec9e9f2_971589a2",
+        "filename": "milo/ui/src/common/tools/url_utils/url_utils.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-25T02:34:12Z",
+      "side": 1,
+      "message": "delete?",
+      "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3bcae236_36b54ece",
         "filename": "milo/ui/src/core/routes/routes.ts",
         "patchSetId": 7
@@ -49,6 +66,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2919eb35_c2b30c65",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/invocation_header.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-25T02:34:12Z",
+      "side": 1,
+      "message": "should there be an else { return undefined;} here?\n\nIf producer resource is set to somehing else there is no need to fall back on the name right?",
+      "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f13a08bc_68579999",
+        "filename": "milo/ui/src/test_investigation/components/invocation_page/test_variants_table.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-25T02:34:12Z",
+      "side": 1,
+      "message": "Probably give this a more descriptive name, we could have other \"legacy mode\"s in the future.\n\nisLegacyInvocation perhaps?",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 14
+      },
+      "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "567caad0_750a91f2",
+        "filename": "milo/ui/src/test_investigation/components/redirect_back_banner/redirect_back_banner.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-25T02:34:12Z",
+      "side": 1,
+      "message": "This is the same as in another file?",
+      "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f98e284_42077f1f",
         "filename": "milo/ui/src/test_investigation/components/test_info/context/provider.tsx",
         "patchSetId": 7
@@ -66,6 +140,205 @@
         "endLine": 5,
         "endChar": 13
       },
+      "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adafedf3_bcf9d50c",
+        "filename": "milo/ui/src/test_investigation/components/test_info/context/provider.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-25T02:34:12Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cd8baa9_56324f7e",
+        "filename": "milo/ui/src/test_investigation/components/test_info/context/provider.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-25T02:34:12Z",
+      "side": 1,
+      "message": "remove second line of comment",
+      "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfa6c332_cf49a865",
+        "filename": "milo/ui/src/test_investigation/components/test_info/context/provider.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-25T02:34:12Z",
+      "side": 1,
+      "message": "Optional: This is the same as the other file.  worth extracting somehow?",
+      "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d19a6a44_c34581de",
+        "filename": "milo/ui/src/test_investigation/components/test_info/context/provider.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-25T02:34:12Z",
+      "side": 1,
+      "message": "Comments here seem superfluous.",
+      "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e092084b_186555f4",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/history_rate_display/history_rate_display_section.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-25T02:34:12Z",
+      "side": 1,
+      "message": "Same code again\n\nmaybe anyInvocationSources(anyInvocation)?",
+      "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50769037_92c55e9a",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/overview_actions_section.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-25T02:34:12Z",
+      "side": 1,
+      "message": "same again",
+      "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02fc5f57_0198e3ed",
+        "filename": "milo/ui/src/test_investigation/components/test_info/recommendation/analysis_utils.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-25T02:34:12Z",
+      "side": 1,
+      "message": "and again... (will stop now but this is in more places in this and other files)",
+      "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bacff639_fea5928e",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/context/context.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-25T02:34:12Z",
+      "side": 1,
+      "message": "opinion only:  expandedNodes, toggleNodeExpansion and onSelectTestVariant feel like they should remain props to me rather than being hidden in context.  The top level data (isLoading, hierarchyTree and failureReasonTree) also feel like they should be separated out from the other pieces of context here.\n\nYou don\u0027t need to change this, just wanted my 2c.",
+      "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b61db39_add81a84",
+        "filename": "milo/ui/src/test_investigation/pages/invocation_page/invocation_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-25T02:34:12Z",
+      "side": 1,
+      "message": "isLegacyInvocation?",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 95,
+        "endChar": 20
+      },
+      "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7a0f316_c0639a36",
+        "filename": "milo/ui/src/test_investigation/pages/test_investigate_page/test_investigate_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-25T02:34:12Z",
+      "side": 1,
+      "message": "isLegacyInvocation",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 20
+      },
+      "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d422073b_2b1d9b33",
+        "filename": "milo/ui/src/test_investigation/pages/test_investigate_page/test_investigate_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-09-25T02:34:12Z",
+      "side": 1,
+      "message": "Remove comment",
       "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
