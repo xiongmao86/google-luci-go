@@ -282,6 +282,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ee3942c_24d5ad4a",
+        "filename": "milo/ui/src/test_investigation/components/test_navigation_drawer/context/provider.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-09-25T06:34:17Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 80
+      },
+      "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b61db39_add81a84",
         "filename": "milo/ui/src/test_investigation/pages/invocation_page/invocation_page.tsx",
         "patchSetId": 7
@@ -298,6 +321,29 @@
         "startChar": 8,
         "endLine": 95,
         "endChar": 20
+      },
+      "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "612a5237_10f4d6d9",
+        "filename": "milo/ui/src/test_investigation/pages/test_investigate_page/test_investigate_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-09-25T06:34:17Z",
+      "side": 1,
+      "message": "is this intended?",
+      "range": {
+        "startLine": 5,
+        "startChar": 11,
+        "endLine": 5,
+        "endChar": 14
       },
       "revId": "28b0d623b9bda657171692ee26e7f426ecb613fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
