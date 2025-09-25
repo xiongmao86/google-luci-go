@@ -263,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac27fb4f_5c1adfbd",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-09-25T06:31:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5c3004b_620935cf",
+      "revId": "f55e24627e7dc3fb435744c81afa1d54ed201636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29fdc3fd_d4cbc9ba",
@@ -276,6 +294,24 @@
       "writtenOn": "2025-09-23T04:26:46Z",
       "side": 1,
       "message": "nit: to make it more robust check `ants-`",
+      "revId": "f55e24627e7dc3fb435744c81afa1d54ed201636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c2d202_b5dde1f7",
+        "filename": "milo/ui/src/test_investigation/utils/test_info_utils.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-09-25T06:31:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29fdc3fd_d4cbc9ba",
       "revId": "f55e24627e7dc3fb435744c81afa1d54ed201636",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
