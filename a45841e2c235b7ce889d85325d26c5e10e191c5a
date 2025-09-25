@@ -16,6 +16,24 @@
       "message": "I don\u0027t know why, but the latest `22.*` version we have is https://chrome-infra-packages.appspot.com/p/infra/3pp/tools/nodejs/linux-amd64/+/version:3@22.9.0\n\nThere\u0027s no `\u003e\u003d22.10\u0027.\n\nLatest `23.*` is https://chrome-infra-packages.appspot.com/p/infra/3pp/tools/nodejs/linux-amd64/+/version:3@23.11.0\n\nLatest `24.*` is https://chrome-infra-packages.appspot.com/p/infra/3pp/tools/nodejs/linux-amd64/+/version:3@24.9.0",
       "revId": "a45841e2c235b7ce889d85325d26c5e10e191c5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b3b296_8650f195",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-09-25T22:26:41Z",
+      "side": 1,
+      "message": "We probably need to update https://chromium.googlesource.com/infra/infra/+/refs/heads/main/3pp/nodejs20/fetch.py#18 and related 3pp configs",
+      "parentUuid": "97fe5471_02e512aa",
+      "revId": "a45841e2c235b7ce889d85325d26c5e10e191c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
