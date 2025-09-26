@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a1a8dd1_7eb584b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2025-09-26T18:07:48Z",
+      "side": 1,
+      "message": "Mostly worked! Just these fix-ups, then we\u0027ll work on adding a copy of the actual viewer.",
+      "revId": "4238e62511330c28abcab16ad5ebd62128506095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
