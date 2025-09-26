@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02bc53d9_a66a7268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-26T03:19:52Z",
+      "side": 1,
+      "message": "🎉",
+      "revId": "e0b3036ec51eec50789cf0c319d4b4a93a7cf8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5ca300_30534211",
+        "filename": "resultdb/internal/services/resultdb/query_test_variants_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-26T03:19:52Z",
+      "side": 1,
+      "message": "nit: tested",
+      "range": {
+        "startLine": 91,
+        "startChar": 54,
+        "endLine": 91,
+        "endChar": 59
+      },
+      "revId": "e0b3036ec51eec50789cf0c319d4b4a93a7cf8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f3278d8_103f61bb",
+        "filename": "resultdb/internal/services/resultdb/query_test_variants_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-26T03:19:52Z",
+      "side": 1,
+      "message": "optional: add a little bit more of the error text so that we can see the error is what we think it is",
+      "range": {
+        "startLine": 117,
+        "startChar": 41,
+        "endLine": 117,
+        "endChar": 42
+      },
+      "revId": "e0b3036ec51eec50789cf0c319d4b4a93a7cf8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d709a08_c2261e6d",
+        "filename": "resultdb/internal/services/resultdb/query_test_variants_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-26T03:19:52Z",
+      "side": 1,
+      "message": "optional: missing",
+      "range": {
+        "startLine": 795,
+        "startChar": 47,
+        "endLine": 795,
+        "endChar": 56
+      },
+      "revId": "e0b3036ec51eec50789cf0c319d4b4a93a7cf8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d6d75b_e56fe043",
+        "filename": "resultdb/internal/services/resultdb/query_test_variants_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-26T03:19:52Z",
+      "side": 1,
+      "message": "tiny nit: these cases have inconsistent capitalization, maybe stick to lowercase everywhere?",
+      "range": {
+        "startLine": 821,
+        "startChar": 10,
+        "endLine": 821,
+        "endChar": 11
+      },
+      "revId": "e0b3036ec51eec50789cf0c319d4b4a93a7cf8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c3730e3_95303be6",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-26T03:19:52Z",
+      "side": 1,
+      "message": "grammar nit:  `from (see RootInvocation.name).` or `from. (See RootInvocation.name.)`",
+      "range": {
+        "startLine": 615,
+        "startChar": 70,
+        "endLine": 615,
+        "endChar": 73
+      },
+      "revId": "e0b3036ec51eec50789cf0c319d4b4a93a7cf8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
