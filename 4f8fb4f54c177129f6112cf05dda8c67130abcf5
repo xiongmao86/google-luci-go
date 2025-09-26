@@ -16,6 +16,23 @@
       "message": "Are you okay to be removed from the loop for iterating on the static files?",
       "revId": "4f8fb4f54c177129f6112cf05dda8c67130abcf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3745abf_ac5da68e",
+        "filename": "logdog/appengine/cmd/coordinator/static/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 3777845
+      },
+      "writtenOn": "2025-09-26T21:22:35Z",
+      "side": 1,
+      "message": "Oh so I don\u0027t have a chromium.org account. Use my Google account martinkong@google.com.",
+      "revId": "4f8fb4f54c177129f6112cf05dda8c67130abcf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
