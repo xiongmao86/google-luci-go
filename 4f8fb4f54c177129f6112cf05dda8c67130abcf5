@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ff3063_1227ac2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2025-09-26T20:22:29Z",
+      "side": 1,
+      "message": "Are you okay to be removed from the loop for iterating on the static files?",
+      "revId": "4f8fb4f54c177129f6112cf05dda8c67130abcf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
