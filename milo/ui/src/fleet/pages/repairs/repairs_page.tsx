@@ -12,11 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import DoneIcon from '@mui/icons-material/Done';
 import ErrorIcon from '@mui/icons-material/Error';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import WarningIcon from '@mui/icons-material/Warning';
-import { Alert, Chip, Divider, Typography } from '@mui/material';
+import { Alert, Button, Chip, Divider, Typography } from '@mui/material';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import _ from 'lodash';
 import {
@@ -24,7 +25,7 @@ import {
   MRT_ColumnDef,
   MRT_PaginationState,
 } from 'material-react-table';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
@@ -38,6 +39,9 @@ import {
   prevPageTokenUpdater,
   usePagerContext,
 } from '@/common/components/params_pager';
+import { CopySnackbar } from '@/fleet/components/actions/copy/copy_snackbar';
+import { FCDataTableCopy } from '@/fleet/components/fc_data_table/fc_data_table_copy';
+import { useFCDataTable } from '@/fleet/components/fc_data_table/use_fc_data_table';
 import { FilterBarOld } from '@/fleet/components/filter_dropdown/filter_bar_old';
 import {
   filtersUpdater,
@@ -55,7 +59,6 @@ import {
 } from '@/fleet/hooks/order_by';
 import { useFleetConsoleClient } from '@/fleet/hooks/prpc_clients';
 import { usePlatform } from '@/fleet/hooks/usePlatform';
-import { useFCDataTable } from '@/fleet/hooks/use_fc_data_table';
 import { FleetHelmet } from '@/fleet/layouts/fleet_helmet';
 import { colors } from '@/fleet/theme/colors';
 import { OptionCategory, SelectedOptions } from '@/fleet/types';
@@ -504,6 +507,11 @@ export const RepairListPage = ({ platform }: { platform: Platform }) => {
   );
 
   const table = useFCDataTable({
+    positionToolbarAlertBanner: 'none',
+    enableRowSelection: true,
+    renderTopToolbarCustomActions: ({ table }) => (
+      <FCDataTableCopy table={table} />
+    ),
     columns: Object.values(COLUMNS),
     data: repairMetricsList.data?.repairMetrics.map(getRow) ?? [],
     getRowId: (row) => row.lab_name + row.host_group + row.run_target,
