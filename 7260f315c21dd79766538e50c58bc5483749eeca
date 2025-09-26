@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36849ee4_3e511a53",
+        "filename": "logdog/appengine/cmd/coordinator/static/static/js/test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2025-09-26T02:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b0da632_dc14d7ef",
+      "revId": "7260f315c21dd79766538e50c58bc5483749eeca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8d10d19_0056f8a5",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-25T21:02:04Z",
       "side": 1,
       "message": "Can you please add a brief comment explaining why this is here?  Perhaps also a TODO bug reference.",
+      "revId": "7260f315c21dd79766538e50c58bc5483749eeca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25d3e8ee_6163f54e",
+        "filename": "logdog/appengine/coordinator/flex/logs/http.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2025-09-26T02:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8d10d19_0056f8a5",
       "revId": "7260f315c21dd79766538e50c58bc5483749eeca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
