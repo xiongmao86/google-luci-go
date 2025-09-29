@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a1a20bd_a10054ff",
+        "filename": "resultdb/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-09-29T06:49:21Z",
+      "side": 1,
+      "message": "Yes, that\u0027s my intent. I think it would be cleaner to create a new proto as a new entry point because we will eventually want to deprecate the legacy usages.\n\nIIUC, the root invocation finalization itself without recursively finalizing the child work units should be straightforward. I will mainly focus on the root invocation part first, and then work with Beining for the work unit part.\n\nFYI @beining@google.com",
+      "parentUuid": "5e9d2920_2a52293e",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "08885fe5c36cb35432a42f2bf4f95bce16455823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3395fb1_ac718dad",
