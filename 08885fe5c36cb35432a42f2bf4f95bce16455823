@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e9d2920_2a52293e",
+        "filename": "resultdb/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-29T06:05:30Z",
+      "side": 1,
+      "message": "(If the above captures your intent, I don\u0027t mind if you do a new TryFinalizeRootInvocation message or add a new field to the existing message as you did in your updated CL ... but if adding to the existing message maybe comment that only one will be set at a time.)",
+      "parentUuid": "4d2b8162_b2574ee3",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "08885fe5c36cb35432a42f2bf4f95bce16455823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3395fb1_ac718dad",
         "filename": "resultdb/proto/v1/notification.proto",
         "patchSetId": 1
