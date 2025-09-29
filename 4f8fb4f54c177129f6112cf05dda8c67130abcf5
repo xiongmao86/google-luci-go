@@ -33,6 +33,24 @@
       "message": "Oh so I don\u0027t have a chromium.org account. Use my Google account martinkong@google.com.",
       "revId": "4f8fb4f54c177129f6112cf05dda8c67130abcf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9ec0165_1373fbd3",
+        "filename": "logdog/appengine/cmd/coordinator/static/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2025-09-29T14:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3745abf_ac5da68e",
+      "revId": "4f8fb4f54c177129f6112cf05dda8c67130abcf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
