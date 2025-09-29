@@ -23,11 +23,17 @@ option go_package = "go.chromium.org/luci/resultdb/internal/tasks/taskspb";
 
 message TryFinalizeInvocation {
   string invocation_id = 1;
+  string root_invocation_id = 2;
 }
 
 message NotifyInvocationFinalized {
   // The message to publish to Cloud Pub/Sub.
   luci.resultdb.v1.InvocationFinalizedNotification message = 1;
+}
+
+message NotifyRootInvocationFinalized {
+  // The message to publish to Cloud Pub/Sub.
+  luci.resultdb.v1.RootInvocationFinalizedNotification message = 1;
 }
 
 message ExportInvocationTestResultsToBQ {
