@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d2b8162_b2574ee3",
+        "filename": "resultdb/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-29T06:02:05Z",
+      "side": 1,
+      "message": "Ah, I see - IIUC you want to refactor the finalizer tasks a bit so we don\u0027t have to pass the legacy invocation ID equivalent to a root invocation ID. \n\nIt probably is cleaner to do it this way. But as the root invocation/work unit finalizer is in flux there is a risk that any work you do on finalizer.go may be throw-away work.\n\nI think we will have more clarity as to path forward for the Finalizer in the next week or so when Beining starts work on the work unit/root invocation finalizer. I\u0027ll leave it up to you if you want to do this now or wait we get clarity.",
+      "parentUuid": "92cdafce_342bab1b",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "08885fe5c36cb35432a42f2bf4f95bce16455823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3395fb1_ac718dad",
         "filename": "resultdb/proto/v1/notification.proto",
         "patchSetId": 1

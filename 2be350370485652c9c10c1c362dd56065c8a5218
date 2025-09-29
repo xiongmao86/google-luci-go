@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2ade545_a808e9cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-29T06:02:05Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "2be350370485652c9c10c1c362dd56065c8a5218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a7381f_90777dbc",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-29T06:02:05Z",
+      "side": 1,
+      "message": "optional: suggest to name this simply `root_invocation`, the suffix \"_info\" does not add much and in the case we need to pass the whole Root Invocation down the line we can change the message type from RootInvocationInfo to RootInvocation*.\n\n(*It should be compatible because Pub/sub messages are serialized as JSONPB and would look to the listener like field additions.)",
+      "range": {
+        "startLine": 86,
+        "startChar": 23,
+        "endLine": 86,
+        "endChar": 43
+      },
+      "revId": "2be350370485652c9c10c1c362dd56065c8a5218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
