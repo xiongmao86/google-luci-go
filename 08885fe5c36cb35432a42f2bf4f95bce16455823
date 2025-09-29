@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92cdafce_342bab1b",
+        "filename": "resultdb/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-09-29T05:42:48Z",
+      "side": 1,
+      "message": "I see. For the existing TryFinalizeInvocation, do we prefer to re-use the existing `invocation_id` field or add a new `root_invocation_id` field?",
+      "parentUuid": "6cebb500_e7a16da8",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "08885fe5c36cb35432a42f2bf4f95bce16455823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3395fb1_ac718dad",
         "filename": "resultdb/proto/v1/notification.proto",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-29T05:22:29Z",
       "side": 1,
       "message": "Given the current intent is to turn down legacy invocations next year...\nI am wondering if it will be cleaner to have this pub/sub only carry the Root Invocations and using the legacy pub/sub for the legacy invocations.\n\nFor Android clients this will make the API surface slightly simpler, and for LUCI Analysis it would listen to both until it was time to turn down the legacy invocations. WDYT?",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 28
+      },
+      "revId": "08885fe5c36cb35432a42f2bf4f95bce16455823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d2065b8_9f043028",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-09-29T05:42:48Z",
+      "side": 1,
+      "message": "Agree that it\u0027s cleaner to separate them if possible. It\u0027s simpler to implement the actual logic behind the scene as well without checking the field existence.\n\nUpdated the proto to keep it for root invocation only.",
+      "parentUuid": "b3395fb1_ac718dad",
       "range": {
         "startLine": 128,
         "startChar": 8,
@@ -60,6 +108,30 @@
       "writtenOn": "2025-09-29T05:22:29Z",
       "side": 1,
       "message": "Can we hold off landing this one for a bit?\n\nAs it is, we don\u0027t have the triggering for this pub/sub yet, and batching is being discussed in the Finalizer design which may influence the preferred design here (we may want to notify on batches of Work Units instead of the individual items).",
+      "range": {
+        "startLine": 201,
+        "startChar": 8,
+        "endLine": 201,
+        "endChar": 42
+      },
+      "revId": "08885fe5c36cb35432a42f2bf4f95bce16455823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "994cd3db_2f6716c5",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-09-29T05:42:48Z",
+      "side": 1,
+      "message": "Sounds good. Removed this proto.",
+      "parentUuid": "5b8dda23_de0daedd",
       "range": {
         "startLine": 201,
         "startChar": 8,
