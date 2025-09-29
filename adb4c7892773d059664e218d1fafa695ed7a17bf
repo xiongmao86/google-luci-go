@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9201a77a_95c33eab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-09-29T17:46:13Z",
+      "side": 1,
+      "message": "LGTM - thanks for catching this! \n\nTo followup on the broader test typescript issue, could you file a LUCI UI bug and add it to our hotlist for tracking Fleet Console team requests for broader LUCI UI improvements? http://b/hotlists/6281274",
+      "revId": "adb4c7892773d059664e218d1fafa695ed7a17bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
