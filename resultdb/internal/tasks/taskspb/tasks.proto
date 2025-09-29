@@ -25,9 +25,18 @@ message TryFinalizeInvocation {
   string invocation_id = 1;
 }
 
+message TryFinalizeRootInvocation {
+  string root_invocation_id = 1;
+}
+
 message NotifyInvocationFinalized {
   // The message to publish to Cloud Pub/Sub.
   luci.resultdb.v1.InvocationFinalizedNotification message = 1;
+}
+
+message NotifyRootInvocationFinalized {
+  // The message to publish to Cloud Pub/Sub.
+  luci.resultdb.v1.RootInvocationFinalizedNotification message = 1;
 }
 
 message ExportInvocationTestResultsToBQ {
