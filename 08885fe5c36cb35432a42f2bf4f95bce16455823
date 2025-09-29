@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7bac088_d7e2fb5a",
+        "filename": "resultdb/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-09-29T07:24:57Z",
+      "side": 1,
+      "message": "Synced with Beining. Since the entry point of finalizing root invocations has not been decided yet, I removed the `TryFinalizeRootInvocation` proto.",
+      "parentUuid": "5a1a20bd_a10054ff",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "08885fe5c36cb35432a42f2bf4f95bce16455823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3395fb1_ac718dad",
