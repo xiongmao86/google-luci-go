@@ -26,6 +26,50 @@ import {
   TestVariantStatus,
 } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_variant.pb';
 
+const VIRTUAL_TARGET_PREFIXES = [
+  'aosp_cf_',
+  'cf_',
+  'cuttlestone_',
+  'gce_',
+  'widevine_rikers_devWb_protected_cf_',
+  'widevine_rikers_devWb_unprotected_cf_',
+  'widevine_rikers_dev_protected_cf_',
+  'widevine_rikers_dev_unprotected_cf_',
+  'widevine_rikers_dogfood_protected_cf_',
+  'widevine_rikers_dogfood_unprotected_cf_',
+  'widevine_rikers_release_protected_cf_',
+  'widevine_rikers_release_unprotected_cf_',
+  'wvr_devWb_protected_cf_',
+  'wvr_devWb_unprotected_cf_',
+  'wvr_dev_protected_cf_',
+  'wvr_dev_unprotected_cf_',
+  'wvr_dogfood_protected_cf_',
+  'wvr_dogfood_unprotected_cf_',
+  'wvr_release_protected_cf_',
+  'wvr_release_unprotected_cf_',
+];
+
+export declare interface ForrestQueryParams {
+  [key: string]: string | undefined;
+  forrest_run_id?: string;
+  bisection_id?: string;
+  build_type?: BuildType | 'cl'; // allow 'cl' for backwards compatibility
+  run_type?: RunType.BUILD | RunType.TEST | RunType.BISECTION;
+  start_build_id?: string;
+  end_build_id?: string;
+  test_name?: string;
+  build_targets?: string;
+  bisection_type?: BisectionType.TEST | BisectionType.BUILD;
+  changes?: string;
+  build_id?: string;
+  branch?: string;
+  atest_command?: string;
+  source?: string;
+  product?: string;
+  deflake_strategy?: RetryStrategy;
+  deflake_count?: string;
+}
+
 export interface FormattedCLInfo {
   display: string;
   url: string;
@@ -276,4 +320,41 @@ export function isAnTSInvocation(invocationName: string) {
     return invocation.startsWith('ants-');
   }
   return false;
+}
+
+/**
+ * Determines if the target passed can be booted on acloud or not.
+ */
+export function isVirtualTarget(targetName: string | null | undefined) {
+  if (!targetName) {
+    return false;
+  }
+
+  return VIRTUAL_TARGET_PREFIXES.some((prefix) =>
+    targetName.startsWith(prefix),
+  );
+}
+
+/**
+ * Generates a link for the forrest bisection form with alqueryStringParamsl
+ * query parameters.
+ */
+export function getForrestUrl(params: ForrestQueryParams) {
+  return `${FORREST_CREATE_URL}?${generateForrestQueryParams(params)}`;
+}
+
+/**
+ * generates Forrest query params
+ */
+export function generateForrestQueryParams(
+  params: ForrestQueryParams,
+  paramBuilder: URLSearchParamsType = new URLSearchParams(),
+) {
+  // TODO(b/111436067) pass params directly to constructor.
+  for (const key of Object.keys(params)) {
+    if (params[key] != null) {
+      paramBuilder.append(key, params[key]);
+    }
+  }
+  return paramBuilder.toString();
 }

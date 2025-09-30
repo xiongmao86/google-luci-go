@@ -34,6 +34,7 @@ import { useInvocation, useTestVariant } from '@/test_investigation/context';
 import {
   isAnTSInvocation,
   getInvocationTag,
+  isVirtualTarget,
 } from '../../../utils/test_info_utils';
 
 function getAtestCommand(
@@ -81,6 +82,8 @@ function getAtestCommand(
 export function RerunButton() {
   const testVariant = useTestVariant();
   const invocation = useInvocation();
+  console.log(invocation);
+  console.log(testVariant);
 
   const [snackbarOpen, setSnackbarOpen] = useState(false);
   const isAnTS = useMemo(
@@ -164,6 +167,53 @@ export function RerunButton() {
     setSnackbarOpen(true);
     handleCloseMenu();
   };
+
+  /** Generate the rerun command for atest via ABTD. */
+  function getAbtdAtestLink(): string {
+    const command = getAtestCommand(testVariant, {
+      omitAtest: true,
+      omitExtraArgs: true,
+    });
+    return getForrestLink(command ?? undefined);
+  }
+
+  function getForrestLink(atestCommand?: string): string {
+    const targets = [
+      invocation?.properties?.primaryBuild?.buildTarget ?? undefined,
+      ...(invocation?.properties?.extraBuilds ?? []).map(
+        (build: { buildTarget: string }) => build?.buildTarget ?? undefined,
+      ),
+    ].filter((target): target is string => target !== null);
+
+    // ABTD assumes the test name is an ATP config. If rerunning from atest or if
+    // the config does not come from ATP, then leave testName unset. Otherwise, it
+    // will override the atest command.
+    const testName =
+      atestCommand === null && invocation.properties?.scheduler === 'ATP'
+        ? (invocation?.name ?? undefined)
+        : undefined;
+
+    // ABTD needs a product to be set when running atest on a target which
+    // is not
+    // a virtual device target.
+    const product =
+      atestCommand !== null &&
+      !isVirtualTarget(
+        invocation?.properties?.primaryBuild?.buildTarget ?? undefined,
+      )
+        ? (getInvocationTag(invocation?.tags, 'run_target') ?? undefined)
+        : undefined;
+
+    return getForrestUrl({
+      build_type: BuildType.BUILD_ID,
+      run_type: RunType.TEST,
+      test_name: testName,
+      build_targets: targets.length > 0 ? targets.join(',') : undefined,
+      build_id: result.invocation.primaryBuild?.buildId ?? undefined,
+      atest_command: atestCommand,
+      product,
+    });
+  }
 
   // TODO(b/445559255): conditionally render 'test case' or 'module' in rerun button labels when module page available.
   return (
