@@ -268,3 +268,12 @@ export function getTestVariantURL(
   }
   return '#';
 }
+
+export function isAnTSInvocation(invocationName: string) {
+  const prefix = 'invocations/';
+  if (invocationName.startsWith(prefix)) {
+    const invocation = invocationName.substring(prefix.length);
+    return invocation.startsWith('ants-');
+  }
+  return false;
+}
