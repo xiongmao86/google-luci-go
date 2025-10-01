@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13581012_abb7bd81",
+        "filename": "milo/ui/src/test_investigation/pages/test_investigate_page/test_investigate_page.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-01T21:32:32Z",
+      "side": 1,
+      "message": "delete",
+      "revId": "a27dd7ff7231c9864560039240a539abdc420c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
