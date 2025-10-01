@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c484a38_c594e818",
+        "filename": "analysis/internal/changepoints/bayesian/bayesian.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-01T05:58:00Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "c7ea63b0_78436c31",
+      "range": {
+        "startLine": 24,
+        "startChar": 58,
+        "endLine": 25,
+        "endChar": 12
+      },
+      "revId": "6454b74b7df41789af07e8d1f9d81db81867e632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac9eff64_79225a58",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-10-01T00:53:38Z",
       "side": 1,
       "message": "Presence",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "6454b74b7df41789af07e8d1f9d81db81867e632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd1264fd_1897828c",
+        "filename": "analysis/internal/changepoints/bayesian/bayesian.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-01T05:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac9eff64_79225a58",
       "range": {
         "startLine": 29,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f894fe4a_e80e7340",
+        "filename": "analysis/internal/changepoints/bayesian/bayesian.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-01T05:58:00Z",
+      "side": 1,
+      "message": "This is a reference to text below, changed to **",
+      "parentUuid": "514b13a2_21a35497",
+      "range": {
+        "startLine": 63,
+        "startChar": 51,
+        "endLine": 63,
+        "endChar": 52
+      },
+      "revId": "6454b74b7df41789af07e8d1f9d81db81867e632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80902b6c_1d952cb4",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-10-01T00:53:38Z",
       "side": 1,
       "message": "Nits: wording: I think the word \"sequential\" does not actually imply \"with no gap\", while in our case, I think we need the \"with no gap\" constraint.\n\nSee https://screenshot.googleplex.com/4UBWdNNEqVkjbjZ\n\nMaybe SourcePositionsConsecutive or SourcePositionsSuccessive?",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 26
+      },
+      "revId": "6454b74b7df41789af07e8d1f9d81db81867e632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3512d5e_8c2c4535",
+        "filename": "analysis/internal/changepoints/bayesian/bayesian.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-01T05:58:00Z",
+      "side": 1,
+      "message": "Thank you",
+      "parentUuid": "80902b6c_1d952cb4",
       "range": {
         "startLine": 80,
         "startChar": 1,
@@ -127,6 +223,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc4bff1_4b8eb4b0",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-01T05:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76a4e51a_ef31b045",
+      "revId": "6454b74b7df41789af07e8d1f9d81db81867e632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a70aa6eb_cafa4703",
@@ -140,6 +254,30 @@
       "writtenOn": "2025-10-01T00:53:38Z",
       "side": 1,
       "message": "Nits: \"(\"\n\nIf start_position is exclusive, I suggest we use (start_position, end_position] to denote that.",
+      "range": {
+        "startLine": 86,
+        "startChar": 26,
+        "endLine": 86,
+        "endChar": 27
+      },
+      "revId": "6454b74b7df41789af07e8d1f9d81db81867e632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfff762b_d2aa439c",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-01T05:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a70aa6eb_cafa4703",
       "range": {
         "startLine": 86,
         "startChar": 26,
@@ -173,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75430e9c_d4cc823f",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-01T05:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b818120_a692e3c8",
+      "range": {
+        "startLine": 92,
+        "startChar": 48,
+        "endLine": 92,
+        "endChar": 58
+      },
+      "revId": "6454b74b7df41789af07e8d1f9d81db81867e632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9241633c_284cfd80",
@@ -186,6 +348,30 @@
       "writtenOn": "2025-10-01T00:53:38Z",
       "side": 1,
       "message": "I thought you used the \"]\" by typo, but now I start to think it is intentional. Is it the notation for \"exclusive\"?",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 5
+      },
+      "revId": "6454b74b7df41789af07e8d1f9d81db81867e632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a5308a4_5137ddb1",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-01T05:58:00Z",
+      "side": 1,
+      "message": "It was, but I\u0027ve changed it to your preferred notation as that seems to be more standard in the world (even though it wasn\u0027t how I was taught at school!).",
+      "parentUuid": "9241633c_284cfd80",
       "range": {
         "startLine": 136,
         "startChar": 4,
@@ -219,6 +405,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c01695a0_a4ea569d",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-01T05:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "359cac21_a8a4ac5c",
+      "range": {
+        "startLine": 143,
+        "startChar": 53,
+        "endLine": 143,
+        "endChar": 63
+      },
+      "revId": "6454b74b7df41789af07e8d1f9d81db81867e632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ade2d32e_8affa654",
@@ -232,6 +442,24 @@
       "writtenOn": "2025-09-24T06:27:41Z",
       "side": 1,
       "message": "nits: (startPosition, endPosition]",
+      "revId": "6454b74b7df41789af07e8d1f9d81db81867e632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4161afe_b9546963",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-01T05:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ade2d32e_8affa654",
       "revId": "6454b74b7df41789af07e8d1f9d81db81867e632",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -261,6 +489,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7078d41_3b7b1967",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-01T05:58:00Z",
+      "side": 1,
+      "message": "In the case where there are no duplicate source positions in the history we will have:\nstartPosition is history[i-1].SourcePosition\nendPosition is history[i].SourcePosition\n\nIt is self-evident that endPosition is the only source position in the range (startPosition, endPosition] with a test result because the history is sorted in source position order, and startPosition is the previous position.",
+      "parentUuid": "9228202f_b5c6f478",
+      "range": {
+        "startLine": 186,
+        "startChar": 3,
+        "endLine": 189,
+        "endChar": 48
+      },
+      "revId": "6454b74b7df41789af07e8d1f9d81db81867e632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "176b56c5_89d9212d",
         "filename": "analysis/internal/changepoints/bayesian/confidence_interval_test.go",
         "patchSetId": 9
@@ -272,6 +524,24 @@
       "writtenOn": "2025-09-24T06:27:41Z",
       "side": 1,
       "message": "The comment says 101...200, but the distribution is 100...200, add some comment to explain the difference?",
+      "revId": "6454b74b7df41789af07e8d1f9d81db81867e632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b39a92a9_e1902fe5",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-01T05:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "176b56c5_89d9212d",
       "revId": "6454b74b7df41789af07e8d1f9d81db81867e632",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
