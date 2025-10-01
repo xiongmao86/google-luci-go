@@ -81,6 +81,24 @@
       "parentUuid": "1e6886cd_d6a07fef",
       "revId": "9d1dc7e3a92eeb604509068a7fa2adcc4b411581",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1697c19a_ebf92f9b",
+        "filename": "logdog/appengine/cmd/coordinator/static/static/js/logcat.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2025-10-01T20:10:36Z",
+      "side": 1,
+      "message": "I think it\u0027s a bit confusing though. If they didn\u0027t enter a URL, why would you be expecting one? Maybe set it to \"Please upload a text file containing your logcat.\"?",
+      "parentUuid": "8be1d42d_defa3265",
+      "revId": "9d1dc7e3a92eeb604509068a7fa2adcc4b411581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
