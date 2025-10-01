@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98f5eae4_a9aba40c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-10-01T22:36:23Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "c2982e450446beb0c59f73f8d7d7ba0aad0d9b6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee777322_713153f5",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-10-01T22:36:23Z",
+      "side": 1,
+      "message": "Theoretically we should get build details for the unchanged fields (like input properties or steps) to be absolutely safe.\n\nBut because in practice only bbagent can send updates, and in the worst case if there are fields secretly changed in req.Build without included in update mask, it\u0027ll only affect the custom metrics, so just use req.Build here should be fine.",
+      "range": {
+        "startLine": 620,
+        "startChar": 5,
+        "endLine": 620,
+        "endChar": 14
+      },
+      "revId": "c2982e450446beb0c59f73f8d7d7ba0aad0d9b6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
