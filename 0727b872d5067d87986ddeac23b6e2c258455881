@@ -16,6 +16,24 @@
       "message": "optional nit: I assume cp means changePoint? can we use the full variable name?",
       "revId": "0727b872d5067d87986ddeac23b6e2c258455881",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1184e3a0_5fc89140",
+        "filename": "milo/ui/src/test_verdict/components/blamelist_table/segment_column/start_point_span.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-01T07:23:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83cdd709_822d53ab",
+      "revId": "0727b872d5067d87986ddeac23b6e2c258455881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
