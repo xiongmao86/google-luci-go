@@ -89,6 +89,51 @@ export function aggregationLevelToJSON(object: AggregationLevel): string {
 }
 
 /**
+ * WorkUnitView represents the set of work unit fields to be retrieved.
+ * See https://google.aip.dev/157.
+ */
+export enum WorkUnitView {
+  /** WORK_UNIT_VIEW_UNSPECIFIED - The default / unset value. The API will default to the basic view. */
+  WORK_UNIT_VIEW_UNSPECIFIED = 0,
+  /**
+   * WORK_UNIT_VIEW_BASIC - Include basic information about the work unit. Excludes
+   * extended_properties.
+   */
+  WORK_UNIT_VIEW_BASIC = 1,
+  /** WORK_UNIT_VIEW_FULL - Include all fields, including extended_properties. */
+  WORK_UNIT_VIEW_FULL = 2,
+}
+
+export function workUnitViewFromJSON(object: any): WorkUnitView {
+  switch (object) {
+    case 0:
+    case "WORK_UNIT_VIEW_UNSPECIFIED":
+      return WorkUnitView.WORK_UNIT_VIEW_UNSPECIFIED;
+    case 1:
+    case "WORK_UNIT_VIEW_BASIC":
+      return WorkUnitView.WORK_UNIT_VIEW_BASIC;
+    case 2:
+    case "WORK_UNIT_VIEW_FULL":
+      return WorkUnitView.WORK_UNIT_VIEW_FULL;
+    default:
+      throw new globalThis.Error("Unrecognized enum value " + object + " for enum WorkUnitView");
+  }
+}
+
+export function workUnitViewToJSON(object: WorkUnitView): string {
+  switch (object) {
+    case WorkUnitView.WORK_UNIT_VIEW_UNSPECIFIED:
+      return "WORK_UNIT_VIEW_UNSPECIFIED";
+    case WorkUnitView.WORK_UNIT_VIEW_BASIC:
+      return "WORK_UNIT_VIEW_BASIC";
+    case WorkUnitView.WORK_UNIT_VIEW_FULL:
+      return "WORK_UNIT_VIEW_FULL";
+    default:
+      throw new globalThis.Error("Unrecognized enum value " + object + " for enum WorkUnitView");
+  }
+}
+
+/**
  * A key-value map describing one variant of a module.
  *
  * A module can be executed in different ways, for example on
