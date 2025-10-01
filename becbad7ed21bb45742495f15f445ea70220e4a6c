@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "786f61ac_f270f8ce",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-01T05:34:52Z",
+      "side": 1,
+      "message": "I did not see your update of the update token lifetime. Is it inferred from this value?",
+      "revId": "becbad7ed21bb45742495f15f445ea70220e4a6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
