@@ -99,6 +99,24 @@
       "parentUuid": "8be1d42d_defa3265",
       "revId": "9d1dc7e3a92eeb604509068a7fa2adcc4b411581",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95b97147_2d687ab4",
+        "filename": "logdog/appengine/cmd/coordinator/static/static/js/logcat.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 3777845
+      },
+      "writtenOn": "2025-10-01T20:14:56Z",
+      "side": 1,
+      "message": "SGTM. I will upload a CL for that.",
+      "parentUuid": "1697c19a_ebf92f9b",
+      "revId": "9d1dc7e3a92eeb604509068a7fa2adcc4b411581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
