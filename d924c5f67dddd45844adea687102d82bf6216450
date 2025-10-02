@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b0e307_7f1fd938",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-02T03:50:54Z",
+      "side": 1,
+      "message": "Looks good!\n\nPlease ensure the pub/sub topics are created before landing this CL to avoid creating errors on the finalizer task queue.",
+      "revId": "d924c5f67dddd45844adea687102d82bf6216450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4527add2_7b28fd3d",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-02T03:50:54Z",
+      "side": 1,
+      "message": "if you want to read the root invocations table instead of the legacy invocations table for root invocations, then you should call this instead of ensureFinalizing for root invocations, wherever ensureFinalizing is called.\n\nOtherwise, if you are fine to read the legacy invocations table (they are currently kept in sync so there is no correctness issue with doing so), this method can be deleted.",
+      "range": {
+        "startLine": 247,
+        "startChar": 5,
+        "endLine": 247,
+        "endChar": 35
+      },
+      "revId": "d924c5f67dddd45844adea687102d82bf6216450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d306660d_f189f712",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-02T03:50:54Z",
+      "side": 1,
+      "message": "This call is currently redundant/can be deleted, it will never fail as we already check `ensureFinalizing` at the top of this transaction. The root invocation and its corresponding legacy invocation are always updated to FINALIZING/FINALIZED together in the same transaction.",
+      "range": {
+        "startLine": 376,
+        "startChar": 3,
+        "endLine": 380,
+        "endChar": 4
+      },
+      "revId": "d924c5f67dddd45844adea687102d82bf6216450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7845415f_9cf1320d",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-02T03:50:54Z",
+      "side": 1,
+      "message": "root",
+      "range": {
+        "startLine": 382,
+        "startChar": 26,
+        "endLine": 382,
+        "endChar": 29
+      },
+      "revId": "d924c5f67dddd45844adea687102d82bf6216450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e44560b5_63b73714",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-02T03:50:54Z",
+      "side": 1,
+      "message": "update to: \"This updates both the root invocation and the corresponding legacy invocation to FINALIZED.\"",
+      "range": {
+        "startLine": 387,
+        "startChar": 6,
+        "endLine": 387,
+        "endChar": 48
+      },
+      "revId": "d924c5f67dddd45844adea687102d82bf6216450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ac83a00_3fa8bf3a",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-02T03:50:54Z",
+      "side": 1,
+      "message": "update to: \"This updates both the work unit and the corresponding legacy invocation to FINALIZED.\"",
+      "range": {
+        "startLine": 390,
+        "startChar": 6,
+        "endLine": 390,
+        "endChar": 42
+      },
+      "revId": "d924c5f67dddd45844adea687102d82bf6216450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1e2b233_bf46ab1b",
+        "filename": "resultdb/internal/tasks/finalization_notify.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-02T03:50:54Z",
+      "side": 1,
+      "message": "prefer to use the field .RootInvocation directly (In LUCI code, use of Get...() suggests notification can be nil, which I\u0027m pretty sure it shouldn\u0027t be!)",
+      "range": {
+        "startLine": 94,
+        "startChar": 33,
+        "endLine": 94,
+        "endChar": 52
+      },
+      "revId": "d924c5f67dddd45844adea687102d82bf6216450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f10d1c1d_48207b12",
+        "filename": "resultdb/internal/tasks/finalization_notify.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-02T03:50:54Z",
+      "side": 1,
+      "message": ".Realm (see point about Get...() above, this conveys we think rootInvocation can be nil which it can\u0027t be.) Ditto below.",
+      "range": {
+        "startLine": 95,
+        "startChar": 51,
+        "endLine": 95,
+        "endChar": 62
+      },
+      "revId": "d924c5f67dddd45844adea687102d82bf6216450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
