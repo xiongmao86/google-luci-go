@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8313b0d_751665fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-10-02T06:50:52Z",
+      "side": 1,
+      "message": "A new version of NodeJS has been added to 3PP, https://chromium-review.googlesource.com/c/infra/infra/+/7005827",
+      "revId": "cc2076a1c68512a9aa0a3dd4686364921e38e2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
