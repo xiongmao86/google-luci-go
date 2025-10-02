@@ -16,6 +16,29 @@
       "message": "A new version of NodeJS has been added to 3PP, https://chromium-review.googlesource.com/c/infra/infra/+/7005827",
       "revId": "cc2076a1c68512a9aa0a3dd4686364921e38e2a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9155f635_ad8c29fb",
+        "filename": "build/NODEJS_VERSION",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-02T14:56:53Z",
+      "side": 1,
+      "message": "22.20.0 seems to exist: https://chrome-infra-packages.appspot.com/p/infra/3pp/tools/nodejs/linux-amd64/+/HmBHt-E5otaTqsWgga8Y7vy34gXiAEBAVhyNPrYgh7kC",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 7
+      },
+      "revId": "cc2076a1c68512a9aa0a3dd4686364921e38e2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
