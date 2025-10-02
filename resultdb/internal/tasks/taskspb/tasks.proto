@@ -25,6 +25,18 @@ message TryFinalizeInvocation {
   string invocation_id = 1;
 }
 
+// SweepWorkUnitsForFinalization defines the payload for the batch-based
+// work unit finalizer. It schedules at root invocation level to finalize eligible work units.
+message SweepWorkUnitsForFinalization {
+// The ID of the root invocation under which to sweep for work units.
+string root_invocation_id = 1;
+
+// The sequence number of the current task. It is matched
+// against the root invocation's current sequence. If they don't match, the
+// task is stale and should be skipped to avoid redundant work.
+int64 sequence_number = 2;
+}
+
 message NotifyInvocationFinalized {
   // The message to publish to Cloud Pub/Sub.
   luci.resultdb.v1.InvocationFinalizedNotification message = 1;
