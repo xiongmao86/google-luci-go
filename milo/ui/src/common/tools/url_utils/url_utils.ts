@@ -171,3 +171,14 @@ export function getURLPathFromAuthGroup(
   }
   return `/ui/auth/groups/${groupName}?tab=${currentTab}`;
 }
+
+export function getAuthLookupURLPath(
+  principal: string,
+  currentTab?: string | null,
+) {
+  const target = `/ui/auth/lookup?p=${encodeURIComponent(principal)}`;
+  if (!currentTab) {
+    return target;
+  }
+  return `${target}&tab=${currentTab}`;
+}
