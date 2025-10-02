@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e749e49d_190477ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-02T05:14:19Z",
+      "side": 1,
+      "message": "Thanks for the reminded! I was also planning to get the CL reviewed and approved before creating the topic in prod.",
+      "parentUuid": "a1b0e307_7f1fd938",
+      "revId": "d924c5f67dddd45844adea687102d82bf6216450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4527add2_7b28fd3d",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-10-02T03:50:54Z",
       "side": 1,
       "message": "if you want to read the root invocations table instead of the legacy invocations table for root invocations, then you should call this instead of ensureFinalizing for root invocations, wherever ensureFinalizing is called.\n\nOtherwise, if you are fine to read the legacy invocations table (they are currently kept in sync so there is no correctness issue with doing so), this method can be deleted.",
+      "range": {
+        "startLine": 247,
+        "startChar": 5,
+        "endLine": 247,
+        "endChar": 35
+      },
+      "revId": "d924c5f67dddd45844adea687102d82bf6216450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "050cee16_395f5e22",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-02T05:14:19Z",
+      "side": 1,
+      "message": "Got it. Removed this function for now since it\u0027s not really needed.",
+      "parentUuid": "4527add2_7b28fd3d",
       "range": {
         "startLine": 247,
         "startChar": 5,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65f1cb1a_b16c859b",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-02T05:14:19Z",
+      "side": 1,
+      "message": "Sounds good. Removed it.",
+      "parentUuid": "d306660d_f189f712",
+      "range": {
+        "startLine": 376,
+        "startChar": 3,
+        "endLine": 380,
+        "endChar": 4
+      },
+      "revId": "d924c5f67dddd45844adea687102d82bf6216450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7845415f_9cf1320d",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-10-02T03:50:54Z",
       "side": 1,
       "message": "root",
+      "range": {
+        "startLine": 382,
+        "startChar": 26,
+        "endLine": 382,
+        "endChar": 29
+      },
+      "revId": "d924c5f67dddd45844adea687102d82bf6216450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d87f0b89_618358fa",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-02T05:14:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7845415f_9cf1320d",
       "range": {
         "startLine": 382,
         "startChar": 26,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7459f58_86c7b116",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-02T05:14:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e44560b5_63b73714",
+      "range": {
+        "startLine": 387,
+        "startChar": 6,
+        "endLine": 387,
+        "endChar": 48
+      },
+      "revId": "d924c5f67dddd45844adea687102d82bf6216450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ac83a00_3fa8bf3a",
@@ -123,6 +237,30 @@
       "writtenOn": "2025-10-02T03:50:54Z",
       "side": 1,
       "message": "update to: \"This updates both the work unit and the corresponding legacy invocation to FINALIZED.\"",
+      "range": {
+        "startLine": 390,
+        "startChar": 6,
+        "endLine": 390,
+        "endChar": 42
+      },
+      "revId": "d924c5f67dddd45844adea687102d82bf6216450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f151baa_acb9b8d5",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-02T05:14:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ac83a00_3fa8bf3a",
       "range": {
         "startLine": 390,
         "startChar": 6,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e63f529_522a33ae",
+        "filename": "resultdb/internal/tasks/finalization_notify.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-02T05:14:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1e2b233_bf46ab1b",
+      "range": {
+        "startLine": 94,
+        "startChar": 33,
+        "endLine": 94,
+        "endChar": 52
+      },
+      "revId": "d924c5f67dddd45844adea687102d82bf6216450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f10d1c1d_48207b12",
@@ -169,6 +331,30 @@
       "writtenOn": "2025-10-02T03:50:54Z",
       "side": 1,
       "message": ".Realm (see point about Get...() above, this conveys we think rootInvocation can be nil which it can\u0027t be.) Ditto below.",
+      "range": {
+        "startLine": 95,
+        "startChar": 51,
+        "endLine": 95,
+        "endChar": 62
+      },
+      "revId": "d924c5f67dddd45844adea687102d82bf6216450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a6d2ec1_47bb5499",
+        "filename": "resultdb/internal/tasks/finalization_notify.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-02T05:14:19Z",
+      "side": 1,
+      "message": "Done. Sounds good!",
+      "parentUuid": "f10d1c1d_48207b12",
       "range": {
         "startLine": 95,
         "startChar": 51,
