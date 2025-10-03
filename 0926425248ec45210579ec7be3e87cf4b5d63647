@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a75cc1d9_ef1d4011",
+        "filename": "resultdb/cmd/workunitfinalizer/docker/Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-03T01:59:23Z",
+      "side": 1,
+      "message": "Discussion: We have quite a number of services already and the isolation benefits of trying to isolate every workload from each other seem pretty marginal.\nWDYT about serving this task from the existing finalizer service? When we turn down the old finalizer it will save us having to shut down a service.\n\nThis will also save you updating the kubernetes configs to define a new path routing prefix.\n\n(also this should say 2025 not 2024)",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "0926425248ec45210579ec7be3e87cf4b5d63647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a54365_04563607",
+        "filename": "resultdb/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-03T01:59:23Z",
+      "side": 1,
+      "message": "\"SweepWorkUnitsForFinalization defines the payload for a task to (batch) finalize work units in a root invocation. The task transitions to FINALIZED all work units that are FINALIZING and have only FINALIZING/FINALIZED children.\"",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 94
+      },
+      "revId": "0926425248ec45210579ec7be3e87cf4b5d63647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7139442e_484aa4b7",
+        "filename": "resultdb/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-03T01:59:23Z",
+      "side": 1,
+      "message": "Please indent message contents with 2 spaces.",
+      "revId": "0926425248ec45210579ec7be3e87cf4b5d63647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c7f0bd7_e7edbacf",
+        "filename": "resultdb/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-03T01:59:23Z",
+      "side": 1,
+      "message": "\"finalize\"?",
+      "range": {
+        "startLine": 31,
+        "startChar": 48,
+        "endLine": 31,
+        "endChar": 57
+      },
+      "revId": "0926425248ec45210579ec7be3e87cf4b5d63647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e578a22a_764fddc6",
+        "filename": "resultdb/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-03T01:59:23Z",
+      "side": 1,
+      "message": "\"compared to the last task sequence number scheduled for the root invocation.\"?",
+      "range": {
+        "startLine": 34,
+        "startChar": 50,
+        "endLine": 34,
+        "endChar": 57
+      },
+      "revId": "0926425248ec45210579ec7be3e87cf4b5d63647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41ac4b82_987cd53f",
+        "filename": "resultdb/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-03T01:59:23Z",
+      "side": 1,
+      "message": "\"task overruns.\"?",
+      "range": {
+        "startLine": 36,
+        "startChar": 48,
+        "endLine": 36,
+        "endChar": 63
+      },
+      "revId": "0926425248ec45210579ec7be3e87cf4b5d63647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
