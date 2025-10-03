@@ -22,6 +22,30 @@
       },
       "revId": "242f9470538b8eac941689fdaab71d54c7d21b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f925f72e_2e55cc91",
+        "filename": "resultdb/internal/tasks/finalization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-03T08:02:44Z",
+      "side": 1,
+      "message": "Sorry\n```RoutingPrefix: \"/internal/tasks/finalizer\", // for routing to \"finalizer\" service```",
+      "parentUuid": "11bac626_13d20b68",
+      "range": {
+        "startLine": 49,
+        "startChar": 33,
+        "endLine": 49,
+        "endChar": 50
+      },
+      "revId": "242f9470538b8eac941689fdaab71d54c7d21b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
