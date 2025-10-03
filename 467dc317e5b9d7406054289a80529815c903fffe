@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fad8c5d_2d81633c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-03T01:55:21Z",
+      "side": 1,
+      "message": "Verified that the new root invocation pubsub topic has been created in both RDB dev and prod GCP project.",
+      "revId": "467dc317e5b9d7406054289a80529815c903fffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
