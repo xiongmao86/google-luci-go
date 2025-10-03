@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a63c8b0_37424c2f",
+        "filename": "resultdb/internal/services/bqexporter/text_artifact_row.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-03T00:29:56Z",
+      "side": 1,
+      "message": "N.B. previously it was measuring only the artifact content, after the refactor `.content` refers to the whole BigQuery row",
+      "range": {
+        "startLine": 235,
+        "startChar": 22,
+        "endLine": 235,
+        "endChar": 36
+      },
+      "revId": "59c3aad08e0bf3e1aab556caa1160e312c5492d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
