@@ -16,6 +16,23 @@
       "message": "@zhangtiff@chromium.org I believe this is a useful change for now but I\u0027m thinking that if we implement a device details page of our own in the future for android we will have to replace this link and potentially change the users workflow.\nWhat do you think? Is it worth including even if we might take it away in the future?",
       "revId": "15e7dee3e952c839542e49e63e2aab818139e970",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a66e9ae_c8c0f27e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-10-03T17:33:33Z",
+      "side": 1,
+      "message": "Awesome, I think linking to MHFE is good for now - we can iterate on this based on user feedback. I agree with eventually linking to our devices page for this and probably having our devices page link to MHFE - \n\nThen, if we get feedback, we can evaluate whether there specific workflows we should try to either build more into the Fleet Console or link directly to MHFE for.",
+      "revId": "15e7dee3e952c839542e49e63e2aab818139e970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
