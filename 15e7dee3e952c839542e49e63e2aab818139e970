@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db011cc7_092a5060",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-03T13:55:46Z",
+      "side": 1,
+      "message": "@zhangtiff@chromium.org I believe this is a useful change for now but I\u0027m thinking that if we implement a device details page of our own in the future for android we will have to replace this link and potentially change the users workflow.\nWhat do you think? Is it worth including even if we might take it away in the future?",
+      "revId": "15e7dee3e952c839542e49e63e2aab818139e970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
