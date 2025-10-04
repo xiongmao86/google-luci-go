@@ -53,6 +53,15 @@ type PackageDef struct {
 	// mode on the files.
 	PreserveWritable bool `yaml:"preserve_writable"`
 
+	// LikelyCompressedExtensions is a list of file extensions which should not be
+	// compressed.
+	//
+	// If empty, `cipd` supplies its own internal list of common extensions.
+	//
+	// The special value "$defaults" means that cipd's internal list should be
+	// used in addition to the other values provided here.
+	LikelyCompressedExtensions []string `yaml:"compressed_exts"`
+
 	// Data describes what is deployed with the package.
 	Data []PackageChunkDef
 }
@@ -146,11 +155,11 @@ func LoadPackageDef(r io.Reader, vars map[string]string) (PackageDef, error) {
 	return out, nil
 }
 
-// FindFiles scans files system and returns files to be added to the package.
+// findFiles scans files system and returns files to be added to the package.
 //
 // It uses a path to package definition file directory ('cwd' argument) to find
 // a root of the package.
-func (def *PackageDef) FindFiles(cwd string) ([]fs.File, error) {
+func (def *PackageDef) findFiles(cwd string) ([]fs.File, error) {
 	// Root of the package is defined relative to package def YAML file.
 	absCwd, err := filepath.Abs(cwd)
 	if err != nil {
@@ -236,8 +245,8 @@ func (def *PackageDef) FindFiles(cwd string) ([]fs.File, error) {
 	return out, nil
 }
 
-// VersionFile defines where to drop JSON file with package version.
-func (def *PackageDef) VersionFile() string {
+// versionFile defines where to drop JSON file with package version.
+func (def *PackageDef) versionFile() string {
 	// It is already validated by LoadPackageDef, so just return it.
 	for _, chunk := range def.Data {
 		if chunk.VersionFile != "" {
@@ -245,6 +254,50 @@ func (def *PackageDef) VersionFile() string {
 		}
 	}
 	return ""
+}
+
+// getLikelyCompressedExtensions renders LikelyCompressedExtensions into
+// a concrete list of extensions, including expanding "$default".
+func (def *PackageDef) getLikelyCompressedExtensions() []string {
+	if len(def.LikelyCompressedExtensions) == 0 {
+		return LikelyCompressedExtensions
+	}
+
+	foundDefault := false
+	ret := def.LikelyCompressedExtensions
+	for i, item := range def.LikelyCompressedExtensions {
+		if item == "$default" {
+			if !foundDefault {
+				foundDefault = true
+				newRet := make([]string, i, len(def.LikelyCompressedExtensions)+len(LikelyCompressedExtensions))
+				copy(newRet, def.LikelyCompressedExtensions[:i])
+				newRet = append(newRet, LikelyCompressedExtensions...)
+				ret = newRet
+			}
+			continue
+		}
+		if foundDefault {
+			ret = append(ret, item)
+		}
+	}
+	return ret
+}
+
+func (def *PackageDef) ToOptions(rootDir string) (Options, error) {
+	var empty Options
+
+	files, err := def.findFiles(rootDir)
+	if err != nil {
+		return empty, err
+	}
+
+	return Options{
+		Input:                      files,
+		PackageName:                def.Package,
+		VersionFile:                def.versionFile(),
+		InstallMode:                def.InstallMode,
+		LikelyCompressedExtensions: def.getLikelyCompressedExtensions(),
+	}, nil
 }
 
 // makeExclusionFilter produces a predicate that checks a relative file path

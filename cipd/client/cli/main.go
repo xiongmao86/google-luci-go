@@ -21,6 +21,7 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"maps"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -524,9 +525,7 @@ func (opts *inputOptions) registerFlags(f *flag.FlagSet) {
 	// Set default vars (e.g. ${platform}). They may be overridden through flags.
 	defVars := template.DefaultExpander()
 	opts.vars = make(packageVars, len(defVars))
-	for k, v := range defVars {
-		opts.vars[k] = v
-	}
+	maps.Copy(opts.vars, defVars)
 
 	// Interface to accept package definition file.
 	f.StringVar(&opts.packageDef, "pkg-def", "", "A *.yaml file `path` that defines what to put into the package.")
@@ -621,17 +620,7 @@ func (opts *inputOptions) prepareInput() (builder.Options, error) {
 		// Scan the file system. Package definition may use path relative to the
 		// package definition file itself, so pass its location.
 		fmt.Println("Enumerating files to zip...")
-		files, err := pkgDef.FindFiles(filepath.Dir(opts.packageDef))
-		if err != nil {
-			return empty, err
-		}
-		return builder.Options{
-			Input:            files,
-			PackageName:      pkgDef.Package,
-			VersionFile:      pkgDef.VersionFile(),
-			InstallMode:      pkgDef.InstallMode,
-			CompressionLevel: opts.compressionLevel,
-		}, nil
+		return pkgDef.ToOptions(filepath.Dir(opts.packageDef))
 	}
 
 	// All command line options are missing.
