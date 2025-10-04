@@ -21,6 +21,7 @@ import (
 
 	"github.com/klauspost/compress/flate"
 	"github.com/klauspost/compress/zip"
+	"github.com/klauspost/compress/zstd"
 	"go.chromium.org/luci/common/errors"
 )
 
@@ -52,6 +53,25 @@ func (m compressionMethodDeflate) registerCompressor(w *zip.Writer) {
 	})
 }
 
+type compressionMethodZstd struct{ level zstd.EncoderLevel }
+
+// From APPNOTE.TXT - .ZIP File Format Specification as of version 6.3.8 c.a.
+// June 2020, `zstd` is officially compression method 93.
+//
+// ref: https://pkware.cachefly.net/webdocs/APPNOTE/APPNOTE-6.3.8.TXT
+const ZipCompressionMethodZstd uint16 = 93
+
+func (m compressionMethodZstd) zipCompressionMethod() uint16 { return ZipCompressionMethodZstd }
+func (m compressionMethodZstd) String() string {
+	return fmt.Sprintf("zstd@%s", m.level)
+}
+func (m compressionMethodZstd) registerCompressor(w *zip.Writer) {
+	w.RegisterCompressor(m.zipCompressionMethod(), zstd.ZipCompressor(
+		zstd.WithEncoderLevel(m.level),
+		// zip has builtin crc - adding another gets us nothing
+		zstd.WithEncoderCRC(false)))
+}
+
 var (
 	// CompressionMethodStore is the same as:
 	//   MakeCompressionMethod("store", "")
@@ -60,6 +80,11 @@ var (
 	// CompressionMethodDeflateDefault is the same as:
 	//   MakeCompressionMethod("deflate", "5")
 	CompressionMethodDeflateDefault = compressionMethodDeflate{5}
+
+	// CompressionMethodZstdDefault is the same as:
+	//   MakeCompressionMethod("zstd", "default"); Or
+	//   MakeCompressionMethod("zstd", "3")
+	CompressionMethodZstdDefault = compressionMethodZstd{zstd.SpeedDefault}
 )
 
 // MakeCompressionMethod returns a CompressionMethod suitable to the requested
@@ -89,6 +114,9 @@ func MakeCompressionMethod(kind, level string) (CompressionMethod, error) {
 			return nil, errors.Fmt("deflate: invalid compression level: %q", level)
 		}
 		return compressionMethodDeflate{levelInt}, nil
+
+	// NOTE: the ability to select zstd for package creation will be in the
+	// next CL.
 
 	default:
 		return nil, errors.Fmt("invalid compression method kind: %q", kind)

@@ -25,6 +25,7 @@ import (
 	"time"
 
 	"github.com/klauspost/compress/zip"
+	"github.com/klauspost/compress/zstd"
 
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -40,6 +41,17 @@ func allMethods(yield func(CompressionMethod) bool) {
 	}
 	for lvl := range 8 {
 		if !yield(compressionMethodDeflate{lvl + 1}) {
+			return
+		}
+	}
+	levels := []zstd.EncoderLevel{
+		zstd.SpeedFastest,
+		zstd.SpeedDefault,
+		zstd.SpeedBetterCompression,
+		zstd.SpeedBestCompression,
+	}
+	for _, lvl := range levels {
+		if !yield(compressionMethodZstd{lvl}) {
 			return
 		}
 	}
@@ -341,6 +353,13 @@ type zippedFile struct {
 // readZip scans zip directory and returns files it finds.
 func readZip(data []byte) []zippedFile {
 	z, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
+	z.RegisterDecompressor(ZipCompressionMethodZstd, func(r io.Reader) io.ReadCloser {
+		dec, err := zstd.NewReader(r)
+		if err != nil {
+			panic(err)
+		}
+		return dec.IOReadCloser()
+	})
 	if err != nil {
 		panic("Failed to open zip file")
 	}
