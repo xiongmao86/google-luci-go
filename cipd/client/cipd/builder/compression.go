@@ -22,6 +22,7 @@ import (
 	"github.com/klauspost/compress/flate"
 	"github.com/klauspost/compress/zip"
 	"github.com/klauspost/compress/zstd"
+
 	"go.chromium.org/luci/common/errors"
 )
 
@@ -94,6 +95,8 @@ var (
 //   - store (no compression) - level must be "" or "0"
 //   - deflate - level must be a number between "1" and "9".
 //     (for backwards compatibility, deflate@0 becomes "store")
+//   - zstd - level must be a number between "1" and "22", or one of the
+//     presets ("fastest", "default", "better", "best").
 func MakeCompressionMethod(kind, level string) (CompressionMethod, error) {
 	switch CompressionMethodKind(kind) {
 	case "store":
@@ -115,8 +118,21 @@ func MakeCompressionMethod(kind, level string) (CompressionMethod, error) {
 		}
 		return compressionMethodDeflate{levelInt}, nil
 
-	// NOTE: the ability to select zstd for package creation will be in the
-	// next CL.
+	case "zstd":
+		if level == "" {
+			return compressionMethodZstd{zstd.SpeedDefault}, nil
+		}
+		ok, encLevel := zstd.EncoderLevelFromString(level)
+		if ok {
+			return compressionMethodZstd{encLevel}, nil
+		}
+		levelInt, err := strconv.Atoi(level)
+		if err != nil || levelInt < 1 || levelInt > 22 {
+			return nil, errors.Fmt("zstd: invalid compression level: %q", level)
+		}
+		return compressionMethodZstd{
+			zstd.EncoderLevelFromZstd(levelInt),
+		}, nil
 
 	default:
 		return nil, errors.Fmt("invalid compression method kind: %q", kind)
