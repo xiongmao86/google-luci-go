@@ -19,11 +19,9 @@ import (
 	"context"
 	"io"
 	"os"
-	"path"
 	"strings"
 	"time"
 
-	"github.com/klauspost/compress/flate"
 	"github.com/klauspost/compress/zip"
 
 	"go.chromium.org/luci/common/data/stringset"
@@ -54,8 +52,12 @@ type Options struct {
 	// InstallMode defines how to install the package: "copy" or "symlink".
 	InstallMode pkg.InstallMode
 
-	// CompressionLevel defines deflate compression level in range [0-9].
-	CompressionLevel int
+	// The type of compression to use.
+	//
+	// Create this with MakeCompressionMethod.
+	//
+	// If omitted, the same as MakeCompressionMethod("store", "")
+	CompressionMethod CompressionMethod
 
 	// HashAlgo specifies what hashing algorithm to use for computing instance ID.
 	//
@@ -69,7 +71,8 @@ type Options struct {
 	OverrideFormatVersion string
 
 	// LikelyCompressedExtensions, if set, is used to heuristically determine if
-	// a given File should be compressed.
+	// a given File should be compressed, if that File has a desired compression of
+	// `HeuristicallyCompress`.
 	//
 	// Extensions here must include the dots, e.g. '.gz' rather than 'gz'.
 	//
@@ -135,8 +138,13 @@ func BuildInstance(ctx context.Context, opts Options) (common.Pin, error) {
 		extList = LikelyCompressedExtensions
 	}
 
+	comp := opts.CompressionMethod
+	if comp == nil {
+		comp = CompressionMethodStore
+	}
+
 	// Write the final zip file, calculate its hash to use for instance ID.
-	if err := zipInputFiles(ctx, files, io.MultiWriter(opts.Output, hash), opts.CompressionLevel, extList); err != nil {
+	if err := zipInputFiles(ctx, files, io.MultiWriter(opts.Output, hash), comp, extList); err != nil {
 		return common.Pin{}, err
 	}
 	return common.Pin{
@@ -150,20 +158,16 @@ func BuildInstance(ctx context.Context, opts Options) (common.Pin, error) {
 
 // zipInputFiles deterministically builds a zip archive out of input files and
 // writes it to the writer. Files are written in the order given.
-func zipInputFiles(ctx context.Context, files []fs.File, w io.Writer, level int, extList []string) error {
-	logging.Infof(ctx, "About to zip %d files with compression level %d", len(files), level)
+func zipInputFiles(ctx context.Context, files []fs.File, w io.Writer, method CompressionMethod, extList []string) error {
+	logging.Infof(ctx, "About to zip %d files with compression %s", len(files), method)
 
+	zMethod := method.zipCompressionMethod()
 	likelyCompressedSet := stringset.NewFromSlice(extList...)
-	isLikelyAlreadyCompressed := func(f fs.File) bool {
-		return likelyCompressedSet.Has(strings.ToLower(path.Ext(f.Name())))
-	}
 
 	writer := zip.NewWriter(w)
 	defer writer.Close()
 
-	writer.RegisterCompressor(zip.Deflate, func(out io.Writer) (io.WriteCloser, error) {
-		return flate.NewWriter(out, level)
-	})
+	method.registerCompressor(writer)
 
 	// Reports zipping progress to the log each second.
 	lastReport := time.Time{}
@@ -187,9 +191,9 @@ func zipInputFiles(ctx context.Context, files []fs.File, w io.Writer, level int,
 		// are zero valued. See also zip.FileInfoHeader() implementation.
 		fh := zip.FileHeader{
 			Name:   in.Name(),
-			Method: zip.Deflate,
+			Method: zMethod,
 		}
-		if level == 0 || in.Symlink() || isLikelyAlreadyCompressed(in) {
+		if fh.Method != zip.Store && !fs.ShouldCompress(in, likelyCompressedSet) {
 			fh.Method = zip.Store
 		}
 
@@ -271,6 +275,10 @@ func (m *manifestFile) Writable() bool        { return false }
 func (m *manifestFile) ModTime() time.Time    { return time.Time{} }
 func (m *manifestFile) Symlink() bool         { return false }
 func (m *manifestFile) WinAttrs() fs.WinAttrs { return 0 }
+func (m *manifestFile) DesiredCompression() fs.DesiredCompression {
+	// TODO: This should be fs.AlwaysCompressLargeBlobs
+	return fs.HeuristicallyCompress
+}
 
 func (m *manifestFile) SymlinkTarget() (string, error) {
 	return "", cipderr.IO.Apply(errors.Fmt("%q: not a symlink", m.Name()))

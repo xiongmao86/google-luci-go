@@ -780,6 +780,7 @@ func (f *symlinkFile) WinAttrs() fs.WinAttrs          { return 0 }
 func (f *symlinkFile) Open() (io.ReadCloser, error) {
 	return nil, cipderr.IO.Apply(errors.New("can't open a symlink"))
 }
+func (f *symlinkFile) DesiredCompression() fs.DesiredCompression { return fs.NoCompression }
 
 type numSet sort.IntSlice
 

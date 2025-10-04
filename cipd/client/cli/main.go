@@ -515,10 +515,11 @@ type inputOptions struct {
 	preserveModTime  bool
 	preserveWritable bool
 
-	// Deflate compression level (if [1-9]) or 0 to disable compression.
+	// Compression method and level to use.
 	//
-	// Default is 5.
-	compressionLevel int
+	// These are validated with builder.MakeCompressionMethod.
+	compressionMethod string
+	compressionLevel  string
 }
 
 func (opts *inputOptions) registerFlags(f *flag.FlagSet) {
@@ -542,8 +543,10 @@ func (opts *inputOptions) registerFlags(f *flag.FlagSet) {
 		"Preserve file's writable permission bit (unused with -pkg-def).")
 
 	// Options for the builder.
-	f.IntVar(&opts.compressionLevel, "compression-level", 5,
-		"Deflate compression level [0-9]: 0 - disable, 1 - best speed, 9 - best compression.")
+	f.StringVar(&opts.compressionLevel, "compression-level", "",
+		"Compression level: deflate[1-9], deflate[0] implies store.")
+	f.StringVar((*string)(&opts.compressionMethod), "compression-method", "deflate",
+		"Compression method: store, or deflate.")
 }
 
 // prepareInput processes inputOptions by collecting all files to be added to
@@ -552,8 +555,11 @@ func (opts *inputOptions) registerFlags(f *flag.FlagSet) {
 func (opts *inputOptions) prepareInput() (builder.Options, error) {
 	empty := builder.Options{}
 
-	if opts.compressionLevel < 0 || opts.compressionLevel > 9 {
-		return empty, makeCLIError("invalid -compression-level: must be in [0-9] set")
+	cliCompMethod, err := builder.MakeCompressionMethod(
+		opts.compressionMethod,
+		opts.compressionLevel)
+	if err != nil {
+		return empty, makeCLIError("compression: %s", err)
 	}
 
 	// Handle -name and -in if defined. Do not allow -pkg-def in that case, since
@@ -581,10 +587,10 @@ func (opts *inputOptions) prepareInput() (builder.Options, error) {
 			return empty, err
 		}
 		return builder.Options{
-			Input:            files,
-			PackageName:      packageName,
-			InstallMode:      opts.installMode,
-			CompressionLevel: opts.compressionLevel,
+			Input:             files,
+			PackageName:       packageName,
+			InstallMode:       opts.installMode,
+			CompressionMethod: cliCompMethod,
 		}, nil
 	}
 
@@ -620,7 +626,7 @@ func (opts *inputOptions) prepareInput() (builder.Options, error) {
 		// Scan the file system. Package definition may use path relative to the
 		// package definition file itself, so pass its location.
 		fmt.Println("Enumerating files to zip...")
-		return pkgDef.ToOptions(filepath.Dir(opts.packageDef))
+		return pkgDef.ToOptions(filepath.Dir(opts.packageDef), cliCompMethod)
 	}
 
 	// All command line options are missing.

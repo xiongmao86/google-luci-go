@@ -54,13 +54,26 @@ type PackageDef struct {
 	PreserveWritable bool `yaml:"preserve_writable"`
 
 	// LikelyCompressedExtensions is a list of file extensions which should not be
-	// compressed.
+	// compressed when using `compress: heuristic` (the default).
 	//
 	// If empty, `cipd` supplies its own internal list of common extensions.
 	//
 	// The special value "$defaults" means that cipd's internal list should be
 	// used in addition to the other values provided here.
 	LikelyCompressedExtensions []string `yaml:"compressed_exts"`
+
+	// CompressionMethod to use.
+	//
+	// Must be one of "store", or "deflate".
+	//
+	// Defaults to "deflate".
+	CompressionMethod string `yaml:"compression_method"`
+
+	// CompressionLevel to use.
+	//
+	// CompressionMethod "store" - Must be unset/0
+	// CompressionMethod "deflate" - Must be in [1-9]
+	CompressionLevel string `yaml:"compression_level"`
 
 	// Data describes what is deployed with the package.
 	Data []PackageChunkDef
@@ -77,11 +90,35 @@ type PackageChunkDef struct {
 	// File is a single file to add to the package.
 	File string
 
+	// DesiredCompression indicates if you want compression for the files in this
+	// chunk.
+	//
+	//  * heuristic - Use LikelyCompressedExtensions to determine if the file is
+	//  already compressed. If it is, use `store`. Otherwise use the configured
+	//  compression method. This is the original mode.
+	//  * never - Always use `store`.
+	//  * always - Always compress the file.
+	//
+	// If unset, uses "heuristic".
+	Compress string `yaml:"compress"`
+
 	// VersionFile defines where to drop JSON file with package version.
 	VersionFile string `yaml:"version_file"`
 
 	// Exclude is a list of regexp patterns to exclude when scanning a directory.
 	Exclude []string
+}
+
+func parseCompress(val string) (fs.DesiredCompression, error) {
+	switch val {
+	case "", "heuristic":
+		return fs.HeuristicallyCompress, nil
+	case "never":
+		return fs.NoCompression, nil
+	case "always":
+		return fs.AlwaysCompress, nil
+	}
+	return 0, errors.Fmt("bad value %q", val)
 }
 
 // LoadPackageDef loads package definition from a YAML source code.
@@ -146,6 +183,9 @@ func LoadPackageDef(r io.Reader, vars map[string]string) (PackageDef, error) {
 				return out, cipderr.BadArgument.Apply(errors.Fmt("'version_file' must be a path relative to the package root: %s", versionFile))
 			}
 		}
+		if _, err := parseCompress(chunk.Compress); err != nil {
+			return out, cipderr.BadArgument.Apply(errors.Fmt("want_compression: %w", err))
+		}
 	}
 
 	// Default 'root' to a directory with the package def file.
@@ -183,15 +223,19 @@ func (def *PackageDef) findFiles(cwd string) ([]fs.File, error) {
 		}
 	}
 
-	scanOpts := fs.ScanOptions{
-		PreserveModTime:  def.PreserveModTime,
-		PreserveWritable: def.PreserveWritable,
-	}
-
 	for _, chunk := range def.Data {
 		// Handled elsewhere.
 		if chunk.VersionFile != "" {
 			continue
+		}
+		dc, err := parseCompress(chunk.Compress)
+		if err != nil {
+			return nil, err
+		}
+		scanOpts := fs.ScanOptions{
+			PreserveModTime:    def.PreserveModTime,
+			PreserveWritable:   def.PreserveWritable,
+			DesiredCompression: dc,
 		}
 
 		// Individual file.
@@ -256,6 +300,22 @@ func (def *PackageDef) versionFile() string {
 	return ""
 }
 
+// getCompressionMethod returns the requested compression method, or `dflt` if
+// this PackageDef didn't configure one.
+//
+// If no compression method was requested, returns (nil, nil).
+func (def *PackageDef) getCompressionMethod(dflt CompressionMethod) (CompressionMethod, error) {
+	if def.CompressionMethod == "" && def.CompressionLevel == "" {
+		return dflt, nil
+	}
+	method := def.CompressionMethod
+	if method == "" {
+		method = "deflate"
+	}
+	ret, err := MakeCompressionMethod(def.CompressionMethod, def.CompressionLevel)
+	return ret, cipderr.BadArgument.Apply(err)
+}
+
 // getLikelyCompressedExtensions renders LikelyCompressedExtensions into
 // a concrete list of extensions, including expanding "$default".
 func (def *PackageDef) getLikelyCompressedExtensions() []string {
@@ -283,8 +343,13 @@ func (def *PackageDef) getLikelyCompressedExtensions() []string {
 	return ret
 }
 
-func (def *PackageDef) ToOptions(rootDir string) (Options, error) {
+func (def *PackageDef) ToOptions(rootDir string, defaultCompression CompressionMethod) (Options, error) {
 	var empty Options
+
+	compression, err := def.getCompressionMethod(defaultCompression)
+	if err != nil {
+		return empty, err
+	}
 
 	files, err := def.findFiles(rootDir)
 	if err != nil {
@@ -296,6 +361,7 @@ func (def *PackageDef) ToOptions(rootDir string) (Options, error) {
 		PackageName:                def.Package,
 		VersionFile:                def.versionFile(),
 		InstallMode:                def.InstallMode,
+		CompressionMethod:          compression,
 		LikelyCompressedExtensions: def.getLikelyCompressedExtensions(),
 	}, nil
 }
