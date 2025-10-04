@@ -19,11 +19,14 @@ import (
 	"io"
 	"io/fs"
 	"os"
+	"path"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"sync"
 	"time"
 
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
@@ -34,7 +37,55 @@ const (
 	// SiteServiceDir is a name of the directory inside an installation root
 	// reserved for cipd stuff.
 	SiteServiceDir = ".cipd"
+
+	// LargeBlobThreshold is the size in bytes for HeuristicallyCompressLargeBlobs
+	// and AlwaysCompressLargeBlobs to consider a File 'large'.
+	LargeBlobThreshold = 512
 )
+
+// DesiredCompression expresses a single File's preference for being compressed in
+// the CIPD archive.
+type DesiredCompression byte
+
+const (
+	// HeuristicallyCompress (the default) uses the LikelyCompressedExtensions
+	// extension list to check if this file is probably already compressed.
+	//
+	// If it's probably compressed, CIPD will use the 'store' method (i.e. no
+	// compression). Otherwise it will compress this file.
+	//
+	// For historical reasons, this is the default.
+	HeuristicallyCompress DesiredCompression = iota
+
+	// NoCompression means that the File must not be compressed.
+	NoCompression
+
+	// AlwaysCompress means that the File must be compressed.
+	AlwaysCompress
+)
+
+// ShouldCompress evaluates all criteria on `f` and returns true iff File should
+// be compressed.
+//
+// `likelyCompressed` should contain file extensions of the form ".gz".
+func ShouldCompress(f File, likelyCompressed stringset.Set) bool {
+	if f.Symlink() {
+		return false
+	}
+
+	dc := f.DesiredCompression()
+	switch dc {
+	case NoCompression:
+		return false
+	case AlwaysCompress:
+		return true
+	}
+
+	// HeuristicallyCompressLargeBlobs or HeuristicallyCompress are left.
+	//
+	// Return true iff it's not likely to be already compressed.
+	return !likelyCompressed.Has(strings.ToLower(path.Ext(f.Name())))
+}
 
 // File defines a single file to be added or extracted from a package.
 //
@@ -70,6 +121,10 @@ type File interface {
 
 	// WinAttrs returns the windows attributes, if any.
 	WinAttrs() WinAttrs
+
+	// Returns per-file information about how the file should be handled with
+	// regards to compression.
+	DesiredCompression() DesiredCompression
 
 	// Open opens the regular file for reading.
 	//
@@ -146,23 +201,25 @@ type TransactionalDestination interface {
 // File system source.
 
 type fileSystemFile struct {
-	absPath       string
-	name          string
-	size          uint64
-	executable    bool
-	writable      bool
-	modtime       time.Time
-	symlinkTarget string
-	winAttrs      WinAttrs
+	absPath            string
+	name               string
+	size               uint64
+	executable         bool
+	writable           bool
+	modtime            time.Time
+	symlinkTarget      string
+	winAttrs           WinAttrs
+	desiredCompression DesiredCompression
 }
 
-func (f *fileSystemFile) Name() string       { return f.name }
-func (f *fileSystemFile) Size() uint64       { return f.size }
-func (f *fileSystemFile) Executable() bool   { return f.executable }
-func (f *fileSystemFile) Writable() bool     { return f.writable }
-func (f *fileSystemFile) ModTime() time.Time { return f.modtime }
-func (f *fileSystemFile) Symlink() bool      { return f.symlinkTarget != "" }
-func (f *fileSystemFile) WinAttrs() WinAttrs { return f.winAttrs }
+func (f *fileSystemFile) Name() string                           { return f.name }
+func (f *fileSystemFile) Size() uint64                           { return f.size }
+func (f *fileSystemFile) Executable() bool                       { return f.executable }
+func (f *fileSystemFile) Writable() bool                         { return f.writable }
+func (f *fileSystemFile) ModTime() time.Time                     { return f.modtime }
+func (f *fileSystemFile) Symlink() bool                          { return f.symlinkTarget != "" }
+func (f *fileSystemFile) WinAttrs() WinAttrs                     { return f.winAttrs }
+func (f *fileSystemFile) DesiredCompression() DesiredCompression { return f.desiredCompression }
 
 func (f *fileSystemFile) SymlinkTarget() (string, error) {
 	if f.symlinkTarget != "" {
@@ -198,6 +255,10 @@ type ScanOptions struct {
 	// group or world (mask 0222), and converts it to user-only writable bit (mask
 	// 0200).
 	PreserveWritable bool
+
+	// DesiredCompression indicates how the scanned files should be marked w.r.t. for
+	// compression.
+	DesiredCompression DesiredCompression
 }
 
 // ScanFileSystem returns all files in some file system directory in
@@ -393,11 +454,12 @@ func WrapFile(abs string, root string, fileInfo *os.FileInfo, scanOpts ScanOptio
 			}
 		} else {
 			return &fileSystemFile{
-				absPath:       abs,
-				name:          filepath.ToSlash(rel),
-				writable:      getWritable(info, scanOpts),
-				modtime:       getModTime(info, scanOpts),
-				symlinkTarget: filepath.ToSlash(target),
+				absPath:            abs,
+				name:               filepath.ToSlash(rel),
+				writable:           getWritable(info, scanOpts),
+				modtime:            getModTime(info, scanOpts),
+				symlinkTarget:      filepath.ToSlash(target),
+				desiredCompression: scanOpts.DesiredCompression,
 			}, nil
 		}
 	}
@@ -410,13 +472,14 @@ func WrapFile(abs string, root string, fileInfo *os.FileInfo, scanOpts ScanOptio
 		}
 
 		return &fileSystemFile{
-			absPath:    abs,
-			name:       filepath.ToSlash(rel),
-			size:       uint64(info.Size()),
-			executable: (info.Mode().Perm() & 0111) != 0,
-			writable:   getWritable(info, scanOpts),
-			modtime:    getModTime(info, scanOpts),
-			winAttrs:   attrs,
+			absPath:            abs,
+			name:               filepath.ToSlash(rel),
+			size:               uint64(info.Size()),
+			executable:         (info.Mode().Perm() & 0111) != 0,
+			writable:           getWritable(info, scanOpts),
+			modtime:            getModTime(info, scanOpts),
+			winAttrs:           attrs,
+			desiredCompression: scanOpts.DesiredCompression,
 		}, nil
 	}
 
