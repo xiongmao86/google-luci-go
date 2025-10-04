@@ -64,15 +64,18 @@ type PackageDef struct {
 
 	// CompressionMethod to use.
 	//
-	// Must be one of "store", or "deflate".
+	// Must be one of "store", "deflate", "zstd".
 	//
 	// Defaults to "deflate".
+	//
+	// Added in 2.8.0: zstd compression method.
 	CompressionMethod string `yaml:"compression_method"`
 
 	// CompressionLevel to use.
 	//
 	// CompressionMethod "store" - Must be unset/0
 	// CompressionMethod "deflate" - Must be in [1-9]
+	// CompressionMethod "zstd" - Must be in [1-22,fastest,default,better,best]
 	CompressionLevel string `yaml:"compression_level"`
 
 	// Data describes what is deployed with the package.
