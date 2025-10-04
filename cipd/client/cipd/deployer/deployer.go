@@ -766,6 +766,9 @@ type symlinkFile struct {
 	target string
 }
 
+////////////////////////////////////////////////////////////////////////////////
+// Utility methods.
+
 func (f *symlinkFile) Name() string                   { return f.name }
 func (f *symlinkFile) Size() uint64                   { return 0 }
 func (f *symlinkFile) Executable() bool               { return false }
@@ -775,11 +778,7 @@ func (f *symlinkFile) Symlink() bool                  { return true }
 func (f *symlinkFile) SymlinkTarget() (string, error) { return f.target, nil }
 func (f *symlinkFile) WinAttrs() fs.WinAttrs          { return 0 }
 func (f *symlinkFile) Open() (io.ReadCloser, error) {
-	return nil, cipderr.IO.Apply(errors.
-
-		////////////////////////////////////////////////////////////////////////////////
-		// Utility methods.
-		New("can't open a symlink"))
+	return nil, cipderr.IO.Apply(errors.New("can't open a symlink"))
 }
 
 type numSet sort.IntSlice

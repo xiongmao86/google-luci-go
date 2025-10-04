@@ -18,6 +18,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"testing"
 
@@ -26,12 +27,13 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 
 	"go.chromium.org/luci/cipd/client/cipd/fs"
+	"go.chromium.org/luci/cipd/client/cipd/pkg"
 )
 
 func TestLoadPackageDef(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("LoadPackageDef empty works", t, func(t *ftt.Test) {
+	t.Run("LoadPackageDef empty works", func(t *testing.T) {
 		body := strings.NewReader(`{"package": "package/name"}`)
 		def, err := LoadPackageDef(body, nil)
 		assert.Loosely(t, err, should.BeNil)
@@ -41,11 +43,14 @@ func TestLoadPackageDef(t *testing.T) {
 		}))
 	})
 
-	ftt.Run("LoadPackageDef works", t, func(t *ftt.Test) {
+	t.Run("LoadPackageDef works", func(t *testing.T) {
 		body := strings.NewReader(`{
 			"package": "package/${var1}",
 			"root": "../..",
 			"install_mode": "copy",
+			"compressed_exts": [
+				".gz", ".stuff"
+			],
 			"data": [
 				{
 					"file": "some_file_${var1}"
@@ -77,6 +82,10 @@ func TestLoadPackageDef(t *testing.T) {
 			Package:     "package/value1",
 			Root:        "../..",
 			InstallMode: "copy",
+			LikelyCompressedExtensions: []string{
+				".gz",
+				".stuff",
+			},
 			Data: []PackageChunkDef{
 				{
 					File: "some_file_value1",
@@ -99,22 +108,22 @@ func TestLoadPackageDef(t *testing.T) {
 				},
 			},
 		}))
-		assert.Loosely(t, def.VersionFile(), should.Equal("some/path/version_value1.json"))
+		assert.Loosely(t, def.versionFile(), should.Equal("some/path/version_value1.json"))
 	})
 
-	ftt.Run("LoadPackageDef not yaml", t, func(t *ftt.Test) {
+	t.Run("LoadPackageDef not yaml", func(t *testing.T) {
 		body := strings.NewReader(`{ not yaml)`)
 		_, err := LoadPackageDef(body, nil)
 		assert.Loosely(t, err, should.NotBeNil)
 	})
 
-	ftt.Run("LoadPackageDef bad type", t, func(t *ftt.Test) {
+	t.Run("LoadPackageDef bad type", func(t *testing.T) {
 		body := strings.NewReader(`{"package": []}`)
 		_, err := LoadPackageDef(body, nil)
 		assert.Loosely(t, err, should.NotBeNil)
 	})
 
-	ftt.Run("LoadPackageDef missing variable", t, func(t *ftt.Test) {
+	t.Run("LoadPackageDef missing variable", func(t *testing.T) {
 		body := strings.NewReader(`{
 			"package": "abd",
 			"data": [{"file": "${missing_var}"}]
@@ -123,7 +132,7 @@ func TestLoadPackageDef(t *testing.T) {
 		assert.Loosely(t, err, should.NotBeNil)
 	})
 
-	ftt.Run("LoadPackageDef space in missing variable", t, func(t *ftt.Test) {
+	t.Run("LoadPackageDef space in missing variable", func(t *testing.T) {
 		body := strings.NewReader(`{
 			"package": "abd",
 			"data": [{"file": "${missing var}"}]
@@ -132,13 +141,13 @@ func TestLoadPackageDef(t *testing.T) {
 		assert.Loosely(t, err, should.NotBeNil)
 	})
 
-	ftt.Run("LoadPackageDef bad package name", t, func(t *ftt.Test) {
+	t.Run("LoadPackageDef bad package name", func(t *testing.T) {
 		body := strings.NewReader(`{"package": "not a valid name"}`)
 		_, err := LoadPackageDef(body, nil)
 		assert.Loosely(t, err, should.NotBeNil)
 	})
 
-	ftt.Run("LoadPackageDef bad file section (no dir or file)", t, func(t *ftt.Test) {
+	t.Run("LoadPackageDef bad file section (no dir or file)", func(t *testing.T) {
 		body := strings.NewReader(`{
 			"package": "package/name",
 			"data": [
@@ -149,7 +158,7 @@ func TestLoadPackageDef(t *testing.T) {
 		assert.Loosely(t, err, should.NotBeNil)
 	})
 
-	ftt.Run("LoadPackageDef bad file section (both dir and file)", t, func(t *ftt.Test) {
+	t.Run("LoadPackageDef bad file section (both dir and file)", func(t *testing.T) {
 		body := strings.NewReader(`{
 			"package": "package/name",
 			"data": [
@@ -160,7 +169,7 @@ func TestLoadPackageDef(t *testing.T) {
 		assert.Loosely(t, err, should.NotBeNil)
 	})
 
-	ftt.Run("LoadPackageDef bad version_file", t, func(t *ftt.Test) {
+	t.Run("LoadPackageDef bad version_file", func(t *testing.T) {
 		body := strings.NewReader(`{
 			"package": "package/name",
 			"data": [
@@ -171,7 +180,7 @@ func TestLoadPackageDef(t *testing.T) {
 		assert.Loosely(t, err, should.NotBeNil)
 	})
 
-	ftt.Run("LoadPackageDef two version_file entries", t, func(t *ftt.Test) {
+	t.Run("LoadPackageDef two version_file entries", func(t *testing.T) {
 		body := strings.NewReader(`{
 			"package": "package/name",
 			"data": [
@@ -184,10 +193,65 @@ func TestLoadPackageDef(t *testing.T) {
 	})
 }
 
+func TestPackageDefCompressedExts(t *testing.T) {
+	t.Parallel()
+
+	t.Run(`passthrough`, func(t *testing.T) {
+		def := PackageDef{
+			LikelyCompressedExtensions: []string{".gz"},
+		}
+		got := def.getLikelyCompressedExtensions()
+		assert.That(t, got, should.Match([]string{".gz"}))
+		assert.That(t, &got[0], should.Equal(&def.LikelyCompressedExtensions[0]))
+	})
+
+	t.Run(`empty`, func(t *testing.T) {
+		def := PackageDef{}
+		assert.Loosely(t, def.getLikelyCompressedExtensions(), should.Match(LikelyCompressedExtensions))
+	})
+
+	t.Run(`default_start`, func(t *testing.T) {
+		def := PackageDef{
+			LikelyCompressedExtensions: []string{"$default", ".florp"},
+		}
+		want := slices.Clone(LikelyCompressedExtensions)
+		want = append(want, ".florp")
+		assert.Loosely(t, def.getLikelyCompressedExtensions(), should.Match(want))
+	})
+
+	t.Run(`default_middle`, func(t *testing.T) {
+		def := PackageDef{
+			LikelyCompressedExtensions: []string{".blorp", "$default", ".florp"},
+		}
+		want := []string{".blorp"}
+		want = append(want, LikelyCompressedExtensions...)
+		want = append(want, ".florp")
+		assert.Loosely(t, def.getLikelyCompressedExtensions(), should.Match(want))
+	})
+
+	t.Run(`default_end`, func(t *testing.T) {
+		def := PackageDef{
+			LikelyCompressedExtensions: []string{".blorp", "$default"},
+		}
+		want := []string{".blorp"}
+		want = append(want, LikelyCompressedExtensions...)
+		assert.Loosely(t, def.getLikelyCompressedExtensions(), should.Match(want))
+	})
+
+	t.Run(`default_multiple`, func(t *testing.T) {
+		def := PackageDef{
+			LikelyCompressedExtensions: []string{"$default", ".blorp", "$default", ".florp", "$default"},
+		}
+		want := slices.Clone(LikelyCompressedExtensions)
+		want = append(want, ".blorp", ".florp")
+		assert.Loosely(t, def.getLikelyCompressedExtensions(), should.Match(want))
+	})
+}
+
 func TestExclusion(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("makeExclusionFilter works", t, func(t *ftt.Test) {
+	t.Run("makeExclusionFilter works", func(t *testing.T) {
 		filter, err := makeExclusionFilter([]string{
 			".*\\.pyc",
 			".*/pip-.*-build/.*",
@@ -216,13 +280,13 @@ func TestExclusion(t *testing.T) {
 		assert.Loosely(t, filter(filepath.FromSlash(p)), should.BeTrue)
 	})
 
-	ftt.Run("makeExclusionFilter bad regexp", t, func(t *ftt.Test) {
+	t.Run("makeExclusionFilter bad regexp", func(t *testing.T) {
 		_, err := makeExclusionFilter([]string{"****"})
 		assert.Loosely(t, err, should.NotBeNil)
 	})
 }
 
-func TestFindFiles(t *testing.T) {
+func TestToOptions(t *testing.T) {
 	t.Parallel()
 
 	ftt.Run("Given a temp directory", t, func(t *ftt.Test) {
@@ -260,11 +324,16 @@ func TestFindFiles(t *testing.T) {
 			mkF("garbage/b")
 
 			assertFiles := func(pkgDef PackageDef, cwd string) {
-				files, err := pkgDef.FindFiles(cwd)
-				assert.Loosely(t, err, should.BeNil)
-				names := make([]string, len(files))
-				byName := make(map[string]fs.File, len(files))
-				for i, f := range files {
+				opts, err := pkgDef.ToOptions(cwd)
+				assert.NoErr(t, err)
+				assert.That(t, opts.PackageName, should.Match("test"))
+				assert.That(t, opts.VersionFile, should.Match(".version.json"))
+				assert.That(t, opts.InstallMode, should.Match(pkg.InstallModeCopy))
+				assert.That(t, opts.LikelyCompressedExtensions, should.Match(append(
+					slices.Clip(LikelyCompressedExtensions), ".buh")))
+				names := make([]string, len(opts.Input))
+				byName := make(map[string]fs.File, len(opts.Input))
+				for i, f := range opts.Input {
 					names[i] = f.Name()
 					byName[f.Name()] = f
 				}
@@ -305,6 +374,9 @@ func TestFindFiles(t *testing.T) {
 						Exclude: []string{".*\\.pyc", "exclude_me"},
 					},
 					{
+						VersionFile: ".version.json",
+					},
+					{
 						Dir: "infra",
 						Exclude: []string{
 							".*\\.pyo",
@@ -317,6 +389,8 @@ func TestFindFiles(t *testing.T) {
 					// Will be "deduplicated", because already matched by first entry.
 					{File: "ENV/abc.py"},
 				},
+				InstallMode:                pkg.InstallModeCopy,
+				LikelyCompressedExtensions: []string{"$default", ".buh"},
 			}
 
 			t.Run("with relative root", func(t *ftt.Test) {
