@@ -33,6 +33,23 @@
       "message": "Thank you! LGTM with one last nit",
       "revId": "60a7953365799ca3482a95fa1bc66a56b90c03ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee9c989f_0b6c8c17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-10-06T23:55:46Z",
+      "side": 1,
+      "message": "Oh also - we may need to deploy the fleet console backend to prod before this will work.",
+      "revId": "60a7953365799ca3482a95fa1bc66a56b90c03ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
