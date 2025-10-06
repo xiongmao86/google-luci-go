@@ -22,6 +22,30 @@
       },
       "revId": "ea041f0f6fe04cc54aa5c082259a7f4650ebb772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c4b835_06d820cc",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-10-06T15:43:03Z",
+      "side": 1,
+      "message": "I adjusted it a little bit more and applied in helpers and here. I prefer not to overdo hotfixes, so don\u0027t want to change code that\u0027s already there and working technically. I think we should fix the whole issue though within the proper solution. What do you think?",
+      "parentUuid": "904c88f5_22185178",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 167,
+        "endChar": 49
+      },
+      "revId": "ea041f0f6fe04cc54aa5c082259a7f4650ebb772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
