@@ -132,6 +132,20 @@ func TestGetSheriffRotationsForBuild(t *testing.T) {
 	})
 }
 
+func TestIsCulpritStep(t *testing.T) {
+	t.Parallel()
+	ftt.Run("IsCulpritStep", t, func(t *ftt.Test) {
+		step := &bbpb.Step{
+			Name: "compile",
+		}
+		assert.Loosely(t, IsCulpritStep(step), should.BeTrue)
+		step.Name = "generate_build_files"
+		assert.Loosely(t, IsCulpritStep(step), should.BeTrue)
+		step.Name = "some_other_step"
+		assert.Loosely(t, IsCulpritStep(step), should.BeFalse)
+	})
+}
+
 func TestGetTaskDimensions(t *testing.T) {
 	dims := []*bbpb.RequestedDimension{
 		{
