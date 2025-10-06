@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "904c88f5_22185178",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-10-06T14:04:32Z",
+      "side": 1,
+      "message": "I think we can replace those two with\n```javascript\n.map((key) \u003d\u003e key.replace(/labels\\.\"?([^\"]+)\"?/, \u0027$1\u0027));\n```\nAt the same time I think we should handle similar thing in:\n- src/fleet/pages/device_list_page/device_list_page.tsx:177\n- src/go.chromium.org/luci/milo/ui/src/fleet/pages/device_list_page/helpers.ts:87\n- src/fleet/pages/redirects/swarming_redirect/get_redirect_address.ts:74 - although not sure about this one.",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 167,
+        "endChar": 49
+      },
+      "revId": "ea041f0f6fe04cc54aa5c082259a7f4650ebb772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
