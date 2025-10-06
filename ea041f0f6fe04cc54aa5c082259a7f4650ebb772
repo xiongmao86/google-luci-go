@@ -70,6 +70,30 @@
       },
       "revId": "ea041f0f6fe04cc54aa5c082259a7f4650ebb772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eac3d7a_eb28ab5a",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-10-06T17:55:44Z",
+      "side": 1,
+      "message": "oh man, I forgot to type `y` in the git cl upload 😄",
+      "parentUuid": "b5010293_87db20d6",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 167,
+        "endChar": 49
+      },
+      "revId": "ea041f0f6fe04cc54aa5c082259a7f4650ebb772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
