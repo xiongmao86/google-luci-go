@@ -85,6 +85,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75aa02bf_01d39010",
+        "filename": "milo/ui/src/fleet/components/actions/autorepair/autorepair_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-10-06T23:54:34Z",
+      "side": 1,
+      "message": "Nit: Now that I\u0027m looking at the screenshot, I think we have too much whitespace between the checkboxes: https://screenshot.googleplex.com/6ExR7rHjDTcmdxm \n\nI think it may make sense to get rid of the marginBottom on this above checkbox to reduce the spacing",
+      "range": {
+        "startLine": 121,
+        "startChar": 14,
+        "endLine": 121,
+        "endChar": 65
+      },
+      "revId": "2db3462d6546c4b4288b31155dde67624bc31532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "462ddc14_498372e1",
         "filename": "milo/ui/src/fleet/components/actions/autorepair/autorepair_dialog.tsx",
         "patchSetId": 2
@@ -120,6 +143,30 @@
       "side": 1,
       "message": "1. Done\n\n2. I\u0027ll do that in another CL. I\u0027m curious if it would be better to just add a link to the CIPD package. The tag name for the latest binary in CIPD is literally `latest` so linking there might be intuitive. Hard to say.",
       "parentUuid": "462ddc14_498372e1",
+      "range": {
+        "startLine": 135,
+        "startChar": 21,
+        "endLine": 135,
+        "endChar": 38
+      },
+      "revId": "2db3462d6546c4b4288b31155dde67624bc31532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d7b7fa_31dd9caf",
+        "filename": "milo/ui/src/fleet/components/actions/autorepair/autorepair_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-10-06T23:54:34Z",
+      "side": 1,
+      "message": "Sounds good. Adding a link to the latest CIPD version directly sounds useful for this case - now that we have a UI, we can definitely be smarter about the kinds of tips we give people. I appreciate the thought.",
+      "parentUuid": "9e2b3769_b837dfb0",
       "range": {
         "startLine": 135,
         "startChar": 21,
