@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb83e46a_20cdf128",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-06T23:33:06Z",
+      "side": 1,
+      "message": "Tests are failing because we need to update the protos. \n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/7013971",
+      "revId": "60a7953365799ca3482a95fa1bc66a56b90c03ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
