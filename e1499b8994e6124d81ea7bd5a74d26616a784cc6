@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b94f466e_44188e8c",
+        "filename": "bisection/compilefailuredetection/failure_detection.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 4343189
+      },
+      "writtenOn": "2025-10-06T23:21:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a36cb3a8_5895deee",
+      "revId": "e1499b8994e6124d81ea7bd5a74d26616a784cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a7b7749_7a5a418c",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-10-06T21:35:40Z",
       "side": 1,
       "message": "IsBuildStep might be a better name since build could include compile and generate_build_files steps.",
+      "revId": "e1499b8994e6124d81ea7bd5a74d26616a784cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5632b76d_5865480d",
+        "filename": "bisection/util/buildbucket_util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 4343189
+      },
+      "writtenOn": "2025-10-06T23:21:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a7b7749_7a5a418c",
       "revId": "e1499b8994e6124d81ea7bd5a74d26616a784cc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
