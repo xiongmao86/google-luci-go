@@ -219,7 +219,7 @@ func shouldAnalyzeBuild(c context.Context, build *buildbucketpb.Build) bool {
 	}
 
 	// We only care about builds with compile failure
-	if !hasCompileStepStatus(c, build, buildbucketpb.Status_FAILURE) {
+	if !hasCulpritStepStatus(c, build, buildbucketpb.Status_FAILURE) {
 		logging.Infof(c, "No compile step for build %d", build.Id)
 		return false
 	}
@@ -260,10 +260,10 @@ func getLastPassedFirstFailedBuilds(c context.Context, refBuild *buildbucketpb.B
 		// Search this batch of older builds for the last passed and first failed build
 		for _, oldBuild := range olderBuilds {
 			// We found the last passed build
-			if oldBuild.Status == buildbucketpb.Status_SUCCESS && hasCompileStepStatus(c, oldBuild, buildbucketpb.Status_SUCCESS) {
+			if oldBuild.Status == buildbucketpb.Status_SUCCESS && hasCulpritStepStatus(c, oldBuild, buildbucketpb.Status_SUCCESS) {
 				return oldBuild, firstFailedBuild, nil
 			}
-			if oldBuild.Status == buildbucketpb.Status_FAILURE && hasCompileStepStatus(c, oldBuild, buildbucketpb.Status_FAILURE) {
+			if oldBuild.Status == buildbucketpb.Status_FAILURE && hasCulpritStepStatus(c, oldBuild, buildbucketpb.Status_FAILURE) {
 				firstFailedBuild = oldBuild
 			}
 		}
@@ -404,10 +404,10 @@ func searchAnalysis(c context.Context, firstFailedBuildId int64) (*model.Compile
 	return analyses[0], nil
 }
 
-// hasCompileStepStatus checks if the compile step for a build has the specified status.
-func hasCompileStepStatus(c context.Context, build *buildbucketpb.Build, status buildbucketpb.Status) bool {
+// hasCulpritStepStatus checks if a culprit step for a build has the specified status.
+func hasCulpritStepStatus(c context.Context, build *buildbucketpb.Build, status buildbucketpb.Status) bool {
 	for _, step := range build.Steps {
-		if util.IsCompileStep(step) && step.Status == status {
+		if util.IsCulpritStep(step) && step.Status == status {
 			return true
 		}
 	}
