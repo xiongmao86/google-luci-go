@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c8c290_e4ec2725",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-10-06T22:50:11Z",
+      "side": 1,
+      "message": "Nice! Excited to see you making more UI changes. Thanks for taking this one on. \n\nCould you add a screenshot of what this change looks like in the CL description?",
+      "revId": "2db3462d6546c4b4288b31155dde67624bc31532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb3ac76f_627ceec2",
+        "filename": "milo/ui/src/fleet/components/actions/autorepair/autorepair_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-10-06T22:50:11Z",
+      "side": 1,
+      "message": "Nit: We should also update this shivas command to add the -latest flag if someone checks the latest box.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 91
+      },
+      "revId": "2db3462d6546c4b4288b31155dde67624bc31532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "462ddc14_498372e1",
+        "filename": "milo/ui/src/fleet/components/actions/autorepair/autorepair_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-10-06T22:50:11Z",
+      "side": 1,
+      "message": "Nit: Will users understand what \"Latest repair\" means? I have a few ideas:\n\n1. Maybe we can call this something like \"Use latest repair version\" to try to make this more clear?\n2. If it\u0027s not too much work, I think this might benefit from adding a tooltip that says something similar to our shivas help text for this. Maybe something like: \"Use latest version of autorepair packaged in CIPD when scheduling. If this is unchecked, prod will be used by default.\"",
+      "range": {
+        "startLine": 135,
+        "startChar": 21,
+        "endLine": 135,
+        "endChar": 38
+      },
+      "revId": "2db3462d6546c4b4288b31155dde67624bc31532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
