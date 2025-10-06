@@ -57,7 +57,6 @@ export enum TokenType {
  */
 export function useGetAuthToken(tokenType: TokenType): () => Promise<string> {
   const value = useContext(AuthStateContext);
-
   if (value === undefined) {
     throw new Error('useGetAuthToken can only be used in a AuthStateProvider');
   }
