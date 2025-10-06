@@ -162,7 +162,9 @@ export function DeviceTable({
   const getFilteredColumnIds = () => {
     const filters = getFilters(searchParams)?.filters;
     if (!filters) return [];
-    return Object.keys(filters).map((key) => key.replace('labels.', ''));
+    return Object.keys(filters)
+      .map((key) => key.replace('labels.', ''))
+      .map((key) => key.replace(/"(.*)"/, '$1')); // TODO - b/449694092 this is a temporary fix until we have a streamlined solution for managing filters that puts the logic in one place
   };
 
   const {
