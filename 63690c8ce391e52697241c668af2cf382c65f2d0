@@ -16,6 +16,24 @@
       "message": "Xiang, what is the main purpose of ownership for bisection folder? Is it for more prompt review of small/simple CLs (due to time difference)?\n\nMatthew, is it ok to grant Xiang temporary ownership for bisection? Or do you prefer us to have a look at all bisection CLs?",
       "revId": "63690c8ce391e52697241c668af2cf382c65f2d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b84f7645_4695ae94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-07T23:50:53Z",
+      "side": 1,
+      "message": "Yes, for small changes, I hope our team could check them in dev faster. For non-trivial changes, we definitely want your feedback.",
+      "parentUuid": "bebc6faa_1acd7f7c",
+      "revId": "63690c8ce391e52697241c668af2cf382c65f2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
