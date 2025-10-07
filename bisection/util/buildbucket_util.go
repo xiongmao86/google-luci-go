@@ -24,11 +24,12 @@ import (
 	pb "go.chromium.org/luci/bisection/proto/v1"
 )
 
-// Check if a step is compile step.
-// For the moment, we only check for the step name.
+// IsBuildStep checks if a step is a build step.
+// For now, we check for "compile" and "generate_build_files".
 // In the future, we may want to check for step tag (crbug.com/1353978)
-func IsCompileStep(step *bbpb.Step) bool {
-	return step.GetName() == "compile"
+func IsBuildStep(step *bbpb.Step) bool {
+	stepName := step.GetName()
+	return stepName == "compile" || stepName == "generate_build_files"
 }
 
 // GetGitilesCommitForBuild returns the gitiles commit for a build
