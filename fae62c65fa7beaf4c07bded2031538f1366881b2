@@ -16,6 +16,23 @@
       "message": "Most of the values in this enum are fair game. It comes out to about 20-28 states.\n\nhttps://chromium.googlesource.com/infra/infra/+/main/go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto#148",
       "revId": "fae62c65fa7beaf4c07bded2031538f1366881b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "132ddfc0_44ce3c09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-10-07T23:09:34Z",
+      "side": 1,
+      "message": "Not an owner",
+      "revId": "fae62c65fa7beaf4c07bded2031538f1366881b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
