@@ -16,6 +16,24 @@
       "message": "Can you add a second owner (even if they are not actively contributing) in case you are OOO?",
       "revId": "2c6b07650502bc3b884128302adf96009a156e2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3218eac6_82c664ca",
+        "filename": "milo/ui/src/chronicle/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-07T05:37:55Z",
+      "side": 1,
+      "message": "Done. FYI @phobbs@google.com",
+      "parentUuid": "74ee5afe_7f286f83",
+      "revId": "2c6b07650502bc3b884128302adf96009a156e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
