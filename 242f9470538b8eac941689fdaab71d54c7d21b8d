@@ -46,6 +46,30 @@
       },
       "revId": "242f9470538b8eac941689fdaab71d54c7d21b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fdb52b8_7dc23fd3",
+        "filename": "resultdb/internal/tasks/finalization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-07T00:48:50Z",
+      "side": 1,
+      "message": "Nice catch. Thanks!",
+      "parentUuid": "f925f72e_2e55cc91",
+      "range": {
+        "startLine": 49,
+        "startChar": 33,
+        "endLine": 49,
+        "endChar": 50
+      },
+      "revId": "242f9470538b8eac941689fdaab71d54c7d21b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
