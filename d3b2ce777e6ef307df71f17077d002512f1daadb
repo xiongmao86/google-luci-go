@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b283aee4_2e066128",
+        "filename": "auth/reauth/plugin_handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-10-07T21:50:42Z",
+      "side": 1,
+      "message": "Mixed feelings on this.  While the %q is ugly, it\u0027s unambiguous where the output is coming from\n\nSemi-tangential rant: it should be the plugin\u0027s responsibility to prefix anything it prints to stderr, not us.  All programs need to take into account that its stderr might be mixed with other programs.  Which is why multi-line output is not ideal because it makes it harder to tell which program is actually printing each line.  e.g., is GCL printing it, or is the plugin writing directly to tty like some lunatic\n\nIf we do pretty-print it, we should find some standard lib.  can you find any precedent for printing stderr across LUCI?",
+      "revId": "d3b2ce777e6ef307df71f17077d002512f1daadb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
