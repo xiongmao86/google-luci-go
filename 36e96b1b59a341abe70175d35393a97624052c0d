@@ -85,6 +85,24 @@
       "message": "remove?",
       "revId": "36e96b1b59a341abe70175d35393a97624052c0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e614a1a3_60326001",
+        "filename": "milo/ui/src/clusters/components/rules_table/rule_row/rule_row.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-10-07T00:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94985326_7394f38a",
+      "revId": "36e96b1b59a341abe70175d35393a97624052c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
