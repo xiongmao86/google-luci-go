@@ -16,6 +16,24 @@
       "message": "You may want to ad an OWNERS file (or in a follow up CL)",
       "revId": "afe2e6f14d04e99e18b17fc58194f54299eddb71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ee509e5_a5ce96ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-07T03:40:07Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, will send a followup CL.",
+      "parentUuid": "fe22f59e_43ec08e1",
+      "revId": "afe2e6f14d04e99e18b17fc58194f54299eddb71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
