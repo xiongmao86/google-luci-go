@@ -15,6 +15,7 @@
 package reauth
 
 import (
+	"bufio"
 	"bytes"
 	"context"
 	"encoding/binary"
@@ -121,6 +122,38 @@ func (p PluginIO) CheckAvailable(ctx context.Context) error {
 	return nil
 }
 
+// Prettify plugin's stderr text for `logging` with %s format.
+//
+//   - For empty output, returns a special "<empty>" text.
+//   - For single line text, it's printed in-place.
+//   - For multi line text, it adds a linebreak at the beginning (to form a
+//     newline from the preceding text), then prepend each line in `text` with
+//     `prefix`.
+func prettifyPluginStderr(text string, prefix string) string {
+	var lines []string
+
+	// bufio.Scanner handles the following nicely:
+	//
+	//  - One line without linebreak
+	//  - One line with linebreak
+	//  - Multiple lines
+	s := bufio.NewScanner(strings.NewReader(text))
+	for s.Scan() {
+		lines = append(lines, s.Text())
+	}
+
+	if len(lines) == 0 {
+		return "<empty>"
+	}
+
+	if len(lines) == 1 {
+		return lines[0]
+	}
+
+	// Start and end multi-line text with a newline to form a hunk.
+	return "\n" + prefix + strings.Join(lines, "\n"+prefix) + "\n"
+}
+
 // Send executes PluginCmd() and sends `r` to the child process's stdin, then returns the output.
 func (p PluginIO) Send(ctx context.Context, r io.Reader) ([]byte, error) {
 	cmd := exec.CommandContext(ctx, p.PluginCmd())
@@ -133,7 +166,7 @@ func (p PluginIO) Send(ctx context.Context, r io.Reader) ([]byte, error) {
 		var exitErr *exec.ExitError
 		if errors.As(err, &exitErr) {
 			logging.Debugf(ctx, "signing plugin exit code: %v", exitErr.ExitCode())
-			logging.Errorf(ctx, "signing plugin stderr: %q", stderr.Bytes())
+			logging.Errorf(ctx, "signing plugin stderr: %s", prettifyPluginStderr(stderr.String(), "plugin> "))
 		}
 	}
 	return out, err
