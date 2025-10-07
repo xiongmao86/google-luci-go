@@ -106,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "254a46ae_4469f888",
+        "filename": "milo/ui/src/fleet/components/actions/autorepair/autorepair_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-07T01:40:03Z",
+      "side": 1,
+      "message": "The problem was the `\u003cp\u003e\u003c/p\u003e`. I wanted the two boxes to be displayed stacked instead of side by side, so I used `\u003cp\u003e\u003c/p\u003e`. Switching it to `\u003cbr/\u003e` makes the spacing reasonable.",
+      "parentUuid": "75aa02bf_01d39010",
+      "range": {
+        "startLine": 121,
+        "startChar": 14,
+        "endLine": 121,
+        "endChar": 65
+      },
+      "revId": "2db3462d6546c4b4288b31155dde67624bc31532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "462ddc14_498372e1",
