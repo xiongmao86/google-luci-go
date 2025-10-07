@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef849d38_2c0970d7",
+        "filename": "milo/ui/src/bisection/components/nthsection_analysis_table/nthsection_analysis_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3496200
+      },
+      "writtenOn": "2025-10-07T19:53:12Z",
+      "side": 1,
+      "message": "So you don\u0027t want to show the CulpritVerification reruns at all?",
+      "range": {
+        "startLine": 51,
+        "startChar": 24,
+        "endLine": 51,
+        "endChar": 75
+      },
+      "revId": "a6feb584faee347f4559b5de0e65a7dca5dae770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
