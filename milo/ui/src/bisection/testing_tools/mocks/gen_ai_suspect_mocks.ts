@@ -25,6 +25,7 @@ export function createMockGenAiSuspect(verfied: boolean) {
     },
     reviewUrl: 'https://chromium-review.googlesource.com/placeholder/ac52e3',
     reviewTitle: '[MyApp] Added new functionality to improve my app',
+    justification: 'This is a justification.',
     verified: verfied,
     verificationDetails: {
       status: 'Vindicated',

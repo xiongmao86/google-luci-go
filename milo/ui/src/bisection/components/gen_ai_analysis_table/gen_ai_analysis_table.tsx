@@ -71,6 +71,7 @@ export function GenAiAnalysisTable({ result }: GenAiAnalysisTableProps) {
         <TableHead>
           <TableRow>
             <TableCell>Suspect CL</TableCell>
+            <TableCell>Justification</TableCell>
             <TableCell>Status</TableCell>
             <TableCell>Start Time</TableCell>
             <TableCell>End Time</TableCell>
@@ -87,6 +88,9 @@ export function GenAiAnalysisTable({ result }: GenAiAnalysisTableProps) {
               >
                 {suspect.reviewTitle}
               </Link>
+            </TableCell>
+            <TableCell>
+              {suspect.justification}
             </TableCell>
             <TableCell>
               <AnalysisStatusInfo status={result.status}></AnalysisStatusInfo>
