@@ -612,6 +612,7 @@ func toTaskRequestEntities(ctx context.Context, req *apipb.NewTaskRequest, pool 
 		PubSubUserData:       req.PubsubUserdata,
 		ResultDB:             model.ResultDBConfig{Enable: req.Resultdb.GetEnable()},
 		BotPingToleranceSecs: int64(req.BotPingToleranceSecs),
+		OverrideTaskTemplate: req.OverrideTaskTemplate,
 	}
 	res := &trEntities{
 		request: tr,
@@ -678,15 +679,17 @@ func toTaskRequestEntities(ctx context.Context, req *apipb.NewTaskRequest, pool 
 	tr.Tags = append(req.Tags, autoTags...)
 
 	// apply task template.
-	template, additionalTags := selectTaskTemplate(ctx, state, pool, req.PoolTaskTemplate)
-	tr.Tags = append(tr.Tags, additionalTags...)
-	tr.Tags = stringset.NewFromSlice(tr.Tags...).ToSlice()
+	if !tr.OverrideTaskTemplate {
+		template, additionalTags := selectTaskTemplate(ctx, state, pool, req.PoolTaskTemplate)
+		tr.Tags = append(tr.Tags, additionalTags...)
+		tr.Tags = stringset.NewFromSlice(tr.Tags...).ToSlice()
 
-	for i := range tr.TaskSlices {
-		if err := applyTemplate(&tr.TaskSlices[i].Properties, template); err != nil {
-			return nil, status.Errorf(
-				codes.InvalidArgument,
-				"applying task template: %s", err)
+		for i := range tr.TaskSlices {
+			if err := applyTemplate(&tr.TaskSlices[i].Properties, template); err != nil {
+				return nil, status.Errorf(
+					codes.InvalidArgument,
+					"applying task template: %s", err)
+			}
 		}
 	}
 

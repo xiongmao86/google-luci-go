@@ -1460,6 +1460,92 @@ func TestToTaskRequestEntities(t *testing.T) {
 					assert.That(t, props.GetEnvPrefixes(), should.Match(expectedEnvPrefix("canary-to-empty")))
 				})
 			})
+
+			t.Run("override_task_template", func(t *ftt.Test) {
+				poolCfg.TaskDeploymentScheme = &configpb.Pool_TaskTemplateDeploymentInline{
+					TaskTemplateDeploymentInline: &configpb.TaskTemplateDeployment{
+						Prod: &configpb.TaskTemplate{
+							Cache: []*configpb.TaskTemplate_CacheEntry{
+								{
+									Name: "template_c",
+									Path: "c/template",
+								},
+							},
+							CipdPackage: []*configpb.TaskTemplate_CipdPackage{
+								{
+									Pkg:     "template/pkg",
+									Version: "prod",
+									Path:    "p/template",
+								},
+							},
+							Env: []*configpb.TaskTemplate_Env{
+								{
+									Var:   "key",
+									Value: "b",
+									Prefix: []string{
+										"e/f",
+									},
+									Soft: true,
+								},
+							},
+						},
+					},
+				}
+				ctx := MockRequestState(ctx, state)
+
+				expectedTags := []string{
+					"authenticated:user:test@example.com",
+					"k1:v1",
+					"k2:v2",
+					"pool:pool",
+					"pool:pool", // TODO(borenet): Why does this appear twice?
+					"priority:30",
+					"realm:project:realm",
+					"service_account:bot",
+					"user:user",
+				}
+
+				expectedEnv := fullSlice("pool", nil).Properties.Env
+
+				expectedEnvPrefix := []*apipb.StringListPair{
+					{
+						Key: "ep",
+						Value: []string{
+							"a/b",
+						},
+					},
+				}
+
+				expectedCaches := []*apipb.CacheEntry{
+					{
+						Name: "name",
+						Path: "path",
+					},
+				}
+
+				expectedPackages := []*apipb.CipdPackage{
+					{
+						PackageName: "some/pkg",
+						Version:     "good:tag",
+						Path:        "c/d",
+					},
+				}
+
+				req := fullRequest()
+				req.OverrideTaskTemplate = true
+				req.PoolTaskTemplate = apipb.NewTaskRequest_AUTO
+				req.ParentTaskId = ""
+				ents, err := toTaskRequestEntities(ctx, req, "pool")
+				assert.NoErr(t, err)
+				res := ents.request.ToProto()
+				assert.That(t, res.Tags, should.Match(expectedTags))
+
+				props := res.GetTaskSlices()[0].GetProperties()
+				assert.That(t, props.GetCaches(), should.Match(expectedCaches))
+				assert.That(t, props.GetCipdInput().GetPackages(), should.Match(expectedPackages))
+				assert.That(t, props.GetEnv(), should.Match(expectedEnv))
+				assert.That(t, props.GetEnvPrefixes(), should.Match(expectedEnvPrefix))
+			})
 		})
 
 		t.Run("apply_default_cipd", func(t *ftt.Test) {

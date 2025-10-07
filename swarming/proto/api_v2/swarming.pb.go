@@ -1922,9 +1922,11 @@ type NewTaskRequest struct {
 	Resultdb *ResultDBCfg `protobuf:"bytes,17,opt,name=resultdb,proto3" json:"resultdb,omitempty"`
 	// Task realm.
 	// See api/swarming.proto for more details.
-	Realm         string `protobuf:"bytes,18,opt,name=realm,proto3" json:"realm,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Realm string `protobuf:"bytes,18,opt,name=realm,proto3" json:"realm,omitempty"`
+	// Ignore the task template for the pool.
+	OverrideTaskTemplate bool `protobuf:"varint,19,opt,name=override_task_template,json=overrideTaskTemplate,proto3" json:"override_task_template,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *NewTaskRequest) Reset() {
@@ -2081,6 +2083,13 @@ func (x *NewTaskRequest) GetRealm() string {
 		return x.Realm
 	}
 	return ""
+}
+
+func (x *NewTaskRequest) GetOverrideTaskTemplate() bool {
+	if x != nil {
+		return x.OverrideTaskTemplate
+	}
+	return false
 }
 
 // Description of a task request as registered by the server.
@@ -5487,7 +5496,7 @@ const file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_rawDesc = "
 	" \x03(\tR\x04tags\x12\x1b\n" +
 	"\ttask_name\x18\v \x01(\tR\btaskName\"%\n" +
 	"\vResultDBCfg\x12\x16\n" +
-	"\x06enable\x18\x01 \x01(\bR\x06enable\"\xcc\x06\n" +
+	"\x06enable\x18\x01 \x01(\bR\x06enable\"\x82\a\n" +
 	"\x0eNewTaskRequest\x12'\n" +
 	"\x0fexpiration_secs\x18\x01 \x01(\x05R\x0eexpirationSecs\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12$\n" +
@@ -5510,7 +5519,8 @@ const file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_rawDesc = "
 	"\x17bot_ping_tolerance_secs\x18\x0f \x01(\x05R\x14botPingToleranceSecs\x12!\n" +
 	"\frequest_uuid\x18\x10 \x01(\tR\vrequestUuid\x124\n" +
 	"\bresultdb\x18\x11 \x01(\v2\x18.swarming.v2.ResultDBCfgR\bresultdb\x12\x14\n" +
-	"\x05realm\x18\x12 \x01(\tR\x05realm\"P\n" +
+	"\x05realm\x18\x12 \x01(\tR\x05realm\x124\n" +
+	"\x16override_task_template\x18\x13 \x01(\bR\x14overrideTaskTemplate\"P\n" +
 	"\x15PoolTaskTemplateField\x12\b\n" +
 	"\x04AUTO\x10\x00\x12\x11\n" +
 	"\rCANARY_PREFER\x10\x01\x12\x10\n" +

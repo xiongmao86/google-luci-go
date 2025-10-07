@@ -201,6 +201,9 @@ type TaskRequest struct {
 	// HasBuildTask is true if the TaskRequest has an associated BuildTask.
 	HasBuildTask bool `gae:"has_build_task,noindex"`
 
+	// OverrideTaskTemplate causes the task template for the pool to be ignored.
+	OverrideTaskTemplate bool `gae:"override_task_template,noindex"`
+
 	// LegacyProperties is no longer used.
 	LegacyProperties LegacyProperty `gae:"properties"`
 

@@ -11,28 +11,27 @@ import "google/protobuf/empty.proto";
 import "google/protobuf/timestamp.proto";
 import "google/rpc/status.proto";
 
-
 service Bots {
   // GetBot returns information on a single bot
   rpc GetBot(BotRequest) returns (BotInfo);
   // DeleteBot makes Swarming forget about a single bot.
   //
-  // This includes the event history, task history and current state (dimensions,
-  // cache state, etc). Once deleted, Swarming will not send tasks to this bot.
-  // A still running bot will fininsh executing its task and then not have any
-  // further tasks queued on it.
+  // This includes the event history, task history and current state
+  // (dimensions, cache state, etc). Once deleted, Swarming will not send tasks
+  // to this bot. A still running bot will fininsh executing its task and then
+  // not have any further tasks queued on it.
   //
   // For non-GCE-Provider bots, this does not remove any data on the bot
   // machine itself, and if the bot is still running on that machine, it will
   // likely show up again in swarming shortly after calling this API.
   //
-  // If this bot is managed with GCE Provider, the underlying VM will be recycled
-  // and all data on that VM will be lost.
+  // If this bot is managed with GCE Provider, the underlying VM will be
+  // recycled and all data on that VM will be lost.
   //
   // If you wish to shut the bot down, call TerminateBot.
   rpc DeleteBot(BotRequest) returns (DeleteResponse);
-  // ListBotEvents returns a section of the Events (limited in quantity, time range)
-  // related to a single Bot.
+  // ListBotEvents returns a section of the Events (limited in quantity, time
+  // range) related to a single Bot.
   //
   // The bot in question must still be 'known' to Swarming.
   rpc ListBotEvents(BotEventsRequest) returns (BotEventsResponse);
@@ -45,8 +44,8 @@ service Bots {
   // the bot exhibiting the issue, wait for the pseudo-task to run then access
   // the machine with the guarantee that the bot is not running anymore.
   rpc TerminateBot(TerminateRequest) returns (TerminateResponse);
-  // ListBotTasks returns a section of the Task history (limited in quantity, time
-  // range) in the context of a single bot.
+  // ListBotTasks returns a section of the Task history (limited in quantity,
+  // time range) in the context of a single bot.
   //
   // The bot in question must still be 'known' to Swarming.
   //
@@ -55,21 +54,22 @@ service Bots {
   // associated with bots. To get all tasks regardless of state, set
   // 'state' to 'QUERY_ALL'.
   rpc ListBotTasks(BotTasksRequest) returns (TaskListResponse);
-  // ListBots returns the state of a filtered (dimensions, state) list of known bots.
+  // ListBots returns the state of a filtered (dimensions, state) list of known
+  // bots.
   rpc ListBots(BotsRequest) returns (BotInfoListResponse);
   // CountBots returns the number of bots which match given set of filters.
   rpc CountBots(BotsCountRequest) returns (BotsCount);
-  // GetBotDimensions returns a list of known dimensions/values for bots currently
-  // connected to a given pool.
+  // GetBotDimensions returns a list of known dimensions/values for bots
+  // currently connected to a given pool.
   rpc GetBotDimensions(BotsDimensionsRequest) returns (BotsDimensions);
 }
 
 service Tasks {
   // GetResult reports the result of the task corresponding to a task ID.
   // It can be a 'run' ID specifying a specific retry or a 'summary' ID hidding
-  // the fact that a task may have been retried transparently, when a bot reports
-  // BOT_DIED.
-  // A summary ID ends with '0', a run ID ends with '1' or '2'.
+  // the fact that a task may have been retried transparently, when a bot
+  // reports BOT_DIED. A summary ID ends with '0', a run ID ends with '1' or
+  // '2'.
   //
   // TODO(vadimsh): Require the summary ID ending with '0'.
   rpc GetResult(TaskIdWithPerfRequest) returns (TaskResultResponse);
@@ -77,7 +77,8 @@ service Tasks {
   rpc BatchGetResult(BatchGetResultRequest) returns (BatchGetResultResponse);
   // GetRequest returns the task request corresponding to a task ID.
   rpc GetRequest(TaskIdRequest) returns (TaskRequestResponse);
-  // CancelTask cancels a task. If a bot was running the task, the bot will forcibly cancel the task.
+  // CancelTask cancels a task. If a bot was running the task, the bot will
+  // forcibly cancel the task.
   rpc CancelTask(TaskCancelRequest) returns (CancelResponse);
   // GetStdout returns the output of the task corresponding to a task ID.
   rpc GetStdout(TaskIdWithOffsetRequest) returns (TaskOutputResponse);
@@ -187,7 +188,6 @@ enum SortQuery {
   QUERY_STARTED_TS = 4;
 }
 
-
 enum NullableBool {
   NULL = 0;
   FALSE = 1;
@@ -199,7 +199,7 @@ enum NullableBool {
 // Represents a mapping of string to a string.
 //
 // If the StringPair is itself repeated inside another message, the list
-// must be sorted by key and the keys must be unique. 
+// must be sorted by key and the keys must be unique.
 message StringPair {
   string key = 1;
   string value = 2;
@@ -221,9 +221,9 @@ message StringListPair {
 message ServerDetails {
   string server_version = 1;
   string bot_version = 2;
-  string machine_provider_template = 3 [deprecated=true];
+  string machine_provider_template = 3 [deprecated = true];
   string display_server_url_template = 4;
-  string luci_config = 5 [deprecated=true];
+  string luci_config = 5 [deprecated = true];
   string cas_viewer_server = 6;
 }
 
@@ -248,9 +248,9 @@ message ClientPermissions {
   // True if allowed to terminate the specified bot.
   bool terminate_bot = 3;
   // Not used, always false.
-  bool get_configs = 4 [deprecated=true];
+  bool get_configs = 4 [deprecated = true];
   // Not used, always false.
-  bool put_configs = 5 [deprecated=true];
+  bool put_configs = 5 [deprecated = true];
   // True if allowed to cancel the specified task.
   bool cancel_task = 6;
   // True if allowed to request a bot bootstrap token.
@@ -273,8 +273,9 @@ message Digest {
 }
 
 message CASReference {
-  // Full name of RBE-CAS instance. `projects/{project_id}/instances/{instance}`.
-  // e.g. projects/chromium-swarm/instances/default_instance
+  // Full name of RBE-CAS instance.
+  // `projects/{project_id}/instances/{instance}`. e.g.
+  // projects/chromium-swarm/instances/default_instance
   string cas_instance = 1;
   // CAS Digest consists of hash and size bytes.
   Digest digest = 2;
@@ -324,13 +325,13 @@ message CipdPins {
 
 // Describes a named cache that should be present on the bot.
 //
-// A CacheEntry in a task specified that the task prefers the cache to be present
-// on the bot. A symlink to the cache directory is created at <run_dir>/|path|.
-// If cache is not present on the machine, the directory is empty.
-// If the tasks makes any changes to the contents of the cache directory, they
-// are persisted on the machine. If another task runs on the same machine and
-// requests the same named cache, even if mapped to a different path, it will see
-// the changes.
+// A CacheEntry in a task specified that the task prefers the cache to be
+// present on the bot. A symlink to the cache directory is created at
+// <run_dir>/|path|. If cache is not present on the machine, the directory is
+// empty. If the tasks makes any changes to the contents of the cache directory,
+// they are persisted on the machine. If another task runs on the same machine
+// and requests the same named cache, even if mapped to a different path, it
+// will see the changes.
 message CacheEntry {
   // Unique name of the cache. Required. Length is limited to 4096.
   string name = 1;
@@ -379,8 +380,8 @@ message TaskProperties {
   // that request the same named cache.
   repeated CacheEntry caches = 1;
   // CIPD packages to install. These packages are meant to be software that is
-  // needed (a dependency) to the task being run. Unlike isolated files, the CIPD
-  // packages do not expire from the server.
+  // needed (a dependency) to the task being run. Unlike isolated files, the
+  // CIPD packages do not expire from the server.
   CipdInput cipd_input = 2;
   // Command to run. This has priority over a command specified in the isolated
   // files.
@@ -452,8 +453,6 @@ message TaskProperties {
   // Containment of the task processes.
   Containment containment = 15;
 }
-
-
 
 // Defines a possible task execution for a task request to be run on the
 // Swarming infrastructure.
@@ -568,7 +567,6 @@ message ResultDBCfg {
   bool enable = 1;
 }
 
-
 // Description of a new task request as described by the client.
 // This message is used to create a new task.
 message NewTaskRequest {
@@ -577,23 +575,23 @@ message NewTaskRequest {
   // Task name for display purpose.
   string name = 2;
   // Parent Swarming run ID of the process requesting this task. This is to tell
-  // the server about reentrancy: when a task creates children Swarming tasks, so
-  // that the tree of tasks can be presented in the UI; the parent task will list
-  // all the children tasks that were triggered.
+  // the server about reentrancy: when a task creates children Swarming tasks,
+  // so that the tree of tasks can be presented in the UI; the parent task will
+  // list all the children tasks that were triggered.
   string parent_task_id = 3;
   // Task priority, the lower the more important.
   int32 priority = 4;
   // DEPRECATED. Use task_slices[0].properties.
   TaskProperties properties = 5;
-  // Slice of TaskSlice, along their scheduling parameters. Cannot be used at the
-  // same time as properties and expiration_secs.
+  // Slice of TaskSlice, along their scheduling parameters. Cannot be used at
+  // the same time as properties and expiration_secs.
   //
   // This defines all the various possible task execution for a task request to
   // be run on the Swarming infrastructure. They are processed in order, and it
   // is guaranteed that at most one of these will be processed.
   repeated TaskSlice task_slices = 6;
-  // Tags are 'key:value' strings that describes what the task is about. This can
-  // later be leveraged to search for kinds of tasks per tag.
+  // Tags are 'key:value' strings that describes what the task is about. This
+  // can later be leveraged to search for kinds of tasks per tag.
   repeated string tags = 7;
   // User on which behalf this task is run, if relevant. Not validated.
   string user = 8;
@@ -610,9 +608,9 @@ message NewTaskRequest {
   //
   // Note that the service account name is specified outside of task properties,
   // and thus it is possible to have two tasks with different service accounts,
-  // but identical properties hash (so one can be deduped). If this is unsuitable
-  // use 'idempotent=False' or include a service account name in properties
-  // separately.
+  // but identical properties hash (so one can be deduped). If this is
+  // unsuitable use 'idempotent=False' or include a service account name in
+  // properties separately.
   string service_account = 9;
 
   // Full topic name to post task state updates to, e.g.
@@ -657,8 +655,10 @@ message NewTaskRequest {
   // Task realm.
   // See api/swarming.proto for more details.
   string realm = 18;
-}
 
+  // Ignore the task template for the pool.
+  bool override_task_template = 19;
+}
 
 // Description of a task request as registered by the server.
 // This message is used when retrieving information about an existing task.
@@ -679,7 +679,8 @@ message TaskRequestResponse {
   // User name of whoever posted this task, extracted from the credentials.
   string authenticated = 10;
   repeated TaskSlice task_slices = 11;
-  // Indicates what OAuth2 credentials the task uses when calling other services.
+  // Indicates what OAuth2 credentials the task uses when calling other
+  // services.
   string service_account = 12;
   string realm = 13;
 
@@ -702,7 +703,8 @@ message TaskCancelRequest {
 message TasksCancelRequest {
   // Number of items to cancel per request. limit must be in [1..1000].
   int32 limit = 1;
-  // Previous call would have returned a cursor if there were more tasks to kill.
+  // Previous call would have returned a cursor if there were more tasks to
+  // kill.
   string cursor = 2;
   // Any task which contains one or more of tags will be cancelled.
   repeated string tags = 3;
@@ -737,7 +739,6 @@ message CASOperationStats {
   int64 total_bytes_items_hot = 9;
 }
 
-
 // Performance stats of task execution.
 // See task_result.PerformanceStats for details.
 message PerformanceStats {
@@ -751,7 +752,6 @@ message PerformanceStats {
   OperationStats cleanup = 8;
 }
 
-
 // Result of a request to cancel a task.
 message CancelResponse {
   // True if the cancellation succeeded. Either the task atomically changed
@@ -761,14 +761,12 @@ message CancelResponse {
   bool was_running = 2;
 }
 
-
 // Result of canceling some subset of pending tasks.
 message TasksCancelResponse {
   string cursor = 1;
   google.protobuf.Timestamp now = 2;
   int32 matched = 3;
 }
-
 
 // A task's output as a bytestring
 message TaskOutputResponse {
@@ -849,7 +847,8 @@ message TaskResultResponse {
 
   // Can be multiple values only in TaskResultSummary.
   repeated float costs_usd = 22;
-  // Name of the task. Only set when requesting task ID summary, ending with '0'.
+  // Name of the task. Only set when requesting task ID summary, ending with
+  // '0'.
   string name = 23;
   // Tags associated with the task when it was requested. Only set when
   // requesting task ID summary, ending with '0'.
@@ -860,9 +859,9 @@ message TaskResultResponse {
   // Statistics about overhead for an isolated task. Only sent when requested.
   PerformanceStats performance_stats = 26;
 
-  // Listing of the ACTUAL pinned CipdPackages that the task used. These can vary
-  // from the input packages if the inputs included non-identity versions (e.g. a
-  // ref like "latest").
+  // Listing of the ACTUAL pinned CipdPackages that the task used. These can
+  // vary from the input packages if the inputs included non-identity versions
+  // (e.g. a ref like "latest").
   CipdPins cipd_pins = 27;
   // Actual executed task id that this task represents. For deduped tasks, it is
   // the same value as deduped_from. This value can be empty if there is no
@@ -885,7 +884,6 @@ message TaskResultResponse {
   // Reported missing CIPD packages on CLIENT_ERROR state
   repeated CipdPackage missing_cipd = 32;
 }
-
 
 // Represents the current task state.
 //
@@ -912,9 +910,9 @@ enum TaskState {
   // elapsed. The task pending expiration is specified as
   // TaskSlice.expiration_secs, one per task slice.
   PENDING = 0x20;
-  // The task is not pending anymore, and never ran due to lack of capacity. This
-  // means that other higher priority tasks ran instead and that not enough bots
-  // were available to run this task for TaskSlice.expiration_secs seconds.
+  // The task is not pending anymore, and never ran due to lack of capacity.
+  // This means that other higher priority tasks ran instead and that not enough
+  // bots were available to run this task for TaskSlice.expiration_secs seconds.
   EXPIRED = 0x30;
   // The task ran for longer than the allowed time in
   // TaskProperties.execution_timeout_secs or TaskProperties.io_timeout_secs.
@@ -935,12 +933,12 @@ enum TaskState {
   // bot forcefully killed the task process as described in the graceful
   // termination dance in the documentation.
   KILLED = 0x80;
-  // The task was never set to PENDING and was immediately refused, as the server
-  // determined that there is no bot capacity to run this task. This happens
-  // because no bot exposes a superset of the requested task dimensions.
+  // The task was never set to PENDING and was immediately refused, as the
+  // server determined that there is no bot capacity to run this task. This
+  // happens because no bot exposes a superset of the requested task dimensions.
   //
-  // Set TaskSlice.wait_for_capacity to True to force the server to keep the task
-  // slice pending even in this case. Generally speaking, the task will
+  // Set TaskSlice.wait_for_capacity to True to force the server to keep the
+  // task slice pending even in this case. Generally speaking, the task will
   // eventually switch to EXPIRED, as there's no bot to run it. That said, there
   // are situations where it is known that in some not-too-distant future a wild
   // bot will appear that will be able to run this task.
@@ -950,7 +948,6 @@ enum TaskState {
   // not change the result.
   CLIENT_ERROR = 0x200;
 }
-
 
 // Only holds states. Used in the 'get_states' RPC.
 message TaskStates {
@@ -1069,19 +1066,16 @@ message BotEventResponse {
   string session_id = 12;
 }
 
-
 message BotEventsResponse {
   string cursor = 1;
   repeated BotEventResponse items = 2;
   google.protobuf.Timestamp now = 3;
 }
 
-
 // Indicates whether a bot was deleted.
 message DeleteResponse {
   bool deleted = 1;
 }
-
 
 // Returns the pseudo taskid to wait for the bot to shut down.
 message TerminateResponse {
