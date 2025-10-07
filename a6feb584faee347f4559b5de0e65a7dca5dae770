@@ -22,6 +22,30 @@
       },
       "revId": "a6feb584faee347f4559b5de0e65a7dca5dae770",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bfe048e_889fe58b",
+        "filename": "milo/ui/src/bisection/components/nthsection_analysis_table/nthsection_analysis_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-07T20:12:21Z",
+      "side": 1,
+      "message": "Yeah, the Culprit Verification rerun is already shown in its own tab. The original purpose  of this rerun table was to present the whole binary search process to find the suspect. So I will just present the nthsection reruns here.",
+      "parentUuid": "ef849d38_2c0970d7",
+      "range": {
+        "startLine": 51,
+        "startChar": 24,
+        "endLine": 51,
+        "endChar": 75
+      },
+      "revId": "a6feb584faee347f4559b5de0e65a7dca5dae770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
