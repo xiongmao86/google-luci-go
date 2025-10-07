@@ -151,8 +151,9 @@ func TestGenAiAnalysis(t *testing.T) {
 	defer ctrl.Finish()
 
 	mockClient := NewMockClient(ctrl)
-	// Mock the GenAI response to return the first commit ID from our test data
-	mockClient.EXPECT().GenerateContent(gomock.Any(), gomock.Any()).Return("abc123def456", nil)
+	// Mock the GenAI response to return commit ID and justification
+	mockResponse := "Commit ID: abc123def456\nJustification: Fix undefined function in test.cc"
+	mockClient.EXPECT().GenerateContent(gomock.Any(), gomock.Any()).Return(mockResponse, nil)
 
 	// Test the Analyze function with mock client
 	result, err := Analyze(ctx, mockClient, cfa, regressionRange, compileLogs)
@@ -179,6 +180,7 @@ func TestGenAiAnalysis(t *testing.T) {
 			suspect := suspects[0]
 			assert.Loosely(t, suspect.Type, should.Equal(model.SuspectType_GenAI))
 			assert.Loosely(t, suspect.VerificationStatus, should.Equal(model.SuspectVerificationStatus_Unverified))
+			assert.Loosely(t, suspect.Justification, should.Equal("Fix undefined function in test.cc"))
 			// Verify commit time is set (should match the time from mock Gitiles data)
 			assert.Loosely(t, suspect.CommitTime.IsZero(), should.BeFalse)
 			t.Logf("Suspect commit time: %v", suspect.CommitTime)
