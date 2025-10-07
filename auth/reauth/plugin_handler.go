@@ -245,7 +245,7 @@ func (h pluginHandler) sendRequest(ctx context.Context, req *webauthn.GetAsserti
 	}
 	logging.Debugf(ctx, "Sending signing plugin input: %q", ereq)
 	out, err := h.Send(ctx, bytes.NewReader(ereq))
-	if err != nil {
+	if err != nil && len(out) == 0 {
 		return nil, errors.Fmt("pluginHandler.sendRequest: %w", err)
 	}
 	var resp *webauthn.GetAssertionResponse
