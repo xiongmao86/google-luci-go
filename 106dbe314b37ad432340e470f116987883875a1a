@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c0bb6c_091bb059",
+        "filename": "milo/ui/src/common/hooks/gapi_query/gapi_query.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-07T05:16:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure, just noticed when I was trying to fix, so probably on dev.  That said, we shouldn\u0027t do this on dev either.",
+      "parentUuid": "75e5d5bf_477ba64b",
+      "revId": "106dbe314b37ad432340e470f116987883875a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53b67d57_1a9ec2eb",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-07T04:59:05Z",
       "side": 1,
       "message": "does the length change? I mean would bugHasNextPage not be true and that would be enough?",
+      "revId": "106dbe314b37ad432340e470f116987883875a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb997e9_b6ae47cd",
+        "filename": "milo/ui/src/monitoringv2/hooks/bugs.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-07T05:16:02Z",
+      "side": 1,
+      "message": "hasNextPage goes from false-\u003etrue-\u003etrue, so it only fetches the first two pages and then stops.  the length changes after each fetch, so it will keep triggering the page loads until it is done.",
+      "parentUuid": "53b67d57_1a9ec2eb",
       "revId": "106dbe314b37ad432340e470f116987883875a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
