@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90156842_0b072185",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-10-07T22:10:18Z",
+      "side": 1,
+      "message": "s/before/first before doing/",
+      "range": {
+        "startLine": 242,
+        "startChar": 42,
+        "endLine": 242,
+        "endChar": 47
+      },
+      "revId": "81741216ac96036f38e647dbc543155f927537cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "203122e4_157a8d06",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-10-07T22:10:18Z",
+      "side": 1,
+      "message": "use `git-credential-luci` here (with the dashes), for consistency and also so this tool doesn\u0027t rely on Git being installed (as a matter of correctness)",
+      "range": {
+        "startLine": 242,
+        "startChar": 69,
+        "endLine": 242,
+        "endChar": 71
+      },
+      "revId": "81741216ac96036f38e647dbc543155f927537cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
