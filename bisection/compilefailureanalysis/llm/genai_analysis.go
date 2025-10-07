@@ -40,7 +40,9 @@ Failure: %s
 
 Blamelist: %s
 
-Find the culprit CL from the log range which caused the compile failure, just let me know the Commit ID without any other information.`
+Find the culprit CL from the log range which caused the compile failure,  and a short justification (less than 20 words) for the failure in the following format:
+Commit ID: <commit_id>
+Justification: <justification>`
 )
 
 // Analyze performs LLM-powered analysis to identify the culprit CL
