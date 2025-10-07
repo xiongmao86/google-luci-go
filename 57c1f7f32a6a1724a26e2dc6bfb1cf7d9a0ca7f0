@@ -73,6 +73,24 @@
       "message": "It should be better to match the prefix first rather than trying to match the entire combined string.",
       "revId": "57c1f7f32a6a1724a26e2dc6bfb1cf7d9a0ca7f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86b9e017_8b9e3a3c",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-10-07T22:02:50Z",
+      "side": 1,
+      "message": "e.g. match prefix first, then match host[i:i+blah] \u003d\u003d \u0027-review\u0027, then match host[j:end] \u003d\u003d .googlesource.com\n\nsave allocs by slicing the existing string (I think?).  micro-optimization to be sure but might as well.",
+      "parentUuid": "6ac776c8_40aac854",
+      "revId": "57c1f7f32a6a1724a26e2dc6bfb1cf7d9a0ca7f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
