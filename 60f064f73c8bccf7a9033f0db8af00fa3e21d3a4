@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbc5f337_00d059a7",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-10-08T21:48:27Z",
+      "side": 1,
+      "message": "these should just be arrays? since the map lookup is not used",
+      "range": {
+        "startLine": 134,
+        "startChar": 25,
+        "endLine": 134,
+        "endChar": 40
+      },
+      "revId": "60f064f73c8bccf7a9033f0db8af00fa3e21d3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
