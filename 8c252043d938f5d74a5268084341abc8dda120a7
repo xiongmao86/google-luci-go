@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae2a1473_c54058cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-08T06:38:20Z",
+      "side": 1,
+      "message": "I don\u0027t know the proto structure, but the code seems relatively straightforward and shouldn\u0027t affect anything else.",
+      "revId": "8c252043d938f5d74a5268084341abc8dda120a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
