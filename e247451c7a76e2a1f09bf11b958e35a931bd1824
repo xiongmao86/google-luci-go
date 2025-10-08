@@ -91,6 +91,30 @@
       "parentUuid": "379fc1e1_7c293fd9",
       "revId": "e247451c7a76e2a1f09bf11b958e35a931bd1824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b16465a7_ca2d48e6",
+        "filename": "bisection/util/buildbucket_util.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-08T18:26:00Z",
+      "side": 1,
+      "message": "1. They\u0027re pretty much the same. failure summary logs(https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/bisection/compilefailureanalysis/compilelog/compile_log.go;l\u003d51?q\u003djson.output\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra_superproject:infra%2Fgo%2Fsrc%2Fgo.chromium.org%2Fluci%2Fbisection%2F) are collected, both steps has this failure summary log(https://screenshot.googleplex.com/5vQEKxDRYkbUWwS).\n\n2. In this case, suspect X cannot be verified. The suspect would be just surface to human gardener via ui, gardener still need to use their judgement call to decide to revert or not manually. But I think that could rarely happen. \n\n3. generate_build_files seems included in the current recipe(https://ci.chromium.org/ui/p/chromium/builders/findit/gofindit-culprit-verification/86132/overview), but yeah, if rerun fails to verify the suspect, we might need to change the recipe as well.",
+      "parentUuid": "38cc7649_82901880",
+      "range": {
+        "startLine": 32,
+        "startChar": 46,
+        "endLine": 32,
+        "endChar": 66
+      },
+      "revId": "e247451c7a76e2a1f09bf11b958e35a931bd1824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
