@@ -205,9 +205,6 @@ func (h pluginHandler) Handle(ctx context.Context, c challenge) (*proposalReply,
 		return nil, errors.Fmt("pluginHandler: %w", err)
 	}
 	logging.Debugf(ctx, "Got plugin response: %+v", resp)
-	if resp.Error != "" {
-		return nil, errors.Fmt("pluginHandler: error from plugin: %s", resp.Error)
-	}
 
 	reply := skReply{
 		ClientData:        resp.ResponseData.Response.ClientData,
@@ -234,25 +231,38 @@ func (h pluginHandler) authWithPlugin(ctx context.Context, req *webauthn.GetAsse
 
 // sendRequest sends a request to the signing plugin.
 //
-// Note that this may return both a response and an error.
-// In this case, [pluginResponse.Code] may be zero, but it should be
-// treated as an error.
-// The response may contain more details about the error from the plugin.
+// Returns a successful `webauthn.GetAssertionResponse` (whose `Error`
+// attribute is guaranteed to be empty) or an error.
 func (h pluginHandler) sendRequest(ctx context.Context, req *webauthn.GetAssertionRequest) (*webauthn.GetAssertionResponse, error) {
 	ereq, err := PluginEncode(req)
 	if err != nil {
-		return nil, errors.Fmt("pluginHandler.sendRequest: %w", err)
+		return nil, errors.Fmt("pluginHandler.sendRequest: failed to encode plugin request: %w", err)
 	}
 	logging.Debugf(ctx, "Sending signing plugin input: %q", ereq)
-	out, err := h.Send(ctx, bytes.NewReader(ereq))
-	if err != nil {
-		return nil, errors.Fmt("pluginHandler.sendRequest: %w", err)
+
+	out, pluginExecErr := h.Send(ctx, bytes.NewReader(ereq))
+	if len(out) == 0 {
+		if pluginExecErr != nil {
+			return nil, errors.Fmt("plugin exited successfully, but returned nothing.")
+		} else {
+			return nil, errors.Fmt("plugin invocation failed: %w", pluginExecErr)
+		}
 	}
+
 	var resp *webauthn.GetAssertionResponse
 	if err := PluginDecode(out, &resp); err != nil {
-		logging.Debugf(ctx, "Error unmarshalling plugin response: %q", out)
-		return nil, errors.Fmt("pluginHandler.sendRequest: %w", err)
+		logging.Errorf(ctx, "Error unmarshalling plugin response: %q", out)
+		if pluginExecErr != nil {
+			return nil, errors.Fmt("failed to unmarshal plugin response: %w, plugin exited with: %w", err, pluginExecErr)
+		} else {
+			return nil, errors.Fmt("failed to unmarshal plugin response: %w", err)
+		}
 	}
+
+	if resp.Error != "" {
+		return nil, errors.Fmt("plugin invocation was successful, but failed to get a WebAuthn assertion: %s", resp.Error)
+	}
+
 	return resp, nil
 }
 
