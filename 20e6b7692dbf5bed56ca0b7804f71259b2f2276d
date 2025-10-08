@@ -33,6 +33,24 @@
       "message": "Will set `pool_task_template` to `SKIP` work for you?",
       "revId": "20e6b7692dbf5bed56ca0b7804f71259b2f2276d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "110def14_36bf0212",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118354
+      },
+      "writtenOn": "2025-10-08T16:51:50Z",
+      "side": 1,
+      "message": "Thanks, I completely missed that feature!",
+      "parentUuid": "9fffd6ef_98c913bf",
+      "revId": "20e6b7692dbf5bed56ca0b7804f71259b2f2276d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
