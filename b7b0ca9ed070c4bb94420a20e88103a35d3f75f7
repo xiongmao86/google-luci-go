@@ -16,6 +16,24 @@
       "message": "What are the permissions for this clone?  Is everyone going to be able to run the gen_protos script?",
       "revId": "b7b0ca9ed070c4bb94420a20e88103a35d3f75f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e44978d0_f2fe7205",
+        "filename": "milo/ui/scripts/gen_proto.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-08T16:56:40Z",
+      "side": 1,
+      "message": "It should be fully open source. I was able to clone it on my personal machine. So should be no problems.",
+      "parentUuid": "f2a00701_1a4f4764",
+      "revId": "b7b0ca9ed070c4bb94420a20e88103a35d3f75f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
