@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f708043d_650d14ab",
+        "filename": "auth/reauth/plugin_handler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-10-08T22:46:59Z",
+      "side": 1,
+      "message": "I hate to call out more since you\u0027re improving the code, so you do not have to do this in this CL if you don\u0027t want to.\n\nAs a rule of thumb it\u0027s best to avoid both logging and returning an error, because 1. the caller should decide whether to log the error and 2. you often end up with an error getting logged multiple times up the call stack.\n\nThe original logging here was my copout to expedite things and avoid properly structuring things.",
+      "revId": "7e72c1a73293d2a323ce9b1e1c02c481a37aede0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc373dd_d9e62bb0",
+        "filename": "auth/reauth/plugin_handler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-10-08T22:46:59Z",
+      "side": 1,
+      "message": "I\u0027d suggest against using WrapIf.  If you look at the doc comment, it seems primarily intended for migrating away from the old LUCI-specific Annotate API.\n\nIn contrast, Fmt() is consistent with fmt.Errorf() from the stdlib, meaning if we migrate closer to stdlib in the future it makes things slightly easier.\n\nNot a serious issue though, because tooling can migrate between the various forms if necessary.",
+      "range": {
+        "startLine": 249,
+        "startChar": 21,
+        "endLine": 249,
+        "endChar": 27
+      },
+      "revId": "7e72c1a73293d2a323ce9b1e1c02c481a37aede0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d481955c_cf4ce6aa",
+        "filename": "auth/reauth/plugin_handler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-10-08T22:46:59Z",
+      "side": 1,
+      "message": "I think it\u0027s better to report the `exitErr` here?  since it probably explains why the output is empty (along with stderr, see also my comment about logging in Send())\n\n```\nif len(out) \u003d\u003d 0 {\n if exitErr !\u003d nil {\n  return exitErr # and also \"output is empty\"?\n }\n logging...\n return error(\"output is empty\")\n}\n```",
+      "range": {
+        "startLine": 267,
+        "startChar": 54,
+        "endLine": 267,
+        "endChar": 84
+      },
+      "revId": "7e72c1a73293d2a323ce9b1e1c02c481a37aede0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
