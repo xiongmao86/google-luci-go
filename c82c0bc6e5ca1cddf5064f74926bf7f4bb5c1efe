@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28ad85a_e532fe40",
+        "filename": "bisection/compilefailureanalysis/llm/genai_analysis.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3496200
+      },
+      "writtenOn": "2025-10-08T23:58:19Z",
+      "side": 1,
+      "message": "WDYT of having this be a char limit instead of word limit? Say 1024? Easier to handle on the UI.",
+      "range": {
+        "startLine": 43,
+        "startChar": 138,
+        "endLine": 43,
+        "endChar": 156
+      },
+      "revId": "c82c0bc6e5ca1cddf5064f74926bf7f4bb5c1efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
