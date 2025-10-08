@@ -174,10 +174,7 @@ export const DeviceListPage = ({ platform }: { platform: Platform }) => {
     const missingParamsFilters = Object.keys(selectedOptions.filters).filter(
       (filterKey) =>
         isDimensionsQueryProperlyLoaded &&
-        !dimensionsQuery.data.labels[filterKey.replace('labels.', '')] &&
-        !dimensionsQuery.data.labels[
-          filterKey.replace('labels."', '').slice(0, -1)
-        ] &&
+        !dimensionsQuery.data.labels[filterKey.replace(/labels\."?([^"]+)"?/, '$1')] &&
         !dimensionsQuery.data.baseDimensions[filterKey],
     );
     if (missingParamsFilters.length === 0) return;
