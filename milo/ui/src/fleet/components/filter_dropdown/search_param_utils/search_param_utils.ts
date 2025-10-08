@@ -36,7 +36,7 @@ export const parseFilters = (
   const firstEqIdx = str.indexOf('=');
   if (firstEqIdx === -1) return { filters, error: undefined };
 
-  const key = str.substring(0, firstEqIdx).trim();
+  const key = str.substring(0, firstEqIdx).trim().replace(/labels\.([^"]+)/, 'labels."$1"');
 
   const rest = str.substring(firstEqIdx + 1).trim();
 
