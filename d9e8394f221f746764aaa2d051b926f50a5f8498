@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a976dc5_76a77a13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-10-08T12:50:05Z",
+      "side": 1,
+      "message": "In this CL, I\u0027ve added a (Blank) filter option to all labels.\n\nIt would be better to show this filter only for labels that actually have blank values, but implementing this is a bit more complex specifically for the labels in the `jsonb` column. It requires reading and combining all JSON labels to check if a specific device is missing one.\n\nIf the current implementation is acceptable, I will work on selectively hiding the filter in a separate CL.",
+      "revId": "d9e8394f221f746764aaa2d051b926f50a5f8498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
