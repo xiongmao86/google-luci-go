@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "072688e9_3d31ec26",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-08T00:05:44Z",
+      "side": 1,
+      "message": "I think there may be a few more places that needs changes:\n\nhttps://source.chromium.org/search?q\u003d%22%5C%22compile%5C%22%22\u0026ss\u003dchromium%2Finfra%2Finfra_superproject:infra%2Fgo%2Fsrc%2Fgo.chromium.org%2Fluci%2Fbisection%2F",
+      "revId": "e247451c7a76e2a1f09bf11b958e35a931bd1824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5a1690a0_9b2401c1",
@@ -14,6 +31,46 @@
       "writtenOn": "2025-10-07T22:12:32Z",
       "side": 1,
       "message": "I am not an owner of the path yet. Adding Tuan for +1.",
+      "revId": "e247451c7a76e2a1f09bf11b958e35a931bd1824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "379fc1e1_7c293fd9",
+        "filename": "bisection/util/buildbucket_util.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-08T00:05:44Z",
+      "side": 1,
+      "message": "Ideally instead of hardcoding step names,we can ask the buildbucket step to emit a tag, like \"is_bisectable\u003dtrue\" or something like that, and we can check for that tag here.\n\nPlease see https://b.corp.google.com/issues/40235405 for context.\n\nI am not sure how much work it is to emit the tags in \"compile\"/\"generate_build_files\" steps, I suspect it\u0027s not too much work, but adding @bpastene@chromium.org to confirm.",
+      "revId": "e247451c7a76e2a1f09bf11b958e35a931bd1824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38cc7649_82901880",
+        "filename": "bisection/util/buildbucket_util.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-08T00:05:44Z",
+      "side": 1,
+      "message": "1. Is there any differences from the way we handle \"generate_build_files\" error and \"compile\" error (e.g. the log files that bisection need to read, ...)\n\n2. How do we handle the cases where there is\n- \"generate_build_files\" error is commit position X\n- \"compile\" error in commit position X-1\nDo we treat X as potential culprit?\n\n3. Should we make any changes to the bisection recipe itself? https://source.chromium.org/chromium/infra/infra_superproject/+/main:build/recipes/recipes/gofindit/chromium/single_revision.py;l\u003d62?q\u003dfile:recipes%2Fgofindit%2Fchromium%2Fsingle_revision.py",
+      "range": {
+        "startLine": 32,
+        "startChar": 46,
+        "endLine": 32,
+        "endChar": 66
+      },
       "revId": "e247451c7a76e2a1f09bf11b958e35a931bd1824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
