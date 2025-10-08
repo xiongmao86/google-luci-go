@@ -16,6 +16,24 @@
       "message": "Thanks for taking care of that. I would like to point out that these are all bandaid fixes, that still leave many possibilities for errors and edge cases open. We can treat it as a hotfix, but a proper solution is needed very soon and we need to take care of all these cases here. Could you please add comments to all of these places, like TODO with a bug for a proper solution attached? We need to make sure none of these hardcoded regexes are left as they are",
       "revId": "3e8813c9c56f2e01bac2d8c394cdbab601e7fa5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc9d6c0_60252179",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-10-08T13:33:16Z",
+      "side": 1,
+      "message": "Added todos and bug references in the code, where I\u0027ve applied changes for further tracking of where it was fixed. \nI don\u0027t treat this change as end to end solution for the underlying problem, rather a hotfix for what\u0027s already broken. \nAt some point, when introducing quotes to a label key we\u0027ve missed opportunity to think of consequences of such decision, we didn\u0027t conducted deeper analysis, nor tests prevented us from braking it. I\u0027d use that as an chance to improve overall process. \n\n\u003e We need to make sure none of these hardcoded regexes are left as they are\nWhat\u0027s the particular problem with those regexes?\nI\u0027d focus on filter parsing logic to have unified way of handling keys and values and didn\u0027t really care whether they have quotes or not. That should be treated in one place of the code, not repeated in multiple files.",
+      "parentUuid": "9bbbf2ea_c447dc72",
+      "revId": "3e8813c9c56f2e01bac2d8c394cdbab601e7fa5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
