@@ -16,6 +16,24 @@
       "message": "@mwarton@chromium.org,  I think I\u0027m doing something structurally wrong here based on these test failures (in what looks like unrelated code)?\nhttps://ci.chromium.org/ui/p/infra/builders/try/luci-go-try-frontend/b8701712621093454385/infra\n\nWhat is the correct way to access the bisection analysis data in the build_page?\nShould I add a separate analysisContext + Provider in the context file?\n\nThe goal is to add the llm supect on the blamelist page because that is where the gardeners look first. \nhttps://screenshot.googleplex.com/9sYsTnspa2VdsNc",
       "revId": "c679b7cc07c937712bed643c31a496eb4f9d51d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e42fde3e_96476bda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3496200
+      },
+      "writtenOn": "2025-10-08T22:56:16Z",
+      "side": 1,
+      "message": "Answered offline. It\u0027s a test only failure that can be fixed by using a FakeAuthState.",
+      "parentUuid": "7d3a91c4_444b857a",
+      "revId": "c679b7cc07c937712bed643c31a496eb4f9d51d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
