@@ -16,6 +16,24 @@
       "message": "I think we should log the error if stdout isn\u0027t empty here.  Or perhaps we should still return an error along with parsing the response, per the doc comment above.\n\nAFAIK the callers should be handling non-empty response+error correctly, but you should double check if you haven\u0027t.\n\n(I think I broke this during our u2f -\u003e fido rewrite, sorry)",
       "revId": "6610b5979b72ac94ca9ea309b7b75396401751fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b6695af_3f211aaf",
+        "filename": "auth/reauth/plugin_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-10-08T00:15:49Z",
+      "side": 1,
+      "message": "Alternatively we can catch `Error !\u003d \"\"` here and simplify? There\u0027s not much else could be of interest to the caller other than GetAssertionResponse.Error. So we could simply propagate the message in err.\n\nI think with the new Webauthn plugin protocol, the exit code matters less (it\u0027s more about the returned GetAssertionResponse. A bit unfortunate because we need to check errors at three places (exec result, response unmarshal, response.Error)\n\n^ I still need to tweak SSH handler for it to propagate plugin error correctly. Right now SSH handler returns with a SSH agent extension failure as soon as it seems non-zero exit code.",
+      "parentUuid": "9b56c41c_e550fe21",
+      "revId": "6610b5979b72ac94ca9ea309b7b75396401751fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
