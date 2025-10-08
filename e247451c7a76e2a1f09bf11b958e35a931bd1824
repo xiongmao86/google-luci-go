@@ -73,6 +73,24 @@
       },
       "revId": "e247451c7a76e2a1f09bf11b958e35a931bd1824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b5c5931_a1592e71",
+        "filename": "bisection/util/buildbucket_util.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-10-08T00:19:40Z",
+      "side": 1,
+      "message": "Oh yeah. Tagging the relevant steps as \"bisectable\" would be a lot better than hardcoding step names here. It shouldn\u0027t be much work at all from the recipe side to get the tags added. We can help with that if needed.",
+      "parentUuid": "379fc1e1_7c293fd9",
+      "revId": "e247451c7a76e2a1f09bf11b958e35a931bd1824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
