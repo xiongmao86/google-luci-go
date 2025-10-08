@@ -34,6 +34,24 @@
       "parentUuid": "b283aee4_2e066128",
       "revId": "d3b2ce777e6ef307df71f17077d002512f1daadb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f31a394_62d963c1",
+        "filename": "auth/reauth/plugin_handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-10-08T21:57:02Z",
+      "side": 1,
+      "message": "ehh, this is fine I guess.  I have my personal bias but I also recognize that it\u0027s debatable.  (when I say leave it to you I mean it).\n\nThough if you do this, I think you should create a shared lib in luci-go for this, so we can maybe move toward more standardization at least (for printing subprocess output).  Having different LUCI tools all do their own thing is objectively bad.\n\nAdd vadimsh@ for a second opinion for LUCI",
+      "parentUuid": "0eb01282_ec663d54",
+      "revId": "d3b2ce777e6ef307df71f17077d002512f1daadb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
