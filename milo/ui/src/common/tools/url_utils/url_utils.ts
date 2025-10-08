@@ -14,11 +14,15 @@
 
 import { Build, BuilderID } from '@/common/services/buildbucket';
 import { urlSetSearchQueryParam } from '@/generic_libs/tools/utils';
+import { Artifact } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/artifact.pb';
 import {
   TestIdentifier,
   Variant,
 } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/common.pb';
 import { TestLocation } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_metadata.pb';
+
+/** The host for the Android Build App Engine server. */
+const HOST = 'https://android-build.googleplex.com';
 
 export function getBuildURLPathFromBuildData(
   build: Pick<Build, 'builder' | 'number' | 'id'>,
@@ -82,6 +86,38 @@ export function getInvURLPath(invId: string): string {
 
 export function getRawArtifactURLPath(artifactName: string): string {
   return `/raw-artifact/${artifactName}`;
+}
+
+export function getArtifactABTUrlPath(artifact: Artifact, invocationId: string): string {
+    if (artifact.name == null) return '';
+    console.log(artifact);
+  // creating the host url from ATI
+  let downloadUrl = HOST;
+  if (invocationId != null) {
+    downloadUrl += getV3ArtifactDownloadUrl(
+      artifact.name,
+      invocationId,
+    );
+  } else {
+    return '';
+  }
+  // ATI source url
+  const urlLink = new UrlLink()
+    .addUrl(downloadUrl)
+    .setOpenOption(
+      new OpenOption()
+        .setSource('ABDX')
+        .setCustomParameterList(openOptionParams),
+    );
+
+  return generateToolLinkForUrl(urlLink);
+}
+
+export function getV3ArtifactDownloadUrl(
+  artifactPath: string,
+  invocationId: string,
+) {
+  return `/builds/${invocationId}/${encodeURIComponent(artifactPath)}`;
 }
 
 export function getImageDiffArtifactURLPath(

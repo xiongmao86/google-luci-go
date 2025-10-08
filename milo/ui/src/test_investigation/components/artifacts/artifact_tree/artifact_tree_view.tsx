@@ -31,7 +31,7 @@ import {
   VirtualTree,
   VirtualTreeNodeActions,
 } from '@/common/components/log_viewer';
-import { getRawArtifactURLPath } from '@/common/tools/url_utils';
+import { getRawArtifactURLPath, getArtifactABTUrlPath } from '@/common/tools/url_utils';
 import { Artifact } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/artifact.pb';
 
 import { ClusteringControls } from '../clustering_controls';
@@ -41,6 +41,8 @@ import { ArtifactTreeNodeData, SelectedArtifactSource } from '../types';
 import { ArtifactFiltersDropdown } from './artifact_filters_dropdown';
 import { ArtifactTreeNode } from './artifact_tree_node';
 import { getArtifactType } from './artifact_utils';
+import { useInvocation } from '@/test_investigation/context';
+import { isAnTSInvocation, getAnTSInvocationId } from '@/test_investigation/utils/test_info_utils';
 
 function addArtifactsToTree(
   artifacts: readonly Artifact[],
@@ -138,6 +140,8 @@ export function ArtifactTreeView({
   selectedArtifact: selectedArtifactNode,
   updateSelectedArtifact,
 }: ArtifactTreeViewProps) {
+  const invocation = useInvocation();
+  const isAnTS = isAnTSInvocation(invocation.name);
   const { clusteredFailures, hasRenderableResults } = useArtifactsContext();
 
   const [searchTerm, setSearchTerm] = useState('');
@@ -326,10 +330,15 @@ export function ArtifactTreeView({
   }
 
   function handleUnsupportedLeafNodeClicked(nodeData: ArtifactTreeNodeData) {
-    open(
-      getRawArtifactURLPath(nodeData.artifact?.name || nodeData.url || ''),
-      '_blank',
-    );
+    if (isAnTS && nodeData.artifact) {
+      const url = getArtifactABTUrlPath(nodeData.artifact, getAnTSInvocationId(invocation.name));
+      console.log(url);
+    } else {
+      open(
+        getRawArtifactURLPath(nodeData.artifact?.name || nodeData.url || ''),
+        '_blank',
+      );
+    }
   }
 
   return (
