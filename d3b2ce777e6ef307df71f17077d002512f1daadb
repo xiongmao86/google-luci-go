@@ -52,6 +52,24 @@
       "parentUuid": "0eb01282_ec663d54",
       "revId": "d3b2ce777e6ef307df71f17077d002512f1daadb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92b13847_579c55ee",
+        "filename": "auth/reauth/plugin_handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-08T22:12:34Z",
+      "side": 1,
+      "message": "I don\u0027t have a string opinion. Considering it is all printed in the end in a single call, it is probably fine. You can also replace a string prefix with a https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/common/logging/fields.go#184:\n\n```\nerrCtx :\u003d logging.SetField(ctx, \"plugin\", \"\u003cid-of-the-plugin\u003e\")\nlogging.Errorf(errCtx, \"Plugin failed\")\nfor _, line :\u003d range logLines() {\n  logging.Errorf(errCtx, \"%s\", line)\n}\n```\n\nWhen rendered to stderr it will look like\n\n```\n[...] Plugin failed       {\"plugin\":\"\u003cid-of-the-plugin\u003e\"}\n[...] blah blah           {\"plugin\":\"\u003cid-of-the-plugin\u003e\"}\n```\n\n(or something like that)\n\nTheoretically that way you can filter logs to see only plugin\u0027s output (when logging in a structured way, e.g. when running on GCP, locally it is all moot).\n\nAnother alternative is to communicate with the plugin in a structured way and log only from the main process. E.g. make the plugin emit JSON lines, parse them in the main binary and log from the main binary (this can be done in a streaming fashion). This assumes you implement the plugin and can change how it logs.\n\n(CIPD plugins use a similar mechanism, except the plugin communicate with the host over local gRPC https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/cipd/client/cipd/plugin/plugins/plugins.go#177, this is probably an overkill)",
+      "parentUuid": "9f31a394_62d963c1",
+      "revId": "d3b2ce777e6ef307df71f17077d002512f1daadb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
