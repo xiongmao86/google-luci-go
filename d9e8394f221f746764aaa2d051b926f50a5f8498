@@ -16,6 +16,184 @@
       "message": "In this CL, I\u0027ve added a (Blank) filter option to all labels.\n\nIt would be better to show this filter only for labels that actually have blank values, but implementing this is a bit more complex specifically for the labels in the `jsonb` column. It requires reading and combining all JSON labels to check if a specific device is missing one.\n\nIf the current implementation is acceptable, I will work on selectively hiding the filter in a separate CL.",
       "revId": "d9e8394f221f746764aaa2d051b926f50a5f8498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba3c6b43_f279876c",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/parser/parser.test.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-08T13:58:17Z",
+      "side": 1,
+      "message": "```\nit(\u0027should parse labels with weird characters\u0027), () \u003d\u003e {\n    const result parseFitlers(`label.\"this:isNOT(weird)\"`)\n    ...\n```",
+      "revId": "d9e8394f221f746764aaa2d051b926f50a5f8498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "407f09e8_ccb2f875",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/parser/parser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-08T13:58:17Z",
+      "side": 1,
+      "message": "```suggestion\n    const match \u003d trimmedStr.match(/^NOT\\s+(\\S+)\\s?(.*)?$/);\n```\nthis way you shouldn\u0027t have to remove the NOT and white space from the key after",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 59
+      },
+      "revId": "d9e8394f221f746764aaa2d051b926f50a5f8498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d1a0674_493e6d72",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/parser/parser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-08T13:58:17Z",
+      "side": 1,
+      "message": "This feels quite complicated and kinda hard to maintain tbh.\nAlso I have some doubts on how it works:\n* Why are we skipping everything that is not `(` or `)` at the start, don\u0027t we already know that the `trimmedStr` starts with `(` ?\n* In the middle where we are skipping over all matching parenthesis why are we using `[^()]*` on both side? Shouldn\u0027t we have `[^(]*` at the start and `[^)]*` at the end to have proper matching parenthesis ?\n\nIt would also help if instead of reusing the name `match` it could be a bit more descriptive, for example `matchInsideParen` or something.\n\n\nAll that being said I think a more mantainable solution would be to have a function like `getMatchingParenIndex` and just split the string on that\n\n```ts\nfunction getMatchingParenIndex(s: string): number {\n    if (!s || s[0] !\u003d\u003d \u0027(\u0027) {\n        return -1;\n    }\n\n    let balance \u003d 1;\n    for (let i \u003d 1; i \u003c s.length; i++) {\n        const char \u003d s[i];\n\n        if (char \u003d\u003d\u003d \u0027(\u0027) {\n            balance++;\n        } else if (char \u003d\u003d\u003d \u0027)\u0027) {\n            balance--;\n\n            if (balance \u003d\u003d\u003d 0) {\n                return i;\n            }\n        }\n    }\n\n    return -1;\n}\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 73
+      },
+      "revId": "d9e8394f221f746764aaa2d051b926f50a5f8498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b837e319_67ebb59b",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/parser/parser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-08T13:58:17Z",
+      "side": 1,
+      "message": "Another thing I just thought of, what if a label contains a parenthesis? Ideally we should skip all parenthesis inside quotes",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 73
+      },
+      "revId": "d9e8394f221f746764aaa2d051b926f50a5f8498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcb20b9f_313a811b",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/parser/parser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-08T13:58:17Z",
+      "side": 1,
+      "message": "could you replace this with a recursive call to parseFilters? In theory everything inside the parenthesis can also be outside of them and vice versa\n\n\n```suggestion\n    parenFilters \u003d parseFilters(expr, filters)    \n\n    return parseFilters(rest, {\n      ... parenFilters,\n      [key]: [BLANK_VALUE, ...(filters[key] ?? []), ...values],\n    });\n  }\n```",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 0
+      },
+      "revId": "d9e8394f221f746764aaa2d051b926f50a5f8498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad16d961_9f413035",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/parser/parser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-08T13:58:17Z",
+      "side": 1,
+      "message": "Nit: you can inforce better error handling by being a bit more strict with the types\n\n\n```suggestion\nconst parseRhs \u003d (str: string): {values: string[], rhsEndIdx: number, error: undefined} | {values: undefined, rhsEndIdx: -1, error: Error} \u003d\u003e {\n```",
+      "range": {
+        "startLine": 131,
+        "startChar": 32,
+        "endLine": 131,
+        "endChar": 69
+      },
+      "revId": "d9e8394f221f746764aaa2d051b926f50a5f8498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75401b91_d2ffb6f2",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/parser/parser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-08T13:58:17Z",
+      "side": 1,
+      "message": "I guess this would benefit from a similar approach to the `getMatchingParenIndex` as above.",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 167
+      },
+      "revId": "d9e8394f221f746764aaa2d051b926f50a5f8498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d6e2a06_05a79c0b",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/search_param_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-08T13:58:17Z",
+      "side": 1,
+      "message": "Nit: `set` already deletes all existing values https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/set\n\n\n\n```suggestion\n    searchParams.set(FILTERS_PARAM_KEY, stringifyFilters(newFilters));\n    return searchParams;\n```",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "d9e8394f221f746764aaa2d051b926f50a5f8498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
