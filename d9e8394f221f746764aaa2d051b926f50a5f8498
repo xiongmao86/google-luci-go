@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1053273e_c691c564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-10-08T16:35:28Z",
+      "side": 1,
+      "message": "I like the idea - but I do feel that there\u0027s a lot of potentially confusing behavior we might run into with this approach. For example, what is the expected behavior for if someone tries to check \"(Blank)\" and something else?\n\nWhen you explored how the UX for this might work, did you look into examples of existing filter UIs to see how they represented this problem? Also, were there any other alternatives you considered?",
+      "revId": "d9e8394f221f746764aaa2d051b926f50a5f8498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba3c6b43_f279876c",
         "filename": "milo/ui/src/fleet/components/filter_dropdown/parser/parser.test.ts",
         "patchSetId": 2
