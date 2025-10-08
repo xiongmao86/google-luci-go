@@ -356,7 +356,7 @@ func (s *State) flushIfNeededImpl(ctx context.Context, state *tsmon.State, setti
 	if err != nil {
 		if err == ErrNoTaskNumber {
 			logging.Warningf(ctx, "Skipping the tsmon flush: no task number assigned yet")
-		} else {
+		} else if err != context.Canceled {
 			logging.WithError(err).Errorf(ctx, "Failed to flush tsmon metrics (tried to act as %q)", settings.ProdXAccount)
 		}
 		if sinceLastFlush := now.Sub(lastFlush); sinceLastFlush > noFlushErrorThreshold {
