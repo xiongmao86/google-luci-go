@@ -34,6 +34,24 @@
       "parentUuid": "9bbbf2ea_c447dc72",
       "revId": "3e8813c9c56f2e01bac2d8c394cdbab601e7fa5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de5799dc_0d894536",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-10-08T13:51:13Z",
+      "side": 1,
+      "message": "Thank you for adding the comments\n\n\u003e What\u0027s the particular problem with those regexes?\n\nNothing wrong with regexes in themselves, but we need to make sure they are all unified. So if we have 8 different places with these regexes then we need to replace all 8 later, if we forget about 1 then it will also get out of sync with the unified solution",
+      "parentUuid": "4fc9d6c0_60252179",
+      "revId": "3e8813c9c56f2e01bac2d8c394cdbab601e7fa5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
