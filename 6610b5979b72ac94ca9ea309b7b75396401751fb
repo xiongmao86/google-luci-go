@@ -52,6 +52,24 @@
       "parentUuid": "6b6695af_3f211aaf",
       "revId": "6610b5979b72ac94ca9ea309b7b75396401751fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2010ee5b_68c9ac25",
+        "filename": "auth/reauth/plugin_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-10-08T06:32:08Z",
+      "side": 1,
+      "message": "/sigh\n\nDid another rewrite. I think UX-wise it\u0027s now better (i.e. makes sure relavent information is either logged or propagated as an error)..\n\nTL;DR is that:\n\n- non-success exit-code are okay to continue (to webauthn response parsing), but we log them\n- invocation fail will early return (error cause propagated in error objects)\n- response.Error is handled by caller. This function handles plugin protocol.\n- updated function documentation to clearly indicate caller\u0027s responsibility of each parts.",
+      "parentUuid": "8e9f4e86_d7ce3f0f",
+      "revId": "6610b5979b72ac94ca9ea309b7b75396401751fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
