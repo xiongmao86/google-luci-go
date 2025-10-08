@@ -16,6 +16,24 @@
       "message": "One more thing:\nSometimes we get `deadline exceeded`. As me and @polarczyk@google.com checked the deadline is `15s` by default. Is it okay that takes longer then that? In that case would it make sense to just increase the timeout on our side?",
       "revId": "a9e4d0e5de774a2cd199c62058112c76c13dcd74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5e7d9ce_ee1d963a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-08T16:23:07Z",
+      "side": 1,
+      "message": "Flush performance depends on amount of data to flush roughly linearly: if your server reports metrics for a lot of different combinations of metric fields, flushes will be slow. It should log how many \"cells\" it is sending. The backend API also occasionally craps out on its own, so maybe that\u0027s what you are seeing.\n\nYou can pass e.g. `-ts-mon-flush-timeout 30s` flag to your server to change default timeout: https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/server/server.go#598\n\nAnother improvement would be to make flush parallelism configurable via a flag too and increase it. Right now it is hardcoded at \"4\", see line 404.",
+      "parentUuid": "b1dbeec6_8814c620",
+      "revId": "a9e4d0e5de774a2cd199c62058112c76c13dcd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

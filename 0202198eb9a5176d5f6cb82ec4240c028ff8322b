@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc79ecb8_f14197ae",
+        "filename": "server/tsmon/middleware.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-08T16:23:07Z",
+      "side": 1,
+      "message": "nit: `!errors.Is(err, context.Canceled)`",
+      "range": {
+        "startLine": 359,
+        "startChar": 12,
+        "endLine": 359,
+        "endChar": 35
+      },
+      "revId": "0202198eb9a5176d5f6cb82ec4240c028ff8322b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
