@@ -14,11 +14,19 @@
 
 import { Build, BuilderID } from '@/common/services/buildbucket';
 import { urlSetSearchQueryParam } from '@/generic_libs/tools/utils';
+import { Artifact } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/artifact.pb';
 import {
   TestIdentifier,
   Variant,
 } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/common.pb';
 import { TestLocation } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_metadata.pb';
+
+/** The host for the Android Build App Engine server. */
+const HOST = 'https://android-build.googleplex.com';
+/** The host for the Android Build Corp server. */
+const CORP_HOST = 'https://android-build.corp.google.com';
+/** ABT supports cns files link, usinc CNS viewer b/312104079#comment8 */
+const CNSVIEWER_HOST = 'https://cnsviewer-static.corp.google.com';
 
 export function getBuildURLPathFromBuildData(
   build: Pick<Build, 'builder' | 'number' | 'id'>,
@@ -82,6 +90,35 @@ export function getInvURLPath(invId: string): string {
 
 export function getRawArtifactURLPath(artifactName: string): string {
   return `/raw-artifact/${artifactName}`;
+}
+
+export function getArtifactABTUrlPath(artifact: Artifact, invocationId: string): string {
+    if (artifact.name == null) return '';
+    console.log(artifact);
+  // creating the host url from ATI
+  let downloadUrl = HOST;
+  /*
+  if (artifact.googleFilePointer) {
+    downloadUrl =
+      CNSVIEWER_HOST + artifact.googleFilePointer.replace(/^googlefile:/, '');
+  } else if (invocationId != null) {
+    downloadUrl += getV3ArtifactDownloadUrl(
+      artifact.name,
+      invocationId,
+    );
+  } else {
+    return '';
+  }
+    */
+   return downloadUrl;
+
+}
+
+export function getV3ArtifactDownloadUrl(
+  artifactPath: string,
+  invocationId: string,
+) {
+  return `/builds/${invocationId}/${encodeURIComponent(artifactPath)}`;
 }
 
 export function getImageDiffArtifactURLPath(
