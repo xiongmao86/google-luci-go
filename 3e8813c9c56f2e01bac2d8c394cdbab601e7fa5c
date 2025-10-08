@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bbbf2ea_c447dc72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-10-08T13:11:23Z",
+      "side": 1,
+      "message": "Thanks for taking care of that. I would like to point out that these are all bandaid fixes, that still leave many possibilities for errors and edge cases open. We can treat it as a hotfix, but a proper solution is needed very soon and we need to take care of all these cases here. Could you please add comments to all of these places, like TODO with a bug for a proper solution attached? We need to make sure none of these hardcoded regexes are left as they are",
+      "revId": "3e8813c9c56f2e01bac2d8c394cdbab601e7fa5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
