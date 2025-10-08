@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1dbeec6_8814c620",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-10-08T13:58:12Z",
+      "side": 1,
+      "message": "One more thing:\nSometimes we get `deadline exceeded`. As me and @polarczyk@google.com checked the deadline is `15s` by default. Is it okay that takes longer then that? In that case would it make sense to just increase the timeout on our side?",
+      "revId": "a9e4d0e5de774a2cd199c62058112c76c13dcd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
