@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f577d57_8cb2af88",
+        "filename": "auth/reauth/plugin_handler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-10-08T00:43:21Z",
+      "side": 1,
+      "message": "s/!\u003d/\u003d\u003d/",
+      "range": {
+        "startLine": 245,
+        "startChar": 19,
+        "endLine": 245,
+        "endChar": 21
+      },
+      "revId": "958edd8951a85cc6c38c16d27878012df238d783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4873c449_b5418ef1",
+        "filename": "auth/reauth/plugin_handler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-10-08T00:43:21Z",
+      "side": 1,
+      "message": "Prefix all returned errors with `pluginHandler.sendRequest: `",
+      "range": {
+        "startLine": 246,
+        "startChar": 23,
+        "endLine": 246,
+        "endChar": 31
+      },
+      "revId": "958edd8951a85cc6c38c16d27878012df238d783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

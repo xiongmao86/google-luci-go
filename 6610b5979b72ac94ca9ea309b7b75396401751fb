@@ -34,6 +34,24 @@
       "parentUuid": "9b56c41c_e550fe21",
       "revId": "6610b5979b72ac94ca9ea309b7b75396401751fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e9f4e86_d7ce3f0f",
+        "filename": "auth/reauth/plugin_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-10-08T00:43:21Z",
+      "side": 1,
+      "message": "This is fine, though my personal bias is toward adding more layer separation between the lower level stuff and higher level logic.\n\nwhich would look like: funcA (parse but do not interpret proto) -\u003e (debug log proto/error) -\u003e funcB (handles logic like interpreting Error field).\n\nA strawman example: for a misbehaving plugin, it may be useful to preserve all of the response and error code, rather than cherry-picking the Error field.\n\nIt should also make it so that funcA can stay untouched once it\u0027s working, and any logic changes can be tweaked solely in funcB, e.g., if we do encounter a misbehaving plugin in the future, or if we want to selectively print stderr vs Error field in different situations, etc.\n\nMy personal bias reflects how this was originally written.\n\nWith that said, there is also precedent for doing \"smart\" handling like what you\u0027re doing here in the stdlib IIRC.  So eh\n\n(It\u0027s conventional in Go to not return both a non-nil value and a non-nil error, though that is often ignored for lower level functions where you do end up with partial data and errors like direct file reads)",
+      "parentUuid": "6b6695af_3f211aaf",
+      "revId": "6610b5979b72ac94ca9ea309b7b75396401751fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
