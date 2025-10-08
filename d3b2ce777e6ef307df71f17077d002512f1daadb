@@ -16,6 +16,24 @@
       "message": "Mixed feelings on this.  While the %q is ugly, it\u0027s unambiguous where the output is coming from\n\nSemi-tangential rant: it should be the plugin\u0027s responsibility to prefix anything it prints to stderr, not us.  All programs need to take into account that its stderr might be mixed with other programs.  Which is why multi-line output is not ideal because it makes it harder to tell which program is actually printing each line.  e.g., is GCL printing it, or is the plugin writing directly to tty like some lunatic\n\nIf we do pretty-print it, we should find some standard lib.  can you find any precedent for printing stderr across LUCI?",
       "revId": "d3b2ce777e6ef307df71f17077d002512f1daadb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb01282_ec663d54",
+        "filename": "auth/reauth/plugin_handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-10-08T06:56:02Z",
+      "side": 1,
+      "message": "CIPD does something like this (adding space indents): https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/cipd/client/cli/main.go;l\u003d1897-1901\n\nI\u0027m leaning towards \"easy of reading\" because stderr might has information about why signing failed. This function is called in an interactive context (i.e. a user is looking at a tty when this function is called). So I don\u0027t expect there\u0027s other program competing for stderr (we never plan to make `GCL reauth` usable from a non-interactive script?)\n\nI don\u0027t think go standard library has such a thing. There\u0027s a 3p one https://pkg.go.dev/github.com/pborman/indent#String, but doesn\u0027t deal with \"single empty line\" and \"empty\" nicely (shrug)",
+      "parentUuid": "b283aee4_2e066128",
+      "revId": "d3b2ce777e6ef307df71f17077d002512f1daadb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
