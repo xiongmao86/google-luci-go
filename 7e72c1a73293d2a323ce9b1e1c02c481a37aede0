@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4ef83da_16f3cfb2",
+        "filename": "auth/reauth/plugin_handler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-10-09T21:47:54Z",
+      "side": 1,
+      "message": "ah yeah, that\u0027s annoying and probably why I punted on this initially.\n\n(Ideally we should probably return stderr up too, but that\u0027s annoying/messy)\n\nack that\u0027s fine, since stderr isn\u0027t passed along further.",
+      "parentUuid": "58aad05e_e3e0e218",
+      "revId": "7e72c1a73293d2a323ce9b1e1c02c481a37aede0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dc373dd_d9e62bb0",
