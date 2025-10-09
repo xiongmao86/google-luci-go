@@ -132,6 +132,26 @@ func TestGetSheriffRotationsForBuild(t *testing.T) {
 	})
 }
 
+func TestIsBuildStep(t *testing.T) {
+	t.Parallel()
+	ftt.Run("IsBuildStep", t, func(t *ftt.Test) {
+		step_with_tag := &bbpb.Step{
+			Name: "compile",
+			Tags: []*bbpb.StringPair{
+				{
+					Key:   "is_bisectable",
+					Value: "true",
+				},
+			},
+		}
+		step_with_legacy_name := &bbpb.Step{
+			Name: "compile",
+		}
+		assert.Loosely(t, IsBuildStep(step_with_tag), should.BeTrue)
+		assert.Loosely(t, IsBuildStep(step_with_legacy_name), should.BeFalse)
+	})
+}
+
 func TestGetTaskDimensions(t *testing.T) {
 	dims := []*bbpb.RequestedDimension{
 		{
