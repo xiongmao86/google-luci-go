@@ -34,6 +34,24 @@
       "parentUuid": "b1dbeec6_8814c620",
       "revId": "a9e4d0e5de774a2cd199c62058112c76c13dcd74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c702132c_56f2e8ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-10-09T08:16:22Z",
+      "side": 1,
+      "message": "Got it.\n\nAdded the flag to adjust the parallelism.",
+      "parentUuid": "f5e7d9ce_ee1d963a",
+      "revId": "a9e4d0e5de774a2cd199c62058112c76c13dcd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
