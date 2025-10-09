@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0463231f_9e8a651d",
+        "filename": "server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-09T15:09:41Z",
+      "side": 1,
+      "message": "huh?",
+      "range": {
+        "startLine": 613,
+        "startChar": 78,
+        "endLine": 613,
+        "endChar": 126
+      },
+      "revId": "4a6346d28c82680cb8dfbf90c0db68694da23d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
