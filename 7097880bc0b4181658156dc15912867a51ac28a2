@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b15d09_fc8b1282",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/parser/parser.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-09T12:41:15Z",
+      "side": 1,
+      "message": "```suggestion\n    if (char \u003d\u003d\u003d \u0027\"\u0027 \u0026\u0026 str[i-1] !\u003d \u0027\\\u0027) {\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 23
+      },
+      "revId": "7097880bc0b4181658156dc15912867a51ac28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e43d606a_b7f2212b",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/parser/parser.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-09T12:41:15Z",
+      "side": 1,
+      "message": "```suggestion\n    if (char \u003d\u003d\u003d \u0027\"\u0027 \u0026\u0026 str[i-1] !\u003d \u0027\\\u0027)) {\n```",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 23
+      },
+      "revId": "7097880bc0b4181658156dc15912867a51ac28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12449f50_82802172",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/parser/parser.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-09T12:41:15Z",
+      "side": 1,
+      "message": "Nit: Maybe add a comment to explain the regex\n```suggestion\n      // check if the substring starts with OR\n      const match \u003d str.substring(i).match(/^\\s+OR\\s+/);\n```",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 56
+      },
+      "revId": "7097880bc0b4181658156dc15912867a51ac28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
