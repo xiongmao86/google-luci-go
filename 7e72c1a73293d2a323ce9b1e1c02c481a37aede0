@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58aad05e_e3e0e218",
+        "filename": "auth/reauth/plugin_handler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-10-09T04:02:01Z",
+      "side": 1,
+      "message": "Em. I have mixed feeling about this.\n\nI would like to have exitcode and stderr printed in the same hunk. Now that exitErr is propagated, probably okay to only log stderr here?\n\n^ with indented / prefixed stderr, probably still readable.\n\nSample prints\n\n```\n[W2025-10-09T03:53:20.635610Z 2934294 0 plugin_handler.go:141] signing plugin stderr: \"ERROR:root:No available FIDO device.\\n\"\nReAuth failed: renew RAPT: GetRAPT: pluginHandler: pluginHandler.sendRequest: signing plugin output is empty, plugin exited with error: exit status 11\n```\n\n```\n[E2025-10-09T03:57:20.088700Z 2943739 0 plugin_handler.go:266] signing plugin exited successfully but produced no output.\n[E2025-10-09T03:57:20.088771Z 2943739 0 plugin_handler.go:267] possibly a bad plugin? plugin command: true\nReAuth failed: renew RAPT: GetRAPT: pluginHandler: pluginHandler.sendRequest: signing plugin exited successfully, but produced no output\n```",
+      "parentUuid": "f708043d_650d14ab",
+      "revId": "7e72c1a73293d2a323ce9b1e1c02c481a37aede0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dc373dd_d9e62bb0",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a2089b_b9e8498a",
+        "filename": "auth/reauth/plugin_handler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-10-09T04:02:01Z",
+      "side": 1,
+      "message": "Done. good to know",
+      "parentUuid": "3dc373dd_d9e62bb0",
+      "range": {
+        "startLine": 249,
+        "startChar": 21,
+        "endLine": 249,
+        "endChar": 27
+      },
+      "revId": "7e72c1a73293d2a323ce9b1e1c02c481a37aede0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d481955c_cf4ce6aa",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-10-08T22:46:59Z",
       "side": 1,
       "message": "I think it\u0027s better to report the `exitErr` here?  since it probably explains why the output is empty (along with stderr, see also my comment about logging in Send())\n\n```\nif len(out) \u003d\u003d 0 {\n if exitErr !\u003d nil {\n  return exitErr # and also \"output is empty\"?\n }\n logging...\n return error(\"output is empty\")\n}\n```",
+      "range": {
+        "startLine": 267,
+        "startChar": 54,
+        "endLine": 267,
+        "endChar": 84
+      },
+      "revId": "7e72c1a73293d2a323ce9b1e1c02c481a37aede0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb0fb757_398bf159",
+        "filename": "auth/reauth/plugin_handler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-10-09T04:02:01Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "d481955c_cf4ce6aa",
       "range": {
         "startLine": 267,
         "startChar": 54,
