@@ -32,8 +32,10 @@ import {
 
 import {
   addNewFilterToParams,
+} from '../../components/filter_dropdown/search_param_utils';
+import {
   stringifyFilters,
-} from '../../components/filter_dropdown/search_param_utils/search_param_utils';
+} from '../../components/filter_dropdown/parser/parser';
 import { SingleMetric } from '../../components/summary_header/single_metric';
 
 const HAS_RIGHT_SIBLING_STYLES: CSSObject = {
