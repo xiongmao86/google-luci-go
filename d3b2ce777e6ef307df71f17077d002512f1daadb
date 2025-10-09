@@ -70,6 +70,24 @@
       "parentUuid": "9f31a394_62d963c1",
       "revId": "d3b2ce777e6ef307df71f17077d002512f1daadb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6e8eeeb_25e38ac1",
+        "filename": "auth/reauth/plugin_handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-09T00:37:59Z",
+      "side": 1,
+      "message": "I prefer `%q`. `%q` makes it obvious to whoever is reading this that we are reporting an error verbatim from a lower level.\n\nIf you don\u0027t feel like doing that I would put `signing plugin stderr: ` at the beginning of each line.",
+      "parentUuid": "92b13847_579c55ee",
+      "revId": "d3b2ce777e6ef307df71f17077d002512f1daadb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
