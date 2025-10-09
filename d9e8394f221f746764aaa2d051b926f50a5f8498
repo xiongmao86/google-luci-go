@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc03c446_ba07b6c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-10-09T13:49:11Z",
+      "side": 1,
+      "message": "Thanks for the feedback.\n\nFrom the UI perspective the `(Blank)` value is treated as a regular value, meaning you can select it along with other actual values, and it will show the ones that are empty along the ones having one of the selected values. (Sorry, I forgot to put the demo link, did that now, so it is now easier to explore).\n\nI\u0027ve found examples of empty filters in [Google Sheets](https://screenshot.googleplex.com/3b8UwpuF9Ygw4mo.png), [Atlassian Jira](https://screenshot.googleplex.com/C7MhaKFniVF8WMV.png), [Github](https://screenshot.googleplex.com/7S8RQ4vXeKvPPgm.png).\n\nSo I took the Google Sheets idea, it is simpler and it is on the google product and felt intuitive.\n\nLet me know what you think and the potential concerns you might have.",
+      "parentUuid": "1053273e_c691c564",
+      "revId": "d9e8394f221f746764aaa2d051b926f50a5f8498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba3c6b43_f279876c",
         "filename": "milo/ui/src/fleet/components/filter_dropdown/parser/parser.test.ts",
         "patchSetId": 2
