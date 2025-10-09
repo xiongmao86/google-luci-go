@@ -88,6 +88,24 @@
       "parentUuid": "92b13847_579c55ee",
       "revId": "d3b2ce777e6ef307df71f17077d002512f1daadb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c41581f8_2efd892f",
+        "filename": "auth/reauth/plugin_handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-10-09T04:31:35Z",
+      "side": 1,
+      "message": "Thanks for opinions :)\n\nFor context, I expect the code to only run interactively in a terminal: user types `GCL reauth` in a terminal, then touch their security key. I\u0027d expect them to look at new texts appearing in a terminal window.\n\nI don\u0027t foresee this code being run on bots or in a script where stdout/stderr is redirected or anything. I also don\u0027t foresee use cases for a machine or script to grep / parse the log from `GCL reauth` command (given reauth is interactive in nature, like `GCL login`.\n\nSo I was proposing to pretty print for easy of human reading. Prefixing each line seems the easiest for human reading 😊\n\n```\n[E2025-10-09T04:25:52.399791Z 3034476 0 plugin_handler.go:170] signing plugin stderr: \n  signing plugin stderr\u003e Blab\n  signing plugin stderr\u003e Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. \n  signing plugin stderr\u003e Error: .....\n```\n\nFor easy of grepping, i\u0027ve updated the prefix so they work for empty/single line/multiline cases.  `grep \"signing\"` will show all relevant lines.",
+      "parentUuid": "f6e8eeeb_25e38ac1",
+      "revId": "d3b2ce777e6ef307df71f17077d002512f1daadb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
