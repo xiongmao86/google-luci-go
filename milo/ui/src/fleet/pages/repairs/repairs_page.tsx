@@ -44,8 +44,10 @@ import { FilterBarOld } from '@/fleet/components/filter_dropdown/filter_bar_old'
 import {
   filtersUpdater,
   getFilters,
+} from '@/fleet/components/filter_dropdown/search_param_utils';
+import {
   stringifyFilters,
-} from '@/fleet/components/filter_dropdown/search_param_utils/search_param_utils';
+} from '@/fleet/components/filter_dropdown/parser/parser';
 import { InfoTooltip } from '@/fleet/components/info_tooltip/info_tooltip';
 import { LoggedInBoundary } from '@/fleet/components/logged_in_boundary';
 import { PlatformNotAvailable } from '@/fleet/components/platform_not_available';
