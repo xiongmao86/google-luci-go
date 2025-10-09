@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "45a18f1b_f244fcc2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4343189
+      },
+      "writtenOn": "2025-10-09T20:09:57Z",
+      "side": 1,
+      "message": "I think the other places are not relevant, the other places are \n1. infra/go/src/go.chromium.org/luci/bisection/server/analyses.go -\u003e the FailedStepName !\u003d \"compile\" in this context is for QueryAnalysis where this change we focus on the func GetAnalysisResult (which calls the GetSuspectsForGenAIAnalysis)\n2. infra/go/src/go.chromium.org/luci/bisection/culpritaction/revertculprit/metrics.go -\u003e I also don\u0027t think we have impl genai stuff in the metrics part, so I feel that the changes in this CL should be enough for current scope. But let me know if I missed anything!",
+      "parentUuid": "072688e9_3d31ec26",
+      "revId": "e247451c7a76e2a1f09bf11b958e35a931bd1824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5a1690a0_9b2401c1",
