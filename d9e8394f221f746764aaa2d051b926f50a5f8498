@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9055ae08_1bd06bb0",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/parser/parser.test.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-10-09T11:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba3c6b43_f279876c",
+      "revId": "d9e8394f221f746764aaa2d051b926f50a5f8498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "407f09e8_ccb2f875",
@@ -65,6 +83,30 @@
       "writtenOn": "2025-10-08T13:58:17Z",
       "side": 1,
       "message": "```suggestion\n    const match \u003d trimmedStr.match(/^NOT\\s+(\\S+)\\s?(.*)?$/);\n```\nthis way you shouldn\u0027t have to remove the NOT and white space from the key after",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 59
+      },
+      "revId": "d9e8394f221f746764aaa2d051b926f50a5f8498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e3e4da2_230e9bda",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/parser/parser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-10-09T11:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "407f09e8_ccb2f875",
       "range": {
         "startLine": 41,
         "startChar": 0,
@@ -121,6 +163,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a4c69c1_d20e01cc",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/parser/parser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-10-09T11:07:30Z",
+      "side": 1,
+      "message": "Agree, I guess I went to far with the regex. Will keep it simple )",
+      "parentUuid": "1d1a0674_493e6d72",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 73
+      },
+      "revId": "d9e8394f221f746764aaa2d051b926f50a5f8498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9051c9ae_70b54ab2",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/parser/parser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-10-09T11:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b837e319_67ebb59b",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 73
+      },
+      "revId": "d9e8394f221f746764aaa2d051b926f50a5f8498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcb20b9f_313a811b",
@@ -134,6 +224,30 @@
       "writtenOn": "2025-10-08T13:58:17Z",
       "side": 1,
       "message": "could you replace this with a recursive call to parseFilters? In theory everything inside the parenthesis can also be outside of them and vice versa\n\n\n```suggestion\n    parenFilters \u003d parseFilters(expr, filters)    \n\n    return parseFilters(rest, {\n      ... parenFilters,\n      [key]: [BLANK_VALUE, ...(filters[key] ?? []), ...values],\n    });\n  }\n```",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 0
+      },
+      "revId": "d9e8394f221f746764aaa2d051b926f50a5f8498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "651bf938_268da7aa",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/parser/parser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-10-09T11:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcb20b9f_313a811b",
       "range": {
         "startLine": 71,
         "startChar": 0,
@@ -167,6 +281,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c6949d_b80f6498",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/parser/parser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-10-09T11:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad16d961_9f413035",
+      "range": {
+        "startLine": 131,
+        "startChar": 32,
+        "endLine": 131,
+        "endChar": 69
+      },
+      "revId": "d9e8394f221f746764aaa2d051b926f50a5f8498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75401b91_d2ffb6f2",
@@ -190,6 +328,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56e1eb35_29eec8fd",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/parser/parser.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-10-09T11:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75401b91_d2ffb6f2",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 167
+      },
+      "revId": "d9e8394f221f746764aaa2d051b926f50a5f8498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d6e2a06_05a79c0b",
@@ -203,6 +365,30 @@
       "writtenOn": "2025-10-08T13:58:17Z",
       "side": 1,
       "message": "Nit: `set` already deletes all existing values https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/set\n\n\n\n```suggestion\n    searchParams.set(FILTERS_PARAM_KEY, stringifyFilters(newFilters));\n    return searchParams;\n```",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "d9e8394f221f746764aaa2d051b926f50a5f8498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6594084a_1b8ecb7b",
+        "filename": "milo/ui/src/fleet/components/filter_dropdown/search_param_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-10-09T11:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d6e2a06_05a79c0b",
       "range": {
         "startLine": 43,
         "startChar": 0,
