@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87824ebe_991140a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-09T16:54:47Z",
+      "side": 1,
+      "message": "After the submission, the CL will reach luci-bisection-dev in 20minutes. You can wait for the next build failure and monitor the info is stored well in database.",
+      "revId": "c82c0bc6e5ca1cddf5064f74926bf7f4bb5c1efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e28ad85a_e532fe40",
@@ -20,6 +37,40 @@
         "endLine": 43,
         "endChar": 156
       },
+      "revId": "c82c0bc6e5ca1cddf5064f74926bf7f4bb5c1efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd77db6d_04863102",
+        "filename": "bisection/compilefailureanalysis/llm/genai_analysis.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-09T16:54:47Z",
+      "side": 1,
+      "message": "Please return an error in parseGenAIResponse if the parsing fails. https://go.dev/blog/error-handling-and-go",
+      "revId": "c82c0bc6e5ca1cddf5064f74926bf7f4bb5c1efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6668b00_d077b8ed",
+        "filename": "bisection/compilefailureanalysis/llm/genai_analysis.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-09T16:54:47Z",
+      "side": 1,
+      "message": "return error as well",
       "revId": "c82c0bc6e5ca1cddf5064f74926bf7f4bb5c1efe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
