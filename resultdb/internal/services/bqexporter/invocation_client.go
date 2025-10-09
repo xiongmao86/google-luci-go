@@ -140,7 +140,7 @@ func (c *InvClient) Close() (reterr error) {
 
 func (c *InvClient) EnsureSchema(ctx context.Context) error {
 	table := c.bqClient.Dataset(bqutil.InternalDatasetID).Table(invTableName)
-	if err := schemaApplyer.EnsureTable(ctx, table, invocationTableMetadata, bq.UpdateMetadata()); err != nil {
+	if err := schemaApplyer.EnsureTable(ctx, table, invocationTableMetadata, bq.UpdateMetadata(), bq.WithProject(c.projectID)); err != nil {
 		return errors.Fmt("ensure invocations bq table: %w", err)
 	}
 	return nil

@@ -122,9 +122,19 @@ func NewSchemaApplyer(cache SchemaApplyerCache) *SchemaApplyer {
 //	   }
 //	}
 func (s *SchemaApplyer) EnsureTable(ctx context.Context, t Table, spec *bigquery.TableMetadata, options ...EnsureTableOption) error {
+	var opts ensureTableOpts
+	for _, apply := range options {
+		apply(&opts)
+	}
+
+	key := t.FullyQualifiedName()
+	if opts.project != "" {
+		key = opts.project + "-" + key
+	}
+
 	// Note: creating/updating the table inside GetOrCreate ensures that different
 	// goroutines do not attempt to create/update the same table concurrently.
-	cachedErr, err := s.cache.handle.LRU(ctx).GetOrCreate(ctx, t.FullyQualifiedName(), func() (error, time.Duration, error) {
+	cachedErr, err := s.cache.handle.LRU(ctx).GetOrCreate(ctx, key, func() (error, time.Duration, error) {
 		if err := EnsureTable(ctx, t, spec, options...); err != nil {
 			if !transient.Tag.In(err) {
 				// Cache the fatal error for one minute.
@@ -152,6 +162,9 @@ type ensureTableOpts struct {
 	viewRefreshEnabled bool
 	// The view refresh interval.
 	viewRefreshInterval time.Duration
+	// The project performing the export. This is used when the table to export
+	// the data to is defined in the project's config.
+	project string
 }
 
 // EnsureTableOption defines an option passed to EnsureTable(...).
@@ -237,6 +250,14 @@ const MetadataVersionKey = "metadata_version"
 func UpdateMetadata() EnsureTableOption {
 	return func(opts *ensureTableOpts) {
 		opts.metadataVersioned = true
+	}
+}
+
+// WithProject states the project on whose behalf the export is being
+// executed. This is used to scope the cache key.
+func WithProject(project string) EnsureTableOption {
+	return func(opts *ensureTableOpts) {
+		opts.project = project
 	}
 }
 
