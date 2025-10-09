@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "961f169b_6071a270",
+        "filename": "milo/ui/src/build/legacy/build_page/context/context.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-09T22:59:55Z",
+      "side": 1,
+      "message": "Any update from the buildbucket owners? If they\u0027re not adding the failedstep field,please iterate through the step here to find the first failed step since we\u0027re going to support generate_build_files soon.",
+      "revId": "9e1e3f498a36c71983dbf09dd06eb397dd02ab73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
