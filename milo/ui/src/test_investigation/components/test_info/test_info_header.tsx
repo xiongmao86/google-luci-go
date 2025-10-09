@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { Box, Link } from '@mui/material';
+import { Box, Link, Typography } from '@mui/material';
 
 import {
   PageSummaryLine,
@@ -31,10 +31,13 @@ import {
   getCommitGitilesUrlFromInvocation,
   getCommitInfoFromInvocation,
   getSourcesFromInvocation,
+  isAnTSInvocation,
 } from '@/test_investigation/utils/test_info_utils';
 
 import { useTestVariantBranch } from './context';
 import { TestInfoBreadcrumbs } from './test_info_breadcrumbs';
+import { TestVariant } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_variant.pb';
+import { CopyToClipboard } from '@/generic_libs/components/copy_to_clipboard';
 
 export function TestInfoHeader() {
   const testVariant = useTestVariant();
@@ -48,6 +51,7 @@ export function TestInfoHeader() {
     testVariant.testId;
   const commitInfo = getCommitInfoFromInvocation(invocation);
   const originalCommitLink = getCommitGitilesUrlFromInvocation(invocation);
+  const isAnTS = isAnTSInvocation(invocation.name);
 
   const blamelistCommitLink = constructBlamelistCommitLink(
     project,
@@ -56,6 +60,19 @@ export function TestInfoHeader() {
     invocation,
   );
 
+  const getFullMethodName = (testVariant: TestVariant): string => {
+    const testCaseName = testVariant?.testIdStructured?.caseName ?? '';
+    if (testCaseName === '') {
+      return '';
+    }
+    let className = testVariant?.testIdStructured?.coarseName ?? '';
+    let packageName = testVariant?.testIdStructured?.fineName ?? '';
+    return `${className}.${packageName}#${testCaseName}`;
+  }
+
+  // TODO(b/445559255): update copied text when module page is available.
+  const fullMethodName = getFullMethodName(testVariant);
+
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, pl: 3 }}>
       <TestInfoBreadcrumbs
@@ -63,6 +80,12 @@ export function TestInfoHeader() {
         testIdStructured={testVariant?.testIdStructured || undefined}
       />
       <PageTitle viewName="Test case" resourceName={testDisplayName} />
+      {isAnTS &&
+        <Box sx={{display: 'flex', alignItems: 'center', gap: 0.5, pt: 0}}>
+          <Typography variant="caption" sx={{color: 'text.secondary'}}>{fullMethodName}</Typography>
+          <CopyToClipboard textToCopy={fullMethodName}></CopyToClipboard>
+        </Box>
+      }
       <PageSummaryLine>
         {Object.entries(testVariant.variant?.def || {}).map(([key, value]) => (
           <SummaryLineItem key={key} label={key}>
