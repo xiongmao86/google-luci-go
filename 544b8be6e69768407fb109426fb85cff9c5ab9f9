@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "244e4730_59b7a255",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-09T19:47:50Z",
+      "side": 1,
+      "message": "Can we abandon this CL? We can revisit bumping the go version in 4 months.",
+      "revId": "544b8be6e69768407fb109426fb85cff9c5ab9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
