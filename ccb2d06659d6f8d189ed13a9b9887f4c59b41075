@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea944f7b_19666634",
+        "filename": "resultdb/pbutil/strpair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-10T00:56:37Z",
+      "side": 1,
+      "message": "I have a suspicion we might end up doing so - and raising one limit need not mean we should raise all.",
+      "parentUuid": "7186d8ed_d214eb71",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "ccb2d06659d6f8d189ed13a9b9887f4c59b41075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6e23a1a_e5f697f8",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-10-10T00:51:10Z",
       "side": 1,
       "message": "If we enforce it now, will it break anything? Have we checked the data to confirm that everything is under 16KB?",
+      "revId": "ccb2d06659d6f8d189ed13a9b9887f4c59b41075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fea36ae_97c2e962",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-10T00:56:37Z",
+      "side": 1,
+      "message": "I believe it is OK - I think in total saw one Android invocation in the last 7 days that would have been impacted. It was putting a list of every test it was skipping into tags and it was quite long.",
+      "parentUuid": "e6e23a1a_e5f697f8",
       "revId": "ccb2d06659d6f8d189ed13a9b9887f4c59b41075",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
