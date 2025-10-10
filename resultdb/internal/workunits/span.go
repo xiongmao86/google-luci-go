@@ -359,3 +359,74 @@ func CreateWorkUnitUpdateRequest(id ID, updatedBy, requestID string) *spanner.Mu
 		"CreateTime":            spanner.CommitTimestamp,
 	})
 }
+
+func SetFinalizerCandidateTime(id ID) *spanner.Mutation {
+	return spanutil.UpdateMap("WorkUnits", map[string]any{
+		"RootInvocationShardId":  id.RootInvocationShardID(),
+		"WorkUnitId":             id.WorkUnitID,
+		"FinalizerCandidateTime": spanner.CommitTimestamp,
+	})
+}
+
+func ResetFinalizerCandidateTime(candidates []FinalizerCandidate) spanner.Statement {
+	st := spanner.NewStatement(`
+			UPDATE WorkUnits
+			SET
+				FinalizerCandidateTime = NULL
+			WHERE
+				STRUCT(RootInvocationShardId, WorkUnitId, FinalizerCandidateTime) IN UNNEST(@candidates)
+		`)
+	// Struct to use as Spanner Query Parameter.
+	type candiate struct {
+		RootInvocationShardId  string
+		WorkUnitId             string
+		FinalizerCandidateTime time.Time
+	}
+	candidateParam := make([]candiate, 0, len(candidates))
+	for _, candidate := range candidates {
+		candidateParam = append(candidateParam, candiate{
+			RootInvocationShardId:  candidate.ID.RootInvocationShardID().RowID(),
+			WorkUnitId:             candidate.ID.WorkUnitID,
+			FinalizerCandidateTime: candidate.AsAtTime,
+		})
+	}
+
+	st.Params = map[string]interface{}{
+		"candidates": candidateParam,
+	}
+	return st
+}
+
+// BatchUpdateFinalizationStatus returns mutations to update work units based on
+// the finalization sweep logic.
+func BatchUpdateFinalizationStatus(ineligible, toFinalize, newCandidates invocations.IDSet) []*spanner.Mutation {
+	mutations := make([]*spanner.Mutation, 0, len(ineligible)+len(toFinalize)+len(newCandidates))
+
+	// 1. Mark ineligible work units as no longer candidates.
+	for id := range ineligible {
+		mutations = append(mutations, spanutil.UpdateMap("WorkUnits", map[string]any{
+			"InvocationId":           id,
+			"FinalizerCandidateTime": nil,
+		}))
+	}
+
+	// 2. Finalize the work units that are eligible.
+	for id := range toFinalize {
+		mutations = append(mutations, spanutil.UpdateMap("WorkUnits", map[string]any{
+			"InvocationId":           id,
+			"State":                  pb.Invocation_FINALIZED,
+			"FinalizerCandidateTime": nil,
+		}))
+		// Also update the corresponding legacy invocation record.
+		mutations = append(mutations, invocations.MarkFinalized(id))
+	}
+
+	// 3. Mark the parents of newly finalized work units as new candidates.
+	for id := range newCandidates {
+		mutations = append(mutations, spanutil.UpdateMap("WorkUnits", map[string]any{
+			"InvocationId":           id,
+			"FinalizerCandidateTime": spanner.CommitTimestamp,
+		}))
+	}
+	return mutations
+}

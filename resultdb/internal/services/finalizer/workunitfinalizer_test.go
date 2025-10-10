@@ -18,14 +18,183 @@ import (
 
 	"cloud.google.com/go/spanner"
 	"go.chromium.org/luci/common/testing/ftt"
+	"go.chromium.org/luci/common/testing/truth"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
+	"go.chromium.org/luci/server/span"
 
 	"go.chromium.org/luci/resultdb/internal/rootinvocations"
 	"go.chromium.org/luci/resultdb/internal/testutil"
 	"go.chromium.org/luci/resultdb/internal/workunits"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
+
+func TestSweepWorkUnitsForFinalization(t *testing.T) {
+	ftt.Run("SweepWorkUnitsForFinalization", t, func(t *ftt.Test) {
+		ctx := testutil.SpannerTestContext(t)
+		rootInvID := rootinvocations.ID("test-root-inv")
+		const seq = int64(2)
+		// Setup: Create a root invocation with a higher sequence number.
+		testutil.MustApply(ctx, t,
+			rootinvocations.InsertForTesting(rootinvocations.NewBuilder(rootInvID).WithFinalizerSweepPending(true).WithFinalizerSweepSeq(seq).Build())...,
+		)
+
+		opts := sweepWorkUnitsForFinalizationOptions{
+			batchSize: 3, // batch works.
+		}
+		t.Run("Stale task exits early", func(t *ftt.Test) {
+
+			// Execute the sweep with an older sequence number.
+			err := sweepWorkUnitsForFinalization(ctx, rootInvID, seq-1, opts)
+			assert.Loosely(t, err, should.BeNil)
+
+			// Assert: The pending flag was not reset.
+			pending, currentSeq, err := rootinvocations.ReadFinalizerState(span.Single(ctx), rootInvID)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, pending, should.BeTrue)
+			assert.Loosely(t, currentSeq, should.Equal(seq))
+		})
+
+		t.Run("e2e", func(t *ftt.Test) {
+
+			t.Run("a complex tree", func(t *ftt.Test) {
+				// A tree as below.
+				// root*
+				// ├── wu1*
+				// │   ├── w11* (c)
+				// │   └── w12*
+				// │       └── w121* (c)
+				// └── wu2* (c)
+				//     └── wu21 (active)
+				//     └── wu22* (c)
+				// wu* means wu is a finalizing state
+				// wu (c) means wu is a candidate
+				wuroot := workunits.NewBuilder(rootInvID, "root").WithState(pb.WorkUnit_FINALIZING).Build()
+				wu1 := workunits.NewBuilder(rootInvID, "wu1").
+					WithState(pb.WorkUnit_FINALIZING).
+					WithParentWorkUnitID("root").
+					Build()
+				wu11 := workunits.NewBuilder(rootInvID, "wu11").
+					WithState(pb.WorkUnit_FINALIZING).
+					WithParentWorkUnitID(wu1.ID.WorkUnitID).
+					WithFinalizerCandidateTime(spanner.CommitTimestamp).
+					Build()
+				wu12 := workunits.NewBuilder(rootInvID, "wu12").
+					WithState(pb.WorkUnit_FINALIZING).
+					WithParentWorkUnitID(wu1.ID.WorkUnitID).
+					Build()
+				wu121 := workunits.NewBuilder(rootInvID, "wu121").
+					WithState(pb.WorkUnit_FINALIZING).
+					WithParentWorkUnitID(wu12.ID.WorkUnitID).
+					WithFinalizerCandidateTime(spanner.CommitTimestamp).
+					Build()
+				wu2 := workunits.NewBuilder(rootInvID, "wu2").
+					WithState(pb.WorkUnit_FINALIZING).
+					WithParentWorkUnitID("root").
+					WithFinalizerCandidateTime(spanner.CommitTimestamp).
+					Build()
+				wu21 := workunits.NewBuilder(rootInvID, "wu21").
+					WithState(pb.WorkUnit_ACTIVE).
+					WithParentWorkUnitID(wu2.ID.WorkUnitID).
+					Build()
+				wu22 := workunits.NewBuilder(rootInvID, "wu22").
+					WithState(pb.WorkUnit_FINALIZING).
+					WithParentWorkUnitID(wu2.ID.WorkUnitID).
+					WithFinalizerCandidateTime(spanner.CommitTimestamp).
+					Build()
+
+				finalizerCandidateTimeBefore := testutil.MustApply(ctx, t, testutil.CombineMutations(
+					workunits.InsertForTesting(wuroot),
+					workunits.InsertForTesting(wu1),
+					workunits.InsertForTesting(wu2),
+					workunits.InsertForTesting(wu11),
+					workunits.InsertForTesting(wu12),
+					workunits.InsertForTesting(wu121),
+					workunits.InsertForTesting(wu21),
+					workunits.InsertForTesting(wu22),
+				)...)
+
+				// Execute the sweep
+				err := sweepWorkUnitsForFinalization(ctx, rootInvID, seq, opts)
+				assert.Loosely(t, err, should.BeNil)
+
+				// --- Assert Final States ---
+				// Work Units that should be finalized
+
+				verifyWU := func(wu *workunits.WorkUnitRow, expectedState pb.WorkUnit_State, hasFinalizerCandidateTime bool) {
+					t.Helper()
+					readWU, err := workunits.Read(span.Single(ctx), wu.ID, workunits.ExcludeExtendedProperties)
+					assert.Loosely(t, err, should.BeNil)
+					assert.That(t, readWU.State, should.Equal(expectedState), truth.LineContext())
+					if expectedState == pb.WorkUnit_FINALIZED {
+						assert.That(t, readWU.FinalizeTime.Valid, should.BeTrue)
+						assert.That(t, readWU.FinalizeTime.Time, should.HappenAfter(finalizerCandidateTimeBefore), truth.LineContext())
+					}
+					assert.That(t, readWU.FinalizerCandidateTime.Valid, should.Equal(hasFinalizerCandidateTime), truth.LineContext())
+					if hasFinalizerCandidateTime {
+						assert.That(t, readWU.FinalizerCandidateTime.Time, should.HappenAfter(finalizerCandidateTimeBefore), truth.LineContext())
+					}
+				}
+				// A tree as below.
+				// root* (c)
+				// ├── wu1(finalized)
+				// │   ├── w11 (finalized)
+				// │   └── w12 (finalized)
+				// │       └── w121 (finalized)
+				// └── wu2* (c updated)
+				//     └── wu21 (active)
+				//     └── wu22 (finalized)
+
+				// wuroot can't be finalized, but it is a parent of a finalized wu. Refresh the candidateFinalizerTime.
+				verifyWU(wuroot, pb.WorkUnit_FINALIZING, true)
+
+				// Finalize wu1, wu11, wu12, w121
+				verifyWU(wu1, pb.WorkUnit_FINALIZED, false)
+				verifyWU(wu11, pb.WorkUnit_FINALIZED, false)
+				verifyWU(wu12, pb.WorkUnit_FINALIZED, false)
+				verifyWU(wu121, pb.WorkUnit_FINALIZED, false)
+				verifyWU(wu2, pb.WorkUnit_FINALIZING, true)
+				verifyWU(wu21, pb.WorkUnit_ACTIVE, false)
+				verifyWU(wu22, pb.WorkUnit_FINALIZED, false)
+
+				// Assert root invocation sweep state was reset
+				pending, _, err := rootinvocations.ReadFinalizerState(span.Single(ctx), rootInvID)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, pending, should.BeFalse)
+				t.Run("finalized candidate time reset", func(t *ftt.Test) {
+					err = sweepWorkUnitsForFinalization(ctx, rootInvID, seq, opts)
+					assert.Loosely(t, err, should.BeNil)
+					verifyWU(wu2, pb.WorkUnit_FINALIZING, false)
+					verifyWU(wuroot, pb.WorkUnit_FINALIZING, false)
+				})
+			})
+			t.Run("finalizer candidate time update correctly", func(t *ftt.Test) {
+				rootBuilder := workunits.NewBuilder(rootInvID, "root")
+				childBuilder := workunits.NewBuilder(rootInvID, "child")
+
+				t.Run("finalize root", func(t *ftt.Test) {
+					root := rootBuilder.WithState(pb.WorkUnit_FINALIZING).WithFinalizerCandidateTime(spanner.CommitTimestamp).Build()
+					child := childBuilder.WithState(pb.WorkUnit_FINALIZING).WithFinalizerCandidateTime(spanner.CommitTimestamp).Build()
+					testutil.MustApply(ctx, t, testutil.CombineMutations(
+						workunits.InsertForTesting(root),
+						workunits.InsertForTesting(child),
+					)...)
+					err := sweepWorkUnitsForFinalization(ctx, rootInvID, seq, opts)
+					assert.Loosely(t, err, should.BeNil)
+					rootWU, err := workunits.Read(span.Single(ctx), root.ID, workunits.ExcludeExtendedProperties)
+					assert.Loosely(t, err, should.BeNil)
+					assert.That(t, rootWU.State, should.Equal(pb.WorkUnit_FINALIZED))
+					assert.That(t, rootWU.FinalizerCandidateTime.Valid, should.BeFalse)
+					childWU, err := workunits.Read(span.Single(ctx), child.ID, workunits.ExcludeExtendedProperties)
+					assert.Loosely(t, err, should.BeNil)
+					assert.That(t, childWU.State, should.Equal(pb.WorkUnit_FINALIZED))
+					assert.That(t, childWU.FinalizerCandidateTime.Valid, should.BeFalse)
+				})
+
+			})
+		})
+	})
+}
 
 func TestReadCandidateWorkUnits(t *testing.T) {
 	ftt.Run("readCandidateWorkUnits", t, func(t *ftt.Test) {
