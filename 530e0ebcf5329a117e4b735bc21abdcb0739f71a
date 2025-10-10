@@ -16,6 +16,40 @@
       "message": "cc Allen in case the Bazel integration is using this",
       "revId": "530e0ebcf5329a117e4b735bc21abdcb0739f71a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2561bc63_142adbca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-10T05:47:40Z",
+      "side": 1,
+      "message": "Please address Allen\u0027s concerns.",
+      "revId": "530e0ebcf5329a117e4b735bc21abdcb0739f71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce75795a_d73b9d08",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-10T05:47:40Z",
+      "side": 1,
+      "message": "Maybe add a note to the schema that this is commonly referred to as finalizationstate everywhere else.",
+      "revId": "530e0ebcf5329a117e4b735bc21abdcb0739f71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
