@@ -46,6 +46,30 @@
       },
       "revId": "ec7a3ee82e7806e88594073985b413a023961931",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7d835f8_a450d903",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-10T07:09:22Z",
+      "side": 0,
+      "message": "Oops, it seems the field mask \"state\" is actually used -- will add compatibility logic on the backend for this.",
+      "parentUuid": "ab95d3d5_50035902",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 18
+      },
+      "revId": "ec7a3ee82e7806e88594073985b413a023961931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
