@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb80e00_cfeb2680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3496200
+      },
+      "writtenOn": "2025-10-10T16:42:21Z",
+      "side": 1,
+      "message": "Added a screenshot to the description. The new section will only display if gen AI has identified a suspect and the verification is in progress, i.e. one of...\n      - \u0027Confirmed Culprit\u0027,\n      - \u0027Verification Scheduled\u0027,\n      - \u0027Under Verification\u0027,",
+      "parentUuid": "90d39cf2_f2400f1b",
+      "revId": "9e1e3f498a36c71983dbf09dd06eb397dd02ab73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "961f169b_6071a270",
