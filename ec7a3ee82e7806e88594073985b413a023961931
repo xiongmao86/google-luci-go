@@ -22,6 +22,30 @@
       },
       "revId": "ec7a3ee82e7806e88594073985b413a023961931",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab95d3d5_50035902",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-10T07:07:17Z",
+      "side": 0,
+      "message": "Thanks for informing me about the AnTSWatcher dependency. I had a look and RPCs from AnTSWatcher should be happening via gRPC (with binary protos being passed).\n\nBecause the field numbers are the same, the new schema is binaryproto compatible with the old. The only exception is the update_mask in Update(WorkUnit|RootInvocation) because that has the field names in it.\n\nNotably, this would not be the case if calls were made via pRPC (which uses protojson). For such clients, the set `state` field would be ignored by the backend after this change.\n\nRolling the protos into Google3 will cause a compile error which I plan to fix when I do the roll. (Or can prepare a Google3 CL to prevent before I land this CL, by commenting out the places in AnTS watcher that sets these fields.)\n\nIt\u0027s a bit messy... but am trying to avoid wasting too much time doing busy work for a service that is barely in production.",
+      "parentUuid": "c00062ee_5012cbfa",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 18
+      },
+      "revId": "ec7a3ee82e7806e88594073985b413a023961931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
