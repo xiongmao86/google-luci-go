@@ -123,6 +123,18 @@ func ReadRequestIDAndCreatedBy(ctx context.Context, id ID) (requestID string, cr
 	return requestID, createdBy, nil
 }
 
+// ReadFinalizerState reads the state of the finalizer sweep fields.
+func ReadFinalizerState(ctx context.Context, id ID) (pending bool, seq int64, err error) {
+	err = readColumns(ctx, id, map[string]any{
+		"FinalizerSweepPending": &pending,
+		"FinalizerSweepSeq":     &seq,
+	})
+	if err != nil {
+		return false, 0, err
+	}
+	return pending, seq, nil
+}
+
 // ReadRealmFromShard reads the realm of the given root invocation shard. If the
 // root invocation is not found, returns a NotFound appstatus error. Otherwise
 // returns the internal error.

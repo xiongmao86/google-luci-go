@@ -126,6 +126,16 @@ CREATE TABLE RootInvocations (
   -- Finalization does not make this field immutable - it can can be updated
   -- after the invocation has been finalized.
   Submitted BOOL NOT NULL,
+
+  -- A flag to prevent scheduling redundant finalizer sweep
+  -- tasks. Set to true when a task is enqueued and reset to false by the task
+  -- runner.
+  FinalizerSweepPending BOOL NOT NULL,
+
+  -- A sequence number for concurrency control. Incremented
+  -- when a new sweep is scheduled. Ensures that only the latest scheduled task
+  -- for a root invocation runs, preventing stale tasks.
+  FinalizerSweepSeq INT64 NOT NULL,
 ) PRIMARY KEY (RootInvocationId),
   -- Apply 1.5 year TTL to root invocations. The deletion policy applied here will
   -- apply to interleaved child tables. Leave 30 days for Spanner to actually

@@ -99,6 +99,8 @@ type RootInvocationRow struct {
 	IsSourcesFinal                          bool
 	BaselineID                              string
 	Submitted                               bool
+	FinalizerSweepPending                   bool
+	FinalizerSweepSeq                       int64
 }
 
 // Clone makes a deep copy of the row.
@@ -146,6 +148,8 @@ func (r *RootInvocationRow) toMutation() *spanner.Mutation {
 		"IsSourcesFinal":                          r.IsSourcesFinal,
 		"BaselineId":                              r.BaselineID,
 		"Submitted":                               r.Submitted,
+		"FinalizerSweepPending":                   r.FinalizerSweepSeq,
+		"FinalizerSweepSeq":                       r.FinalizerSweepSeq,
 	}
 
 	if r.State == pb.RootInvocation_FINALIZING {
@@ -351,5 +355,29 @@ func CreateRootInvocationUpdateRequest(id ID, updatedBy, requestID string) *span
 		"UpdatedBy":        updatedBy,
 		"UpdateRequestId":  requestID,
 		"CreateTime":       spanner.CommitTimestamp,
+	})
+}
+
+// RequestFinalizerSweep returns mutations to mark a finalizer sweep as pending
+// and sets the new sequence number. This is called when a work unit is finalized,
+// triggering a new sweep.
+func RequestFinalizerSweep(id ID, newSeq int64) []*spanner.Mutation {
+	return []*spanner.Mutation{
+		spanutil.UpdateMap("RootInvocations", map[string]any{
+			"RootInvocationId":      id,
+			"FinalizerSweepPending": true,
+			"FinalizerSweepSeq":     newSeq,
+			"LastUpdated":           spanner.CommitTimestamp,
+		}),
+	}
+}
+
+// ResetFinalizerSweep returns a mutation to mark a finalizer sweep as no longer
+// pending. This is called by the finalizer task at the beginning of its execution.
+func ResetFinalizerSweep(id ID) *spanner.Mutation {
+	return spanutil.UpdateMap("RootInvocations", map[string]any{
+		"RootInvocationId":      id,
+		"FinalizerSweepPending": false,
+		"LastUpdated":           spanner.CommitTimestamp,
 	})
 }
