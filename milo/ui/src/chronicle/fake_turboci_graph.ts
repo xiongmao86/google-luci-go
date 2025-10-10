@@ -36,11 +36,13 @@ import {
   Check_OptionRef,
   Check_Result,
 } from '../proto/turboci/graph/orchestrator/v1/check.pb';
-import { CheckDelta } from '../proto/turboci/graph/orchestrator/v1/check_delta.pb';
 import { CheckEditView } from '../proto/turboci/graph/orchestrator/v1/check_edit_view.pb';
 import { CheckKind } from '../proto/turboci/graph/orchestrator/v1/check_kind.pb';
 import { CheckResultView } from '../proto/turboci/graph/orchestrator/v1/check_result_view.pb';
-import { CheckState } from '../proto/turboci/graph/orchestrator/v1/check_state.pb';
+import {
+  CheckState,
+  checkStateToJSON,
+} from '../proto/turboci/graph/orchestrator/v1/check_state.pb';
 import { CheckView } from '../proto/turboci/graph/orchestrator/v1/check_view.pb';
 import { Datum } from '../proto/turboci/graph/orchestrator/v1/datum.pb';
 import {
@@ -62,7 +64,6 @@ import {
   Stage_ExecutionPolicyState,
 } from '../proto/turboci/graph/orchestrator/v1/stage.pb';
 import { StageAttemptState } from '../proto/turboci/graph/orchestrator/v1/stage_attempt_state.pb';
-import { StageDelta } from '../proto/turboci/graph/orchestrator/v1/stage_delta.pb';
 import { StageEditView } from '../proto/turboci/graph/orchestrator/v1/stage_edit_view.pb';
 import { StageState } from '../proto/turboci/graph/orchestrator/v1/stage_state.pb';
 import { StageView } from '../proto/turboci/graph/orchestrator/v1/stage_view.pb';
@@ -88,6 +89,11 @@ export interface GraphGenerationConfig {
    * If not provided, defaults to CHECK_KIND_BUILD.
    */
   checkKinds?: Record<string, CheckKind>;
+  /**
+   * Optional list of check edits.
+   * Each edit represents a stage editing a check's state.
+   */
+  checkEdits?: { stageId: string; checkId: string; state: CheckState }[];
 }
 
 export class FakeGraphGenerator {
@@ -155,7 +161,7 @@ export class FakeGraphGenerator {
       state: CheckState.CHECK_STATE_WAITING,
       dependencies: this.resolveDependencies(idStr),
       options: [], // Filled below
-      results: [], // Filled below
+      results: [], // Filled below,
     };
 
     const optionData: Datum[] = [];
@@ -210,8 +216,45 @@ export class FakeGraphGenerator {
       ],
     });
 
-    // Generate 1 Sample Edit
-    const edits: CheckEditView[] = this.generateSampleCheckEdit(checkId, realm);
+    // Generate edits for this check
+    const edits: CheckEditView[] = [];
+    const checkEdits = this.config.checkEdits?.filter(
+      (e) => e.checkId === idStr,
+    );
+
+    if (checkEdits) {
+      for (const editInfo of checkEdits) {
+        const stageId = this.stageIdMap.get(editInfo.stageId);
+        if (!stageId) {
+          throw new Error(
+            `Stage ID ${editInfo.stageId} for check edit not found in configured stage IDs.`,
+          );
+        }
+
+        const editVersion = this.nextRevision();
+
+        const checkWithState: Partial<Check> = {
+          state: editInfo.state,
+        };
+
+        const editor: Actor = {
+          stageAttempt: {
+            stage: stageId,
+          },
+        };
+
+        const edit: Edit = this.createEdit(
+          { check: checkId },
+          realm,
+          editVersion,
+          `State changed to ${checkStateToJSON(editInfo.state)}`,
+          { check: checkWithState },
+          editor,
+        );
+
+        edits.push({ edit: edit, optionData: [] });
+      }
+    }
 
     return {
       check: check,
@@ -277,7 +320,7 @@ export class FakeGraphGenerator {
         edges: edges,
         groups: [],
         threshold: undefined, // Implies AND all edges
-        resolution: this.createResolution(), // Group is resolved
+        resolution: this.createResolution(), // Group is resolved,
       },
     ];
   }
@@ -371,38 +414,6 @@ export class FakeGraphGenerator {
   // Edit and Delta Generators
   // ==========================================
 
-  private generateSampleCheckEdit(
-    checkId: CheckId,
-    realm: string,
-  ): CheckEditView[] {
-    const editVersion = this.nextRevision();
-
-    // An edit that changed the state and added a result
-    const delta: CheckDelta = {
-      state: CheckState.CHECK_STATE_WAITING,
-      dependencies: [],
-      options: [],
-      result: [
-        {
-          identifier: { check: checkId, idx: 1 },
-          created: true,
-          finalized: false,
-          data: [],
-        },
-      ],
-    };
-
-    const edit: Edit = this.createEdit(
-      { check: checkId },
-      realm,
-      editVersion,
-      'Moved to WAITING and created result slots',
-      { check: delta },
-    );
-
-    return [{ edit: edit, optionData: [] }];
-  }
-
   private generateSampleStageEdit(
     stageId: StageId,
     realm: string,
@@ -410,8 +421,8 @@ export class FakeGraphGenerator {
     const editVersion = this.nextRevision();
 
     // An edit that updated policy
-    const delta: StageDelta = {
-      executionPolicies: [this.createExecutionPolicy()],
+    const delta: Partial<Stage> = {
+      executionPolicy: this.createExecutionPolicyState(),
     };
 
     const edit: Edit = this.createEdit(
@@ -430,7 +441,8 @@ export class FakeGraphGenerator {
     realm: string,
     version: Revision,
     reasonMsg: string,
-    delta: { check?: CheckDelta; stage?: StageDelta },
+    delta: { check?: Partial<Check>; stage?: Partial<Stage> },
+    editor?: Actor,
   ): Edit {
     // Hardcoded expiries roughly 30/180 days in future based on start time
     const futureTime = this.currentSimulatedTimeMs + 30 * 24 * 60 * 60 * 1000;
@@ -442,7 +454,7 @@ export class FakeGraphGenerator {
       expireAt: expireStr, // Roughly +180 days
       dataExpireAt: expireStr, // Roughly +30 days
       realm: realm,
-      editor: this.getOrchestratorActor(),
+      editor: editor || this.getOrchestratorActor(),
       transactionalSet: [forNode],
       reasons: [
         {
