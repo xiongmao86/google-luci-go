@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c11abb22_7fb8a2ec",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/use_device_dimensions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-10T15:20:04Z",
+      "side": 0,
+      "message": "If you remove this from the key it will not be persisted in the browser meaning that it will have to be re-fetched at every reload",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "548fe361762cc4ada81b8823c8d5012b54cb6679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "262c5d0e_5cbb9c80",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/use_device_dimensions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-10T15:20:04Z",
+      "side": 0,
+      "message": "Pretty sure this is needed https://tanstack.com/query/latest/docs/framework/react/plugins/persistQueryClient#how-it-works",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 21
+      },
+      "revId": "548fe361762cc4ada81b8823c8d5012b54cb6679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
