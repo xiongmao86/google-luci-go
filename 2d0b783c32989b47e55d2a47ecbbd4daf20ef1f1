@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2230e796_2eda14fd",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-10T06:39:11Z",
+      "side": 1,
+      "message": "For discussion:\nWe are losing some robustness by not erroring if the work unit was already transitioned to a different final state (and this could possibly be inconsistent with https://google.aip.dev/216#state-transition-methods).\n\nCurrently this is motivated by desire to properly support the INCLUDE_PREFIXED_DESCENDENTS finalization_scope option.\n\nSome options:\n1. Transition callers to always use the UpdateWorkUnit RPC to set the state, as it is technically more powerful, and reserve this RPC to deal with the prefixed descendents case.\n2. Make the finalization scope SELF_ONLY or PREFIXED_DESCENDENTS_ONLY and ignore the state in the latter case (or apply that state to the descendents).\n3. Seperate these into two different RPCs.\n4. Forgo the extra robustness.",
+      "range": {
+        "startLine": 582,
+        "startChar": 2,
+        "endLine": 582,
+        "endChar": 66
+      },
+      "revId": "2d0b783c32989b47e55d2a47ecbbd4daf20ef1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9504fec2_4983b97d",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-10T06:39:11Z",
+      "side": 1,
+      "message": "I am expecting we might have to include failure reason-type fields here in future...",
+      "revId": "2d0b783c32989b47e55d2a47ecbbd4daf20ef1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d004fccf_a1759757",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-10T06:39:11Z",
+      "side": 1,
+      "message": "insert: \u0027`\u0027",
+      "range": {
+        "startLine": 597,
+        "startChar": 48,
+        "endLine": 597,
+        "endChar": 49
+      },
+      "revId": "2d0b783c32989b47e55d2a47ecbbd4daf20ef1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8af58c9e_c7d5fcb4",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-10T06:39:11Z",
+      "side": 1,
+      "message": "Discussion: I picked this because it is an aip.dev/216 standard state and seems like an obvious complement to SUCCEEDED. It is common with buildbucket and Sponge but not AnTS.\n\nI am inviting discussion as it could invite unwanted comparison with failed test results (for better or worse). ERRORED is the alternative I considered, but it is less standard.",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 10
+      },
+      "revId": "2d0b783c32989b47e55d2a47ecbbd4daf20ef1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
