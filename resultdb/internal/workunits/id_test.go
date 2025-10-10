@@ -144,6 +144,20 @@ func TestIDConversion(t *testing.T) {
 				assert.Loosely(t, s.Has(id5), should.BeTrue)
 			})
 		})
+		t.Run("Difference", func(t *ftt.Test) {
+			t.Run("Empty", func(t *ftt.Test) {
+				emptySet := NewIDSet()
+				diff := s.Difference(emptySet)
+				assert.Loosely(t, diff, should.Match(s))
+			})
+			t.Run("Non-empty", func(t *ftt.Test) {
+				other := NewIDSet(id1, id3, ID{RootInvocationID: "z", WorkUnitID: "99"})
+				diff := s.Difference(other)
+				expected := NewIDSet(id2, id4, id5)
+				assert.Loosely(t, diff, should.Match(expected))
+				assert.Loosely(t, len(s), should.Equal(5)) // original set is not modified
+			})
+		})
 		t.Run("SortedByID", func(t *ftt.Test) {
 			t.Run("Empty", func(t *ftt.Test) {
 				emptySet := NewIDSet()

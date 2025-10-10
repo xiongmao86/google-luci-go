@@ -182,6 +182,39 @@ func (s IDSet) Remove(id ID) {
 	delete(s, id)
 }
 
+// Filter to only non empty ids.
+func (s IDSet) NonEmptyIDs() IDSet {
+	result := NewIDSet()
+	for item := range s {
+		if item != (ID{}) {
+			result.Add(item)
+		}
+	}
+	return result
+}
+
+// Difference returns a new set with elements that are in s but not in other.
+func (s IDSet) Difference(other IDSet) IDSet {
+	ret := make(IDSet)
+	for id := range s {
+		if !other.Has(id) {
+			ret.Add(id)
+		}
+	}
+	return ret
+}
+
+func (s IDSet) Union(other IDSet) IDSet {
+	ret := make(IDSet, len(s)+len(other))
+	for id := range s {
+		ret.Add(id)
+	}
+	for id := range other {
+		ret.Add(id)
+	}
+	return ret
+}
+
 // SortedByRowID returns IDs in the set sorted by row id.
 func (s IDSet) SortedByRowID() []ID {
 	shardIDs := make(map[ID]string)
@@ -215,4 +248,23 @@ func (s IDSet) SortedByID() []ID {
 		return ids[i].WorkUnitID < ids[j].WorkUnitID
 	})
 	return ids
+}
+
+func (s IDSet) Batch(size int) [][]ID {
+	if len(s) == 0 {
+		return nil
+	}
+	var batches [][]ID
+	var currentBatch []ID
+	for _, id := range s.SortedByID() {
+		currentBatch = append(currentBatch, id)
+		if len(currentBatch) == size {
+			batches = append(batches, currentBatch)
+			currentBatch = nil
+		}
+	}
+	if len(currentBatch) > 0 {
+		batches = append(batches, currentBatch)
+	}
+	return batches
 }

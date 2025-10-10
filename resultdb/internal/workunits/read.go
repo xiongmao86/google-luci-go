@@ -16,6 +16,7 @@ package workunits
 
 import (
 	"context"
+	"time"
 
 	"cloud.google.com/go/spanner"
 	"google.golang.org/grpc/codes"
@@ -29,6 +30,7 @@ import (
 	"go.chromium.org/luci/resultdb/internal/instructionutil"
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/invocations/invocationspb"
+	"go.chromium.org/luci/resultdb/internal/rootinvocations"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/internal/tracing"
 	"go.chromium.org/luci/resultdb/pbutil"
@@ -174,6 +176,44 @@ func ReadStates(ctx context.Context, ids []ID) (states []pb.WorkUnit_State, err 
 			return ID{}, pb.WorkUnit_STATE_UNSPECIFIED, err
 		}
 		return IDFromRowID(rootInvocationShardID, workUnitID), state, nil
+	}
+
+	resultMap, err := readRows(ctx, ids, columns, parseRow)
+	if err != nil {
+		return nil, err
+	}
+	// Returns NotFound appstatus error if a row for an ID is missing.
+	return rowsForIDsMandatory(resultMap, ids)
+}
+
+// ReadParents reads the state of the given work units. If any of the work
+// units are not found, returns a NotFound appstatus error. Returned state
+// match 1:1 with the requested ids, i.e. result[i] corresponds to ids[i].
+// Duplicate IDs are allowed.
+// For root work unit (work unit with not parent) the parent is a empty ID.
+func ReadParents(ctx context.Context, ids []ID) (parents []ID, err error) {
+	ctx, ts := tracing.Start(ctx, "go.chromium.org/luci/resultdb/internal/workunits.ReadParents")
+	defer func() { tracing.End(ts, err) }()
+
+	var b spanutil.Buffer
+	columns := []string{"ParentWorkUnitId"}
+	parseRow := func(r *spanner.Row) (ID, ID, error) {
+		var rootInvocationShardID string
+		var workUnitID string
+		var parentWorkUnitId spanner.NullString
+		err := b.FromSpanner(r, &rootInvocationShardID, &workUnitID, &parentWorkUnitId)
+		if err != nil {
+			return ID{}, ID{}, err
+		}
+		childID := IDFromRowID(rootInvocationShardID, workUnitID)
+		if !parentWorkUnitId.Valid {
+			return childID, ID{}, nil
+		}
+		parentID := ID{
+			RootInvocationID: childID.RootInvocationID,
+			WorkUnitID:       parentWorkUnitId.StringVal,
+		}
+		return childID, parentID, nil
 	}
 
 	resultMap, err := readRows(ctx, ids, columns, parseRow)
@@ -419,6 +459,7 @@ func readBatchInternal(ctx context.Context, ids []ID, mask ReadMask, f func(wu *
 			w.LastUpdated,
 			w.FinalizeStartTime,
 			w.FinalizeTime,
+			w.FinalizerCandidateTime,
 			w.Deadline,
 			w.ModuleName,
 			w.ModuleScheme,
@@ -487,6 +528,7 @@ func readBatchInternal(ctx context.Context, ids []ID, mask ReadMask, f func(wu *
 			&wu.LastUpdated,
 			&wu.FinalizeStartTime,
 			&wu.FinalizeTime,
+			&wu.FinalizerCandidateTime,
 			&wu.Deadline,
 			&moduleName,
 			&moduleScheme,
@@ -656,3 +698,229 @@ func CheckWorkUnitUpdateRequestsExist(ctx context.Context, ids []ID, updatedBy s
 	}
 	return exists, nil
 }
+
+type FinalizerCandidate struct {
+	ID       ID
+	AsAtTime time.Time
+}
+
+// QueryFinalizerCandidates finds all work units under a root invocation that
+// are marked as candidates for finalization.
+func QueryFinalizerCandidates(ctx context.Context, rootInvID rootinvocations.ID) (candidates []FinalizerCandidate, err error) {
+	ctx, ts := tracing.Start(ctx, "go.chromium.org/luci/resultdb/internal/workunits.QueryFinalizerCandidates")
+	defer func() { tracing.End(ts, err) }()
+
+	st := spanner.NewStatement(`
+		SELECT RootInvocationShardId, WorkUnitId, FinalizerCandidateTime
+		FROM WorkUnits
+		WHERE RootInvocationShardId IN UNNEST(@ids)
+			AND FinalizerCandidateTime IS NOT NULL
+			AND State = @finalizing
+		ORDER BY 1,2
+	`)
+
+	st.Params = spanutil.ToSpannerMap(map[string]any{
+		"ids":        rootInvID.AllShardIDs(),
+		"finalizing": pb.WorkUnit_FINALIZING,
+	})
+	b := &spanutil.Buffer{}
+	candidates = []FinalizerCandidate{}
+	err = spanutil.Query(ctx, st, func(r *spanner.Row) error {
+		var rootInvocationShardID string
+		var workUnitID string
+		var asAtTime time.Time
+
+		if err := b.FromSpanner(r, &rootInvocationShardID, &workUnitID, &asAtTime); err != nil {
+			return err
+		}
+		candidates = append(candidates, FinalizerCandidate{
+			ID:       IDFromRowID(rootInvocationShardID, workUnitID),
+			AsAtTime: asAtTime,
+		})
+		return nil
+	})
+	return candidates, err
+}
+
+// // QueryIneligibleCandidates finds which of a given set of candidate work units
+// // are ineligible for finalization because they have at least one child that
+// // is not yet FINALIZED.
+// func NotReadyToFinalize(ctx context.Context, ids IDSet, ignoreIDs IDSet) (notReadyIDs IDSet, err error) {
+// 	st := spanner.NewStatement(`
+// 		SELECT wu.RootInvocationShardId, wu.WorkUnitId
+// 		FROM ChildWorkUnits AS wu
+// 		JOIN WorkUnits AS child
+// 			ON wu.ChildRootInvocationShardId = child.RootInvocationShardId
+// 			AND wu.ChildWorkUnitId = child.WorkUnitId
+// 		WHERE
+// 			STRUCT(wu.RootInvocationShardId, wu.WorkUnitId) IN UNNEST(@ids)
+// 			AND STRUCT(child.RootInvocationShardId, child.WorkUnitId) NOT IN UNNEST(@ignoreIDs)
+// 			AND child.State != @finalized
+// 		GROUP BY 1,2
+// 	`)
+// 	// Struct to use as Spanner Query Parameter.
+// 	type workUnitID struct {
+// 		RootInvocationShardId string
+// 		WorkUnitId            string
+// 	}
+
+// 	var workUnitIDs []workUnitID
+// 	for id := range ids {
+// 		workUnitIDs = append(workUnitIDs, workUnitID{
+// 			RootInvocationShardId: id.RootInvocationShardID().RowID(),
+// 			WorkUnitId:            id.WorkUnitID,
+// 		})
+// 	}
+// 	var ignoreWorkUnitIDs []workUnitID
+// 	for id := range ignoreIDs {
+// 		ignoreWorkUnitIDs = append(ignoreWorkUnitIDs, workUnitID{
+// 			RootInvocationShardId: id.RootInvocationShardID().RowID(),
+// 			WorkUnitId:            id.WorkUnitID,
+// 		})
+// 	}
+
+// 	st.Params = spanutil.ToSpannerMap(map[string]any{
+// 		"ids":       workUnitIDs,
+// 		"ignoreIDs": ignoreWorkUnitIDs,
+// 		"finalized": pb.WorkUnit_FINALIZED,
+// 	})
+// 	notReadyIDs = NewIDSet()
+// 	b := &spanutil.Buffer{}
+
+// 	err = span.Query(ctx, st).Do(func(r *spanner.Row) error {
+// 		var rootInvocationShardID string
+// 		var workUnitID string
+// 		if err := b.FromSpanner(r, &rootInvocationShardID, &workUnitID); err != nil {
+// 			return err
+// 		}
+// 		notReadyIDs.Add(IDFromRowID(rootInvocationShardID, workUnitID))
+// 		return nil
+// 	})
+// 	if err != nil {
+// 		return nil, err
+// 	}
+// 	return notReadyIDs, nil
+// }
+
+func ReadyToFinalize(ctx context.Context, ids IDSet, ignoreIDs IDSet) (readyIDs IDSet, err error) {
+	st := spanner.NewStatement(`
+	SELECT
+		wu.RootInvocationShardId,
+		wu.WorkUnitId
+	FROM
+		WorkUnits AS wu
+	WHERE
+		STRUCT(wu.RootInvocationShardId, wu.WorkUnitId) IN UNNEST(@ids)
+		-- work unit state must be finalizing
+		AND wu.State = @finalizing
+		-- There must not exist any child work unit that is NOT in the 'Finalized' state.
+		AND NOT EXISTS (
+			-- Checks if there is any child work unit that is NOT in the 'Finalized' state.
+			-- Ignore the child work unit in ignoreIDs.
+			SELECT 1
+			FROM ChildWorkUnits AS c
+			JOIN WorkUnits AS cwu
+				ON c.ChildRootInvocationShardId = cwu.RootInvocationShardId
+				AND c.ChildWorkUnitId = cwu.WorkUnitId
+			WHERE
+				c.RootInvocationShardId = wu.RootInvocationShardId
+				AND c.WorkUnitId = wu.WorkUnitId
+				AND STRUCT(cwu.RootInvocationShardId, cwu.WorkUnitId) NOT IN UNNEST(@ignoreIDs)
+				AND cwu.State != @finalized
+		)
+	`)
+	// Struct to use as Spanner Query Parameter.
+	type workUnitID struct {
+		RootInvocationShardId string
+		WorkUnitId            string
+	}
+
+	var workUnitIDs []workUnitID
+	for id := range ids {
+		workUnitIDs = append(workUnitIDs, workUnitID{
+			RootInvocationShardId: id.RootInvocationShardID().RowID(),
+			WorkUnitId:            id.WorkUnitID,
+		})
+	}
+	var ignoreWorkUnitIDs []workUnitID
+	for id := range ignoreIDs {
+		ignoreWorkUnitIDs = append(ignoreWorkUnitIDs, workUnitID{
+			RootInvocationShardId: id.RootInvocationShardID().RowID(),
+			WorkUnitId:            id.WorkUnitID,
+		})
+	}
+
+	st.Params = spanutil.ToSpannerMap(map[string]any{
+		"ids":        workUnitIDs,
+		"ignoreIDs":  ignoreWorkUnitIDs,
+		"finalized":  pb.WorkUnit_FINALIZED,
+		"finalizing": pb.WorkUnit_FINALIZING,
+	})
+	readyIDs = NewIDSet()
+	b := &spanutil.Buffer{}
+
+	err = span.Query(ctx, st).Do(func(r *spanner.Row) error {
+		var rootInvocationShardID string
+		var workUnitID string
+		if err := b.FromSpanner(r, &rootInvocationShardID, &workUnitID); err != nil {
+			return err
+		}
+		readyIDs.Add(IDFromRowID(rootInvocationShardID, workUnitID))
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	return readyIDs, nil
+}
+
+// type IDWithParent struct {
+// 	ID     ID
+// 	Parent ID
+// }
+
+// // ReadParents returns the parent ids which is finalizing.
+// func ReadParents(ctx context.Context, ids IDSet) (parents []IDWithParent, err error) {
+// 	st := spanner.NewStatement(`
+// 		SELECT RootInvocationShardId, WorkUnitId, children.RootInvocationShardId, children.WorkUnitId
+// 		FROM WorkUnits
+// 		WHERE STRUCT(RootInvocationShardId, WorkUnitId) IN UNNEST(@ids)
+// 		GROUP BY 1,2
+// 	`)
+// 	// Struct to use as Spanner Query Parameter.
+// 	type workUnitID struct {
+// 		RootInvocationShardId string
+// 		WorkUnitId            string
+// 	}
+
+// 	var workUnitIDs []workUnitID
+// 	for id := range ids {
+// 		workUnitIDs = append(workUnitIDs, workUnitID{
+// 			RootInvocationShardId: id.RootInvocationShardID().RowID(),
+// 			WorkUnitId:            id.WorkUnitID,
+// 		})
+// 	}
+// 	st.Params = map[string]any{
+// 		"ids":        workUnitIDs,
+// 		"finalizing": pb.WorkUnit_FINALIZING,
+// 	}
+// 	edges := make(map[ID]IDWithParent)
+// 	b := &spanutil.Buffer{}
+
+// 	err = span.Query(ctx, st).Do(func(r *spanner.Row) error {
+// 		var parentRootInvocationShardID string
+// 		var parentWorkUnitID string
+// 		var rootInvocationShardID string
+// 		var workUnitID string
+// 		if err := b.FromSpanner(r, &parentRootInvocationShardID, &parentWorkUnitID, &rootInvocationShardID, &workUnitID); err != nil {
+// 			return err
+// 		}
+// 		edges
+// 		parents.Add(IDFromRowID(rootInvocationShardID, workUnitID))
+// 		return nil
+// 	})
+// 	if err != nil {
+// 		return nil, err
+// 	}
+// 	return parents, nil
+// }
