@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import { CheckKind } from '@/proto/turboci/graph/orchestrator/v1/check_kind.pb';
+import { CheckState } from '@/proto/turboci/graph/orchestrator/v1/check_state.pb';
 import { GraphView as TurboCIGraphView } from '@/proto/turboci/graph/orchestrator/v1/graph_view.pb';
 
 import {
@@ -106,6 +107,52 @@ describe('graph_utils', () => {
           invalidCheckGraph as unknown as TurboCIGraphView,
         ),
       ).toThrow('Invalid CheckView: {"check":{}}');
+    });
+
+    it('should create one edit edge for each check', () => {
+      const config: GraphGenerationConfig = {
+        workPlanIdStr: 'workplan-1',
+        checkIds: ['C1'],
+        stageIds: ['S1'],
+        dependencies: {},
+        checkEdits: [
+          {
+            stageId: 'S1',
+            checkId: 'C1',
+            state: CheckState.CHECK_STATE_PLANNING
+          },
+          {
+            stageId: 'S1',
+            checkId: 'C1',
+            state: CheckState.CHECK_STATE_PLANNED
+          },
+          {
+            stageId: 'S1',
+            checkId: 'C1',
+            state: CheckState.CHECK_STATE_WAITING
+          },
+          // Only the last edit will have an edge created
+          {
+            stageId: 'S1',
+            checkId: 'C1',
+            state: CheckState.CHECK_STATE_FINAL
+          }
+        ]
+      };
+      const generator = new FakeGraphGenerator(config);
+      const graph = generator.generate();
+
+      const { edges } = convertTurboCIGraphToNodesAndEdges(graph);
+
+      // There should only be one edge for the FINAL state transition.
+      expect(edges).toHaveLength(1);
+      const editEdge = edges[0];
+
+      // Check the edge details.
+      expect(editEdge.id).toBe('e-S1-C1');
+      expect(editEdge.source).toBe('S1');
+      expect(editEdge.target).toBe('C1');
+      expect(editEdge.label).toBe('Final');
     });
 
     it('should throw an error for an invalid stage', () => {

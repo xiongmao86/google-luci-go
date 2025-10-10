@@ -30,6 +30,7 @@ import {
   convertTurboCIGraphToNodesAndEdges,
   getLayoutedElements,
 } from '../utils/graph_utils';
+import { CheckState } from '@/proto/turboci/graph/orchestrator/v1/check_state.pb';
 
 // Fake TurboCI data. To be replaced once TurboCI APIs are available.
 const graphGenerator = new FakeGraphGenerator({
@@ -66,6 +67,63 @@ const graphGenerator = new FakeGraphGenerator({
     CheckG: CheckKind.CHECK_KIND_TEST,
     CheckH: CheckKind.CHECK_KIND_TEST,
   },
+  checkEdits: [
+    {
+      stageId: 'StageA',
+      checkId: 'CheckA',
+      state: CheckState.CHECK_STATE_PLANNING,
+    },
+    {
+      stageId: 'StageA',
+      checkId: 'CheckA',
+      state: CheckState.CHECK_STATE_PLANNED,
+    },
+    {
+      stageId: 'StageA',
+      checkId: 'CheckA',
+      state: CheckState.CHECK_STATE_WAITING,
+    },
+    {
+      stageId: 'StageA',
+      checkId: 'CheckA',
+      state: CheckState.CHECK_STATE_FINAL,
+    },
+    {
+      stageId: 'StageB',
+      checkId: 'CheckB',
+      state: CheckState.CHECK_STATE_FINAL,
+    },
+    {
+      stageId: 'StageB',
+      checkId: 'CheckC',
+      state: CheckState.CHECK_STATE_FINAL,
+    },
+    {
+      stageId: 'StageB',
+      checkId: 'CheckD',
+      state: CheckState.CHECK_STATE_PLANNED,
+    },
+    {
+      stageId: 'StageB',
+      checkId: 'CheckE',
+      state: CheckState.CHECK_STATE_WAITING,
+    },
+    {
+      stageId: 'StageB',
+      checkId: 'CheckF',
+      state: CheckState.CHECK_STATE_WAITING,
+    },
+    {
+      stageId: 'StageC',
+      checkId: 'CheckG',
+      state: CheckState.CHECK_STATE_PLANNING,
+    },
+    {
+      stageId: 'StageC',
+      checkId: 'CheckH',
+      state: CheckState.CHECK_STATE_PLANNING,
+    },
+  ],
 });
 const turboCiGraph = graphGenerator.generate();
 
@@ -82,7 +140,7 @@ function GraphView() {
     // Use Dagre to layout and position nodes according to their edges.
     const { nodes: layoutedNodes, edges: layoutedEdges } = getLayoutedElements(
       initialNodes,
-      initialEdges,
+      initialEdges
     );
     return { layoutedNodes, layoutedEdges };
   }, []);
