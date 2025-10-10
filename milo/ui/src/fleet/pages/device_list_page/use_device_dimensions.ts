@@ -30,7 +30,6 @@ export const useDeviceDimensions = ({ platform }: { platform: Platform }) => {
     identity,
     'deviceDimensions',
     Platform[platform],
-    'persist-local-storage',
   ];
 
   const devicesQuery = useQuery({
@@ -40,9 +39,9 @@ export const useDeviceDimensions = ({ platform }: { platform: Platform }) => {
         platform,
       }),
     ).queryFn,
-    // By default staleTime is zero,
+    // Set staleTime to zero,
     // so it updates the cache data every time.
-    gcTime: Infinity,
+    staleTime: 0,
   });
 
   return devicesQuery;
