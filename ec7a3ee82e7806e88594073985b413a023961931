@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c00062ee_5012cbfa",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-10T04:45:02Z",
+      "side": 0,
+      "message": "We should avoid modifying any existing field directly because it would cause breaking changes in any downstream consumers. AntsWatcher is currently using the the state field of both the root invocation and the work unit.\n\nCan we mark the existing field as deprecated and add a new field in the first CL and then put all the other service change in the follow-up CL? Once we make sure the state field is no longer used, we can remove it later.",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 18
+      },
+      "revId": "ec7a3ee82e7806e88594073985b413a023961931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
