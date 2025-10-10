@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87f9ee4_4a4c68ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-10T03:29:45Z",
+      "side": 1,
+      "message": "cc Allen in case the Bazel integration is using this",
+      "revId": "530e0ebcf5329a117e4b735bc21abdcb0739f71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
