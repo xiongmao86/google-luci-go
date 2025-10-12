@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b3d6184_369cda96",
+        "filename": "milo/ui/src/chronicle/components/graph_view.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-12T21:45:25Z",
+      "side": 1,
+      "message": "toLocaleLowerCase, or not appropriate here?",
+      "range": {
+        "startLine": 161,
+        "startChar": 25,
+        "endLine": 161,
+        "endChar": 36
+      },
+      "revId": "5fe013df99a4a9b2d99899ca0aabab0c441fc581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb6f6a27_32a45435",
+        "filename": "milo/ui/src/chronicle/components/graph_view.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-12T21:45:25Z",
+      "side": 1,
+      "message": "nit: it is unusual to have side effects in a map, I don\u0027t think it matters though.",
+      "revId": "5fe013df99a4a9b2d99899ca0aabab0c441fc581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
