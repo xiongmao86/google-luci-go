@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b6407a_03a263bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-12T23:41:09Z",
+      "side": 1,
+      "message": "LGTM, thanks Mostafa!",
+      "revId": "6bff6ea5e1ea9aab7fa61dd0eae79f598d6f3d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "325d26db_7994107f",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-12T23:41:09Z",
+      "side": 1,
+      "message": "optional: add comment to the effect:\n// For exports using project-scoped service accounts, scope the cache key to each\n// project. This avoids errors using one project\u0027s service account propagating to\n// another project\u0027s service account.",
+      "revId": "6bff6ea5e1ea9aab7fa61dd0eae79f598d6f3d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af327bfc_990edf55",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-12T23:41:09Z",
+      "side": 1,
+      "message": "nit: fmt.Sprintf(\"%q:%q\", opts.project, key) is safer construction\n\nIn theory there could be confusion between:\n```\nproject: chrome\ntable: m123-project.dataset.table\n```\nand\n```\nproject: chrome-m123\ntable: project.dataset.table\n```",
+      "range": {
+        "startLine": 132,
+        "startChar": 24,
+        "endLine": 132,
+        "endChar": 25
+      },
+      "revId": "6bff6ea5e1ea9aab7fa61dd0eae79f598d6f3d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de11bac_185a6225",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-12T23:41:09Z",
+      "side": 1,
+      "message": "nit: LUCI project (to disambiguate from GCP projects)",
+      "range": {
+        "startLine": 165,
+        "startChar": 8,
+        "endLine": 165,
+        "endChar": 15
+      },
+      "revId": "6bff6ea5e1ea9aab7fa61dd0eae79f598d6f3d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0fd2735_5cc20603",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-12T23:41:09Z",
+      "side": 1,
+      "message": "In the case we were looking at it comes from the build, not necessarily the project config, maybe update to:\n`when using project-scoped service accounts to perform exports.`",
+      "range": {
+        "startLine": 165,
+        "startChar": 52,
+        "endLine": 166,
+        "endChar": 51
+      },
+      "revId": "6bff6ea5e1ea9aab7fa61dd0eae79f598d6f3d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e071092e_2f093874",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-12T23:41:09Z",
+      "side": 1,
+      "message": "insert: LUCI",
+      "range": {
+        "startLine": 256,
+        "startChar": 25,
+        "endLine": 256,
+        "endChar": 26
+      },
+      "revId": "6bff6ea5e1ea9aab7fa61dd0eae79f598d6f3d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f708364_59010c3b",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-12T23:41:09Z",
+      "side": 1,
+      "message": "insert: Set this if you are using a project-scoped service account to perform the export.",
+      "range": {
+        "startLine": 257,
+        "startChar": 12,
+        "endLine": 257,
+        "endChar": 49
+      },
+      "revId": "6bff6ea5e1ea9aab7fa61dd0eae79f598d6f3d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
