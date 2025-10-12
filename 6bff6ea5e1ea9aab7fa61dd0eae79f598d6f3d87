@@ -148,6 +148,29 @@
       },
       "revId": "6bff6ea5e1ea9aab7fa61dd0eae79f598d6f3d87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db4f5bd8_222f6373",
+        "filename": "resultdb/internal/services/bqexporter/invocation_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-12T23:42:10Z",
+      "side": 1,
+      "message": "delete this, this is not using a project-scoped service account for exports.",
+      "range": {
+        "startLine": 143,
+        "startChar": 93,
+        "endLine": 143,
+        "endChar": 122
+      },
+      "revId": "6bff6ea5e1ea9aab7fa61dd0eae79f598d6f3d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
