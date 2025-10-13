@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "068941bb_1bb55963",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-13T05:08:00Z",
+      "side": 1,
+      "message": "I think the order won\u0027t affect the correctness. We get the ordering with no cos, and it\u0027s nice make this `parent (finalized) -\u003e child (finalizing)` an impossible state, so that the test cases don\u0027t need to cover this case.",
+      "parentUuid": "73b3410d_d48589ee",
+      "range": {
+        "startLine": 48,
+        "startChar": 34,
+        "endLine": 48,
+        "endChar": 78
+      },
+      "revId": "9c0b5e394a4343150ceb3267969fcbb11668040c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95c858a7_3653441f",
         "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
         "patchSetId": 5
@@ -54,6 +78,24 @@
       "writtenOn": "2025-10-13T03:47:18Z",
       "side": 1,
       "message": "maybe add comment:\nIt is safe to do this is a separate transaction to the apply, as any work units that are eligible to be finalized now will still be eligible in future.",
+      "revId": "9c0b5e394a4343150ceb3267969fcbb11668040c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "022e8da3_4e10d7ae",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-13T05:08:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95c858a7_3653441f",
       "revId": "9c0b5e394a4343150ceb3267969fcbb11668040c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +113,30 @@
       "writtenOn": "2025-10-13T03:47:18Z",
       "side": 1,
       "message": "maybe insert: (or are eligible to be finalized)",
+      "range": {
+        "startLine": 87,
+        "startChar": 19,
+        "endLine": 87,
+        "endChar": 20
+      },
+      "revId": "9c0b5e394a4343150ceb3267969fcbb11668040c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd83589_ef1fb4e2",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-13T05:08:00Z",
+      "side": 1,
+      "message": "rephased this comment.",
+      "parentUuid": "e7e13e19_09015541",
       "range": {
         "startLine": 87,
         "startChar": 19,
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be313720_06f1d77d",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-13T05:08:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85b43cd1_69ce00ad",
+      "range": {
+        "startLine": 100,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 45
+      },
+      "revId": "9c0b5e394a4343150ceb3267969fcbb11668040c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bea48f4_d2132464",
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3fce2e_0303dca5",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-13T05:08:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bea48f4_d2132464",
+      "revId": "9c0b5e394a4343150ceb3267969fcbb11668040c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f65aab7_8f82d99a",
@@ -134,6 +242,30 @@
       "writtenOn": "2025-10-13T03:47:18Z",
       "side": 1,
       "message": "maybe add:\nThis is a timestamp instead of a boolean to allow set/clear races\n(e.g. from two instances of the finalizer task) to be detected.\nIf a race is detected, the last set wins.",
+      "range": {
+        "startLine": 303,
+        "startChar": 51,
+        "endLine": 303,
+        "endChar": 52
+      },
+      "revId": "9c0b5e394a4343150ceb3267969fcbb11668040c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "080d33c6_79237fbc",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-13T05:08:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f65aab7_8f82d99a",
       "range": {
         "startLine": 303,
         "startChar": 51,
@@ -167,6 +299,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4507fd9_7b8a3e23",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-13T05:08:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8da175c_7bf667d9",
+      "range": {
+        "startLine": 706,
+        "startChar": 1,
+        "endLine": 706,
+        "endChar": 9
+      },
+      "revId": "9c0b5e394a4343150ceb3267969fcbb11668040c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02a3f5c9_6c7f1648",
@@ -180,6 +336,30 @@
       "writtenOn": "2025-10-13T03:47:18Z",
       "side": 1,
       "message": "We might caught up in this limit (10,000 values in IN operator):\nhttps://cloud.google.com/spanner/quotas#query-limits\n\nditto for the NOT IN below.\n\nOptions:\n- Break this into two read calls and use the read API:\n  1. Read state and child work unit IDs of the candidate\n  2. Read the state of child work units (ex. ignoredIDs) as returned by 1.\n- Limits on read phase with other compensating changes to still ensure eventual/timely finalization of other candidates.",
+      "range": {
+        "startLine": 762,
+        "startChar": 50,
+        "endLine": 762,
+        "endChar": 65
+      },
+      "revId": "9c0b5e394a4343150ceb3267969fcbb11668040c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a2e66ee_6e947503",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-13T05:08:00Z",
+      "side": 1,
+      "message": "Good point, and not a trivial issue. \n\n\u003e Break this into two read calls and use the read API\n\nI think this one create a O(n2). If a wu has n children, and each children finalize in a separate iteration, we will be checking if parent is ready for n times, and each time query n children. \n\n\u003e Limits on read phase with other compensating changes to still ensure eventual/timely finalization of other candidates.\n\nThis is the other approach we have discussed previously? Limit the number return by read and schedule continuation task?",
+      "parentUuid": "02a3f5c9_6c7f1648",
       "range": {
         "startLine": 762,
         "startChar": 50,
