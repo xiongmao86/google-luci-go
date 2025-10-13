@@ -18,11 +18,44 @@ import (
 	"context"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/span"
 
 	"go.chromium.org/luci/resultdb/internal/rootinvocations"
 	"go.chromium.org/luci/resultdb/internal/workunits"
 )
+
+func sweepWorkUnitsForFinalization(ctx context.Context, rootInvID rootinvocations.ID, seq int64) error {
+	isStaleTask := false
+	_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+		_, currentSeq, err := rootinvocations.ReadFinalizerState(ctx, rootInvID)
+		if err != nil {
+			return err
+		}
+		if currentSeq != seq {
+			isStaleTask = true
+			return nil
+		}
+		span.BufferWrite(ctx, rootinvocations.ResetFinalizerState(rootInvID))
+		return nil
+	})
+	if err != nil {
+		return errors.Fmt("check and reset finalizer state: %w", err)
+	}
+	if isStaleTask {
+		logging.Warningf(ctx, "exiting stale finalizer task for %q (task seq: %d)", rootInvID.Name(), seq)
+		return nil
+	}
+
+	ineligibleCandidates, workUnitsToFinalize, err := findWorkUnitsReadyForFinalization(ctx, rootInvID)
+	if err != nil {
+		return errors.Fmt("findWorkUnitsReadyForFinalization: %w", err)
+	}
+	logging.Infof(ctx, "finalizing %d work units, reset %d not ready work units for %q", len(workUnitsToFinalize), len(ineligibleCandidates), rootInvID.Name())
+
+	// TODO(beining): implement the write phase.
+	return nil
+}
 
 type workUnitWithParent struct {
 	ID workunits.ID
