@@ -16,6 +16,24 @@
       "message": "Is this field for backward compatible? You have removed `state` in the update mask in cl/818414899. Do we stil need this?",
       "revId": "be89bc38bd8b6d54f2437502fef01c1af58b3125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e074c6_123ae0ae",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-13T01:07:29Z",
+      "side": 1,
+      "message": "I need it so that field masks referencing the old \"state\" field will still parse... updated comment to reflect.",
+      "parentUuid": "9a244b3d_fd979438",
+      "revId": "be89bc38bd8b6d54f2437502fef01c1af58b3125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
