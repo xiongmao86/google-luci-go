@@ -703,7 +703,7 @@ func CheckWorkUnitUpdateRequestsExist(ctx context.Context, ids []ID, updatedBy s
 type FinalizerCandidate struct {
 	ID ID
 	// The time at which the work unit became a finalizer candidate.
-	AsAtTime time.Time
+	FinalizerCandidateTime time.Time
 }
 
 // QueryFinalizerCandidates finds all work units under a root invocation that
@@ -730,14 +730,14 @@ func QueryFinalizerCandidates(ctx context.Context, rootInvID rootinvocations.ID)
 	err = spanutil.Query(ctx, st, func(r *spanner.Row) error {
 		var rootInvocationShardID string
 		var workUnitID string
-		var asAtTime time.Time
+		var finalizerCandidateTime time.Time
 
-		if err := b.FromSpanner(r, &rootInvocationShardID, &workUnitID, &asAtTime); err != nil {
+		if err := b.FromSpanner(r, &rootInvocationShardID, &workUnitID, &finalizerCandidateTime); err != nil {
 			return err
 		}
 		candidates = append(candidates, FinalizerCandidate{
-			ID:       IDFromRowID(rootInvocationShardID, workUnitID),
-			AsAtTime: asAtTime,
+			ID:                     IDFromRowID(rootInvocationShardID, workUnitID),
+			FinalizerCandidateTime: finalizerCandidateTime,
 		})
 		return nil
 	})

@@ -18,11 +18,44 @@ import (
 	"context"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/span"
 
 	"go.chromium.org/luci/resultdb/internal/rootinvocations"
 	"go.chromium.org/luci/resultdb/internal/workunits"
 )
+
+func sweepWorkUnitsForFinalization(ctx context.Context, rootInvID rootinvocations.ID, seq int64) error {
+	isStaleTask := false
+	_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+		_, currentSeq, err := rootinvocations.ReadFinalizerState(ctx, rootInvID)
+		if err != nil {
+			return err
+		}
+		if currentSeq != seq {
+			isStaleTask = true
+			return nil
+		}
+		span.BufferWrite(ctx, rootinvocations.ResetFinalizerState(rootInvID))
+		return nil
+	})
+	if err != nil {
+		return errors.Fmt("check and reset finalizer state: %w", err)
+	}
+	if isStaleTask {
+		logging.Warningf(ctx, "exiting stale finalizer task for %q (task seq: %d)", rootInvID.Name(), seq)
+		return nil
+	}
+
+	ineligibleCandidates, workUnitsToFinalize, err := findWorkUnitsReadyForFinalization(ctx, rootInvID)
+	if err != nil {
+		return errors.Fmt("findWorkUnitsReadyForFinalization: %w", err)
+	}
+	logging.Infof(ctx, "finalizing %d work units, reset %d not ready work units for %q", len(workUnitsToFinalize), len(ineligibleCandidates), rootInvID.Name())
+
+	// TODO(beining): implement the write phase.
+	return nil
+}
 
 type workUnitWithParent struct {
 	ID workunits.ID
@@ -47,6 +80,8 @@ type workUnitWithParent struct {
 //   - workUnitsToFinalize: A list of work units that are ready to be finalized, including those identified by walking up the hierarchy.
 //     The list is ordered so that parents always appear after their children.
 func findWorkUnitsReadyForFinalization(ctx context.Context, rootInvID rootinvocations.ID) (ineligibleCandidates []workunits.FinalizerCandidate, workUnitsToFinalize []workUnitWithParent, err error) {
+	// It is safe to perform write in a separate transaction to this read, as any work units
+	// that are eligible to be finalized now will still be eligible in future.
 	ctx, cancel := span.ReadOnlyTransaction(ctx)
 	defer cancel()
 
@@ -82,9 +117,10 @@ func findWorkUnitsReadyForFinalization(ctx context.Context, rootInvID rootinvoca
 		}
 		for i := range readyWUs {
 			// Add the ready work units from this iteration to the list of work units to finalize.
-			// A work unit can only be added once to the workUnitsToFinalize list
-			// because the condition for it to be added is that all its children
-			// are finalized. It's not possible to reach this state twice.
+			// A work unit can only be added once to the workUnitsToFinalize list.
+			// This is because work unit becomes ready for finalization at the moment when its
+			// last child that was not 'finalize-ready' becomes ready itself.  It's not possible
+			// to reach this state twice.
 			workUnitsToFinalize = append(workUnitsToFinalize, workUnitWithParent{
 				ID:     readyWUs[i],
 				Parent: readyWUParents[i],

@@ -708,7 +708,7 @@ func TestQueryFinalizerCandidates(t *testing.T) {
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, candidates, should.HaveLength(1))
 			assert.Loosely(t, candidates[0].ID, should.Equal(wu1.ID))
-			assert.Loosely(t, candidates[0].AsAtTime, should.Match(ct))
+			assert.Loosely(t, candidates[0].FinalizerCandidateTime, should.Match(ct))
 		})
 
 		t.Run("root invocation doesn't exist", func(t *ftt.Test) {

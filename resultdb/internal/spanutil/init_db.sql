@@ -126,6 +126,15 @@ CREATE TABLE RootInvocations (
   -- Finalization does not make this field immutable - it can can be updated
   -- after the invocation has been finalized.
   Submitted BOOL NOT NULL,
+
+  -- A flag to indicate whether there is a pending work unit finalizer task.
+  -- Set to true when a task is enqueued and reset to false when the task starts to run.
+  FinalizerSweepPending BOOL NOT NULL,
+
+  -- The sequence number of the latest work unit finalizer task that has been
+  -- scheduled. This is incremented each time a new finalizer task is
+  -- scheduled, and is used to detect and discard stale tasks.
+  FinalizerSweepSeq INT64 NOT NULL,
 ) PRIMARY KEY (RootInvocationId),
   -- Apply 1.5 year TTL to root invocations. The deletion policy applied here will
   -- apply to interleaved child tables. Leave 30 days for Spanner to actually
@@ -281,6 +290,7 @@ CREATE TABLE WorkUnits (
   -- When the work unit row was last updated.
   -- This includes a change to one of the nested ChildWorkUnits or ChildInvocations
   -- tables but not any new test results, artifacts or exonerations.
+  -- It also excludes changes to columns used for internal processing only: FinalizerCandidateTime.
   LastUpdated TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp=true),
 
   -- Finalization fields.
@@ -301,6 +311,9 @@ CREATE TABLE WorkUnits (
   -- work unit finalizer task.
   -- While work units in any state can set this field, only those in the
   -- FINALIZING state are eligible for finalization.
+  -- This is a timestamp instead of a boolean to allow set/clear races
+  -- (e.g. from two instances of the finalizer task) to be detected.
+  -- If a race is detected, the last set wins.
   FinalizerCandidateTime TIMESTAMP OPTIONS (allow_commit_timestamp=true),
 
   -- When to force work unit finalization.
