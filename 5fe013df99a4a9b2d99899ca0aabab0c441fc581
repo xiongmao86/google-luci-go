@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b532a925_23604dbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-13T19:04:18Z",
+      "side": 1,
+      "message": "From AI review:\n\n**1. Performance: Inefficient `useEffect` Dependencies and Logic**\n\nThe `useEffect` hook responsible for filtering nodes and calling `fitView` has `setNodes` included in its dependency array, which is unnecessary as setter functions from `useState` (or `useNodesState`) are stable.\n\nMore importantly, the logic inside `useEffect` runs on every render triggered by `setSearchQuery` (every keystroke). For each keystroke:\n1.  It maps over all `layoutedNodes` to apply styles.\n2.  It calls `setNodes` with the new array, triggering a re-render of React Flow.\n3.  It calls `fitView` with an animation duration of 500ms.\n\nTyping quickly will cause `fitView` to be called repeatedly, potentially interrupting previous animations and causing a janky, jumpy user experience as the viewport tries to catch up with the changing search results.\n\n**Suggestion:**\n\n*   **Debounce the Search Input:** Implement debouncing on the search input to update `searchQuery` only after the user has stopped typing for a short period (e.g., 300ms). This will significantly reduce the number of times the filtering and `fitView` logic runs.\n*   **Separate Concerns:** Consider separating the node styling logic from the `fitView` logic.\n    *   Node styling can be computed via `useMemo` based on `layoutedNodes` and the debounced search query. Pass this computed list to `useNodesState`\u0027s initial value or use `useEffect` just to update nodes when query changes.\n    *   Use a separate `useEffect` dependent on the *debounced* search query to trigger `fitView`.",
+      "revId": "5fe013df99a4a9b2d99899ca0aabab0c441fc581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3b3d6184_369cda96",
