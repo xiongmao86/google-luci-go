@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c482cad4_4e5435ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-10-13T16:28:34Z",
+      "side": 1,
+      "message": "nice one! Is this the exact issue that caused the bug?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "20d666ab048fc600be2523cd1ead9372e86284f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "858c3fb1_c974fe25",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-10-13T16:28:34Z",
+      "side": 1,
+      "message": "it\u0027s not a good pattern to rely on error message strings for such logic, it\u0027s easy to break it. A better way would be to actually send an error code from backend to frontend within a json object and then have a dedicated error type, ideally specified with an enum for example",
+      "range": {
+        "startLine": 204,
+        "startChar": 33,
+        "endLine": 204,
+        "endChar": 51
+      },
+      "revId": "20d666ab048fc600be2523cd1ead9372e86284f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
