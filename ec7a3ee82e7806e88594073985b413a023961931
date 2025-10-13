@@ -70,6 +70,30 @@
       },
       "revId": "ec7a3ee82e7806e88594073985b413a023961931",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d13554ad_183dcad4",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-13T00:38:10Z",
+      "side": 0,
+      "message": "Done. The change should now be compatible with AntsWatcher as running in production.\n\nI have also uploaded a Google3 change to remove dependencies on the State field from AntsWatcher for now -\u003e cl/818414899. This will stop the invocations finalizing a timely manner but that\u0027s not a big deal as nothing uses them yet and we\u0027ll fix it up soon.",
+      "parentUuid": "c7d835f8_a450d903",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 18
+      },
+      "revId": "ec7a3ee82e7806e88594073985b413a023961931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
