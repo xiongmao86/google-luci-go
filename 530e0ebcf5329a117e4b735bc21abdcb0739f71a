@@ -50,6 +50,24 @@
       "message": "Maybe add a note to the schema that this is commonly referred to as finalizationstate everywhere else.",
       "revId": "530e0ebcf5329a117e4b735bc21abdcb0739f71a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa5db7f_dc6a4ede",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-13T02:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce75795a_d73b9d08",
+      "revId": "530e0ebcf5329a117e4b735bc21abdcb0739f71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
