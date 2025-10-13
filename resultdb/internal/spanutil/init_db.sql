@@ -297,6 +297,12 @@ CREATE TABLE WorkUnits (
   -- included work units (and invocations) became immutable.
   FinalizeTime TIMESTAMP OPTIONS (allow_commit_timestamp=true),
 
+  -- If set on a FINALIZING work unit, it becomes a candidate for the next
+  -- work unit finalizer task.
+  -- While work units in any state can set this field, only those in the
+  -- FINALIZING state are eligible for finalization.
+  FinalizerCandidateTime TIMESTAMP OPTIONS (allow_commit_timestamp=true),
+
   -- When to force work unit finalization.
   Deadline TIMESTAMP NOT NULL,
 
@@ -361,6 +367,8 @@ CREATE TABLE ChildWorkUnits (
   RootInvocationShardId STRING(MAX) NOT NULL,
   -- The ID of the parent work unit.
   WorkUnitId STRING(MAX) NOT NULL,
+  -- The root invocation-shard of the child work unit.
+  ChildRootInvocationShardId STRING(MAX) NOT NULL,
   -- The ID of the child work unit.
   ChildWorkUnitId STRING(MAX) NOT NULL,
 ) PRIMARY KEY (RootInvocationShardId, WorkUnitId, ChildWorkUnitId),
