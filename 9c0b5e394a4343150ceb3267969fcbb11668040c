@@ -392,6 +392,30 @@
       },
       "revId": "9c0b5e394a4343150ceb3267969fcbb11668040c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7043d9ad_669e8e13",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-13T05:51:42Z",
+      "side": 1,
+      "message": "\u003e I think this one create a O(n2). If a wu has n children, and each children finalize in a separate iteration, we will be checking if parent is ready for n times, and each time query n children.\n\nI believe we will read each child at most once every minute? (since there is no loop inside the task with this option?).\n\nGranted, in the worst case a root invocation could have a work unit finalize every minute for 7 days (10,080 minutes) but this is pretty pathological... I don\u0027t think we need to worry about it.\n\nIn any case, it is no different from what there is now or what will happen with the batched approach.\n\n\u003e schedule a continuation if workUnitsToFinalize\u003d10,000, the contiuation runs immediately, and have the same sequence number.\n\nThere is a small risk of creating an accidental fork bomb in this case as the task could be retried after creating a continuation task. If there was a defect that did this repeatedly you\u0027d get 2^N tasks as each clone would do the same.\n\nAlternatively, you can loop the task body.",
+      "parentUuid": "96315879_bf4a57fd",
+      "range": {
+        "startLine": 762,
+        "startChar": 50,
+        "endLine": 762,
+        "endChar": 65
+      },
+      "revId": "9c0b5e394a4343150ceb3267969fcbb11668040c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
