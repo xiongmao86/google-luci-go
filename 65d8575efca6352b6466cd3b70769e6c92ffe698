@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fedda529_fcbee82b",
+        "filename": "milo/ui/src/chronicle/utils/graph_utils.test.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-13T16:10:43Z",
+      "side": 1,
+      "message": "I think you need a test with both edges from stages to checks and edges to CheckEdits. What should the graph look like if dependencies contains an edge from S1 to C1? Is it ok for the edge ID to conflict with the checkEdit edge?",
+      "range": {
+        "startLine": 151,
+        "startChar": 32,
+        "endLine": 152,
+        "endChar": 42
+      },
+      "revId": "65d8575efca6352b6466cd3b70769e6c92ffe698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d21fd92_bb63238b",
+        "filename": "milo/ui/src/chronicle/utils/graph_utils.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-13T16:10:43Z",
+      "side": 1,
+      "message": "From gemini review:\n\nStandard ISO 8601 timestamp strings can be compared lexicographically. To avoid the overhead of parsing dates repeatedly during sorting, you can compare the strings directly:\n\n`.sort((a, b) \u003d\u003e b.edit!.version!.ts!.localeCompare(a.edit!.version!.ts!))[0];`",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 23
+      },
+      "revId": "65d8575efca6352b6466cd3b70769e6c92ffe698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
