@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbfe5f22_e28158eb",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-13T04:02:26Z",
+      "side": 1,
+      "message": "Depending on the scheme this may be different.  Lets talk about integrating this into the scheme, but we can do this after this CL.",
+      "revId": "905507286482a269a21d65ff1a9c8c83caf62dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f9bd7de_7e1e358f",
@@ -48,6 +65,24 @@
       "writtenOn": "2025-10-13T03:54:14Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "1f9bd7de_7e1e358f",
+      "revId": "905507286482a269a21d65ff1a9c8c83caf62dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f212eab0_ec08dbc7",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-13T04:02:26Z",
+      "side": 1,
+      "message": "rather than AnTS, please use the module scheme to control this.  The scheme this is appliable to is \"junit\", so smething like testVariant.testIDStructured.moduleScheme \u003d\u003d\u003d \u0027junit\u0027",
       "parentUuid": "1f9bd7de_7e1e358f",
       "revId": "905507286482a269a21d65ff1a9c8c83caf62dc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
