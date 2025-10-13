@@ -124,6 +124,24 @@
       "parentUuid": "c41581f8_2efd892f",
       "revId": "d3b2ce777e6ef307df71f17077d002512f1daadb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab329675_e7fa3a65",
+        "filename": "auth/reauth/plugin_handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-10-13T04:04:43Z",
+      "side": 1,
+      "message": "Ack.\n\nYep, logging SetField works for multi-line / single line.\n\nBut still need handling for empty output (like the proposed prettify function), and it would include a timestamp that\u0027s not that accurate (we\u0027re printing stderr retroactively, not streamed).\n\nThe `{\"plugin\":\"\u003cid-of-the-plugin\u003e\"}` at the end are neatly aligned (by magic?)",
+      "parentUuid": "1279d806_5809b776",
+      "revId": "d3b2ce777e6ef307df71f17077d002512f1daadb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
