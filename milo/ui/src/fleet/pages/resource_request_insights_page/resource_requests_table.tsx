@@ -1,4 +1,4 @@
-import { Alert, CircularProgress, Container } from '@mui/material';
+import { Alert, Button, CircularProgress, Container } from '@mui/material';
 import { GridSortItem, GridSortModel } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
 
@@ -133,6 +133,26 @@ export const ResourceRequestTable = () => {
   };
 
   if (query.isError) {
+    if (query.error?.message.includes('invalid_page_token')) {
+      return (
+        <Alert
+          severity="error"
+          action={
+            <Button
+              color="inherit"
+              size="small"
+              onClick={() => setSearchParams(emptyPageTokenUpdater(pagerCtx))}
+              variant="outlined"
+            >
+              Reset Page
+            </Button>
+          }
+        >
+          Pagination error: The link you followed may have expired. Please reset
+          to the first page.
+        </Alert>
+      );
+    }
     return <Alert severity="error">Something went wrong</Alert>; // TODO: b/397421370 add nice error handling
   }
 
@@ -198,3 +218,4 @@ export const ResourceRequestTable = () => {
     </div>
   );
 };
+
