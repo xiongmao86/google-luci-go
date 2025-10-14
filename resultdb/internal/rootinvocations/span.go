@@ -362,14 +362,12 @@ func CreateRootInvocationUpdateRequest(id ID, updatedBy, requestID string) *span
 // and sets the new sequence number.
 // Note: The LastUpdated time is not updated because FinalizerSweepPending and
 // FinalizerSweepSeq are internal control fields for managing background tasks.
-func SetFinalizerState(id ID, newSeq int64) []*spanner.Mutation {
-	return []*spanner.Mutation{
-		spanutil.UpdateMap("RootInvocations", map[string]any{
-			"RootInvocationId":      id,
-			"FinalizerSweepPending": true,
-			"FinalizerSweepSeq":     newSeq,
-		}),
-	}
+func SetFinalizerState(id ID, newSeq int64) *spanner.Mutation {
+	return spanutil.UpdateMap("RootInvocations", map[string]any{
+		"RootInvocationId":      id,
+		"FinalizerSweepPending": true,
+		"FinalizerSweepSeq":     newSeq,
+	})
 }
 
 // ResetFinalizerState returns a mutation which set FinalizerSweepPending to false.

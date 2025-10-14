@@ -18,25 +18,62 @@ import (
 	"context"
 	"fmt"
 
+	"cloud.google.com/go/spanner"
+
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/span"
 
 	"go.chromium.org/luci/resultdb/internal/rootinvocations"
 	"go.chromium.org/luci/resultdb/internal/workunits"
+	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
-func sweepWorkUnitsForFinalization(ctx context.Context, rootInvID rootinvocations.ID, seq int64) error {
+type sweepWorkUnitsForFinalizationOptions struct {
+	// The maximum number of work units to finalize in a single
+	// database transaction. This is used to control the transaction size and stay
+	// below the mutation limit. See https://cloud.google.com/spanner/quotas#limits-for.
+	writeBatchSize int
+	// Overwrites the default limit for the number of candidates to read in one
+	// round. If 0, the value of 10,000 is used.
+	// For testing only.
+	readLimitOverwrite int
+}
+
+// sweepWorkUnitsForFinalization implements the batch-based finalizer for work units.
+// It finalize work units within a given root invocation.
+//
+// The finalization process is iterative. In each iteration, the function:
+//  1. Finds a batch of work units that are ready for finalization. A work unit
+//     is ready if it's in the FINALIZING state and all its children are FINALIZED.
+//     This is done by starting with known candidates and walking up the work unit
+//     tree.
+//  2. Finalizes the ready work units by setting their state to FINALIZED, and
+//     in the same transaction sets the `FinalizerCandidateTime` for the parents of the just-finalized
+//     work units.
+//  4. Resets the `FinalizerCandidateTime` for any initial candidates that were
+//     not ready for finalization.
+//
+// This process repeats until no more finalization candidates are found.
+//
+// The follow invariants always holds:
+// 1. Never enter a state that a finalizing work unit has empty finalizerCandidateTime, and all children are finalized.
+// 2. Only transition a work unit to finalized when it has no active/finalizing children.
+func sweepWorkUnitsForFinalization(ctx context.Context, rootInvID rootinvocations.ID, seq int64, opts sweepWorkUnitsForFinalizationOptions) error {
 	isStaleTask := false
 	_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
 		_, currentSeq, err := rootinvocations.ReadFinalizerState(ctx, rootInvID)
 		if err != nil {
 			return err
 		}
+		// If the sequence number on the root invocation is different, it means a newer sweep
+		// has been scheduled, so this task is stale and should exit.
 		if currentSeq != seq {
 			isStaleTask = true
 			return nil
 		}
+		// The task is current, so reset the pending flag. This allows a new
+		// task to be scheduled if another candidate appears later.
 		span.BufferWrite(ctx, rootinvocations.ResetFinalizerState(rootInvID))
 		return nil
 	})
@@ -47,17 +84,37 @@ func sweepWorkUnitsForFinalization(ctx context.Context, rootInvID rootinvocation
 		logging.Warningf(ctx, "exiting stale finalizer task for %q (task seq: %d)", rootInvID.Name(), seq)
 		return nil
 	}
+	readOpts := findWorkUnitsReadyForFinalizationOptions{
+		limitOverwrite: opts.readLimitOverwrite,
+	}
 	for {
-		ineligibleCandidates, workUnitsToFinalize, moreToRead, err := findWorkUnitsReadyForFinalization(ctx, rootInvID, findWorkUnitsReadyForFinalizationOptions{})
+		ineligibleCandidates, workUnitsToFinalize, moreToRead, err := findWorkUnitsReadyForFinalization(ctx, rootInvID, readOpts)
 		if err != nil {
 			return errors.Fmt("findWorkUnitsReadyForFinalization: %w", err)
 		}
-		logging.Infof(ctx, "finalizing %d work units, reset %d not ready work units for %q", len(workUnitsToFinalize), len(ineligibleCandidates), rootInvID.Name())
-		if moreToRead == false {
+		logging.Infof(ctx, "finalizing %d work units, reseting %d not ready work units for %q", len(workUnitsToFinalize), len(ineligibleCandidates), rootInvID.Name())
+		err = applyFinalizationUpdates(ctx, workUnitsToFinalize, opts.writeBatchSize)
+		if err != nil {
+			return errors.Fmt("apply  work unit finalization updates: %w", err)
+		}
+		// Reset the finalizer candidate time for ineligible candidates. It is safe to perform
+		// this in a separate transaction, because this is a conditional update, it only resets
+		// when the finalizerCandidateTime matches the original read.
+		_, err = span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+			st := workunits.ResetFinalizerCandidateTime(ineligibleCandidates)
+			_, err := span.Update(ctx, st)
+			if err != nil {
+				return err
+			}
+			return nil
+		})
+		if err != nil {
+			return errors.Fmt("reset finalizer candidate time for ineligible candidates: %w", err)
+		}
+		if !moreToRead {
 			break
 		}
 	}
-	// TODO(beining): implement the write phase.
 	return nil
 }
 
@@ -169,6 +226,63 @@ func findWorkUnitsReadyForFinalization(ctx context.Context, rootInvID rootinvoca
 		}
 	}
 	return ineligibleCandidates, workUnitsToFinalize, moreToRead, nil
+}
+
+// applyFinalizationUpdates commits the finalization state for a given list of work units.
+//
+// The function relies on the caller to provide `workUnitsToFinalize` sorted with
+// children appearing before parents. This ordering guarantees that a parent is only
+// processed after its dependent children are finalized.
+func applyFinalizationUpdates(ctx context.Context, workUnitsToFinalize []workUnitWithParent, batchSize int) error {
+	// Batching is necessary because spanner has a limit of 80,000 for the number of mutations per commit.
+	// See https://cloud.google.com/spanner/quotas#limits-for.
+	batches := batch(workUnitsToFinalize, batchSize)
+	for _, finalizeBatch := range batches {
+		_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+			mutations := []*spanner.Mutation{}
+			for _, idWithParent := range finalizeBatch {
+				if idWithParent.Parent == (workunits.ID{}) {
+					// TODO: parent is a root invocation, finalize the root invocation.
+					continue
+				}
+				// For each work unit being finalized, mark its parent (no matter the finalization state of the parent) as a candidate for the next iteration.
+				// The blind write is to avoid a read-lock on the parent record.
+				mutations = append(mutations, workunits.SetFinalizerCandidateTime(idWithParent.Parent))
+			}
+
+			// Re-read the state of work units just before finalizing them. This is a crucial
+			// check to prevent a race condition where the state might have changed since the initial read.
+			finalizeReadyIDs := toFinalizeReadyIDs(finalizeBatch).SortedByID()
+			states, err := workunits.ReadFinalizationStates(ctx, finalizeReadyIDs)
+			if err != nil {
+				return err
+			}
+			// Create mutations only for work units that are still in the FINALIZING state.
+			for i, id := range finalizeReadyIDs {
+				if states[i] == pb.WorkUnit_FINALIZING {
+					mutations = append(mutations, workunits.MarkFinalized(id)...)
+				}
+			}
+			span.BufferWrite(ctx, mutations...)
+			return nil
+		})
+		if err != nil {
+			return errors.Fmt("commit updates for finalization ready work units: %w", err)
+		}
+	}
+	return nil
+}
+
+func batch(ids []workUnitWithParent, batchSize int) [][]workUnitWithParent {
+	if len(ids) == 0 {
+		return nil
+	}
+	var batches [][]workUnitWithParent
+	for i := 0; i < len(ids); i += batchSize {
+		end := min(len(ids), i+batchSize)
+		batches = append(batches, ids[i:end])
+	}
+	return batches
 }
 
 func toFinalizeReadyIDs(ids []workUnitWithParent) workunits.IDSet {
