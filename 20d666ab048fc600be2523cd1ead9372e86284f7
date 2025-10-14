@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa172fd8_25080a7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-14T15:37:51Z",
+      "side": 1,
+      "message": "Yes!",
+      "parentUuid": "c482cad4_4e5435ba",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "20d666ab048fc600be2523cd1ead9372e86284f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "858c3fb1_c974fe25",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-13T16:28:34Z",
       "side": 1,
       "message": "it\u0027s not a good pattern to rely on error message strings for such logic, it\u0027s easy to break it. A better way would be to actually send an error code from backend to frontend within a json object and then have a dedicated error type, ideally specified with an enum for example",
+      "range": {
+        "startLine": 204,
+        "startChar": 33,
+        "endLine": 204,
+        "endChar": 51
+      },
+      "revId": "20d666ab048fc600be2523cd1ead9372e86284f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e4889ad_911ab3d3",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-14T15:37:51Z",
+      "side": 1,
+      "message": "I am the biggest fun of error as values and of enum but I am not really sure of how we can implement this in this project.\nEmbedding a json string inside the error message feels very hacky. The only way I could see us implementing this properly would be to: \n* Encode this new error object as a proto string in the backend and use that as the error message\n* Implement a wrapper around useQuery in the frontend that expects this and parses it\n\nI\u0027m not really sure how else to add this information and to have type safe enums shared between the frontend and the backend. This would obviously be very complicated and would also make things harder to debug and to monitor errors.\n\nIf you have a different idea I am all ears",
+      "parentUuid": "858c3fb1_c974fe25",
       "range": {
         "startLine": 204,
         "startChar": 33,
