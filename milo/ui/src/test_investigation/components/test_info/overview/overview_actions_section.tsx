@@ -24,6 +24,9 @@ import {
   getSourcesFromInvocation,
 } from '@/test_investigation/utils/test_info_utils';
 
+import { isAnTSInvocation } from '../../../utils/test_info_utils';
+
+import { AthButton } from './ath_button';
 import { RerunButton } from './rerun_button';
 import { SourceInfoTooltipContent } from './source_info_tooltip_content';
 
@@ -52,6 +55,11 @@ export function OverviewActionsSection() {
 
   const sourceRef = getSourcesFromInvocation(invocation)?.gitilesCommit?.ref;
 
+  const isAnTS = useMemo(
+    () => isAnTSInvocation(invocation.name),
+    [invocation.name],
+  );
+
   // TODO(b/445559255): conditionally render 'test case' or 'module' in rerun button labels when module page available.
   return (
     <Box
@@ -63,6 +71,7 @@ export function OverviewActionsSection() {
       }}
     >
       <RerunButton />
+      {isAnTS && <AthButton />}
       <Button
         variant="outlined"
         size="small"
