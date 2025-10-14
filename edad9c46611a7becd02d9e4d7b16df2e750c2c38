@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd091d62_118a34b5",
+        "filename": "resultdb/internal/rootinvocations/read.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-14T23:15:39Z",
+      "side": 1,
+      "message": "naming: I just realised this is the same as the new FinalizerState field we have on the root invocation, which means something totally different.\n\nMaybe ReadFinalizerTaskState which returns a `FinalizerTaskState struct`?",
+      "range": {
+        "startLine": 128,
+        "startChar": 5,
+        "endLine": 128,
+        "endChar": 23
+      },
+      "revId": "edad9c46611a7becd02d9e4d7b16df2e750c2c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6f70371_1947ed74",
         "filename": "resultdb/internal/rootinvocations/span.go",
         "patchSetId": 11
