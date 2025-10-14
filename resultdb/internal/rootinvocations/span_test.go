@@ -260,6 +260,41 @@ func TestFinalizationMethods(t *testing.T) {
 	})
 }
 
+func TestFinalizerStateMethods(t *testing.T) {
+	ftt.Run("TestFinalizerStateMethods", t, func(t *ftt.Test) {
+		ctx := testutil.SpannerTestContext(t)
+		const rootInvocationID = ID("root-inv-id")
+		// Create a root invocation.
+		rootInvocation := NewBuilder(rootInvocationID).
+			WithFinalizationState(pb.RootInvocation_ACTIVE).
+			WithFinalizerSweepPending(false).
+			WithFinalizerSweepSeq(1).
+			Build()
+		testutil.MustApply(ctx, t, InsertForTesting(rootInvocation)...)
+
+		t.Run(`SetFinalizerState`, func(t *ftt.Test) {
+			newSeq := int64(123)
+			_, err := span.Apply(ctx, SetFinalizerState(rootInvocationID, newSeq))
+			assert.Loosely(t, err, should.BeNil)
+
+			pending, seq, err := ReadFinalizerState(span.Single(ctx), rootInvocationID)
+			assert.Loosely(t, err, should.BeNil)
+			assert.That(t, pending, should.BeTrue)
+			assert.That(t, seq, should.Equal(newSeq))
+
+			t.Run(`ResetFinalizerSweep`, func(t *ftt.Test) {
+				_, err := span.Apply(ctx, []*spanner.Mutation{ResetFinalizerState(rootInvocationID)})
+				assert.Loosely(t, err, should.BeNil)
+
+				pending, seq, err := ReadFinalizerState(span.Single(ctx), rootInvocationID)
+				assert.Loosely(t, err, should.BeNil)
+				assert.That(t, pending, should.BeFalse)
+				assert.That(t, seq, should.Equal(newSeq))
+			})
+		})
+	})
+}
+
 func TestCreateRootInvocationUpdateRequest(t *testing.T) {
 	ftt.Run("TestCreateRootInvocationUpdateRequest", t, func(t *ftt.Test) {
 		ctx := testutil.SpannerTestContext(t)
