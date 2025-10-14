@@ -84,6 +84,43 @@ export function getRawArtifactURLPath(artifactName: string): string {
   return `/raw-artifact/${artifactName}`;
 }
 
+// Replaces getSimpleBugToolLink to avoid Google3 dependencies
+export function getAndroidBugToolLink(
+  artifactName: string,
+  invocationId: string,
+  params?: URLSearchParams,
+): string {
+  if (artifactName === null) return '';
+
+  const ANDROID_BUILD_HOST = 'https://android-build.googleplex.com';
+  const BUG_TOOL_HOST = 'https://android-bug-tool.corp.google.com/bug_tool';
+
+  let downloadUrl = '';
+  if (invocationId !== null) {
+    // Inlined getV3ArtifactDownloadUrl logic
+    console.log(invocationId);
+    console.log(artifactName);
+    const artifactPath = artifactName ? encodeURIComponent(artifactName) : '';
+    downloadUrl = `${ANDROID_BUILD_HOST}/builds/${invocationId}/${artifactPath}`;
+  } else {
+    return '';
+  }
+
+  // Build the link to Android Bug Tool directly
+  const toolLinkParams = new URLSearchParams();
+  toolLinkParams.append('url', downloadUrl);
+  toolLinkParams.append('source', 'ABDX');
+
+  // Append any additional parameters passed in
+  if (params) {
+    for (const [key, value] of params.entries()) {
+      toolLinkParams.append(key, value);
+    }
+  }
+
+  return `${BUG_TOOL_HOST}?${toolLinkParams.toString()}`;
+}
+
 export function getImageDiffArtifactURLPath(
   diffArtifactName: string,
   expectedArtifactId: string,

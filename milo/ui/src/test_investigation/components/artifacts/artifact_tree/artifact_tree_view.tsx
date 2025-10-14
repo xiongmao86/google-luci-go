@@ -31,8 +31,16 @@ import {
   VirtualTree,
   VirtualTreeNodeActions,
 } from '@/common/components/log_viewer';
-import { getRawArtifactURLPath } from '@/common/tools/url_utils';
+import {
+  getRawArtifactURLPath,
+  getAndroidBugToolLink,
+} from '@/common/tools/url_utils';
 import { Artifact } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/artifact.pb';
+import { useInvocation } from '@/test_investigation/context';
+import {
+  isAnTSInvocation,
+  getAnTSInvocationId,
+} from '@/test_investigation/utils/test_info_utils';
 
 import { ClusteringControls } from '../clustering_controls';
 import { useArtifactsContext } from '../context';
@@ -138,6 +146,8 @@ export function ArtifactTreeView({
   selectedArtifact: selectedArtifactNode,
   updateSelectedArtifact,
 }: ArtifactTreeViewProps) {
+  const invocation = useInvocation();
+  const isAnTS = isAnTSInvocation(invocation.name);
   const { clusteredFailures, hasRenderableResults } = useArtifactsContext();
 
   const [searchTerm, setSearchTerm] = useState('');
@@ -319,17 +329,34 @@ export function ArtifactTreeView({
     return <LinearProgress />;
   }
 
-  function handleLeafNodeClicked(node: ArtifactTreeNodeData) {
-    if (node.artifact || node.isSummary) {
-      updateSelectedArtifact(node);
+  function handleLeafNodeClicked(nodeData: ArtifactTreeNodeData) {
+    if (isAnTS && nodeData.artifact) {
+      console.log(nodeData.artifact);
+      const url = getAndroidBugToolLink(
+        nodeData.artifact.artifactId,
+        getAnTSInvocationId(invocation.name),
+      );
+      console.log(url);
+    }
+
+    if (nodeData.artifact || nodeData.isSummary) {
+      updateSelectedArtifact(nodeData);
     }
   }
 
   function handleUnsupportedLeafNodeClicked(nodeData: ArtifactTreeNodeData) {
-    open(
-      getRawArtifactURLPath(nodeData.artifact?.name || nodeData.url || ''),
-      '_blank',
-    );
+    if (isAnTS && nodeData.artifact) {
+      const url = getAndroidBugToolLink(
+        nodeData.artifact.artifactId,
+        getAnTSInvocationId(invocation.name),
+      );
+      console.log(url);
+    } else {
+      open(
+        getRawArtifactURLPath(nodeData.artifact?.name || nodeData.url || ''),
+        '_blank',
+      );
+    }
   }
 
   return (
