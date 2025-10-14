@@ -582,6 +582,13 @@ message FinalizeWorkUnitRequest {
   // This is ignored if the work unit is already in a final state.
   WorkUnit.State state = 2 [ (google.api.field_behavior) = REQUIRED ];
 
+  // A summary of the final state of the work unit, to be displayed on the UI.
+  // MUST be escaped prior to rending on the UI.
+  //
+  // The size of the summary must be equal to or smaller than 4096 bytes in
+  // UTF-8.
+  string summary_markdown = 4;
+
   // Describes the scope to finalize.
   enum FinalizationScope {
     // The scope is not specified. Do not use.
