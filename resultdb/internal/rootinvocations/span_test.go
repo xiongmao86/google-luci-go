@@ -274,7 +274,7 @@ func TestFinalizerStateMethods(t *testing.T) {
 
 		t.Run(`SetFinalizerState`, func(t *ftt.Test) {
 			newSeq := int64(123)
-			_, err := span.Apply(ctx, SetFinalizerState(rootInvocationID, newSeq))
+			_, err := span.Apply(ctx, []*spanner.Mutation{SetFinalizerState(rootInvocationID, newSeq)})
 			assert.Loosely(t, err, should.BeNil)
 
 			pending, seq, err := ReadFinalizerState(span.Single(ctx), rootInvocationID)
