@@ -361,3 +361,16 @@ export function isAnTSInvocation(invocationName: string) {
   }
   return false;
 }
+
+/**
+ * Returns the full method name including the package and class.
+ */
+export function getFullMethodName(testVariant: TestVariant): string {
+  const testCaseName = testVariant?.testIdStructured?.caseName ?? '';
+  if (testCaseName === '') {
+    return '';
+  }
+  const className = testVariant?.testIdStructured?.coarseName ?? '';
+  const packageName = testVariant?.testIdStructured?.fineName ?? '';
+  return `${className}.${packageName}#${testCaseName}`;
+}
