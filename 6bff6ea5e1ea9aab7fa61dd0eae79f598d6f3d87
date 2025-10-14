@@ -58,6 +58,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59532acf_365ffd3f",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-10-14T02:07:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af327bfc_990edf55",
+      "range": {
+        "startLine": 132,
+        "startChar": 24,
+        "endLine": 132,
+        "endChar": 25
+      },
+      "revId": "6bff6ea5e1ea9aab7fa61dd0eae79f598d6f3d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6725cec8_113d0314",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-10-14T02:07:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "325d26db_7994107f",
+      "revId": "6bff6ea5e1ea9aab7fa61dd0eae79f598d6f3d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0de11bac_185a6225",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-10-12T23:41:09Z",
       "side": 1,
       "message": "nit: LUCI project (to disambiguate from GCP projects)",
+      "range": {
+        "startLine": 165,
+        "startChar": 8,
+        "endLine": 165,
+        "endChar": 15
+      },
+      "revId": "6bff6ea5e1ea9aab7fa61dd0eae79f598d6f3d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdb808df_8306bc41",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-10-14T02:07:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0de11bac_185a6225",
       "range": {
         "startLine": 165,
         "startChar": 8,
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4e1986d_bce03627",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-10-14T02:07:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0fd2735_5cc20603",
+      "range": {
+        "startLine": 165,
+        "startChar": 52,
+        "endLine": 166,
+        "endChar": 51
+      },
+      "revId": "6bff6ea5e1ea9aab7fa61dd0eae79f598d6f3d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e071092e_2f093874",
@@ -117,6 +207,30 @@
       "writtenOn": "2025-10-12T23:41:09Z",
       "side": 1,
       "message": "insert: LUCI",
+      "range": {
+        "startLine": 256,
+        "startChar": 25,
+        "endLine": 256,
+        "endChar": 26
+      },
+      "revId": "6bff6ea5e1ea9aab7fa61dd0eae79f598d6f3d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c710b9_153ce5d7",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-10-14T02:07:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e071092e_2f093874",
       "range": {
         "startLine": 256,
         "startChar": 25,
@@ -150,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d3e034_b3abd038",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-10-14T02:07:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f708364_59010c3b",
+      "range": {
+        "startLine": 257,
+        "startChar": 12,
+        "endLine": 257,
+        "endChar": 49
+      },
+      "revId": "6bff6ea5e1ea9aab7fa61dd0eae79f598d6f3d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db4f5bd8_222f6373",
@@ -163,6 +301,30 @@
       "writtenOn": "2025-10-12T23:42:10Z",
       "side": 1,
       "message": "delete this, this is not using a project-scoped service account for exports.",
+      "range": {
+        "startLine": 143,
+        "startChar": 93,
+        "endLine": 143,
+        "endChar": 122
+      },
+      "revId": "6bff6ea5e1ea9aab7fa61dd0eae79f598d6f3d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b72f11db_da80069b",
+        "filename": "resultdb/internal/services/bqexporter/invocation_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-10-14T02:07:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db4f5bd8_222f6373",
       "range": {
         "startLine": 143,
         "startChar": 93,
