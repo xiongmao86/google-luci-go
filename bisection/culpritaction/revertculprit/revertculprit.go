@@ -36,6 +36,7 @@ import (
 	"go.chromium.org/luci/bisection/internal/config"
 	"go.chromium.org/luci/bisection/internal/gerrit"
 	"go.chromium.org/luci/bisection/internal/lucianalysis"
+	"go.chromium.org/luci/bisection/internal/treestatus"
 	"go.chromium.org/luci/bisection/model"
 	configpb "go.chromium.org/luci/bisection/proto/config"
 	pb "go.chromium.org/luci/bisection/proto/v1"
@@ -432,6 +433,17 @@ func TakeCulpritAction(ctx context.Context, culpritModel *model.Suspect) error {
 		return err
 	}
 
+	// Attempt to reopen the tree if the culprit is a tree closer
+	// TODO(jxiang): Pass in the tree name and status host
+	treeName := "chromium"
+	treeStatusHost := "luci-tree-status.appspot.com"
+
+	err = reopenTreeStatus(ctx, treeName, treeStatusHost, culpritModel)
+	if err != nil {
+		// Non-critical error - log but don't fail the entire revert flow
+		logging.Errorf(ctx, "Failed to reopen tree status: %v", err)
+	}
+
 	return nil
 }
 
@@ -651,6 +663,116 @@ func saveInactionReason(ctx context.Context, culpritModel *model.Suspect,
 
 		logging.Errorf(ctx, err.Error())
 	}
+}
+
+// reopenTreeStatus attempts to reopen a tree if it is currently closed.
+// It checks the current tree status and, if closed, verifies that the culprit
+// is a tree closer before reopening it with a message about the culprit being reverted.
+//
+// Parameters:
+//   - ctx: The context
+//   - treeName: The name of the tree to check (e.g., "chromium")
+//   - treeStatusHost: The hostname of the tree status service (e.g., "luci-tree-status.appspot.com")
+//   - culpritModel: The culprit suspect that was reverted
+//
+// Returns an error if the operation fails. Non-critical errors (like tree
+// already open or culprit not being a tree closer) are logged but don't return an error.
+func reopenTreeStatus(ctx context.Context, treeName string, treeStatusHost string, culpritModel *model.Suspect) error {
+	// Create tree status client
+	client, err := treestatus.NewClient(ctx, treeStatusHost)
+	if err != nil {
+		return errors.Fmt("creating tree status client: %w", err)
+	}
+
+	// Get current tree status
+	status, err := client.GetStatus(ctx, treeName)
+	if err != nil {
+		return errors.Fmt("getting tree status for %s: %w", treeName, err)
+	}
+
+	// If tree is already open, no action needed
+	if status.TreeState == treestatus.Open {
+		logging.Infof(ctx, "Tree %s is already open, no action needed", treeName)
+		return nil
+	}
+
+	// Tree is closed, check if this culprit is a tree closer
+	isTreeCloser, err := isCulpritTreeCloser(ctx, culpritModel)
+	if err != nil {
+		// Log the error but don't fail the revert flow
+		logging.Warningf(ctx, "Failed to check if culprit is tree closer: %v", err)
+		return nil
+	}
+
+	if !isTreeCloser {
+		logging.Infof(ctx, "Culprit is not a tree closer, skipping tree reopen")
+		return nil
+	}
+
+	// Tree is closed and culprit is a tree closer, attempt to reopen it
+	logging.Infof(ctx, "Tree %s is closed, attempting to reopen after reverting tree closer culprit", treeName)
+
+	// Construct message about the revert
+	message := fmt.Sprintf("Tree is open (Automatic: Culprit %s has been reverted)", culpritModel.ReviewUrl)
+
+	// Create new status to open the tree
+	newStatus := &treestatus.Status{
+		Message:   message,
+		TreeState: treestatus.Open,
+	}
+
+	err = client.CreateStatus(ctx, treeName, newStatus)
+	if err != nil {
+		return errors.Fmt("reopening tree %s: %w", treeName, err)
+	}
+
+	logging.Infof(ctx, "Successfully reopened tree %s", treeName)
+	return nil
+}
+
+// isCulpritTreeCloser checks if a culprit causes a tree closure.
+// Algorithm:
+// 1. Query datastore to find all suspects with the same GitilesCommit.Id (commit hash)
+// 2. Iterate through each suspect to collect CompileFailureAnalysis IDs
+// 3. Check if any of those CompileFailureAnalysis has IsTreeCloser set to true
+func isCulpritTreeCloser(ctx context.Context, culprit *model.Suspect) (bool, error) {
+	// Step 1: Query all suspects with the same commit hash
+	// The GitilesCommit struct is embedded, so we access its Id field directly
+	suspects := []*model.Suspect{}
+	q := datastore.NewQuery("Suspect").Eq("Id", culprit.GitilesCommit.Id)
+	err := datastore.GetAll(ctx, q, &suspects)
+	if err != nil {
+		return false, errors.Fmt("failed to query suspects with same commit ID: %w", err)
+	}
+
+	// Step 2: Collect unique CompileFailureAnalysis IDs
+	analysisIDs := make(map[int64]bool)
+	for _, suspect := range suspects {
+		// Only consider compile failure suspects
+		if suspect.AnalysisType != pb.AnalysisType_COMPILE_FAILURE_ANALYSIS {
+			continue
+		}
+		// Get the CompileFailureAnalysis ID from the suspect's parent analysis
+		if suspect.ParentAnalysis != nil && suspect.ParentAnalysis.Parent() != nil {
+			analysisID := suspect.ParentAnalysis.Parent().IntID()
+			analysisIDs[analysisID] = true
+		}
+	}
+
+	// Step 3: Check if any CompileFailureAnalysis has IsTreeCloser set to true
+	for analysisID := range analysisIDs {
+		cfa, err := datastoreutil.GetCompileFailureAnalysis(ctx, analysisID)
+		if err != nil {
+			// Log the error but continue checking other analyses
+			logging.Warningf(ctx, "Failed to get CompileFailureAnalysis %d: %v", analysisID, err)
+			continue
+		}
+		if cfa.IsTreeCloser {
+			return true, nil
+		}
+	}
+
+	return false, nil
 }
 
 func ScheduleTestFailureTask(ctx context.Context, analysisID int64) error {
