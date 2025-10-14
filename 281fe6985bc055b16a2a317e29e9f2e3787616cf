@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f356e6c_e95dca24",
+        "filename": "milo/ui/src/bisection/components/gen_ai_analysis_table/gen_ai_analysis_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 3496200
+      },
+      "writtenOn": "2025-10-14T22:35:16Z",
+      "side": 1,
+      "message": "Do you have a screenshot of this with a text of the max 512 chars? If the columns don\u0027t look good at the max length, maybe it should be on the next row(occupying the whole length of the row).",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 58
+      },
+      "revId": "281fe6985bc055b16a2a317e29e9f2e3787616cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
