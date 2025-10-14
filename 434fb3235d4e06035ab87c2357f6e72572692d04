@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "886bc9b7_e65fe8a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-14T21:10:48Z",
+      "side": 1,
+      "message": "Could you add a screenshot in the CL description so the UI could be also reviewed?",
+      "revId": "434fb3235d4e06035ab87c2357f6e72572692d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
