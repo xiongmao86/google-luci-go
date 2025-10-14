@@ -41,6 +41,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a918a9ac_14e261eb",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-14T06:40:00Z",
+      "side": 1,
+      "message": "Follow-up CL resolves this thread with a concrete path forward.",
+      "parentUuid": "9504fec2_4983b97d",
+      "revId": "2d0b783c32989b47e55d2a47ecbbd4daf20ef1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d004fccf_a1759757",
@@ -54,6 +72,30 @@
       "writtenOn": "2025-10-10T06:39:11Z",
       "side": 1,
       "message": "insert: \u0027`\u0027",
+      "range": {
+        "startLine": 597,
+        "startChar": 48,
+        "endLine": 597,
+        "endChar": 49
+      },
+      "revId": "2d0b783c32989b47e55d2a47ecbbd4daf20ef1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe0ef4c_51e73ac2",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-14T06:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d004fccf_a1759757",
       "range": {
         "startLine": 597,
         "startChar": 48,
