@@ -41,6 +41,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c17b7d_946ac79f",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-14T21:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a244e260_645711ab",
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "653d2121_fc916492",
@@ -54,6 +72,24 @@
       "writtenOn": "2025-10-14T04:43:58Z",
       "side": 1,
       "message": "Preferably, we can move this to another file for the tree status logic.",
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4765ee99_91e227ec",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-14T21:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "653d2121_fc916492",
       "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f688c67_81f75bc5",
+        "filename": "bisection/internal/treestatus/tree_status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-14T21:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d4caa4e_7a78ce64",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 10
+      },
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85643f42_8dc506e1",
@@ -98,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4da92f9d_ec656949",
+        "filename": "bisection/internal/treestatus/tree_status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-14T21:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85643f42_8dc506e1",
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96a5acc2_cf4d9f4c",
@@ -111,6 +189,24 @@
       "writtenOn": "2025-10-14T04:43:58Z",
       "side": 1,
       "message": "Perhaps we need to grant permission from luci bisection in TreeStatus.\n\nI think you need to whitelist bisection in\n\nhttps://source.corp.google.com/h/chromium/chromium/src/+/main:infra/config/main.star;l\u003d331?q\u003drole%2Ftreestatus.limitedReader\u0026ct\u003dos\n\nand \n\nhttps://source.corp.google.com/h/chromium/chromium/src/+/main:infra/config/dev/dev.star;l\u003d82?q\u003drole%2Ftreestatus.limitedReader\u0026ct\u003dos",
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc033e65_9c141570",
+        "filename": "bisection/internal/treestatus/tree_status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-14T21:32:54Z",
+      "side": 1,
+      "message": "Got it. Will change it before landing this.",
+      "parentUuid": "96a5acc2_cf4d9f4c",
       "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11230884_a4c934d1",
+        "filename": "bisection/internal/treestatus/tree_status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-14T21:32:54Z",
+      "side": 1,
+      "message": "Fixed since using a tspb.GeneralState directly.",
+      "parentUuid": "d4ab4af6_6b49ffd4",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 14
+      },
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c7c7a07_9c35dc3f",
@@ -151,6 +271,24 @@
       "writtenOn": "2025-10-14T04:43:58Z",
       "side": 1,
       "message": "In which case do need to close the tree?",
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e91863_ab8f5b24",
+        "filename": "bisection/internal/treestatus/tree_status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-14T21:32:54Z",
+      "side": 1,
+      "message": "Removed the closing logic.",
+      "parentUuid": "4c7c7a07_9c35dc3f",
       "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
