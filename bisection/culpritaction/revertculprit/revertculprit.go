@@ -45,6 +45,12 @@ import (
 	"go.chromium.org/luci/bisection/util/loggingutil"
 )
 
+// treeStatusHost is the hostname for the LUCI Tree Status service.
+// Since luci-bisection-dev does not perform actual reverts, we only need to interact
+// with the production luci-tree-status.appspot.com.
+const treeStatusHost = "luci-tree-status.appspot.com"
+const treeName = "chromium"
+
 var CompileFailureTasks = tq.RegisterTaskClass(tq.TaskClass{
 	ID:        "revert-culprit-action",
 	Prototype: (*taskpb.RevertCulpritTask)(nil),
@@ -430,6 +436,13 @@ func TakeCulpritAction(ctx context.Context, culpritModel *model.Suspect) error {
 	if err != nil {
 		logging.Errorf(ctx, err.Error())
 		return err
+	}
+
+	// Attempt to reopen the tree if the culprit is a tree closer
+	err = reopenTreeStatus(ctx, treeName, treeStatusHost, culpritModel)
+	if err != nil {
+		// Non-critical error - log but don't fail the entire revert flow
+		logging.Errorf(ctx, "Failed to reopen tree status: %v", err)
 	}
 
 	return nil
