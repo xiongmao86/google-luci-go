@@ -310,10 +310,8 @@ message FinalizeRootInvocationRequest {
     // FinalizeWorkUnit must be called on on the root work unit separately.
     EXCLUDE_ROOT_WORK_UNIT = 1;
 
-    // Finalize the root work unit in addition to the root invocation.
-    // If the root work unit is already finalized (or finalizing),
-    // no further action is taken on it.
-    INCLUDE_ROOT_WORK_UNIT = 2;
+    // This option is no longer supported and will be removed.
+    INCLUDE_ROOT_WORK_UNIT = 2 [ deprecated = true ];
   }
 
   // Specifies whether to finalize the root work unit along with the root
@@ -579,6 +577,38 @@ message BatchUpdateWorkUnitsResponse {
 message FinalizeWorkUnitRequest {
   // Resource name of the work unit to finalize.
   string name = 1 [ (google.api.field_behavior) = REQUIRED ];
+
+  // The final state to transition the work unit to.
+  // This is ignored if the work unit is already in a final state.
+  WorkUnit.State state = 2 [ (google.api.field_behavior) = REQUIRED ];
+
+  // Describes the scope to finalize.
+  enum FinalizationScope {
+    // The scope is not specified. Do not use.
+    FINALIZATION_SCOPE_UNSPECIFIED = 0;
+
+    // Only finalize this work unit.
+    SELF_ONLY = 1;
+
+    // Finalize this work unit, and all descendent work units sharing the
+    // same ID prefix (and update token). Any descendent work units which
+    // are not yet been finalized are transitioned to:
+    // - the state `FAILED` if the requested state for the top-level work unit is
+    //   one of `SUCCEEDED`, `FAILED` or `SKIPPED`
+    // - `CANCELLED` if the state for the top-level work unit is requested to be
+    //   `CANCELLED`.
+    //
+    // This is typically set by a task scheduling system on the primary work unit for a
+    // task to ensure any owned child work units created by that task are finalized in
+    // a timely manner (gracefully or otherwise).
+    //
+    // An attempt will be made to finalize prefixed descendents even if the work unit
+    // itself is already finalized.
+    INCLUDE_PREFIXED_DESCENDENTS = 2;
+  }
+
+  // Specifies the scope of finalization. Defaults to SELF_ONLY.
+  FinalizationScope finalization_scope = 3;
 }
 
 // A request message for BatchFinalizeWorkUnits RPC.

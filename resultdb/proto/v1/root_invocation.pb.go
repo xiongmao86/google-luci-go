@@ -174,7 +174,7 @@ type RootInvocation struct {
 	// work units are FINALIZED.
 	FinalizationState RootInvocation_FinalizationState `protobuf:"varint,3,opt,name=finalization_state,json=finalizationState,proto3,enum=luci.resultdb.v1.RootInvocation_FinalizationState" json:"finalization_state,omitempty"`
 	// Do not use this field, it exists only so that field masks for the old "state"
-	// field can still parse. It will be repurposed soon. Use `finalization_state` instead.
+	// field can still parse. It will be deleted soon. Use `finalization_state` instead.
 	State RootInvocation_State `protobuf:"varint,17,opt,name=state,proto3,enum=luci.resultdb.v1.RootInvocation_State" json:"state,omitempty"`
 	// The realm of the root invocation. This controls the ACLs that apply to the
 	// root invocation and its contents.
