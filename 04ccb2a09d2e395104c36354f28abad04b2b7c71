@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc545af0_fa727732",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/ath_button.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-14T08:12:05Z",
+      "side": 1,
+      "message": "why do these have \"for\" at the beginning, but testUrl does not?  decide on one or the other and make it uniform. (unless I am missing the reason for the difference)",
+      "revId": "04ccb2a09d2e395104c36354f28abad04b2b7c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74fbd321_4baeb7b3",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/ath_button.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-14T08:12:05Z",
+      "side": 1,
+      "message": "Most of this is unused?  Either remove the unused code or move this function to a utils file if you think we will need the other functionality later.\n\nIn a locally scoped function, you should only include what you absolutely need.",
+      "revId": "04ccb2a09d2e395104c36354f28abad04b2b7c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca5ba546_bdc3ee47",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/ath_button.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-14T08:12:05Z",
+      "side": 1,
+      "message": "uri here does nothing because there are no replacements in this string.  The replacements are in the next string, for which you are not using uri.\n\nYou want either:\n1. CORP_HOST + `/builds/tests/search` + uri`?${params.toString()}`\n2. CORP_HOST + uri`/builds/tests/search?${params.toString()}`\n3. `${CORP_HOST}/builds/tests/search?${encodeURIComponent(params.toString())}`\n\nI slightly prefer the last as it gets rid of the uri function and matches the rest of the LUCI UI code, but I\u0027m fine with either of the other options too.",
+      "range": {
+        "startLine": 139,
+        "startChar": 23,
+        "endLine": 139,
+        "endChar": 26
+      },
+      "revId": "04ccb2a09d2e395104c36354f28abad04b2b7c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15c6cb0_b0ea6119",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/overview_actions_section.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-14T08:12:05Z",
+      "side": 1,
+      "message": "It would be better to always include the AthButton, and check for isAnts inside the AthButton component.\n\nThat way this component has no knowledge that ATH only applies to AnTS.",
+      "revId": "04ccb2a09d2e395104c36354f28abad04b2b7c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
