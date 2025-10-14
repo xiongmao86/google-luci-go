@@ -211,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73c759a6_03022b4a",
+        "filename": "bisection/internal/treestatus/tree_status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-14T22:21:06Z",
+      "side": 1,
+      "message": "https://crrev.com/c/7043062 is the config CL.",
+      "parentUuid": "bc033e65_9c141570",
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4ab4af6_6b49ffd4",
