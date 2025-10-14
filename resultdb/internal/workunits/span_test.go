@@ -207,6 +207,80 @@ func TestFinalizationMethods(t *testing.T) {
 	})
 }
 
+func TestFinalizerCandidateMethods(t *testing.T) {
+	ftt.Run("TestFinalizerCandidateMethods", t, func(t *ftt.Test) {
+		ctx := testutil.SpannerTestContext(t)
+
+		const rootInvocationID = "root-inv-id"
+
+		// Create a root invocation and a root work unit.
+		var ms []*spanner.Mutation
+		ms = append(ms, rootinvocations.InsertForTesting(rootinvocations.NewBuilder(rootInvocationID).Build())...)
+		ms = append(ms, InsertForTesting(NewBuilder(rootInvocationID, "root").Build())...)
+		// Create a work unit.
+		id := ID{
+			RootInvocationID: rootinvocations.ID(rootInvocationID),
+			WorkUnitID:       "work-unit-id",
+		}
+		finalizerCandidateTime := time.Date(2025, time.October, 10, 13, 1, 2, 3, time.UTC)
+		workUnit := NewBuilder(rootInvocationID, "work-unit-id").
+			WithState(pb.WorkUnit_FINALIZING).
+			WithFinalizerCandidateTime(finalizerCandidateTime).
+			Build()
+		ms = append(ms, InsertForTesting(workUnit)...)
+		testutil.MustApply(ctx, t, ms...)
+
+		t.Run(`SetFinalizerCandidateTime`, func(t *ftt.Test) {
+			ct, err := span.Apply(ctx, []*spanner.Mutation{SetFinalizerCandidateTime(id)})
+			assert.Loosely(t, err, should.BeNil)
+
+			wu, err := Read(span.Single(ctx), id, AllFields)
+			assert.Loosely(t, err, should.BeNil)
+			expectedWU := workUnit.Clone()
+			expectedWU.FinalizerCandidateTime = spanner.NullTime{Time: ct.In(time.UTC), Valid: true}
+			assert.That(t, wu, should.Match(expectedWU))
+		})
+		t.Run(`ResetFinalizerCandidateTime`, func(t *ftt.Test) {
+			workUnit2 := NewBuilder(rootInvocationID, "work-unit-id-2").
+				WithState(pb.WorkUnit_FINALIZING).
+				WithFinalizerCandidateTime(finalizerCandidateTime.Add(time.Millisecond)).
+				Build()
+			candidates := []FinalizerCandidate{
+				{
+					ID:                     workUnit.ID,
+					FinalizerCandidateTime: finalizerCandidateTime,
+				},
+				{
+					ID:                     workUnit2.ID,
+					FinalizerCandidateTime: finalizerCandidateTime,
+				},
+			}
+			var rowCount int64
+			var err error
+			_, err = span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+				rowCount, err = span.Update(ctx, ResetFinalizerCandidateTime(candidates))
+				if err != nil {
+					return err
+				}
+				return nil
+			})
+			assert.Loosely(t, err, should.BeNil)
+			assert.That(t, rowCount, should.Equal(int64(1)))
+
+			// Validate the row has not been updated.
+			wu, err := Read(span.Single(ctx), id, AllFields)
+			assert.Loosely(t, err, should.BeNil)
+			expectedWU := workUnit.Clone()
+			expectedWU.FinalizerCandidateTime = spanner.NullTime{Valid: false}
+			assert.That(t, wu, should.Match(workUnit))
+
+			wu, err = Read(span.Single(ctx), workUnit2.ID, AllFields)
+			assert.Loosely(t, err, should.BeNil)
+			assert.That(t, wu, should.Match(workUnit2))
+		})
+	})
+}
+
 func TestWorkUnitUpdateRequestsMethods(t *testing.T) {
 	ftt.Run("TestWorkUnitUpdateRequestsMethods", t, func(t *ftt.Test) {
 		ctx := testutil.SpannerTestContext(t)

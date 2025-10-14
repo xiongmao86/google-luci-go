@@ -18,6 +18,7 @@ import (
 	"context"
 	"fmt"
 
+	"cloud.google.com/go/spanner"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/span"
@@ -26,7 +27,30 @@ import (
 	"go.chromium.org/luci/resultdb/internal/workunits"
 )
 
-func sweepWorkUnitsForFinalization(ctx context.Context, rootInvID rootinvocations.ID, seq int64) error {
+type sweepWorkUnitsForFinalizationOptions struct {
+	batchSize int
+}
+
+// sweepWorkUnitsForFinalization implements the batch-based finalizer for work units.
+// Invariants:
+// 1. Never enter a state that a finalizing work unit has empty finalizerCandidateTime, and all children are finalized.
+// 2. Only transition a work unit to finalized when it has no active/finalizing children.
+// Pre-requisites
+// 1. finalizing/finalized work units can not be un-finalized
+// 2. parentage is immuntable
+// 3. work unit structure is tree, (no loop, single parent per work unit)
+// What this function does
+// 1. finalize all work unit that are ready to finalized recursively from leaves
+// 2. Clear the finalizerCandidateTime in work units which is not ready to be finalized
+// (work unit can be ready after the read phase end, the candidate time won't be reset in that case)
+// Handling transient failures (retry)
+func sweepWorkUnitsForFinalization(ctx context.Context, rootInvID rootinvocations.ID, seq int64, opts sweepWorkUnitsForFinalizationOptions) error {
+	// 1. Concurrency Check and State Reset.
+	// In a transaction, check if we are the designated task for this sweep. If the
+	// sequence number on the root invocation is different, it means a newer sweep
+	// has been scheduled, so this task is stale and should exit.
+	// If the sequence numbers match, reset the pending flag so that new finalization
+	// requests can trigger a future sweep.
 	isStaleTask := false
 	_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
 		_, currentSeq, err := rootinvocations.ReadFinalizerState(ctx, rootInvID)
@@ -52,12 +76,61 @@ func sweepWorkUnitsForFinalization(ctx context.Context, rootInvID rootinvocation
 		if err != nil {
 			return errors.Fmt("findWorkUnitsReadyForFinalization: %w", err)
 		}
+
 		logging.Infof(ctx, "finalizing %d work units, reset %d not ready work units for %q", len(workUnitsToFinalize), len(ineligibleCandidates), rootInvID.Name())
+		batches := batch(workUnitsToFinalize, opts.batchSize)
+		for _, finalizeBatch := range batches {
+			// 2b. Read-Write Phase: Apply the updates found in the read-only phase.
+			_, err = span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+				mutations := []*spanner.Mutation{}
+
+				// query finalizing parents and set the finalizerCandidateTime
+				// what are the parents of finalizeBatch
+				// TODO: find parents.
+				// Parent can be active, finalizing, or finalized. Blindly set the finalizerCandidateTime, to avoid read lock.
+				// Parentage is immuntable we can use the parent read from previous read only transaction.
+
+				for _, idWithParent := range finalizeBatch {
+					if idWithParent.Parent == (workunits.ID{}) {
+						// Finalize root invocation.
+						continue
+					}
+					mutations = append(mutations, workunits.SetFinalizerCandidateTime(idWithParent.Parent))
+				}
+				// finalize the ready work units.
+				// set afterthe finalizer time to overwrite the candidate time set on finalize ready work unit.
+				for _, idWithParent := range finalizeBatch {
+					mutations = append(mutations, workunits.MarkFinalized(idWithParent.ID)...)
+				}
+				span.BufferWrite(ctx, mutations...)
+				return nil
+			})
+			if err != nil {
+				return errors.Fmt("write phase failed: %w", err)
+			}
+		}
+
+		// a separate mutation to reset the finalizer candidate time.
+		var rowCount int64
+		_, err = span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+			// reset inegligible candidates
+			st := workunits.ResetFinalizerCandidateTime(ineligibleCandidates)
+			rowCount, err = span.Update(ctx, st)
+			if err != nil {
+				return err
+			}
+			return nil
+		})
+		if err != nil {
+			return errors.Fmt("write phase failed: %w", err)
+		}
+		logging.Infof(ctx, "Finalized %d work units, %d ineligible candidates for %s", len(workUnitsToFinalize), rowCount, rootInvID.Name())
+
+		// Break out when no more to read.
 		if moreToRead == false {
 			break
 		}
 	}
-	// TODO(beining): implement the write phase.
 	return nil
 }
 
@@ -169,6 +242,18 @@ func findWorkUnitsReadyForFinalization(ctx context.Context, rootInvID rootinvoca
 		}
 	}
 	return ineligibleCandidates, workUnitsToFinalize, moreToRead, nil
+}
+
+func batch(ids []workUnitWithParent, batchSize int) [][]workUnitWithParent {
+	if len(ids) == 0 {
+		return nil
+	}
+	var batches [][]workUnitWithParent
+	for i := 0; i < len(ids); i += batchSize {
+		end := min(len(ids), i+batchSize)
+		batches = append(batches, ids[i:end])
+	}
+	return batches
 }
 
 func toFinalizeReadyIDs(ids []workUnitWithParent) workunits.IDSet {

@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Package finalizer implements the task queue handler for the legacy invocation finalizer
+// and batch-based work unit finalizer.
 package finalizer
 
 import (
