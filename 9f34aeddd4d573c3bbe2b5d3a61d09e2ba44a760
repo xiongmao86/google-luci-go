@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36458458_5bacbb91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-14T04:43:58Z",
+      "side": 1,
+      "message": "Do we need a PSA for this behavior?\n\nAlso I think we should seek for @estaab@chromium.org approval before landing this\n\n@mwarton@google.com FYI",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 92
+      },
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a244e260_645711ab",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-14T04:43:58Z",
+      "side": 1,
+      "message": "Please add a comment that because luci-bisection-dev do not actually revert, we only need the \"luci-tree-status.appspot.com\".\n\nMaybe put this as constant?",
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "653d2121_fc916492",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-14T04:43:58Z",
+      "side": 1,
+      "message": "Preferably, we can move this to another file for the tree status logic.",
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d4caa4e_7a78ce64",
+        "filename": "bisection/internal/treestatus/tree_status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-14T04:43:58Z",
+      "side": 1,
+      "message": "Optional: Do we need to define a new Type? Can we reuse tspb.GeneralState?",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 10
+      },
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85643f42_8dc506e1",
+        "filename": "bisection/internal/treestatus/tree_status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-14T04:43:58Z",
+      "side": 1,
+      "message": "Why do we need this? Perhaps remove?",
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a5acc2_cf4d9f4c",
+        "filename": "bisection/internal/treestatus/tree_status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-14T04:43:58Z",
+      "side": 1,
+      "message": "Perhaps we need to grant permission from luci bisection in TreeStatus.\n\nI think you need to whitelist bisection in\n\nhttps://source.corp.google.com/h/chromium/chromium/src/+/main:infra/config/main.star;l\u003d331?q\u003drole%2Ftreestatus.limitedReader\u0026ct\u003dos\n\nand \n\nhttps://source.corp.google.com/h/chromium/chromium/src/+/main:infra/config/dev/dev.star;l\u003d82?q\u003drole%2Ftreestatus.limitedReader\u0026ct\u003dos",
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ab4af6_6b49ffd4",
+        "filename": "bisection/internal/treestatus/tree_status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-14T04:43:58Z",
+      "side": 1,
+      "message": "How about other status, like MAINTENANCE?\n\nIMO, we should not reopen the tree if the status is not CLOSE.",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 14
+      },
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c7c7a07_9c35dc3f",
+        "filename": "bisection/internal/treestatus/tree_status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-14T04:43:58Z",
+      "side": 1,
+      "message": "In which case do need to close the tree?",
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
