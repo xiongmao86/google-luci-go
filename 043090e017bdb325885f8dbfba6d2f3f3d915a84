@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0828c2ce_82c6ed0c",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T06:05:47Z",
+      "side": 1,
+      "message": "Sound good, updated.",
+      "parentUuid": "98bd05f1_7bf8a289",
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e1cb5f3_56e1f133",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-10-15T00:59:11Z",
       "side": 1,
       "message": "nit: naming: override not overwrite",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11920585_3e8ed8e5",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T06:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e1cb5f3_56e1f133",
       "range": {
         "startLine": 40,
         "startChar": 1,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41ef2934_ac08ab56",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T06:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "247ee1c7_07c24728",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de767eb0_c496ffcc",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-10-15T00:59:11Z",
       "side": 1,
       "message": "add words to the effect: `(while 1. will attempt to identify parents that are eligible to be \nfinalized at the same time, due to batching size limits not all parents may be\nevaluated)`",
+      "range": {
+        "startLine": 53,
+        "startChar": 17,
+        "endLine": 53,
+        "endChar": 18
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb8372c_e18c62a1",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T06:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de767eb0_c496ffcc",
       "range": {
         "startLine": 53,
         "startChar": 17,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7abe2af5_1cf8c841",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T06:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b65fb75_4958e421",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 5
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0bfb87d_f3fa72e9",
@@ -123,6 +237,24 @@
       "writtenOn": "2025-10-15T00:59:11Z",
       "side": 1,
       "message": "Can you add tracing to the key methods in the finalizer task?\n```\nctx, ts :\u003d tracing.Start(ctx, \"go.chromium.org/luci/resultdb/internal/...\")\ndefer func() { tracing.End(ts, err) }()\n```\nMaybe also capture some key stats (e.g. number of work units being finalized, ineligible candidates) in trace attributes of the helper methods where it makes sense.\n\nThis will make it easier to identify performance issues...",
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a9d592b_6993ce3b",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T06:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0bfb87d_f3fa72e9",
       "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2b430a1_7b4b121d",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T06:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06a7b776_4a859a04",
+      "range": {
+        "startLine": 131,
+        "startChar": 1,
+        "endLine": 131,
+        "endChar": 15
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "302d432a_76fbb41d",
@@ -167,6 +323,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f888d6a6_ab4c9cbb",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T06:05:47Z",
+      "side": 1,
+      "message": "added the max size to the comment of each return value. Note that this limit is applied to the candidate query, not directly to ineligibleCandidates, which means 0 ineligibleCandidates in one iteration, the next iteration may have \u003e0 ineligibleCandidates.",
+      "parentUuid": "302d432a_76fbb41d",
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c76dc161_4ad7e9fc",
@@ -180,6 +354,30 @@
       "writtenOn": "2025-10-15T00:59:11Z",
       "side": 1,
       "message": "readability: 10_000",
+      "range": {
+        "startLine": 159,
+        "startChar": 18,
+        "endLine": 159,
+        "endChar": 23
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b8411cd_ef03ed80",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T06:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c76dc161_4ad7e9fc",
       "range": {
         "startLine": 159,
         "startChar": 18,
@@ -230,6 +428,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3061bbf8_3b098292",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T06:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "897041ab_02cfbd6c",
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96929df0_3e413311",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T06:05:47Z",
+      "side": 1,
+      "message": "Done, deduplicated the parents.",
+      "parentUuid": "6a3e8f65_877f0897",
+      "range": {
+        "startLine": 250,
+        "startChar": 4,
+        "endLine": 250,
+        "endChar": 91
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ddab59e_f3135a31",
@@ -243,6 +483,30 @@
       "writtenOn": "2025-10-15T00:59:11Z",
       "side": 1,
       "message": "maybe: \"read batch size of one\"",
+      "range": {
+        "startLine": 125,
+        "startChar": 11,
+        "endLine": 125,
+        "endChar": 19
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4af3a299_7b487782",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T06:05:47Z",
+      "side": 1,
+      "message": "obsolete.",
+      "parentUuid": "0ddab59e_f3135a31",
       "range": {
         "startLine": 125,
         "startChar": 11,
@@ -276,6 +540,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b21283aa_726c5bd1",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T06:05:47Z",
+      "side": 1,
+      "message": "my bad, this test cases is supposed to be testing one read batch. This test fails now. I should delete `opts.readLimitOverwrite \u003d 1` and this will pass.",
+      "parentUuid": "66657a6a_e862d01b",
+      "range": {
+        "startLine": 140,
+        "startChar": 46,
+        "endLine": 140,
+        "endChar": 50
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9dc219b_b468431b",
@@ -289,6 +577,30 @@
       "writtenOn": "2025-10-15T01:14:15Z",
       "side": 1,
       "message": "should we also be testing a write batch size smaller than the read size here, or in another case below?",
+      "range": {
+        "startLine": 158,
+        "startChar": 5,
+        "endLine": 158,
+        "endChar": 32
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b49521_a5950e64",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T06:05:47Z",
+      "side": 1,
+      "message": "The above case after fixes will cover batch size smaller than the read size \ncase(one read): writeBatchSizeOverride \u003d 3, readLimitOverride: 10\ncase(multiple read): writeBatchSizeOverride \u003d 3, readLimitOverride: 2",
+      "parentUuid": "c9dc219b_b468431b",
       "range": {
         "startLine": 158,
         "startChar": 5,
@@ -322,6 +634,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ac502d_63167f10",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T06:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c264d11_4e190630",
+      "range": {
+        "startLine": 162,
+        "startChar": 64,
+        "endLine": 162,
+        "endChar": 72
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f6a73a4_78088b2c",
@@ -335,6 +671,30 @@
       "writtenOn": "2025-10-15T01:14:15Z",
       "side": 1,
       "message": "delete extra \u0027.\u0027",
+      "range": {
+        "startLine": 163,
+        "startChar": 80,
+        "endLine": 163,
+        "endChar": 81
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02fbec45_c8a1791a",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T06:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f6a73a4_78088b2c",
       "range": {
         "startLine": 163,
         "startChar": 80,
@@ -368,6 +728,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aea7335_fbde5ac8",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T06:05:47Z",
+      "side": 1,
+      "message": "yes, that\u0027s what the `one batch` case should test.",
+      "parentUuid": "cf620796_9639c56f",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 6
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4c352cb_82596ee1",
@@ -381,6 +765,30 @@
       "writtenOn": "2025-10-15T00:59:11Z",
       "side": 1,
       "message": "insert: The reset is conditional to avoid clearing the candidate time if the work unit became a candidate (again) since the task read the state of work units.",
+      "range": {
+        "startLine": 373,
+        "startChar": 57,
+        "endLine": 373,
+        "endChar": 58
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf8e39e_0e9c3876",
+        "filename": "resultdb/internal/workunits/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T06:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4c352cb_82596ee1",
       "range": {
         "startLine": 373,
         "startChar": 57,

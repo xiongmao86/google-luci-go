@@ -16,6 +16,23 @@
       "message": "CR+1 was lost, re-approving so you aren\u0027t blocked. I haven\u0027t checked all feedback has been actioned - I trust you are working through it.",
       "revId": "34ff933ae7020a66d1c9ff7721f339085f304aaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdd73636_2d559905",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T06:05:47Z",
+      "side": 1,
+      "message": "FYI: I\u0027d like to loose the invariants to be: the work unit is ready to be finalized iff it is in FINALIZING state and it does not include, directly or indirectly, an active invocation.\n\nSo finalized parent, finalzing child becomes allowed. This saves me the effort of writing a bunch of comment explain why ordering is important. I will add a bit more test case to cover this scenario it another CL.",
+      "revId": "34ff933ae7020a66d1c9ff7721f339085f304aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
