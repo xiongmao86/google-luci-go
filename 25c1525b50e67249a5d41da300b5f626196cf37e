@@ -70,6 +70,24 @@
       "parentUuid": "2459bcd3_b1bad5a8",
       "revId": "25c1525b50e67249a5d41da300b5f626196cf37e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2684ade_b448cc9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-10-15T20:49:56Z",
+      "side": 1,
+      "message": "IMO this is not a sound way to solve this problem. Transparency isn\u0027t my concern, It\u0027s increasing the load on oncallers to open the tree when these things happen. And I\u0027m not convinced it is worth the price.\n\nAs for time, I am talking about running VMs and containers with manipulated time. This doesn\u0027t have anything to do with go library.",
+      "parentUuid": "36186e75_f7a5aa1f",
+      "revId": "25c1525b50e67249a5d41da300b5f626196cf37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
