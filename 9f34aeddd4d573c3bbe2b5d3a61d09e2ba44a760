@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76298fcd_e54e4629",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2025-10-15T03:37:03Z",
+      "side": 1,
+      "message": "I\u0027ll defer to @bpastene@chromium.org on approving this.\n\nWe have to be careful to get auto-opening logic right since being wrong could cause false rejections to spike (maybe other problems also but I\u0027m not recalling them right now).",
+      "parentUuid": "36458458_5bacbb91",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 92
+      },
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a244e260_645711ab",
         "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
         "patchSetId": 3
