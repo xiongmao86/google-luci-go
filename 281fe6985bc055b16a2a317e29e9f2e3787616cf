@@ -22,6 +22,30 @@
       },
       "revId": "281fe6985bc055b16a2a317e29e9f2e3787616cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "266ae7a0_0df75f16",
+        "filename": "milo/ui/src/bisection/components/gen_ai_analysis_table/gen_ai_analysis_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-15T01:54:48Z",
+      "side": 1,
+      "message": "Alternatively you could show the justification in a tooltip or a dialog, e.g the more info button on this page: https://ci.chromium.org/ui/tests/p/chromium/rules/b5089209e9b3c512f5f7e571b1bce977?annotated\u003dfalse\u0026historyTimeRange\u003d30d\u0026selectedMetrics\u003dhuman-cls-failed-presubmit%2Ccritical-failures-exonerated%2Cfailures%2Cbuilds-failed-due-to-flaky-tests\u0026tab\u003dexonerations",
+      "parentUuid": "9f356e6c_e95dca24",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 58
+      },
+      "revId": "281fe6985bc055b16a2a317e29e9f2e3787616cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
