@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51c3f423_465f0d98",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T05:40:49Z",
+      "side": 0,
+      "message": "Removal of default can happen either before or after change lands in prod. Prior change ensures the field is always set.",
+      "revId": "f4ed80ed2f9a8fb39fbf30d276899e322f7f4a23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40bc9888_c93a9a41",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T05:40:49Z",
+      "side": 0,
+      "message": "Deletion to be applied after the code change is in prod.",
+      "revId": "f4ed80ed2f9a8fb39fbf30d276899e322f7f4a23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
