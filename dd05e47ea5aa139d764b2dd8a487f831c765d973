@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a17cf799_3483390c",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T07:13:28Z",
+      "side": 1,
+      "message": "That is not my reading, `(_[A-Z0-9]+)+` requires at least one undesrcore and letter or number",
+      "parentUuid": "bf89701b_051a5840",
+      "range": {
+        "startLine": 67,
+        "startChar": 13,
+        "endLine": 67,
+        "endChar": 36
+      },
+      "revId": "dd05e47ea5aa139d764b2dd8a487f831c765d973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4866a9d8_5caa3bcd",
         "filename": "resultdb/proto/v1/work_unit.proto",
         "patchSetId": 6
@@ -83,6 +107,24 @@
       "writtenOn": "2025-10-15T06:36:42Z",
       "side": 1,
       "message": "Should we introduce a constaint here that a child work unit module must match its parent work unit module (if set)?  This would simplify some of the explanation in the module_shard_key (and probably prevent a whole bunch of bugs).",
+      "revId": "dd05e47ea5aa139d764b2dd8a487f831c765d973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b07529e_6fa01773",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T07:13:28Z",
+      "side": 1,
+      "message": "It would be nice - the question is how we achieve it.\n\n1. we ask people to do it politely but don\u0027t enforce it\n2. we require the parent to mark their field as set somehow before the child can set the field. The value set by the child is validated against the value set by the parent.\n3. we delay validation until work unit finalization time and kick the work unit into a failed state if it didn\u0027t comply? (this wouldn\u0027t pick up errors always as the parent could be late in setting the module_id but would do a reasonable job)\n4. we delay validation until parent finalization time and kick it into a failed state if one of its children didn\u0027t comply?\n5. we define a module_id_effective (OUTPUT_ONLY) that is computed based on the work unit and its parents. The parents override the children. It may change after work unit finalization.",
+      "parentUuid": "4866a9d8_5caa3bcd",
       "revId": "dd05e47ea5aa139d764b2dd8a487f831c765d973",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
