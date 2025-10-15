@@ -255,6 +255,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66657a6a_e862d01b",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T01:14:15Z",
+      "side": 1,
+      "message": "I don\u0027t understand why it is left as a candidate when the batch size is 1, but isn\u0027t left as one when the batch size is 2, I think it should be the other way around?\n\nBatch size of one should keep looping so long as there is a candidate?\nBatch size of two can stop looping if there is only one candidate to process, even if processing that candidate creates another candidate.",
+      "range": {
+        "startLine": 140,
+        "startChar": 46,
+        "endLine": 140,
+        "endChar": 50
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9dc219b_b468431b",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T01:14:15Z",
+      "side": 1,
+      "message": "should we also be testing a write batch size smaller than the read size here, or in another case below?",
+      "range": {
+        "startLine": 158,
+        "startChar": 5,
+        "endLine": 158,
+        "endChar": 32
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c264d11_4e190630",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T01:14:15Z",
+      "side": 1,
+      "message": "finalizes",
+      "range": {
+        "startLine": 162,
+        "startChar": 64,
+        "endLine": 162,
+        "endChar": 72
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f6a73a4_78088b2c",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T01:14:15Z",
+      "side": 1,
+      "message": "delete extra \u0027.\u0027",
+      "range": {
+        "startLine": 163,
+        "startChar": 80,
+        "endLine": 163,
+        "endChar": 81
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf620796_9639c56f",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T01:14:15Z",
+      "side": 1,
+      "message": "it feels like this wants a test with a large read batch size too",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 6
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4c352cb_82596ee1",
         "filename": "resultdb/internal/workunits/span.go",
         "patchSetId": 6
