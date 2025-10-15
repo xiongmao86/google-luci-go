@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69367b36_339a46cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-15T06:06:45Z",
+      "side": 1,
+      "message": "ke",
+      "revId": "a2cc9b5588c82bb7b29456a22a64fc369efde027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "337ba676_a31e058e",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-15T06:06:45Z",
+      "side": 1,
+      "message": "It is not clear to me what the \"same ID prefix\" refers to.",
+      "range": {
+        "startLine": 594,
+        "startChar": 7,
+        "endLine": 594,
+        "endChar": 21
+      },
+      "revId": "a2cc9b5588c82bb7b29456a22a64fc369efde027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

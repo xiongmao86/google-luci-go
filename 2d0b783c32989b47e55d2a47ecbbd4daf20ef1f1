@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fcb7c206_c28f1fb2",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-15T06:06:45Z",
+      "side": 1,
+      "message": "Personally I find this confusing and I suspect I will not be the only one.  I think least confusing would be to separate it into two RPCs.\n\nSeparately, I think that it is not ideal that you can finalize an individual work unit in two ways, both the finalize RPC and the Update RPC.  Is finalizing through the Update RPC a common use case? Maybe it would be better just to mark the field output only there rather than all of the restrictions around it?  I don\u0027t feel strongly on this point though, feel free to keep it as is.",
+      "parentUuid": "2230e796_2eda14fd",
+      "range": {
+        "startLine": 582,
+        "startChar": 2,
+        "endLine": 582,
+        "endChar": 66
+      },
+      "revId": "2d0b783c32989b47e55d2a47ecbbd4daf20ef1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9504fec2_4983b97d",
         "filename": "resultdb/proto/v1/recorder.proto",
         "patchSetId": 3
@@ -119,6 +143,30 @@
       "writtenOn": "2025-10-10T06:39:11Z",
       "side": 1,
       "message": "Discussion: I picked this because it is an aip.dev/216 standard state and seems like an obvious complement to SUCCEEDED. It is common with buildbucket and Sponge but not AnTS.\n\nI am inviting discussion as it could invite unwanted comparison with failed test results (for better or worse). ERRORED is the alternative I considered, but it is less standard.",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 10
+      },
+      "revId": "2d0b783c32989b47e55d2a47ecbbd4daf20ef1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14de677_cb044832",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-15T06:06:45Z",
+      "side": 1,
+      "message": "This makes sense to me.",
+      "parentUuid": "8af58c9e_c7d5fcb4",
       "range": {
         "startLine": 114,
         "startChar": 4,
