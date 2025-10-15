@@ -28,6 +28,7 @@
 //   - 1: unclassified error
 //   - 2: login required
 //   - 3: reauth required
+//   - 4: use SSO instead
 //
 // These exit codes are intended for wrapper tooling to provide more
 // user friendly instructions.
@@ -66,6 +67,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
 	"time"
 
 	"go.chromium.org/luci/auth"
@@ -89,6 +91,7 @@ const (
 	ExitError          = 1 // Generic error
 	ExitLoginRequired  = 2
 	ExitReAuthRequired = 3
+	ExitUseSSO         = 4
 )
 
 func init() {
@@ -172,6 +175,10 @@ https://issues.chromium.org/issues/new?component=1456702&template=2176581
 ------------------------------------------------------------------------
 `
 
+const googleAccountMsg = `Note: You are using a @google.com account so you do not need ReAuth.
+You should use gcert instead.
+`
+
 func main() {
 	flag.Parse()
 
@@ -227,6 +234,12 @@ func main() {
 			fmt.Fprintf(os.Stderr, "login failed: %v\n", err)
 			os.Exit(ExitError)
 		}
+
+		if shouldUseSSO(a) {
+			fmt.Fprintf(os.Stderr, "\nNote: You are using a @google.com account.\n")
+			fmt.Fprintf(os.Stderr, "You should probably be using SSO instead of git-credential-luci\n")
+		}
+
 		if reAuthEnabled() {
 			ra := auth.NewReAuthenticator(a)
 			if err := ra.RenewRAPT(ctx); err != nil {
@@ -244,11 +257,19 @@ func main() {
 	case "reauth":
 		// This is not part of the Git credential helper
 		// specification, but is needed for ReAuth.
-		a := auth.NewAuthenticator(ctx, auth.SilentLogin, opts)
 		if !reAuthEnabled() {
 			fmt.Fprintf(os.Stderr, "Note: ReAuth is not enabled, so git-credential-luci won't use your ReAuth credentials\n")
 			fmt.Fprintf(os.Stderr, "even if you refresh them with this command.\n")
 			fmt.Fprintf(os.Stderr, "Set LUCI_ENABLE_REAUTH=1 to enable\n")
+		}
+		a := auth.NewAuthenticator(ctx, auth.SilentLogin, opts)
+		if shouldUseSSO(a) {
+			fmt.Fprintf(os.Stderr, googleAccountMsg)
+			if forceReAuth() {
+				fmt.Fprintf(os.Stderr, "Continuing because LUCI_FORCE_REAUTH is set.\n")
+			} else {
+				os.Exit(ExitUseSSO)
+			}
 		}
 		ra := auth.NewReAuthenticator(a)
 		if err := ra.RenewRAPT(ctx); err != nil {
@@ -310,6 +331,10 @@ func main() {
 
 func handleGet(ctx context.Context, opts auth.Options) {
 	a := auth.NewAuthenticator(ctx, auth.SilentLogin, opts)
+	if shouldUseSSO(a) {
+		fmt.Fprintf(os.Stderr, googleAccountMsg)
+		// We should probably fail here, but continue for now in case something relies on this.
+	}
 	t, err := a.GetAccessToken(lifetime)
 	if err != nil {
 		if errors.Is(err, auth.ErrLoginRequired) {
@@ -401,10 +426,25 @@ func getReAuthResultCache(ctx context.Context, opts auth.Options) gerrit.ReAuthR
 	}
 }
 
+func shouldUseSSO(a *auth.Authenticator) bool {
+	email, err := a.GetEmail()
+	if err != nil {
+		return false
+	}
+	// google.com accounts handle ReAuth via a different
+	// mechanism.
+	return isGoogleEmail(email)
+}
+
+func isGoogleEmail(email string) bool {
+	return strings.HasSuffix(email, "@google.com")
+}
+
 func debugLogEnabled() bool {
 	return os.Getenv("LUCI_AUTH_DEBUG") != ""
 }
 
+// reAuthEnabled checks environment variables for whether ReAuth is enabled.
 func reAuthEnabled() bool {
 	// Always disable ReAuth for Swarming tasks
 	if os.Getenv("SWARMING_HEADLESS") != "" {
@@ -422,6 +462,8 @@ func reAuthEnabled() bool {
 // forceReAuth will force providing a RAPT even if Gerrit reports that
 // a RAPT isn't needed for the repo.  This is for testing and working
 // around bugs.
+//
+// This also forces ReAuth for @google.com emails.
 func forceReAuth() bool {
 	return os.Getenv("LUCI_FORCE_REAUTH") != ""
 }
