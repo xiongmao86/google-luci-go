@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b81bdc6e_a201df1c",
+        "filename": "resultdb/internal/rootinvocations/read.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T03:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0c81774_2711930b",
+      "range": {
+        "startLine": 128,
+        "startChar": 53,
+        "endLine": 128,
+        "endChar": 76
+      },
+      "revId": "edad9c46611a7becd02d9e4d7b16df2e750c2c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "547067f7_19aab63e",
+        "filename": "resultdb/internal/rootinvocations/read.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T03:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd091d62_118a34b5",
+      "range": {
+        "startLine": 128,
+        "startChar": 5,
+        "endLine": 128,
+        "endChar": 23
+      },
+      "revId": "edad9c46611a7becd02d9e4d7b16df2e750c2c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6f70371_1947ed74",
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "843b3523_53d9235d",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T03:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6f70371_1947ed74",
+      "revId": "edad9c46611a7becd02d9e4d7b16df2e750c2c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec9e0019_e4481abe",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-10-14T23:09:54Z",
       "side": 1,
       "message": "nit: This does not match the current name of the method, ResetFinalizerState",
+      "range": {
+        "startLine": 285,
+        "startChar": 10,
+        "endLine": 285,
+        "endChar": 29
+      },
+      "revId": "edad9c46611a7becd02d9e4d7b16df2e750c2c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ee758be_7ff03ceb",
+        "filename": "resultdb/internal/rootinvocations/span_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T03:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec9e0019_e4481abe",
       "range": {
         "startLine": 285,
         "startChar": 10,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b46c2e8_a37400b8",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T03:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b9c0609_22fdb6e6",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 2
+      },
+      "revId": "edad9c46611a7becd02d9e4d7b16df2e750c2c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "114fc38e_590ead2f",
@@ -123,6 +237,30 @@
       "writtenOn": "2025-10-15T00:20:47Z",
       "side": 1,
       "message": "optional: `!moreToRead`",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "edad9c46611a7becd02d9e4d7b16df2e750c2c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3da8204_7e4c4d6a",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T03:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "114fc38e_590ead2f",
       "range": {
         "startLine": 56,
         "startChar": 5,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a18fbba4_4e8ff07f",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T03:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd91fd0e_1af3fdcd",
+      "range": {
+        "startLine": 163,
+        "startChar": 4,
+        "endLine": 163,
+        "endChar": 103
+      },
+      "revId": "edad9c46611a7becd02d9e4d7b16df2e750c2c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28933035_0f0ee482",
@@ -169,6 +331,30 @@
       "writtenOn": "2025-10-14T23:09:54Z",
       "side": 1,
       "message": "Should there be another case here (non-stale task resets sweep pending?)\nOr maybe you plan to do this in the follow-up CL.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 4
+      },
+      "revId": "edad9c46611a7becd02d9e4d7b16df2e750c2c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c34bae_426aabf8",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T03:00:24Z",
+      "side": 1,
+      "message": "this test cases is in the later CL.",
+      "parentUuid": "28933035_0f0ee482",
       "range": {
         "startLine": 49,
         "startChar": 0,
@@ -202,6 +388,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29c2509_5a7991bb",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T03:00:24Z",
+      "side": 1,
+      "message": "Discussed offline, I will create as nullable with default value, and then make not null.",
+      "parentUuid": "16eefd11_e525c278",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 38
+      },
+      "revId": "edad9c46611a7becd02d9e4d7b16df2e750c2c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "191537f6_53752a6a",
@@ -215,6 +425,30 @@
       "writtenOn": "2025-10-14T23:09:54Z",
       "side": 1,
       "message": "optional: naming suggestions:\n- Seq -\u003e Sequence (it seems we have avoided abbreviations elsewhere)\n- We could consider delete \u0027Sweep\u0027 in both names as it seems to add nothing and is referred to as FinalizerState / FinalizerPending in code.",
+      "range": {
+        "startLine": 139,
+        "startChar": 16,
+        "endLine": 139,
+        "endChar": 19
+      },
+      "revId": "edad9c46611a7becd02d9e4d7b16df2e750c2c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a21eaa3_72c03679",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T03:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "191537f6_53752a6a",
       "range": {
         "startLine": 139,
         "startChar": 16,
