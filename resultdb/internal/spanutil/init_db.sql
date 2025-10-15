@@ -38,7 +38,10 @@ CREATE TABLE RootInvocations (
   -- - Finalized (3): the root invocation and all directly and indirectly
   --   contained work units (and invocations) are immutable.
   -- Referred to as 'finalization_state' in protos.
-  State INT64 NOT NULL,
+  FinalizationState INT64 NOT NULL DEFAULT(0),
+
+  -- To be removed.
+  State INT64 NOT NULL DEFAULT(0),
 
   -- Security realm this root invocation belongs to.
   -- Used to enforce ACLs.
@@ -200,7 +203,10 @@ CREATE TABLE RootInvocationShards (
   -- such as test result uploads or work unit reads.
   --
   -- See RootInvocations.FinalizationState for more information.
-  State INT64 NOT NULL,
+  FinalizationState INT64 NOT NULL DEFAULT(0),
+
+  -- To be removed.
+  State INT64 NOT NULL DEFAULT(0),
 
   -- Replicate of root invocation realm, to avoid hotspotting the root invocation
   -- in operations that don't need the whole root invocation, such as test result
@@ -267,7 +273,9 @@ CREATE TABLE WorkUnits (
   --   may still be mutable.
   -- - Finalized (3): the work unit and all directly and indirectly
   --   included work units (and invocations) are immutable.
-  -- Referred to as 'finalization_state' in protos.
+  FinalizationState INT64 NOT NULL DEFAULT(0),
+
+  -- Work unit execution state.
   State INT64 NOT NULL,
 
   -- Security realm this work unit (including its test results, exonerations and

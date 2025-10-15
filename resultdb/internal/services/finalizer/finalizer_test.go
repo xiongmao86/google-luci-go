@@ -276,8 +276,8 @@ func TestFinalizeInvocation(t *testing.T) {
 			var finalizationState pb.RootInvocation_FinalizationState
 			var finalizeTime spanner.NullTime
 			testutil.MustReadRow(ctx, t, "RootInvocations", rootInvID.Key(), map[string]any{
-				"State":        &finalizationState,
-				"FinalizeTime": &finalizeTime,
+				"FinalizationState": &finalizationState,
+				"FinalizeTime":      &finalizeTime,
 			})
 			assert.Loosely(t, finalizationState, should.Equal(pb.RootInvocation_FINALIZED))
 			assert.Loosely(t, finalizeTime.Valid, should.BeTrue)
@@ -329,8 +329,8 @@ func TestFinalizeInvocation(t *testing.T) {
 			var state pb.WorkUnit_FinalizationState
 			var finalizeTime spanner.NullTime
 			testutil.MustReadRow(ctx, t, "WorkUnits", wuID.Key(), map[string]any{
-				"State":        &state,
-				"FinalizeTime": &finalizeTime,
+				"FinalizationState": &state,
+				"FinalizeTime":      &finalizeTime,
 			})
 			assert.Loosely(t, state, should.Equal(pb.WorkUnit_FINALIZED))
 			assert.Loosely(t, finalizeTime.Valid, should.BeTrue)

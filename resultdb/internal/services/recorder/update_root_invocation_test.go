@@ -451,10 +451,10 @@ func TestUpdateRootInvocation(t *testing.T) {
 					var shardRealm string
 					var shardIsSourcesFinal bool
 					err := spanutil.ReadRow(span.Single(ctx), "RootInvocationShards", shardID.Key(), map[string]any{
-						"State":          &shardState,
-						"Realm":          &shardRealm,
-						"Sources":        &compressedSources,
-						"IsSourcesFinal": &shardIsSourcesFinal,
+						"FinalizationState": &shardState,
+						"Realm":             &shardRealm,
+						"Sources":           &compressedSources,
+						"IsSourcesFinal":    &shardIsSourcesFinal,
 					})
 					assert.Loosely(t, err, should.BeNil)
 					shardSources := &pb.Sources{}
