@@ -1,0 +1,279 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98bd05f1_7bf8a289",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T00:59:11Z",
+      "side": 1,
+      "message": "optional: There is a small inconsistency: one process relies on a limit always being passed in, the other has a default and only an override. Should we use a consistent approach?\n\nThe override approach makes sense to me as the normal limit is calculated close to where it is used and might have a better chance of being updated when the code is changed. (E.g. \u003d 80K / (max mutations per work unit) )",
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e1cb5f3_56e1f133",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T00:59:11Z",
+      "side": 1,
+      "message": "nit: naming: override not overwrite",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "247ee1c7_07c24728",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T00:59:11Z",
+      "side": 1,
+      "message": "nit: finalizes",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de767eb0_c496ffcc",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T00:59:11Z",
+      "side": 1,
+      "message": "add words to the effect: `(while 1. will attempt to identify parents that are eligible to be \nfinalized at the same time, due to batching size limits not all parents may be\nevaluated)`",
+      "range": {
+        "startLine": 53,
+        "startChar": 17,
+        "endLine": 53,
+        "endChar": 18
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b65fb75_4958e421",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T00:59:11Z",
+      "side": 1,
+      "message": "nit: 3",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 5
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0bfb87d_f3fa72e9",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T00:59:11Z",
+      "side": 1,
+      "message": "Can you add tracing to the key methods in the finalizer task?\n```\nctx, ts :\u003d tracing.Start(ctx, \"go.chromium.org/luci/resultdb/internal/...\")\ndefer func() { tracing.End(ts, err) }()\n```\nMaybe also capture some key stats (e.g. number of work units being finalized, ineligible candidates) in trace attributes of the helper methods where it makes sense.\n\nThis will make it easier to identify performance issues...",
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06a7b776_4a859a04",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T00:59:11Z",
+      "side": 1,
+      "message": "naming: limitOverride",
+      "range": {
+        "startLine": 131,
+        "startChar": 1,
+        "endLine": 131,
+        "endChar": 15
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "302d432a_76fbb41d",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T00:59:11Z",
+      "side": 1,
+      "message": "Maybe add a comment:\n```\nThis method limits the number of work units in the ineligibleCandidates and \nworkUnitsToFinalize lists to 10K, unless overriden.\n```",
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c76dc161_4ad7e9fc",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T00:59:11Z",
+      "side": 1,
+      "message": "readability: 10_000",
+      "range": {
+        "startLine": 159,
+        "startChar": 18,
+        "endLine": 159,
+        "endChar": 23
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a3e8f65_877f0897",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T00:59:11Z",
+      "side": 1,
+      "message": "We could be setting the same parent as a candidate multiple times here, and indeed clearing it with .MarkFinalized below. I think Spanner will deal with it OK (later mutations override earlier ones), but we could tidy this up if we wanted.",
+      "range": {
+        "startLine": 250,
+        "startChar": 4,
+        "endLine": 250,
+        "endChar": 91
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "897041ab_02cfbd6c",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T00:59:11Z",
+      "side": 1,
+      "message": "// While it would be more efficient to not mark parents which we will finalize in later batches, the task could fail between applying batches. This ensures those parents will always be picked up for finalization when the task is retried.",
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ddab59e_f3135a31",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T00:59:11Z",
+      "side": 1,
+      "message": "maybe: \"read batch size of one\"",
+      "range": {
+        "startLine": 125,
+        "startChar": 11,
+        "endLine": 125,
+        "endChar": 19
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c352cb_82596ee1",
+        "filename": "resultdb/internal/workunits/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T00:59:11Z",
+      "side": 1,
+      "message": "insert: The reset is conditional to avoid clearing the candidate time if the work unit became a candidate (again) since the task read the state of work units.",
+      "range": {
+        "startLine": 373,
+        "startChar": 57,
+        "endLine": 373,
+        "endChar": 58
+      },
+      "revId": "043090e017bdb325885f8dbfba6d2f3f3d915a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
