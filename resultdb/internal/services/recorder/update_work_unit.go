@@ -86,7 +86,6 @@ func updateWorkUnitInternal(in *pb.UpdateWorkUnitRequest, curWorkUnitRow *workun
 		case "finalization_state", "state":
 			if in.WorkUnit.FinalizationState == pb.WorkUnit_FINALIZING {
 				values["FinalizationState"] = pb.WorkUnit_FINALIZING
-				values["State"] = pb.WorkUnit_FINALIZING
 				values["FinalizeStartTime"] = spanner.CommitTimestamp
 				legacyInvocationValues["State"] = pb.Invocation_FINALIZING
 				legacyInvocationValues["FinalizeStartTime"] = spanner.CommitTimestamp

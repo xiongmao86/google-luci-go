@@ -132,7 +132,6 @@ func (r *RootInvocationRow) toMutation() *spanner.Mutation {
 		"RootInvocationId":      r.RootInvocationID,
 		"SecondaryIndexShardId": r.RootInvocationID.shardID(secondaryIndexShardCount),
 		"FinalizationState":     r.FinalizationState,
-		"State":                 r.FinalizationState,
 		"Realm":                 r.Realm,
 		"CreateTime":            spanner.CommitTimestamp,
 		"CreatedBy":             r.CreatedBy,
@@ -195,7 +194,6 @@ func (r *RootInvocationRow) toShardsMutations() []*spanner.Mutation {
 			"ShardIndex":            i,
 			"RootInvocationId":      r.RootInvocationID,
 			"FinalizationState":     r.FinalizationState,
-			"State":                 r.FinalizationState,
 			"Realm":                 r.Realm,
 			"CreateTime":            spanner.CommitTimestamp,
 			"Sources":               spanutil.Compressed(pbutil.MustMarshal(r.Sources)),
@@ -312,7 +310,6 @@ func MarkFinalizing(id ID) []*spanner.Mutation {
 	ms = append(ms, spanutil.UpdateMap("RootInvocations", map[string]any{
 		"RootInvocationId":  id,
 		"FinalizationState": pb.RootInvocation_FINALIZING,
-		"State":             pb.RootInvocation_FINALIZING,
 		"LastUpdated":       spanner.CommitTimestamp,
 		"FinalizeStartTime": spanner.CommitTimestamp,
 	}))
@@ -321,7 +318,6 @@ func MarkFinalizing(id ID) []*spanner.Mutation {
 		ms = append(ms, spanutil.UpdateMap("RootInvocationShards", map[string]any{
 			"RootInvocationShardId": ShardID{RootInvocationID: id, ShardIndex: i},
 			"FinalizationState":     pb.RootInvocation_FINALIZING,
-			"State":                 pb.RootInvocation_FINALIZING,
 		}))
 	}
 	ms = append(ms, invocations.MarkFinalizing(id.LegacyInvocationID()))
@@ -336,7 +332,6 @@ func MarkFinalized(id ID) []*spanner.Mutation {
 	ms = append(ms, spanutil.UpdateMap("RootInvocations", map[string]any{
 		"RootInvocationId":  id,
 		"FinalizationState": pb.RootInvocation_FINALIZED,
-		"State":             pb.RootInvocation_FINALIZED,
 		"LastUpdated":       spanner.CommitTimestamp,
 		"FinalizeTime":      spanner.CommitTimestamp,
 	}))
@@ -345,7 +340,6 @@ func MarkFinalized(id ID) []*spanner.Mutation {
 		ms = append(ms, spanutil.UpdateMap("RootInvocationShards", map[string]any{
 			"RootInvocationShardId": ShardID{RootInvocationID: id, ShardIndex: i},
 			"FinalizationState":     pb.RootInvocation_FINALIZED,
-			"State":                 pb.RootInvocation_FINALIZED,
 		}))
 	}
 	ms = append(ms, invocations.MarkFinalized(id.LegacyInvocationID()))
