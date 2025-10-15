@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf1ac6bd_1f4d9014",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-15T05:14:36Z",
+      "side": 1,
+      "message": "build\u0027s failing: https://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket/8700970437363732865/+/u/milo-ui/milo_type-check/stdout?format\u003draw",
+      "revId": "a3a4d61e7a811431d7d2d4420c32a4c7d141dd8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
