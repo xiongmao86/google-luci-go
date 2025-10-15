@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f7432fd_9bec5502",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-15T23:55:11Z",
+      "side": 1,
+      "message": "Good idea! Let\u0027s move the discussion there. https://docs.google.com/document/d/1LuwRrFHProdPCd9IEU7Zq9sZvK_Y7PfXQYZUVa4yTnY/edit?resourcekey\u003d0-fhyxVg2lEZKgZt5YahyTQg\u0026tab\u003dt.0",
+      "parentUuid": "8cd18f1e_d8e98205",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 92
+      },
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a244e260_645711ab",
         "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
         "patchSetId": 3
