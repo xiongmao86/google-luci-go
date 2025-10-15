@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e852617c_6d5ead99",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-10-15T01:12:25Z",
+      "side": 1,
+      "message": "make all of these start with no newline and end in a newline (e.g. \"standard\" unix file format)",
+      "revId": "cd420784e0893a51a84adb7b41a6d53a99903ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c229f8_ec86858e",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-10-15T01:12:25Z",
+      "side": 1,
+      "message": "It\u0027s easier to tell the context of where extra newlines are being printed in-line rather than in the constant.",
+      "revId": "cd420784e0893a51a84adb7b41a6d53a99903ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
