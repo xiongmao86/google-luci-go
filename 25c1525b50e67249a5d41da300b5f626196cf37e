@@ -88,6 +88,24 @@
       "parentUuid": "36186e75_f7a5aa1f",
       "revId": "25c1525b50e67249a5d41da300b5f626196cf37e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21e5d72f_695555d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-15T22:34:41Z",
+      "side": 1,
+      "message": "You make a persuasive argument. If we have VMs and stuff messing with the time then it will just be a debugging nightmare. Let\u0027s restore the original thing.\n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/7046376",
+      "parentUuid": "d2684ade_b448cc9f",
+      "revId": "25c1525b50e67249a5d41da300b5f626196cf37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
