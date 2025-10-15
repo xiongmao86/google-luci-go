@@ -66,6 +66,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
 	"time"
 
 	"go.chromium.org/luci/auth"
@@ -172,6 +173,8 @@ https://issues.chromium.org/issues/new?component=1456702&template=2176581
 ------------------------------------------------------------------------
 `
 
+const googleReAuthMsg = "Note: You are using a @google.com account so you do not need ReAuth.\n"
+
 func main() {
 	flag.Parse()
 
@@ -227,7 +230,8 @@ func main() {
 			fmt.Fprintf(os.Stderr, "login failed: %v\n", err)
 			os.Exit(EXIT_ERROR)
 		}
-		if reAuthEnabled() {
+
+		if reAuthEnabled() && !exemptFromReAuth(a) {
 			ra := auth.NewReAuthenticator(a)
 			if err := ra.RenewRAPT(ctx); err != nil {
 				fmt.Fprintf(os.Stderr, "\nWarning: Login successful, but ReAuth failed: %v\n", err)
@@ -245,6 +249,9 @@ func main() {
 		// This is not part of the Git credential helper
 		// specification, but is needed for ReAuth.
 		a := auth.NewAuthenticator(ctx, auth.SilentLogin, opts)
+		if exemptFromReAuth(a) {
+			fmt.Fprintf(os.Stderr, googleReAuthMsg)
+		}
 		if !reAuthEnabled() {
 			fmt.Fprintf(os.Stderr, "Note: ReAuth is not enabled, so git-credential-luci won't use your ReAuth credentials\n")
 			fmt.Fprintf(os.Stderr, "even if you refresh them with this command.\n")
@@ -320,7 +327,7 @@ func handleGet(ctx context.Context, opts auth.Options) {
 			os.Exit(EXIT_ERROR)
 		}
 	}
-	if reAuthEnabled() {
+	if reAuthEnabled() && !exemptFromReAuth(a) {
 		logging.Debugf(ctx, "ReAuth is enabled")
 		attrs := readAttrsOrDie(ctx)
 		needReAuth := checkReAuthNeeded(ctx, a, opts, attrs)
@@ -441,4 +448,18 @@ func forceReAuth() bool {
 // server enforces it, e.g., during rollout.)
 func bypassReAuth() bool {
 	return os.Getenv("LUCI_BYPASS_REAUTH") != ""
+}
+
+func exemptFromReAuth(a *auth.Authenticator) bool {
+	email, err := a.GetEmail()
+	if err != nil {
+		return false
+	}
+	// google.com accounts handle ReAuth via a different
+	// mechanism.
+	return isGoogleEmail(email)
+}
+
+func isGoogleEmail(email string) bool {
+	return strings.HasSuffix(email, "@google.com")
 }
