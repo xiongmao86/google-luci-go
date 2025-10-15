@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9cf5a71_b7bc274d",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T07:22:51Z",
+      "side": 1,
+      "message": "I\u0027m currently on unsure whether we should bother trying to finalize root invocations independently of the root work unit. I\u0027m leaning towards having it happen at the same time and delete this RPC entirely.\n\nIt will remove the capacity to atomically apply an update to the root invocation and to finalize it in the same step but I suspect clients can work around this with read-modify-write transactions.",
+      "parentUuid": "8e11faa9_e54f7945",
+      "revId": "a2cc9b5588c82bb7b29456a22a64fc369efde027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "337ba676_a31e058e",
         "filename": "resultdb/proto/v1/recorder.proto",
         "patchSetId": 5
