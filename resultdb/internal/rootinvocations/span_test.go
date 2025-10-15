@@ -119,13 +119,13 @@ func TestWriteRootInvocation(t *testing.T) {
 			var sourcesCmp spanutil.Compressed
 			var sourcesFinal bool
 			err := spanutil.ReadRow(ctx, "RootInvocationShards", shardID.Key(), map[string]any{
-				"ShardIndex":       &shardIndex,
-				"RootInvocationId": &rootInvID,
-				"State":            &finalizationState,
-				"Realm":            &realm,
-				"CreateTime":       &createTime,
-				"Sources":          &sourcesCmp,
-				"IsSourcesFinal":   &sourcesFinal,
+				"ShardIndex":        &shardIndex,
+				"RootInvocationId":  &rootInvID,
+				"FinalizationState": &finalizationState,
+				"Realm":             &realm,
+				"CreateTime":        &createTime,
+				"Sources":           &sourcesCmp,
+				"IsSourcesFinal":    &sourcesFinal,
 			})
 			assert.Loosely(t, err, should.BeNil)
 
@@ -217,7 +217,7 @@ func TestFinalizationMethods(t *testing.T) {
 				var state pb.RootInvocation_FinalizationState
 				shardID := ShardID{RootInvocationID: rootInvocationID, ShardIndex: i}
 				err := readColumnsFromShard(span.Single(ctx), shardID, map[string]any{
-					"State": &state,
+					"FinalizationState": &state,
 				})
 				assert.Loosely(t, err, should.BeNil)
 				assert.Loosely(t, state, should.Equal(pb.RootInvocation_FINALIZING))
@@ -246,7 +246,7 @@ func TestFinalizationMethods(t *testing.T) {
 				var state pb.RootInvocation_FinalizationState
 				shardID := ShardID{RootInvocationID: rootInvocationID, ShardIndex: i}
 				err := readColumnsFromShard(span.Single(ctx), shardID, map[string]any{
-					"State": &state,
+					"FinalizationState": &state,
 				})
 				assert.Loosely(t, err, should.BeNil)
 				assert.Loosely(t, state, should.Equal(pb.RootInvocation_FINALIZED))
