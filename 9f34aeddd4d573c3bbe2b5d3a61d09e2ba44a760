@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cd18f1e_d8e98205",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-15T21:58:27Z",
+      "side": 1,
+      "message": "Xiang, should we write a one-pager proposal on the behavior of bisection tree-closure and discuss there? I think it would be easier than discussing in the CL.",
+      "parentUuid": "46f5fd73_331252c8",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 92
+      },
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a244e260_645711ab",
         "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
         "patchSetId": 3
