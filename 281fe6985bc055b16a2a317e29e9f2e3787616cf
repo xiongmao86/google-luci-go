@@ -46,6 +46,30 @@
       },
       "revId": "281fe6985bc055b16a2a317e29e9f2e3787616cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de855bc5_cc945d9a",
+        "filename": "milo/ui/src/bisection/components/gen_ai_analysis_table/gen_ai_analysis_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 4343189
+      },
+      "writtenOn": "2025-10-15T23:43:46Z",
+      "side": 1,
+      "message": "Discussed with the team offline, we\u0027ll be adding a new row for justification below the existing row, example: https://screenshot.googleplex.com/6zHpxveQ7Sh3L7f so that the text are not wrapped.",
+      "parentUuid": "9f356e6c_e95dca24",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 58
+      },
+      "revId": "281fe6985bc055b16a2a317e29e9f2e3787616cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
