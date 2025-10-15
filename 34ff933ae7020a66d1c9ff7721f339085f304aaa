@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "563c8a24_a817a63c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T05:38:34Z",
+      "side": 1,
+      "message": "CR+1 was lost, re-approving so you aren\u0027t blocked. I haven\u0027t checked all feedback has been actioned - I trust you are working through it.",
+      "revId": "34ff933ae7020a66d1c9ff7721f339085f304aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
