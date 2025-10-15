@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e11faa9_e54f7945",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-15T06:09:31Z",
+      "side": 1,
+      "message": "FYI, ATP is using this.\n\nNot sure about Bazel.\n\nCan we also update the documentation for uploaders (and sync the proto in Google3)?\n\nSo the plan is to call FinalizeWorkUnit explicitly for Root Work Unit?",
+      "revId": "a2cc9b5588c82bb7b29456a22a64fc369efde027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "337ba676_a31e058e",
         "filename": "resultdb/proto/v1/recorder.proto",
         "patchSetId": 5
