@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "77c70447_a55aead6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-15T00:54:36Z",
+      "side": 1,
+      "message": "Removed unnecessary functions from dependency array and added debouncing.",
+      "parentUuid": "b532a925_23604dbf",
+      "revId": "5fe013df99a4a9b2d99899ca0aabab0c441fc581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3b3d6184_369cda96",
         "filename": "milo/ui/src/chronicle/components/graph_view.tsx",
         "patchSetId": 2
@@ -43,6 +61,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2f87a0be_9dd4c9a0",
+        "filename": "milo/ui/src/chronicle/components/graph_view.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-15T00:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b3d6184_369cda96",
+      "range": {
+        "startLine": 161,
+        "startChar": 25,
+        "endLine": 161,
+        "endChar": 36
+      },
+      "revId": "5fe013df99a4a9b2d99899ca0aabab0c441fc581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fb6f6a27_32a45435",
         "filename": "milo/ui/src/chronicle/components/graph_view.tsx",
         "patchSetId": 2
@@ -54,6 +96,24 @@
       "writtenOn": "2025-10-12T21:45:25Z",
       "side": 1,
       "message": "nit: it is unusual to have side effects in a map, I don\u0027t think it matters though.",
+      "revId": "5fe013df99a4a9b2d99899ca0aabab0c441fc581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f0558d5_75d53bac",
+        "filename": "milo/ui/src/chronicle/components/graph_view.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-15T00:54:36Z",
+      "side": 1,
+      "message": "Ack. I can technically iterate over it again to get the matchingNodeIds but I think I\u0027ll leave it as is since it\u0027s simpler.",
+      "parentUuid": "fb6f6a27_32a45435",
       "revId": "5fe013df99a4a9b2d99899ca0aabab0c441fc581",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
