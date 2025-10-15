@@ -83,6 +83,7 @@ service Recorder {
 
   // Marks the given RootInvocation as final and begins the process of
   // transitioning it to the state FINALIZED.
+  // Deprecated: Has no effect. Will be deleted soon.
   rpc FinalizeRootInvocation(FinalizeRootInvocationRequest) returns (RootInvocation) {};
 
   // == Work Units =============================================================
@@ -129,16 +130,23 @@ service Recorder {
   // uses update tokens to authorise reads. It is designed for use with
   // BatchUpdateWorkUnits to make atomic updates (using aip.dev/154 etags for
   // optimistic locking). It should be used (and only used by) recorders.
-  rpc BatchGetWorkUnits(BatchGetWorkUnitsRequest) returns (BatchGetWorkUnitsResponse) {};
+  rpc BatchGetWorkUnits(BatchGetWorkUnitsRequest)
+      returns (BatchGetWorkUnitsResponse) {};
 
   // Marks the given work unit as final and begins the process of
   // transitioning it to the state FINALIZED.
-  rpc FinalizeWorkUnit(FinalizeWorkUnitRequest) returns (WorkUnit) {};
+  rpc FinalizeWorkUnit(FinalizeWorkUnitRequest)
+      returns (WorkUnit) {};
 
   // Marks a set of work units as final and begins the process offer
   // transitioning them to the state FINALIZED.
   rpc BatchFinalizeWorkUnits(BatchFinalizeWorkUnitsRequest)
       returns (BatchFinalizeWorkUnitsResponse) {};
+
+  // Marks specified descendants of the given work unit as final and
+  // begins the process of transitioning them to the state FINALIZED.
+  rpc FinalizeWorkUnitDescendants(FinalizeWorkUnitDescendantsRequest)
+      returns (google.protobuf.Empty) {};
 
   // Mints an 'inclusion token' which can be used by another system to
   // include new child invocations (of a nominated realm) in a work unit.
@@ -146,7 +154,8 @@ service Recorder {
   // from the nominated realm to the realm of the root invocation.
   //
   // See DelegateWorkUnitInclusionRequest for details.
-  rpc DelegateWorkUnitInclusion(DelegateWorkUnitInclusionRequest) returns (DelegateWorkUnitInclusionResponse) {};
+  rpc DelegateWorkUnitInclusion(DelegateWorkUnitInclusionRequest)
+      returns (DelegateWorkUnitInclusionResponse) {};
 
   // == Baselines ==============================================================
 
@@ -378,7 +387,7 @@ message CreateWorkUnitRequest {
   // `<base_id>:<child_1>:<grandchild_1>` is not allowed. You may
   // however create `<base_id>:<grandchild_1>` under `<base_id>:<child_1>`
   // to have the grandchild share the same update token as the child,
-  // the base work unit and all other `<base_id>:`-prefixed descendents.
+  // the base work unit and all other `<base_id>:`-prefixed descendants.
   //
   // Prefixed work units can be created by any caller with access to the
   // base work unit's update token, regardless of if the caller also has
@@ -579,6 +588,45 @@ message BatchUpdateWorkUnitsResponse {
 message FinalizeWorkUnitRequest {
   // Resource name of the work unit to finalize.
   string name = 1 [ (google.api.field_behavior) = REQUIRED ];
+
+  // The final state to transition the work unit to.
+  WorkUnit.State state = 2 [ (google.api.field_behavior) = REQUIRED ];
+}
+
+// A request message for FinalizeWorkUnitDescendants RPC.
+//
+// This RPC is idempotent: attempting to finalize an already finalized
+// (or finalizing) work unit will have no effect.
+//
+// Due to the large number of descendent work units that might exist, this
+// RPC is not guaranteed to be atomic.
+message FinalizeWorkUnitDescendantsRequest {
+  // Resource name of the work unit to finalize.
+  string name = 1;
+
+  // The final state to transition the child work units to.
+  // This state is only applied to child work units which have not
+  // been finalized gracefully.
+  WorkUnit.State state = 2 [ (google.api.field_behavior) = REQUIRED ];
+
+  // Describes the scope to finalize.
+  enum FinalizationScope {
+    // The scope is not specified. Do not use.
+    FINALIZATION_SCOPE_UNSPECIFIED = 0;
+
+    // Finalizes all descendant work units that share the same ID prefix as the parent.
+    // This is all descendant work units that have the same update token as the parent.
+    // See CreateWorkUnitRequest.work_unit_id for details about prefixed work unit IDs.
+    //
+    // This is for use by a task scheduling system on the primary work unit for a
+    // task to ensure any work units created and owned by that task are finalized
+    // when the task exits. This helps ensure they are finalized quickly, even if the task
+    // exits in a non-graceful manner.
+    PREFIXED_DESCENDANTS_ONLY = 1;
+  }
+
+  // Specifies the scope of finalization.
+  FinalizationScope finalization_scope = 3;
 }
 
 // A request message for BatchFinalizeWorkUnits RPC.

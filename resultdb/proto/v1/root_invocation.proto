@@ -86,7 +86,7 @@ message RootInvocation {
   }
 
   // Do not use this field, it exists only so that field masks for the old "state"
-  // field can still parse. It will be repurposed soon. Use `finalization_state` instead.
+  // field can still parse. It will be deleted soon. Use `finalization_state` instead.
   State state = 17;
 
   // The realm of the root invocation. This controls the ACLs that apply to the
