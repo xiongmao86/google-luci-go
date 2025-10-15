@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a99643c_bb3848f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-15T17:22:18Z",
+      "side": 1,
+      "message": "This logic only opens the tree if the culprit is a confirmed tree closer after the revert CL submitted. It fully mimics the current gardening process, \"Do not wait for a slow builder to cycle green before reopening if you are reasonably confident you have landed a fix - \"90% confidence\" is an okay threshold for a reopen.\" (go/chrome-gardening-how-to#1-is-the-tree-closed). Most of time this would work fine unless a in-flight build fails again due to the culprit, then the gardener needs to manually open the tree again.",
+      "parentUuid": "76298fcd_e54e4629",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 92
+      },
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a244e260_645711ab",
         "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
         "patchSetId": 3
