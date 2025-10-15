@@ -38,6 +38,19 @@
  * @property {HTMLElement} checkbox
  */
 
+const HELP_DIALOG_HTML = `
+  <div id="help-dialog" class="hidden-element">
+    <p>If you find a bug, please submit a bug ticket here:</p>
+    <a href="https://g-issues.chromium.org/issues/new?component=1925810"
+       target="_blank">
+      Submit Bug Ticket
+    </a>
+    <button id="help-dialog-ok-button" class="google-button">OK</button>
+  </div>
+`;
+
+document.body.insertAdjacentHTML('beforeend', HELP_DIALOG_HTML);
+
 // HTML elements:
 
 const controlsDiv = document.getElementById('controls');
@@ -73,6 +86,9 @@ const alwaysShowActivityManagerCheckbox = document.getElementById(
   'always-show-activity-manager-checkbox');
 const toggleDarkModeCheckbox = document.getElementById(
   'toggle-dark-mode-checkbox');
+const helpButton = document.getElementById('help-button');
+const helpDialog = document.getElementById('help-dialog');
+const helpDialogOkButton = document.getElementById('help-dialog-ok-button');
 const textDisplayArea = document.getElementById('text-display-area');
 
 // Event listeners:
@@ -130,6 +146,14 @@ dropdownHeaderSettings.addEventListener('click', (event) => {
 });
 
 dropdownListSettings.addEventListener('click', handleSettingsOptionClick);
+
+helpButton.addEventListener('click', () => {
+  helpDialog.classList.toggle('hidden-element');
+});
+
+helpDialogOkButton.addEventListener('click', () => {
+  helpDialog.classList.add('hidden-element');
+});
 
 // Global click listener to close dropdowns when clicking outside
 document.addEventListener('click', (event) => {
