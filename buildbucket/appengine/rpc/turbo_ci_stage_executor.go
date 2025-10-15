@@ -1,0 +1,45 @@
+// Copyright 2025 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package rpc
+
+import (
+	"context"
+
+	executorgrpcpb "go.chromium.org/turboci/proto/go/graph/executor/v1/grpcpb"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+
+	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/server/auth"
+)
+
+// TurboCIStageExecutor implements executorgrpcpb.TurboCIStageExecutorServer.
+type TurboCIStageExecutor struct {
+	executorgrpcpb.UnimplementedTurboCIStageExecutorServer
+}
+
+// TurboCIInterceptor is used for all TurboCI Stage executor unary RPCs.
+//
+// It rejects calls that are not from turboCIStagesServiceAccount.
+func TurboCIInterceptor(turboCIStagesServiceAccount string) grpc.UnaryServerInterceptor {
+	return func(ctx context.Context, req any, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (any, error) {
+		user := auth.CurrentIdentity(ctx)
+		if user.Kind() != identity.User || string(user) != turboCIStagesServiceAccount {
+			return nil, status.Errorf(codes.PermissionDenied, "%q is not allowed to access the turboci stage executor", user)
+		}
+		return handler(ctx, req)
+	}
+}
