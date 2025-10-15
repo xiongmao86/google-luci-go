@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed6d03c0_24ad0985",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T07:40:36Z",
+      "side": 1,
+      "message": "I remember prefixed descendants is only designed to be used within the same machine. With this assumption, the task scheduling system (eg. ATP) can\u0027t trigger finalizing of a work unit in tradefed task, even with this option. \n\nThis option is useful on the the top work unit of a tradefed task, to ensure finalizing all its descendants. Is this the intended use case of this option?",
+      "revId": "a51936c7b95666f30605a77cb076c4af380df216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01fcdeaf_2b0e4931",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-15T07:40:36Z",
+      "side": 1,
+      "message": "are we going to validate this?",
+      "revId": "a51936c7b95666f30605a77cb076c4af380df216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
