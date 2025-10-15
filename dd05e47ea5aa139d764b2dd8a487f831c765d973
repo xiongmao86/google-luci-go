@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c49877d7_2834c6d4",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-15T06:36:42Z",
+      "side": 1,
+      "message": "grammar?",
+      "range": {
+        "startLine": 53,
+        "startChar": 42,
+        "endLine": 53,
+        "endChar": 67
+      },
+      "revId": "dd05e47ea5aa139d764b2dd8a487f831c765d973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd2bea99_c111f06b",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-15T06:36:42Z",
+      "side": 1,
+      "message": "These aren\u0027t examples, they are the valid prefixes?",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 13
+      },
+      "revId": "dd05e47ea5aa139d764b2dd8a487f831c765d973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf89701b_051a5840",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-15T06:36:42Z",
+      "side": 1,
+      "message": "TF_ with no suffix is a valid pattern?",
+      "range": {
+        "startLine": 67,
+        "startChar": 13,
+        "endLine": 67,
+        "endChar": 36
+      },
+      "revId": "dd05e47ea5aa139d764b2dd8a487f831c765d973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4866a9d8_5caa3bcd",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-15T06:36:42Z",
+      "side": 1,
+      "message": "Should we introduce a constaint here that a child work unit module must match its parent work unit module (if set)?  This would simplify some of the explanation in the module_shard_key (and probably prevent a whole bunch of bugs).",
+      "revId": "dd05e47ea5aa139d764b2dd8a487f831c765d973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
