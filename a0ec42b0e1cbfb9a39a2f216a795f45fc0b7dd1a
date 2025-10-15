@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f66d0c2_4942be72",
+        "filename": "logdog/appengine/cmd/coordinator/static/static/js/logcat.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2025-10-15T16:13:23Z",
+      "side": 1,
+      "message": "Might make sense to inline this into the .html?",
+      "revId": "a0ec42b0e1cbfb9a39a2f216a795f45fc0b7dd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8528561c_86b3b14c",
+        "filename": "logdog/appengine/cmd/coordinator/static/static/js/logcat.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2025-10-15T16:13:23Z",
+      "side": 1,
+      "message": "nit: remove \"g-\"",
+      "range": {
+        "startLine": 44,
+        "startChar": 21,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "a0ec42b0e1cbfb9a39a2f216a795f45fc0b7dd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a5bda9_70626805",
+        "filename": "logdog/appengine/cmd/coordinator/static/static/js/logcat.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2025-10-15T16:13:23Z",
+      "side": 1,
+      "message": "nit: drop \"Ticket\"",
+      "range": {
+        "startLine": 46,
+        "startChar": 17,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "a0ec42b0e1cbfb9a39a2f216a795f45fc0b7dd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
