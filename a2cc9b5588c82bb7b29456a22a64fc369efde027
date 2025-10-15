@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a5c82e0_0d306456",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T08:01:09Z",
+      "side": 1,
+      "message": "Marked whole FinalizeRootInvocation RPC as deprecated.\n\nYes, I can update the docs.",
+      "parentUuid": "b9cf5a71_b7bc274d",
+      "revId": "a2cc9b5588c82bb7b29456a22a64fc369efde027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "337ba676_a31e058e",
         "filename": "resultdb/proto/v1/recorder.proto",
         "patchSetId": 5
@@ -66,6 +84,30 @@
       "writtenOn": "2025-10-15T06:06:45Z",
       "side": 1,
       "message": "It is not clear to me what the \"same ID prefix\" refers to.",
+      "range": {
+        "startLine": 594,
+        "startChar": 7,
+        "endLine": 594,
+        "endChar": 21
+      },
+      "revId": "a2cc9b5588c82bb7b29456a22a64fc369efde027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "643e0b9f_34c4a6ba",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-15T08:01:09Z",
+      "side": 1,
+      "message": "Updated docs.",
+      "parentUuid": "337ba676_a31e058e",
       "range": {
         "startLine": 594,
         "startChar": 7,
