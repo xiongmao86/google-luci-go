@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aed72a9_64c96711",
+        "filename": "milo/ui/src/test_investigation/components/test_info/overview/ath_button.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-10-15T05:03:16Z",
+      "side": 1,
+      "message": "changed to get rid of the encodeURIComponent - I realized the Params are not encoded as per original fn, otherwise the link is wrong.",
+      "parentUuid": "f6054a8d_590068fa",
+      "range": {
+        "startLine": 139,
+        "startChar": 23,
+        "endLine": 139,
+        "endChar": 26
+      },
+      "revId": "04ccb2a09d2e395104c36354f28abad04b2b7c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a15c6cb0_b0ea6119",
