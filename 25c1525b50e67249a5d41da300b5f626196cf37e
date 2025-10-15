@@ -52,6 +52,24 @@
       "parentUuid": "744f9f1f_d6d5545d",
       "revId": "25c1525b50e67249a5d41da300b5f626196cf37e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36186e75_f7a5aa1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-15T20:35:27Z",
+      "side": 1,
+      "message": "The rationale is in the function documentation itself. The previous version of this, with just a bug and no owner or time bound led to permanent opt outs. Although, to be fair, it does not address your specific concern of the appropriateness of the mechanism used.\n\nHere\u0027s what I would say:\n\n1) An argument for why non-CI tests shouldn\u0027t exist permanently\n\nWe\u0027ve been able to maintain this for ten years at least. There are some tests that are always run in CQ but there were no tests that were never run in CQ until recently. I think it makes the mental model of what tests are run where easier if every test that exists is run in CQ. And I think it\u0027s an achievable goal.\n\n2) Why is it okay to break the tree depending on what time it is?\n\nIt breaks the tree in a transparent enough way that anyone can reopen it, or remove the test, or whatever.\n\nIt also establishes a clear owner for who is responsible for reopening the tree.\n\n3) How does this work with tests that manipulate time?\n\nThe standard library go time thing is not mockable. The test would have to modify the system time, which none of them do.",
+      "parentUuid": "2459bcd3_b1bad5a8",
+      "revId": "25c1525b50e67249a5d41da300b5f626196cf37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
