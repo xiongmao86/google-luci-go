@@ -414,3 +414,11 @@ export function getAndroidTestHubUrl(inputParams: AndroidTestHubQueryParams) {
 
   return `${ANDROID_BUILD_CORP_HOST}/builds/tests/search?${params.toString()}`;
 }
+
+export function getAnTSInvocationId(invocationName: string) {
+  const prefix = 'ants-';
+  if (invocationName.startsWith(prefix)) {
+    invocationName = invocationName.slice(prefix.length);
+  }
+  return invocationName;
+}
