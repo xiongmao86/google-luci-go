@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fec407e8_093d356a",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-16T04:27:41Z",
+      "side": 1,
+      "message": "nit: can we be consistent and export all the options in this struct? (or not)",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 2
+      },
+      "revId": "50a2982589e265820429d422e55bbe8ff89f2f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c78d075_6fe9debb",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-16T04:27:41Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 266,
+        "startChar": 1,
+        "endLine": 266,
+        "endChar": 2
+      },
+      "revId": "50a2982589e265820429d422e55bbe8ff89f2f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1417f1b7_cbdf9046",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-16T04:27:41Z",
+      "side": 1,
+      "message": "clar: which RPC?",
+      "range": {
+        "startLine": 324,
+        "startChar": 71,
+        "endLine": 324,
+        "endChar": 78
+      },
+      "revId": "50a2982589e265820429d422e55bbe8ff89f2f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65bbcd76_44f2f3b5",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-16T04:27:41Z",
+      "side": 1,
+      "message": "Add a comment like:\n```\n// Publish a finalized root invocation transactionally.\n```",
+      "range": {
+        "startLine": 332,
+        "startChar": 15,
+        "endLine": 332,
+        "endChar": 45
+      },
+      "revId": "50a2982589e265820429d422e55bbe8ff89f2f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
