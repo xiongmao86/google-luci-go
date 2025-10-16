@@ -56,6 +56,30 @@
       },
       "revId": "fd5c292026b7749dc87b86c20b4cf6444aaa5aca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54e1548b_4eebdc5c",
+        "filename": "scripts/golangci/project.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-16T03:54:38Z",
+      "side": 1,
+      "message": "yeah that sounds right to me, too",
+      "parentUuid": "36b92596_79d86257",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 41
+      },
+      "revId": "fd5c292026b7749dc87b86c20b4cf6444aaa5aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
