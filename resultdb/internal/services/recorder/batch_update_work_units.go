@@ -133,7 +133,7 @@ func updateWorkUnits(ctx context.Context, requests []*pb.UpdateWorkUnitRequest, 
 				ms = append(ms, updateMutations...)
 				// Trigger finalization task, when the work unit is updated to finalizing.
 				if updatedWURow.FinalizationState == pb.WorkUnit_FINALIZING {
-					tasks.StartInvocationFinalization(ctx, wuIDs[i].LegacyInvocationID())
+					tasks.ScheduleWorkUnitFinalization(ctx, wuIDs[i])
 					shouldFinalizeWUs[i] = true
 				}
 			}

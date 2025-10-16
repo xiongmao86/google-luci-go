@@ -323,11 +323,12 @@ func (w *WorkUnitRow) toLegacyInclusionMutation() *spanner.Mutation {
 func MarkFinalizing(id ID) []*spanner.Mutation {
 	ms := make([]*spanner.Mutation, 0, 2)
 	ms = append(ms, spanutil.UpdateMap("WorkUnits", map[string]any{
-		"RootInvocationShardId": id.RootInvocationShardID(),
-		"WorkUnitId":            id.WorkUnitID,
-		"State":                 pb.WorkUnit_FINALIZING,
-		"LastUpdated":           spanner.CommitTimestamp,
-		"FinalizeStartTime":     spanner.CommitTimestamp,
+		"RootInvocationShardId":  id.RootInvocationShardID(),
+		"WorkUnitId":             id.WorkUnitID,
+		"State":                  pb.WorkUnit_FINALIZING,
+		"LastUpdated":            spanner.CommitTimestamp,
+		"FinalizeStartTime":      spanner.CommitTimestamp,
+		"FinalizerCandidateTime": spanner.CommitTimestamp,
 	}))
 	ms = append(ms, invocations.MarkFinalizing(id.LegacyInvocationID()))
 	return ms

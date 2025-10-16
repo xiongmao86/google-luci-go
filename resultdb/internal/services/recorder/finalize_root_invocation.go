@@ -51,12 +51,17 @@ func (s *recorderServer) FinalizeRootInvocation(ctx context.Context, in *pb.Fina
 		if err != nil {
 			return err
 		}
+		wuState, err := workunits.ReadFinalizationState(ctx, rootWorkUnitID)
+		if err != nil {
+			return err
+		}
 		if invRow.FinalizationState == pb.RootInvocation_ACTIVE {
 			// Finalize as requested.
 			span.BufferWrite(ctx, rootinvocations.MarkFinalizing(rootInvocationID)...)
 			invRow.FinalizationState = pb.RootInvocation_FINALIZING
 
-			tasks.StartInvocationFinalization(ctx, rootInvocationID.LegacyInvocationID())
+			// Not schedule the legacy finalizer task. We are deprecating this RPC soon.
+			// This means some root invocation can stuck in the FINALIZING state.
 		} else {
 			// Finalization already started. Do not start finalization
 			// again as doing so would overwrite the existing FinalizeStartTime
@@ -65,13 +70,9 @@ func (s *recorderServer) FinalizeRootInvocation(ctx context.Context, in *pb.Fina
 		}
 
 		if in.FinalizationScope == pb.FinalizeRootInvocationRequest_INCLUDE_ROOT_WORK_UNIT {
-			wuState, err := workunits.ReadFinalizationState(ctx, rootWorkUnitID)
-			if err != nil {
-				return err
-			}
 			if wuState == pb.WorkUnit_ACTIVE {
 				span.BufferWrite(ctx, workunits.MarkFinalizing(rootWorkUnitID)...)
-				tasks.StartInvocationFinalization(ctx, rootWorkUnitID.LegacyInvocationID())
+				tasks.ScheduleWorkUnitFinalization(ctx, rootWorkUnitID)
 			} else {
 				// Finalization already started. Do not start finalization again
 				// for the same reasons as for root invocations.
