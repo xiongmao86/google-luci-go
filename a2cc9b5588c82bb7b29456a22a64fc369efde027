@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b898505_9cad3776",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-16T03:54:23Z",
+      "side": 1,
+      "message": "Correct, it will not be necessary to finalize root invocations separately - they will finalize when the root work unit finalizes.",
+      "parentUuid": "bafb71b5_192ab410",
+      "revId": "a2cc9b5588c82bb7b29456a22a64fc369efde027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "337ba676_a31e058e",

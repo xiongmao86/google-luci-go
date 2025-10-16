@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "048d2d0a_0c85271d",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-16T03:54:23Z",
+      "side": 1,
+      "message": "Reworded. The intent is that ATE can speculatively clean-up after tradefed.",
+      "parentUuid": "ed6d03c0_24ad0985",
+      "revId": "a51936c7b95666f30605a77cb076c4af380df216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01fcdeaf_2b0e4931",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-15T07:40:36Z",
       "side": 1,
       "message": "are we going to validate this?",
+      "revId": "a51936c7b95666f30605a77cb076c4af380df216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8cfe8a9_66d123b7",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-16T03:54:23Z",
+      "side": 1,
+      "message": "Not currently planning to.",
+      "parentUuid": "01fcdeaf_2b0e4931",
       "revId": "a51936c7b95666f30605a77cb076c4af380df216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
