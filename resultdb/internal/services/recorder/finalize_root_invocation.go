@@ -24,6 +24,7 @@ import (
 	"go.chromium.org/luci/server/span"
 
 	"go.chromium.org/luci/resultdb/internal/rootinvocations"
+	"go.chromium.org/luci/resultdb/internal/services/finalizer"
 	"go.chromium.org/luci/resultdb/internal/tasks"
 	"go.chromium.org/luci/resultdb/internal/workunits"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
@@ -51,12 +52,24 @@ func (s *recorderServer) FinalizeRootInvocation(ctx context.Context, in *pb.Fina
 		if err != nil {
 			return err
 		}
+		wuState, err := workunits.ReadFinalizationState(ctx, rootWorkUnitID)
+		if err != nil {
+			return err
+		}
 		if invRow.FinalizationState == pb.RootInvocation_ACTIVE {
 			// Finalize as requested.
 			span.BufferWrite(ctx, rootinvocations.MarkFinalizing(rootInvocationID)...)
 			invRow.FinalizationState = pb.RootInvocation_FINALIZING
 
-			tasks.StartInvocationFinalization(ctx, rootInvocationID.LegacyInvocationID())
+			// tasks.StartInvocationFinalization(ctx, rootInvocationID.LegacyInvocationID())
+			// check if root work unit finalized
+			if wuState == pb.WorkUnit_FINALIZED {
+				mutation, err := finalizer.FinalizeRootInvocation(ctx, rootInvocationID, s.ResultDBHostname)
+				if err != nil {
+					return err
+				}
+				span.BufferWrite(ctx, mutation...)
+			}
 		} else {
 			// Finalization already started. Do not start finalization
 			// again as doing so would overwrite the existing FinalizeStartTime
@@ -65,10 +78,6 @@ func (s *recorderServer) FinalizeRootInvocation(ctx context.Context, in *pb.Fina
 		}
 
 		if in.FinalizationScope == pb.FinalizeRootInvocationRequest_INCLUDE_ROOT_WORK_UNIT {
-			wuState, err := workunits.ReadFinalizationState(ctx, rootWorkUnitID)
-			if err != nil {
-				return err
-			}
 			if wuState == pb.WorkUnit_ACTIVE {
 				span.BufferWrite(ctx, workunits.MarkFinalizing(rootWorkUnitID)...)
 				tasks.StartInvocationFinalization(ctx, rootWorkUnitID.LegacyInvocationID())

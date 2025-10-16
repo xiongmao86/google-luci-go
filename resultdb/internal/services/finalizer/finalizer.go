@@ -59,8 +59,9 @@ func InitServer(srv *server.Server, opts Options) {
 		return tryFinalizeInvocation(ctx, invocations.ID(task.InvocationId), opts)
 	})
 	tasks.FinalizeWorkUnitsTask.AttachHandler(func(ctx context.Context, msg proto.Message) error {
-		// TODO: implement the work unit finalizer.
-		return nil
+		task := msg.(*taskspb.SweepWorkUnitsForFinalization)
+		taskOpts := sweepWorkUnitsForFinalizationOptions{ResultDBHostname: opts.ResultDBHostname}
+		return sweepWorkUnitsForFinalization(ctx, rootinvocations.ID(task.RootInvocationId), task.SequenceNumber, taskOpts)
 	})
 }
 
