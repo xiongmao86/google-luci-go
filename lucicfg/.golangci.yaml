@@ -40,6 +40,8 @@ formatters:
         - standard
         # All packages that didn't fit other categories, usually third party.
         - default
+        # TurboCI imports.
+        - prefix(go.chromium.org/turboci)
         # All other luci-go imports.
         - prefix(go.chromium.org/luci)
         # Imports from the local package tree.
