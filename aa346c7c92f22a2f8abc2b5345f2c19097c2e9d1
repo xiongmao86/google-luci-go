@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "687c361b_87988b41",
+        "filename": "buildbucket/appengine/frontend/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-16T00:45:39Z",
+      "side": 1,
+      "message": "probably should reject empty - I think the interceptor will turn everything into an error anyway",
+      "revId": "aa346c7c92f22a2f8abc2b5345f2c19097c2e9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
