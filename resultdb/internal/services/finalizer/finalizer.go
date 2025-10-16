@@ -59,8 +59,9 @@ func InitServer(srv *server.Server, opts Options) {
 		return tryFinalizeInvocation(ctx, invocations.ID(task.InvocationId), opts)
 	})
 	tasks.FinalizeWorkUnitsTask.AttachHandler(func(ctx context.Context, msg proto.Message) error {
-		// TODO: implement the work unit finalizer.
-		return nil
+		task := msg.(*taskspb.SweepWorkUnitsForFinalization)
+		taskOpts := sweepWorkUnitsForFinalizationOptions{ResultDBHostname: opts.ResultDBHostname}
+		return sweepWorkUnitsForFinalization(ctx, rootinvocations.ID(task.RootInvocationId), task.SequenceNumber, taskOpts)
 	})
 }
 
@@ -110,6 +111,11 @@ func InitServer(srv *server.Server, opts Options) {
 // If the invocation is too early to finalize, logs the reason and returns nil.
 // Idempotent.
 func tryFinalizeInvocation(ctx context.Context, invID invocations.ID, opts Options) error {
+
+	if invID.IsRootInvocation() || invID.IsWorkUnit() {
+		return tq.Fatal.Apply(errors.Fmt("root invocation and work units shouldn't use legacy finalizer"))
+	}
+
 	// The check whether the invocation is ready to finalize involves traversing
 	// the invocation graph and reading Invocations.State column. Doing so in a
 	// RW transaction will cause contention. Fortunately, once an invocation

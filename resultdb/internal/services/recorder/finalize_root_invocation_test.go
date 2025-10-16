@@ -135,13 +135,11 @@ func TestFinalizeRootInvocation(t *testing.T) {
 				assert.Loosely(t, wuRow.FinalizationState, should.Match(pb.WorkUnit_FINALIZING))
 				assert.Loosely(t, wuRow.LastUpdated, should.Match(finalizeTime))
 				assert.Loosely(t, wuRow.FinalizeStartTime, should.Match(spanner.NullTime{Valid: true, Time: finalizeTime}))
+				assert.Loosely(t, wuRow.FinalizerCandidateTime, should.Match(spanner.NullTime{Valid: true, Time: finalizeTime}))
 
-				// Enqueued the finalization task for the legacy invocation.
+				// Enqueued the work unit finalization task.
 				expectedTasks := []protoreflect.ProtoMessage{
-					&taskspb.RunExportNotifications{InvocationId: string(rootWorkUnitID.LegacyInvocationID())},
-					&taskspb.TryFinalizeInvocation{InvocationId: string(rootWorkUnitID.LegacyInvocationID())},
-					&taskspb.RunExportNotifications{InvocationId: string(rootInvID.LegacyInvocationID())},
-					&taskspb.TryFinalizeInvocation{InvocationId: string(rootInvID.LegacyInvocationID())},
+					&taskspb.SweepWorkUnitsForFinalization{RootInvocationId: string(rootInvID), SequenceNumber: 1},
 				}
 				assert.Loosely(t, sched.Tasks().Payloads(), should.Match(expectedTasks))
 
