@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a29e8d94_d14194b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-10-16T04:43:13Z",
+      "side": 1,
+      "message": "https://screenshot.googleplex.com/3pWFBCA2jsB8xAo",
+      "revId": "053e382df1c5bb6f116b10e4803221d06713446f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3add37c1_2556dd2a",
+        "filename": "milo/ui/src/test_investigation/components/test_info/test_info_header.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2025-10-16T04:43:13Z",
+      "side": 1,
+      "message": "From what I can see in the Android Code it doesn\u0027t link to anything if more than 1 build (but I cannot find an actual example page). However in the figma it is displayed like a link.\nIs it OK if I just link to the first extra build? \nI think there is also a tooltip but I might leave that for later.",
+      "range": {
+        "startLine": 72,
+        "startChar": 29,
+        "endLine": 72,
+        "endChar": 54
+      },
+      "revId": "053e382df1c5bb6f116b10e4803221d06713446f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
