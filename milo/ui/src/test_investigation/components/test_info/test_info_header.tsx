@@ -29,6 +29,7 @@ import {
 } from '@/test_investigation/context';
 import { AnyInvocation } from '@/test_investigation/utils/invocation_utils';
 import {
+  getBuildDetailsUrl,
   getCommitGitilesUrlFromInvocation,
   getCommitInfoFromInvocation,
   getFullMethodName,
@@ -64,6 +65,15 @@ export function TestInfoHeader() {
   // TODO(b/445559255): update copied text when module page is available.
   const fullMethodName = getFullMethodName(testVariant);
 
+  const primaryBuildId = invocation.properties?.primaryBuild?.buildId;
+  const primaryBuildTarget = invocation.properties?.primaryBuild?.buildTarget;
+  let extraBuildId;
+  let extraBuildTarget;
+  if (invocation.properties?.extraBuilds.length === 1) {
+    extraBuildId = invocation.properties.extraBuilds[0].buildId;
+    extraBuildTarget = invocation.properties?.extraBuilds[0].buildTarget;
+  }
+
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, pl: 3 }}>
       <TestInfoBreadcrumbs
@@ -93,6 +103,28 @@ export function TestInfoHeader() {
               rel="noopener noreferrer"
             >
               {commitInfo}
+            </Link>
+          </SummaryLineItem>
+        )}
+        {primaryBuildId && primaryBuildTarget && (
+          <SummaryLineItem label="Build">
+            <Link
+              href={getBuildDetailsUrl(primaryBuildId, primaryBuildTarget)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {primaryBuildId}
+            </Link>
+          </SummaryLineItem>
+        )}
+        {extraBuildId && extraBuildTarget && (
+          <SummaryLineItem label="Extra Build">
+            <Link
+              href={getBuildDetailsUrl(extraBuildId, extraBuildTarget)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {extraBuildId}
             </Link>
           </SummaryLineItem>
         )}
