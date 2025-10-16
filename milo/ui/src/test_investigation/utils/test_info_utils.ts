@@ -361,3 +361,11 @@ export function isAnTSInvocation(invocationName: string) {
   }
   return false;
 }
+
+export function getAnTSInvocationId(invocationName: string) {
+  const prefix = 'ants-';
+  if (invocationName.startsWith(prefix)) {
+    invocationName = invocationName.slice(prefix.length);
+  }
+  return invocationName;
+}
