@@ -152,12 +152,14 @@ func enforce(ctx context.Context, shard, limit int) (int, error) {
 				// This also updates the legacy invocation.
 				span.BufferWrite(ctx, rootinvocations.MarkFinalizing(rootinvocations.MustParseLegacyInvocationID(id))...)
 			} else if id.IsWorkUnit() {
+				wuID := workunits.MustParseLegacyInvocationID(id)
 				// This also updates the legacy invocation.
-				span.BufferWrite(ctx, workunits.MarkFinalizing(workunits.MustParseLegacyInvocationID(id))...)
+				span.BufferWrite(ctx, workunits.MarkFinalizing(wuID)...)
+				tasks.ScheduleWorkUnitsFinalization(ctx, wuID.RootInvocationID)
 			} else {
 				span.BufferWrite(ctx, invocations.MarkFinalizing(id))
+				tasks.StartInvocationFinalization(ctx, id)
 			}
-			tasks.StartInvocationFinalization(ctx, id)
 			return nil
 		})
 		if err == nil {

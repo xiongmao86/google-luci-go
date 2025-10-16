@@ -103,10 +103,7 @@ func TestDeadlineEnforcer(t *testing.T) {
 			}
 
 			expectedTasks := []protoreflect.ProtoMessage{
-				&taskspb.RunExportNotifications{InvocationId: string(expiredWorkUnitID.LegacyInvocationID())},
-				&taskspb.TryFinalizeInvocation{InvocationId: string(expiredWorkUnitID.LegacyInvocationID())},
-				&taskspb.RunExportNotifications{InvocationId: string(expiredRootInvocationID.LegacyInvocationID())},
-				&taskspb.TryFinalizeInvocation{InvocationId: string(expiredRootInvocationID.LegacyInvocationID())},
+				&taskspb.SweepWorkUnitsForFinalization{RootInvocationId: string(expiredRootInvocationID), SequenceNumber: 1},
 			}
 			assert.That(t, sched.Tasks().Payloads(), should.Match(expectedTasks))
 
