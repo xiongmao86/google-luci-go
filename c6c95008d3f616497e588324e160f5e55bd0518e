@@ -16,6 +16,24 @@
       "message": "`HttpErrorGeneral: 451 unknown - GET https://npm.skia.org/luci-milo/@faker-js/faker/-/faker-10.1.0.tgz`\n\nHmmm I\u0027ll take a look at this tomorrow.",
       "revId": "c6c95008d3f616497e588324e160f5e55bd0518e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adcbcffd_ac5f8273",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-16T17:20:07Z",
+      "side": 1,
+      "message": "Based on https://chromium.googlesource.com/infra/luci/luci-go/+/HEAD/milo/ui/docs/guides/new_dependencies.md, I think it\u0027s because version 10.1.0 of faker is too recent (2 days ago). So reverted back to 10.0.0.",
+      "parentUuid": "8de62843_68686c8d",
+      "revId": "c6c95008d3f616497e588324e160f5e55bd0518e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
