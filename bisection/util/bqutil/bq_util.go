@@ -36,6 +36,52 @@ import (
 // This is very similar to TestFailureAnalysisToPb in protoutil, but we intentionally
 // keep them separate because they are for 2 different purposes.
 // It gives us the flexibility to change one without affecting the others.
+func CompileFailureAnalysisToBqRow(ctx context.Context, cfa *model.CompileFailureAnalysis) (*bqpb.CompileAnalysisRow, error) {
+	// Make sure that the analysis has ended.
+	if cfa.RunStatus != pb.AnalysisRunStatus_ENDED {
+		return nil, errors.Fmt("analysis %d has not ended", cfa.Id)
+	}
+	compileFailure, err := datastoreutil.GetCompileFailureForAnalysis(ctx, cfa)
+	if err != nil {
+		return nil, errors.Fmt("get compile failure for analysis: %w", err)
+	}
+
+	fb, err := datastoreutil.GetBuild(c, cfa.CompileFailure.Parent().IntID())
+	if err != nil {
+		return errors.Fmt("getBuild: %w", err)
+	}
+	if fb == nil {
+		return fmt.Errorf("couldn't find build for analysis %d", cfa.Id)
+	}
+
+	result := &bqpb.CompileAnalysisRow{
+		Project:     fb.Project,
+		AnalysisId:  compileFailure.Id,
+		CreatedTime: timestamppb.New(cfa.CreateTime),
+		StartTime:   timestamppb.New(cfa.StartTime),
+		EndTime:     timestamppb.New(cfa.EndTime),
+		Status:      cfa.Status,
+		RunStatus:   cfa.RunStatus,
+		Builder:  fb,
+		BuildFailure: compileFailure,
+		StartGitilesCommit: fb.Input.GetGitilesCommit(),
+		EndGitilesCommit:   fb.Input.GetGitilesCommit(),
+		SampleBbid:         fb.Id,
+	}
+  // TODO(jiameil): Add nthsection result to the result.
+  // TODO(jiameil): Add culprit to the result.
+
+	ga, err := datastoreutil.GetGenAIAnalysis(ctx, cfa)
+	if err != nil {
+		return nil, errors.Annotate(err, "get genai result for analysis %d", cfa.Id).Err()
+	}
+	if ga != nil {
+		result.GenaiResult = ga
+	}
+
+	return result, nil
+}
+
 func TestFailureAnalysisToBqRow(ctx context.Context, tfa *model.TestFailureAnalysis) (*bqpb.TestAnalysisRow, error) {
 	// Make sure that the analysis has ended.
 	if !tfa.HasEnded() {
