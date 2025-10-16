@@ -16,10 +16,17 @@ package tasks
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/binary"
+	"fmt"
+	"time"
 
+	"cloud.google.com/go/spanner"
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/resultdb/internal/invocations"
+	"go.chromium.org/luci/resultdb/internal/rootinvocations"
 	"go.chromium.org/luci/resultdb/internal/services/exportnotifier"
 	"go.chromium.org/luci/resultdb/internal/tasks/taskspb"
 
@@ -59,6 +66,9 @@ var FinalizeWorkUnitsTask = tq.RegisterTaskClass(tq.TaskClass{
 // is no better package at the moment. Keep it here for now, but consider a
 // new package as the code base grows.
 func StartInvocationFinalization(ctx context.Context, id invocations.ID) {
+	if id.IsRootInvocation() || id.IsWorkUnit() {
+		panic("root invocation and work units shouldn't use legacy finalizer")
+	}
 	tq.MustAddTask(ctx, &tq.Task{
 		Payload: &taskspb.TryFinalizeInvocation{InvocationId: string(id)},
 		Title:   string(id),
@@ -69,4 +79,48 @@ func StartInvocationFinalization(ctx context.Context, id invocations.ID) {
 	exportnotifier.EnqueueTask(ctx, &taskspb.RunExportNotifications{
 		InvocationId: string(id),
 	})
+}
+
+func ScheduleWorkUnitsFinalization(ctx context.Context, rootInvocationID rootinvocations.ID) (*spanner.Mutation, error) {
+	taskState, err := rootinvocations.ReadFinalizerTaskState(ctx, rootInvocationID)
+	if err != nil {
+		return nil, err
+	}
+	if taskState.Pending {
+		// An task has already been scheduled.
+		return nil, nil
+	}
+	// No task has been scheduled, schedule a new task with delay and increment the sequence number.
+	newSequence := taskState.Sequence + 1
+	tq.MustAddTask(ctx, &tq.Task{
+		Payload: &taskspb.SweepWorkUnitsForFinalization{
+			RootInvocationId: string(rootInvocationID),
+			SequenceNumber:   newSequence,
+		},
+		Title: fmt.Sprintf("%s-seq-%d", rootInvocationID, newSequence),
+		ETA:   nextMinuteBoundaryWithOffset(ctx, rootInvocationID),
+	})
+
+	ms := rootinvocations.SetFinalizerPending(rootInvocationID, newSequence)
+	return ms, nil
+}
+
+// nextMinuteBoundaryWithOffset calculates the next available minute boundary
+// plus a deterministic offset based on the invocation ID.
+// For example, if the offset is 15000 ms, and current time is 10:30:, then the result is 10:30:15.
+// This is used to calculate an ETA for a task, spreading the load by ensuring
+// not all tasks start at the exact beginning of a minute.
+func nextMinuteBoundaryWithOffset(ctx context.Context, id rootinvocations.ID) time.Time {
+	// Offset is calculated based on the hash of root invocation id.
+	hash := sha256.Sum256([]byte(id))
+	hashInt := binary.BigEndian.Uint32(hash[:4])
+	offsetMillis := hashInt % 60000
+	offsetDuration := time.Duration(offsetMillis) * time.Millisecond
+
+	now := clock.Now(ctx)
+	thisMinuteWithOffset := now.Truncate(time.Minute).Add(offsetDuration)
+	if now.Before(thisMinuteWithOffset) {
+		return thisMinuteWithOffset
+	}
+	return thisMinuteWithOffset.Add(time.Minute)
 }
