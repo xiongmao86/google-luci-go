@@ -60,7 +60,7 @@ func (s *recorderServer) FinalizeWorkUnit(ctx context.Context, in *pb.FinalizeWo
 		span.BufferWrite(ctx, workunits.MarkFinalizing(wuID)...)
 		wuRow.FinalizationState = pb.WorkUnit_FINALIZING
 
-		tasks.StartInvocationFinalization(ctx, wuID.LegacyInvocationID())
+		tasks.ScheduleWorkUnitFinalization(ctx, wuID)
 		return nil
 	})
 	if err != nil {

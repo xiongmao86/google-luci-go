@@ -63,7 +63,7 @@ func (s *recorderServer) BatchFinalizeWorkUnits(ctx context.Context, in *pb.Batc
 			span.BufferWrite(ctx, workunits.MarkFinalizing(wuRow.ID)...)
 			wuRow.FinalizationState = pb.WorkUnit_FINALIZING
 
-			tasks.StartInvocationFinalization(ctx, wuRow.ID.LegacyInvocationID())
+			tasks.ScheduleWorkUnitFinalization(ctx, wuRow.ID)
 		}
 		return nil
 	})
