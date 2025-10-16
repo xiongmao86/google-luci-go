@@ -56,6 +56,11 @@ type Options struct {
 	// MaxArtifactContentStreamLength is the maximum size of an artifact content
 	// to accept via streaming API.
 	MaxArtifactContentStreamLength int64
+
+	// Hostname of the luci.resultdb.v1.ResultDB service which can be
+	// queried to fetch the details of invocations being sent via pubsub.
+	// E.g. "results.api.cr.dev".
+	ResultDBHostname string
 }
 
 // InitServer initializes a recorder server.

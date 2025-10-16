@@ -42,6 +42,12 @@ func main() {
 		64*1024*1024, // 64 MiB
 		"Maximum length of an artifact content stream to accept",
 	)
+	flag.StringVar(
+		&opts.ResultDBHostname,
+		"resultdb-host",
+		"",
+		"The hostname of the luci.resultdb.v1.ResultDB service instance, e.g results.api.cr.dev",
+	)
 
 	artifactcontent.RegisterRBEInstanceFlag(flag.CommandLine, &opts.ArtifactRBEInstance)
 
