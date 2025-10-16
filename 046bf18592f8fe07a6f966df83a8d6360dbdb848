@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080949e9_eaf46d45",
+        "filename": "milo/ui/package.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-16T06:03:47Z",
+      "side": 1,
+      "message": "This library doesn\u0027t seem to do much.  Can you please make sure to remove it once you no longer need it?\n\nIt would be better to eliminate it from future package updates.",
+      "revId": "046bf18592f8fe07a6f966df83a8d6360dbdb848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
