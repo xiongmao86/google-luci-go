@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "77b36e14_18f24f99",
+        "filename": "buildbucket/appengine/frontend/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-10-16T18:15:07Z",
+      "side": 1,
+      "message": "Ah I got it now. I\u0027ll change the code to match what I was saying in the previous reply.",
+      "parentUuid": "41e0fc88_458c0066",
+      "revId": "aa346c7c92f22a2f8abc2b5345f2c19097c2e9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0c470bdc_5cdf1867",
         "filename": "buildbucket/appengine/rpc/turbo_ci_stage_executor.go",
         "patchSetId": 6
@@ -49,6 +67,30 @@
       "writtenOn": "2025-10-16T17:51:45Z",
       "side": 1,
       "message": "Note this will panic (on server startup) if `turboCIStagesServiceAccount` is `\"\"`, i.e. no flag was passed. Don\u0027t know if we care or not.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 71
+      },
+      "revId": "aa346c7c92f22a2f8abc2b5345f2c19097c2e9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c9bf478_632e623e",
+        "filename": "buildbucket/appengine/rpc/turbo_ci_stage_executor.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-10-16T18:15:07Z",
+      "side": 1,
+      "message": "Replaced the panic with a log and make sure all calls to TurboCI Stage Executor will be rejected.",
+      "parentUuid": "0c470bdc_5cdf1867",
       "range": {
         "startLine": 42,
         "startChar": 2,
