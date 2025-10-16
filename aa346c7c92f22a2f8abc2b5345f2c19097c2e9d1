@@ -16,6 +16,24 @@
       "message": "probably should reject empty - I think the interceptor will turn everything into an error anyway",
       "revId": "aa346c7c92f22a2f8abc2b5345f2c19097c2e9d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41e0fc88_458c0066",
+        "filename": "buildbucket/appengine/frontend/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-10-16T00:56:57Z",
+      "side": 1,
+      "message": "I\u0027m not following, What do you mean by reject empty?\n\nif this flag is empty, it\u0027ll just return Permission errors to all calls to TurboCIStageExecutor, the rest of Buildbucket is not affected.",
+      "parentUuid": "687c361b_87988b41",
+      "revId": "aa346c7c92f22a2f8abc2b5345f2c19097c2e9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
