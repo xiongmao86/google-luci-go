@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f31379e_04116503",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-16T04:16:40Z",
+      "side": 1,
+      "message": "@mdraz@google.com how do we feel about markdown over plain text and HTML?\n\nThis is consistent with buildbucket so will allow us to map buildbucket builds over more easily when we migrate them to work units.\n\nPrecedent from other systems (e.g. Sponge) is for a plain text string.",
+      "range": {
+        "startLine": 151,
+        "startChar": 9,
+        "endLine": 151,
+        "endChar": 25
+      },
+      "revId": "7a416aefb7db3a92c4b5ec7edae821df2c19598e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
