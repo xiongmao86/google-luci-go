@@ -25,6 +25,8 @@ import { ReactNode } from 'react';
 
 import { TreeData } from '@/common/components/log_viewer/virtual_tree/types';
 import { VirtualTreeNodeActions } from '@/common/components/log_viewer/virtual_tree/virtual_tree';
+import { useInvocation } from '@/test_investigation/context';
+import { isAnTSInvocation } from '@/test_investigation/utils/test_info_utils';
 
 import { ArtifactTreeNodeData } from '../../types';
 import { getArtifactType } from '../artifact_utils';
@@ -138,12 +140,15 @@ export function ArtifactTreeNode({
   const isFolder = !row.isLeafNode;
   const backgroundColor = getNodeBackground(context, theme);
   const artifactType = isFolder ? null : getArtifactType(row.name);
+  const invocation = useInvocation();
 
   const totalPaddingLeft =
     row.level * LEVEL_INDENTATION_SIZE + CONTENT_INTERNAL_OFFSET_LEFT;
 
   const isUnsupportedLink =
     !isFolder && !row.data.viewingSupported && !row.data.isSummary;
+
+  const isAnTs = isAnTSInvocation(invocation.name);
 
   const handleToggle = (event: React.MouseEvent) => {
     event.stopPropagation();
@@ -270,10 +275,11 @@ export function ArtifactTreeNode({
             fontSize: '14px',
             lineHeight: '20px',
             letterSpacing: '0.2px',
-            color: isUnsupportedLink
-              ? theme.palette.primary.main
-              : theme.palette.text.primary,
-            textDecoration: isUnsupportedLink ? 'underline' : 'none',
+            color:
+              isUnsupportedLink || isAnTs
+                ? theme.palette.primary.main
+                : theme.palette.text.primary,
+            textDecoration: isUnsupportedLink || isAnTs ? 'underline' : 'none',
             flexGrow: 1,
             wordBreak: 'break-word',
           }}

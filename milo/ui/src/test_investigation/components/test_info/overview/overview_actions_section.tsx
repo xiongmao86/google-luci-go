@@ -32,6 +32,9 @@ export function OverviewActionsSection() {
   const testVariant = useTestVariant();
   const invocation = useInvocation();
 
+  console.log(testVariant);
+  console.log(invocation);
+
   const builder = getVariantValue(testVariant.variant, 'builder');
 
   const fileBugUrl = useMemo(
