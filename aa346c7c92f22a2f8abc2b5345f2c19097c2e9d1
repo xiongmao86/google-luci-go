@@ -34,6 +34,29 @@
       "parentUuid": "687c361b_87988b41",
       "revId": "aa346c7c92f22a2f8abc2b5345f2c19097c2e9d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c470bdc_5cdf1867",
+        "filename": "buildbucket/appengine/rpc/turbo_ci_stage_executor.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-16T17:51:45Z",
+      "side": 1,
+      "message": "Note this will panic (on server startup) if `turboCIStagesServiceAccount` is `\"\"`, i.e. no flag was passed. Don\u0027t know if we care or not.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 71
+      },
+      "revId": "aa346c7c92f22a2f8abc2b5345f2c19097c2e9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
