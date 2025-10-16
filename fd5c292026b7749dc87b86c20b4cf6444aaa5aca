@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "fd5c292026b7749dc87b86c20b4cf6444aaa5aca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "727b8441_f5e94f77",
+        "filename": "scripts/golangci/project.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-16T01:07:41Z",
+      "side": 1,
+      "message": "Also need to update https://chromium.googlesource.com/infra/luci/luci-go/+/refs/changes/83/7047483/1/scripts/golangci/library.yaml in a similar way",
+      "revId": "fd5c292026b7749dc87b86c20b4cf6444aaa5aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b92596_79d86257",
+        "filename": "scripts/golangci/project.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-16T01:07:41Z",
+      "side": 1,
+      "message": "I\u0027m not sure they are worthy to be moved into a dedicated block. How about grouping them with other go.chromium.org imports, basically:\n\n```\n  # All Chromium imports (including luci-go).\n  - prefix(go.chromium.org)\n  # Imports from the local package tree.\n  - prefix(go.chromium.org/luci/${root})\n```\n\nI think it will be good enough...",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 41
+      },
+      "revId": "fd5c292026b7749dc87b86c20b4cf6444aaa5aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
