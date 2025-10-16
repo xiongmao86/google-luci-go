@@ -199,6 +199,24 @@
       "parentUuid": "4866a9d8_5caa3bcd",
       "revId": "dd05e47ea5aa139d764b2dd8a487f831c765d973",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "522404ef_37d1a52b",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-16T05:56:20Z",
+      "side": 1,
+      "message": "yes, I guess the ordering sucks.\n\n1. doesn\u0027t buy us anything\n2. Is what I assumed, but I guess there are valid use cases where this ordering might need to be broken?\n3. Introducing error states here would be a nightmare in other areas of the system\n4. as for 3\n5. Just sounds expensive.\n\nI gues if we are not sure the ordering in 2 can be enforced we should just leave it to the uploaders discretion.",
+      "parentUuid": "1b07529e_6fa01773",
+      "revId": "dd05e47ea5aa139d764b2dd8a487f831c765d973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
