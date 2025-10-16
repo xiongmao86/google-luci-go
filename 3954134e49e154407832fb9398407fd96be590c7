@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f0452942_112641aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-10-16T00:26:43Z",
+      "side": 1,
+      "message": "Done 😄",
+      "parentUuid": "869d702a_7ab64321",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "3954134e49e154407832fb9398407fd96be590c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "539f25a6_36fac7ac",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c9ca15_96166d11",
+        "filename": "buildbucket/appengine/frontend/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-10-16T00:26:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9bcb61d_452170a4",
+      "range": {
+        "startLine": 218,
+        "startChar": 3,
+        "endLine": 235,
+        "endChar": 6
+      },
+      "revId": "3954134e49e154407832fb9398407fd96be590c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90e740d5_08649249",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-10-16T00:07:56Z",
       "side": 1,
       "message": "Please fix this WARNING reported by golangci-lint: \nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint...\n\n\nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint run --fix buildbucket/appengine/rpc` to fix this.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "3954134e49e154407832fb9398407fd96be590c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3baddf26_8a699c6e",
+        "filename": "buildbucket/appengine/rpc/turbo_ci_stage_executor.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-10-16T00:26:43Z",
+      "side": 1,
+      "message": "The result of the command is weird: it moved `executorgrpcpb \"go.chromium.org/turboci/proto/go/graph/executor/v1/grpcpb\"` in the same import block as the google.golang.org ones.\n\nI may need to add a rule to golangci-lint side.",
+      "parentUuid": "90e740d5_08649249",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce6af38_5ced6dca",
+        "filename": "buildbucket/appengine/rpc/turbo_ci_stage_executor.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-10-16T00:26:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34076cb5_b3dd5c1f",
+      "range": {
+        "startLine": 41,
+        "startChar": 37,
+        "endLine": 41,
+        "endChar": 49
+      },
+      "revId": "3954134e49e154407832fb9398407fd96be590c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c85b83e4_58f621ee",
@@ -123,6 +219,30 @@
       "writtenOn": "2025-10-16T00:07:56Z",
       "side": 1,
       "message": "please move it into `require` block above and rerun `go mod tidy`. Go sometimes gets confused and creates unnecessary `require` blocks.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 75
+      },
+      "revId": "3954134e49e154407832fb9398407fd96be590c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "098be88a_1ad72280",
+        "filename": "go.mod",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-10-16T00:26:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c85b83e4_58f621ee",
       "range": {
         "startLine": 114,
         "startChar": 0,
