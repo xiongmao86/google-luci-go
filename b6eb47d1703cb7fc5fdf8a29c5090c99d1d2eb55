@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a97fe83d_44423453",
+        "filename": "milo/ui/src/test_investigation/components/artifacts/artifact_tree/artifact_tree_view.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-16T03:28:57Z",
+      "side": 1,
+      "message": "We don\u0027t want this.  Instead we want:\n1. An icon on the leaf node that when clicked goes to ABT\n2. A button next to the \"download\" button to Open in ABT\n\nClicking on the row itself should open the log directly, the same as it does now.",
+      "revId": "b6eb47d1703cb7fc5fdf8a29c5090c99d1d2eb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
