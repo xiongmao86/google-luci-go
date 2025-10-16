@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c1fbc87_a71787f7",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-16T04:11:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c49877d7_2834c6d4",
+      "range": {
+        "startLine": 53,
+        "startChar": 42,
+        "endLine": 53,
+        "endChar": 67
+      },
+      "revId": "dd05e47ea5aa139d764b2dd8a487f831c765d973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd2bea99_c111f06b",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-15T06:36:42Z",
       "side": 1,
       "message": "These aren\u0027t examples, they are the valid prefixes?",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 13
+      },
+      "revId": "dd05e47ea5aa139d764b2dd8a487f831c765d973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2eb6969_c912b4e8",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-16T04:11:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd2bea99_c111f06b",
       "range": {
         "startLine": 59,
         "startChar": 5,
@@ -84,6 +132,30 @@
       "side": 1,
       "message": "That is not my reading, `(_[A-Z0-9]+)+` requires at least one undesrcore and letter or number",
       "parentUuid": "bf89701b_051a5840",
+      "range": {
+        "startLine": 67,
+        "startChar": 13,
+        "endLine": 67,
+        "endChar": 36
+      },
+      "revId": "dd05e47ea5aa139d764b2dd8a487f831c765d973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5213ee8_f0694a23",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-16T04:11:49Z",
+      "side": 1,
+      "message": "Closing",
+      "parentUuid": "a17cf799_3483390c",
       "range": {
         "startLine": 67,
         "startChar": 13,
