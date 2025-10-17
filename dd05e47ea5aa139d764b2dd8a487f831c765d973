@@ -217,6 +217,24 @@
       "parentUuid": "1b07529e_6fa01773",
       "revId": "dd05e47ea5aa139d764b2dd8a487f831c765d973",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6debe134_c3e87908",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T02:09:21Z",
+      "side": 1,
+      "message": "The best thing I\u0027ve thought of so far is to set the child\u0027s module_id to the parent\u0027s module_id in CreateWorkUnit, if the parent has set a module_id. If the parent sets module_id before they create children, those children will be locked to the correct value (because module_id becomes immutable once set).\n\nIt doesn\u0027t prevent all incorrect usages, but it does make it easier to do the right thing.",
+      "parentUuid": "522404ef_37d1a52b",
+      "revId": "dd05e47ea5aa139d764b2dd8a487f831c765d973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
