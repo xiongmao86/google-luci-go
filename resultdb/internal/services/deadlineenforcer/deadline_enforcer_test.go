@@ -103,12 +103,13 @@ func TestDeadlineEnforcer(t *testing.T) {
 			}
 
 			expectedTasks := []protoreflect.ProtoMessage{
-				&taskspb.RunExportNotifications{InvocationId: string(expiredWorkUnitID.LegacyInvocationID())},
-				&taskspb.TryFinalizeInvocation{InvocationId: string(expiredWorkUnitID.LegacyInvocationID())},
-				&taskspb.RunExportNotifications{InvocationId: string(expiredRootInvocationID.LegacyInvocationID())},
-				&taskspb.TryFinalizeInvocation{InvocationId: string(expiredRootInvocationID.LegacyInvocationID())},
+				&taskspb.SweepWorkUnitsForFinalization{RootInvocationId: string(expiredRootInvocationID), SequenceNumber: 1},
 			}
 			assert.That(t, sched.Tasks().Payloads(), should.Match(expectedTasks))
+			// Finalizer task state updated on root invocation.
+			taskState, err := rootinvocations.ReadFinalizerTaskState(span.Single(ctx), expiredRootInvocationID)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, taskState, should.Match(rootinvocations.FinalizerTaskState{Pending: true, Sequence: 1}))
 
 			invState, err := rootinvocations.ReadFinalizationState(span.Single(ctx), expiredRootInvocationID)
 			assert.That(t, invState, should.Equal(resultpb.RootInvocation_FINALIZING))
