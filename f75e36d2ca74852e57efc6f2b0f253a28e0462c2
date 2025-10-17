@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b111aab_7500a0b9",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-17T05:15:34Z",
+      "side": 1,
+      "message": "here as well. \n```\n(CASE\n    WHEN FinalizationState \u003c\u003e 0 THEN FinalizationState\n    ELSE state\n  END) \u003d @finalizing\n```",
+      "revId": "f75e36d2ca74852e57efc6f2b0f253a28e0462c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
