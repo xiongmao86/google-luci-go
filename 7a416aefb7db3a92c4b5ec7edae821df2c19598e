@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9790ae82_1783ee1b",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-17T02:38:12Z",
+      "side": 1,
+      "message": "Does it have any corresponding field in AnTS? \n\nhttps://source.corp.google.com/piper///depot/google3/wireless/android/busytown/proto/test_result2.proto;l\u003d168\n\nFYI AnTS invocation has summary field\n\nhttps://source.corp.google.com/piper///depot/google3/wireless/android/busytown/proto/test_result2.proto;l\u003d129\n\nNot sure whether we can combine it with the Root Work Unit\u0027s summary markdown. But when I query plx, seems like this field can take up to 32KB.",
+      "range": {
+        "startLine": 631,
+        "startChar": 9,
+        "endLine": 631,
+        "endChar": 25
+      },
+      "revId": "7a416aefb7db3a92c4b5ec7edae821df2c19598e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f31379e_04116503",
         "filename": "resultdb/proto/v1/work_unit.proto",
         "patchSetId": 8
