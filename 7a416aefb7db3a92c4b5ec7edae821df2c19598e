@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42dc7580_56e2dd43",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T04:03:58Z",
+      "side": 1,
+      "message": "The closest equivalent is the skipped reason / DebugInfo on the work unit.\n\nI would agree with combining them, I think it simplifies the model.\n\nIn last 7 days, I saw 3 examples up to 1.x megabytes. Text that long should be uploaded as an artifact, not dumped in a summary field.\n\nBuildbucket cuts it off at 4000 bytes and adds \"...\" and nobody really complains, so I think this should be enough.\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/protoutil/build.go?q\u003dSummaryMarkdownMaxLength\u0026type\u003dcs",
+      "parentUuid": "9790ae82_1783ee1b",
+      "range": {
+        "startLine": 631,
+        "startChar": 9,
+        "endLine": 631,
+        "endChar": 25
+      },
+      "revId": "7a416aefb7db3a92c4b5ec7edae821df2c19598e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f31379e_04116503",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "I feel markdown is a significant upgrade from plain text, and is simpler to author than HTML.  Since markdown can contain full HTML it doesn\u0027t restrict anything either.  Also it is simpler to document, with HTML we should document exactly which tags/attrs/values are allowed (although we don\u0027t currently).",
       "parentUuid": "9f31379e_04116503",
+      "range": {
+        "startLine": 151,
+        "startChar": 9,
+        "endLine": 151,
+        "endChar": 25
+      },
+      "revId": "7a416aefb7db3a92c4b5ec7edae821df2c19598e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55738c4_e3e5462d",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T04:03:58Z",
+      "side": 1,
+      "message": "Closing.",
+      "parentUuid": "22f49e26_08d8e17d",
       "range": {
         "startLine": 151,
         "startChar": 9,

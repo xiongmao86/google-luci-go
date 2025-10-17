@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "907d06eb_a9271a3c",
+        "filename": "resultdb/proto/v1/recorder.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T04:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35f15abe_0b82b4c5",
+      "revId": "3ede21e16b7c96c9c534d8cac9a6ae0bb3724b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "679331e6_032c2b90",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40aef6fd_8d5989a3",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T04:03:58Z",
+      "side": 1,
+      "message": "I\u0027d like to make it mandatory if we can. Nothing on the ResultDB side restricts the values used beyond the regex though, reaching out to us would be for updating this comment only.\n\nAdded \"Reach out to ResultDB owners if you\u0027d like help updating this comment.\"",
+      "parentUuid": "679331e6_032c2b90",
+      "revId": "3ede21e16b7c96c9c534d8cac9a6ae0bb3724b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f1b1448_ebb621ef",
@@ -48,6 +84,30 @@
       "writtenOn": "2025-10-17T02:38:12Z",
       "side": 1,
       "message": "rendering",
+      "range": {
+        "startLine": 147,
+        "startChar": 30,
+        "endLine": 147,
+        "endChar": 37
+      },
+      "revId": "3ede21e16b7c96c9c534d8cac9a6ae0bb3724b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c662ddf_9f7c95b4",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T04:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f1b1448_ebb621ef",
       "range": {
         "startLine": 147,
         "startChar": 30,
