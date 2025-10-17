@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1345eaf5_febdce86",
+        "filename": "resultdb/internal/services/deadlineenforcer/deadline_enforcer.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T03:40:43Z",
+      "side": 1,
+      "message": "This can be deleted now...\n\nAlso consider trying to filter out root invocations in the query above so that they don\u0027t clog up this processing logic.",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 109
+      },
+      "revId": "64fd52334fdc4481a5b308c3d4e2db18ebb85043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f02df3b_cea4c5d1",
+        "filename": "resultdb/internal/services/deadlineenforcer/deadline_enforcer.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T03:40:43Z",
+      "side": 1,
+      "message": "Also add check if this is a root work unit, and if so, mark the rootinvocation finalizing?",
+      "range": {
+        "startLine": 157,
+        "startChar": 4,
+        "endLine": 157,
+        "endChar": 60
+      },
+      "revId": "64fd52334fdc4481a5b308c3d4e2db18ebb85043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3078c2ce_b5313073",
+        "filename": "resultdb/internal/services/deadlineenforcer/deadline_enforcer.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T03:40:43Z",
+      "side": 1,
+      "message": "Add a comment to the effect that this task is scheduled transactionally.",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 7
+      },
+      "revId": "64fd52334fdc4481a5b308c3d4e2db18ebb85043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a2674d8_8690c18b",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T03:40:43Z",
+      "side": 1,
+      "message": "The conditionality here can be removed, I think?",
+      "range": {
+        "startLine": 328,
+        "startChar": 4,
+        "endLine": 333,
+        "endChar": 67
+      },
+      "revId": "64fd52334fdc4481a5b308c3d4e2db18ebb85043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3d42e43_a4dbd73b",
+        "filename": "resultdb/internal/services/recorder/batch_finalize_work_units.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T03:40:43Z",
+      "side": 1,
+      "message": "nit: Transactionally schedule...\n\n(this is an important detail for the correctness...)",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 6
+      },
+      "revId": "64fd52334fdc4481a5b308c3d4e2db18ebb85043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916ccb89_a40d2ed2",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T03:40:43Z",
+      "side": 1,
+      "message": "nit: Transactionally schedule...\n\n(this is an important detail for the correctness...)",
+      "range": {
+        "startLine": 147,
+        "startChar": 3,
+        "endLine": 147,
+        "endChar": 6
+      },
+      "revId": "64fd52334fdc4481a5b308c3d4e2db18ebb85043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a2cada1_31a582bc",
+        "filename": "resultdb/internal/services/recorder/finalize_work_unit.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T03:40:43Z",
+      "side": 1,
+      "message": "Can we add a comment to the effect that this is transactionally scheduled?",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 5
+      },
+      "revId": "64fd52334fdc4481a5b308c3d4e2db18ebb85043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41885da2_e8e8fa07",
+        "filename": "resultdb/internal/tasks/finalization.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T03:40:43Z",
+      "side": 1,
+      "message": "nit: minute",
+      "range": {
+        "startLine": 86,
+        "startChar": 51,
+        "endLine": 86,
+        "endChar": 58
+      },
+      "revId": "64fd52334fdc4481a5b308c3d4e2db18ebb85043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
