@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a5efc3df_536a2a4f",
+        "filename": "milo/ui/src/chronicle/fake_turboci_graph.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-17T06:15:19Z",
+      "side": 1,
+      "message": "Thanks, updated to create one planning stage per check type.",
+      "parentUuid": "fdeaa8e8_2d1d0e5a",
+      "revId": "19d19e85a7acb64f1f64fb14e51c0e55b1ce374a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c06d8a00_ffe21f8c",
         "filename": "milo/ui/src/chronicle/fake_turboci_graph.ts",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-17T03:51:07Z",
       "side": 1,
       "message": "Seems fine to try this to see what we think, but I\u0027m skeptical that the user experience of \"make the UI treat the last stage for the check differently than the other N-1 of them\" is going to be a positive one. So my expectation is that we\u0027ll eventually walk this back, and maybe only do the linked-together approach when there\u0027s only one assigned stage for a check. But I think it\u0027s fine to try it for now and see what we think.",
+      "revId": "19d19e85a7acb64f1f64fb14e51c0e55b1ce374a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3beb4d3e_0bb8b75f",
+        "filename": "milo/ui/src/chronicle/fake_turboci_graph.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-17T06:15:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c06d8a00_ffe21f8c",
       "revId": "19d19e85a7acb64f1f64fb14e51c0e55b1ce374a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
