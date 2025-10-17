@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45d9d6f8_8e61d40e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-17T03:45:05Z",
+      "side": 1,
+      "message": "I added another reference to \"State\" column in RootInvocations in `workunitfinalizer_test.go`, can you update that too? Thanks",
+      "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d966de46_351ed71a",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-17T03:45:05Z",
+      "side": 1,
+      "message": "nits: change the slice capacity to 2.",
+      "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d5efaab_8c5058e9",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-17T03:45:05Z",
+      "side": 1,
+      "message": "nits: change the slice capacity to 2.",
+      "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa46a204_78c8a59e",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-17T03:45:05Z",
+      "side": 1,
+      "message": "You can remove the write to shard root invocation table, as you are doing in rootinvocations/span.go?",
+      "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f255cf0_b4638f6d",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-17T03:45:05Z",
+      "side": 1,
+      "message": "why has a default, are you planning to remove the default?",
+      "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d279727_c5895629",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-17T03:45:05Z",
+      "side": 1,
+      "message": "nits: maybe add a note that currently this field still hold the FinalizationState.",
+      "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dbf4ac1_1d111e8b",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-17T03:45:05Z",
+      "side": 1,
+      "message": "I can\u0027t find any where these `FinalizationState` and `State` columns are read from RootInvocationShards table, and this CL stops write to them, can we remove them now?",
+      "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3fe7121_34652ccc",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-17T03:45:05Z",
+      "side": 1,
+      "message": "maybe: \n```\n(CASE\n    WHEN FinalizationState \u003c\u003e 0 THEN FinalizationState\n    ELSE state\n  END) \u003d @finalizing\n```\n? \nOtherwise, some work unit stuck in FINALIZING, if this CL merged after they are marked FINALIZING. But it\u0027s not a big deal.",
+      "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78eefe1e_06d5a9ea",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-17T03:45:05Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
