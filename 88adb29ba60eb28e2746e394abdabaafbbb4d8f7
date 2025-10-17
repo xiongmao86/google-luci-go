@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "636a2283_7b0d7b43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T05:01:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45d9d6f8_8e61d40e",
+      "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d966de46_351ed71a",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-17T03:45:05Z",
       "side": 1,
       "message": "nits: change the slice capacity to 2.",
+      "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "079149a3_f264a6e6",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T05:01:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d966de46_351ed71a",
       "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "243914e5_2bff7cda",
+        "filename": "resultdb/internal/rootinvocations/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T05:01:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d5efaab_8c5058e9",
+      "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa46a204_78c8a59e",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-10-17T03:45:05Z",
       "side": 1,
       "message": "You can remove the write to shard root invocation table, as you are doing in rootinvocations/span.go?",
+      "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeff3d5e_d1b2bb7d",
+        "filename": "resultdb/internal/services/recorder/update_root_invocation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T05:01:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa46a204_78c8a59e",
       "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e09631e_fd76642e",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T05:01:40Z",
+      "side": 1,
+      "message": "Yes, I am trying to keep schema changes forward/backwards compatible for a few days as per go/luci-analysis-process to keep rollbacks safe.",
+      "parentUuid": "7f255cf0_b4638f6d",
+      "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d279727_c5895629",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-10-17T03:45:05Z",
       "side": 1,
       "message": "nits: maybe add a note that currently this field still hold the FinalizationState.",
+      "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9501cc38_b91c1489",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T05:01:40Z",
+      "side": 1,
+      "message": "I\u0027d rather deal with this as part of the DMLs we will run to migrate historic data... yes, this will be true right now but shortly it won\u0027t be true anymore.",
+      "parentUuid": "9d279727_c5895629",
       "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c10780ab_bd5777c8",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T05:01:40Z",
+      "side": 1,
+      "message": "I am trying to keep schema changes forward/backwards compatible for a few days as per go/luci-analysis-process to keep rollbacks safe.",
+      "parentUuid": "6dbf4ac1_1d111e8b",
+      "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3fe7121_34652ccc",
@@ -137,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2305830f_8dd39527",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T05:01:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3fe7121_34652ccc",
+      "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78eefe1e_06d5a9ea",
@@ -150,6 +294,24 @@
       "writtenOn": "2025-10-17T03:45:05Z",
       "side": 1,
       "message": "ditto",
+      "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff122162_c42e74b9",
+        "filename": "resultdb/internal/workunits/read.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-17T05:01:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78eefe1e_06d5a9ea",
       "revId": "88adb29ba60eb28e2746e394abdabaafbbb4d8f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
