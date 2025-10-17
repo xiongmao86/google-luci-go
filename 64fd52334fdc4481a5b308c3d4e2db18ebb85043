@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ff62d91_b3440e0f",
+        "filename": "resultdb/internal/services/deadlineenforcer/deadline_enforcer.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-17T04:06:48Z",
+      "side": 1,
+      "message": "remove this line, volumn of root invocation is low, so it should be fine to leave it in the query.",
+      "parentUuid": "1345eaf5_febdce86",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 109
+      },
+      "revId": "64fd52334fdc4481a5b308c3d4e2db18ebb85043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f02df3b_cea4c5d1",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "972d06ef_73f28879",
+        "filename": "resultdb/internal/services/deadlineenforcer/deadline_enforcer.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-17T04:06:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f02df3b_cea4c5d1",
+      "range": {
+        "startLine": 157,
+        "startChar": 4,
+        "endLine": 157,
+        "endChar": 60
+      },
+      "revId": "64fd52334fdc4481a5b308c3d4e2db18ebb85043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3078c2ce_b5313073",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-10-17T03:40:43Z",
       "side": 1,
       "message": "Add a comment to the effect that this task is scheduled transactionally.",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 7
+      },
+      "revId": "64fd52334fdc4481a5b308c3d4e2db18ebb85043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b46ab3c_40a56580",
+        "filename": "resultdb/internal/services/deadlineenforcer/deadline_enforcer.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-17T04:06:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3078c2ce_b5313073",
       "range": {
         "startLine": 158,
         "startChar": 4,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23455e45_e205f9f2",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-17T04:06:48Z",
+      "side": 1,
+      "message": "The Bazel still using the FinalizeRootInvocation RPC? If we remove this, the client request might fail, if it tries to update the root invocation after finalize the root work unit?",
+      "parentUuid": "5a2674d8_8690c18b",
+      "range": {
+        "startLine": 328,
+        "startChar": 4,
+        "endLine": 333,
+        "endChar": 67
+      },
+      "revId": "64fd52334fdc4481a5b308c3d4e2db18ebb85043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3d42e43_a4dbd73b",
         "filename": "resultdb/internal/services/recorder/batch_finalize_work_units.go",
         "patchSetId": 13
@@ -106,6 +202,30 @@
       "writtenOn": "2025-10-17T03:40:43Z",
       "side": 1,
       "message": "nit: Transactionally schedule...\n\n(this is an important detail for the correctness...)",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 6
+      },
+      "revId": "64fd52334fdc4481a5b308c3d4e2db18ebb85043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d3def9f_83c1f06b",
+        "filename": "resultdb/internal/services/recorder/batch_finalize_work_units.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-17T04:06:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3d42e43_a4dbd73b",
       "range": {
         "startLine": 69,
         "startChar": 5,
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "687a473e_c9173432",
+        "filename": "resultdb/internal/services/recorder/batch_update_work_units.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-17T04:06:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "916ccb89_a40d2ed2",
+      "range": {
+        "startLine": 147,
+        "startChar": 3,
+        "endLine": 147,
+        "endChar": 6
+      },
+      "revId": "64fd52334fdc4481a5b308c3d4e2db18ebb85043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a2cada1_31a582bc",
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f19c1fe_47b79c3a",
+        "filename": "resultdb/internal/services/recorder/finalize_work_unit.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-17T04:06:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a2cada1_31a582bc",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 5
+      },
+      "revId": "64fd52334fdc4481a5b308c3d4e2db18ebb85043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41885da2_e8e8fa07",
@@ -175,6 +343,30 @@
       "writtenOn": "2025-10-17T03:40:43Z",
       "side": 1,
       "message": "nit: minute",
+      "range": {
+        "startLine": 86,
+        "startChar": 51,
+        "endLine": 86,
+        "endChar": 58
+      },
+      "revId": "64fd52334fdc4481a5b308c3d4e2db18ebb85043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9063d43_b1f8bcf0",
+        "filename": "resultdb/internal/tasks/finalization.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-17T04:06:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41885da2_e8e8fa07",
       "range": {
         "startLine": 86,
         "startChar": 51,
