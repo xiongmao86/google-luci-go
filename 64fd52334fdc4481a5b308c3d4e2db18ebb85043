@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b064a7_ecfa05f4",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-10-17T04:18:36Z",
+      "side": 1,
+      "message": "discussed offline. Bazel finalize root work unit and root invocation in one RPC, but let\u0027s remove this after we have done finalization RPC change.",
+      "parentUuid": "23455e45_e205f9f2",
+      "range": {
+        "startLine": 328,
+        "startChar": 4,
+        "endLine": 333,
+        "endChar": 67
+      },
+      "revId": "64fd52334fdc4481a5b308c3d4e2db18ebb85043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3d42e43_a4dbd73b",
