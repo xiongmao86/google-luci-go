@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f393293_20874379",
+        "filename": "milo/ui/src/bisection/components/gen_ai_analysis_table/gen_ai_analysis_table.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-19T21:14:40Z",
+      "side": 1,
+      "message": "Why set all of these to nowrap?",
+      "range": {
+        "startLine": 73,
+        "startChar": 23,
+        "endLine": 73,
+        "endChar": 52
+      },
+      "revId": "d9fdcdfc9de26cfc7a70145fcf8d3522d4fc3a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
