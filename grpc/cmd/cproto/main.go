@@ -50,6 +50,11 @@ var (
 	withDiscovery    = flag.Bool(
 		"discovery", true,
 		"generate pb.discovery.go file")
+	discoveryGoPkg = flag.String(
+		"discovery-go-pkg",
+		"",
+		"a go package to put pb.discovery.go file into in case go_package proto option is ambiguous",
+	)
 	descFile = flag.String(
 		"desc",
 		"",
@@ -241,14 +246,19 @@ func run(ctx context.Context, inputDir string) error {
 	}
 
 	if !*disableGRPC && *withDiscovery {
-		// We support generating a discovery file only when all generated *.pb.go
-		// ended up in the same Go package. Otherwise it's not clear what package to
-		// put the pb.discovery.go into.
-		if goPackages.Len() != 1 {
-			return errors.Fmt("cannot generate pb.discovery.go: generated *.pb.go files are in multiple packages %v",
-				goPackages.ToSortedSlice())
+		goPkg := *discoveryGoPkg
+		if goPkg == "" {
+			// We support generating a discovery file only when all generated *.pb.go
+			// ended up in the same Go package. Otherwise it's not clear what package to
+			// put the pb.discovery.go into.
+			if goPackages.Len() != 1 {
+				return errors.Fmt("cannot generate pb.discovery.go: generated *.pb.go files "+
+					"are in multiple packages %v, use -discovery-go-pkg flag to specify a package to put the discovery file into",
+					goPackages.ToSortedSlice(),
+				)
+			}
+			goPkg = goPackages.ToSlice()[0]
 		}
-		goPkg := goPackages.ToSlice()[0]
 		out := filepath.Join(
 			inputs.OutputDir,
 			filepath.FromSlash(goPkg),
