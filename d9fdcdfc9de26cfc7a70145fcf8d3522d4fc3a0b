@@ -22,6 +22,30 @@
       },
       "revId": "d9fdcdfc9de26cfc7a70145fcf8d3522d4fc3a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d4d747_249c70ea",
+        "filename": "milo/ui/src/bisection/components/gen_ai_analysis_table/gen_ai_analysis_table.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 4343189
+      },
+      "writtenOn": "2025-10-20T19:56:35Z",
+      "side": 1,
+      "message": "Cause we don\u0027t want those text to wrap - incase that the suspect cl msg is to long",
+      "parentUuid": "2f393293_20874379",
+      "range": {
+        "startLine": 73,
+        "startChar": 23,
+        "endLine": 73,
+        "endChar": 52
+      },
+      "revId": "d9fdcdfc9de26cfc7a70145fcf8d3522d4fc3a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
