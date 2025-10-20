@@ -16,6 +16,24 @@
       "message": "Is the idea of this change so that we can just do FinalizeWorkUnit(root_work_unit_id) followed by FinalizeWorkUnitDescendants(root_work_unit_id)?",
       "revId": "601ff97c12070b3954f2210e32ecbf23a67ea0b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf67dc9_316ebaa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-20T02:25:43Z",
+      "side": 1,
+      "message": "Thanks for the question!\n\nThe short answer is no. The reason is as follows:\n\nFinalizeWorkUnitDescendants is serving a particular use case related to task scheduling systems. Namely, speculative clean-up of one task\u0027s work units (e.g. to handle non-finalized work units left over by non-graceful exit of the task).\n\nIt will not finalize all work units in the tree, which typically represents a distributed execution of many tasks (on many bots). The reason for this is that some infrastructure kicks off tasks to run asynchronously and we do not wish to cut those off unless the tasks are actually done. The only case where FinalizeWorkUnitDescendants will finalize all descendents of the root is in the special case of a root invocation uploaded from one task where all work unit IDs are prefixed by \u0027root:\u0027. \n\n(If you look at it in detail, it requires you to provide a finalization_scope, which can only be PREFIXED_DESCENDANTS_ONLY.)\n\nHopefully that makes sense.",
+      "parentUuid": "05286bd0_05c574d6",
+      "revId": "601ff97c12070b3954f2210e32ecbf23a67ea0b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
