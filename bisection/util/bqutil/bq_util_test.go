@@ -454,3 +454,116 @@ func TestConvertTestFailureAnalysisToBqRow(t *testing.T) {
 		}))
 	})
 }
+
+func TestCompileFailureAnalysisToBqRow(t *testing.T) {
+	t.Parallel()
+	ctx := memory.Use(context.Background())
+	testutil.UpdateIndices(ctx)
+
+	ftt.Run("CompileFailureAnalysisToBqRow", t, func(t *ftt.Test) {
+		cfa := testutil.CreateCompileFailureAnalysis(ctx, t, &testutil.CompileFailureAnalysisCreationOption{
+			ID:                 123,
+			Project:            "chromium",
+			Bucket:             "ci",
+			Builder:            "mac-builder",
+			FirstFailedBuildID: 9000,
+			CreateTime:         time.Unix(200, 0).UTC(),
+			StartTime:          time.Unix(210, 0).UTC(),
+			EndTime:            time.Unix(220, 0).UTC(),
+			Status:             pb.AnalysisStatus_FOUND,
+			RunStatus:          pb.AnalysisRunStatus_ENDED,
+		})
+
+		cf := testutil.CreateCompileFailure(ctx, t, &testutil.CompileFailureCreationOption{
+			Build: datastore.KeyForObj(ctx, cfa),
+			LastPassedCommit: &buildbucketpb.GitilesCommit{
+				Host:    "chromium.googlesource.com",
+				Project: "chromium/src",
+				Id:      "last_pass_commit",
+			},
+			FirstFailedCommit: &buildbucketpb.GitilesCommit{
+				Host:    "chromium.googlesource.com",
+				Project: "chromium/src",
+				Id:      "first_fail_commit",
+			},
+		})
+		cfa.CompileFailure = datastore.KeyForObj(ctx, cf)
+		assert.Loosely(t, datastore.Put(ctx, cfa), should.BeNil)
+
+		culprit := testutil.CreateSuspect(ctx, t, &testutil.SuspectCreationOption{
+			ID:                 500,
+			CommitID:           "culprit_commit_id",
+			ReviewURL:          "review_url",
+			ReviewTitle:        "review_title",
+			VerificationStatus: model.SuspectVerificationStatus_ConfirmedCulprit,
+		})
+		cfa.VerifiedCulprits = []*datastore.Key{datastore.KeyForObj(ctx, culprit)}
+		assert.Loosely(t, datastore.Put(ctx, cfa), should.BeNil)
+
+		genaiResultPb := &pb.GenAiAnalysisResult{
+			Status: pb.AnalysisStatus_FOUND,
+			Suspect: &pb.GenAiSuspect{
+				Commit: &buildbucketpb.GitilesCommit{
+					Host:    "chromium.googlesource.com",
+					Project: "chromium/src",
+					Id:      "genai_commit_id",
+				},
+				ReviewUrl:     "genai_review_url",
+				ReviewTitle:   "genai_review_title",
+				Justification: "some justification",
+			},
+		}
+
+		type GenAIAnalysis struct {
+			ID     int64                   `gae:"$id"`
+			Parent *datastore.Key          `gae:"$parent"`
+			Result *pb.GenAiAnalysisResult `gae:"result"`
+		}
+		genaiAnalysis := &GenAIAnalysis{
+			ID:     1,
+			Parent: datastore.KeyForObj(ctx, cfa),
+			Result: genaiResultPb,
+		}
+		datastore.Put(ctx, genaiAnalysis)
+
+		datastore.GetTestable(ctx).CatchupIndexes()
+
+		row, err := CompileFailureAnalysisToBqRow(ctx, cfa)
+		assert.Loosely(t, err, should.BeNil)
+
+		expectedCulprit := &pb.Culprit{
+			ReviewUrl:   "review_url",
+			ReviewTitle: "review_title",
+			Commit: &buildbucketpb.GitilesCommit{
+				Host:    "chromium.googlesource.com",
+				Project: "chromium/src",
+				Id:      "culprit_commit_id",
+			},
+		}
+
+		expectedRow := &bqpb.CompileAnalysisRow{
+			Project:    "chromium",
+			AnalysisId: 123,
+			Builder: &buildbucketpb.BuilderID{
+				Project: "chromium",
+				Bucket:  "ci",
+				Builder: "mac-builder",
+			},
+			CreatedTime: timestamppb.New(time.Unix(200, 0).UTC()),
+			StartTime:   timestamppb.New(time.Unix(210, 0).UTC()),
+			EndTime:     timestamppb.New(time.Unix(220, 0).UTC()),
+			Status:      pb.AnalysisStatus_FOUND,
+			RunStatus:   pb.AnalysisRunStatus_ENDED,
+			BuildFailure: &pb.BuildFailure{
+				Bbid:           9000,
+				FailedStepName: "compile",
+			},
+			},
+			SampleBbid:  9000,
+			Culprits:    []*pb.Culprit{expectedCulprit},
+			GenaiResult: genaiResultPb,
+		}
+
+		assert.Loosely(t, row, should.Match(expectedRow))
+	})
+}
