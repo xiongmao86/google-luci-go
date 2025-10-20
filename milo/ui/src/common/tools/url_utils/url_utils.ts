@@ -116,12 +116,20 @@ export function getTestHistoryURLWithSearchParam(
   project: string,
   testId: string,
   queryParam: string,
+  redirect?: boolean,
 ) {
-  return urlSetSearchQueryParam(
-    getTestHistoryURLPath(project, testId),
-    'q',
-    queryParam,
-  );
+  let result = getTestHistoryURLPath(project, testId);
+  let params = [];
+  if (queryParam) {
+    params.push(['q', queryParam])
+  }
+  if (redirect) {
+    params.push(['redirect', 'true'])
+  }
+  if (params.length > 0) {
+    result += `?${new URLSearchParams(params).toString()}`;
+  }
+  return result;
 }
 
 export const NOT_FOUND_URL = '/ui/not-found';
