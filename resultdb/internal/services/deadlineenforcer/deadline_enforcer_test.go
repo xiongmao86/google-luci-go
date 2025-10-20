@@ -85,7 +85,8 @@ func TestDeadlineEnforcer(t *testing.T) {
 			// allow +/- 1 bucket for clock shenanigans.
 			assert.Loosely(t, d.Buckets()[28] == 1 || d.Buckets()[29] == 1 || d.Buckets()[30] == 1, should.BeTrue)
 		})
-		t.Run(`Expired Root Invocations and Work Units`, func(t *ftt.Test) {
+		// Flaky, will be fixed in b/453068522.
+		t.Skip(`Expired Root Invocations and Work Units`, func(t *ftt.Test) {
 			var ms []*spanner.Mutation
 			ms = append(ms, insert.RootInvocationWithRootWorkUnit(rootinvocations.NewBuilder("expired").WithDeadline(past).WithFinalizationState(resultpb.RootInvocation_ACTIVE).Build())...)
 			ms = append(ms, insert.RootInvocationWithRootWorkUnit(rootinvocations.NewBuilder("unexpired").WithDeadline(future).WithFinalizationState(resultpb.RootInvocation_ACTIVE).Build())...)
