@@ -18,9 +18,11 @@ package server
 import (
 	"context"
 	"testing"
+	"time"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
@@ -124,5 +126,182 @@ func TestCheckTreeCloser(t *testing.T) {
 		res, err = server.CheckTreeCloser(c, req)
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, res.IsTreeCloser, should.Equal(true))
+	})
+}
+
+func TestValidateNotifyCulpritRevertRequest(t *testing.T) {
+	t.Parallel()
+	ftt.Run("Validate NotifyCulpritRevert request", t, func(t *ftt.Test) {
+		now := timestamppb.New(time.Now())
+
+		t.Run("empty tree_name", func(t *ftt.Test) {
+			req := &pb.NotifyCulpritRevertRequest{
+				TreeName:         "",
+				RevertLandTime:   now,
+				CulpritReviewUrl: "https://example.com/culprit",
+				RevertReviewUrl:  "https://example.com/revert",
+			}
+			err := validateNotifyCulpritRevertRequest(req)
+			assert.Loosely(t, err, should.NotBeNil)
+			assert.Loosely(t, status.Convert(err).Code(), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, status.Convert(err).Message(), should.ContainSubstring("tree_name"))
+		})
+
+		t.Run("nil revert_land_time", func(t *ftt.Test) {
+			req := &pb.NotifyCulpritRevertRequest{
+				TreeName:         "chromium",
+				RevertLandTime:   nil,
+				CulpritReviewUrl: "https://example.com/culprit",
+				RevertReviewUrl:  "https://example.com/revert",
+			}
+			err := validateNotifyCulpritRevertRequest(req)
+			assert.Loosely(t, err, should.NotBeNil)
+			assert.Loosely(t, status.Convert(err).Code(), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, status.Convert(err).Message(), should.ContainSubstring("revert_land_time"))
+		})
+
+		t.Run("empty culprit_review_url", func(t *ftt.Test) {
+			req := &pb.NotifyCulpritRevertRequest{
+				TreeName:         "chromium",
+				RevertLandTime:   now,
+				CulpritReviewUrl: "",
+				RevertReviewUrl:  "https://example.com/revert",
+			}
+			err := validateNotifyCulpritRevertRequest(req)
+			assert.Loosely(t, err, should.NotBeNil)
+			assert.Loosely(t, status.Convert(err).Code(), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, status.Convert(err).Message(), should.ContainSubstring("culprit_review_url"))
+		})
+
+		t.Run("empty revert_review_url", func(t *ftt.Test) {
+			req := &pb.NotifyCulpritRevertRequest{
+				TreeName:         "chromium",
+				RevertLandTime:   now,
+				CulpritReviewUrl: "https://example.com/culprit",
+				RevertReviewUrl:  "",
+			}
+			err := validateNotifyCulpritRevertRequest(req)
+			assert.Loosely(t, err, should.NotBeNil)
+			assert.Loosely(t, status.Convert(err).Code(), should.Equal(codes.InvalidArgument))
+			assert.Loosely(t, status.Convert(err).Message(), should.ContainSubstring("revert_review_url"))
+		})
+
+		t.Run("valid request", func(t *ftt.Test) {
+			req := &pb.NotifyCulpritRevertRequest{
+				TreeName:         "chromium",
+				RevertLandTime:   now,
+				CulpritReviewUrl: "https://example.com/culprit",
+				RevertReviewUrl:  "https://example.com/revert",
+			}
+			err := validateNotifyCulpritRevertRequest(req)
+			assert.Loosely(t, err, should.BeNil)
+		})
+	})
+}
+
+func TestNotifyCulpritRevert(t *testing.T) {
+	t.Parallel()
+	c := memory.Use(context.Background())
+
+	ftt.Run("NotifyCulpritRevert", t, func(t *ftt.Test) {
+		server := &TreeCloserServer{}
+		now := time.Now().UTC()
+		nowPb := timestamppb.New(now)
+
+		t.Run("invalid request - missing fields", func(t *ftt.Test) {
+			req := &pb.NotifyCulpritRevertRequest{}
+			_, err := server.NotifyCulpritRevert(c, req)
+			assert.Loosely(t, err, should.NotBeNil)
+			assert.Loosely(t, status.Convert(err).Code(), should.Equal(codes.InvalidArgument))
+		})
+
+		t.Run("successfully creates CulpritRevertEvent", func(t *ftt.Test) {
+			req := &pb.NotifyCulpritRevertRequest{
+				TreeName:         "chromium",
+				RevertLandTime:   nowPb,
+				CulpritReviewUrl: "https://chromium-review.googlesource.com/c/chromium/src/+/12345",
+				RevertReviewUrl:  "https://chromium-review.googlesource.com/c/chromium/src/+/12346",
+			}
+
+			res, err := server.NotifyCulpritRevert(c, req)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, res, should.NotBeNil)
+
+			// Verify the event was created in datastore
+			event := &config.CulpritRevertEvent{TreeName: "chromium"}
+			err = datastore.Get(c, event)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, event.TreeName, should.Equal("chromium"))
+			assert.Loosely(t, event.RevertLandTime.Unix(), should.Equal(now.Unix()))
+			assert.Loosely(t, event.CulpritReviewURL, should.Equal("https://chromium-review.googlesource.com/c/chromium/src/+/12345"))
+			assert.Loosely(t, event.RevertReviewURL, should.Equal("https://chromium-review.googlesource.com/c/chromium/src/+/12346"))
+			assert.Loosely(t, event.Processed, should.BeFalse)
+			assert.Loosely(t, event.CreatedAt.IsZero(), should.BeFalse)
+		})
+
+		t.Run("overwrites existing event for same tree", func(t *ftt.Test) {
+			// Create an initial event
+			initialEvent := &config.CulpritRevertEvent{
+				TreeName:         "chromium",
+				RevertLandTime:   now.Add(-1 * time.Hour),
+				CulpritReviewURL: "https://example.com/old-culprit",
+				RevertReviewURL:  "https://example.com/old-revert",
+				CreatedAt:        now.Add(-1 * time.Hour),
+				Processed:        true,
+			}
+			assert.Loosely(t, datastore.Put(c, initialEvent), should.BeNil)
+			datastore.GetTestable(c).CatchupIndexes()
+
+			// Send new notification for the same tree
+			req := &pb.NotifyCulpritRevertRequest{
+				TreeName:         "chromium",
+				RevertLandTime:   nowPb,
+				CulpritReviewUrl: "https://example.com/new-culprit",
+				RevertReviewUrl:  "https://example.com/new-revert",
+			}
+
+			res, err := server.NotifyCulpritRevert(c, req)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, res, should.NotBeNil)
+
+			// Verify the event was overwritten
+			event := &config.CulpritRevertEvent{TreeName: "chromium"}
+			err = datastore.Get(c, event)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, event.CulpritReviewURL, should.Equal("https://example.com/new-culprit"))
+			assert.Loosely(t, event.RevertReviewURL, should.Equal("https://example.com/new-revert"))
+			assert.Loosely(t, event.Processed, should.BeFalse) // Reset to false
+		})
+
+		t.Run("multiple trees can have separate events", func(t *ftt.Test) {
+			req1 := &pb.NotifyCulpritRevertRequest{
+				TreeName:         "chromium",
+				RevertLandTime:   nowPb,
+				CulpritReviewUrl: "https://example.com/chromium-culprit",
+				RevertReviewUrl:  "https://example.com/chromium-revert",
+			}
+			req2 := &pb.NotifyCulpritRevertRequest{
+				TreeName:         "angle",
+				RevertLandTime:   nowPb,
+				CulpritReviewUrl: "https://example.com/angle-culprit",
+				RevertReviewUrl:  "https://example.com/angle-revert",
+			}
+
+			_, err := server.NotifyCulpritRevert(c, req1)
+			assert.Loosely(t, err, should.BeNil)
+			_, err = server.NotifyCulpritRevert(c, req2)
+			assert.Loosely(t, err, should.BeNil)
+
+			// Verify both events exist independently
+			chromiumEvent := &config.CulpritRevertEvent{TreeName: "chromium"}
+			err = datastore.Get(c, chromiumEvent)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, chromiumEvent.CulpritReviewURL, should.Equal("https://example.com/chromium-culprit"))
+
+			angleEvent := &config.CulpritRevertEvent{TreeName: "angle"}
+			err = datastore.Get(c, angleEvent)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, angleEvent.CulpritReviewURL, should.Equal("https://example.com/angle-culprit"))
+		})
 	})
 }
