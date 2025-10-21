@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e42d1337_b6d50f04",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-21T05:40:06Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"canidates\" is a possible misspelling of \"candidates\".\n\nTo bypass Spellchecker, ...\n\n\"canidates\" is a possible misspelling of \"candidates\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 11,
+        "startChar": 24,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "d06cc3719db993285b11c2c69e16c59edafc6feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
