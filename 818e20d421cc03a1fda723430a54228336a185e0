@@ -22,6 +22,30 @@
       },
       "revId": "818e20d421cc03a1fda723430a54228336a185e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea70d8a_d70605db",
+        "filename": "milo/ui/src/chronicle/utils/graph_builder.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-21T03:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "634f8b08_1ebde9a5",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 33
+      },
+      "revId": "818e20d421cc03a1fda723430a54228336a185e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
