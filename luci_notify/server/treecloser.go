@@ -19,10 +19,13 @@ import (
 	"context"
 	"fmt"
 	"regexp"
+	"time"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/types/known/emptypb"
 
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	pb "go.chromium.org/luci/luci_notify/api/service/v1"
@@ -64,6 +67,51 @@ func (server *TreeCloserServer) CheckTreeCloser(c context.Context, req *pb.Check
 	return &pb.CheckTreeCloserResponse{
 		IsTreeCloser: false,
 	}, nil
+}
+
+// NotifyCulpritRevert handles notification from luci-bisection that an automated
+// revert has landed. This creates a CulpritRevertEvent entity that will be
+// processed by the tree status update cron job.
+func (server *TreeCloserServer) NotifyCulpritRevert(c context.Context, req *pb.NotifyCulpritRevertRequest) (*emptypb.Empty, error) {
+	if err := validateNotifyCulpritRevertRequest(req); err != nil {
+		return nil, err
+	}
+
+	logging.Infof(c, "Received culprit revert notification for tree %s: culprit=%s, revert=%s",
+		req.TreeName, req.CulpritReviewUrl, req.RevertReviewUrl)
+
+	event := &config.CulpritRevertEvent{
+		TreeName:         req.TreeName,
+		RevertLandTime:   req.RevertLandTime.AsTime(),
+		CulpritReviewURL: req.CulpritReviewUrl,
+		RevertReviewURL:  req.RevertReviewUrl,
+		CreatedAt:        time.Now(),
+		Processed:        false,
+	}
+
+	if err := datastore.Put(c, event); err != nil {
+		logging.Errorf(c, "Failed to save CulpritRevertEvent: %v", err)
+		return nil, status.Errorf(codes.Internal, "failed to save culprit revert event: %v", err)
+	}
+
+	logging.Infof(c, "Successfully saved CulpritRevertEvent for tree %s", req.TreeName)
+	return &emptypb.Empty{}, nil
+}
+
+func validateNotifyCulpritRevertRequest(req *pb.NotifyCulpritRevertRequest) error {
+	if req.TreeName == "" {
+		return status.Errorf(codes.InvalidArgument, "tree_name cannot be empty")
+	}
+	if req.RevertLandTime == nil {
+		return status.Errorf(codes.InvalidArgument, "revert_land_time cannot be nil")
+	}
+	if req.CulpritReviewUrl == "" {
+		return status.Errorf(codes.InvalidArgument, "culprit_review_url cannot be empty")
+	}
+	if req.RevertReviewUrl == "" {
+		return status.Errorf(codes.InvalidArgument, "revert_review_url cannot be empty")
+	}
+	return nil
 }
 
 func stepMatchesRule(stepName string, failedStepRegexp string, failedStepRegexpExclude string) bool {
