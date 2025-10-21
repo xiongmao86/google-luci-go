@@ -16,6 +16,24 @@
       "message": "Is the plan to add a new field and a new column for the new version state field later?",
       "revId": "d0d3bac769fbc4d4d67cdf7367fcc63ae4de3f8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "172af032_fb663a84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-21T06:24:35Z",
+      "side": 1,
+      "message": "The plan is to re-use the existing State column (unused after this CL) on WorkUnit / RootInvocations.\nThe State column being dropped on RootInvocationShards was always surplus and never read.",
+      "parentUuid": "0ecc833b_2f1c1aea",
+      "revId": "d0d3bac769fbc4d4d67cdf7367fcc63ae4de3f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
