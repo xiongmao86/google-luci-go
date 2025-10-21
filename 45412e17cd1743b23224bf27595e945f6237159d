@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8954653c_382840dd",
+        "filename": "bisection/util/bqutil/bq_util.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-21T01:33:39Z",
+      "side": 1,
+      "message": "Move this function\u0027s comments below and add the comment for the new function.",
+      "revId": "45412e17cd1743b23224bf27595e945f6237159d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
