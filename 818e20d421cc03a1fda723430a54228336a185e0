@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "634f8b08_1ebde9a5",
+        "filename": "milo/ui/src/chronicle/utils/graph_builder.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-21T01:40:43Z",
+      "side": 1,
+      "message": "Add a comment why you\u0027re using 4 borders of the same styling.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 33
+      },
+      "revId": "818e20d421cc03a1fda723430a54228336a185e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
