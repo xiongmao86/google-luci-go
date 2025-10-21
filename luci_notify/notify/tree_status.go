@@ -249,6 +249,13 @@ func updateTree(c context.Context, ts treeStatusClient, treeClosers []*config.Tr
 		return err
 	}
 
+	// Fetch any unprocessed culprit revert event for this tree.
+	revertEvent, err := getLatestUnprocessedRevertEvent(c, treeName)
+	if err != nil {
+		logging.Errorf(c, "Failed to fetch CulpritRevertEvent: %v", err)
+		return err
+	}
+
 	// The state machine we want to implement:
 	//
 	// State                | Transitions
@@ -256,7 +263,9 @@ func updateTree(c context.Context, ts treeStatusClient, treeClosers []*config.Tr
 	// Manually Closed      | Always leave unchanged.
 	// Manually Opened      | Transition to automatically closed if a (tree-closer)
 	//                      | build which started after the manual re-opening fails.
-	// Automatically Closed | Transition to automatically opened if all (tree-closer) builds pass.
+	// Automatically Closed | Transition to automatically opened if:
+	//                      |   (1) all (tree-closer) builds pass, OR
+	//                      |   (2) an automated revert landed after all failing builds started.
 	// Automatically Opened | Transition to automatically closed if a (tree-closer) build is failing.
 	//
 	// Note: Open and Closed above are an abstraction over the true tree state,
@@ -298,6 +307,11 @@ func updateTree(c context.Context, ts treeStatusClient, treeClosers []*config.Tr
 	// If the last tree status update was a manual open, this is constrained to
 	// the oldest failing build that the started after the manual open.
 	var oldestClosed *config.TreeCloser
+
+	// Track the newest failing build's start time. This is used to determine
+	// if a revert landed after all failing builds started.
+	var newestFailingBuildStartTime time.Time
+
 	for _, tc := range treeClosers {
 		// If any TreeClosers are from projects with tree closing enabled,
 		// ignore any TreeClosers *not* from such projects. In general we don't
@@ -314,6 +328,11 @@ func updateTree(c context.Context, ts treeStatusClient, treeClosers []*config.Tr
 		if tc.Status == config.Closed {
 			logging.Debugf(c, "Found failing builder with message: %s", tc.Message)
 			anyFailingBuild = true
+
+			// Track the newest failing build start time for revert event comparison.
+			if tc.BuildCreateTime.After(newestFailingBuildStartTime) {
+				newestFailingBuildStartTime = tc.BuildCreateTime
+			}
 
 			justifiesTreeClosure := false
 			if isLastUpdateManual {
@@ -344,11 +363,31 @@ func updateTree(c context.Context, ts treeStatusClient, treeClosers []*config.Tr
 		}
 	}
 
+	// Check if a revert event can open the tree.
+	// A revert can open the tree if it landed AFTER all currently-failing builds started,
+	// meaning the revert should fix all current failures.
+	canRevertOpenTree := false
+	if revertEvent != nil && anyFailingBuild {
+		if revertEvent.RevertLandTime.After(newestFailingBuildStartTime) {
+			logging.Infof(c, "Revert %s landed at %v after all failing builds (newest: %v); can open tree",
+				revertEvent.RevertReviewURL, revertEvent.RevertLandTime, newestFailingBuildStartTime)
+			canRevertOpenTree = true
+		} else {
+			logging.Infof(c, "Revert %s landed at %v but there are failing builds that started after it (newest: %v); cannot open tree yet",
+				revertEvent.RevertReviewURL, revertEvent.RevertLandTime, newestFailingBuildStartTime)
+		}
+	}
+
 	var newStatus config.TreeCloserStatus
-	if !anyFailingBuild {
-		// We can open the tree, as no builders are failing, including builders
-		// that haven't run since the last update to the tree.
-		logging.Debugf(c, "No failing builders; new status is Open")
+	if !anyFailingBuild || canRevertOpenTree {
+		// We can open the tree if:
+		// (1) No builders are failing, OR
+		// (2) A revert landed after all failing builds started (so it should fix them all).
+		if canRevertOpenTree {
+			logging.Infof(c, "Opening tree due to culprit revert")
+		} else {
+			logging.Debugf(c, "No failing builders; new status is Open")
+		}
 		newStatus = config.Open
 	} else {
 		// There is a failing build.
@@ -362,12 +401,20 @@ func updateTree(c context.Context, ts treeStatusClient, treeClosers []*config.Tr
 			// last update. Don't do anything, so as not to close the tree after a
 			// sheriff has manually opened it.
 			logging.Debugf(c, "At least one failing builder, but there's a more recent status update; not doing anything")
+			// Mark revert event as processed if we saw one but couldn't use it.
+			if revertEvent != nil {
+				markRevertEventProcessed(c, revertEvent)
+			}
 			return nil
 		}
 	}
 
 	if treeStatus.status == newStatus {
 		// Don't do anything if the current status is already correct.
+		// But mark revert event as processed if we considered it.
+		if revertEvent != nil {
+			markRevertEventProcessed(c, revertEvent)
+		}
 		logging.Debugf(c, "Current status is already correct; not doing anything")
 		return nil
 	}
@@ -375,16 +422,66 @@ func updateTree(c context.Context, ts treeStatusClient, treeClosers []*config.Tr
 	var message string
 	var closingBuilderName string
 	if newStatus == config.Open {
-		message = truncateString(fmt.Sprintf("Tree is open (Automatic: %s", randomMessage(c)), maxAutomaticMessageLengthBytes-1) + ")"
+		if canRevertOpenTree {
+			// Special message for revert-triggered opening.
+			message = truncateString(
+				fmt.Sprintf("Tree is open (Automatic: Culprit %s has been reverted at %s)",
+					revertEvent.CulpritReviewURL, revertEvent.RevertReviewURL),
+				maxAutomaticMessageLengthBytes-1) + ")"
+		} else {
+			message = truncateString(fmt.Sprintf("Tree is open (Automatic: %s", randomMessage(c)), maxAutomaticMessageLengthBytes-1) + ")"
+		}
 	} else {
 		message = truncateString(fmt.Sprintf("Tree is closed (Automatic: %s", oldestClosed.Message), maxAutomaticMessageLengthBytes-1) + ")"
 		closingBuilderName = generateClosingBuilderName(c, oldestClosed)
 	}
 
 	if anyEnabled {
-		return ts.postStatus(c, message, treeName, newStatus, closingBuilderName)
+		err := ts.postStatus(c, message, treeName, newStatus, closingBuilderName)
+		if err == nil && revertEvent != nil {
+			// Mark revert event as processed after successfully updating tree status.
+			markRevertEventProcessed(c, revertEvent)
+		}
+		return err
 	}
 	logging.Infof(c, "Would update status for %s to %q", treeName, message)
+	// Mark revert event as processed even in dry-run mode.
+	if revertEvent != nil {
+		markRevertEventProcessed(c, revertEvent)
+	}
+	return nil
+}
+
+// getLatestUnprocessedRevertEvent fetches the most recent unprocessed
+// CulpritRevertEvent for the given tree.
+func getLatestUnprocessedRevertEvent(c context.Context, treeName string) (*config.CulpritRevertEvent, error) {
+	event := &config.CulpritRevertEvent{TreeName: treeName}
+	err := datastore.Get(c, event)
+	if err == datastore.ErrNoSuchEntity {
+		// No event exists for this tree.
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+
+	// Return nil if already processed.
+	if event.Processed {
+		return nil, nil
+	}
+
+	return event, nil
+}
+
+// markRevertEventProcessed marks a CulpritRevertEvent as processed so it
+// won't be considered in future cron runs.
+func markRevertEventProcessed(c context.Context, event *config.CulpritRevertEvent) error {
+	event.Processed = true
+	if err := datastore.Put(c, event); err != nil {
+		logging.Errorf(c, "Failed to mark CulpritRevertEvent as processed: %v", err)
+		return err
+	}
+	logging.Infof(c, "Marked CulpritRevertEvent as processed for tree %s", event.TreeName)
 	return nil
 }
 
