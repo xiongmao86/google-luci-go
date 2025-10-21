@@ -779,3 +779,274 @@ func (c *fakePRPCTreeStatusClient) CreateStatus(ctx context.Context, in *tspb.Cr
 	c.latestStatus = in.Status
 	return in.Status, nil
 }
+
+func TestCulpritRevertEvent(t *testing.T) {
+	ftt.Run("CulpritRevertEvent integration", t, func(t *ftt.Test) {
+		c := memory.Use(context.Background())
+		c = common.SetAppIDForTest(c, "luci-notify-test")
+		datastore.GetTestable(c).Consistent(true)
+
+		project := &config.Project{Name: "chromium", TreeClosingEnabled: true}
+		projectKey := datastore.KeyForObj(c, project)
+		builder1 := &config.Builder{ProjectKey: projectKey, ID: "ci/builder1"}
+		builder2 := &config.Builder{ProjectKey: projectKey, ID: "ci/builder2"}
+
+		assert.Loosely(t, datastore.Put(c, project, builder1, builder2), should.BeNil)
+
+		now := time.Now().UTC()
+		oneHourAgo := now.Add(-1 * time.Hour)
+		twoHoursAgo := now.Add(-2 * time.Hour)
+
+		t.Run("Revert event opens tree when revert landed after all failing builds", func(t *ftt.Test) {
+			ts := fakeTreeStatusClient{
+				statusForHosts: map[string]treeStatus{
+					"chromium": {
+						username:  botUsernames[0],
+						message:   "Tree is closed (Automatic: builder1 failed)",
+						status:    config.Closed,
+						timestamp: twoHoursAgo,
+					},
+				},
+			}
+
+			// Failing build that started 2 hours ago
+			assert.Loosely(t, datastore.Put(c, &config.TreeCloser{
+				BuilderKey:      datastore.KeyForObj(c, builder1),
+				TreeName:        "chromium",
+				Status:          config.Closed,
+				Timestamp:       twoHoursAgo,
+				BuildCreateTime: twoHoursAgo,
+				Message:         "builder1 failed",
+			}), should.BeNil)
+
+			// Revert event that landed 1 hour ago (after the failing build started)
+			assert.Loosely(t, datastore.Put(c, &config.CulpritRevertEvent{
+				TreeName:         "chromium",
+				RevertLandTime:   oneHourAgo,
+				CulpritReviewURL: "https://example.com/culprit",
+				RevertReviewURL:  "https://example.com/revert",
+				CreatedAt:        oneHourAgo,
+				Processed:        false,
+			}), should.BeNil)
+
+			assert.Loosely(t, updateTrees(c, &ts), should.BeNil)
+
+			// Tree should be opened
+			status, err := ts.getStatus(c, "chromium")
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, status.status, should.Equal(config.Open))
+			assert.Loosely(t, status.message, should.ContainSubstring("Culprit"))
+			assert.Loosely(t, status.message, should.ContainSubstring("reverted"))
+
+			// Event should be marked as processed
+			event := &config.CulpritRevertEvent{TreeName: "chromium"}
+			assert.Loosely(t, datastore.Get(c, event), should.BeNil)
+			assert.Loosely(t, event.Processed, should.BeTrue)
+		})
+
+		t.Run("Revert event does NOT open tree when revert landed before failing builds", func(t *ftt.Test) {
+			ts := fakeTreeStatusClient{
+				statusForHosts: map[string]treeStatus{
+					"chromium": {
+						username:  botUsernames[0],
+						message:   "Tree is closed (Automatic: builder1 failed)",
+						status:    config.Closed,
+						timestamp: twoHoursAgo,
+					},
+				},
+			}
+
+			// Failing build that started 1 hour ago
+			assert.Loosely(t, datastore.Put(c, &config.TreeCloser{
+				BuilderKey:      datastore.KeyForObj(c, builder1),
+				TreeName:        "chromium",
+				Status:          config.Closed,
+				Timestamp:       oneHourAgo,
+				BuildCreateTime: oneHourAgo, // Build started 1 hour ago
+				Message:         "builder1 failed",
+			}), should.BeNil)
+
+			// Revert event that landed 2 hours ago (BEFORE the failing build started)
+			assert.Loosely(t, datastore.Put(c, &config.CulpritRevertEvent{
+				TreeName:         "chromium",
+				RevertLandTime:   twoHoursAgo,
+				CulpritReviewURL: "https://example.com/culprit",
+				RevertReviewURL:  "https://example.com/revert",
+				CreatedAt:        twoHoursAgo,
+				Processed:        false,
+			}), should.BeNil)
+
+			assert.Loosely(t, updateTrees(c, &ts), should.BeNil)
+
+			// Tree should stay closed
+			status, err := ts.getStatus(c, "chromium")
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, status.status, should.Equal(config.Closed))
+
+			// Event should still be marked as processed (we considered it but couldn't use it)
+			event := &config.CulpritRevertEvent{TreeName: "chromium"}
+			assert.Loosely(t, datastore.Get(c, event), should.BeNil)
+			assert.Loosely(t, event.Processed, should.BeTrue)
+		})
+
+		t.Run("Revert event opens tree with multiple failing builds when revert is newest", func(t *ftt.Test) {
+			ts := fakeTreeStatusClient{
+				statusForHosts: map[string]treeStatus{
+					"chromium": {
+						username:  botUsernames[0],
+						message:   "Tree is closed (Automatic: builder1 failed)",
+						status:    config.Closed,
+						timestamp: twoHoursAgo,
+					},
+				},
+			}
+
+			// Two failing builds, both started before revert
+			assert.Loosely(t, datastore.Put(c, &config.TreeCloser{
+				BuilderKey:      datastore.KeyForObj(c, builder1),
+				TreeName:        "chromium",
+				Status:          config.Closed,
+				Timestamp:       twoHoursAgo,
+				BuildCreateTime: twoHoursAgo,
+				Message:         "builder1 failed",
+			}, &config.TreeCloser{
+				BuilderKey:      datastore.KeyForObj(c, builder2),
+				TreeName:        "chromium",
+				Status:          config.Closed,
+				Timestamp:       twoHoursAgo.Add(30 * time.Minute), // Newer failure
+				BuildCreateTime: twoHoursAgo.Add(30 * time.Minute),
+				Message:         "builder2 failed",
+			}), should.BeNil)
+
+			// Revert landed after both builds started
+			assert.Loosely(t, datastore.Put(c, &config.CulpritRevertEvent{
+				TreeName:         "chromium",
+				RevertLandTime:   oneHourAgo,
+				CulpritReviewURL: "https://example.com/culprit",
+				RevertReviewURL:  "https://example.com/revert",
+				CreatedAt:        oneHourAgo,
+				Processed:        false,
+			}), should.BeNil)
+
+			assert.Loosely(t, updateTrees(c, &ts), should.BeNil)
+
+			// Tree should be opened
+			status, err := ts.getStatus(c, "chromium")
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, status.status, should.Equal(config.Open))
+		})
+
+		t.Run("Already processed revert event is ignored", func(t *ftt.Test) {
+			ts := fakeTreeStatusClient{
+				statusForHosts: map[string]treeStatus{
+					"chromium": {
+						username:  botUsernames[0],
+						message:   "Tree is closed (Automatic: builder1 failed)",
+						status:    config.Closed,
+						timestamp: twoHoursAgo,
+					},
+				},
+			}
+
+			assert.Loosely(t, datastore.Put(c, &config.TreeCloser{
+				BuilderKey:      datastore.KeyForObj(c, builder1),
+				TreeName:        "chromium",
+				Status:          config.Closed,
+				Timestamp:       twoHoursAgo,
+				BuildCreateTime: twoHoursAgo,
+				Message:         "builder1 failed",
+			}), should.BeNil)
+
+			// Revert event already processed
+			assert.Loosely(t, datastore.Put(c, &config.CulpritRevertEvent{
+				TreeName:         "chromium",
+				RevertLandTime:   oneHourAgo,
+				CulpritReviewURL: "https://example.com/culprit",
+				RevertReviewURL:  "https://example.com/revert",
+				CreatedAt:        oneHourAgo,
+				Processed:        true, // Already processed
+			}), should.BeNil)
+
+			assert.Loosely(t, updateTrees(c, &ts), should.BeNil)
+
+			// Tree should stay closed (event was ignored)
+			status, err := ts.getStatus(c, "chromium")
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, status.status, should.Equal(config.Closed))
+		})
+
+		t.Run("No revert event - normal tree closer logic applies", func(t *ftt.Test) {
+			ts := fakeTreeStatusClient{
+				statusForHosts: map[string]treeStatus{
+					"chromium": {
+						username:  botUsernames[0],
+						message:   "Tree is closed (Automatic: builder1 failed)",
+						status:    config.Closed,
+						timestamp: twoHoursAgo,
+					},
+				},
+			}
+
+			// All builders passing
+			assert.Loosely(t, datastore.Put(c, &config.TreeCloser{
+				BuilderKey:      datastore.KeyForObj(c, builder1),
+				TreeName:        "chromium",
+				Status:          config.Open,
+				Timestamp:       oneHourAgo,
+				BuildCreateTime: oneHourAgo,
+			}), should.BeNil)
+
+			// No revert event exists
+
+			assert.Loosely(t, updateTrees(c, &ts), should.BeNil)
+
+			// Tree should be opened via normal logic (all builders passing)
+			status, err := ts.getStatus(c, "chromium")
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, status.status, should.Equal(config.Open))
+			assert.Loosely(t, status.message, should.NotContainSubstring("reverted"))
+		})
+
+		t.Run("Tree already open - revert event marked as processed", func(t *ftt.Test) {
+			ts := fakeTreeStatusClient{
+				statusForHosts: map[string]treeStatus{
+					"chromium": {
+						username:  botUsernames[0],
+						message:   "Tree is open",
+						status:    config.Open,
+						timestamp: twoHoursAgo,
+					},
+				},
+			}
+
+			assert.Loosely(t, datastore.Put(c, &config.TreeCloser{
+				BuilderKey:      datastore.KeyForObj(c, builder1),
+				TreeName:        "chromium",
+				Status:          config.Open,
+				Timestamp:       oneHourAgo,
+				BuildCreateTime: oneHourAgo,
+			}), should.BeNil)
+
+			assert.Loosely(t, datastore.Put(c, &config.CulpritRevertEvent{
+				TreeName:         "chromium",
+				RevertLandTime:   oneHourAgo,
+				CulpritReviewURL: "https://example.com/culprit",
+				RevertReviewURL:  "https://example.com/revert",
+				CreatedAt:        oneHourAgo,
+				Processed:        false,
+			}), should.BeNil)
+
+			assert.Loosely(t, updateTrees(c, &ts), should.BeNil)
+
+			// Tree stays open (already correct status)
+			status, err := ts.getStatus(c, "chromium")
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, status.status, should.Equal(config.Open))
+
+			// Event should be marked as processed
+			event := &config.CulpritRevertEvent{TreeName: "chromium"}
+			assert.Loosely(t, datastore.Get(c, event), should.BeNil)
+			assert.Loosely(t, event.Processed, should.BeTrue)
+		})
+	})
+}
