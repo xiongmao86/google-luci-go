@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f277282b_b07f67e5",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-21T20:30:03Z",
+      "side": 1,
+      "message": "FYI, enforcement of this may break existing clients (ATP, Bazel, some example scripts, manual scripts that people (e.g. uploader owners) are running adhocly). For example, I know that SPS_Platform team are experimenting on Google Colab to try to connect to ResultDB.\n\nSo I think we should be careful about the rollout, at least informing them via chat.",
+      "revId": "8f94769a5bb01fd653e4c6ca7a34a263516a1790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a4b1df_23bd51a9",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-21T20:30:03Z",
+      "side": 1,
+      "message": "Why we are making this as required, even when people can add/modify it later?",
+      "revId": "8f94769a5bb01fd653e4c6ca7a34a263516a1790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ab8c822_2dc304a7",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-21T20:30:03Z",
+      "side": 1,
+      "message": "Nits: Mention \"but the export can still be started\"?",
+      "range": {
+        "startLine": 289,
+        "startChar": 18,
+        "endLine": 290,
+        "endChar": 18
+      },
+      "revId": "8f94769a5bb01fd653e4c6ca7a34a263516a1790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
