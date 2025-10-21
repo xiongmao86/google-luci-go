@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccb02cc7_47261eeb",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-21T23:27:48Z",
+      "side": 1,
+      "message": "A lot of our functionality now depends on this field, and we want to force uploaders to supply the information from day 1 (even if it is explicitly uploading that no sources are available).\n\nI expect this to be more of a migration headache when we try to migrate the LUCI clients to root invocations.  Hopefully there is not much Android code using this yet",
+      "parentUuid": "43a4b1df_23bd51a9",
+      "revId": "8f94769a5bb01fd653e4c6ca7a34a263516a1790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ab8c822_2dc304a7",
         "filename": "resultdb/proto/v1/root_invocation.proto",
         "patchSetId": 3
