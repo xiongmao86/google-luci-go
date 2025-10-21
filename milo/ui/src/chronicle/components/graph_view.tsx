@@ -41,7 +41,10 @@ const graphGenerator = new FakeGraphGenerator({
 const turboCiGraph = graphGenerator.generate();
 
 const matchingNodeStyle = {
-  border: '2px solid #007bff',
+  borderTop: '2px solid #007bff',
+  borderRight: '2px solid #007bff',
+  borderBottom: '2px solid #007bff',
+  borderLeft: '2px solid #007bff',
   boxShadow: '0 0 10px #007bff',
 };
 
