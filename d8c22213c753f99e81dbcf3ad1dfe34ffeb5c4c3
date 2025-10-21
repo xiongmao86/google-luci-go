@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5915b25e_5b41252a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-21T17:14:28Z",
+      "side": 1,
+      "message": "yeesh, that\u0027a a lot of files - I wish there was a way to do these refactoring CLs where the \u0027diff\u0027 was semantic, rather than textual... oh well.",
+      "revId": "d8c22213c753f99e81dbcf3ad1dfe34ffeb5c4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "017dfa78_0f5b6e4b",
+        "filename": "cipd/api/cipd/v1/access_log.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-21T17:14:28Z",
+      "side": 1,
+      "message": "I don\u0027t suppose it would be smaller to do some of these in separate CLs?\n\n(probably, but also probably not really worth it  - will end up touching the same files multiple times)",
+      "revId": "d8c22213c753f99e81dbcf3ad1dfe34ffeb5c4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
