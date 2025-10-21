@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d93fa70_6be53239",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-21T22:34:44Z",
+      "side": 1,
+      "message": "Per the discussion, we will let save the culprit revert event in luci_notify\u0027s datastore, the auto reopen will still be triggered by luci_notify for centralized tree management.",
+      "parentUuid": "3f7432fd_9bec5502",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 92
+      },
+      "revId": "9f34aeddd4d573c3bbe2b5d3a61d09e2ba44a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a244e260_645711ab",
