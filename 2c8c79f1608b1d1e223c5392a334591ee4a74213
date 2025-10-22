@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd61343_2951ce92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3777845
+      },
+      "writtenOn": "2025-10-22T21:30:09Z",
+      "side": 1,
+      "message": "Looks like the +1 was lost. Need a re-review now... Thanks!",
+      "revId": "2c8c79f1608b1d1e223c5392a334591ee4a74213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
