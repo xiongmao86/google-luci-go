@@ -231,8 +231,9 @@ func (b *bqExporter) artifactRowInputToBatch(ctx context.Context, rowC chan bigq
 		// Calculate the size of the row if it was encoded in binary format. In actuality,
 		// the row will be sent in JSON as we are still using the legacy BigQuery Write API,
 		// so it will be a bit larger. For this reason, MaxBatchSizeApprox is typically set
-		// conservatively.
-		rowSize := proto.Size(row.content)
+		// conservatively. We also include 500 bytes fixed cost per row for JSON overheads
+		// like string field names.
+		rowSize := 500 + proto.Size(row.content)
 
 		if len(rows)+1 >= b.MaxBatchRowCount || batchSize+rowSize >= b.MaxBatchSizeApprox {
 			select {
