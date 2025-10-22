@@ -23,6 +23,7 @@ import (
 	"google.golang.org/protobuf/reflect/protoreflect"
 
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -49,6 +50,15 @@ func TestDeadlineEnforcer(t *testing.T) {
 		ctx, sched := tq.TestingContext(ctx, nil)
 		ctx, _ = tsmon.WithDummyInMemory(ctx)
 		store := tsmon.Store(ctx)
+
+		// Always pretend use a stable time offset within the minute to
+		// prevent flakiness. The ETA of SweepWorkUnitsForFinalization
+		// tasks is assigned to be in this minute or the next minute
+		// depending on how many seconds we are into the minute.
+		//
+		// We cannot completely fix the time as deadlines are evaluated
+		// by Cloud Spanner which uses the system time.
+		ctx, _ = testclock.UseTime(ctx, time.Now().Truncate(time.Minute).Add(33*time.Second))
 
 		past := clock.Now(ctx).Add(-10 * time.Minute)
 		future := clock.Now(ctx).Add(10 * time.Minute)
