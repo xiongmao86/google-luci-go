@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d461a2_b24e6444",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T05:56:57Z",
+      "side": 1,
+      "message": "Everyone is in principle agreed with the protos now, so reducing reviewer set to just Allen to review the accompanying backend changes which are needed to land these protos (even without required field enforcement).",
+      "revId": "6fc193fdc95d3e7a199f161b0d3f8148cfd9d356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
