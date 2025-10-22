@@ -107,6 +107,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "276d3cca_7305085f",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T05:55:15Z",
+      "side": 1,
+      "message": "Closing.",
+      "parentUuid": "cc42239a_945ad6a1",
+      "revId": "8f94769a5bb01fd653e4c6ca7a34a263516a1790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2040024b_f186182d",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T05:55:15Z",
+      "side": 1,
+      "message": "Closing.",
+      "parentUuid": "2c9cc323_c3f87830",
+      "revId": "8f94769a5bb01fd653e4c6ca7a34a263516a1790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "629baa43_cc2d71a7",
@@ -168,6 +204,30 @@
       "side": 1,
       "message": "Yes, exactly.",
       "parentUuid": "67bac3d5_cf65018d",
+      "range": {
+        "startLine": 263,
+        "startChar": 11,
+        "endLine": 263,
+        "endChar": 19
+      },
+      "revId": "8f94769a5bb01fd653e4c6ca7a34a263516a1790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25c412b5_a7c07fb1",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T05:55:15Z",
+      "side": 1,
+      "message": "After reflection: I like this idea from the perspective of interface clarity, but I worry it forces us into an upfront choice about what fields are metadata... if we want to change this in future it means moving the field.\n\nI have tried to update the comments to make it clearer what fields are metadata and propose to leave it at that.",
+      "parentUuid": "b8842328_40f0ca02",
       "range": {
         "startLine": 263,
         "startChar": 11,
