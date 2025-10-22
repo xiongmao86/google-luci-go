@@ -177,6 +177,9 @@ prefersDarkScheme.addEventListener('change', (event) => {
 
 // Global variables:
 
+/** @type {string} */
+let canonicalUrl = "";
+
 /** @type {Array<ParsedLine>} */
 let currentFileParsedLines = [];
 
@@ -305,10 +308,12 @@ if (urlIdx !== -1) {
     fetchLogcat(`/logs${url}?format=raw`, packageName);
     history.replaceState({}, '',
       `/logs${url}?format=logcat&package=${packageName}`);
+    canonicalUrl = `/logs${url}`;
   } else {
     const url = queryString.substring(urlIdx + 4);
     fetchLogcat(`/logs${url}?format=raw`);
     history.replaceState({}, '', `/logs${url}?format=logcat`);
+    canonicalUrl = `/logs${url}`;
   }
 } else {
   setUpElements([]);
@@ -823,6 +828,24 @@ function handleSettingsOptionClick(event) {
     } else {
       document.body.classList.add('light-mode');
       document.body.classList.remove('dark-mode');
+    }
+
+  } else if (id === 'switch-to-raw-mode-checkbox') {
+    if (canonicalUrl !== '') {
+      const redirectedUrl = canonicalUrl + '?format=raw';
+      window.location.href = redirectedUrl;
+    }
+
+  } else if (id === 'switch-to-lite-mode-checkbox') {
+    if (canonicalUrl !== '') {
+      const redirectedUrl = canonicalUrl + '?format=lite';
+      window.location.href = redirectedUrl;
+    }
+
+  } else if (id === 'switch-to-full-mode-checkbox') {
+    if (canonicalUrl !== '') {
+      const redirectedUrl = canonicalUrl + '?format=full';
+      window.location.href = redirectedUrl;
     }
   }
 }
