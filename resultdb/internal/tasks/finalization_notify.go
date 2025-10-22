@@ -95,17 +95,45 @@ var NotifyRootInvocationFinalizedPublisher = tq.RegisterTaskClass(tq.TaskClass{
 		if err := realms.ValidateRealmName(rootInvocation.Realm, realms.GlobalScope); err != nil {
 			return nil, err
 		}
-		project, _ := realms.Split(rootInvocation.Realm)
-		attrs := map[string]string{
-			"luci_project": project,
-		}
 
 		return &tq.CustomPayload{
-			Meta: attrs,
+			Meta: attributes(rootInvocation),
 			Body: blob,
 		}, nil
 	},
 })
+
+// attributes return the message attributes for subscribers to filter messages.
+func attributes(rootInvocation *pb.RootInvocation) map[string]string {
+	attrs := make(map[string]string)
+	project, _ := realms.Split(rootInvocation.Realm)
+	if project != "" {
+		attrs["luci_project"] = project
+	}
+
+	state := rootInvocation.State
+	if state != pb.RootInvocation_STATE_UNSPECIFIED {
+		attrs["state"] = state.String()
+	}
+
+	properties := rootInvocation.GetProperties()
+	if properties != nil {
+		if runner := properties.GetFields()["runner"]; runner != nil {
+			attrs["runner"] = runner.GetStringValue()
+		}
+		if primaryBuild := properties.GetFields()["primary_build"]; primaryBuild != nil {
+			if branch := primaryBuild.GetStructValue().GetFields()["branch"]; branch != nil {
+				attrs["branch"] = branch.GetStringValue()
+			}
+
+			if target := primaryBuild.GetStructValue().GetFields()["build_target"]; target != nil {
+				attrs["target"] = target.GetStringValue()
+			}
+		}
+	}
+	return attrs
+}
+
 
 // NotifyInvocationFinalized transactionally enqueues a task to publish that the
 // given invocation has been finalized.
