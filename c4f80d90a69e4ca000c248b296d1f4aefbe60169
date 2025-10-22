@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b09f48_8613fc10",
+        "filename": "milo/ui/src/test_verdict/legacy/test_history_page/hooks.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T02:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72e0f1db_ebdc2a5e",
+      "revId": "c4f80d90a69e4ca000c248b296d1f4aefbe60169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "125e0d33_d71719c6",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-22T00:54:57Z",
       "side": 1,
       "message": "nit: can you rename it to `redirected` or `isRedirected`? redirect seems like a command to perform the redirection not a flag that indicates that the user was redirected.",
+      "revId": "c4f80d90a69e4ca000c248b296d1f4aefbe60169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86758a93_e9c5056b",
+        "filename": "milo/ui/src/test_verdict/legacy/test_history_page/hooks.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T02:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "125e0d33_d71719c6",
       "revId": "c4f80d90a69e4ca000c248b296d1f4aefbe60169",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
