@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cac454a_02547879",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T06:12:20Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint...\n\n\nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint run --fix resultdb/internal/services/finalizer` to fix this.",
+      "range": {
+        "startLine": 344,
+        "startChar": 0,
+        "endLine": 344,
+        "endChar": 0
+      },
+      "revId": "f33ba253c9e96f0797bda8cd9db5ae43c418f6d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e0bb1a0_9287a67d",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T06:12:20Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint...\n\n\nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint run --fix resultdb/internal/services/finalizer` to fix this.",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 0
+      },
+      "revId": "f33ba253c9e96f0797bda8cd9db5ae43c418f6d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05641943_3b8b6975",
+        "filename": "resultdb/internal/tasks/finalization_notify.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T06:12:20Z",
+      "side": 1,
+      "message": "nit: the realm field is mandatory and validated, delete this condition",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 19
+      },
+      "revId": "f33ba253c9e96f0797bda8cd9db5ae43c418f6d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7642cd0e_55717806",
+        "filename": "resultdb/internal/tasks/finalization_notify.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T06:12:20Z",
+      "side": 1,
+      "message": "nit: we are making the state field mandatory, delete this condition so we don\u0027t forget\n\n(no real harm publishing: `state: STATE_UNSPECIFIED` in the meantime)",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 50
+      },
+      "revId": "f33ba253c9e96f0797bda8cd9db5ae43c418f6d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceead8af_113af08e",
+        "filename": "resultdb/internal/tasks/finalization_notify.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T06:12:20Z",
+      "side": 1,
+      "message": "Can we put a TODO above this to fix this up once Tuan adds the fields (or delete and have the TODO be to add the fields once Tuan adds them?)\n\nResultDB should not be interpreting the contents of the properties field...",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 23
+      },
+      "revId": "f33ba253c9e96f0797bda8cd9db5ae43c418f6d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4033a8_215b9f6d",
+        "filename": "resultdb/internal/tasks/finalization_notify.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T06:12:20Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint...\n\n\nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint run --fix resultdb/internal/tasks` to fix this.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "f33ba253c9e96f0797bda8cd9db5ae43c418f6d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd4a307_67e98b0c",
+        "filename": "resultdb/internal/tasks/finalization_notify_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T06:12:20Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint...\n\n\nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint run --fix resultdb/internal/tasks` to fix this.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 0
+      },
+      "revId": "f33ba253c9e96f0797bda8cd9db5ae43c418f6d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8fb808d_516d6f01",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T06:12:20Z",
+      "side": 1,
+      "message": "nit: delete space",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 5
+      },
+      "revId": "f33ba253c9e96f0797bda8cd9db5ae43c418f6d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
