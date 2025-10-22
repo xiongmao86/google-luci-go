@@ -55,6 +55,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c9cc323_c3f87830",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T04:00:46Z",
+      "side": 1,
+      "message": "Strictly speaking, we don\u0027t force them to supply it from creation time (they can set an empty sources message initially and populate it later before they set METADATA_FINAL). But yes, this is designed to encourage folks to set sources if they have them rather than ignore the field.\n\nFor LUCI migration, buildbucket will set it initially to an empty sources object  (perhaps defaulting in the build input sources if any?) and set the streaming_export_status to WAIT_FOR_METADATA. This will defeat the point a bit but it is what it is.\n\nThe recipe can update it to a more substantial value after it starts and before it sets METADATA_FINAL.",
+      "parentUuid": "ccb02cc7_47261eeb",
+      "revId": "8f94769a5bb01fd653e4c6ca7a34a263516a1790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec0fc12a_cabb5346",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T04:00:46Z",
+      "side": 1,
+      "message": "Can you inform them? I do not have the contacts.",
+      "parentUuid": "f277282b_b07f67e5",
+      "revId": "8f94769a5bb01fd653e4c6ca7a34a263516a1790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "629baa43_cc2d71a7",
         "filename": "resultdb/proto/v1/root_invocation.proto",
         "patchSetId": 3
@@ -78,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67bac3d5_cf65018d",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T04:00:46Z",
+      "side": 1,
+      "message": "The metadata is currently listed in the comment to the enum. But do you mean you want to refactor it into an accompanying message?\n\n```\nmessage Metadata {\n   Sources sources \u003d 1;\n   ... ?\n}\n```",
+      "parentUuid": "629baa43_cc2d71a7",
+      "range": {
+        "startLine": 263,
+        "startChar": 11,
+        "endLine": 263,
+        "endChar": 19
+      },
+      "revId": "8f94769a5bb01fd653e4c6ca7a34a263516a1790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf0cc7c4_2803379b",
         "filename": "resultdb/proto/v1/root_invocation.proto",
         "patchSetId": 3
@@ -89,6 +149,30 @@
       "writtenOn": "2025-10-22T00:12:59Z",
       "side": 1,
       "message": "Do we really need this value? This value seems to be redundant to the STREAMING_EXPORT_STATE_UNSPECIFIED.\n\nIf this value is always meant to be updated to METADATA_FINAL, then clients might just ignore this value and only update it to METADATA_FINAL directly when the metadata is ready.\n\nWhat about changing it to WAIT_FOR_INVOCATION_FINALIZATION? This means the clients that don\u0027t care about the relevant metadata can use this value and don\u0027t need to update it any more.",
+      "range": {
+        "startLine": 270,
+        "startChar": 4,
+        "endLine": 270,
+        "endChar": 21
+      },
+      "revId": "8f94769a5bb01fd653e4c6ca7a34a263516a1790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9011273f_809db604",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T04:00:46Z",
+      "side": 1,
+      "message": "The purpose of this value and of making the enum mandatory is to force clients to make a choice (did I set the sources and are they final or are they not final?).\n\nCurrently, it is possible to be blissfully unaware of the sources_final field and delay the exports because you never set `sources_final`. This change makes it less likely as either you will set METADATA_FINAL at the outset, or you will explicitly set WAIT_FOR_METADATA (and therefore acknowledge ResultDB is waiting on you)",
+      "parentUuid": "cf0cc7c4_2803379b",
       "range": {
         "startLine": 270,
         "startChar": 4,
