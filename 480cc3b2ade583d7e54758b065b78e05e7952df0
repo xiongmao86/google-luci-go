@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a21fa3ee_27187df0",
+        "filename": "logdog/appengine/cmd/coordinator/static/static/logcat.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2025-10-22T18:59:26Z",
+      "side": 1,
+      "message": "Probably want these as links rather than checkboxes?",
+      "revId": "480cc3b2ade583d7e54758b065b78e05e7952df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
