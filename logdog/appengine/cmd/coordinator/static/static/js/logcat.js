@@ -303,9 +303,13 @@ if (urlIdx !== -1) {
     const url = queryString.substring(urlIdx + 4, packageIdx - 1);
     const packageName = queryString.substring(packageIdx + 8);
     fetchLogcat(`/logs${url}?format=raw`, packageName);
+    history.replaceState({}, 'hi', `https://luci-logdog.appspot.com`
+      + `/logs${url}?format=logcat&package=${packageName}`);
   } else {
     const url = queryString.substring(urlIdx + 4);
     fetchLogcat(`/logs${url}?format=raw`);
+    history.replaceState({}, 'hi',
+      `https://luci-logdog.appspot.com/logs${url}?format=logcat`);
   }
 } else {
   setUpElements([]);
