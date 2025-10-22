@@ -1,0 +1,285 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d317d8_0e70eaa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T00:57:46Z",
+      "side": 1,
+      "message": "Looks great, thanks for working on this Xiang!",
+      "revId": "946387a33efa4505ae7400a822b135e301ff3c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64f1ba0e_62af69f0",
+        "filename": "luci_notify/config/culprit_revert_event.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T00:57:46Z",
+      "side": 1,
+      "message": "Could we remove this to make the design less stateful? I think this will simplify the implementation and solve a bugs that I think is currently introduced, where the revert is discarded before it has exhausted its use (a revert is useful after re-opening as it allows us to ignore new failures from builds that started before the revert time).\n\nThe principle will be to always keep the last revert.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "revId": "946387a33efa4505ae7400a822b135e301ff3c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16fd6916_57865527",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T00:57:46Z",
+      "side": 1,
+      "message": "naming: maybe name `lastRevertEvent` for clarity",
+      "range": {
+        "startLine": 253,
+        "startChar": 1,
+        "endLine": 253,
+        "endChar": 12
+      },
+      "revId": "946387a33efa4505ae7400a822b135e301ff3c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4818131_6379f755",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T00:57:46Z",
+      "side": 1,
+      "message": "insert: `and last automated revert` \n\n(unless this is incorrect, I have not thought through these edge cases precisely but I believe the predicate that determines if the tree is open is:\n\n`\\forall failing tree closer. last_start_time \u003c\u003d max(manual_reopen_time, last_revert_time)`\n\nIt is basically a hypothesis test that the last revert/fix solves all failures seen so far. If this hypothesis is falsified, the tree closes.",
+      "range": {
+        "startLine": 265,
+        "startChar": 74,
+        "endLine": 265,
+        "endChar": 75
+      },
+      "revId": "946387a33efa4505ae7400a822b135e301ff3c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c348346_bc57aa4b",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T00:57:46Z",
+      "side": 1,
+      "message": "insert: `and the build started after the last automated revert landed.`",
+      "range": {
+        "startLine": 269,
+        "startChar": 97,
+        "endLine": 269,
+        "endChar": 98
+      },
+      "revId": "946387a33efa4505ae7400a822b135e301ff3c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c316a2_ed115492",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T00:57:46Z",
+      "side": 1,
+      "message": "suggested simplification, refinement:\n\n```\n\tjustifiesTreeClosure :\u003d true\n\tif lastUpdateManual { // \u0026\u0026 treeStatus.status \u003d\u003d config.Open \n\t   if tc.BuildCreateTime.Before(treeStatus.timestamp) {\n\t       // The build was started before the tree was manually opened.\n\t       // The gardener\u0027s hypothesis that the tree is green as at the opening\n\t       // time has not been falsified.\n\t       justifiesTreeClosure \u003d false\n\t   }\n\t}\n\tif revertEvent !\u003d nil {\n\t   if tc.BuildCreateTime.Before(revertEvent.RevertLandTime) {\n\t       // The build was started before the last revert landed.\n\t       // The hypothesis that the revert made the tree green has not been\n\t       // falsified.\n\t       justifiesTreeClosure \u003d false\n\t   }\n\t}\n\tif justifiesTreeClosure {\n\t    anyBuildJustifiesTreeClosure \u003d true\n            // Update oldestClosed ...\n\t}\n```\n\nto correctly determine attribute which build (if any) will close the tree.\n\nanyBuildJustifiesTreeClosure is useful below and replaces the need for canRevertOpenTree and its calculation below.",
+      "range": {
+        "startLine": 337,
+        "startChar": 3,
+        "endLine": 353,
+        "endChar": 4
+      },
+      "revId": "946387a33efa4505ae7400a822b135e301ff3c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba34ec09_8fb47a29",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T00:57:46Z",
+      "side": 1,
+      "message": "I believe this condition can be simplified to\n\n`!anyBuildJustifiesTreeClosure` (as defined in my comment above, or equivalently `oldestClosed \u003d\u003d nil` but the naming of the variable makes the meaning of this check less obvious)\n\nNote that this will also send the \u0027keep previous manual open` case down this path, but I think that is OK.",
+      "range": {
+        "startLine": 382,
+        "startChar": 4,
+        "endLine": 382,
+        "endChar": 41
+      },
+      "revId": "946387a33efa4505ae7400a822b135e301ff3c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0acec63_d44232f6",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T00:57:46Z",
+      "side": 1,
+      "message": "N.B. If you decide to delete canRevertOpenTree and its calculation to simplify this method, this can be flipped:\n```\nif !anyFailingBuild {\n   logging.Debugf(c, \"No failing builders; new status is Open\")\n} else {\n   // Could determine which case applies by comparing\n   // `revertEvent !\u003d nil ? revertEvent.RevertLandTime : time.Time{}` and \n   // `isLastUpdateManual ? treeStatus.timestamp : time.Time{}`\n   logging.Infof(c, \"Opening tree due because no failing build started since (last manual open | last revert)\")\n}\n```",
+      "range": {
+        "startLine": 386,
+        "startChar": 2,
+        "endLine": 386,
+        "endChar": 24
+      },
+      "revId": "946387a33efa4505ae7400a822b135e301ff3c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7883f92_b3c8bcbf",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T00:57:46Z",
+      "side": 1,
+      "message": "N.B. this could also be `anyFailingBuild` if it is convenient",
+      "range": {
+        "startLine": 425,
+        "startChar": 5,
+        "endLine": 425,
+        "endChar": 22
+      },
+      "revId": "946387a33efa4505ae7400a822b135e301ff3c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b56f2fa_974ad7e2",
+        "filename": "luci_notify/notify/tree_status_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T00:57:46Z",
+      "side": 1,
+      "message": "Does it make sense to integrate your new tests for updateTree as additional cases here in this method?",
+      "revId": "946387a33efa4505ae7400a822b135e301ff3c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2133ce46_ab7c799d",
+        "filename": "luci_notify/server/treecloser.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T00:57:46Z",
+      "side": 1,
+      "message": "I believe this should only store the revert if it is more recent than the currently stored revert (if any).\n\n(Maybe this is not likely with current caller implementation but the API seems to allow notifying about reverts in the past/with some delay and this allows for a potential data race where we overwrite an newer revert with an older revert...)\n\nIf reading and comparing the timestamps is too complicated, maybe always set RevertLandTime to time.Now() and remove it as an API parameter (and document the expectation clients will call it immediately when the revert lands...)",
+      "revId": "946387a33efa4505ae7400a822b135e301ff3c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4ac7eba_5e550f28",
+        "filename": "luci_notify/server/treecloser.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T00:57:46Z",
+      "side": 1,
+      "message": "nits: The other code in this server handler is a little old so maybe isn\u0027t the best to copy. Some more recent examples can be found here:\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/pbutil/common.go;l\u003d300?q\u003dvalidateSources\u0026type\u003dcs\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/internal/services/recorder/create_root_invocation.go\n\nThe concrete suggestions are:\n- Apply codes.InvalidArgument (via appstatus.BadRequest(...)) where this method is called rather than on each error case, this is slightly neater, i.e.\n```\n\tif err :\u003d validateNotifyCulpritRevertRequest(req); err !\u003d nil {\n\t\treturn nil, appstatus.BadRequest(req)\n\t}\n```\n\nand in this method:\n```\nif req.TreeName \u003d\u003d \"\" {\n\t\treturn errpors.New(\"tree_name: unspecified\")\n}\n...\n```\n\n- Use the form `field_name: unspecified` for unspecified fields (use colon to separate field name and error, and use the text \"unspecified\"\n- Tree name should also be validated against config.TreeNameRE\n- Add length limits to all variable length fields (e.g. 2083 bytes for URLs). In case of TreeName, I think the above regexp will take care of it.\n- Check the RevertLandTime is not too far in the future (e.g. time.Now() plus 10 seconds to allow for clock drift), as a value too far in the future could lead to erroneous/persistent re-opening.",
+      "range": {
+        "startLine": 101,
+        "startChar": 5,
+        "endLine": 101,
+        "endChar": 39
+      },
+      "revId": "946387a33efa4505ae7400a822b135e301ff3c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c5dabad_c20b8317",
+        "filename": "luci_notify/server/treecloser_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T00:57:46Z",
+      "side": 1,
+      "message": "If you include appstatus.GRPCifyAndLog postlude in the server you use for testing, similar to how it should be configured in production (see [1]), the assert can be simplified to:\n\n`assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))`\n\n[1] https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/luci_notify/rpc/alerts.go;l\u003d45",
+      "range": {
+        "startLine": 215,
+        "startChar": 21,
+        "endLine": 215,
+        "endChar": 85
+      },
+      "revId": "946387a33efa4505ae7400a822b135e301ff3c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
