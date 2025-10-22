@@ -240,6 +240,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "793696de_326ec7c5",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-22T07:49:29Z",
+      "side": 1,
+      "message": "Looks good to me. We can stay with the current structure for now.\n\nJust came up with another idea: perhaps we could use a read_mask field here. When WAIT_FOR_METADATA is set, clients should set the read_mask field explicitly to indicate which proto fields they want to wait for.",
+      "parentUuid": "25c412b5_a7c07fb1",
+      "range": {
+        "startLine": 263,
+        "startChar": 11,
+        "endLine": 263,
+        "endChar": 19
+      },
+      "revId": "8f94769a5bb01fd653e4c6ca7a34a263516a1790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf0cc7c4_2803379b",
         "filename": "resultdb/proto/v1/root_invocation.proto",
         "patchSetId": 3
