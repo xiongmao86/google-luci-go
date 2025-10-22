@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bfd7e67_aa78bbdf",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-22T07:35:16Z",
+      "side": 1,
+      "message": "Should this be %d?",
+      "range": {
+        "startLine": 256,
+        "startChar": 36,
+        "endLine": 256,
+        "endChar": 38
+      },
+      "revId": "12f730bed43418f2c37c9e8ddd3cbfff3d275369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6efc0b_3d5e0cbf",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-22T07:35:16Z",
+      "side": 1,
+      "message": "nit: add a function comment?",
+      "range": {
+        "startLine": 264,
+        "startChar": 5,
+        "endLine": 264,
+        "endChar": 24
+      },
+      "revId": "12f730bed43418f2c37c9e8ddd3cbfff3d275369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c92c184_267f2610",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-22T07:35:16Z",
+      "side": 1,
+      "message": "nit: add a comment explaining why it\u0027s 500 here?",
+      "range": {
+        "startLine": 267,
+        "startChar": 19,
+        "endLine": 267,
+        "endChar": 22
+      },
+      "revId": "12f730bed43418f2c37c9e8ddd3cbfff3d275369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
