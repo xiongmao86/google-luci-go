@@ -262,6 +262,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10eb546a_9eea2ec8",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T23:29:43Z",
+      "side": 1,
+      "message": "Let\u0027s keep it up our sleeve if we need to change the set of fields post-launch.\n\nBetween the new naming of this field, adding a third option in the StreamingExportState enum and updating clients and I think we have design flexibility to add more fields to the low latency export (even conditionally if that is needed).",
+      "parentUuid": "793696de_326ec7c5",
+      "range": {
+        "startLine": 263,
+        "startChar": 11,
+        "endLine": 263,
+        "endChar": 19
+      },
+      "revId": "8f94769a5bb01fd653e4c6ca7a34a263516a1790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf0cc7c4_2803379b",
