@@ -252,11 +252,21 @@ func (b *bqExporter) batchExportRows(ctx context.Context, ins inserter, batchC c
 			if apiErr, ok := err.(*googleapi.Error); ok && apiErr.Code == http.StatusForbidden && hasReason(apiErr, "accessDenied") {
 				err = tq.Fatal.Apply(err)
 			}
-			return err
+			if err != nil {
+				return fmt.Errorf("export rows (%v rows with estimated total size of %v bytes): %w", len(rows), estimatedSizeOfRows(rows), err)
+			}
+			return nil
 		})
 	}
-
 	return eg.Wait()
+}
+
+func estimatedSizeOfRows(rows []bigqueryRow) int {
+	var estimatedSize int
+	for _, row := range rows {
+		estimatedSize += 500 + proto.Size(row.content)
+	}
+	return estimatedSize
 }
 
 // insertRowsWithRetries inserts rows into BigQuery.
