@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71bdc2ac_7b4f7e36",
+        "filename": "logdog/appengine/cmd/coordinator/static/static/js/logcat.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 3777845
+      },
+      "writtenOn": "2025-10-22T17:15:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4153fc5_0fe897f7",
+      "range": {
+        "startLine": 306,
+        "startChar": 35,
+        "endLine": 306,
+        "endChar": 68
+      },
+      "revId": "4bffe9accba081f2707a44035fca15d58fa83a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e723ecd_3d3867d6",
+        "filename": "logdog/appengine/cmd/coordinator/static/static/js/logcat.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 3777845
+      },
+      "writtenOn": "2025-10-22T17:15:37Z",
+      "side": 1,
+      "message": "Haha yea. Done",
+      "parentUuid": "990f1bba_59a90ada",
+      "range": {
+        "startLine": 306,
+        "startChar": 30,
+        "endLine": 306,
+        "endChar": 32
+      },
+      "revId": "4bffe9accba081f2707a44035fca15d58fa83a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9227111a_48b2a1fb",
@@ -60,6 +108,24 @@
       "writtenOn": "2025-10-22T15:55:13Z",
       "side": 1,
       "message": "nit: add this call after the if blocks since both call it. E.g.:\n\n```\nvar canonicalUrl \u003d \"...\"\nif (packageIdx !\u003d\u003d -1) {\n  cananonicalUrl +\u003d \"\u0026package\u003d\"...\n}\nhistory.replaceState()\n```",
+      "revId": "4bffe9accba081f2707a44035fca15d58fa83a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "235cc123_3cd75142",
+        "filename": "logdog/appengine/cmd/coordinator/static/static/js/logcat.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 3777845
+      },
+      "writtenOn": "2025-10-22T17:15:37Z",
+      "side": 1,
+      "message": "This seems to make the logic complicated, because we need to do:\n\nvar url;\nif (packageIdx !\u003d\u003d -1) {\n  url \u003d ...\n} else {\n  url \u003d ...\n}\nvar canonicalUrl \u003d \"...\"\nif (packageIdx !\u003d\u003d -1) {\n  cananonicalUrl +\u003d \"\u0026package\u003d\"...\n}\nhistory.replaceState()\n\nSeems unnecessarily complicated. I will stick to the current logic for now...",
+      "parentUuid": "9227111a_48b2a1fb",
       "revId": "4bffe9accba081f2707a44035fca15d58fa83a59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
