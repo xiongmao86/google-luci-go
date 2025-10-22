@@ -118,6 +118,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "645d8cc6_63e06464",
+        "filename": "resultdb/internal/tasks/finalization_notify.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T06:14:30Z",
+      "side": 1,
+      "message": "these attributes should be namespaced to be within android build somehow, as we might have other sources of build with attribute names that could collide.\n\ne.g. android_build_runner, android_build_branch, android_build_target",
+      "range": {
+        "startLine": 122,
+        "startChar": 10,
+        "endLine": 122,
+        "endChar": 16
+      },
+      "revId": "f33ba253c9e96f0797bda8cd9db5ae43c418f6d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c4033a8_215b9f6d",
         "filename": "resultdb/internal/tasks/finalization_notify.go",
         "patchSetId": 2
