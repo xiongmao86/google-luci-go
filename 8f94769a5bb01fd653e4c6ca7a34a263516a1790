@@ -55,6 +55,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "629baa43_cc2d71a7",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-22T00:12:59Z",
+      "side": 1,
+      "message": "If we don\u0027t explicitly list the relevant metadata, it would be hard for clients to understand this export state field.\n\nI guess the sources field has been used by clients so it\u0027s difficult to refactor. Otherwise, I think grouping the metadata and the export flag could make the maintenance easier.",
+      "range": {
+        "startLine": 263,
+        "startChar": 11,
+        "endLine": 263,
+        "endChar": 19
+      },
+      "revId": "8f94769a5bb01fd653e4c6ca7a34a263516a1790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf0cc7c4_2803379b",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-22T00:12:59Z",
+      "side": 1,
+      "message": "Do we really need this value? This value seems to be redundant to the STREAMING_EXPORT_STATE_UNSPECIFIED.\n\nIf this value is always meant to be updated to METADATA_FINAL, then clients might just ignore this value and only update it to METADATA_FINAL directly when the metadata is ready.\n\nWhat about changing it to WAIT_FOR_INVOCATION_FINALIZATION? This means the clients that don\u0027t care about the relevant metadata can use this value and don\u0027t need to update it any more.",
+      "range": {
+        "startLine": 270,
+        "startChar": 4,
+        "endLine": 270,
+        "endChar": 21
+      },
+      "revId": "8f94769a5bb01fd653e4c6ca7a34a263516a1790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ab8c822_2dc304a7",
         "filename": "resultdb/proto/v1/root_invocation.proto",
         "patchSetId": 3
