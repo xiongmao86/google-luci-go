@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc42239a_945ad6a1",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T04:01:11Z",
+      "side": 1,
+      "message": "Sorry, stale comment. You\u0027ve given me the contacts now - thanks.",
+      "parentUuid": "ec0fc12a_cabb5346",
+      "revId": "8f94769a5bb01fd653e4c6ca7a34a263516a1790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "629baa43_cc2d71a7",
         "filename": "resultdb/proto/v1/root_invocation.proto",
         "patchSetId": 3
