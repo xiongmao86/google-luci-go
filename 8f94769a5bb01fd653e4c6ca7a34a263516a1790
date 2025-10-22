@@ -354,6 +354,30 @@
       },
       "revId": "8f94769a5bb01fd653e4c6ca7a34a263516a1790",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9915af4b_d1757f25",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-22T23:35:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ab8c822_2dc304a7",
+      "range": {
+        "startLine": 289,
+        "startChar": 18,
+        "endLine": 290,
+        "endChar": 18
+      },
+      "revId": "8f94769a5bb01fd653e4c6ca7a34a263516a1790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
