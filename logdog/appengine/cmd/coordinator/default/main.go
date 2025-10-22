@@ -68,7 +68,21 @@ func main() {
 			http.Redirect(c.Writer, c.Request, "/rpcexplorer/", http.StatusFound)
 		})
 		srv.Routes.GET("/v/", nil, func(c *router.Context) {
-			path := "/logs/" + c.Request.URL.Query().Get("s")
+			queryParams := c.Request.URL.Query()
+			path := "/logs/" + queryParams.Get("s")
+			firstQueryParam := true
+			for key, value := range queryParams {
+				if key == "s" {
+					continue
+				}
+				if firstQueryParam {
+					path += "?"
+					firstQueryParam = false
+				} else {
+					path += "&"
+				}
+				path += key + "=" + value
+			}
 			http.Redirect(c.Writer, c.Request, path, http.StatusFound)
 		})
 		return nil
