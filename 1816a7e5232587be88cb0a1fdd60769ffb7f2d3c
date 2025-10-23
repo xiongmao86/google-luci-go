@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28fe7fec_842307ff",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-23T03:59:30Z",
+      "side": 1,
+      "message": "nit: looks like this can be %d as well.",
+      "range": {
+        "startLine": 256,
+        "startChar": 73,
+        "endLine": 256,
+        "endChar": 75
+      },
+      "revId": "1816a7e5232587be88cb0a1fdd60769ffb7f2d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
