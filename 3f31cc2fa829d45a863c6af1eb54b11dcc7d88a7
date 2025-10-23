@@ -16,6 +16,23 @@
       "message": "Reusing the proto seemed reasonable to me, but I can add a new (almost) copy specifically for luci-notify if you\u0027d prefer.",
       "revId": "3f31cc2fa829d45a863c6af1eb54b11dcc7d88a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b70ce040_6ce8ea10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-23T02:04:22Z",
+      "side": 1,
+      "message": "LGTM code wise, but please get Security approval for this one",
+      "revId": "3f31cc2fa829d45a863c6af1eb54b11dcc7d88a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
