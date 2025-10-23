@@ -40,6 +40,8 @@ type Operation struct {
 	TempGSPath string `gae:",noindex"` // the GS path to where the client uploads
 	UploadURL  string `gae:",noindex"` // resumable upload URL
 
+	UserProject string // if present, the Cloud Project to bill GCS operations to
+
 	HashAlgo  caspb.HashAlgo // the algo to use to verify the uploaded content
 	HexDigest string         // the expected content digest or "" if not known
 
