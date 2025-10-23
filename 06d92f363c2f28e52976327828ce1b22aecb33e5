@@ -16,6 +16,24 @@
       "message": "where did this this weird formatting come from?",
       "revId": "06d92f363c2f28e52976327828ce1b22aecb33e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eb661c2_c32e442b",
+        "filename": "cipd/appengine/impl/cas/signed_urls.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-23T15:25:12Z",
+      "side": 0,
+      "message": "errors.Fmt auto-rewrite. It messed up a bunch of other stuff in repo.go and cas.go (most notably moved comment blocks incorrectly). I fixed it in the next CL.",
+      "parentUuid": "7cc0fdbb_ab32b0c0",
+      "revId": "06d92f363c2f28e52976327828ce1b22aecb33e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
