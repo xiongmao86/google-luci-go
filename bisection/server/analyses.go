@@ -111,7 +111,8 @@ func (server *AnalysesServer) QueryAnalysis(c context.Context, req *pb.QueryAnal
 	if err := validateQueryAnalysisRequest(req); err != nil {
 		return nil, err
 	}
-	if req.BuildFailure.FailedStepName != "compile" {
+	// Include "generate_build_files" failures as well.
+	if req.BuildFailure.FailedStepName != "compile" && req.BuildFailure.FailedStepName != "generate_build_files" {
 		return nil, status.Errorf(codes.Unimplemented, "only compile failures are supported")
 	}
 	bbid := req.BuildFailure.GetBbid()
@@ -527,9 +528,9 @@ func GetAnalysisResult(c context.Context, analysis *model.CompileFailureAnalysis
 
 			if suspect != nil {
 				pbSuspect := &pb.GenAiSuspect{
-					Commit:      &suspect.GitilesCommit,
-					ReviewUrl:   suspect.ReviewUrl,
-					ReviewTitle: suspect.ReviewTitle,
+					Commit:        &suspect.GitilesCommit,
+					ReviewUrl:     suspect.ReviewUrl,
+					ReviewTitle:   suspect.ReviewTitle,
 					Justification: suspect.Justification,
 				}
 				verificationDetails, err := constructSuspectVerificationDetails(c, suspect)
