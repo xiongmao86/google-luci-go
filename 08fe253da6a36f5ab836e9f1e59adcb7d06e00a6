@@ -67,6 +67,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3ecac051_6df51287",
+        "filename": "cipd/api/cipd/v1/cas.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-23T18:02:26Z",
+      "side": 1,
+      "message": "It is already documented on \"service Storage\".",
+      "parentUuid": "f4ac5212_ec78f44e",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 26
+      },
+      "revId": "08fe253da6a36f5ab836e9f1e59adcb7d06e00a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9b91e07e_2a0ce25a",
         "filename": "cipd/appengine/impl/cas/upload/operation.go",
         "patchSetId": 1
@@ -178,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2193441e_78d27f71",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-23T18:02:26Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "3c6e29fb_78db7c82",
+      "range": {
+        "startLine": 425,
+        "startChar": 64,
+        "endLine": 425,
+        "endChar": 92
+      },
+      "revId": "08fe253da6a36f5ab836e9f1e59adcb7d06e00a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33e45faa_ff4646f8",
         "filename": "cipd/appengine/impl/repo/repo.go",
         "patchSetId": 1
@@ -189,6 +237,24 @@
       "writtenOn": "2025-10-23T16:47:38Z",
       "side": 1,
       "message": "I don\u0027t suppose it\u0027s worth an explicit check that we have service usage consumer and caching this? e.g. call IAM to make sure we have this permission, and cache it for an hour, if we don\u0027t have the permission cache that for a minute and return an error.\n\nOtherwise only the client will get the failure signal on a misconfig, right (since generating the signed url is a local operation)?",
+      "revId": "08fe253da6a36f5ab836e9f1e59adcb7d06e00a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa11b15_8f94d799",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-23T18:02:26Z",
+      "side": 1,
+      "message": "We check presence of the GCS file (and its size) before signing the URL, so we\u0027ll detect the error. I did plan to add a cache for errors to avoid stampeds in case of a misconfiguration.",
+      "parentUuid": "33e45faa_ff4646f8",
       "revId": "08fe253da6a36f5ab836e9f1e59adcb7d06e00a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
