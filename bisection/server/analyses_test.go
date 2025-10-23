@@ -516,6 +516,19 @@ func TestQueryAnalysis(t *testing.T) {
 		assert.Loosely(t, genaiResult.Suspect.VerificationDetails.Status, should.Equal(string(model.SuspectVerificationStatus_Unverified)))
 	})
 
+	ftt.Run("Analysis found for generate_build_files", t, func(t *ftt.Test) {
+		req := &pb.QueryAnalysisRequest{
+			BuildFailure: &pb.BuildFailure{
+				FailedStepName: "generate_build_files",
+				Bbid:           124,
+			},
+		}
+
+		res, err := server.QueryAnalysis(c, req)
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, len(res.Analyses), should.Equal(1))
+	})
+
 	ftt.Run("Analysis found for a similar failure", t, func(t *ftt.Test) {
 		// Prepares datastore
 		basedFailedBuild := &model.LuciFailedBuild{
