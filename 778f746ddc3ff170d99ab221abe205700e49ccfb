@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e250fff3_ef22fb9a",
+        "filename": "cipd/appengine/impl/cas/signed_urls.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-23T05:31:58Z",
+      "side": 1,
+      "message": "so many :)",
+      "range": {
+        "startLine": 79,
+        "startChar": 23,
+        "endLine": 79,
+        "endChar": 28
+      },
+      "revId": "778f746ddc3ff170d99ab221abe205700e49ccfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d941fb3_66e3a497",
+        "filename": "cipd/appengine/impl/cas/signed_urls.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-23T05:31:58Z",
+      "side": 1,
+      "message": "nice that they have a recommendation in the docs specifically for appengine to lend confidence to this.",
+      "revId": "778f746ddc3ff170d99ab221abe205700e49ccfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af77361_c3ae40bd",
+        "filename": "cipd/appengine/impl/cas/signed_urls.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-23T05:31:58Z",
+      "side": 1,
+      "message": "I do wonder if we should / will be forced to use https://pkg.go.dev/testing/synctest instead of our clock package",
+      "revId": "778f746ddc3ff170d99ab221abe205700e49ccfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

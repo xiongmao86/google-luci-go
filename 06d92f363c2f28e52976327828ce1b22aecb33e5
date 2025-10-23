@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc0fdbb_ab32b0c0",
+        "filename": "cipd/appengine/impl/cas/signed_urls.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-23T05:31:58Z",
+      "side": 0,
+      "message": "where did this this weird formatting come from?",
+      "revId": "06d92f363c2f28e52976327828ce1b22aecb33e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
