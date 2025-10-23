@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f4ac5212_ec78f44e",
+        "filename": "cipd/api/cipd/v1/cas.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-23T16:47:38Z",
+      "side": 1,
+      "message": "worth documenting here (and again in the handler) that this field can only be set by admins, and will be ignored otherwise? Otherwise this is just a resolved comment in a CL somewhere in the annals of history 😋",
+      "parentUuid": "5462f0af_06988db6",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 26
+      },
+      "revId": "08fe253da6a36f5ab836e9f1e59adcb7d06e00a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9b91e07e_2a0ce25a",
         "filename": "cipd/appengine/impl/cas/upload/operation.go",
         "patchSetId": 1
@@ -60,6 +84,47 @@
         "endLine": 43,
         "endChar": 19
       },
+      "revId": "08fe253da6a36f5ab836e9f1e59adcb7d06e00a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16b45f68_cbaf75e7",
+        "filename": "cipd/appengine/impl/cas/upload/operation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-23T16:47:38Z",
+      "side": 1,
+      "message": "yeah seems reasonable - error should *probably* also be indexed",
+      "parentUuid": "9b91e07e_2a0ce25a",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 19
+      },
+      "revId": "08fe253da6a36f5ab836e9f1e59adcb7d06e00a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed5dded_ad621876",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-23T16:47:38Z",
+      "side": 1,
+      "message": "the best kind, etc.",
       "revId": "08fe253da6a36f5ab836e9f1e59adcb7d06e00a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +148,47 @@
         "endLine": 425,
         "endChar": 92
       },
+      "revId": "08fe253da6a36f5ab836e9f1e59adcb7d06e00a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c6e29fb_78db7c82",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-23T16:47:38Z",
+      "side": 1,
+      "message": "to detect billing project misconfig, you mean?",
+      "parentUuid": "64283f56_38943407",
+      "range": {
+        "startLine": 425,
+        "startChar": 64,
+        "endLine": 425,
+        "endChar": 92
+      },
+      "revId": "08fe253da6a36f5ab836e9f1e59adcb7d06e00a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33e45faa_ff4646f8",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-23T16:47:38Z",
+      "side": 1,
+      "message": "I don\u0027t suppose it\u0027s worth an explicit check that we have service usage consumer and caching this? e.g. call IAM to make sure we have this permission, and cache it for an hour, if we don\u0027t have the permission cache that for a minute and return an error.\n\nOtherwise only the client will get the failure signal on a misconfig, right (since generating the signed url is a local operation)?",
       "revId": "08fe253da6a36f5ab836e9f1e59adcb7d06e00a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
