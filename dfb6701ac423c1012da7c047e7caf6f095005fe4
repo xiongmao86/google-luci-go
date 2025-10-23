@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a703bffd_ec04bfba",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-23T06:06:02Z",
+      "side": 1,
+      "message": "suggestion: root invocation ?\n\nChanging the API from publishing only results from one work unit at a time to publishing results from many at a time (within one root invocation) is a possibly breaking change. Going from many to one is not. So I suggest starting with the allowing the broader behaviour (allowing test results from many work units) and only limiting it if clients need it.\n\nAllowing the pub/sub to include multiple work units at once might lead to better batching efficiency as many work units are very small, although admittedly I haven\u0027t got percentages. It would be relatively straightforward to do so given we are finalizing work units in batches in the finalizer.",
+      "range": {
+        "startLine": 144,
+        "startChar": 42,
+        "endLine": 144,
+        "endChar": 61
+      },
+      "revId": "dfb6701ac423c1012da7c047e7caf6f095005fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7b7d5a4_b309209e",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-23T06:06:02Z",
+      "side": 1,
+      "message": "details:\nHaving only partial results for a a test variant for a given work unit would make it hard to use this pub/sub for LUCI Analysis changepoint analysis (which relies on calling QueryRunTestVerdicts currently).\n\nTherefore, can we either:\n- add a comment to make explicit we will always export all test results for (work unit, test variant) in one page\n- nest the test results in a message that groups them by (work unit, test variant) to make clear this is the case.",
+      "range": {
+        "startLine": 145,
+        "startChar": 13,
+        "endLine": 145,
+        "endChar": 58
+      },
+      "revId": "dfb6701ac423c1012da7c047e7caf6f095005fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4456d2e9_88436059",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-23T06:06:02Z",
+      "side": 1,
+      "message": "update to simply:\n`the code sources tested, if known.`\n\nThe inheritence and resolution logic is removed with root invocations.",
+      "range": {
+        "startLine": 152,
+        "startChar": 11,
+        "endLine": 158,
+        "endChar": 49
+      },
+      "revId": "dfb6701ac423c1012da7c047e7caf6f095005fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ce6a018_9ddbe3ce",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-23T06:06:02Z",
+      "side": 1,
+      "message": "suggest to defer adding these until Tuan has specified how this will be stored on the RootInvocation, as you can probably re-use the same proto (e.g. the build message).",
+      "range": {
+        "startLine": 161,
+        "startChar": 3,
+        "endLine": 169,
+        "endChar": 0
+      },
+      "revId": "dfb6701ac423c1012da7c047e7caf6f095005fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28057d93_22ce4864",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-23T06:06:02Z",
+      "side": 1,
+      "message": "Is this intended to be globally unique or unique only within a root invocation or work unit? Given there is a batch count below, I assume it is locally unique only.\n\nIf locally unique: there probably should also be another string field to identify the scope so that the client has all elements needed to form a globally unique deduplication token.\n\nThat said, I\u0027d suggest changing this to be a single string deduplication key - it offers greater implementation flexibility and it is a design pattern used in many places, including in Cloud Tasks:\nhttps://cloud.google.com/tasks/docs/dual-overview#task_deduplication\n\nThe key can still be formed by combining a work unit ID (or IDs) (or a hash thereof) and an incrementing index.",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 27
+      },
+      "revId": "dfb6701ac423c1012da7c047e7caf6f095005fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03b0bc7c_33d0a148",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-23T06:06:02Z",
+      "side": 1,
+      "message": "Computing the total number of batches in advance is hard as it requires understanding not only how many test results you will end up exporting, but exactly how those will end up being batched (which may depend on their exact size given the 10MB total limit on the pub/sub message size). So I\u0027d suggest dropping this field.",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 29
+      },
+      "revId": "dfb6701ac423c1012da7c047e7caf6f095005fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
