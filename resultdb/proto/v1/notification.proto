@@ -19,6 +19,7 @@ package luci.resultdb.v1;
 import "google/protobuf/timestamp.proto";
 import "go.chromium.org/luci/resultdb/proto/v1/common.proto";
 import "go.chromium.org/luci/resultdb/proto/v1/root_invocation.proto";
+import "go.chromium.org/luci/resultdb/proto/v1/test_result.proto";
 
 option go_package = "go.chromium.org/luci/resultdb/proto/v1;resultpb";
 option java_package = "com.google.luci.resultdb.v1";
@@ -130,4 +131,45 @@ message InvocationReadyForExportNotification {
     // deduplicate to the same testing task as they compile to
     // byte-for-byte-identical testing artifacts.
     luci.resultdb.v1.Sources sources = 5;
+}
+
+// A message to publish a batch of test results when both their parent work unit
+// and the required metadata in the root invocation are finalized.
+//
+// The message is sent over the `v1.test_results` Cloud Pub/Sub
+// topic in JSON-serialized form.
+//
+// Next id: 10
+message TestResultNotification {
+    // A batch of test results in the same parent work units.
+    repeated luci.resultdb.v1.TestResult test_results = 1;
+
+    // The hostname of the luci.resultdb.v1.ResultDB service which can be used
+    // to query more information about the test results notified in this
+    // message.
+    string resultdb_host = 2;
+
+    // The resolved sources for `invocation`, if any.
+    //
+    // As sources may be inherited, the sources resolved for the same
+    // invocation may vary between export roots. This typically occurs when
+    // a project uses testing task deduplication, and the different sources
+    // deduplicate to the same testing task as they compile to
+    // byte-for-byte-identical testing artifacts.
+    luci.resultdb.v1.Sources sources = 3;
+
+    // The Android build ID associated with the root invocation.
+    string android_build_id = 4;
+
+    // The Android build target associated with the root invocation.
+    string android_target = 5;
+
+    // The Android branch associated with the root invocation.
+    string android_branch = 6;
+
+    // The index of this batch of test results, starting from 1.
+    uint32 batch_index = 8;
+
+    // The total number of batches for the test results.
+    uint32 total_batches = 9;
 }
