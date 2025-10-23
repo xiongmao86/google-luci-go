@@ -257,6 +257,24 @@
       "parentUuid": "33e45faa_ff4646f8",
       "revId": "08fe253da6a36f5ab836e9f1e59adcb7d06e00a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ad5ebd_74996579",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-23T20:06:47Z",
+      "side": 1,
+      "message": "ah ok, that should be fine then",
+      "parentUuid": "7aa11b15_8f94d799",
+      "revId": "08fe253da6a36f5ab836e9f1e59adcb7d06e00a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
