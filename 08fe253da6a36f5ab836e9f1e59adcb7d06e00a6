@@ -224,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3623e3c_f2807b95",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-23T21:24:33Z",
+      "side": 1,
+      "message": "This looks more involved than I hoped, will do in a separate CL.",
+      "parentUuid": "2193441e_78d27f71",
+      "range": {
+        "startLine": 425,
+        "startChar": 64,
+        "endLine": 425,
+        "endChar": 92
+      },
+      "revId": "08fe253da6a36f5ab836e9f1e59adcb7d06e00a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33e45faa_ff4646f8",
