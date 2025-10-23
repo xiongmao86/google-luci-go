@@ -80,6 +80,17 @@ message SendMailRequest {
 
   // HtmlBody contains an HTML body of the email message.
   string html_body = 9;
+
+  // Header contains additional headers to send.
+  repeated Header header = 10;
+}
+
+
+message Header {
+  // Key is the name of the header.
+  string key = 1;
+  // Value is the value of the header.
+  string value = 2;
 }
 
 

@@ -255,6 +255,9 @@ func (s *mailerServer) enqueueMail(ctx context.Context, req *mailer.SendMailRequ
 	msg.Subject = req.Subject
 	msg.Text = []byte(req.TextBody)
 	msg.HTML = []byte(req.HtmlBody)
+	for _, h := range req.Header {
+		msg.Headers.Add(h.Key, h.Value)
+	}
 
 	// Generate a message ID and convert it into an RFC 2822 compliant form.
 	//

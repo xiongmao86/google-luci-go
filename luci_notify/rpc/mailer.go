@@ -48,7 +48,17 @@ func (s *mailerServer) SendMail(ctx context.Context, req *mailer_pb.SendMailRequ
 	}
 
 	// Send the message.
-	if err := mailer.Send(ctx, &mailer.Mail{
+	var header []mailer.Header
+	if len(req.Header) > 0 {
+		header = make([]mailer.Header, 0, len(req.Header))
+		for _, h := range req.Header {
+			header = append(header, mailer.Header{
+				Key:   h.Key,
+				Value: h.Value,
+			})
+		}
+	}
+	messageID, err := mailer.Send(ctx, &mailer.Mail{
 		Sender:   req.Sender,
 		ReplyTo:  req.ReplyTo,
 		To:       req.To,
@@ -57,8 +67,12 @@ func (s *mailerServer) SendMail(ctx context.Context, req *mailer_pb.SendMailRequ
 		Subject:  req.Subject,
 		TextBody: req.TextBody,
 		HTMLBody: req.HtmlBody,
-	}); err != nil {
+		Header:   header,
+	})
+	if err != nil {
 		return nil, err
 	}
-	return &mailer_pb.SendMailResponse{}, nil
+	return &mailer_pb.SendMailResponse{
+		MessageId: messageID,
+	}, nil
 }

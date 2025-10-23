@@ -64,13 +64,22 @@ type Mail struct {
 	//
 	// Can be used together with TextBody to send a multipart email.
 	HTMLBody string
+
+	// Header contains additional headers to send.
+	Header []Header
+}
+
+// Header represents a header to send with an email message.
+type Header struct {
+	Key   string
+	Value string
 }
 
 // Mailer lives in the context and knows how to send Messages.
 //
 // Must tag transient errors with transient.Tag. All other errors are assumed
 // to be fatal.
-type Mailer func(ctx context.Context, msg *Mail) error
+type Mailer func(ctx context.Context, msg *Mail) (string, error)
 
 // Use replaces the mailer in the context.
 //
@@ -83,7 +92,7 @@ func Use(ctx context.Context, m Mailer) context.Context {
 //
 // Panics if the context doesn't have a mailer. Transient errors are tagged with
 // transient.Tag. All other errors are fatal and should not be retried.
-func Send(ctx context.Context, msg *Mail) error {
+func Send(ctx context.Context, msg *Mail) (string, error) {
 	m, _ := ctx.Value(&mailerCtxKey).(Mailer)
 	if m == nil {
 		panic("no mailer in the context")
