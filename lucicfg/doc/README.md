@@ -2280,6 +2280,7 @@ luci.builder_health_notifier(
     disable = None,
     additional_emails = None,
     notify_all_healthy = None,
+    gardened_builders_only = None,
 )
 ```
 
@@ -2298,6 +2299,7 @@ builders in an email.
 * **disable**: Disable is a bool allowing owners to toggle notification settings
 * **additional_emails**: Additional_emails is a list of other emails that may want to receive the summary of builders' health. Optional.
 * **notify_all_healthy**: Notify_all_healthy is a bool which dictates whether to send an email summary stating that all builders are healthy. Default is false. Optional.
+* **gardened_builders_only**: Boolean which if set True, will only send a summary on builders that are currently being gardened. Default is False. Optional.
 
 
 
