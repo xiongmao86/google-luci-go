@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea30441_f0278bf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118354
+      },
+      "writtenOn": "2025-10-24T17:12:28Z",
+      "side": 1,
+      "message": "WDYT?  I\u0027m concerned about the lack of Message-Id support in the GAE email service, but I\u0027m having a hard time determining whether that\u0027s actually being used.",
+      "revId": "e4f8b097dbd059e26d6c9925decd747f0dba4e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
