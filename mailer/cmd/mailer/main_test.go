@@ -50,6 +50,12 @@ func TestMailer(t *testing.T) {
 		Subject:   "Subject",
 		TextBody:  "Text body",
 		HtmlBody:  "HTML body",
+		Header: []*mailer.Header{
+			{
+				Key:   "In-Reply-To",
+				Value: "some-other-msg",
+			},
+		},
 	}
 
 	// Depends on rand.NewSource(...) seed below.
@@ -65,6 +71,7 @@ func TestMailer(t *testing.T) {
 	expectedEmail.Text = []byte(testReq.TextBody)
 	expectedEmail.HTML = []byte(testReq.HtmlBody)
 	expectedEmail.Headers.Set("Message-Id", fmt.Sprintf("<%s@luci.api.cr.dev>", expectedMessageID))
+	expectedEmail.Headers.Set("In-Reply-To", "some-other-msg")
 
 	ftt.Run("With mailer", t, func(t *ftt.Test) {
 		var sendErr error
