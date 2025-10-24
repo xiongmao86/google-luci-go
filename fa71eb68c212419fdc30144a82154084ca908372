@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f369e4_c8669331",
+        "filename": "cipd/appengine/impl/cas/cas.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-24T21:41:44Z",
+      "side": 0,
+      "message": "I removed some redundant annotations. E.g. here getSignedURL already returns an error that says it is about signing.",
+      "range": {
+        "startLine": 181,
+        "startChar": 14,
+        "endLine": 181,
+        "endChar": 51
+      },
+      "revId": "fa71eb68c212419fdc30144a82154084ca908372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45d18ca6_80ab32b0",
+        "filename": "cipd/appengine/impl/cas/cas.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-24T21:41:44Z",
+      "side": 0,
+      "message": "This is moved below to be able to reuse the defer to close the upload operation in case of fatal errors. This also triggered a bunch of other smaller changes related to the verification log (like recording if we skipped verification because the destination already exists).",
+      "revId": "fa71eb68c212419fdc30144a82154084ca908372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
