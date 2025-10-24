@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d94b79a7_5d94418d",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-24T03:03:18Z",
+      "side": 1,
+      "message": "nit: shall we add the \" Terminal states.\" to the comment for the rest of values?\n\nDitto work unit below.",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 26
+      },
+      "revId": "69496435dd5b9c1dc5f578481eb9077c68bd12bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
