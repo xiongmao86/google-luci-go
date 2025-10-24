@@ -33,6 +33,24 @@
       "message": "nit: I wonder if we could add a non-`FAILURE` build step before `compile` to test?",
       "revId": "7bbec96c3c82f7afb30501d8cfa13906b5977f82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "742dd8a4_9945d794",
+        "filename": "bisection/compilefailureanalysis/compilelog/compile_log_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 3496200
+      },
+      "writtenOn": "2025-10-24T21:48:59Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "f0c17262_d4b31ed0",
+      "revId": "7bbec96c3c82f7afb30501d8cfa13906b5977f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
