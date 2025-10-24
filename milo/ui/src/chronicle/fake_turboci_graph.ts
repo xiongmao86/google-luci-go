@@ -22,23 +22,23 @@
  * TODO - Remove the fakerjs dependency added in crrev.com/c/7047404 when this file is deleted.
  */
 
-import { faker } from '@faker-js/faker';
+import { faker } from "@faker-js/faker";
 
-import { Duration } from '../proto/google/protobuf/duration.pb';
+import { Duration } from "../proto/google/protobuf/duration.pb";
 import {
   BuildCheckOptions,
   Product,
-} from '../proto/turboci/data/build/v1/build_check_options.pb';
-import { BuildCheckResult } from '../proto/turboci/data/build/v1/build_check_results.pb';
+} from "../proto/turboci/data/build/v1/build_check_options.pb";
+import { BuildCheckResult } from "../proto/turboci/data/build/v1/build_check_results.pb";
 import {
   GerritChangeInfo,
   GerritChangeInfo_Status,
-} from '../proto/turboci/data/gerrit/v1/gerrit_change_info.pb';
+} from "../proto/turboci/data/gerrit/v1/gerrit_change_info.pb";
 import {
   GobSourceCheckOptions,
   GobSourceCheckOptions_GerritChange,
-} from '../proto/turboci/data/gerrit/v1/gob_source_check_options.pb';
-import { GobSourceCheckResults } from '../proto/turboci/data/gerrit/v1/gob_source_check_results.pb';
+} from "../proto/turboci/data/gerrit/v1/gob_source_check_options.pb";
+import { GobSourceCheckResults } from "../proto/turboci/data/gerrit/v1/gob_source_check_results.pb";
 import {
   Identifier,
   WorkPlan,
@@ -47,108 +47,108 @@ import {
   CheckOption as CheckOptionId,
   CheckResult as CheckResultId,
   CheckResultDatum as CheckResultDatumId,
-} from '../proto/turboci/graph/ids/v1/identifier.pb';
-import { Actor } from '../proto/turboci/graph/orchestrator/v1/actor.pb';
+} from "../proto/turboci/graph/ids/v1/identifier.pb";
+import { Actor } from "../proto/turboci/graph/orchestrator/v1/actor.pb";
 import {
   Check,
   Check_OptionRef,
   Check_Result,
-} from '../proto/turboci/graph/orchestrator/v1/check.pb';
-import { CheckDelta } from '../proto/turboci/graph/orchestrator/v1/check_delta.pb';
-import { CheckEditView } from '../proto/turboci/graph/orchestrator/v1/check_edit_view.pb';
-import { CheckKind } from '../proto/turboci/graph/orchestrator/v1/check_kind.pb';
-import { CheckResultView } from '../proto/turboci/graph/orchestrator/v1/check_result_view.pb';
-import { CheckState } from '../proto/turboci/graph/orchestrator/v1/check_state.pb';
-import { CheckView } from '../proto/turboci/graph/orchestrator/v1/check_view.pb';
-import { Datum } from '../proto/turboci/graph/orchestrator/v1/datum.pb';
+} from "../proto/turboci/graph/orchestrator/v1/check.pb";
+import { CheckDelta } from "../proto/turboci/graph/orchestrator/v1/check_delta.pb";
+import { CheckEditView } from "../proto/turboci/graph/orchestrator/v1/check_edit_view.pb";
+import { CheckKind } from "../proto/turboci/graph/orchestrator/v1/check_kind.pb";
+import { CheckResultView } from "../proto/turboci/graph/orchestrator/v1/check_result_view.pb";
+import { CheckState } from "../proto/turboci/graph/orchestrator/v1/check_state.pb";
+import { CheckView } from "../proto/turboci/graph/orchestrator/v1/check_view.pb";
+import { Datum } from "../proto/turboci/graph/orchestrator/v1/datum.pb";
 import {
   Dependencies,
   Dependencies_Group,
   Dependencies_ResolutionEvent,
-} from '../proto/turboci/graph/orchestrator/v1/dependencies.pb';
-import { Edge } from '../proto/turboci/graph/orchestrator/v1/edge.pb';
-import { Edit } from '../proto/turboci/graph/orchestrator/v1/edit.pb';
-import { GraphView } from '../proto/turboci/graph/orchestrator/v1/graph_view.pb';
-import { Revision } from '../proto/turboci/graph/orchestrator/v1/revision.pb';
+} from "../proto/turboci/graph/orchestrator/v1/dependencies.pb";
+import { Edge } from "../proto/turboci/graph/orchestrator/v1/edge.pb";
+import { Edit } from "../proto/turboci/graph/orchestrator/v1/edit.pb";
+import { GraphView } from "../proto/turboci/graph/orchestrator/v1/graph_view.pb";
+import { Revision } from "../proto/turboci/graph/orchestrator/v1/revision.pb";
 import {
   Stage,
   Stage_Attempt,
   Stage_ExecutionPolicyState,
-} from '../proto/turboci/graph/orchestrator/v1/stage.pb';
-import { StageAttemptState } from '../proto/turboci/graph/orchestrator/v1/stage_attempt_state.pb';
-import { StageDelta } from '../proto/turboci/graph/orchestrator/v1/stage_delta.pb';
-import { StageEditView } from '../proto/turboci/graph/orchestrator/v1/stage_edit_view.pb';
+} from "../proto/turboci/graph/orchestrator/v1/stage.pb";
+import { StageAttemptState } from "../proto/turboci/graph/orchestrator/v1/stage_attempt_state.pb";
+import { StageDelta } from "../proto/turboci/graph/orchestrator/v1/stage_delta.pb";
+import { StageEditView } from "../proto/turboci/graph/orchestrator/v1/stage_edit_view.pb";
 import {
   StageExecutionPolicy,
   StageExecutionPolicy_StageTimeoutMode,
-} from '../proto/turboci/graph/orchestrator/v1/stage_execution_policy.pb';
-import { StageState } from '../proto/turboci/graph/orchestrator/v1/stage_state.pb';
-import { StageView } from '../proto/turboci/graph/orchestrator/v1/stage_view.pb';
-import { Value } from '../proto/turboci/graph/orchestrator/v1/value.pb';
+} from "../proto/turboci/graph/orchestrator/v1/stage_execution_policy.pb";
+import { StageState } from "../proto/turboci/graph/orchestrator/v1/stage_state.pb";
+import { StageView } from "../proto/turboci/graph/orchestrator/v1/stage_view.pb";
+import { Value } from "../proto/turboci/graph/orchestrator/v1/value.pb";
 
 // Type URLs for the data protos
 const TYPE_URL_GOB_SOURCE_OPTIONS =
-  'type.googleapis.com/turboci.data.gerrit.v1.GobSourceCheckOptions';
+  "type.googleapis.com/turboci.data.gerrit.v1.GobSourceCheckOptions";
 const TYPE_URL_GOB_SOURCE_RESULTS =
-  'type.googleapis.com/turboci.data.gerrit.v1.GobSourceCheckResults';
+  "type.googleapis.com/turboci.data.gerrit.v1.GobSourceCheckResults";
 const TYPE_URL_BUILD_OPTIONS =
-  'type.googleapis.com/turboci.data.build.v1.BuildCheckOptions';
+  "type.googleapis.com/turboci.data.build.v1.BuildCheckOptions";
 const TYPE_URL_BUILD_RESULTS =
-  'type.googleapis.com/turboci.data.build.v1.BuildCheckResult';
-const TYPE_URL_GENERIC_DATA = 'type.googleapis.com/turboci.demo.GenericData';
+  "type.googleapis.com/turboci.data.build.v1.BuildCheckResult";
+const TYPE_URL_GENERIC_DATA = "type.googleapis.com/turboci.demo.GenericData";
 
 // Fake data pools used by Faker.js
 const FAKE_GERRIT_HOSTS = [
-  'chromium',
-  'android',
-  'googleplex-android',
-  'partner-android',
+  "chromium",
+  "android",
+  "googleplex-android",
+  "partner-android",
 ];
 const FAKE_GERRIT_PROJECTS = [
-  'device/google/cuttlefish',
-  'platform/frameworks/support',
-  'platform/frameworks/base',
-  'kernel/build',
-  'platform/vendor/google/camera',
+  "device/google/cuttlefish",
+  "platform/frameworks/support",
+  "platform/frameworks/base",
+  "kernel/build",
+  "platform/vendor/google/camera",
 ];
-const FAKE_GIT_BRANCHES = ['main', 'androidx-main', 'android14-tests-release'];
+const FAKE_GIT_BRANCHES = ["main", "androidx-main", "android14-tests-release"];
 const FAKE_ANDROID_BRANCHES = [
-  'git-main',
-  'git_25Q1-release',
-  'git_25Q2-release',
-  'git_25Q3-release',
-  'git_trunk-release',
+  "git-main",
+  "git_25Q1-release",
+  "git_25Q2-release",
+  "git_25Q3-release",
+  "git_trunk-release",
 ];
 const FAKE_TARGET_NAMES = [
-  'stallion-trunk_staging-userdebug',
-  'lynx-trunk_staging-userdebug',
-  'husky-trunk_staging-userdebug',
-  'komodo-trunk_staging-userdebug',
-  'cheetah-trunk_staging-userdebug',
-  'cheetah-next-userdebug',
-  'yogi-cd1a-userdebug',
-  'oriole-trunk_staging-userdebug',
-  'rango-trunk_staging-userdebug',
-  'tokay-trunk_staging-userdebug',
-  'akita-trunk_staging-userdebug',
-  'comet-trunk_staging-userdebug',
-  'tegu-trunk_staging-userdebug',
+  "stallion-trunk_staging-userdebug",
+  "lynx-trunk_staging-userdebug",
+  "husky-trunk_staging-userdebug",
+  "komodo-trunk_staging-userdebug",
+  "cheetah-trunk_staging-userdebug",
+  "cheetah-next-userdebug",
+  "yogi-cd1a-userdebug",
+  "oriole-trunk_staging-userdebug",
+  "rango-trunk_staging-userdebug",
+  "tokay-trunk_staging-userdebug",
+  "akita-trunk_staging-userdebug",
+  "comet-trunk_staging-userdebug",
+  "tegu-trunk_staging-userdebug",
 ];
 const FAKE_TEST_NAMES = [
-  'v2/pixel-health-guard/device-boot-test',
-  'v2/pts-presubmit/device-presubmit-wifi',
-  'v2/pixel-camera-automation/pts-presubmit-with-scene-sta5',
-  'v2/pixel-camera-automation/cts-presubmit-with-scene-sta5',
-  'v2/pc3a/camera_3a/device_unit_tests',
-  'v2/android-camera/pact-cfa-pre-mh-tests',
-  'v2/android-lyric-code-silo-access/isp-test-health/zumapro/presubmit_eligible_unit_tests',
-  'v2/pixel-camera-flextape-team/leakr-scan/lyric',
-  'v2/android-test-harness-team/suite/host_unit_tests',
-  'v2/sysui/systemui/robo_rng_keyguard_tests',
-  'v2/android-crystalball-eng/health/microbench/uibench/uibench-jank-presubmit',
-  'v2/faceauth-eng/husky_presubmit_camera',
-  'v2/android-multiuser/preinstall-allowlist-test',
-  'v2/android-gki/test_mapping_kernel_presubmit',
+  "v2/pixel-health-guard/device-boot-test",
+  "v2/pts-presubmit/device-presubmit-wifi",
+  "v2/pixel-camera-automation/pts-presubmit-with-scene-sta5",
+  "v2/pixel-camera-automation/cts-presubmit-with-scene-sta5",
+  "v2/pc3a/camera_3a/device_unit_tests",
+  "v2/android-camera/pact-cfa-pre-mh-tests",
+  "v2/android-lyric-code-silo-access/isp-test-health/zumapro/presubmit_eligible_unit_tests",
+  "v2/pixel-camera-flextape-team/leakr-scan/lyric",
+  "v2/android-test-harness-team/suite/host_unit_tests",
+  "v2/sysui/systemui/robo_rng_keyguard_tests",
+  "v2/android-crystalball-eng/health/microbench/uibench/uibench-jank-presubmit",
+  "v2/faceauth-eng/husky_presubmit_camera",
+  "v2/android-multiuser/preinstall-allowlist-test",
+  "v2/android-gki/test_mapping_kernel_presubmit",
 ];
 
 /**
@@ -194,9 +194,9 @@ export class FakeGraphGenerator {
     faker.seed(seed);
 
     this.workPlanId = { id: config.workPlanIdStr };
-    this.sourcePlanningStageId = this.createStageId('S_Planning_Source');
-    this.buildPlanningStageId = this.createStageId('S_Planning_Build');
-    this.testPlanningStageId = this.createStageId('S_Planning_Test');
+    this.sourcePlanningStageId = this.createStageId("S_Planning_Source");
+    this.buildPlanningStageId = this.createStageId("S_Planning_Build");
+    this.testPlanningStageId = this.createStageId("S_Planning_Test");
   }
 
   /**
@@ -252,7 +252,7 @@ export class FakeGraphGenerator {
   // ==========================================
 
   private createSourcePair(): CheckId {
-    const idStr = 'Source';
+    const idStr = "Source";
     const checkId = this.createCheckId(`C_${idStr}`);
     const stageId = this.createStageId(`S_${idStr}`);
     const realm = `${idStr}-realm`;
@@ -267,7 +267,7 @@ export class FakeGraphGenerator {
       realm,
       [], // No dependencies
       stageId,
-      data,
+      data
     );
     // Source stages always succeed in this simulation
     this.generateStageView(stageId, realm, [], true, [checkId]);
@@ -294,17 +294,22 @@ export class FakeGraphGenerator {
       realm,
       [{ check: sourceCheckId }],
       stageId,
-      data,
+      data
     );
-    this.generateStageView(stageId, realm, [], success, [checkId]);
-
+    this.generateStageView(
+      stageId,
+      realm,
+      [{ check: sourceCheckId }],
+      success,
+      [checkId]
+    );
     return checkId;
   }
 
   private createTestPair(
     buildIndex: number,
     testIndex: number,
-    buildCheckId: CheckId,
+    buildCheckId: CheckId
   ): CheckId {
     const idStr = `Build_${buildIndex}_Test_${testIndex}`;
     const checkId = this.createCheckId(`C_${idStr}`);
@@ -319,10 +324,16 @@ export class FakeGraphGenerator {
     const stageIds: StageId[] = [];
     for (let i = 0; i < numStages; i++) {
       const stageId = this.createStageId(
-        `S_${idStr}` + (numStages > 1 ? `-${i}` : ''),
+        `S_${idStr}` + (numStages > 1 ? `-${i}` : "")
       );
       stageIds.push(stageId);
-      this.generateStageView(stageId, realm, [], success, [checkId]);
+      this.generateStageView(
+        stageId,
+        realm,
+        [{ check: buildCheckId }],
+        success,
+        [checkId]
+      );
     }
 
     // If we created multiple stages, we still need one to be the actual editor to FINAL state
@@ -333,7 +344,7 @@ export class FakeGraphGenerator {
     const data = this.generateGenericCheckData(
       checkId,
       realm,
-      finalizingStageId,
+      finalizingStageId
     );
 
     // Generate Views
@@ -343,7 +354,7 @@ export class FakeGraphGenerator {
       realm,
       [{ check: buildCheckId }],
       finalizingStageId,
-      data,
+      data
     );
 
     return checkId;
@@ -351,18 +362,18 @@ export class FakeGraphGenerator {
 
   private createPlanningStage(
     stageId: StageId,
-    assignedCheckIds: CheckId[],
+    assignedCheckIds: CheckId[]
   ): void {
     if (assignedCheckIds.length === 0) {
       return;
     }
     this.generateStageView(
       stageId,
-      'planning_realm',
+      "planning_realm",
       [],
       true,
       assignedCheckIds,
-      CheckState.CHECK_STATE_PLANNED,
+      CheckState.CHECK_STATE_PLANNED
     );
   }
 
@@ -376,7 +387,7 @@ export class FakeGraphGenerator {
     realm: string,
     dependencies: Identifier[],
     executingStageId: StageId,
-    data: CheckData,
+    data: CheckData
   ): void {
     // Determine the specific planning stage based on kind.
     let planningStageId: StageId;
@@ -408,7 +419,7 @@ export class FakeGraphGenerator {
     const plannedRev = this.nextRevision();
     const finalRev = this.nextRevision();
 
-    const deps = this.buildDependencies(dependencies, finalRev);
+    const deps = buildDependencies(dependencies, finalRev);
     const emptyDeps: Dependencies = {
       edges: [],
       resolutionEvents: {},
@@ -420,7 +431,7 @@ export class FakeGraphGenerator {
         { check: checkId },
         realm,
         creationRev,
-        'Creation',
+        "Creation",
         {
           check: {
             state: CheckState.CHECK_STATE_PLANNING,
@@ -429,7 +440,7 @@ export class FakeGraphGenerator {
             result: [],
           },
         },
-        this.getOrchestratorActor(),
+        this.getOrchestratorActor()
       ),
       optionData: { [data.optionsRef.typeUrl!]: data.optionDatum },
     });
@@ -440,7 +451,7 @@ export class FakeGraphGenerator {
         { check: checkId },
         realm,
         plannedRev,
-        'Planned',
+        "Planned",
         {
           check: {
             state: CheckState.CHECK_STATE_PLANNED,
@@ -449,7 +460,7 @@ export class FakeGraphGenerator {
             result: [],
           },
         },
-        planningActor,
+        planningActor
       ),
       optionData: { [data.optionsRef.typeUrl!]: data.optionDatum },
     });
@@ -460,7 +471,7 @@ export class FakeGraphGenerator {
         { check: checkId },
         realm,
         plannedRev,
-        'Waiting for dependencies',
+        "Waiting for dependencies",
         {
           check: {
             state: CheckState.CHECK_STATE_WAITING,
@@ -469,7 +480,7 @@ export class FakeGraphGenerator {
             dependencies: emptyDeps,
           },
         },
-        this.getOrchestratorActor(),
+        this.getOrchestratorActor()
       ),
       optionData: {},
     });
@@ -489,7 +500,7 @@ export class FakeGraphGenerator {
         { check: checkId },
         realm,
         finalRev,
-        'Results posted and finalized',
+        "Results posted and finalized",
         {
           check: {
             state: CheckState.CHECK_STATE_FINAL,
@@ -505,7 +516,7 @@ export class FakeGraphGenerator {
             ],
           },
         },
-        actor,
+        actor
       ),
       optionData: data.resultView.data,
     });
@@ -522,7 +533,7 @@ export class FakeGraphGenerator {
       state: CheckState.CHECK_STATE_FINAL,
     };
 
-    if (!checkId.id) throw new Error('Check ID required');
+    if (!checkId.id) throw new Error("Check ID required");
     this.checkViews[checkId.id] = {
       check: check,
       optionData: { [data.optionsRef.typeUrl!]: data.optionDatum },
@@ -537,7 +548,7 @@ export class FakeGraphGenerator {
     dependencies: Identifier[],
     success: boolean,
     assignments: CheckId[],
-    assignmentGoalState = CheckState.CHECK_STATE_FINAL,
+    assignmentGoalState = CheckState.CHECK_STATE_FINAL
   ): void {
     const idStr = stageId.id!;
     const edits: StageEditView[] = [];
@@ -549,7 +560,7 @@ export class FakeGraphGenerator {
 
     // 1. Creation Edit (PLANNED)
     edits.push({
-      edit: this.createEdit({ stage: stageId }, realm, createRev, 'Creation', {
+      edit: this.createEdit({ stage: stageId }, realm, createRev, "Creation", {
         stage: { state: StageState.STAGE_STATE_PLANNED, executionPolicies: [] },
       }),
     });
@@ -560,13 +571,13 @@ export class FakeGraphGenerator {
         { stage: stageId },
         realm,
         attemptRev,
-        'Dispatched to executor',
+        "Dispatched to executor",
         {
           stage: {
             state: StageState.STAGE_STATE_ATTEMPTING,
             executionPolicies: [],
           },
-        },
+        }
       ),
     });
 
@@ -575,7 +586,7 @@ export class FakeGraphGenerator {
       idStr,
       attemptRev,
       finalRev,
-      success,
+      success
     );
 
     // 3. Final Edit
@@ -584,10 +595,10 @@ export class FakeGraphGenerator {
         { stage: stageId },
         realm,
         finalRev,
-        'Execution completed',
+        "Execution completed",
         {
           stage: { state: StageState.STAGE_STATE_FINAL, executionPolicies: [] },
-        },
+        }
       ),
     });
 
@@ -597,7 +608,7 @@ export class FakeGraphGenerator {
       realm: realm,
       createTs: createRev,
       version: finalRev,
-      dependencies: this.buildDependencies(dependencies, finalRev),
+      dependencies: buildDependencies(dependencies, finalRev),
       executionPolicy: this.createExecutionPolicyState(),
       state: StageState.STAGE_STATE_FINAL,
       attempts: attempts,
@@ -624,7 +635,7 @@ export class FakeGraphGenerator {
   private generateSourceCheckData(
     checkId: CheckId,
     realm: string,
-    stageId: StageId,
+    stageId: StageId
   ): CheckData {
     const host = faker.helpers.arrayElement(FAKE_GERRIT_HOSTS);
     const project = faker.helpers.arrayElement(FAKE_GERRIT_PROJECTS);
@@ -659,7 +670,7 @@ export class FakeGraphGenerator {
         owner: {
           email: ownerEmail,
           name: faker.person.fullName(),
-          username: ownerEmail.split('@')[0],
+          username: ownerEmail.split("@")[0],
           secondaryEmails: [],
           tags: [],
         },
@@ -682,7 +693,7 @@ export class FakeGraphGenerator {
       { checkOption: optId },
       realm,
       TYPE_URL_GOB_SOURCE_OPTIONS,
-      sourceOptions,
+      sourceOptions
     );
 
     // --- Results ---
@@ -697,7 +708,7 @@ export class FakeGraphGenerator {
       { checkResultDatum: datumId },
       realm,
       TYPE_URL_GOB_SOURCE_RESULTS,
-      sourceResults,
+      sourceResults
     );
 
     return this.assembleCheckData(
@@ -706,7 +717,7 @@ export class FakeGraphGenerator {
       resId,
       datumId,
       resultDatum,
-      stageId,
+      stageId
     );
   }
 
@@ -714,7 +725,7 @@ export class FakeGraphGenerator {
     checkId: CheckId,
     realm: string,
     stageId: StageId,
-    isSuccess: boolean,
+    isSuccess: boolean
   ): CheckData {
     // --- Options ---
     const optId: CheckOptionId = { check: checkId, idx: 1 };
@@ -731,14 +742,14 @@ export class FakeGraphGenerator {
       { checkOption: optId },
       realm,
       TYPE_URL_BUILD_OPTIONS,
-      buildOptions,
+      buildOptions
     );
 
     // --- Results ---
     const resId: CheckResultId = { check: checkId, idx: 1 };
     const datumId: CheckResultDatumId = { result: resId, idx: 1 };
 
-    const buildId = 'P' + faker.string.numeric(8);
+    const buildId = "P" + faker.string.numeric(8);
 
     const buildResult: BuildCheckResult = {
       success: isSuccess,
@@ -763,15 +774,15 @@ export class FakeGraphGenerator {
       androidBuildArtifacts: {
         buildId: buildId,
         target: targetName,
-        buildAttempt: 'latest',
+        buildAttempt: "latest",
       },
       casManifest: {
         manifest: {
           [faker.system.commonFileName()]: faker.git.commitSha(),
         },
-        casInstance: 'projects/android-build-farm/instances/default_instance',
-        casService: 'remotebuildexecution.googleapis.com:443',
-        clientVersion: '1.0',
+        casInstance: "projects/android-build-farm/instances/default_instance",
+        casService: "remotebuildexecution.googleapis.com:443",
+        clientVersion: "1.0",
       },
     };
 
@@ -779,7 +790,7 @@ export class FakeGraphGenerator {
       { checkResultDatum: datumId },
       realm,
       TYPE_URL_BUILD_RESULTS,
-      buildResult,
+      buildResult
     );
 
     return this.assembleCheckData(
@@ -788,14 +799,14 @@ export class FakeGraphGenerator {
       resId,
       datumId,
       resultDatum,
-      stageId,
+      stageId
     );
   }
 
   private generateGenericCheckData(
     checkId: CheckId,
     realm: string,
-    stageId: StageId,
+    stageId: StageId
   ): CheckData {
     const typeUrl = TYPE_URL_GENERIC_DATA;
     const testName = faker.helpers.arrayElement(FAKE_TEST_NAMES);
@@ -807,7 +818,7 @@ export class FakeGraphGenerator {
       {
         description: `Generic options for ${testName}`,
         value: faker.lorem.sentence(),
-      },
+      }
     );
 
     const resId: CheckResultId = { check: checkId, idx: 1 };
@@ -819,7 +830,7 @@ export class FakeGraphGenerator {
       {
         description: `Generic result for ${testName}`,
         summary: faker.lorem.sentence(),
-      },
+      }
     );
 
     return this.assembleCheckData(
@@ -828,7 +839,7 @@ export class FakeGraphGenerator {
       resId,
       datumId,
       resultDatum,
-      stageId,
+      stageId
     );
   }
 
@@ -839,7 +850,7 @@ export class FakeGraphGenerator {
     resId: CheckResultId,
     datumId: CheckResultDatumId,
     resDatum: Datum,
-    stageId: StageId,
+    stageId: StageId
   ): CheckData {
     const checkResult: Check_Result = {
       identifier: resId,
@@ -870,12 +881,12 @@ export class FakeGraphGenerator {
     if (datum.value && datum.value.valueJson) {
       try {
         const obj = JSON.parse(datum.value.valueJson);
-        return obj['@type'] || '';
+        return obj["@type"] || "";
       } catch {
-        return '';
+        return "";
       }
     }
-    return '';
+    return "";
   }
 
   // ==========================================
@@ -890,37 +901,6 @@ export class FakeGraphGenerator {
     return { workPlan: this.workPlanId, id: id };
   }
 
-  private buildDependencies(
-    targets: Identifier[],
-    resolvedAt: Revision,
-  ): Dependencies {
-    if (!targets || targets.length === 0) {
-      return { edges: [], resolutionEvents: {} };
-    }
-
-    const edges: Edge[] = targets.map((t) => ({ target: t }));
-    const predicate: Dependencies_Group = {
-      edges: edges.map((_, idx) => idx),
-      groups: [],
-    };
-
-    const resolutionEvents: { [key: number]: Dependencies_ResolutionEvent } =
-      {};
-    edges.forEach((_, idx) => {
-      resolutionEvents[idx] = {
-        version: resolvedAt,
-        satisfied: true,
-      };
-    });
-
-    return {
-      edges,
-      predicate,
-      resolutionEvents,
-      resolved: predicate,
-    };
-  }
-
   // ==========================================
   // Complex Sub-Object Generators
   // ==========================================
@@ -929,12 +909,12 @@ export class FakeGraphGenerator {
     stageIdStr: string,
     startRev: Revision,
     endRev: Revision,
-    success: boolean,
+    success: boolean
   ): Stage_Attempt[] {
     const state = success
       ? StageAttemptState.STAGE_ATTEMPT_STATE_COMPLETE
       : StageAttemptState.STAGE_ATTEMPT_STATE_INCOMPLETE;
-    const msg = success ? 'Complete' : 'Failed';
+    const msg = success ? "Complete" : "Failed";
 
     const attempt: Stage_Attempt = {
       state: state,
@@ -943,12 +923,12 @@ export class FakeGraphGenerator {
       details: [
         this.createValueFromObj(TYPE_URL_GENERIC_DATA, {
           url: faker.internet.url(),
-          label: 'Executor Logs',
+          label: "Executor Logs",
         }),
       ],
       progress: [
-        { msg: 'Scheduled', version: startRev, details: [] },
-        { msg: 'Running', version: startRev, details: [] },
+        { msg: "Scheduled", version: startRev, details: [] },
+        { msg: "Running", version: startRev, details: [] },
         { msg: msg, version: endRev, details: [] },
       ],
     };
@@ -983,7 +963,7 @@ export class FakeGraphGenerator {
     version: Revision,
     reasonMsg: string,
     delta: { check?: CheckDelta; stage?: StageDelta },
-    editor?: Actor,
+    editor?: Actor
   ): Edit {
     // Hardcoded expiries roughly 30/180 days in future based on start time
     const futureTime = this.currentSimulatedTimeMs + 30 * 24 * 60 * 60 * 1000;
@@ -1036,7 +1016,7 @@ export class FakeGraphGenerator {
     id: Identifier,
     realm: string,
     typeUrl: string,
-    payloadObj: object,
+    payloadObj: object
   ): Datum {
     return {
       identifier: id,
@@ -1052,7 +1032,7 @@ export class FakeGraphGenerator {
    */
   private createValueFromObj(typeUrl: string, payloadObj: object): Value {
     const jsonPayload = {
-      '@type': typeUrl,
+      "@type": typeUrl,
       ...payloadObj,
     };
 
@@ -1061,4 +1041,34 @@ export class FakeGraphGenerator {
       valueJson: JSON.stringify(jsonPayload),
     };
   }
+}
+
+function buildDependencies(
+  targets: Identifier[],
+  resolvedAt: Revision
+): Dependencies {
+  if (!targets || targets.length === 0) {
+    return { edges: [], resolutionEvents: {} };
+  }
+
+  const edges: Edge[] = targets.map((t) => ({ target: t }));
+  const predicate: Dependencies_Group = {
+    edges: edges.map((_, idx) => idx),
+    groups: [],
+  };
+
+  const resolutionEvents: { [key: number]: Dependencies_ResolutionEvent } = {};
+  edges.forEach((_, idx) => {
+    resolutionEvents[idx] = {
+      version: resolvedAt,
+      satisfied: true,
+    };
+  });
+
+  return {
+    edges,
+    predicate,
+    resolutionEvents,
+    resolved: predicate,
+  };
 }
