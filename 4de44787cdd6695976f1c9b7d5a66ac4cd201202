@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19bfe62c_006f922d",
+        "filename": "analysis/internal/testresults/passing_results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-24T04:04:44Z",
+      "side": 1,
+      "message": "If you\u0027re feeling generous you might want to add StatusV2 to this table...",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 30
+      },
+      "revId": "4de44787cdd6695976f1c9b7d5a66ac4cd201202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a04653f0_43d8f244",
+        "filename": "analysis/internal/testresults/passing_results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-24T04:04:44Z",
+      "side": 1,
+      "message": "Maybe use exportRootInvocationID or similar (the database column is awkwardly named and doesn\u0027t refer to a root invocation in the new data model sense.)",
+      "range": {
+        "startLine": 82,
+        "startChar": 6,
+        "endLine": 82,
+        "endChar": 22
+      },
+      "revId": "4de44787cdd6695976f1c9b7d5a66ac4cd201202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dbd6952_53c09578",
+        "filename": "analysis/internal/testresults/passing_results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-24T04:04:44Z",
+      "side": 1,
+      "message": "nit: this is returning root invocations which have at least one passing result, a casual reading of this might lead one to think this is filtering to passed verdicts",
+      "range": {
+        "startLine": 115,
+        "startChar": 56,
+        "endLine": 115,
+        "endChar": 83
+      },
+      "revId": "4de44787cdd6695976f1c9b7d5a66ac4cd201202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e51bb42_8ff9a8ee",
+        "filename": "analysis/internal/testresults/passing_results_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-24T04:04:44Z",
+      "side": 1,
+      "message": "Maybe use this TestResult builder and the SaveUnverified method?\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/analysis/internal/testresults/stability/test_data.go;l\u003d341\n\nDitto below, we have a TestResult builder and SaveUnverified for the normal test history table too.",
+      "range": {
+        "startLine": 257,
+        "startChar": 1,
+        "endLine": 259,
+        "endChar": 189
+      },
+      "revId": "4de44787cdd6695976f1c9b7d5a66ac4cd201202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa28409_8aa4202e",
+        "filename": "analysis/proto/v1/test_history.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-24T04:04:44Z",
+      "side": 1,
+      "message": "This is actually only identifying an invocation with a passing test result right now...?",
+      "range": {
+        "startLine": 371,
+        "startChar": 42,
+        "endLine": 371,
+        "endChar": 55
+      },
+      "revId": "4de44787cdd6695976f1c9b7d5a66ac4cd201202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f3c7360_c5b7fbd4",
+        "filename": "analysis/proto/v1/test_history.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-24T04:04:44Z",
+      "side": 1,
+      "message": "The implementation isn\u0027t returning a root invocation ID, it is returning the legacy invocation ID that was marked the export root. Perhaps name it just `invocation_id` ?\n\nAlternatively... for your end-to-end flow I thought you needed passing results to then fetch artifacts from? Perhaps including the test result resource name here instead of the invocation_id will simplify life for the client:\n- it means no need to chain a call with BatchGetTestVariants to find the test result\n- it accommodates both root invocations and legacy invocations via the same API.\n\nTo accommodate this, we probably need to add a couple of fields to the main test results table.",
+      "range": {
+        "startLine": 374,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 34
+      },
+      "revId": "4de44787cdd6695976f1c9b7d5a66ac4cd201202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb563e94_bad106db",
+        "filename": "analysis/rpc/test_history.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-24T04:04:44Z",
+      "side": 1,
+      "message": "Can you use pbutil.ValidateSources(...) instead?",
+      "range": {
+        "startLine": 518,
+        "startChar": 2,
+        "endLine": 544,
+        "endChar": 3
+      },
+      "revId": "4de44787cdd6695976f1c9b7d5a66ac4cd201202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
