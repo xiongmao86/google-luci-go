@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d9b70c_b19191f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-24T21:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35bdeb09_ec412792",
+      "revId": "7bbec96c3c82f7afb30501d8cfa13906b5977f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0c17262_d4b31ed0",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "f0c17262_d4b31ed0",
+      "revId": "7bbec96c3c82f7afb30501d8cfa13906b5977f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "509f9a3d_50deee77",
+        "filename": "bisection/compilefailureanalysis/compilelog/compile_log_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-24T21:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "742dd8a4_9945d794",
       "revId": "7bbec96c3c82f7afb30501d8cfa13906b5977f82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
