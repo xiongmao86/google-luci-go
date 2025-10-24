@@ -22,6 +22,30 @@
       },
       "revId": "69496435dd5b9c1dc5f578481eb9077c68bd12bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcffabc3_bcc4eb07",
+        "filename": "resultdb/proto/v1/root_invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-24T03:35:25Z",
+      "side": 1,
+      "message": "I accidentally had the comment twice in the original CL. The intent was to only have it once at the top of the group, not once for each value.\n\nI did revert naming from terminal states/ending states to final states.",
+      "parentUuid": "d94b79a7_5d94418d",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 26
+      },
+      "revId": "69496435dd5b9c1dc5f578481eb9077c68bd12bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
