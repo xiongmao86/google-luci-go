@@ -49,7 +49,8 @@ func TestGetCompileLogs(t *testing.T) {
 	res := &bbpb.Build{
 		Steps: []*bbpb.Step{
 			{
-				Name: "compile",
+				Name:   "compile",
+				Status: bbpb.Status_FAILURE,
 				Logs: []*bbpb.Log{
 					{
 						Name:    "json.output[failure_summary]",
