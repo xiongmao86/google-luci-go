@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8940c6fd_18eed84a",
+        "filename": "grpc/grpcutil/errors.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-24T17:09:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86c08fed_ac9d0767",
+      "revId": "1053d9476becc934f611a32139726c57809d5b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "091fa759_bcb29808",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-10-24T16:53:52Z",
       "side": 1,
       "message": "```suggestion\n// There\u0027s nothing interesting (like a stack trace or tags) to log in this case.\n```",
+      "range": {
+        "startLine": 184,
+        "startChar": 39,
+        "endLine": 184,
+        "endChar": 44
+      },
+      "revId": "1053d9476becc934f611a32139726c57809d5b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb841702_1e5b32e6",
+        "filename": "grpc/grpcutil/errors.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-24T17:09:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "091fa759_bcb29808",
       "range": {
         "startLine": 184,
         "startChar": 39,
