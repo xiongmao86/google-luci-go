@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f572174c_9fe90aba",
+        "filename": "milo/ui/src/chronicle/components/inspector_panel/any_details.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-24T16:44:46Z",
+      "side": 1,
+      "message": "this docstring is a lie; we don\u0027t use the type field of the json object.\n\n\ndid you mean to use it below?  `typeUrl \u003d typeUrl || (data as any)?.[\u0027@type\u0027];`",
+      "range": {
+        "startLine": 38,
+        "startChar": 31,
+        "endLine": 38,
+        "endChar": 106
+      },
+      "revId": "16ef46e7ebc231d8ce2908337d0fb74646ea854c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e84134f1_b017466e",
+        "filename": "milo/ui/src/chronicle/components/inspector_panel/any_details.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-24T16:44:46Z",
+      "side": 1,
+      "message": "return an error component here instead of undefined.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 30
+      },
+      "revId": "16ef46e7ebc231d8ce2908337d0fb74646ea854c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6c2545_047c1377",
+        "filename": "milo/ui/src/chronicle/components/inspector_panel/build_details.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-24T16:44:46Z",
+      "side": 1,
+      "message": "\"target device\"",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 70
+      },
+      "revId": "16ef46e7ebc231d8ce2908337d0fb74646ea854c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e2b95e_ab90c563",
+        "filename": "milo/ui/src/chronicle/components/inspector_panel/build_details.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-24T16:44:46Z",
+      "side": 1,
+      "message": "make this a helper function. This is too nested.",
+      "range": {
+        "startLine": 105,
+        "startChar": 51,
+        "endLine": 145,
+        "endChar": 13
+      },
+      "revId": "16ef46e7ebc231d8ce2908337d0fb74646ea854c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
