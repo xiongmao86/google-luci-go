@@ -19,7 +19,6 @@ import (
 	"encoding/hex"
 	"fmt"
 	"io"
-	"net/http"
 	"strings"
 
 	"go.opentelemetry.io/otel/trace"
@@ -148,11 +147,7 @@ func (s *storageImpl) GetReader(ctx context.Context, ref *caspb.ObjectRef, userP
 
 	r, err = s.getGS(ctx, userProject).Reader(ctx, s.settings.ObjectPath(ref), 0, minimumSpeedLimit)
 	if err != nil {
-		err = errors.Fmt("can't read the object: %w", err)
-		if gs.StatusCode(err) == http.StatusNotFound {
-			err = grpcutil.NotFoundTag.Apply(err)
-		}
-		return nil, err
+		return nil, errors.Fmt("can't read the object: %w", err)
 	}
 	return r, nil
 }
@@ -178,7 +173,7 @@ func (s *storageImpl) GetObjectURL(ctx context.Context, r *caspb.GetObjectURLReq
 		UserProject: r.UserProject,
 	})
 	if err != nil {
-		return nil, errors.Fmt("failed to get signed URL: %w", err)
+		return nil, err
 	}
 	return &caspb.ObjectURL{SignedUrl: url}, nil
 }
@@ -215,7 +210,7 @@ func (s *storageImpl) BeginUpload(ctx context.Context, r *caspb.BeginUploadReque
 	if r.Object != nil {
 		switch yes, err := gs.Exists(ctx, s.settings.ObjectPath(r.Object)); {
 		case err != nil:
-			return nil, grpcutil.InternalTag.Apply(errors.Fmt("failed to check the object's presence: %w", err))
+			return nil, errors.Fmt("failed to check the object's presence: %w", err)
 		case yes:
 			return nil, status.Errorf(codes.AlreadyExists, "the object is already in the store")
 		}
@@ -247,7 +242,7 @@ func (s *storageImpl) BeginUpload(ctx context.Context, r *caspb.BeginUploadReque
 	// not big deal if we loose it (e.g. due to a crash before returning).
 	uploadURL, err := gs.StartUpload(ctx, tempGSPath)
 	if err != nil {
-		return nil, grpcutil.InternalTag.Apply(errors.Fmt("failed to start resumable upload: %w", err))
+		return nil, errors.Fmt("failed to start resumable upload: %w", err)
 	}
 
 	// Save the operation. It is accessed in FinishUpload.
@@ -433,30 +428,6 @@ func (s *storageImpl) verifyUploadTask(ctx context.Context, task *tasks.VerifyUp
 
 	gs := s.getGS(ctx, op.UserProject)
 
-	// If the destination file exists already, we are done. This may happen on
-	// a task retry or if the file was uploaded concurrently by someone else.
-	// Otherwise we still need to verify the temp file, and then move it into
-	// the final location.
-	if op.HexDigest != "" {
-		exists, err := gs.Exists(ctx, s.settings.ObjectPath(&caspb.ObjectRef{
-			HashAlgo:  op.HashAlgo,
-			HexDigest: op.HexDigest,
-		}))
-		switch {
-		case err != nil:
-			return transient.Tag.Apply(errors.Fmt("failed to check the presence of the destination file: %w", err))
-		case exists:
-			if err := s.maybeDelete(ctx, gs, op.TempGSPath); err != nil {
-				return err
-			}
-			_, err = op.Advance(ctx, func(_ context.Context, op *upload.Operation) error {
-				op.Status = caspb.UploadStatus_PUBLISHED
-				return nil
-			})
-			return err
-		}
-	}
-
 	verifiedHexDigest := "" // set after the successful hash verification below
 
 	// Log some details about the verification operation.
@@ -537,6 +508,30 @@ func (s *storageImpl) verifyUploadTask(ctx context.Context, task *tasks.VerifyUp
 				"Failed to remove temporary Google Storage file, it is dead garbage now: %s", op.TempGSPath)
 		}
 	}()
+
+	// If the destination file exists already, we are done. This may happen on
+	// a task retry or if the file was uploaded concurrently by someone else.
+	// Otherwise we still need to verify the temp file, and then move it into
+	// the final location.
+	if op.HexDigest != "" {
+		exists, err := gs.Exists(ctx, s.settings.ObjectPath(&caspb.ObjectRef{
+			HashAlgo:  op.HashAlgo,
+			HexDigest: op.HexDigest,
+		}))
+		switch {
+		case err != nil:
+			return errors.Fmt("failed to check the presence of the destination file: %w", err)
+		case exists:
+			if err := s.maybeDelete(ctx, gs, op.TempGSPath); err != nil {
+				return err
+			}
+			_, err = op.Advance(ctx, func(_ context.Context, op *upload.Operation) error {
+				op.Status = caspb.UploadStatus_PUBLISHED
+				return nil
+			})
+			return err
+		}
+	}
 
 	hash, err := common.NewHash(op.HashAlgo)
 	if err != nil {
@@ -633,7 +628,7 @@ func (s *storageImpl) cleanupUploadTask(ctx context.Context, task *tasks.Cleanup
 func (s *storageImpl) maybeDelete(ctx context.Context, gs gs.GoogleStorage, path string) error {
 	switch err := gs.Delete(ctx, path); {
 	case transient.Tag.In(err):
-		return grpcutil.InternalTag.Apply(errors.Fmt("transient error when removing temporary Google Storage file: %w", err))
+		return errors.Fmt("transient error when removing temporary Google Storage file: %w", err)
 	case err != nil:
 		logging.WithError(err).Errorf(ctx, "Failed to remove temporary Google Storage file, it is dead garbage now: %s", path)
 	}

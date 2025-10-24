@@ -669,7 +669,7 @@ func (impl *repoImpl) RegisterInstance(ctx context.Context, r *repopb.Instance) 
 			UploadOp: uploadOp,
 		}, nil
 	default:
-		return nil, errors.Fmt("failed to initiate an upload op (code %s): %w", code, err)
+		return nil, err
 	}
 
 	// Warn about registering deprecated SHA1 packages. Eventually this will be
@@ -1658,7 +1658,7 @@ func (impl *repoImpl) DescribeClient(ctx context.Context, r *repopb.DescribeClie
 		UserProject:      userProject,
 	})
 	if err != nil {
-		return nil, grpcutil.InternalTag.Apply(errors.Fmt("failed to get signed URL to the client binary: %w", err))
+		return nil, errors.Fmt("failed to get signed URL to the client binary: %w", err)
 	}
 
 	return &repopb.DescribeClientResponse{
