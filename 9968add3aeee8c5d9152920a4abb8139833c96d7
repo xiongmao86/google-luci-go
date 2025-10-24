@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96509d1d_9334a97e",
+        "filename": "bisection/compilefailureanalysis/compile_failure_analysis.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-24T02:22:47Z",
+      "side": 1,
+      "message": "Why is this signature changed? I guess using ID is more aligned with lastPassedBuildID?",
+      "revId": "9968add3aeee8c5d9152920a4abb8139833c96d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
