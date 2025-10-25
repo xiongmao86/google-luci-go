@@ -16,6 +16,24 @@
       "message": "This will break importing this source to internal if any of these are built via go_stale_proto_library rules (which it looks like there are at least 11 in code search)",
       "revId": "48a8f591ea1973d51ad298f16a8380032c85a2cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b1817a0_e50b93af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-10-25T04:11:57Z",
+      "side": 1,
+      "message": "Hmm, I see. Sounds like we need to generate proto one by one. Will abandon this CL for now.",
+      "parentUuid": "eb5513af_50da1056",
+      "revId": "48a8f591ea1973d51ad298f16a8380032c85a2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
