@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58018204_c306b485",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-26T23:43:58Z",
+      "side": 1,
+      "message": "PTAL. I started looking at auth_service as part of http://go/luci-projects-billing and decided to do this refactoring to familiarize myself with the code.",
+      "revId": "be1945eac5c2b6ea0ce6d739698ca1a3fd27b623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
