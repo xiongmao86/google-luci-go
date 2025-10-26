@@ -19,6 +19,7 @@
     "postinstall": "patch-package",
     "type-check": "tsc --noEmit --skipLibCheck",
     "lint": "eslint ./",
+    "lint-inc": "eslint $(git diff --name-only origin/main | sed \"s:^:$(git rev-parse --show-toplevel)\/:g\")",
     "test": "jest",
     "e2e": "./scripts/run_e2e.sh"
   },
