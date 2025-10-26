@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8f60f2b_e2d651bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-26T22:30:03Z",
+      "side": 1,
+      "message": "Mostafa helped set up the UI so I\u0027ll defer to him.",
+      "revId": "adfb309a70dcf689b77b28ec2c1b3d36c8169c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
