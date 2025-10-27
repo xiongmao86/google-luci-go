@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00465bb9_38eb54c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-27T20:54:31Z",
+      "side": 1,
+      "message": "See http://go/luci-projects-billing.",
+      "revId": "14f9c0223b79b4778b24ce7a921e49052c726f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcdf90b2_a7c4ceb1",
+        "filename": "server/auth/service/protocol/components/auth/proto/realms.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-27T20:54:31Z",
+      "side": 1,
+      "message": "we might want to relax this in the future if we want to allow billing different realms to different billing accounts.",
+      "range": {
+        "startLine": 280,
+        "startChar": 4,
+        "endLine": 280,
+        "endChar": 35
+      },
+      "revId": "14f9c0223b79b4778b24ce7a921e49052c726f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
