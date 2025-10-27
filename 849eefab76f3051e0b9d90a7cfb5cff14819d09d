@@ -34,6 +34,24 @@
       "parentUuid": "115f54de_fb493365",
       "revId": "849eefab76f3051e0b9d90a7cfb5cff14819d09d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e3c423f_f96bf902",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-27T19:50:05Z",
+      "side": 1,
+      "message": "I wasn\u0027t able to run `led`:\n\n```\n 11:02  (~/depot_tools) \u003e\u003e ./led get-builder infra/try:luci-go-try-frontend | ./led edit-recipe-bundle\n[I 2025-10-27 11:02:39] editing isolated\n[E 2025-10-27 11:02:39] original error: interactive login is required\n\ngoroutine 1:\n#0 go.chromium.org/luci/auth/auth.go:61 - auth.init()\n#1 runtime/proc.go:7291 - runtime.doInit1()\n#2 runtime/proc.go:7258 - runtime.doInit()\n#3 runtime/proc.go:254 - runtime.main()\n  reason: failed to get PerRPCCredentials\n\n#4 runtime/asm_arm64.s:1223 - runtime.goexit()\n```\n\nWhat additional benefit does running led provide over just running CQ+1?",
+      "parentUuid": "9f027681_07913046",
+      "revId": "849eefab76f3051e0b9d90a7cfb5cff14819d09d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
