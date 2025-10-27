@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0072f41c_8f745393",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-27T05:56:49Z",
+      "side": 1,
+      "message": "maybe insert: At most 10,000 test results will be included across all batches.\n\n(gives clients a number to design towards)",
+      "range": {
+        "startLine": 145,
+        "startChar": 22,
+        "endLine": 145,
+        "endChar": 23
+      },
+      "revId": "3c66a888c84ed85ae12fdae7c6972c96cdcf9c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "215ee5ee_6d88f76c",
         "filename": "resultdb/proto/v1/notification.proto",
         "patchSetId": 5
