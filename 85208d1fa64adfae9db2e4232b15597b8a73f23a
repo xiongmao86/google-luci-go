@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31a2f8c4_ae68edf2",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-10-27T06:14:33Z",
+      "side": 1,
+      "message": "Err. I guess linked account check is harder because they\u0027re per-host.\n\nSeems rather unfortunate. Not sure if it\u0027s worthwhile checking all gerrit hosts we support and acts intelligently here.\n\n^ I was testing my change with `GCL login`, and I get promted to reauth after login :(",
+      "revId": "85208d1fa64adfae9db2e4232b15597b8a73f23a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
