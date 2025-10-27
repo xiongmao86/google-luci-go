@@ -16,6 +16,24 @@
       "message": "Why is this signature changed? I guess using ID is more aligned with lastPassedBuildID?",
       "revId": "9968add3aeee8c5d9152920a4abb8139833c96d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aabb35a0_e6afad8e",
+        "filename": "bisection/compilefailureanalysis/compile_failure_analysis.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 4343189
+      },
+      "writtenOn": "2025-10-27T20:07:07Z",
+      "side": 1,
+      "message": "bc that we already gets the first failed build, we can avoid getting it again here. But I guess using Id for both is more readable and logically clear, fixed.",
+      "parentUuid": "96509d1d_9334a97e",
+      "revId": "9968add3aeee8c5d9152920a4abb8139833c96d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
