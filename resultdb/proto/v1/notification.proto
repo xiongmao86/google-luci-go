@@ -19,6 +19,7 @@ package luci.resultdb.v1;
 import "google/protobuf/timestamp.proto";
 import "go.chromium.org/luci/resultdb/proto/v1/common.proto";
 import "go.chromium.org/luci/resultdb/proto/v1/root_invocation.proto";
+import "go.chromium.org/luci/resultdb/proto/v1/test_result.proto";
 
 option go_package = "go.chromium.org/luci/resultdb/proto/v1;resultpb";
 option java_package = "com.google.luci.resultdb.v1";
@@ -130,4 +131,25 @@ message InvocationReadyForExportNotification {
     // deduplicate to the same testing task as they compile to
     // byte-for-byte-identical testing artifacts.
     luci.resultdb.v1.Sources sources = 5;
+}
+
+// A message to publish a batch of test results when both their parent work unit
+// and the required metadata in the root invocation are finalized.
+//
+// The message is sent over the `v1.test_results` Cloud Pub/Sub
+// topic in JSON-serialized form.
+//
+// Next id: 9
+message TestResultNotification {
+    // A batch of test results in the same parent work units.
+    repeated luci.resultdb.v1.TestResult test_results = 1;
+
+    // The hostname of the luci.resultdb.v1.ResultDB service which can be used
+    // to query more information about the test results notified in this
+    // message.
+    string resultdb_host = 2;
+
+    // The code sources tested, if known. This field is sourced from the root
+    // invocation.
+    luci.resultdb.v1.Sources sources = 3;
 }
