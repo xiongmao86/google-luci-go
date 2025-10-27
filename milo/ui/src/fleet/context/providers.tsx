@@ -18,11 +18,7 @@ import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client
 
 import { getIndexedDBWrapper } from './indexed_db_wrapper';
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: { staleTime: Infinity, gcTime: Infinity }, // Keep gcTime Infinity
-  },
-});
+const queryClient = new QueryClient();
 
 const idbPersister = createAsyncStoragePersister({
   storage: getIndexedDBWrapper(),
