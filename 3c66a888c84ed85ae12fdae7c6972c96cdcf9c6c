@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "215ee5ee_6d88f76c",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-27T05:54:45Z",
+      "side": 1,
+      "message": "optional: suggest to nest inside TestResultsNotification as this is a single-use message that will likely only ever be used within that context.",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 160,
+        "endChar": 29
+      },
+      "revId": "3c66a888c84ed85ae12fdae7c6972c96cdcf9c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46794ebf_5c39093e",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-27T05:54:45Z",
+      "side": 1,
+      "message": "nit: delete extra \u0027//\u0027",
+      "range": {
+        "startLine": 161,
+        "startChar": 7,
+        "endLine": 161,
+        "endChar": 10
+      },
+      "revId": "3c66a888c84ed85ae12fdae7c6972c96cdcf9c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "756818eb_6a4975ba",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-27T05:54:45Z",
+      "side": 1,
+      "message": "FYI - https://google.aip.dev/122#fields-representing-another-resource has\n\n\u003e Field names should not use the _name suffix unless the field would be ambiguous without it (e.g., crypto_key_name)\n\nThis would ordinarily lead to the recommended name for this field being just `work_unit`. But as it is plausible that we might want to add some fields of the work unit here (or even the record) in future I think it\u0027s fine to leave it as-is as it will disambiguate the work unit name from any future `work_unit` field.",
+      "range": {
+        "startLine": 163,
+        "startChar": 11,
+        "endLine": 163,
+        "endChar": 25
+      },
+      "revId": "3c66a888c84ed85ae12fdae7c6972c96cdcf9c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9acd826f_0a37d4f5",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-27T05:54:45Z",
+      "side": 1,
+      "message": "can we lift this up to TestResultsNotification?",
+      "range": {
+        "startLine": 172,
+        "startChar": 4,
+        "endLine": 172,
+        "endChar": 26
+      },
+      "revId": "3c66a888c84ed85ae12fdae7c6972c96cdcf9c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61c86ee0_3fb0398f",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-27T05:54:45Z",
+      "side": 1,
+      "message": "naming: deduplication_token / deduplication_key ?",
+      "range": {
+        "startLine": 172,
+        "startChar": 11,
+        "endLine": 172,
+        "endChar": 21
+      },
+      "revId": "3c66a888c84ed85ae12fdae7c6972c96cdcf9c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
