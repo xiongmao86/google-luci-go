@@ -172,6 +172,10 @@ func testAuthProjectRealmsChange(ctx context.Context, t testing.TB, authDBRev in
 	return change
 }
 
+func svcRev(permsRev string) ServiceCfgRev {
+	return ServiceCfgRev{PermsRev: permsRev}
+}
+
 ////////////////////////////////////////////////////////////////////////////////
 
 func TestGetAllAuthDBChange(t *testing.T) {
@@ -829,7 +833,7 @@ func TestGenerateChanges(t *testing.T) {
 					Realms: proj1Realms,
 				},
 			}
-			err := updateAuthProjectRealms(ctx, expandedRealms, "permissions.cfg:abc", "Go pRPC API")
+			err := updateAuthProjectRealms(ctx, expandedRealms, svcRev("permissions.cfg:abc"), "Go pRPC API")
 			assert.Loosely(t, err, should.BeNil)
 
 			t.Run("project realms created", func(t *ftt.Test) {
@@ -843,7 +847,7 @@ func TestGenerateChanges(t *testing.T) {
 					},
 				}
 
-				err := updateAuthProjectRealms(ctx, expandedRealms, "permissions.cfg:abc", "Go pRPC API")
+				err := updateAuthProjectRealms(ctx, expandedRealms, svcRev("permissions.cfg:abc"), "Go pRPC API")
 				assert.Loosely(t, err, should.BeNil)
 
 				actualChanges, err := generateChanges(ctx, 2)
@@ -880,7 +884,7 @@ func TestGenerateChanges(t *testing.T) {
 						Realms: proj1Realms,
 					},
 				}
-				err = updateAuthProjectRealms(ctx, updatedExpandedRealms, "permissions.cfg:abc", "Go pRPC API")
+				err = updateAuthProjectRealms(ctx, updatedExpandedRealms, svcRev("permissions.cfg:abc"), "Go pRPC API")
 				assert.Loosely(t, err, should.BeNil)
 
 				actualChanges, err := generateChanges(ctx, 2)
@@ -899,7 +903,7 @@ func TestGenerateChanges(t *testing.T) {
 						Realms: nil,
 					},
 				}
-				err = updateAuthProjectRealms(ctx, updatedExpandedRealms, "permissions.cfg:abc", "Go pRPC API")
+				err = updateAuthProjectRealms(ctx, updatedExpandedRealms, svcRev("permissions.cfg:abc"), "Go pRPC API")
 				assert.Loosely(t, err, should.BeNil)
 
 				actualChanges, err := generateChanges(ctx, 2)
@@ -922,7 +926,7 @@ func TestGenerateChanges(t *testing.T) {
 						Realms: nil,
 					},
 				}
-				err = updateAuthProjectRealms(ctx, updatedExpandedRealms, "permissions.cfg:abc", "Go pRPC API")
+				err = updateAuthProjectRealms(ctx, updatedExpandedRealms, svcRev("permissions.cfg:abc"), "Go pRPC API")
 				assert.Loosely(t, err, should.BeNil)
 
 				actualChanges, err := generateChanges(ctx, 2)
@@ -960,7 +964,7 @@ func TestGenerateChanges(t *testing.T) {
 						Realms: updatedProj1Realms,
 					},
 				}
-				err = updateAuthProjectRealms(ctx, updatedExpandedRealms, "permissions.cfg:def", "Go pRPC API")
+				err = updateAuthProjectRealms(ctx, updatedExpandedRealms, svcRev("permissions.cfg:def"), "Go pRPC API")
 				assert.Loosely(t, err, should.BeNil)
 
 				actualChanges, err := generateChanges(ctx, 2)
