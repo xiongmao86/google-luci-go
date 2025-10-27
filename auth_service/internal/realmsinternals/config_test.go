@@ -54,7 +54,7 @@ func TestRealmsExpansion(t *testing.T) {
 	projs := testsupport.Projects()
 
 	ftt.Run("ExpandRealms works", t, func(t *ftt.Test) {
-		ctx := context.Background()
+		ctx := memory.Use(context.Background())
 
 		t.Run("completely empty", func(t *ftt.Test) {
 			permDB := testsupport.PermissionsDB(false)
