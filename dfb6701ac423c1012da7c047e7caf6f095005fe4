@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea695650_b6016148",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-27T05:38:44Z",
+      "side": 1,
+      "message": "As discussed, updated to contain multiple work units.",
+      "parentUuid": "a703bffd_ec04bfba",
+      "range": {
+        "startLine": 144,
+        "startChar": 42,
+        "endLine": 144,
+        "endChar": 61
+      },
+      "revId": "dfb6701ac423c1012da7c047e7caf6f095005fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7b7d5a4_b309209e",
@@ -71,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daaf02c4_01c5fc1a",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-27T05:38:44Z",
+      "side": 1,
+      "message": "As discussed, some work units have up to 2M test results, so we would need to break them into multiple messages for this use case.",
+      "parentUuid": "fe8346c7_4d25ae8a",
+      "range": {
+        "startLine": 145,
+        "startChar": 13,
+        "endLine": 145,
+        "endChar": 58
+      },
+      "revId": "dfb6701ac423c1012da7c047e7caf6f095005fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4456d2e9_88436059",
@@ -84,6 +132,30 @@
       "writtenOn": "2025-10-23T06:06:02Z",
       "side": 1,
       "message": "update to simply:\n`the code sources tested, if known.`\n\nThe inheritence and resolution logic is removed with root invocations.",
+      "range": {
+        "startLine": 152,
+        "startChar": 11,
+        "endLine": 158,
+        "endChar": 49
+      },
+      "revId": "dfb6701ac423c1012da7c047e7caf6f095005fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bd3ae42_5d5e9361",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-27T05:38:44Z",
+      "side": 1,
+      "message": "Updated. PTAL.",
+      "parentUuid": "4456d2e9_88436059",
       "range": {
         "startLine": 152,
         "startChar": 11,
@@ -117,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6bb106a_11d0fc07",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-27T05:38:44Z",
+      "side": 1,
+      "message": "Sounds good! Removed these additional fields for now.",
+      "parentUuid": "1ce6a018_9ddbe3ce",
+      "range": {
+        "startLine": 161,
+        "startChar": 3,
+        "endLine": 169,
+        "endChar": 0
+      },
+      "revId": "dfb6701ac423c1012da7c047e7caf6f095005fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28057d93_22ce4864",
@@ -140,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bbdb31e_9cf07742",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-27T05:38:44Z",
+      "side": 1,
+      "message": "Acked. Removed this field.",
+      "parentUuid": "28057d93_22ce4864",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 27
+      },
+      "revId": "dfb6701ac423c1012da7c047e7caf6f095005fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03b0bc7c_33d0a148",
@@ -153,6 +273,30 @@
       "writtenOn": "2025-10-23T06:06:02Z",
       "side": 1,
       "message": "Computing the total number of batches in advance is hard as it requires understanding not only how many test results you will end up exporting, but exactly how those will end up being batched (which may depend on their exact size given the 10MB total limit on the pub/sub message size). So I\u0027d suggest dropping this field.",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 29
+      },
+      "revId": "dfb6701ac423c1012da7c047e7caf6f095005fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c73dded_23ad5a61",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-27T05:38:44Z",
+      "side": 1,
+      "message": "Acked. Removed this field.",
+      "parentUuid": "03b0bc7c_33d0a148",
       "range": {
         "startLine": 173,
         "startChar": 0,
