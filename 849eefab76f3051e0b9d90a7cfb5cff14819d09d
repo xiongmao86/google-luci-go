@@ -16,6 +16,24 @@
       "message": "I am fine with this, have we tested this in CI to make sure it works?",
       "revId": "849eefab76f3051e0b9d90a7cfb5cff14819d09d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f027681_07913046",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-27T03:11:44Z",
+      "side": 1,
+      "message": "I\u0027m not sure how to test this in CI - this is meant to be run with a patch applied relative to origin/main. Is that possible to do with the current CI setup?\n\nI tested this manually and found it pretty useful.",
+      "parentUuid": "115f54de_fb493365",
+      "revId": "849eefab76f3051e0b9d90a7cfb5cff14819d09d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
