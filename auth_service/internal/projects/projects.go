@@ -20,3 +20,27 @@ type Projects struct {
 	// Rev is a revision of projects.cfg used to load projects data.
 	Rev string
 }
+
+// ProjectConfig is a single project config extracted from projects.cfg.
+//
+// See auth/proto/realms.proto or proto/config/service_config.proto for detailed
+// meaning of fields.
+type ProjectConfig struct {
+	// ProjectScopedAccount is service account LUCI uses on behalf of a project.
+	ProjectScopedAccount string
+	// BillingCloudProjectID is used to bill GCP calls to.
+	BillingCloudProjectID uint64
+}
+
+// IsEmpty is true if this is an empty config.
+func (pc *ProjectConfig) IsEmpty() bool {
+	return pc.ProjectScopedAccount == "" && pc.BillingCloudProjectID == 0
+}
+
+// ProjectConfig returns a config for the given project, if any.
+//
+// If there's no project config or its relevant fields are not populated,
+// returns a default empty config.
+func (p *Projects) ProjectConfig(projectID string) *ProjectConfig {
+	return &ProjectConfig{}
+}
