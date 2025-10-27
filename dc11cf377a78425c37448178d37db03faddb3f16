@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69bcbc87_bf54218d",
+        "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-27T22:47:21Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ea6363_daacb1ec",
+        "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-27T22:47:21Z",
+      "side": 1,
+      "message": "This seems to be used for both Check and Stage states. We should probably have separate mappers. You can also just use the generated `*StateToJson` functions [example](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/proto/turboci/graph/orchestrator/v1/stage_state.pb.ts;l\u003d82;drc\u003d3c11bc8e18c9a32df03f34cf86a3d0218b31118f)",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb21e1c_974d374f",
+        "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-27T22:47:21Z",
+      "side": 1,
+      "message": "Some unit tests for these logic-heavy functions might be nice.",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9447696d_4bad0a39",
+        "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-27T22:47:21Z",
+      "side": 1,
+      "message": "nit (here and below): functions (that are not React components) should use camelCase",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1c8358a_0b7e6edb",
+        "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-27T22:47:21Z",
+      "side": 1,
+      "message": "I worry supporting search through the entire raw JSON may be a bit much. Eg. having a source check match some text because one comment in the change info matched. Probably fine for now but something we should keep an eye on.",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36762168_c4518d72",
+        "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-27T22:47:21Z",
+      "side": 1,
+      "message": "Expanding ancestors of matching nodes makes sense. But it seems like we\u0027re also highlighting them? Eg. http://shortn/_jhVulBMAKl I don\u0027t think the planning nodes should be highlighted here.",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e2f6cd_223484e5",
+        "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-27T22:47:21Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to work when the selected node is at the top of the window (it\u0027s hidden behind the LUCI header). Eg. select a random node in the middle of the page and keep pressing up.",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af69c0d_e714b52e",
+        "filename": "milo/ui/src/chronicle/components/tree_view/tree_view.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-27T22:47:21Z",
+      "side": 1,
+      "message": "Maybe consider using mui icons for consistency with rest of the codebase? https://mui.com/material-ui/material-icons",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "209778b7_48e468e1",
+        "filename": "milo/ui/src/chronicle/components/tree_view/tree_view.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-27T22:47:21Z",
+      "side": 1,
+      "message": "AI review pointed this out, leading me to just learn about this but it seems useful. Maybe use `styled` from MUI to easily created styled components https://mui.com/system/styled/#basic-usage",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4b60c27_46db8b31",
+        "filename": "milo/ui/src/chronicle/components/tree_view/tree_view.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-27T22:47:21Z",
+      "side": 1,
+      "message": "The usage of `Box` and `div` (and `sx` vs `style`) is a bit all over the place. Based on the description https://mui.com/material-ui/react-box/ (`you can think of it as a \u003cdiv\u003e with extra built-in features`), maybe just use Box for consistency?",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afb69359_80fd8af9",
+        "filename": "milo/ui/src/chronicle/components/tree_view/tree_view.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-27T22:47:21Z",
+      "side": 1,
+      "message": "Disclaimer: not a React expert either but a style block in the template smells off to me. I think just making these style properties a const object and then directly setting `style\u003d{KBD_SHORTCUT_STYLE}` is better. Also https://stackoverflow.com/questions/26882177/react-js-inline-style-best-practices",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a833b045_bb0ca5ab",
+        "filename": "milo/ui/src/chronicle/components/tree_view/tree_view.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-27T22:47:21Z",
+      "side": 1,
+      "message": "There\u0027s something janky about this. After pressing enter, the search bar does lose focus, but my screen also scrolls down a bit which is weird. Especially when I have the first node selected (C_Source) and the window is scrolled past my selected node.",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e324837_809bdd92",
+        "filename": "milo/ui/src/chronicle/components/tree_view/tree_view.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-27T22:47:21Z",
+      "side": 1,
+      "message": "I think \"collapse parent\" is more apt here?",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
