@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb7b131_32a7be1b",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-28T03:42:20Z",
+      "side": 0,
+      "message": "Instead of removing the check here, do we want to error out if a user tries to update the finalization_state?",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 27
+      },
+      "revId": "c7db8e5be56128f03fa9256a343cc1c8d80af9d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

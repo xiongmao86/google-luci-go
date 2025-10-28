@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4523d5aa_137c6439",
+        "filename": "resultdb/pbutil/work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-28T03:42:20Z",
+      "side": 1,
+      "message": "Optional: should we move this to a common file instead of defining it in work_unit.go?",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 50
+      },
+      "revId": "e5d6502f05430e446c3cbcd7510513ae9b5cfb11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
