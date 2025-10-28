@@ -34,6 +34,24 @@
       "parentUuid": "766a27db_69f580dd",
       "revId": "b16dc4557108a6926cb3faddf46a9c0c5534eaf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed947e68_6d74210a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-28T05:40:34Z",
+      "side": 1,
+      "message": "I also put together https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/7089123 to support expanding/collapsing subtrees. However that only supports single parent subtrees. You can\u0027t collapse a child which has multiple parents.\n\nBy creating assignment edges for planning stages, now every check has at least 2 parents (one planning stage and one executing stage) so there\u0027s effectively no collapsible nodes. So if we do assignments edges, we need to scrap expand/collapse.",
+      "parentUuid": "766a27db_69f580dd",
+      "revId": "b16dc4557108a6926cb3faddf46a9c0c5534eaf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
