@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3013c32d_32b5b5f9",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-28T02:18:45Z",
+      "side": 1,
+      "message": "Do we want to have this size limit check on ResultDB side?\n\nSince we\u0027re grouping test results by work units, I think it makes more sense to enforce the work unit size limit. Otherwise, we would have to break test results from the same work unit into multiple messages due to this test result size limit.",
+      "parentUuid": "0072f41c_8f745393",
+      "range": {
+        "startLine": 145,
+        "startChar": 22,
+        "endLine": 145,
+        "endChar": 23
+      },
+      "revId": "3c66a888c84ed85ae12fdae7c6972c96cdcf9c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1618fac9_78330802",
         "filename": "resultdb/proto/v1/notification.proto",
         "patchSetId": 5
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58b1b86f_336b8219",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-28T02:18:45Z",
+      "side": 1,
+      "message": "Renamed it to \"test_results_per_work_unit\". Would it be a better name?",
+      "parentUuid": "1618fac9_78330802",
+      "range": {
+        "startLine": 146,
+        "startChar": 35,
+        "endLine": 146,
+        "endChar": 60
+      },
+      "revId": "3c66a888c84ed85ae12fdae7c6972c96cdcf9c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "215ee5ee_6d88f76c",
         "filename": "resultdb/proto/v1/notification.proto",
         "patchSetId": 5
@@ -60,6 +108,30 @@
       "writtenOn": "2025-10-27T05:54:45Z",
       "side": 1,
       "message": "optional: suggest to nest inside TestResultsNotification as this is a single-use message that will likely only ever be used within that context.",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 160,
+        "endChar": 29
+      },
+      "revId": "3c66a888c84ed85ae12fdae7c6972c96cdcf9c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57f603e3_3d43177a",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-28T02:18:45Z",
+      "side": 1,
+      "message": "Sounds good. Done.",
+      "parentUuid": "215ee5ee_6d88f76c",
       "range": {
         "startLine": 160,
         "startChar": 8,
@@ -95,6 +167,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b9c81990_0a5b060b",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-28T02:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46794ebf_5c39093e",
+      "range": {
+        "startLine": 161,
+        "startChar": 7,
+        "endLine": 161,
+        "endChar": 10
+      },
+      "revId": "3c66a888c84ed85ae12fdae7c6972c96cdcf9c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "756818eb_6a4975ba",
         "filename": "resultdb/proto/v1/notification.proto",
         "patchSetId": 5
@@ -106,6 +202,30 @@
       "writtenOn": "2025-10-27T05:54:45Z",
       "side": 1,
       "message": "FYI - https://google.aip.dev/122#fields-representing-another-resource has\n\n\u003e Field names should not use the _name suffix unless the field would be ambiguous without it (e.g., crypto_key_name)\n\nThis would ordinarily lead to the recommended name for this field being just `work_unit`. But as it is plausible that we might want to add some fields of the work unit here (or even the record) in future I think it\u0027s fine to leave it as-is as it will disambiguate the work unit name from any future `work_unit` field.",
+      "range": {
+        "startLine": 163,
+        "startChar": 11,
+        "endLine": 163,
+        "endChar": 25
+      },
+      "revId": "3c66a888c84ed85ae12fdae7c6972c96cdcf9c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "206c676a_443a276e",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-28T02:18:45Z",
+      "side": 1,
+      "message": "Thanks for the link! Using the \"_name\" suffix for now sounds good to me as well.\n\nNot sure about the work unit objects, but I think it\u0027s highly possible that clients would like to receive the root invocation along with the test results so that they don\u0027t need to query back for some invocation-level info.",
+      "parentUuid": "756818eb_6a4975ba",
       "range": {
         "startLine": 163,
         "startChar": 11,
@@ -152,6 +272,54 @@
       "writtenOn": "2025-10-27T05:54:45Z",
       "side": 1,
       "message": "naming: deduplication_token / deduplication_key ?",
+      "range": {
+        "startLine": 172,
+        "startChar": 11,
+        "endLine": 172,
+        "endChar": 21
+      },
+      "revId": "3c66a888c84ed85ae12fdae7c6972c96cdcf9c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34726d9c_219ae1b4",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-28T02:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9acd826f_0a37d4f5",
+      "range": {
+        "startLine": 172,
+        "startChar": 4,
+        "endLine": 172,
+        "endChar": 26
+      },
+      "revId": "3c66a888c84ed85ae12fdae7c6972c96cdcf9c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "192a3d5d_32dc9a27",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-28T02:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61c86ee0_3fb0398f",
       "range": {
         "startLine": 172,
         "startChar": 11,
