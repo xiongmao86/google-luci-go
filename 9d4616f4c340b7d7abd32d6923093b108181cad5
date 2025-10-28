@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f3e87f_99dd107c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-28T23:41:20Z",
+      "side": 1,
+      "message": "better than leaving the caller in the context",
+      "revId": "9d4616f4c340b7d7abd32d6923093b108181cad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a27dcd3e_2ebf667c",
+        "filename": "server/auth/impersonation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-28T23:41:20Z",
+      "side": 1,
+      "message": "should we add a warning log line to this?",
+      "revId": "9d4616f4c340b7d7abd32d6923093b108181cad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
