@@ -34,15 +34,18 @@ func TestRoles(t *testing.T) {
 
 	ftt.Run("Works", t, func(t *ftt.Test) {
 		fakeDB := authtest.NewFakeDB(
-			authtest.MockMembership("user:admin@example.com", "admins"),
+			authtest.MockMembership("user:admin@google.com", "admins"),
+
+			authtest.MockMembership("user:top-owner@google.com", "top-owners"),
+			authtest.MockMembership("user:top-writer@google.com", "top-writers"),
+			authtest.MockMembership("user:top-reader@example.com", "top-readers"),
+
+			authtest.MockMembership("user:inner-owner@google.com", "inner-owners"),
+			authtest.MockMembership("user:inner-writer@google.com", "inner-writers"),
+			authtest.MockMembership("user:inner-reader@example.com", "inner-readers"),
 
 			authtest.MockMembership("user:top-owner@example.com", "top-owners"),
 			authtest.MockMembership("user:top-writer@example.com", "top-writers"),
-			authtest.MockMembership("user:top-reader@example.com", "top-readers"),
-
-			authtest.MockMembership("user:inner-owner@example.com", "inner-owners"),
-			authtest.MockMembership("user:inner-writer@example.com", "inner-writers"),
-			authtest.MockMembership("user:inner-reader@example.com", "inner-readers"),
 		)
 
 		metas := []*repopb.PrefixMetadata{}
@@ -50,7 +53,7 @@ func TestRoles(t *testing.T) {
 			repopb.Role_OWNER: {"group:admins"},
 		})
 		metas = addPrefixACLs(metas, "top", map[repopb.Role][]string{
-			repopb.Role_OWNER:  {"user:direct-owner@example.com", "group:top-owners"},
+			repopb.Role_OWNER:  {"user:direct-owner@google.com", "group:top-owners"},
 			repopb.Role_WRITER: {"group:top-writers"},
 			repopb.Role_READER: {"group:top-readers"},
 		})
@@ -69,19 +72,22 @@ func TestRoles(t *testing.T) {
 			user          identity.Identity
 			expectedRoles []repopb.Role
 		}{
-			{"user:admin@example.com", allRoles},
-			{"user:direct-owner@example.com", allRoles},
-			{"user:top-owner@example.com", allRoles},
-			{"user:inner-owner@example.com", allRoles},
+			{"user:admin@google.com", allRoles},
+			{"user:direct-owner@google.com", allRoles},
+			{"user:top-owner@google.com", allRoles},
+			{"user:inner-owner@google.com", allRoles},
 
-			{"user:top-writer@example.com", writerRoles},
-			{"user:inner-writer@example.com", writerRoles},
+			{"user:top-writer@google.com", writerRoles},
+			{"user:inner-writer@google.com", writerRoles},
 
 			{"user:top-reader@example.com", readerRoles},
 			{"user:inner-reader@example.com", readerRoles},
 
-			{"user:someone-else@example.com", noRoles},
+			{"user:someone-else@google.com", noRoles},
 			{"anonymous:anonymous", noRoles},
+
+			{"user:top-owner@example.com", readerRoles},
+			{"user:top-writer@example.com", readerRoles},
 		}
 
 		for _, tc := range expectedRoles {
