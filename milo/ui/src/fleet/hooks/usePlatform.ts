@@ -12,19 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import _ from 'lodash';
-import {
-  generatePath,
-  useParams,
-  useLocation,
-  useNavigate,
-} from 'react-router';
+import { useNavigate, useParams } from "react-router";
 
 import {
   Platform,
   platformFromJSON,
-  platformToJSON,
-} from '@/proto/go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/service.pb';
+} from "@/proto/go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/service.pb";
+import { generateDeviceListURL, platformToURL } from "../constants/paths";
 
 export type PlatformDetails = {
   setPlatform: (p: Platform) => void;
@@ -35,13 +29,13 @@ export type PlatformDetails = {
 export const platformRenderString = (p?: Platform) => {
   switch (p) {
     case Platform.ANDROID:
-      return 'Android';
+      return "Android";
     case Platform.CHROMEOS:
-      return 'Chrome OS';
+      return "Chrome OS";
     case Platform.CHROMIUM:
-      return 'Chromium';
+      return "Chromium";
     case Platform.UNSPECIFIED:
-      return 'Unspecified';
+      return "Unspecified";
     case undefined:
       return undefined;
   }
@@ -49,20 +43,15 @@ export const platformRenderString = (p?: Platform) => {
 
 export function usePlatform(): PlatformDetails {
   const { platform } = useParams();
-  const location = useLocation();
   const navigate = useNavigate();
 
   // Assume any page which has a platform route param is in the platform scope.
   const inPlatformScope = !!platform;
 
   const setPlatform = (newPlatform: Platform) => {
-    if (!inPlatformScope) throw Error('Platform not available in this page');
+    if (!inPlatformScope) throw Error("Platform not available in this page");
 
-    const newPath = generatePath(
-      location.pathname.replace(platform, ':platform'), // replaces the first occurrence
-      { platform: platformToJSON(newPlatform).toLowerCase() },
-    );
-    navigate(newPath);
+    navigate(generateDeviceListURL(platformToURL(newPlatform)));
   };
 
   return {
