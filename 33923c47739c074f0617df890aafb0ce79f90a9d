@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70801af0_982e426b",
+        "filename": "milo/ui/src/fleet/context/providers.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-10-28T17:49:01Z",
+      "side": 1,
+      "message": "I\u0027m okay to move the gcTime back to Infinity - we can always adjust it later if needed.",
+      "parentUuid": "f1fc066d_ed2c4a61",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 46
+      },
+      "revId": "33923c47739c074f0617df890aafb0ce79f90a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f99dc3b0_ba4c41fb",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-28T09:30:30Z",
       "side": 1,
       "message": "I am happy with these values as default, what do you think about setting the gc time of just the `CountDevicesRequest` rpc to 7days or something?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "33923c47739c074f0617df890aafb0ce79f90a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2615977_6c6638d4",
+        "filename": "milo/ui/src/fleet/context/providers.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-10-28T17:49:01Z",
+      "side": 1,
+      "message": "Ended up changing gcTime to Infinity based on feedback from Konrad.",
+      "parentUuid": "f99dc3b0_ba4c41fb",
       "range": {
         "startLine": 29,
         "startChar": 0,
