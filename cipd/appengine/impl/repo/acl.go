@@ -61,6 +61,30 @@ func roleSet(roles ...repopb.Role) map[repopb.Role]struct{} {
 	return m
 }
 
+// isRoleAllowed checks whether the current caller is allowed to have the
+// given role. This policy is independent from ACLs and will override any
+// other policies.
+func isRoleAllowed(caller string, role repopb.Role) bool {
+	if role == repopb.Role_READER {
+		return true
+	}
+
+	// Only google users and service accounts are allowed to have writter/owner
+	// role.
+	callerSuffix := []string{
+		"@google.com",
+		".gserviceaccount.com",
+	}
+
+	for _, s := range callerSuffix {
+		if strings.HasSuffix(caller, s) {
+			return true
+		}
+	}
+
+	return false
+}
+
 // hasRole checks whether the current caller has the given role in any of the
 // supplied PrefixMetadata objects.
 //
@@ -73,6 +97,10 @@ func roleSet(roles ...repopb.Role) map[repopb.Role]struct{} {
 // Returns only transient errors.
 func hasRole(ctx context.Context, metas []*repopb.PrefixMetadata, role repopb.Role) (bool, error) {
 	caller := string(auth.CurrentIdentity(ctx)) // e.g. "user:abc@example.com"
+
+	if !isRoleAllowed(caller, role) {
+		return false, nil
+	}
 
 	// E.g. if 'role' is READER, 'roles' will be {READER, WRITER, OWNER}.
 	roles := impliedRolesRev[role]
@@ -129,7 +157,9 @@ func rolesInPrefix(ctx context.Context, ident identity.Identity, metas []*repopb
 			case yes:
 				// Add acl.Role and all roles implied by it to 'roles' set.
 				for _, r := range impliedRoles[acl.Role] {
-					roles[r] = struct{}{}
+					if isRoleAllowed(ident.Email(), r) {
+						roles[r] = struct{}{}
+					}
 				}
 			}
 		}
@@ -150,6 +180,7 @@ func rolesInPrefix(ctx context.Context, ident identity.Identity, metas []*repopb
 // Most callers will use auth.CurrentIdentity() for this value.
 func isInACL(ctx context.Context, ident identity.Identity, acl *repopb.PrefixMetadata_ACL) (bool, error) {
 	var groups []string
+
 	for _, p := range acl.Principals {
 		if p == string(ident) {
 			return true, nil // the identity was specified in ACLs explicitly
