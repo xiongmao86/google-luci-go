@@ -22,6 +22,30 @@
       },
       "revId": "c7db8e5be56128f03fa9256a343cc1c8d80af9d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5342e033_79a8849f",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-28T04:10:20Z",
+      "side": 0,
+      "message": "By deleting the check here, anyone who specifies \"finalization_state\" will fall down to the default case below (which will produce an error).",
+      "parentUuid": "cfb7b131_32a7be1b",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 27
+      },
+      "revId": "c7db8e5be56128f03fa9256a343cc1c8d80af9d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
