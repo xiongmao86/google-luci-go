@@ -16,6 +16,29 @@
       "message": "@mwarton@google.com Friendly ping :)",
       "revId": "425bc850ae064cacd27fa078659921d522cea926",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f63ead47_3092fd4a",
+        "filename": "logdog/appengine/cmd/coordinator/default/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-28T15:13:18Z",
+      "side": 1,
+      "message": "this doesn\u0027t escape it property (e.g. if the parameter has \"/\" in it, it will break the URL structure).\n\nAlso iterating over `queryParams` like this will result in values added in non-deterministic order, which may complicate e.g. filtering request logs\n\nHow about\n\n```\nqueryParams :\u003d c.Request.URL.Query()\npath :\u003d \"/logs/\" + queryParams.Get(\"s\")\nqueryParams.Del(\"s\")\nif len(queryParams) \u003e 0 {\n  path +\u003d \"?\" + queryParams.Encode()\n}\n```",
+      "range": {
+        "startLine": 84,
+        "startChar": 24,
+        "endLine": 84,
+        "endChar": 44
+      },
+      "revId": "425bc850ae064cacd27fa078659921d522cea926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
