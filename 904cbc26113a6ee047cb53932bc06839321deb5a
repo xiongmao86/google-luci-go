@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "988e9230_b47df3cd",
+        "filename": "bisection/bqexporter/schema.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-28T23:08:32Z",
+      "side": 1,
+      "message": "I think this should be `created_time` time to match https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/bisection/proto/bq/compile_analysis_row.proto?q\u003dCompileAnalysisRow\u0026type\u003dcs",
+      "range": {
+        "startLine": 86,
+        "startChar": 16,
+        "endLine": 86,
+        "endChar": 27
+      },
+      "revId": "904cbc26113a6ee047cb53932bc06839321deb5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
