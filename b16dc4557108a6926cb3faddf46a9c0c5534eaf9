@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "766a27db_69f580dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-28T05:37:57Z",
+      "side": 1,
+      "message": "NOTE: I\u0027m not happy with how this looks actually so I probably won\u0027t submit this as is. The fanout for planning stages is too large and I\u0027m not sure it provides any value. See http://shortn/_AU67n3lqFP.\n\nThe inspector panel shows which checks a stage is assigned to. Maybe that\u0027s enough? But that does mean the stage will show up as an orphan in the graph...\n\nThoughts @phobbs@google.com @tbain@google.com?",
+      "revId": "b16dc4557108a6926cb3faddf46a9c0c5534eaf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
