@@ -22,6 +22,7 @@ import { ResultDBClientImpl } from '@/proto/go.chromium.org/luci/resultdb/proto/
 import { TreesClientImpl } from '@/proto/go.chromium.org/luci/tree_status/proto/v1/trees.pb';
 import { BatchedClustersClientImpl } from '@/proto_utils/batched_clients/clusters_client';
 import { BatchedMiloInternalClientImpl } from '@/proto_utils/batched_clients/milo_internal_client';
+import { BuildsClientImpl } from '@/proto/go.chromium.org/luci/buildbucket/proto/builds_service.pb';
 
 import { usePrpcServiceClient } from './prpc_query';
 
@@ -92,5 +93,12 @@ export function useAnalysesClient() {
   return usePrpcServiceClient({
     host: SETTINGS.luciBisection.host,
     ClientImpl: AnalysesClientImpl,
+  });
+}
+
+export function useBuildsClient() {
+  return usePrpcServiceClient({
+    host: SETTINGS.buildbucket.host,
+    ClientImpl: BuildsClientImpl,
   });
 }
