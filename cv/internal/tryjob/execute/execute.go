@@ -173,10 +173,10 @@ func (e *Executor) prepExecutionPlan(ctx context.Context, execState *tryjob.Exec
 	switch hasTryjobsUpdated := len(tryjobsUpdated) > 0; {
 	case hasTryjobsUpdated && reqmtChanged:
 		panic(fmt.Errorf("the Executor can't handle updates to Requirement and Tryjobs at the same time"))
-	case hasTryjobsUpdated && hasExecutionStateEnded(execState):
+	case hasTryjobsUpdated && (hasExecutionStateEnded(execState) || run.IsEnded(r.Status)):
 		logging.Debugf(ctx, "received update for tryjobs %v", tryjobsUpdated)
-		// execution has ended. Only updating the tryjob information in the
-		// execution state.
+		// execution or run has already ended. Only updating the tryjob information
+		// in the execution state.
 		execState, err := e.updateTryjobs(ctx, tryjobsUpdated, execState)
 		if err != nil {
 			return nil, nil, err
@@ -185,8 +185,8 @@ func (e *Executor) prepExecutionPlan(ctx context.Context, execState *tryjob.Exec
 	case hasTryjobsUpdated:
 		logging.Debugf(ctx, "received update for tryjobs %v", tryjobsUpdated)
 		return e.handleUpdatedTryjobs(ctx, tryjobsUpdated, execState, r)
-	case reqmtChanged && hasExecutionStateEnded(execState):
-		logging.Infof(ctx, "Received requirement changes but the Executor has ended")
+	case reqmtChanged && (hasExecutionStateEnded(execState) || run.IsEnded(r.Status)):
+		logging.Infof(ctx, "Received requirement changes but the Executor or Run has already ended")
 		return execState, nil, nil
 	case reqmtChanged && r.Tryjobs.GetRequirementVersion() <= execState.GetRequirementVersion():
 		logging.Errorf(ctx, "Tryjob Executor is executing a Requirement that is either later than or equal to the requested Requirement version. current: %d, got: %d ", r.Tryjobs.GetRequirementVersion(), execState.GetRequirementVersion())
