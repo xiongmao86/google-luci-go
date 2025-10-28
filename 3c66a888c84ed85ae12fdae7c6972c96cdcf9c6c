@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa980479_3f28b523",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-28T02:27:01Z",
+      "side": 1,
+      "message": "I assume we will have to break test results from a work unit into multiple messages anyway if there are too many or it is too large.\n\nI\u0027d recommend limiting to just under 10 MB, or 10,000 results - whichever is less.\nThe average size of test results is ~1.3 KB so the 10MB will usually be what drives the batching, unless the test results are small.\n\nOn this point, have we specified the encoding of the body? binaryproto?",
+      "parentUuid": "3013c32d_32b5b5f9",
+      "range": {
+        "startLine": 145,
+        "startChar": 22,
+        "endLine": 145,
+        "endChar": 23
+      },
+      "revId": "3c66a888c84ed85ae12fdae7c6972c96cdcf9c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1618fac9_78330802",
         "filename": "resultdb/proto/v1/notification.proto",
         "patchSetId": 5
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Renamed it to \"test_results_per_work_unit\". Would it be a better name?",
       "parentUuid": "1618fac9_78330802",
+      "range": {
+        "startLine": 146,
+        "startChar": 35,
+        "endLine": 146,
+        "endChar": 60
+      },
+      "revId": "3c66a888c84ed85ae12fdae7c6972c96cdcf9c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34510349_e0f98ef7",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-28T02:27:01Z",
+      "side": 1,
+      "message": "maybe `test_results_by_work_unit`? (since it\u0027s whatever is in the batch GROUP BY work_unit?)",
+      "parentUuid": "58b1b86f_336b8219",
       "range": {
         "startLine": 146,
         "startChar": 35,
