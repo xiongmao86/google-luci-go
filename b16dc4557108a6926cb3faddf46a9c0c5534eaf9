@@ -16,6 +16,24 @@
       "message": "NOTE: I\u0027m not happy with how this looks actually so I probably won\u0027t submit this as is. The fanout for planning stages is too large and I\u0027m not sure it provides any value. See http://shortn/_AU67n3lqFP.\n\nThe inspector panel shows which checks a stage is assigned to. Maybe that\u0027s enough? But that does mean the stage will show up as an orphan in the graph...\n\nThoughts @phobbs@google.com @tbain@google.com?",
       "revId": "b16dc4557108a6926cb3faddf46a9c0c5534eaf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b687125_82c76598",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-28T05:40:27Z",
+      "side": 1,
+      "message": "Yeah, I think having these planning stages as orphans is better than having edges for assignments which makes them show up as next to all the execution nodes in the graph.",
+      "parentUuid": "766a27db_69f580dd",
+      "revId": "b16dc4557108a6926cb3faddf46a9c0c5534eaf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
