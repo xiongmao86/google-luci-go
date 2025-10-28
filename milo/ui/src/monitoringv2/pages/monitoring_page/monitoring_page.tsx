@@ -35,6 +35,7 @@ import {
   useEstablishProjectCtx,
 } from '@/common/components/page_meta';
 import { UiPage } from '@/common/constants/view';
+import { useGetIssue } from '@/common/hooks/gapi_query/android_engprod';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
 import { Alerts } from '@/monitoringv2/components/alerts';
 import { configuredTrees } from '@/monitoringv2/util/config';
@@ -46,6 +47,7 @@ export const MonitoringPage = () => {
   const tree = configuredTrees.filter((t) => t.name === treeName).at(0);
   useEstablishProjectCtx(tree?.project);
 
+  const issue = useGetIssue({ issueId: '440594843' }, {});
   return (
     <MonitoringProvider tree={tree} treeName={treeName}>
       {!tree || !treeName ? (
@@ -79,7 +81,10 @@ export const MonitoringPage = () => {
           </List>
         </>
       ) : (
-        <Alerts />
+        <>
+          <pre>{JSON.stringify(issue, null, 2)}</pre>
+          <Alerts />
+        </>
       )}
     </MonitoringProvider>
   );
