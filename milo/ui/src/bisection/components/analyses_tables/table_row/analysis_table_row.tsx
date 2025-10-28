@@ -33,9 +33,13 @@ import { CulpritsTableCell } from './culprit_table_cell';
 
 export interface AnalysisTableRowProps {
   readonly analysis: Analysis;
+  readonly failedStepName?: string;
 }
 
-export function AnalysisTableRow({ analysis }: AnalysisTableRowProps) {
+export function AnalysisTableRow({
+  analysis,
+  failedStepName,
+}: AnalysisTableRowProps) {
   const builderLink = analysis.builder ? linkToBuilder(analysis.builder) : null;
 
   return (
@@ -55,7 +59,9 @@ export function AnalysisTableRow({ analysis }: AnalysisTableRowProps) {
       <TableCell>{getFormattedTimestamp(analysis.createdTime)}</TableCell>
       <TableCell>{ANALYSIS_STATUS_DISPLAY_MAP[analysis.status]}</TableCell>
       <TableCell>
-        {BUILD_FAILURE_TYPE_DISPLAY_MAP[analysis.buildFailureType]}
+        {failedStepName
+          ? failedStepName
+          : BUILD_FAILURE_TYPE_DISPLAY_MAP[analysis.buildFailureType]}
       </TableCell>
       <TableCell>
         {getFormattedDuration(analysis.createdTime, analysis.endTime)}
