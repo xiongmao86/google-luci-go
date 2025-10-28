@@ -36,10 +36,7 @@ const idbPersister = createAsyncStoragePersister({
   storage: getIndexedDBWrapper(),
 });
 
-/*
- * Persists queries with the key `['persist-local-storage']` in IndexedDB.
- */
-export function LocalStoragePersistClientProvider({
+export function IndexedDBPersistClientProvider({
   children,
 }: {
   children: React.ReactNode;
@@ -51,10 +48,7 @@ export function LocalStoragePersistClientProvider({
         persister: idbPersister,
         dehydrateOptions: {
           shouldDehydrateQuery: (query) => {
-            const ret =
-              query.queryKey.includes('persist-local-storage') &&
-              query.state.status === 'success';
-            return ret;
+            return query.state.status === 'success';
           },
         },
       }}
