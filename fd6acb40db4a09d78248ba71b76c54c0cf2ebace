@@ -16,6 +16,24 @@
       "message": "This will be supremely confusing if this is actually hit (I can imagine we\u0027ll eventually see it with prod.google.com callers). A better approach would be to forbid adding such roles to the ACL in the first place with a clear error message and then leave the ACL check as is.",
       "revId": "fd6acb40db4a09d78248ba71b76c54c0cf2ebace",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b7b46a_cc28628d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-28T16:36:29Z",
+      "side": 1,
+      "message": "I agree with this - we should ensure that no such mappings exist and then forbid adding them.",
+      "parentUuid": "963733e1_62895cd9",
+      "revId": "fd6acb40db4a09d78248ba71b76c54c0cf2ebace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
