@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1fc066d_ed2c4a61",
+        "filename": "milo/ui/src/fleet/context/providers.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-10-28T12:01:15Z",
+      "side": 1,
+      "message": "doesn\u0027t gcTime mean that the cached data will be removed after 24 hours? If that\u0027s the case I think gcTime should be infinity, as we always want to use the cached data as a fallback, but do the refetch in the background.\n\nWith staleTime I think before crrev/c/7006149 we had 0, so we would always refetch in the background, but I think 5 minutes is totally fine",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 46
+      },
+      "revId": "33923c47739c074f0617df890aafb0ce79f90a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f99dc3b0_ba4c41fb",
         "filename": "milo/ui/src/fleet/context/providers.tsx",
         "patchSetId": 11
