@@ -61,6 +61,15 @@ const DEPENDENCY_EDGE_STYLE: Partial<Edge> = {
   style: { strokeWidth: 1.5, stroke: '#B0BEC5' },
 };
 
+const ASSIGNMENT_EDGE_STYLE: Partial<Edge> = {
+  markerEnd: {
+    type: MarkerType.ArrowClosed,
+    color: '#B0BEC5',
+  },
+  style: { strokeWidth: 1, stroke: '#abd3e7ff' },
+  animated: true,
+};
+
 const GRAPH_CONFIG = {
   nodeWidth: 240,
   nodeHeight: 32,
@@ -309,10 +318,15 @@ export class TurboCIGraphBuilder {
     Object.entries(this.graphView.stages).forEach(([stageId, sv]) => {
       if (!sv.stage) return;
 
-      // Ignore stages that are assigned multiple different checks.
-      // TODO - Wire up edges to these stages
-      const stageAssignedChecks = sv.stage.assignments.map((a) => a.target?.id);
-      if (stageAssignedChecks.length !== 1) return;
+      // Don't group stages that are assigned multiple different checks.
+      // Instead, just create edges for them.
+      const stageAssignedChecks = sv.stage.assignments
+        .map((a) => a.target?.id)
+        .filter((a) => a !== undefined);
+      if (stageAssignedChecks.length !== 1) {
+        this.addAssignmentEdges(stageId, stageAssignedChecks);
+        return;
+      }
 
       sv.stage.assignments.forEach((assignment) => {
         if (assignment.target?.id) {
@@ -338,6 +352,25 @@ export class TurboCIGraphBuilder {
           this.nodeToGroupIdMap.set(sId, checkId),
         );
       }
+    });
+  }
+
+  /**
+   * Normally assignments between a stage and a singular check are displayed
+   * as a stacked group. But for stages with multiple assigned checks, we create
+   * an edge.
+   */
+  private addAssignmentEdges(sourceNodeId: string, assignments: string[]) {
+    assignments.forEach((assignment) => {
+      if (!this.allNodeIds.has(assignment)) return;
+
+      this.edges.push({
+        id: `assignment-${sourceNodeId}-${assignment}`,
+        source: sourceNodeId,
+        target: assignment,
+        zIndex: 1,
+        ...ASSIGNMENT_EDGE_STYLE,
+      });
     });
   }
 
