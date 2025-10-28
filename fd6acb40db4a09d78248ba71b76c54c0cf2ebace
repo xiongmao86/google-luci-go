@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "963733e1_62895cd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-28T14:55:07Z",
+      "side": 1,
+      "message": "This will be supremely confusing if this is actually hit (I can imagine we\u0027ll eventually see it with prod.google.com callers). A better approach would be to forbid adding such roles to the ACL in the first place with a clear error message and then leave the ACL check as is.",
+      "revId": "fd6acb40db4a09d78248ba71b76c54c0cf2ebace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
