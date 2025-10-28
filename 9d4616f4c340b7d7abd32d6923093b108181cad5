@@ -33,6 +33,24 @@
       "message": "should we add a warning log line to this?",
       "revId": "9d4616f4c340b7d7abd32d6923093b108181cad5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7112c1c2_b225559b",
+        "filename": "server/auth/impersonation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-28T23:46:39Z",
+      "side": 1,
+      "message": "Why? BB log will be full of warnings. And it\u0027s not like it will stop someone from abusing this function if they decide to. It will be pretty hard to \"accidentally\" use it.\n\nI guess I can add an info line though.",
+      "parentUuid": "a27dcd3e_2ebf667c",
+      "revId": "9d4616f4c340b7d7abd32d6923093b108181cad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
