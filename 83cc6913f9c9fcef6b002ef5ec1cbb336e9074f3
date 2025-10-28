@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b12c585_9cc1ca30",
+        "filename": "milo/ui/src/fleet/context/providers.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-10-28T00:01:44Z",
+      "side": 1,
+      "message": "Nit: We still have a lot of naming that implies that these persisters are using localStorage, not indexedDB - can we update the code to be consistent to avoid confusion?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 51
+      },
+      "revId": "83cc6913f9c9fcef6b002ef5ec1cbb336e9074f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
