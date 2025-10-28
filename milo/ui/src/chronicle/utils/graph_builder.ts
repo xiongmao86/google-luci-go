@@ -365,7 +365,7 @@ export class TurboCIGraphBuilder {
           id: `dep-${targetId}-${sourceNodeId}`,
           source: targetId,
           target: sourceNodeId,
-          zIndex: 1,
+          zIndex: 0,
           ...DEPENDENCY_EDGE_STYLE,
         });
       }
