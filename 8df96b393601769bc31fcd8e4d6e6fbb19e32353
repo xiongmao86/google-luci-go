@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78c0fdb6_95015ec5",
+        "filename": "cipd/appengine/impl/cas/cas.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-28T16:14:05Z",
+      "side": 0,
+      "message": "heh",
+      "range": {
+        "startLine": 636,
+        "startChar": 18,
+        "endLine": 636,
+        "endChar": 29
+      },
+      "revId": "8df96b393601769bc31fcd8e4d6e6fbb19e32353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

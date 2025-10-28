@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0add8c66_7dd68873",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 2391,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-28T16:14:05Z",
+      "side": 1,
+      "message": "*shudder*",
+      "range": {
+        "startLine": 2391,
+        "startChar": 53,
+        "endLine": 2391,
+        "endChar": 114
+      },
+      "revId": "b18cc38a014207a8fe85a7b9b6d7b0ca61d7a3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
