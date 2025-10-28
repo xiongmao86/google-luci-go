@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd40a6c9_c23b9903",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-28T00:48:22Z",
+      "side": 1,
+      "message": "PTAL. I think this will be the last CL (sans deployment CLs).",
+      "revId": "e7afa0125b49f4f5de0984da7e54c19c8672d057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
