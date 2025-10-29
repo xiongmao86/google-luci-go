@@ -359,8 +359,9 @@ func (impl *repoImpl) getRolesInPrefixImpl(ctx context.Context, ident identity.I
 			return nil, err
 		}
 	}
+	cfg := impl.lookupPrefixCfg(r.Prefix)
 
-	roles, err := rolesInPrefix(ctx, ident, metas)
+	roles, err := rolesInPrefix(ctx, ident, cfg, metas)
 	if err != nil {
 		return nil, err
 	}
@@ -390,8 +391,9 @@ func (impl *repoImpl) checkRole(ctx context.Context, prefix string, role repopb.
 	if err != nil {
 		return nil, err
 	}
+	cfg := impl.lookupPrefixCfg(prefix)
 
-	switch yes, err := hasRole(ctx, metas, role); {
+	switch yes, err := hasRole(ctx, cfg, metas, role); {
 	case err != nil:
 		return nil, err
 	case yes:
@@ -403,7 +405,7 @@ func (impl *repoImpl) checkRole(ctx context.Context, prefix string, role repopb.
 	// We end up here if role is something other than READER, and the caller
 	// doesn't have it. Maybe caller IS a reader, then we can give more concrete
 	// error message.
-	switch yes, err := hasRole(ctx, metas, repopb.Role_READER); {
+	switch yes, err := hasRole(ctx, cfg, metas, repopb.Role_READER); {
 	case err != nil:
 		return nil, err
 	case yes:
@@ -451,7 +453,8 @@ func (impl *repoImpl) ListPrefix(ctx context.Context, r *repopb.ListPrefixReques
 	// see some deeper prefix, thus we need to enumerate the metadata subtree.
 	var visibleRoots []string // sorted list of prefixes visible to the caller
 	err = impl.meta.VisitMetadata(ctx, r.Prefix, func(pfx string, md []*repopb.PrefixMetadata) (cont bool, err error) {
-		switch visible, err := hasRole(ctx, md, repopb.Role_READER); {
+		cfg := impl.lookupPrefixCfg(r.Prefix)
+		switch visible, err := hasRole(ctx, cfg, md, repopb.Role_READER); {
 		case err != nil:
 			return false, err
 		case visible:

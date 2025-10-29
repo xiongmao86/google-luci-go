@@ -16,6 +16,7 @@ package repo
 
 import (
 	"context"
+	"regexp"
 	"strings"
 
 	"go.chromium.org/luci/auth/identity"
@@ -24,6 +25,7 @@ import (
 	"go.chromium.org/luci/server/auth"
 
 	repopb "go.chromium.org/luci/cipd/api/cipd/v1/repopb"
+	configpb "go.chromium.org/luci/cipd/api/config/v1"
 )
 
 // impliedRoles defines what roles are "inherited" by other roles, e.g.
@@ -61,6 +63,27 @@ func roleSet(roles ...repopb.Role) map[repopb.Role]struct{} {
 	return m
 }
 
+// isRoleAllowed checks whether the current caller is allowed to have the
+// given role. This policy is independent from ACLs and will override any
+// other policies.
+func isRoleAllowed(ident identity.Identity, cfg *configpb.Prefix, role repopb.Role) bool {
+	if role == repopb.Role_READER {
+		return true
+	}
+
+	if len(cfg.AllowWritersFromRegexp) == 0 {
+		return true
+	}
+
+	for _, s := range cfg.AllowWritersFromRegexp {
+		if regexp.MustCompile(s).MatchString(ident.Email()) {
+			return true
+		}
+	}
+
+	return false
+}
+
 // hasRole checks whether the current caller has the given role in any of the
 // supplied PrefixMetadata objects.
 //
@@ -71,8 +94,13 @@ func roleSet(roles ...repopb.Role) map[repopb.Role]struct{} {
 // used now, but it may change in the future.
 //
 // Returns only transient errors.
-func hasRole(ctx context.Context, metas []*repopb.PrefixMetadata, role repopb.Role) (bool, error) {
-	caller := string(auth.CurrentIdentity(ctx)) // e.g. "user:abc@example.com"
+func hasRole(ctx context.Context, cfg *configpb.Prefix, metas []*repopb.PrefixMetadata, role repopb.Role) (bool, error) {
+	ident := auth.CurrentIdentity(ctx)
+	if !isRoleAllowed(ident, cfg, role) {
+		return false, nil
+	}
+
+	caller := string(ident) // e.g. "user:abc@example.com"
 
 	// E.g. if 'role' is READER, 'roles' will be {READER, WRITER, OWNER}.
 	roles := impliedRolesRev[role]
@@ -116,7 +144,7 @@ func hasRole(ctx context.Context, metas []*repopb.PrefixMetadata, role repopb.Ro
 // It understands the role inheritance defined by impliedRoles map.
 //
 // Returns only transient errors.
-func rolesInPrefix(ctx context.Context, ident identity.Identity, metas []*repopb.PrefixMetadata) ([]repopb.Role, error) {
+func rolesInPrefix(ctx context.Context, ident identity.Identity, cfg *configpb.Prefix, metas []*repopb.PrefixMetadata) ([]repopb.Role, error) {
 	roles := roleSet()
 	for _, meta := range metas {
 		for _, acl := range meta.Acls {
@@ -129,7 +157,9 @@ func rolesInPrefix(ctx context.Context, ident identity.Identity, metas []*repopb
 			case yes:
 				// Add acl.Role and all roles implied by it to 'roles' set.
 				for _, r := range impliedRoles[acl.Role] {
-					roles[r] = struct{}{}
+					if isRoleAllowed(ident, cfg, r) {
+						roles[r] = struct{}{}
+					}
 				}
 			}
 		}
