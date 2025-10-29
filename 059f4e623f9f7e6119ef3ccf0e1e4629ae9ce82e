@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df15c298_33d4bffe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-29T23:48:30Z",
+      "side": 1,
+      "message": "The failure type here should still be COMPILE since both generate_build_files and compile are just failed steps of COMPILE(https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/bisection/proto/v1/analyses.proto;drc\u003dbeccc27f1d64bc79835ac2dec8e948bec5b00f8f;l\u003d190) failure analysis. So I guess you don\u0027t need to make this change.",
+      "revId": "059f4e623f9f7e6119ef3ccf0e1e4629ae9ce82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64fc8811_025a6def",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-29T23:48:30Z",
+      "side": 1,
+      "message": "The bug doesn\u0027t exist?",
+      "revId": "059f4e623f9f7e6119ef3ccf0e1e4629ae9ce82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
