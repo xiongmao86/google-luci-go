@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dc79ab1_3ae91754",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-29T11:04:30Z",
+      "side": 1,
+      "message": "I\u0027ve talked with the rest of the team as well and I am not sure that caching everything by default is a good idea.\nI think the UX of seeing the old data and then having it switched out for the new one a second later is not good, it only really works if the new data is going to be pretty much the same as the old one.\nFor example when switching pages in the device list seeing the old version of the next page and then switching to the new one its worst than just seeing the spinner IMO.\n\nThat being said I think the renaming is great and I am in favor of it",
+      "revId": "ea9b22ba4a41821bd4373a25910aee84eec5fdc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
