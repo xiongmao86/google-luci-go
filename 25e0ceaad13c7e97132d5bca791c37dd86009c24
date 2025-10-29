@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b27a3ac_6343cb46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-29T23:54:11Z",
+      "side": 1,
+      "message": "It seems, everything in this CL is passing in the failedstep. But you don\u0027t need to change the failure type field: it could keep as COMPILE.",
+      "revId": "25e0ceaad13c7e97132d5bca791c37dd86009c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
