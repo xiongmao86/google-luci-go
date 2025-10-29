@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d1751e_41334fd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-29T23:30:53Z",
+      "side": 1,
+      "message": "I don\u0027t think so.",
+      "parentUuid": "96d442d3_da479ef4",
+      "revId": "93564c49fdf6151f544b41fac14a0205b90852f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "358b247c_57b55941",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-10-29T22:33:49Z",
       "side": 1,
       "message": "The `requireRequestID` seems to be used once here. It\u0027s simpler to just inline the value.",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 81
+      },
+      "revId": "93564c49fdf6151f544b41fac14a0205b90852f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6801fe3_8cae8ccc",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-29T23:30:53Z",
+      "side": 1,
+      "message": "The reason I assigned the value to a variable is to improve readability - now it is clear what the meaning of the \"true\" is. Before you\u0027d have to hover over validateUpdateWorkUnitRequest to understand it is saying we require a request ID.",
+      "parentUuid": "358b247c_57b55941",
       "range": {
         "startLine": 43,
         "startChar": 1,
