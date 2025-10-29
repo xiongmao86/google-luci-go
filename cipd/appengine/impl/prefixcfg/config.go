@@ -18,6 +18,7 @@ import (
 	"cmp"
 	"context"
 	"math/rand"
+	"regexp"
 	"slices"
 	"strings"
 	"sync/atomic"
@@ -162,6 +163,11 @@ func validate(c *validation.Context, cfg *configpb.PrefixesConfigFile) {
 		if billing := entry.Billing; billing != nil {
 			if billing.PercentOfCallsToBill < 0 || billing.PercentOfCallsToBill > 100 {
 				c.Errorf("billing.percent_of_calls_to_bill should be within range [0, 100], got %d", billing.PercentOfCallsToBill)
+			}
+		}
+		for _, re := range entry.AllowWritersFromRegexp {
+			if _, err := regexp.Compile(re); err != nil {
+				c.Errorf("invalid regexp for allowed writer: %s: %s", re, err)
 			}
 		}
 		c.Exit()
