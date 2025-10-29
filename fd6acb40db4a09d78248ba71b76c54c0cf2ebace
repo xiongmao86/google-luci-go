@@ -52,6 +52,24 @@
       "parentUuid": "99b7b46a_cc28628d",
       "revId": "fd6acb40db4a09d78248ba71b76c54c0cf2ebace",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c454dfb4_a5767ca2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-10-29T03:59:20Z",
+      "side": 1,
+      "message": "discussed offline - we will use https://chrome-internal.googlesource.com/infradata/config/+/refs/heads/main/dev-configs/chrome-infra-packages-dev/prefixes.cfg instead of hard coding.",
+      "parentUuid": "b7380f82_6a24b666",
+      "revId": "fd6acb40db4a09d78248ba71b76c54c0cf2ebace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
