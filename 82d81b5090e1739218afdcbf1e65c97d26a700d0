@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c59b5823_a0cbb23a",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-29T05:31:23Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: Linter: whitespace\n\nunnecessary trailing newline\n\nLinter: whitespace\n\nunnecessary trailing newline",
+      "range": {
+        "startLine": 791,
+        "startChar": 0,
+        "endLine": 791,
+        "endChar": 0
+      },
+      "revId": "82d81b5090e1739218afdcbf1e65c97d26a700d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
