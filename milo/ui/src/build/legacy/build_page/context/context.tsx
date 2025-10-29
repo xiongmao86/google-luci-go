@@ -21,6 +21,7 @@ import {
   Analysis,
   QueryAnalysisRequest,
 } from '@/proto/go.chromium.org/luci/bisection/proto/v1/analyses.pb';
+import { Status as BuildStatus } from '@/proto/go.chromium.org/luci/buildbucket/proto/common.pb';
 
 interface BuildContext {
   readonly build?: OutputBuild;
@@ -41,17 +42,19 @@ export interface BuildProviderProps {
 
 export function BuildContextProvider({ build, children }: BuildProviderProps) {
   const analysisClient = useAnalysesClient();
+  const failedStep = build?.steps.find((s) => s.status === BuildStatus.FAILURE);
   const { data: response } = useQuery({
     ...analysisClient.QueryAnalysis.query(
       QueryAnalysisRequest.fromPartial({
         buildFailure: {
           bbid: build?.id,
-          failedStepName: 'compile',
+          failedStepName: failedStep?.name,
         },
       }),
     ),
-    // only use the query if a Buildbucket ID has been provided
-    enabled: !!(build && build.id),
+    // only use the query if a Buildbucket ID has been provided and a failed
+    // step has been found
+    enabled: !!(build && build.id && failedStep),
   });
   const analysis = response?.analyses[0];
   return (
