@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f18ab07a_71b96397",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-29T05:23:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a99640b_4221e630",
+      "range": {
+        "startLine": 542,
+        "startChar": 42,
+        "endLine": 542,
+        "endChar": 44
+      },
+      "revId": "b9f3c11b96a3951a3c2bfd11da2ac4bd3f7eb8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dc0ff4f_4f9826d9",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-29T05:20:04Z",
       "side": 1,
       "message": "Do we prefer %q over %s in the codebase?",
+      "range": {
+        "startLine": 557,
+        "startChar": 53,
+        "endLine": 557,
+        "endChar": 55
+      },
+      "revId": "b9f3c11b96a3951a3c2bfd11da2ac4bd3f7eb8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eded3a00_092f5328",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-29T05:23:24Z",
+      "side": 1,
+      "message": "Yeah, changed to %q",
+      "parentUuid": "5dc0ff4f_4f9826d9",
       "range": {
         "startLine": 557,
         "startChar": 53,
