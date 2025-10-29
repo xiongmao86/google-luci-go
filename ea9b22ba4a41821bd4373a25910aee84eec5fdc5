@@ -88,6 +88,24 @@
       "parentUuid": "7e9c4c7d_2702ea45",
       "revId": "ea9b22ba4a41821bd4373a25910aee84eec5fdc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33bf6e68_86ba39f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-10-29T14:50:40Z",
+      "side": 1,
+      "message": "also does gcTime 0 mean that we now removed the caching completely?",
+      "parentUuid": "142f39c5_b2e60be1",
+      "revId": "ea9b22ba4a41821bd4373a25910aee84eec5fdc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
