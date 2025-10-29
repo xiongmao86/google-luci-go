@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2325d73_51dee30d",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-10-29T04:14:08Z",
+      "side": 1,
+      "message": "WDYT we just say: please `gcert` instead?\n\n^ tell people the correct thing to do directly.\n\nIt\u0027s not like `gcert` is a secret nowadays: https://source.chromium.org/search?q\u003d-f:weblayer%2F%20-f:aosp%2F%20-f:%5C.*.java%20%20%20%5Cbgcert%5Cb%20case:y\u0026sq\u003d",
+      "range": {
+        "startLine": 176,
+        "startChar": 67,
+        "endLine": 176,
+        "endChar": 92
+      },
+      "revId": "3a415dc5a7bc8c13188694a5402edae40e22efe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

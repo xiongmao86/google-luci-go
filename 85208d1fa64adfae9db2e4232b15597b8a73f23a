@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a48a3d60_737b287e",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-10-29T04:14:08Z",
+      "side": 1,
+      "message": "I wonder if it will be better to early exit (we can say shouldUseSSO instead of a more vague shouldSkipReAuth.\n\nThe advantage of early exit (and error) is that we clearly tell user something is going wrong / misconfigured, e.g. \"You are using a google.com account, please use SSO instead.\")\n\nIf we skip here, GCL still returns a credential, except that credential will be rejected with 403 (?), then user still need to figure out why it\u0027s a 403.",
+      "parentUuid": "51add0c8_ba902686",
+      "range": {
+        "startLine": 330,
+        "startChar": 24,
+        "endLine": 330,
+        "endChar": 40
+      },
+      "revId": "85208d1fa64adfae9db2e4232b15597b8a73f23a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95114114_8e0866eb",
         "filename": "client/cmd/git-credential-luci/main.go",
         "patchSetId": 5
