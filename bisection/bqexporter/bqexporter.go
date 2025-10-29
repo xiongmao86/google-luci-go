@@ -301,19 +301,13 @@ func fetchCompileAnalyses(ctx context.Context) ([]*model.CompileFailureAnalysis,
 			logging.Warningf(ctx, "Analysis %d has status FOUND but no verified culprit", cfa.Id)
 			continue
 		}
-		suspects := make([]*model.Suspect, len(cfa.VerifiedCulprits))
-		for i, verifiedCulpritKey := range cfa.VerifiedCulprits {
-			suspects[i] = &model.Suspect{
-				Id: verifiedCulpritKey.IntID(),
-			}
-		}
-		if err := datastore.Get(ctx, suspects); err != nil {
-			// datastore.Get may return a MultiError here. If any of the gets failed,
-			// we should abort. We can just check the top-level error.
-			return nil, errors.Fmt("get suspects for analysis %d: %w", cfa.Id, err)
+
+		suspects, err := datastoreutil.GetVerifiedCulpritsForCompileAnalysis(ctx, cfa)
+		if err != nil {
+			return nil, errors.Fmt("get verified culprits for analysis %d: %w", cfa.Id, err)
 		}
 
-		allActionsTaken := true
+		allActionsTaken := len(suspects) == len(cfa.VerifiedCulprits)
 		for _, s := range suspects {
 			if !s.HasTakenActions {
 				allActionsTaken = false
@@ -321,17 +315,19 @@ func fetchCompileAnalyses(ctx context.Context) ([]*model.CompileFailureAnalysis,
 			}
 		}
 
-		// Make an exception: If an analysis ended more than 1 day ago, and
-		// allActionsTaken is still set to false, most likely something was stuck
-		// that prevent the filed from being set. In this case, we want to
-		// export the analysis anyway, since there will be no changes to it.
 		oneDayAgo := clock.Now(ctx).Add(-time.Hour * 24)
+		shouldExport := allActionsTaken || cfa.EndTime.Before(oneDayAgo)
+
 		if !allActionsTaken && cfa.EndTime.Before(oneDayAgo) {
+			// Make an exception: If an analysis ended more than 1 day ago, and
+			// allActionsTaken is still set to false, most likely something was stuck
+			// that prevent the filed from being set. In this case, we want to
+			// export the analysis anyway, since there will be no changes to it.
 			// Logging for visibility.
 			logging.Warningf(ctx, "Analysis %d has ended more than a day ago, but actions are not taken", cfa.Id)
 		}
 
-		if allActionsTaken || cfa.EndTime.Before(oneDayAgo) {
+		if shouldExport {
 			results = append(results, cfa)
 		}
 	}
