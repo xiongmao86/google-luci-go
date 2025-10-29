@@ -14,16 +14,15 @@
 
 import { render, screen } from '@testing-library/react';
 
-import { Platform } from '@/proto/go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/service.pb';
 import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider';
 
-import { DeviceListPage } from './device_list_page';
+import { ChromeOsDevicesPage } from './chromeos_devices_page';
 
-describe('<DeviceListPage />', () => {
+describe('<ChromeOsDevicesPage />', () => {
   it('should render', async () => {
     render(
       <FakeContextProvider>
-        <DeviceListPage platform={Platform.CHROMEOS} />
+        <ChromeOsDevicesPage />
       </FakeContextProvider>,
     );
 
