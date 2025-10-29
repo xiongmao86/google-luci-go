@@ -234,7 +234,28 @@ type cachedResult struct {
 	Expiry    time.Time `json:"expiry"`
 }
 
-const resultCacheLifetime = time.Hour * 24 * 30
+const (
+	// The default lifetime for a cache result.
+	resultCacheLifetimeDefault = 30 * 24 * time.Hour
+
+	// The maximum jitter to add to the cache lifetime.
+	resultCacheLifetimeDefaultJitter = 7 * 24 * time.Hour
+
+	// The lifetime for a "RAPT not needed" cache result.
+	//
+	// We cache such results for much shorter time, so that in case of a
+	// contributor becomes a new committer, we don't stick with the "RAPT not
+	// needed" code path for too long.
+	//
+	// For example, if someone newly becomes a committer, they will be subject
+	// to ReAuth requirements on CL uploads. We need to tell the rest of
+	// authentication code that ReAuth is required (namely git-credential-luci
+	// and depot_tools), so they can print messages correctly.
+	resultCacheLifetimeRAPTNotNeeded = 5 * time.Minute
+
+	// The maximum jitter to add to "RAPT not needed" cache result.
+	resultCacheLifetimeRAPTNotNeededJitter = 1 * time.Minute
+)
 
 func NewDiskResultCache(ctx context.Context, dir string) *DiskResultCache {
 	c := &DiskResultCache{
@@ -337,10 +358,20 @@ func (c *DiskResultCache) Put(ctx context.Context, r *ReAuthCheckResult) error {
 		return errors.Fmt("DiskResultCache.Put: %w", err)
 	}
 	now := clock.Now(ctx)
+	lifetime := resultCacheLifetimeDefault
+	jitterMax := resultCacheLifetimeDefaultJitter
+
+	if !r.NeedsRAPT {
+		lifetime = resultCacheLifetimeRAPTNotNeeded
+		jitterMax = resultCacheLifetimeRAPTNotNeededJitter
+	}
+
+	jitter := time.Duration(mathrand.Float64(ctx) * float64(jitterMax))
+
 	cr := &cachedResult{
 		ReAuthCheckResult: *r,
 		Timestamp:         now,
-		Expiry:            now.Add(resultCacheLifetime).Add(time.Duration(mathrand.Float64(ctx) * float64(7*24*time.Hour))),
+		Expiry:            now.Add(lifetime + jitter),
 	}
 	// This value is meaningless when cached since RAPTs have very
 	// short lifetimes.
