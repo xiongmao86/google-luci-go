@@ -52,6 +52,24 @@
       "parentUuid": "766a27db_69f580dd",
       "revId": "b16dc4557108a6926cb3faddf46a9c0c5534eaf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13fbbc68_5c3726cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520537
+      },
+      "writtenOn": "2025-10-29T16:49:12Z",
+      "side": 1,
+      "message": "I think it should be possible to see these edges in the graph, but that we should let the user turn their display on/off, and probably we\u0027d default to `off` but we can let that decision be guided over time by the actual experience of working with these graphs for real workflows. Although in your example it\u0027s overwhelming to see them all, I could imagine the value-to-annoyance ratio could shift significantly if the user has filtered down to only a certain subset of the graph, and I wouldn\u0027t want to be unable to show these edges when the user is in that situation.\n\n\u003e makes them show up as next to all the execution nodes in the graph\n\nI agree with this. Ideally I think we\u0027d want the graph layout code to align stages that have the same input dependencies, even when that is `{}`. If you end up doing any manual changes to the layout logic, this would be good to take into account.",
+      "parentUuid": "ed947e68_6d74210a",
+      "revId": "b16dc4557108a6926cb3faddf46a9c0c5534eaf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
