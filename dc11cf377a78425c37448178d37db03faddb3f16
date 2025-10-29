@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3c5e469_5a75ed2e",
+        "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-29T06:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69bcbc87_bf54218d",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60ea6363_daacb1ec",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-27T22:47:21Z",
       "side": 1,
       "message": "This seems to be used for both Check and Stage states. We should probably have separate mappers. You can also just use the generated `*StateToJson` functions [example](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/proto/turboci/graph/orchestrator/v1/stage_state.pb.ts;l\u003d82;drc\u003d3c11bc8e18c9a32df03f34cf86a3d0218b31118f)",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f589783d_fec7df9f",
+        "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-29T06:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60ea6363_daacb1ec",
       "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,42 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5aedf3a5_4b396d6f",
+        "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-29T06:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcb21e1c_974d374f",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94ae3db0_b2bf5316",
+        "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-29T06:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9447696d_4bad0a39",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d1c8358a_0b7e6edb",
         "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
         "patchSetId": 5
@@ -82,6 +154,24 @@
       "writtenOn": "2025-10-27T22:47:21Z",
       "side": 1,
       "message": "I worry supporting search through the entire raw JSON may be a bit much. Eg. having a source check match some text because one comment in the change info matched. Probably fine for now but something we should keep an eye on.",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee468e9_4bd5567f",
+        "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-29T06:14:05Z",
+      "side": 1,
+      "message": "yeah this is a bit quick-and-dirty. I ended up removing the \u0027assignment\u0027 field because matching on that was bad.",
+      "parentUuid": "d1c8358a_0b7e6edb",
       "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a7c5e36_27d3db78",
+        "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-29T06:14:05Z",
+      "side": 1,
+      "message": "Actually, it is correctly only highlighting matching nodes. The S_Planning_TEST matches the name Build_10 in its assignments, so it gets highlighted.\n\nIt\u0027s probably bad to highlight nodes based on assignment IDs: it\u0027s counterintuitive, and it\u0027s not useful. I\u0027ve removed assignments from the searchable text.",
+      "parentUuid": "36762168_c4518d72",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8e2f6cd_223484e5",
@@ -116,6 +224,24 @@
       "writtenOn": "2025-10-27T22:47:21Z",
       "side": 1,
       "message": "This doesn\u0027t seem to work when the selected node is at the top of the window (it\u0027s hidden behind the LUCI header). Eg. select a random node in the middle of the page and keep pressing up.",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcce63df_6625f302",
+        "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-29T06:14:05Z",
+      "side": 1,
+      "message": "Yeah, this is janky. I\u0027ll just remove the scrolling, since the filtered view doesn\u0027t really need it.",
+      "parentUuid": "b8e2f6cd_223484e5",
       "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05dcc5ca_2c19b42d",
+        "filename": "milo/ui/src/chronicle/components/tree_view/tree_view.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-29T06:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9af69c0d_e714b52e",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "209778b7_48e468e1",
@@ -150,6 +294,24 @@
       "writtenOn": "2025-10-27T22:47:21Z",
       "side": 1,
       "message": "AI review pointed this out, leading me to just learn about this but it seems useful. Maybe use `styled` from MUI to easily created styled components https://mui.com/system/styled/#basic-usage",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef71134d_2eae2a82",
+        "filename": "milo/ui/src/chronicle/components/tree_view/tree_view.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-29T06:14:05Z",
+      "side": 1,
+      "message": "Done, this is nice for DRYing out the styling.",
+      "parentUuid": "209778b7_48e468e1",
       "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -171,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcad2d8c_061b72ae",
+        "filename": "milo/ui/src/chronicle/components/tree_view/tree_view.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-29T06:14:05Z",
+      "side": 1,
+      "message": "I think you should use Box when you need extra features, otherwise you\u0027re just adding overhead to every \u003cdiv\u003e for the sake of consistency?",
+      "parentUuid": "d4b60c27_46db8b31",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afb69359_80fd8af9",
@@ -184,6 +364,24 @@
       "writtenOn": "2025-10-27T22:47:21Z",
       "side": 1,
       "message": "Disclaimer: not a React expert either but a style block in the template smells off to me. I think just making these style properties a const object and then directly setting `style\u003d{KBD_SHORTCUT_STYLE}` is better. Also https://stackoverflow.com/questions/26882177/react-js-inline-style-best-practices",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a73ebc7_54628972",
+        "filename": "milo/ui/src/chronicle/components/tree_view/tree_view.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-29T06:14:05Z",
+      "side": 1,
+      "message": "I prefer using classes whenever style objects are repeated to reduce memory use, but in this case there aren\u0027t that many instances, so I\u0027ll just inline it like you suggested.",
+      "parentUuid": "afb69359_80fd8af9",
       "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -205,6 +403,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec75b4c_50193010",
+        "filename": "milo/ui/src/chronicle/components/tree_view/tree_view.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-29T06:14:05Z",
+      "side": 1,
+      "message": "Done. I removed scrolling on click and on \u003center\u003e in the search box.",
+      "parentUuid": "a833b045_bb0ca5ab",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e324837_809bdd92",
@@ -218,6 +434,24 @@
       "writtenOn": "2025-10-27T22:47:21Z",
       "side": 1,
       "message": "I think \"collapse parent\" is more apt here?",
+      "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65c39da7_ee8788a0",
+        "filename": "milo/ui/src/chronicle/components/tree_view/tree_view.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-29T06:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e324837_809bdd92",
       "revId": "dc11cf377a78425c37448178d37db03faddb3f16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
