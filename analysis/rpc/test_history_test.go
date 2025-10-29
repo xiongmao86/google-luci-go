@@ -19,7 +19,9 @@ import (
 	"testing"
 	"time"
 
+	"cloud.google.com/go/spanner"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock/testclock"
@@ -27,7 +29,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/grpc/grpcutil/testing/grpccode"
-	resultpb "go.chromium.org/luci/resultdb/proto/v1"
+	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/resultdb/rdbperms"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
@@ -39,6 +41,22 @@ import (
 	"go.chromium.org/luci/analysis/internal/testutil"
 	"go.chromium.org/luci/analysis/pbutil"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+)
+
+var (
+	gitilesRef = &pb.SourceRef{
+		System: &pb.SourceRef_Gitiles{
+			Gitiles: &pb.GitilesRef{Host: "my-g-host", Project: "my-g-proj", Ref: "refs/heads/main"},
+		},
+	}
+	gitilesRefHash = pbutil.SourceRefHash(gitilesRef)
+
+	androidRef = &pb.SourceRef{
+		System: &pb.SourceRef_AndroidBuild{
+			AndroidBuild: &pb.AndroidBuildBranch{DataRealm: "prod", Branch: "git_main"},
+		},
+	}
+	androidRefHash = pbutil.SourceRefHash(androidRef)
 )
 
 func TestTestHistoryServer(t *testing.T) {
@@ -79,7 +97,9 @@ func TestTestHistoryServer(t *testing.T) {
 		var4 := pbutil.Variant("key1", "val1", "key2", "val2")
 		var5 := pbutil.Variant("key1", "val3", "key2", "val2")
 
+		// Set up test data in separate transactions to avoid interfering with each other.
 		_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+			// Data for Query and QueryStats.
 			insertTVR := func(testID, subRealm string, variant *pb.Variant) {
 				span.BufferWrite(ctx, (&testresults.TestVariantRealm{
 					Project:     "project",
@@ -153,9 +173,12 @@ func TestTestHistoryServer(t *testing.T) {
 
 			insertTV(referenceTime.Add(-4*day), "test_id", var4, "inv2", false, false, "other-realm")
 			insertTV(referenceTime.Add(-5*day), "test_id", var5, "inv3", false, false, "forbidden-realm")
-
 			return nil
 		})
+		assert.Loosely(t, err, should.BeNil)
+
+		// Data for QueryRecentPasses.
+		err = createPassingResultsTestData(ctx)
 		assert.Loosely(t, err, should.BeNil)
 
 		searchClient := &testrealms.FakeClient{}
@@ -163,13 +186,13 @@ func TestTestHistoryServer(t *testing.T) {
 
 		// Install a fake ResultDB test metadata client in the context.
 		fakeRDBClient := &resultdb.FakeClient{
-			TestMetadata: []*resultpb.TestMetadataDetail{
+			TestMetadata: []*rdbpb.TestMetadataDetail{
 				{
 					Project: "project",
 					TestId:  "test_id",
-					SourceRef: &resultpb.SourceRef{
-						System: &resultpb.SourceRef_Gitiles{
-							Gitiles: &resultpb.GitilesRef{
+					SourceRef: &rdbpb.SourceRef{
+						System: &rdbpb.SourceRef_Gitiles{
+							Gitiles: &rdbpb.GitilesRef{
 								Host: "chromium.googlesource.com",
 								Ref:  "refs/heads/other",
 							},
@@ -179,15 +202,15 @@ func TestTestHistoryServer(t *testing.T) {
 				{
 					Project: "project",
 					TestId:  "test_id",
-					SourceRef: &resultpb.SourceRef{
-						System: &resultpb.SourceRef_Gitiles{
-							Gitiles: &resultpb.GitilesRef{
+					SourceRef: &rdbpb.SourceRef{
+						System: &rdbpb.SourceRef_Gitiles{
+							Gitiles: &rdbpb.GitilesRef{
 								Host: "chromium.googlesource.com",
 								Ref:  "refs/heads/main",
 							},
 						},
 					},
-					TestMetadata: &resultpb.TestMetadata{
+					TestMetadata: &rdbpb.TestMetadata{
 						PreviousTestId: "previous_test_id",
 					},
 				},
@@ -913,6 +936,102 @@ func TestTestHistoryServer(t *testing.T) {
 				}))
 			})
 		})
+		t.Run("QueryRecentPasses", func(t *ftt.Test) {
+			baseReq := &pb.QueryRecentPassesRequest{
+				Project:     "project",
+				TestId:      "ninja://test/id",
+				VariantHash: "e5aa3a34a834a74f",
+				Sources: &pb.Sources{
+					BaseSources: &pb.Sources_GitilesCommit{
+						GitilesCommit: &pb.GitilesCommit{
+							Host:     "my-g-host",
+							Project:  "my-g-proj",
+							Ref:      "refs/heads/main",
+							Position: 105,
+						},
+					},
+				},
+				Limit: 5,
+			}
+
+			t.Run("invalid requests are rejected", func(t *ftt.Test) {
+				req := proto.Clone(baseReq).(*pb.QueryRecentPassesRequest)
+				req.Project = ""
+				_, err := server.QueryRecentPasses(ctx, req)
+				assert.Loosely(t, err, should.ErrLike("project: unspecified"))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+
+				req = proto.Clone(baseReq).(*pb.QueryRecentPassesRequest)
+				req.TestId = "\xff" // Invalid UTF-8.
+				_, err = server.QueryRecentPasses(ctx, req)
+				assert.Loosely(t, err, should.ErrLike("test_id: not a valid utf8 string"))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+
+				req = proto.Clone(baseReq).(*pb.QueryRecentPassesRequest)
+				req.VariantHash = "invalid"
+				_, err = server.QueryRecentPasses(ctx, req)
+				assert.Loosely(t, err, should.ErrLike("variant_hash: variant hash invalid must match"))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+
+				req = proto.Clone(baseReq).(*pb.QueryRecentPassesRequest)
+				req.Limit = -1
+				_, err = server.QueryRecentPasses(ctx, req)
+				assert.Loosely(t, err, should.ErrLike("limit: must be non-negative"))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+			})
+
+			t.Run("unauthorised requests are rejected", func(t *ftt.Test) {
+				// No permission at all.
+				unauthCtx := auth.WithState(ctx, &authtest.FakeState{
+					Identity: "user:someone@example.com",
+				})
+				_, err := server.QueryRecentPasses(unauthCtx, baseReq)
+				assert.Loosely(t, err, should.ErrLike(`caller does not have permissions [resultdb.testResults.list] in any realm in project "project"`))
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
+			})
+
+			t.Run("e2e - source position only (gitiles)", func(t *ftt.Test) {
+				req := proto.Clone(baseReq).(*pb.QueryRecentPassesRequest)
+				req.Limit = 2 // Set limit to prevent fallback.
+				res, err := server.QueryRecentPasses(ctx, req)
+				assert.Loosely(t, err, should.BeNil)
+				// inv-3 has position 102, inv-2 has position 101. Both are <= 105.
+				// inv-4 (pos 106) is excluded.
+				// inv-1 (time 1) is excluded because failureTime(1000) - 14d is > 1.
+				assert.Loosely(t, res.PassingResults, should.HaveLength(2))
+				assert.That(t, res.PassingResults[0].Name, should.Equal("invocations/inv-3/tests/ninja:%2F%2Ftest%2Fid/results/result-0"))
+				assert.That(t, res.PassingResults[1].Name, should.Equal("invocations/inv-2/tests/ninja:%2F%2Ftest%2Fid/results/result-0"))
+			})
+
+			t.Run("e2e - source position only (android)", func(t *ftt.Test) {
+				req := proto.Clone(baseReq).(*pb.QueryRecentPassesRequest)
+				req.Limit = 2 // Set limit to prevent fallback.
+				req.Sources = &pb.Sources{
+					BaseSources: &pb.Sources_SubmittedAndroidBuild{
+						SubmittedAndroidBuild: &pb.SubmittedAndroidBuild{
+							DataRealm: "prod",
+							Branch:    "git_main",
+							BuildId:   2002,
+						},
+					},
+				}
+				res, err := server.QueryRecentPasses(ctx, req)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, res.PassingResults, should.HaveLength(2))
+				assert.That(t, res.PassingResults[0].Name, should.Equal("invocations/inv-android-2/tests/ninja:%2F%2Ftest%2Fid/results/result-0"))
+				assert.That(t, res.PassingResults[1].Name, should.Equal("invocations/inv-android-1/tests/ninja:%2F%2Ftest%2Fid/results/result-0"))
+			})
+
+			t.Run("e2e - limit is respected", func(t *ftt.Test) {
+				req := proto.Clone(baseReq).(*pb.QueryRecentPassesRequest)
+				req.Limit = 2
+				res, err := server.QueryRecentPasses(ctx, req)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, res.PassingResults, should.HaveLength(2))
+				assert.That(t, res.PassingResults[0].Name, should.Equal("invocations/inv-3/tests/ninja:%2F%2Ftest%2Fid/results/result-0"))
+				assert.That(t, res.PassingResults[1].Name, should.Equal("invocations/inv-2/tests/ninja:%2F%2Ftest%2Fid/results/result-0"))
+			})
+		})
 	})
 }
 
@@ -1162,4 +1281,45 @@ func TestValidateQueryTestsRequest(t *testing.T) {
 			assert.Loosely(t, err, should.ErrLike("negative"))
 		})
 	})
+}
+
+func createPassingResultsTestData(ctx context.Context) error {
+	// Common values.
+	project := "project"
+	testID := "ninja://test/id"
+	variantHash := "e5aa3a34a834a74f"
+
+	// Create rows for TestResultsBySourcePosition.
+	var sourcePosMutations []*spanner.Mutation
+	// Gitiles passes
+	sourcePosMutations = append(sourcePosMutations, sourcePosTestResult(project, "realm", testID, variantHash, gitilesRefHash, 101, "inv-2", time.Unix(200, 0), true))
+	sourcePosMutations = append(sourcePosMutations, sourcePosTestResult(project, "other-realm", testID, variantHash, gitilesRefHash, 102, "inv-3", time.Unix(300, 0), true))
+	sourcePosMutations = append(sourcePosMutations, sourcePosTestResult(project, "realm", testID, variantHash, gitilesRefHash, 106, "inv-4", time.Unix(400, 0), true))
+	// A fail to ensure we filter by status.
+	sourcePosMutations = append(sourcePosMutations, sourcePosTestResult(project, "realm", testID, variantHash, gitilesRefHash, 103, "inv-fail", time.Unix(350, 0), false))
+	// A pass in an unauthorized realm.
+	sourcePosMutations = append(sourcePosMutations, sourcePosTestResult(project, "forbidden-realm", testID, variantHash, gitilesRefHash, 104, "inv-unauth", time.Unix(360, 0), true))
+	// An old pass that should be filtered by time.
+	sourcePosMutations = append(sourcePosMutations, sourcePosTestResult(project, "realm", testID, variantHash, gitilesRefHash, 100, "inv-1", time.Unix(1, 0), true))
+
+	// Android passes
+	sourcePosMutations = append(sourcePosMutations, sourcePosTestResult(project, "realm", testID, variantHash, androidRefHash, 2001, "inv-android-1", time.Unix(500, 0), true))
+	sourcePosMutations = append(sourcePosMutations, sourcePosTestResult(project, "realm", testID, variantHash, androidRefHash, 2002, "inv-android-2", time.Unix(600, 0), true))
+
+	// Use a separate transaction for this test data to avoid interacting with other tests.
+	_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+		span.BufferWrite(ctx, sourcePosMutations...)
+		return nil
+	})
+	return err
+}
+
+func sourcePosTestResult(project, realm, testID, variantHash string, sourceRefHash []byte, pos int64, invID string, partitionTime time.Time, passed bool) *spanner.Mutation {
+	status := rdbpb.TestStatus_FAIL
+	if passed {
+		status = rdbpb.TestStatus_PASS
+	}
+	return spanner.Insert("TestResultsBySourcePosition",
+		[]string{"Project", "SubRealm", "TestId", "VariantHash", "SourceRefHash", "SourcePosition", "RootInvocationId", "InvocationId", "ResultId", "PartitionTime", "Status", "IsUnexpected", "ChangelistHosts", "ChangelistChanges", "ChangelistPatchsets", "ChangelistOwnerKinds", "HasDirtySources"},
+		[]interface{}{project, realm, testID, variantHash, sourceRefHash, pos, invID, invID, "result-0", partitionTime, int64(status), false, []string{}, []int64{}, []int64{}, []string{}, false})
 }
