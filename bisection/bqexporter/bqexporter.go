@@ -297,28 +297,24 @@ func fetchCompileAnalyses(ctx context.Context) ([]*model.CompileFailureAnalysis,
 
 		// For analyses that found culprits, we need to check that actions have been
 		// taken.
-		if len(cfa.VerifiedCulprits) == 0 {
+		suspects, err := datastoreutil.GetVerifiedCulpritsForCompileAnalysis(ctx, cfa)
+		if err != nil {
+			return nil, errors.Fmt("get verified culprits for analysis %d: %w", cfa.Id, err)
+		}
+
+		if len(suspects) == 0 {
 			logging.Warningf(ctx, "Analysis %d has status FOUND but no verified culprit", cfa.Id)
 			continue
 		}
-		suspects := make([]*model.Suspect, len(cfa.VerifiedCulprits))
-		for i, verifiedCulpritKey := range cfa.VerifiedCulprits {
-			suspects[i] = &model.Suspect{
-				Id: verifiedCulpritKey.IntID(),
-			}
-		}
-		if err := datastore.Get(ctx, suspects); err != nil {
-			// datastore.Get may return a MultiError here. If any of the gets failed,
-			// we should abort. We can just check the top-level error.
-			return nil, errors.Fmt("get suspects for analysis %d: %w", cfa.Id, err)
-		}
-
 		allActionsTaken := true
 		for _, s := range suspects {
 			if !s.HasTakenActions {
 				allActionsTaken = false
 				break
 			}
+		}
+		if allActionsTaken {
+			results = append(results, cfa)
 		}
 
 		// Make an exception: If an analysis ended more than 1 day ago, and

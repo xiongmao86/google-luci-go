@@ -428,3 +428,55 @@ func TestGetVerifiedCulprit(t *testing.T) {
 		assert.Loosely(t, culprit.Id, should.Equal(300))
 	})
 }
+
+func TestGetVerifiedCulpritsForCompileAnalysis(t *testing.T) {
+	ctx := memory.Use(context.Background())
+
+	ftt.Run("Get verified culprits for compile analysis", t, func(t *ftt.Test) {
+		_, _, cfa := testutil.CreateCompileFailureAnalysisAnalysisChain(ctx, t, 1001, "chromium", 1)
+		suspects, err := GetVerifiedCulpritsForCompileAnalysis(ctx, cfa)
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, len(suspects), should.Equal(0))
+
+		nsa := testutil.CreateNthSectionAnalysis(ctx, t, cfa)
+		suspect1 := testutil.CreateNthSectionSuspect(ctx, t, nsa)
+		suspect1.ReviewUrl = "http://review.url"
+		assert.Loosely(t, datastore.Put(ctx, suspect1), should.BeNil)
+		suspect2 := testutil.CreateNthSectionSuspect(ctx, t, nsa)
+		suspect2.ReviewUrl = "http://review.url.2"
+		assert.Loosely(t, datastore.Put(ctx, suspect2), should.BeNil)
+
+		cfa.VerifiedCulprits = []*datastore.Key{
+			datastore.KeyForObj(ctx, suspect1),
+			datastore.KeyForObj(ctx, suspect2),
+		}
+		assert.Loosely(t, datastore.Put(ctx, cfa), should.BeNil)
+		datastore.GetTestable(ctx).CatchupIndexes()
+
+		suspects, err = GetVerifiedCulpritsForCompileAnalysis(ctx, cfa)
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, len(suspects), should.Equal(2))
+	})
+
+	ftt.Run("Get verified culprits for compile analysis with missing suspect", t, func(t *ftt.Test) {
+		_, _, cfa := testutil.CreateCompileFailureAnalysisAnalysisChain(ctx, t, 1002, "chromium", 2)
+		nsa := testutil.CreateNthSectionAnalysis(ctx, t, cfa)
+		suspect1 := testutil.CreateNthSectionSuspect(ctx, t, nsa)
+		suspect1.ReviewUrl = "http://review.url"
+		assert.Loosely(t, datastore.Put(ctx, suspect1), should.BeNil)
+		// suspect 2 is not saved to datastore.
+		suspect2 := testutil.CreateNthSectionSuspect(ctx, t, nsa)
+		suspect2.ReviewUrl = "http://review.url.2"
+
+		cfa.VerifiedCulprits = []*datastore.Key{
+			datastore.KeyForObj(ctx, suspect1),
+			datastore.KeyForObj(ctx, suspect2),
+		}
+		assert.Loosely(t, datastore.Put(ctx, cfa), should.BeNil)
+		datastore.GetTestable(ctx).CatchupIndexes()
+
+		suspects, err := GetVerifiedCulpritsForCompileAnalysis(ctx, cfa)
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, len(suspects), should.Equal(1))
+	})
+}

@@ -233,6 +233,45 @@ func GetVerifiedCulpritForTestAnalysis(ctx context.Context, tfa *model.TestFailu
 	return suspect, nil
 }
 
+func GetVerifiedCulpritsForCompileAnalysis(ctx context.Context, cfa *model.CompileFailureAnalysis) (suspects []*model.Suspect, err error) {
+	ctx, ts := tracing.Start(ctx, "go.chromium.org/luci/bisection/util/datastoreutil/suspect_queries.GetVerifiedCulpritsForCompileAnalysis")
+	defer func() { tracing.End(ts, err) }()
+
+	suspects = make([]*model.Suspect, len(cfa.VerifiedCulprits))
+	for i, culpritKey := range cfa.VerifiedCulprits {
+		suspects[i] = &model.Suspect{
+			Id:             culpritKey.IntID(),
+			ParentAnalysis: culpritKey.Parent(),
+		}
+	}
+	if err := datastore.Get(ctx, suspects); err != nil {
+		if merr, ok := err.(errors.MultiError); ok {
+			// Filter out ErrNoSuchEntity.
+			// This is for the case where the suspect entity was deleted for some reason.
+			var errs errors.MultiError
+			for _, e := range merr {
+				if e != datastore.ErrNoSuchEntity {
+					errs = append(errs, e)
+				}
+			}
+			if len(errs) > 0 {
+				return nil, errs
+			}
+		} else {
+			return nil, errors.Fmt("get suspects: %w", err)
+		}
+	}
+
+	// Filter out nil suspects due to datastore.ErrNoSuchEntity.
+	results := []*model.Suspect{}
+	for _, s := range suspects {
+		if s.ReviewUrl != "" {
+			results = append(results, s)
+		}
+	}
+	return results, nil
+}
+
 func GetProjectForSuspect(ctx context.Context, suspect *model.Suspect) (string, error) {
 	switch suspect.AnalysisType {
 	case pb.AnalysisType_COMPILE_FAILURE_ANALYSIS:
