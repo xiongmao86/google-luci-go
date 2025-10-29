@@ -16,6 +16,24 @@
       "message": "I\u0027ve talked with the rest of the team as well and I am not sure that caching everything by default is a good idea.\nI think the UX of seeing the old data and then having it switched out for the new one a second later is not good, it only really works if the new data is going to be pretty much the same as the old one.\nFor example when switching pages in the device list seeing the old version of the next page and then switching to the new one its worst than just seeing the spinner IMO.\n\nThat being said I think the renaming is great and I am in favor of it",
       "revId": "ea9b22ba4a41821bd4373a25910aee84eec5fdc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4bd9f71_333ddcb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-10-29T14:19:29Z",
+      "side": 1,
+      "message": "Thanks for bringing this to the team! I agree that this is a pretty big UX change, so we should err on the side of caution.\n\nFor now, I disabled caching by default by making the gcTime default to 0 - this causes queries to never use cached data by default without us having to code in extra configuration options that might have outdated naming like our previous persist-local-storage key. \n\nLMK if that LGTY. \n\nIn the future, I still want to explore considering caching by default. I think we might still want to consider it with a shorter gcTime, but I think more testing and discussion with the team before such a change makes sense.",
+      "parentUuid": "5dc79ab1_3ae91754",
+      "revId": "ea9b22ba4a41821bd4373a25910aee84eec5fdc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
