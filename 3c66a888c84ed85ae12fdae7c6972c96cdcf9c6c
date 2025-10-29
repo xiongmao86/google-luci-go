@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdb8cc61_e1dd7d6f",
+        "filename": "resultdb/proto/v1/notification.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-29T05:07:03Z",
+      "side": 1,
+      "message": "Marked as resolved to move on. We can revisit this later if it\u0027s necessary to add more details to the comment.",
+      "parentUuid": "7844ad1e_8155f1d2",
+      "range": {
+        "startLine": 145,
+        "startChar": 22,
+        "endLine": 145,
+        "endChar": 23
+      },
+      "revId": "3c66a888c84ed85ae12fdae7c6972c96cdcf9c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1618fac9_78330802",
