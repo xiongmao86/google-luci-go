@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdada434_5d325fcb",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/search_analysis_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 3496200
+      },
+      "writtenOn": "2025-10-29T23:01:08Z",
+      "side": 1,
+      "message": "What about this Failure type column? Right now it is hard-coded to \u0027COMPILE\u0027",
+      "range": {
+        "startLine": 158,
+        "startChar": 15,
+        "endLine": 158,
+        "endChar": 48
+      },
+      "revId": "0a42c6179d37a859e519e8cb7ae49aa5b59fd578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
