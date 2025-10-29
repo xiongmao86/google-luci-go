@@ -233,6 +233,46 @@ func GetVerifiedCulpritForTestAnalysis(ctx context.Context, tfa *model.TestFailu
 	return suspect, nil
 }
 
+func GetVerifiedCulpritsForCompileAnalysis(ctx context.Context, cfa *model.CompileFailureAnalysis) (suspects []*model.Suspect, err error) {
+	ctx, ts := tracing.Start(ctx, "go.chromium.org/luci/bisection/util/datastoreutil/suspect_queries.GetVerifiedCulpritsForCompileAnalysis")
+	defer func() { tracing.End(ts, err) }()
+
+	if len(cfa.VerifiedCulprits) == 0 {
+		return nil, nil
+	}
+
+	suspectsToGet := make([]*model.Suspect, len(cfa.VerifiedCulprits))
+	for i, culpritKey := range cfa.VerifiedCulprits {
+		suspectsToGet[i] = &model.Suspect{
+			Id:             culpritKey.IntID(),
+			ParentAnalysis: culpritKey.Parent(),
+		}
+	}
+
+	getErr := datastore.Get(ctx, suspectsToGet)
+	if getErr == nil {
+		return suspectsToGet, nil
+	}
+
+	if merr, ok := getErr.(errors.MultiError); ok {
+		var otherErrors errors.MultiError
+		foundSuspects := []*model.Suspect{}
+		for i, e := range merr {
+			if e == nil {
+				foundSuspects = append(foundSuspects, suspectsToGet[i])
+			} else if e != datastore.ErrNoSuchEntity {
+				otherErrors = append(otherErrors, e)
+			}
+		}
+		if len(otherErrors) > 0 {
+			return nil, otherErrors
+		}
+		return foundSuspects, nil
+	}
+
+	return nil, errors.Fmt("get suspects: %w", getErr)
+}
+
 func GetProjectForSuspect(ctx context.Context, suspect *model.Suspect) (string, error) {
 	switch suspect.AnalysisType {
 	case pb.AnalysisType_COMPILE_FAILURE_ANALYSIS:
