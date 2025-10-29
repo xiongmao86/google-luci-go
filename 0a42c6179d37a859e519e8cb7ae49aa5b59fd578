@@ -22,6 +22,30 @@
       },
       "revId": "0a42c6179d37a859e519e8cb7ae49aa5b59fd578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd055c2_21c1df01",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/search_analysis_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 4343189
+      },
+      "writtenOn": "2025-10-29T23:35:49Z",
+      "side": 1,
+      "message": "Good call, also updated this field: https://screenshot.googleplex.com/6Q95WqDTpZ9Eseo",
+      "parentUuid": "cdada434_5d325fcb",
+      "range": {
+        "startLine": 158,
+        "startChar": 15,
+        "endLine": 158,
+        "endChar": 48
+      },
+      "revId": "0a42c6179d37a859e519e8cb7ae49aa5b59fd578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
