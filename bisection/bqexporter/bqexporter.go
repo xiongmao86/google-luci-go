@@ -308,9 +308,20 @@ func fetchCompileAnalyses(ctx context.Context) ([]*model.CompileFailureAnalysis,
 			}
 		}
 		if err := datastore.Get(ctx, suspects); err != nil {
-			// datastore.Get may return a MultiError here. If any of the gets failed,
-			// we should abort. We can just check the top-level error.
-			return nil, errors.Fmt("get suspects for analysis %d: %w", cfa.Id, err)
+			if merr, ok := err.(errors.MultiError); ok {
+				for _, singleErr := range merr {
+					if singleErr != nil && singleErr != datastore.ErrNoSuchEntity {
+						// This is an error other than "not found", so we should fail.
+						return nil, errors.Fmt("get suspects for analysis %d: %w", cfa.Id, err)
+					}
+				}
+				// All errors are "not found" or nil, so we can continue.
+				// Missing suspects will have HasTakenActions = false, so allActionsTaken will be correctly computed.
+				logging.Warningf(ctx, "Could not find some suspects for analysis %d: %v", cfa.Id, merr)
+			} else {
+				// Not a MultiError, so we should fail.
+				return nil, errors.Fmt("get suspects for analysis %d: %w", cfa.Id, err)
+			}
 		}
 
 		allActionsTaken := true

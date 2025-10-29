@@ -136,14 +136,14 @@ func TestFetchTestAnalyses(t *testing.T) {
 
 func TestFetchCompileAnalyses(t *testing.T) {
 	t.Parallel()
-	ctx := memory.Use(context.Background())
-	testutil.UpdateIndices(ctx)
-	cl := testclock.New(testclock.TestTimeUTC)
-	baseTime := time.Unix(3600*24*30, 0).UTC()
-	cl.Set(baseTime)
-	ctx = clock.Set(ctx, cl)
 
 	ftt.Run("fetch compile analyses", t, func(t *ftt.Test) {
+		ctx := memory.Use(context.Background())
+		testutil.UpdateIndices(ctx)
+		cl := testclock.New(testclock.TestTimeUTC)
+		baseTime := time.Unix(3600*24*30, 0).UTC()
+		cl.Set(baseTime)
+		ctx = clock.Set(ctx, cl)
 		// Not ended, should be skipped.
 		_, _, cfa1 := testutil.CreateCompileFailureAnalysisAnalysisChain(ctx, t, 1001, "chromium", 1001)
 		cfa1.RunStatus = bisectionpb.AnalysisRunStatus_STARTED
@@ -190,6 +190,31 @@ func TestFetchCompileAnalyses(t *testing.T) {
 		assert.Loosely(t, cfas[0].Id, should.Equal(int64(1003)))
 		assert.Loosely(t, cfas[1].Id, should.Equal(int64(1005)))
 		assert.Loosely(t, cfas[2].Id, should.Equal(int64(1006)))
+	})
+
+	ftt.Run("fetch compile analyses with missing suspect", t, func(t *ftt.Test) {
+		ctx := memory.Use(context.Background())
+		testutil.UpdateIndices(ctx)
+		cl := testclock.New(testclock.TestTimeUTC)
+		baseTime := time.Unix(3600*24*30, 0).UTC()
+		cl.Set(baseTime)
+		ctx = clock.Set(ctx, cl)
+		// Ended, found, but suspect does not exist in datastore.
+		// Should still be exported if it ended a long time ago.
+		_, _, cfa := testutil.CreateCompileFailureAnalysisAnalysisChain(ctx, t, 1007, "chromium", 1007)
+		cfa.RunStatus = bisectionpb.AnalysisRunStatus_ENDED
+		cfa.Status = bisectionpb.AnalysisStatus_FOUND
+		cfa.CreateTime = clock.Now(ctx).Add(-26 * time.Hour)
+		cfa.EndTime = clock.Now(ctx).Add(-25 * time.Hour)
+		// Set a verified culprit, but don't save it to datastore.
+		cfa.VerifiedCulprits = []*datastore.Key{datastore.MakeKey(ctx, "Suspect", 1007)}
+		assert.Loosely(t, datastore.Put(ctx, cfa), should.BeNil)
+		datastore.GetTestable(ctx).CatchupIndexes()
+
+		cfas, err := fetchCompileAnalyses(ctx)
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, len(cfas), should.Equal(1))
+		assert.Loosely(t, cfas[0].Id, should.Equal(int64(1007)))
 	})
 }
 
