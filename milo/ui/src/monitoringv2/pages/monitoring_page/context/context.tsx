@@ -214,12 +214,13 @@ export function MonitoringProvider({ children, treeName, tree }: Props) {
   );
 
   const bisectionClient = useAnalysesClient();
+  const failedStep = btv.build?.steps.find((s) => s.status === BuildStatus.FAILURE);
   const analysesQueries = useQueries({
     queries: buildHistories.map((btv) => {
       const req = QueryAnalysisRequest.fromPartial({
         buildFailure: {
           bbid: btv.build.id,
-          failedStepName: 'compile',
+          failedStepName: failedStep?.name,
         },
       });
       return {

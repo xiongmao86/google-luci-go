@@ -36,7 +36,7 @@ import {
   GenericSuspect,
 } from '@/bisection/types';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
-import { useAnalysesClient } from '@/common/hooks/prpc_clients';
+import { useAnalysesClient, useBuildsClient} from '@/common/hooks/prpc_clients';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
 import {
   Analysis,
@@ -93,14 +93,29 @@ export function AnalysisDetailsPage() {
     setCurrentTab(newTab);
   };
 
+  const buildsClient = useBuildsClient();
+  const {
+    data: build,
+    isPending: isBuildPending,
+    isError: isBuildError,
+    error: buildError,
+    } = useQuery({
+    ...buildsClient.GetBuild.query(GetBuildRequest.fromPartial({ id: bbid })),
+    });
+
+  const failedStepName = build?.steps.find(
+    (s) => s.status === BuildStatus.FAILURE,
+  )?.name;
+
+  const isAnalysisQueryEnabled = !!(bbid && failedStepName);
   const client = useAnalysesClient();
+
   const { isPending, isError, data, error } = useQuery(
     client.QueryAnalysis.query(
       QueryAnalysisRequest.fromPartial({
         buildFailure: {
           bbid: bbid,
-          // TODO: update this once other failure types are analyzed
-          failedStepName: 'compile',
+          failedStepName: failedStepName,
         },
       }),
     ),
