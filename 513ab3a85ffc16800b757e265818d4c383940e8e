@@ -16,6 +16,40 @@
       "message": "want opinions :)",
       "revId": "513ab3a85ffc16800b757e265818d4c383940e8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e52e6ac8_a79ef39e",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-10-29T06:57:32Z",
+      "side": 1,
+      "message": "I feel like it should be at least a day, if not more.  One day turnaround for onboarding seems tolerable",
+      "revId": "513ab3a85ffc16800b757e265818d4c383940e8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a29d3e9f_a0597af3",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-10-29T06:57:32Z",
+      "side": 1,
+      "message": "Move calculation logic into helper func, for easier testing and general code cleanliness.",
+      "revId": "513ab3a85ffc16800b757e265818d4c383940e8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
