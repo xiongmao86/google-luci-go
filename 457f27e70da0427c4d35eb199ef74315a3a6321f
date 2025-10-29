@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f632e9b_cca51b68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-29T21:53:58Z",
+      "side": 1,
+      "message": "Add more details about what is changed. And add a screenshot or screencast about the new UI.",
+      "revId": "457f27e70da0427c4d35eb199ef74315a3a6321f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
