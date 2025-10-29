@@ -165,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b9ec59b_bdc038b3",
+        "filename": "analysis/internal/testresults/passing_results_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-29T23:58:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e51bb42_8ff9a8ee",
+      "range": {
+        "startLine": 257,
+        "startChar": 1,
+        "endLine": 259,
+        "endChar": 189
+      },
+      "revId": "4de44787cdd6695976f1c9b7d5a66ac4cd201202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3aa28409_8aa4202e",
@@ -272,6 +296,30 @@
       "writtenOn": "2025-10-24T04:04:44Z",
       "side": 1,
       "message": "Can you use pbutil.ValidateSources(...) instead?",
+      "range": {
+        "startLine": 518,
+        "startChar": 2,
+        "endLine": 544,
+        "endChar": 3
+      },
+      "revId": "4de44787cdd6695976f1c9b7d5a66ac4cd201202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18810e62_55675ee0",
+        "filename": "analysis/rpc/test_history.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-29T23:58:47Z",
+      "side": 1,
+      "message": "This is more restrictive than what we need for this RPC, I prefer to leave this as is.",
+      "parentUuid": "cb563e94_bad106db",
       "range": {
         "startLine": 518,
         "startChar": 2,
