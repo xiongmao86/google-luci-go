@@ -70,6 +70,24 @@
       "parentUuid": "bf20867d_2b1c5136",
       "revId": "ea9b22ba4a41821bd4373a25910aee84eec5fdc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "142f39c5_b2e60be1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-10-29T14:49:30Z",
+      "side": 1,
+      "message": "Just wanted to add to the discussion - the responses ARE already cached by default - just in memory, not in the indexed db. If you go from one page to another and then go back you should be seeing the cached data. I\u0027m not sure about saving everything into indexed db. This would potentially even get us to hit the quota, as this could be a lot of data if we include images and files. And I\u0027m not really sure how much we are getting from this as compared to selective persisting, where we should have all the control we need.\n\nI\u0027m curious what is the reason you don\u0027t like the `persist-local-storage` key? We could probably work with the reason while keeping the opt-in behavior\n\nTagging you, cause I think you won\u0027t get emails as the CL is merged: @zhangtiff@chromium.org @pietroscutta@google.com",
+      "parentUuid": "7e9c4c7d_2702ea45",
+      "revId": "ea9b22ba4a41821bd4373a25910aee84eec5fdc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
