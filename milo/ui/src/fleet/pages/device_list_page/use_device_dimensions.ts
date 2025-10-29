@@ -20,6 +20,7 @@ import {
   GetDeviceDimensionsRequest,
   Platform,
 } from '@/proto/go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/service.pb';
+import { PERSIST_INDEXED_DB } from '@/fleet/constants/caching_keys';
 
 export const useDeviceDimensions = ({ platform }: { platform: Platform }) => {
   const { identity } = useAuthState();
@@ -30,6 +31,7 @@ export const useDeviceDimensions = ({ platform }: { platform: Platform }) => {
     identity,
     'deviceDimensions',
     Platform[platform],
+    PERSIST_INDEXED_DB,
   ];
 
   const devicesQuery = useQuery({
