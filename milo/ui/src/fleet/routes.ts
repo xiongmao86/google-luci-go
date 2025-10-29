@@ -14,13 +14,14 @@
 
 import type { RouteObject } from 'react-router';
 
+import { Platform } from '@/proto/go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/service.pb';
+
 import { obtainAuthState } from '../common/api/auth_state';
 import { trackedRedirect } from '../generic_libs/tools/react_router_utils/route_utils';
 
 import {
   DEVICES_SUBROUTE,
   FLEET_CONSOLE_BASE_URL,
-  PLATFORM_SUBROUTE,
   REPAIRS_SUBROUTE,
   REQUESTS_SUBROUTE,
   generateDeviceDetailsURL,
@@ -59,6 +60,10 @@ export const loadRouteForGooglersOnly = (
   };
 };
 
+export type DevicesListHandle = {
+  platform: Platform;
+};
+
 export const fleetRoutes: RouteObject[] = [
   {
     path: '',
@@ -89,16 +94,16 @@ export const fleetRoutes: RouteObject[] = [
         lazy: () => import('@/fleet/layouts/fleet_labs_layout'),
         children: [
           {
-            path: PLATFORM_SUBROUTE,
+            path: 'p/android',
             children: [
               {
                 index: true,
                 // If someone goes to /p/chromeos/, default to the device list.
-                loader: ({ params: { platform } }) =>
+                loader: () =>
                   trackedRedirect({
                     contentGroup: 'fleet',
-                    from: `${FLEET_CONSOLE_BASE_URL}/p/${platform}`,
-                    to: generateDeviceListURL(platform || 'chromeos'),
+                    from: `${FLEET_CONSOLE_BASE_URL}/p/android`,
+                    to: generateDeviceListURL('android'),
                   }),
               },
               {
@@ -111,17 +116,54 @@ export const fleetRoutes: RouteObject[] = [
                 children: [
                   {
                     index: true,
-                    lazy: () => import('@/fleet/pages/device_list_page'),
+                    lazy: () =>
+                      import('@/fleet/pages/device_list_page/android'),
+                    handle: {
+                      platform: Platform.ANDROID,
+                    } satisfies DevicesListHandle,
+                  },
+                ],
+              },
+              {
+                path: REPAIRS_SUBROUTE,
+                lazy: () => import('@/fleet/pages/android/repairs'),
+              },
+            ],
+          },
+          {
+            path: 'p/chromeos',
+            children: [
+              {
+                index: true,
+                // If someone goes to /p/chromeos/, default to the device list.
+                loader: () =>
+                  trackedRedirect({
+                    contentGroup: 'fleet',
+                    from: `${FLEET_CONSOLE_BASE_URL}/p/chromeos`,
+                    to: generateDeviceListURL('chromeos'),
+                  }),
+              },
+              {
+                path: DEVICES_SUBROUTE,
+                loader: async () => {
+                  // Fire-and-forget. Don't block the page load.
+                  initiateSurvey(SETTINGS.fleetConsole.hats);
+                  return null;
+                },
+                children: [
+                  {
+                    index: true,
+                    lazy: () =>
+                      import('@/fleet/pages/device_list_page/chromeos'),
+                    handle: {
+                      platform: Platform.CHROMEOS,
+                    } satisfies DevicesListHandle,
                   },
                   {
                     path: ':id',
                     lazy: () => import('@/fleet/pages/device_details_page'),
                   },
                 ],
-              },
-              {
-                path: REPAIRS_SUBROUTE,
-                lazy: () => import('@/fleet/pages/repairs'),
               },
               {
                 path: 'admin-tasks',
