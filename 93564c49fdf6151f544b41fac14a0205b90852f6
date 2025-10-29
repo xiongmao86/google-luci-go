@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d442d3_da479ef4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-29T22:33:49Z",
+      "side": 1,
+      "message": "Would this change affect any current clients?",
+      "revId": "93564c49fdf6151f544b41fac14a0205b90852f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "358b247c_57b55941",
+        "filename": "resultdb/internal/services/recorder/update_work_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-29T22:33:49Z",
+      "side": 1,
+      "message": "The `requireRequestID` seems to be used once here. It\u0027s simpler to just inline the value.",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 81
+      },
+      "revId": "93564c49fdf6151f544b41fac14a0205b90852f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
