@@ -16,6 +16,24 @@
       "message": "nit: Verification status. \n\nnit: is the space after } needed? If it doesn\u0027t affect visual effect, please remove.",
       "revId": "db2a648188c521ba1c01b8c637826a77a18abd2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd78b58b_8ffe5ef3",
+        "filename": "milo/ui/src/gitiles/components/commit_table/analysis_cell.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3496200
+      },
+      "writtenOn": "2025-10-29T23:51:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67bd98c3_0aeb5cfe",
+      "revId": "db2a648188c521ba1c01b8c637826a77a18abd2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
