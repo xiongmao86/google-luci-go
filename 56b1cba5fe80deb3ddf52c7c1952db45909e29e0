@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d844eb_ffe5c6ff",
+        "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-29T17:02:46Z",
+      "side": 1,
+      "message": "enum? https://www.typescriptlang.org/docs/handbook/enums.html",
+      "revId": "56b1cba5fe80deb3ddf52c7c1952db45909e29e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "052408fe_508e697d",
+        "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-29T17:02:46Z",
+      "side": 1,
+      "message": "I\u0027m not quite following the usage of defaultStatus below. Why not always just use `stageStateToStatus` or `checkStateToStatus`?",
+      "revId": "56b1cba5fe80deb3ddf52c7c1952db45909e29e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e53812dd_ad94911a",
+        "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-29T17:02:46Z",
+      "side": 1,
+      "message": "Should this assert that this is the only assignment (like in the graph view) to ignore planning stages?",
+      "revId": "56b1cba5fe80deb3ddf52c7c1952db45909e29e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "392df958_d85497c1",
+        "filename": "milo/ui/src/chronicle/components/tree_view/use_flattened_graph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-29T17:02:46Z",
+      "side": 1,
+      "message": "Can you add some docs for all of these use* hooks?",
+      "revId": "56b1cba5fe80deb3ddf52c7c1952db45909e29e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
