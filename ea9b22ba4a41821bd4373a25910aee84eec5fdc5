@@ -52,6 +52,24 @@
       "parentUuid": "b4bd9f71_333ddcb1",
       "revId": "ea9b22ba4a41821bd4373a25910aee84eec5fdc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e9c4c7d_2702ea45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-10-29T14:31:47Z",
+      "side": 1,
+      "message": "Right now, they\u0027re both 0 by default, then set differently for our GetDeviceDimensions cache. \n\nThanks for the discussion! I appreciate you thinking carefully about the implications of this change before reviewing~",
+      "parentUuid": "bf20867d_2b1c5136",
+      "revId": "ea9b22ba4a41821bd4373a25910aee84eec5fdc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
