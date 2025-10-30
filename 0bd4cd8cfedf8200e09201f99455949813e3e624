@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cf48665_bfa61823",
+        "filename": "milo/ui/src/fleet/routes.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-30T17:11:47Z",
+      "side": 1,
+      "message": "I don\u0027t really understand why is this necessary. Why do we need to glob al the remaining path, isn\u0027t that what the children list is there for?",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "0bd4cd8cfedf8200e09201f99455949813e3e624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
