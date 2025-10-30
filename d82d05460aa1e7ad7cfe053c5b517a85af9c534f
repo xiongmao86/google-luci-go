@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6960146_a50c6701",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-30T23:00:42Z",
+      "side": 1,
+      "message": "Please add a comment in the test or commit message explaining why this number changes. Is it due to more aggressive sharding of test data due to the new size estimations, or a change in the test data itself? Understanding this helps confirm the fix is working as expected.",
+      "range": {
+        "startLine": 263,
+        "startChar": 3,
+        "endLine": 263,
+        "endChar": 63
+      },
+      "revId": "d82d05460aa1e7ad7cfe053c5b517a85af9c534f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
