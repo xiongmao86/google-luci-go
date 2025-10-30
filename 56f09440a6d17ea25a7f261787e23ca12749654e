@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e63f3b2e_be6a4b74",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-10-30T06:07:36Z",
+      "side": 1,
+      "message": "It\u0027s exported for JSON persistence.\n\n\u003e hotfix\n\nTrue :)",
+      "parentUuid": "86f94326_38d18753",
+      "range": {
+        "startLine": 237,
+        "startChar": 25,
+        "endLine": 237,
+        "endChar": 31
+      },
+      "revId": "56f09440a6d17ea25a7f261787e23ca12749654e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0dea9e5_998dc032",
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "Actually I think a better solution is add a version to the cachedResult if always invalid it if it\u0027s not the current version when unmarshaling from the file? This makes any future structure change much easier to manage.",
       "parentUuid": "d0dea9e5_998dc032",
+      "revId": "56f09440a6d17ea25a7f261787e23ca12749654e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a589dc9_727ea32b",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-10-30T06:07:36Z",
+      "side": 1,
+      "message": "\u003e version\n\nAgreed. Added the cleanup bug :/",
+      "parentUuid": "24d04974_67429541",
       "revId": "56f09440a6d17ea25a7f261787e23ca12749654e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
