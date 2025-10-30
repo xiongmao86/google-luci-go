@@ -80,6 +80,24 @@
       "message": "Add a todo to remove this",
       "revId": "56f09440a6d17ea25a7f261787e23ca12749654e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24d04974_67429541",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-10-30T05:58:21Z",
+      "side": 1,
+      "message": "Actually I think a better solution is add a version to the cachedResult if always invalid it if it\u0027s not the current version when unmarshaling from the file? This makes any future structure change much easier to manage.",
+      "parentUuid": "d0dea9e5_998dc032",
+      "revId": "56f09440a6d17ea25a7f261787e23ca12749654e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
