@@ -169,7 +169,7 @@ class ChangeLogModal {
 
 ////////////////////////////////////////////////////////////////////////////////
 class ChangeLogContent extends common.HidableElement {
-  constructor(element, target, revision, changeLogModal, loadingBox, errorBox) {
+  constructor(element, target, modifier, revision, changeLogModal, loadingBox, errorBox) {
     super(element, false);
 
     // Templates to clone when constructing elements.
@@ -193,6 +193,8 @@ class ChangeLogContent extends common.HidableElement {
 
     // If set, limits change log queries to given target.
     this.target = target;
+    // If set, limits change log queries to those made by given principal.
+    this.modifier = modifier;
     // If set, limits change log queries to specific revision only.
     this.revision = revision;
     // Page size.
@@ -334,7 +336,7 @@ class ChangeLogContent extends common.HidableElement {
   // Once the fetch promise is settled, onSettled is called.
   refetchChangeLogs({ pageToken, onSuccess = (response) => { }, onSettled = () => { } }) {
     this.lockUI();
-    return api.changeLogs(this.target, this.revision, this.pageSize, pageToken)
+    return api.changeLogs(this.target, this.modifier, this.revision, this.pageSize, pageToken)
       .then((response) => {
         // Normalize the response as empty values may not be set.
         const normalized = {
@@ -441,6 +443,7 @@ window.onload = () => {
 
   // Parse the URL for the target and AuthDB revision parameters.
   const target = common.getQueryParameter('target');
+  const modifier = common.getQueryParameter('modifier');
   let authDbRev = common.getQueryParameter('auth_db_rev');
   if (authDbRev) {
     authDbRev = parseInt(authDbRev);
@@ -457,6 +460,6 @@ window.onload = () => {
   }
 
   const changeLogContent = new ChangeLogContent(
-    '#change-log-content', target, authDbRev, changeLogModal, loadingBox, errorBox);
+    '#change-log-content', target, modifier, authDbRev, changeLogModal, loadingBox, errorBox);
   changeLogContent.initialize();
 }

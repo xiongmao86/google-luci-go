@@ -151,16 +151,9 @@ const interpretLookupResults = (subgraph) => {
   directIncluders = common.sortGroupsByName(directIncluders);
   indirectIncluders = common.sortGroupsByName(indirectIncluders);
 
-  // If looking up a group, there should be a link to the main group page.
-  let groupHref = '';
-  if (principal.kind == 'GROUP') {
-    groupHref = common.getGroupPageURL(principal.name);
-  }
-
   return {
-    'principalName': common.stripPrefix('user', principal.name),
-    'principalIsGroup': principal.kind == 'GROUP',
-    'groupHref': groupHref,
+    'principalName': principal.name,
+    'principalKind': principal.kind,
     'includers': includers,  // will be used to construct popovers
     'directIncluders': directIncluders,
     'indirectIncluders': indirectIncluders,
@@ -247,13 +240,25 @@ class SearchResults extends common.HidableElement {
     // Clone and grab elements to modify.
     const clone = template.content.cloneNode(true);
     const header = clone.querySelector('#principal-header');
+    const changeLink = clone.querySelector('#changes-link');
     const directSection = clone.querySelector('#direct-groups');
     const indirectSection = clone.querySelector('#indirect-groups');
 
     // Set the principal header (i.e. what was searched).
-    header.textContent = summary.principalName;
-    if (summary.principalIsGroup) {
-      header.setAttribute('href', summary.groupHref);
+    header.textContent = common.stripPrefix('user', summary.principalName);
+    if (principal.kind == 'GROUP') {
+      // There should be a link to the main group page.
+      header.setAttribute('href', common.getGroupPageURL(summary.principalName));
+      // There should be a link to changes for the group.
+      changeLink.setAttribute('href',
+        common.getChangeLogTargetURL('AuthGroup', summary.principalName));
+    } else if (principal.kind == 'IDENTITY') {
+      // There should be a link to changes made by the identity.
+      changeLink.setAttribute('href',
+        common.getChangeLogModifierURL(summary.principalName));
+    } else {
+      // Strike out the changes link as it doesn't make sense for globs.
+      changeLink.style.textDecoration = 'line-through';
     }
 
     // Set the direct group inclusions.
