@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86f94326_38d18753",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-10-30T05:55:04Z",
+      "side": 1,
+      "message": "I think this is because json requires exported field. iiuc this should be a hotfix and can be removed eventually.",
+      "parentUuid": "bead94dd_ca2c22eb",
+      "range": {
+        "startLine": 237,
+        "startChar": 25,
+        "endLine": 237,
+        "endChar": 31
+      },
+      "revId": "56f09440a6d17ea25a7f261787e23ca12749654e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0dea9e5_998dc032",
         "filename": "common/gerrit/reauth.go",
         "patchSetId": 1
