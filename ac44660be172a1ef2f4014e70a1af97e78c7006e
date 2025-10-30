@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78dc6c84_cda19606",
+        "filename": "milo/ui/src/fleet/hooks/usePlatform.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-30T10:57:49Z",
+      "side": 1,
+      "message": "I am not really getting the point of this context. Is it just to avoid running `getPlatformEnum` as often?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 78
+      },
+      "revId": "ac44660be172a1ef2f4014e70a1af97e78c7006e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
