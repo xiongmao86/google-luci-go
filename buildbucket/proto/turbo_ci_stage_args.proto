@@ -1,0 +1,24 @@
+// Copyright 2025 The Swarming Authors. All rights reserved.
+// Use of this source code is governed by the Apache v2.0 license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package buildbucket.v2;
+
+option go_package = "go.chromium.org/luci/buildbucket/proto;buildbucketpb";
+
+import "go.chromium.org/luci/buildbucket/proto/builds_service.proto";
+
+// BuildStageArgs is used as `Stage.Args` for a Buildbucket build runs as a
+// TurboCI stage.
+message BuildStageArgs {
+    // Request to schedule a build.
+    ScheduleBuildRequest schedule_build_request = 1;
+
+    // Identity of the submitter of the build.
+    string submitter = 2;
+
+    // The token to present the parent build info to run a child build.
+    string parent_build_token = 3;
+}
