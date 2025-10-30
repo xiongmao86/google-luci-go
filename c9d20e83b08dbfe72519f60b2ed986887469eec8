@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2310a76_1fd35c9d",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2025-10-30T03:05:16Z",
+      "side": 1,
+      "message": "nit: s//calculateExpiryForResult/",
+      "range": {
+        "startLine": 353,
+        "startChar": 5,
+        "endLine": 353,
+        "endChar": 31
+      },
+      "revId": "c9d20e83b08dbfe72519f60b2ed986887469eec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
