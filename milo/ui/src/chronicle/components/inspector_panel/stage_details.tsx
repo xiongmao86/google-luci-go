@@ -33,6 +33,11 @@ export function StageDetails({ view }: StageDetailsProps) {
     .filter((id): id is string => !!id)
     .sort();
 
+  const dependencyIds = (stage.dependencies?.edges || [])
+    .map((edge) => edge.target?.check?.id || edge.target?.stage?.id)
+    .filter((id): id is string => !!id)
+    .sort();
+
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
@@ -46,12 +51,29 @@ export function StageDetails({ view }: StageDetailsProps) {
         <DetailRow label="Last Updated" value={stage.version?.ts} />
       </Box>
 
+      {dependencyIds.length > 0 && (
+        <DetailRow
+          label="Dependencies"
+          value={
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+              {dependencyIds.map((id) => (
+                <Chip key={id} label={id} size="small" />
+              ))}
+            </Box>
+          }
+        />
+      )}
+
       {assignmentIds.length > 0 && (
         <DetailRow
           label="Assignments"
-          value={assignmentIds.map((id) => (
-            <Chip key={id} label={id} size="small" />
-          ))}
+          value={
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+              {assignmentIds.map((id) => (
+                <Chip key={id} label={id} size="small" />
+              ))}
+            </Box>
+          }
         />
       )}
 
