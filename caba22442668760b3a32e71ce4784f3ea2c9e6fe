@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "057f8ab0_fda8788c",
+        "filename": "buildbucket/proto/turbo_ci_stage_args.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-10-30T19:00:46Z",
+      "side": 1,
+      "message": "Ah I got the wrong idea from https://crrev.com/c/7091527... \n\nAnd when I thought about this last night I also realized that it doesn\u0027t make sense to have this field here.\n\nI\u0027ll remove it",
+      "parentUuid": "e25255a4_f3c69754",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "caba22442668760b3a32e71ce4784f3ea2c9e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93701451_80c708da",
         "filename": "buildbucket/proto/turbo_ci_stage_args.proto",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2025-10-30T00:53:29Z",
       "side": 1,
       "message": "If we do what I proposed about, this will be the only field that is not in ScheduleBuildRequest.\n\nIt is very tempting to make ScheduleBuildRequest itself **be** stage args proto. Can we put this token into ScheduleBuildRequest somewhere?\n\nAnother concern is that stage args will be widely readable. What are the consequences of leaking this token?",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "caba22442668760b3a32e71ce4784f3ea2c9e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f5cbbd5_96fb742f",
+        "filename": "buildbucket/proto/turbo_ci_stage_args.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-10-30T19:00:46Z",
+      "side": 1,
+      "message": "I\u0027m not sure the benefit of putting this into ScheduleBuildRequest, I don\u0027t think it\u0027ll be used in a normal ScheduleBuild case... \n\nIf we could make ScheduleBuildRequest itself to be the stage args, I suppose we\u0027d better to still have a BuildStageArgs with ScheduleBuildRequest as the only field in case we need to add more in the future?\n\n----------\n\nMy intention of using this token is only when Buildbucket handles a ScheduleBuild request for a child build and decides that it needs to be sent to TurboCI, so it generates this token for the parent, passes it to TurboCI. Then TurboCI will send the token back for running the child build and Buildbucket will need to validate the parent using this token.\n\nAs we discussed in the future if TurboCI is the true orchestration engine, the Buildbucket loses the true parent/child relationship, then this token is useless by then - TurboCI .\n\nSince this token tights to one build and with a very narrow purpose, if it\u0027s leaked, it can only be used to create a build that claims to be a child of this one, and we have validation on the parent.",
+      "parentUuid": "93701451_80c708da",
       "range": {
         "startLine": 22,
         "startChar": 5,
