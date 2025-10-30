@@ -40,17 +40,19 @@ func TestTransform(t *testing.T) {
 		want *configpb.Prefix
 	}
 
-	pfx := func(path, proj string, billPercent int) *configpb.Prefix {
+	pfx := func(path, proj string, billPercent int, allowedWriters []string) *configpb.Prefix {
 		var billing *configpb.Prefix_Billing
 		if billPercent != 0 {
 			billing = &configpb.Prefix_Billing{
 				PercentOfCallsToBill: int32(billPercent),
 			}
 		}
+
 		return &configpb.Prefix{
-			Path:              path,
-			OwningLuciProject: proj,
-			Billing:           billing,
+			Path:                   path,
+			OwningLuciProject:      proj,
+			Billing:                billing,
+			AllowWritersFromRegexp: allowedWriters,
 		}
 	}
 
@@ -72,37 +74,37 @@ func TestTransform(t *testing.T) {
 		{
 			name: "explicit_root",
 			cfg: []*configpb.Prefix{
-				pfx("a/b", "ab", 0),
-				pfx("", "root", 0),
+				pfx("a/b", "ab", 0, nil),
+				pfx("", "root", 0, nil),
 			},
 			queries: []query{
-				{"", pfx("", "root", 0)},
-				{"a", pfx("", "root", 0)},
-				{"a/b", pfx("a/b/", "ab", 0)},
-				{"a/b/c", pfx("a/b/", "ab", 0)},
-				{"a/d", pfx("", "root", 0)},
-				{"a/bc", pfx("", "root", 0)},
+				{"", pfx("", "root", 0, nil)},
+				{"a", pfx("", "root", 0, nil)},
+				{"a/b", pfx("a/b/", "ab", 0, nil)},
+				{"a/b/c", pfx("a/b/", "ab", 0, nil)},
+				{"a/d", pfx("", "root", 0, nil)},
+				{"a/bc", pfx("", "root", 0, nil)},
 			},
 		},
 
 		{
 			name: "inheritance",
 			cfg: []*configpb.Prefix{
-				pfx("a/b/replace/deep/deeper", "y", 0),
-				pfx("a/b/replace", "x", 2),
-				pfx("a/b/inherit", "", 0),
-				pfx("a", "a", 1),
+				pfx("a/b/replace/deep/deeper", "y", 0, []string{"re4"}),
+				pfx("a/b/replace", "x", 2, []string{"re3"}),
+				pfx("a/b/inherit", "", 0, nil),
+				pfx("a", "a", 1, []string{"re1", "re2"}),
 			},
 			queries: []query{
-				{"", pfx("", "", 0)},
-				{"a", pfx("a/", "a", 1)},
-				{"a/b", pfx("a/", "a", 1)},
-				{"a/b/c", pfx("a/", "a", 1)},
-				{"a/b/inherit", pfx("a/b/inherit/", "a", 1)},
-				{"a/b/inherit/deeper", pfx("a/b/inherit/", "a", 1)},
-				{"a/b/replace", pfx("a/b/replace/", "x", 2)},
-				{"a/b/replace/deep", pfx("a/b/replace/", "x", 2)},
-				{"a/b/replace/deep/deeper", pfx("a/b/replace/deep/deeper/", "y", 2)},
+				{"", pfx("", "", 0, nil)},
+				{"a", pfx("a/", "a", 1, []string{"re1", "re2"})},
+				{"a/b", pfx("a/", "a", 1, []string{"re1", "re2"})},
+				{"a/b/c", pfx("a/", "a", 1, []string{"re1", "re2"})},
+				{"a/b/inherit", pfx("a/b/inherit/", "a", 1, []string{"re1", "re2"})},
+				{"a/b/inherit/deeper", pfx("a/b/inherit/", "a", 1, []string{"re1", "re2"})},
+				{"a/b/replace", pfx("a/b/replace/", "x", 2, []string{"re3", "re1", "re2"})},
+				{"a/b/replace/deep", pfx("a/b/replace/", "x", 2, []string{"re3", "re1", "re2"})},
+				{"a/b/replace/deep/deeper", pfx("a/b/replace/deep/deeper/", "y", 2, []string{"re4", "re3", "re1", "re2"})},
 			},
 		},
 	}
