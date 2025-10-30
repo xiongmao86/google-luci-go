@@ -84,7 +84,10 @@ def _generate_builder(
         custom_metrics = None,
 
         # Dynamic builder template.
-        dynamic = False):
+        dynamic = False,
+
+        # Monitoring Rotation.
+        monitoring_rotations = None):
     """Helper function for defining a generic builder.
 
     Shared function by luci.builder(...) and luci.dynamic_builder_template(...).
@@ -244,6 +247,8 @@ def _generate_builder(
         Defines the custom metrics this builder should report to.
 
       dynamic: Flag for if to generate a dynamic_builder_template or a pre-defined builder.
+
+      monitoring_rotations: a list of monitoring rotations.
     """
     if dynamic:
         if name != "" and name != None:
@@ -293,6 +298,7 @@ def _generate_builder(
         "shadow_dimensions": swarming.validate_dimensions("shadow_dimensions", shadow_dimensions, allow_none = True),
         "contact_team_email": validate.email("contact_team_email", contact_team_email, required = False),
         "custom_metrics": buildbucket.validate_custom_metrics("custom_metrics", custom_metrics),
+        "monitoring_rotations": validate.str_list("monitoring_rotations", monitoring_rotations, required = False),
     }
 
     # Merge explicitly passed properties with the module-scoped defaults.
@@ -328,6 +334,9 @@ def _generate_builder(
         # which could be immutable if no default value was provided.
         props["properties"] = dict(props["properties"])
         props["properties"]["$recipe_engine/resultdb/test_presentation"] = resultdbimpl.test_presentation_to_dict(test_presentation)
+
+    if "gardener_rotations" in props["properties"]:
+      props["monitoring_rotations"] = props["properties"]["gardener_rotations"]
 
     # Properties and shadow_properties should be JSON-serializable.
     # The only way to check is to try to serialize. We do it here (instead of
