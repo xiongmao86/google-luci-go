@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "caba22442668760b3a32e71ce4784f3ea2c9e6fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e25255a4_f3c69754",
+        "filename": "buildbucket/proto/turbo_ci_stage_args.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-30T00:53:29Z",
+      "side": 1,
+      "message": "I don\u0027t think it should be here, especially considering this proto will eventually be used in direct `WriteNodes` requests (bypassing ScheduleBuild). \n\nThis information should be derived by Turbo CI (or Turbo CI Stages) based on the authenticated credential of the caller (whoever called WriteNodes). I see no reason why we\u0027d want to include it explicitly, just to re-verify it anyway.\n\nFor Borg-based stage executors this information likewise will be convey by the end-user-credential in RPC request metadata (i.e. it won\u0027t be part of RunStageRequest). We can add it to RunStageRequest somewhere, but again, I see no real reason why would we, if we still need to double check it matches the EUC anyway.\n\nSo I\u0027m thinking for Buildbucket specifically, we should pass this via gRPC metadata (aka HTTP header) as well:\n1. In turbo-ci-stages, extract it from the validated EUC, put into outgoing gRPC metadata as `x-turboci-act-as` or something.\n2. In Buildbucket, if the request is authenticated as coming from turbo-ci-stages, just use the value from the header.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "caba22442668760b3a32e71ce4784f3ea2c9e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93701451_80c708da",
+        "filename": "buildbucket/proto/turbo_ci_stage_args.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-30T00:53:29Z",
+      "side": 1,
+      "message": "If we do what I proposed about, this will be the only field that is not in ScheduleBuildRequest.\n\nIt is very tempting to make ScheduleBuildRequest itself **be** stage args proto. Can we put this token into ScheduleBuildRequest somewhere?\n\nAnother concern is that stage args will be widely readable. What are the consequences of leaking this token?",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "caba22442668760b3a32e71ce4784f3ea2c9e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
