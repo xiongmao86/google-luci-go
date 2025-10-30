@@ -39,6 +39,30 @@
       },
       "revId": "370dde585881338ebdc99b1ae2b8f0c000d785b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc70b578_48c19be9",
+        "filename": "analysis/rpc/test_history.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-10-30T01:33:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "418a01ca_76968131",
+      "range": {
+        "startLine": 391,
+        "startChar": 1,
+        "endLine": 395,
+        "endChar": 44
+      },
+      "revId": "370dde585881338ebdc99b1ae2b8f0c000d785b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
