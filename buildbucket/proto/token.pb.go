@@ -52,6 +52,9 @@ const (
 	// The token is a token for starting and registering a backend task with the
 	// build it runs.
 	TokenBody_START_BUILD_TASK TokenBody_Purpose = 4
+	// The token is a token for presenting the parent build to run a child build
+	// as a TurboCI stage.
+	TokenBody_PARENT_TURBO_CI_BUILD_STAGE TokenBody_Purpose = 5
 )
 
 // Enum value maps for TokenBody_Purpose.
@@ -62,13 +65,15 @@ var (
 		2: "TASK",
 		3: "START_BUILD",
 		4: "START_BUILD_TASK",
+		5: "PARENT_TURBO_CI_BUILD_STAGE",
 	}
 	TokenBody_Purpose_value = map[string]int32{
-		"PURPOSE_UNSPECIFIED": 0,
-		"BUILD":               1,
-		"TASK":                2,
-		"START_BUILD":         3,
-		"START_BUILD_TASK":    4,
+		"PURPOSE_UNSPECIFIED":         0,
+		"BUILD":                       1,
+		"TASK":                        2,
+		"START_BUILD":                 3,
+		"START_BUILD_TASK":            4,
+		"PARENT_TURBO_CI_BUILD_STAGE": 5,
 	}
 )
 
@@ -276,17 +281,18 @@ var File_go_chromium_org_luci_buildbucket_proto_token_proto protoreflect.FileDes
 
 const file_go_chromium_org_luci_buildbucket_proto_token_proto_rawDesc = "" +
 	"\n" +
-	"2go.chromium.org/luci/buildbucket/proto/token.proto\x12\x0ebuildbucket.v2\"\xdd\x01\n" +
+	"2go.chromium.org/luci/buildbucket/proto/token.proto\x12\x0ebuildbucket.v2\"\xff\x01\n" +
 	"\tTokenBody\x12\x19\n" +
 	"\bbuild_id\x18\x01 \x01(\x03R\abuildId\x12;\n" +
 	"\apurpose\x18\x02 \x01(\x0e2!.buildbucket.v2.TokenBody.PurposeR\apurpose\x12\x14\n" +
-	"\x05state\x18\x03 \x01(\fR\x05state\"b\n" +
+	"\x05state\x18\x03 \x01(\fR\x05state\"\x83\x01\n" +
 	"\aPurpose\x12\x17\n" +
 	"\x13PURPOSE_UNSPECIFIED\x10\x00\x12\t\n" +
 	"\x05BUILD\x10\x01\x12\f\n" +
 	"\x04TASK\x10\x02\x1a\x02\b\x01\x12\x0f\n" +
 	"\vSTART_BUILD\x10\x03\x12\x14\n" +
-	"\x10START_BUILD_TASK\x10\x04\"\xbc\x01\n" +
+	"\x10START_BUILD_TASK\x10\x04\x12\x1f\n" +
+	"\x1bPARENT_TURBO_CI_BUILD_STAGE\x10\x05\"\xbc\x01\n" +
 	"\rTokenEnvelope\x12?\n" +
 	"\aversion\x18\x01 \x01(\x0e2%.buildbucket.v2.TokenEnvelope.VersionR\aversion\x12\x18\n" +
 	"\apayload\x18\x02 \x01(\fR\apayload\"P\n" +

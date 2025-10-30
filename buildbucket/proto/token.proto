@@ -36,6 +36,9 @@ message TokenBody {
     // The token is a token for starting and registering a backend task with the
     // build it runs.
     START_BUILD_TASK = 4;
+    // The token is a token for presenting the parent build to run a child build
+    // as a TurboCI stage.
+    PARENT_TURBO_CI_BUILD_STAGE = 5;
   }
 
   // Purpose of the token.
