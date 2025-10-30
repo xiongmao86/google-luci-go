@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e4315f8_cb7eff83",
+        "filename": "buildbucket/proto/turbo_ci_stage_args.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-10-30T20:26:45Z",
+      "side": 1,
+      "message": "N/A will abandon this CL and we\u0027ll use ScheduleBuildRequest as the stage args directly.",
+      "parentUuid": "057f8ab0_fda8788c",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "caba22442668760b3a32e71ce4784f3ea2c9e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93701451_80c708da",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "I\u0027m not sure the benefit of putting this into ScheduleBuildRequest, I don\u0027t think it\u0027ll be used in a normal ScheduleBuild case... \n\nIf we could make ScheduleBuildRequest itself to be the stage args, I suppose we\u0027d better to still have a BuildStageArgs with ScheduleBuildRequest as the only field in case we need to add more in the future?\n\n----------\n\nMy intention of using this token is only when Buildbucket handles a ScheduleBuild request for a child build and decides that it needs to be sent to TurboCI, so it generates this token for the parent, passes it to TurboCI. Then TurboCI will send the token back for running the child build and Buildbucket will need to validate the parent using this token.\n\nAs we discussed in the future if TurboCI is the true orchestration engine, the Buildbucket loses the true parent/child relationship, then this token is useless by then - TurboCI .\n\nSince this token tights to one build and with a very narrow purpose, if it\u0027s leaked, it can only be used to create a build that claims to be a child of this one, and we have validation on the parent.",
       "parentUuid": "93701451_80c708da",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "caba22442668760b3a32e71ce4784f3ea2c9e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e37fae_71af36f7",
+        "filename": "buildbucket/proto/turbo_ci_stage_args.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-10-30T20:26:45Z",
+      "side": 1,
+      "message": "Discussed offline. We will rely on TurboCI to output this information, specifically when adding a child node, TurboCI will record the parent\u0027s stage attempt id in the child stage\u0027s `created_by` field. Buildbucket will use this `created_by` field to look for the parent build.",
+      "parentUuid": "0f5cbbd5_96fb742f",
       "range": {
         "startLine": 22,
         "startChar": 5,
