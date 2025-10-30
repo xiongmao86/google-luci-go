@@ -22,6 +22,30 @@
       },
       "revId": "0bd4cd8cfedf8200e09201f99455949813e3e624",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df19b4fb_13c84375",
+        "filename": "milo/ui/src/fleet/routes.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-10-30T17:27:59Z",
+      "side": 1,
+      "message": "you\u0027re right, with this approach with children it\u0027s not necessary",
+      "parentUuid": "6cf48665_bfa61823",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "0bd4cd8cfedf8200e09201f99455949813e3e624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
