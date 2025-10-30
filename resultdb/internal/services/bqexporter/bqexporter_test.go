@@ -260,7 +260,7 @@ func TestExportToBigQuery(t *testing.T) {
 
 			i.mu.Lock()
 			defer i.mu.Unlock()
-			assert.Loosely(t, len(i.insertedMessages), should.Equal(8))
+			assert.Loosely(t, len(i.insertedMessages), should.Equal(20))
 		})
 
 		t.Run(`fail`, func(t *ftt.Test) {
