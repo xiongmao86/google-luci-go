@@ -16,7 +16,7 @@ import { Box, ThemeProvider, styled } from '@mui/material';
 import { NotificationsProvider } from '@toolpad/core/useNotifications';
 import { Settings } from 'luxon';
 import { Helmet } from 'react-helmet';
-import { Outlet } from 'react-router';
+import { Outlet, UIMatch, useMatches } from 'react-router';
 import { useLocalStorage } from 'react-use';
 
 import bassFavicon from '@/common/assets/favicons/bass-32.png';
@@ -26,11 +26,13 @@ import { PrivacyFooter } from '@/common/layouts/privacy_footer';
 import { VersionBanner } from '@/common/layouts/version_banner';
 import {
   QueuedStickyScrollingBase,
-  StickyOffset,
   Sticky,
+  StickyOffset,
 } from '@/generic_libs/components/queued_sticky';
 
 import { IndexedDBPersistClientProvider } from '../context';
+import { PlatformContext } from '../hooks/usePlatform';
+import { DevicesListHandle } from '../routes';
 import { theme } from '../theme/theme';
 
 import { Header } from './header';
@@ -53,57 +55,67 @@ export const FleetLayout = () => {
     SIDE_BAR_OPEN_CACHE_KEY,
   );
 
+  const matches = useMatches() as UIMatch<unknown, DevicesListHandle>[];
+
+  const lastMatchWithPlatform = matches
+    .reverse()
+    .find((match) => match.handle?.platform);
+
+  const platform = lastMatchWithPlatform?.handle?.platform;
+
   Settings.defaultLocale = 'en';
 
   return (
     <IndexedDBPersistClientProvider>
       <NotificationsProvider>
-        <ThemeProvider theme={theme}>
-          <ScrollingBase>
-            <Helmet
-              titleTemplate="%s | Fleet Console"
-              defaultTitle="Fleet Console"
-            >
-              <link rel="icon" href={bassFavicon} />
-            </Helmet>
-            <Box
-              sx={{
-                gridArea: 'banner',
-                zIndex: (theme) => theme.zIndex.appBar,
-              }}
-            >
-              <VersionBanner />
-            </Box>
-            <Sticky
-              top
-              sx={{
-                gridArea: 'header',
-                zIndex: (theme) => theme.zIndex.appBar,
-              }}
-            >
-              <Header
-                sidebarOpen={sidebarOpen}
-                setSidebarOpen={setSidebarOpen}
-              />
-            </Sticky>
-            <Sticky
-              left
-              sx={{
-                gridArea: 'sidebar',
-                zIndex: (theme) => theme.zIndex.drawer,
-              }}
-            >
-              <Sidebar open={sidebarOpen} />
-            </Sticky>
-            <Sticky top sx={{ gridArea: 'footer' }}>
-              <PrivacyFooter />
-            </Sticky>
-            <StickyOffset component="main" sx={{ gridArea: 'main' }}>
-              <Outlet />
-            </StickyOffset>
-            <CookieConsentBar />
-          </ScrollingBase>
-        </ThemeProvider>
+        <PlatformContext.Provider value={platform}>
+          <ThemeProvider theme={theme}>
+            <ScrollingBase>
+              <Helmet
+                titleTemplate="%s | Fleet Console"
+                defaultTitle="Fleet Console"
+              >
+                <link rel="icon" href={bassFavicon} />
+              </Helmet>
+              <Box
+                sx={{
+                  gridArea: 'banner',
+                  zIndex: (theme) => theme.zIndex.appBar,
+                }}
+              >
+                <VersionBanner />
+              </Box>
+              <Sticky
+                top
+                sx={{
+                  gridArea: 'header',
+                  zIndex: (theme) => theme.zIndex.appBar,
+                }}
+              >
+                <Header
+                  sidebarOpen={sidebarOpen}
+                  setSidebarOpen={setSidebarOpen}
+                />
+              </Sticky>
+              <Sticky
+                left
+                sx={{
+                  gridArea: 'sidebar',
+                  zIndex: (theme) => theme.zIndex.drawer,
+                }}
+              >
+                <Sidebar open={sidebarOpen} />
+              </Sticky>
+              <Sticky top sx={{ gridArea: 'footer' }}>
+                <PrivacyFooter />
+              </Sticky>
+              <StickyOffset component="main" sx={{ gridArea: 'main' }}>
+                <Outlet />
+              </StickyOffset>
+              <CookieConsentBar />
+            </ScrollingBase>
+          </ThemeProvider>
+        </PlatformContext.Provider>
       </NotificationsProvider>
     </IndexedDBPersistClientProvider>
   );
