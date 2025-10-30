@@ -70,6 +70,24 @@
       "parentUuid": "ed947e68_6d74210a",
       "revId": "b16dc4557108a6926cb3faddf46a9c0c5534eaf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64fe72c6_2eed51b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-30T00:15:05Z",
+      "side": 1,
+      "message": "Ok I\u0027ve updated this CL to show assignment edges with a toggleable show/hide checkbox. Additionally, these assignment edges are not factored into the layout algorithm so their positions remain the same (as if they were orphans).\n\nHow it looks: http://shortn/_8C6BsjLdna",
+      "parentUuid": "13fbbc68_5c3726cd",
+      "revId": "b16dc4557108a6926cb3faddf46a9c0c5534eaf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
