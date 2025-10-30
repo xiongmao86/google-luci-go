@@ -16,6 +16,29 @@
       "message": "ptal, want two pairs of eyes to check for correctness :)",
       "revId": "56f09440a6d17ea25a7f261787e23ca12749654e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bead94dd_ca2c22eb",
+        "filename": "common/gerrit/reauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2025-10-30T05:16:22Z",
+      "side": 1,
+      "message": "this is kind of confusing, you\u0027re exporting the field as expiry but its not really the expiry time.",
+      "range": {
+        "startLine": 237,
+        "startChar": 25,
+        "endLine": 237,
+        "endChar": 31
+      },
+      "revId": "56f09440a6d17ea25a7f261787e23ca12749654e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
