@@ -459,6 +459,8 @@ type BuilderConfig struct {
 	// This number does not impact the build scheduling process.
 	// Only the number of builds sent is throttled by this field.
 	MaxConcurrentBuilds uint32 `protobuf:"varint,41,opt,name=max_concurrent_builds,json=maxConcurrentBuilds,proto3" json:"max_concurrent_builds,omitempty"`
+	// List of monitoring groups assigned to the builder.
+	MonitoringRotations []string `protobuf:"bytes,42,rep,name=monitoring_rotations,json=monitoringRotations,proto3" json:"monitoring_rotations,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -722,6 +724,13 @@ func (x *BuilderConfig) GetMaxConcurrentBuilds() uint32 {
 		return x.MaxConcurrentBuilds
 	}
 	return 0
+}
+
+func (x *BuilderConfig) GetMonitoringRotations() []string {
+	if x != nil {
+		return x.MonitoringRotations
+	}
+	return nil
 }
 
 // Configuration of buildbucket-swarming integration for one bucket.
@@ -1820,7 +1829,7 @@ const file_go_chromium_org_luci_buildbucket_proto_project_config_proto_rawDesc =
 	"\x06READER\x10\x00\x12\r\n" +
 	"\tSCHEDULER\x10\x01\x12\n" +
 	"\n" +
-	"\x06WRITER\x10\x02\"\x89\x18\n" +
+	"\x06WRITER\x10\x02\"\xbc\x18\n" +
 	"\rBuilderConfig\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12<\n" +
 	"\abackend\x18  \x01(\v2\".buildbucket.BuilderConfig.BackendR\abackend\x12C\n" +
@@ -1859,7 +1868,8 @@ const file_go_chromium_org_luci_buildbucket_proto_project_config_proto_rawDesc =
 	"\x1cbuilder_health_metrics_links\x18% \x01(\v2-.buildbucket.BuilderConfig.BuilderHealthLinksR\x19builderHealthMetricsLinks\x12,\n" +
 	"\x12contact_team_email\x18& \x01(\tR\x10contactTeamEmail\x12_\n" +
 	"\x19custom_metric_definitions\x18( \x03(\v2#.buildbucket.CustomMetricDefinitionR\x17customMetricDefinitions\x122\n" +
-	"\x15max_concurrent_builds\x18) \x01(\rR\x13maxConcurrentBuilds\x1a\x85\x01\n" +
+	"\x15max_concurrent_builds\x18) \x01(\rR\x13maxConcurrentBuilds\x121\n" +
+	"\x14monitoring_rotations\x18* \x03(\tR\x13monitoringRotations\x1a\x85\x01\n" +
 	"\n" +
 	"CacheEntry\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +

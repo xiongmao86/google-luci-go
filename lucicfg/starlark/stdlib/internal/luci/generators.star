@@ -476,6 +476,7 @@ def _buildbucket_builder(node, def_swarming_host):
         resultdb = node.props.resultdb,
         contact_team_email = node.props.contact_team_email,
         custom_metric_definitions = _buildbucket_custom_metrics(node.props.custom_metrics),
+        monitoring_rotations = node.props.monitoring_rotations,
     )
     if node.props.backend != None:
         backend = graph.node(node.props.backend)
@@ -1467,7 +1468,7 @@ def gen_notify_cfg(ctx):
         # Get all project + builder pairs belonging to email
         owner_email = n.props.owner_email
         ignore_buckets = n.props.ignore_buckets
-        gardened_builders_only = n.props.gardened_builders_only
+        monitored_builders_only = n.props.monitored_builders_only
         cfg = None
         for f in ctx.output:
             if f.startswith("luci/cr-buildbucket"):
@@ -1481,7 +1482,7 @@ def gen_notify_cfg(ctx):
                 continue
             for builder in bucket.swarming.builders:
                 if builder.contact_team_email == owner_email:
-                    if gardened_builders_only and not "gardener_rotations" in json.decode(builder.properties):
+                    if monitored_builders_only and not builder.monitoring_rotations:
                         continue
                     builders.append(
                         notify_pb.Builder(

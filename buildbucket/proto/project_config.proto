@@ -503,6 +503,9 @@ message BuilderConfig {
   // This number does not impact the build scheduling process.
   // Only the number of builds sent is throttled by this field.
   uint32 max_concurrent_builds = 41;
+
+  // List of monitoring groups assigned to the builder.
+  repeated string monitoring_rotations = 42;
 }
 
 // Configuration of buildbucket-swarming integration for one bucket.
