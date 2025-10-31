@@ -1,4 +1,4 @@
-// Copyright 2024 The LUCI Authors.
+// Copyright 2025 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -16,10 +16,14 @@ package resultdb
 
 import (
 	"context"
+	"encoding/base64"
+	"encoding/json"
 	"fmt"
-	"io"
+	"net/url"
+	"sync"
 
 	"google.golang.org/genproto/googleapis/bytestream"
+	"google.golang.org/grpc/codes"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/sync/parallel"
@@ -28,135 +32,178 @@ import (
 
 	"go.chromium.org/luci/resultdb/internal/artifactcontent"
 	"go.chromium.org/luci/resultdb/internal/artifacts"
-	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/pagination"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
-// The number of passing artifacts to sample to identify failure only log lines.
-const numPassesToCompare = 10
+const defaultFailurePageSize = 1000
 
-func (s *resultDBServer) QueryArtifactFailureOnlyLines(ctx context.Context, request *pb.QueryArtifactFailureOnlyLinesRequest) (*pb.QueryArtifactFailureOnlyLinesResponse, error) {
+// pageToken defines the structure of the data encoded in the page token.
+type pageToken struct {
+	NextByteOffset int64 `json:"b"`
+	NextLineNumber int32 `json:"l"`
+}
+
+func (s *resultDBServer) CompareArtifactLines(ctx context.Context, request *pb.CompareArtifactLinesRequest) (*pb.CompareArtifactLinesResponse, error) {
 	ctx, cancel := span.ReadOnlyTransaction(ctx)
 	defer cancel()
 
-	if err := artifacts.VerifyReadArtifactPermission(ctx, request.Parent); err != nil {
+	if err := artifacts.VerifyReadArtifactPermission(ctx, request.Name); err != nil {
+		return nil, err
+	}
+	if err := validateCompareArtifactLinesRequest(request); err != nil {
 		return nil, err
 	}
 
-	if err := validateQueryArtifactFailureOnlyLinesRequest(request); err != nil {
-		return nil, appstatus.BadRequest(err)
+	startByte, startLine := int64(0), int32(0)
+	if request.PageToken != "" {
+		pt, err := decodePageToken(request.PageToken)
+		if err != nil {
+			return nil, appstatus.Errorf(codes.InvalidArgument, "invalid page_token: %v", err)
+		}
+		startByte = pt.NextByteOffset
+		startLine = pt.NextLineNumber
 	}
 
-	invID, testID, _, artifactID, err := pbutil.ParseLegacyArtifactName(request.Parent)
-	if err != nil {
-		return nil, errors.Fmt("parse artifact name: %w", err)
+	var isInvocationLevelArtifact bool
+	var artifactID string
+
+	// Determine if the failing artifact is invocation-level and get its ID.
+	if pbutil.IsLegacyArtifactName(request.Name) {
+		_, testID, _, artID, err := pbutil.ParseLegacyArtifactName(request.Name)
+		if err != nil {
+			return nil, errors.Annotate(err, "parsing legacy artifact name %q", request.Name).Err()
+		}
+		isInvocationLevelArtifact = (testID == "")
+		artifactID = artID
+	} else {
+		parts, err := pbutil.ParseArtifactName(request.Name)
+		if err != nil {
+			return nil, errors.Annotate(err, "parsing artifact name %q", request.Name).Err()
+		}
+		isInvocationLevelArtifact = (parts.TestID == "")
+		artifactID = parts.ArtifactID
 	}
 
-	if testID == "" {
-		return nil, appstatus.BadRequest(fmt.Errorf("only test artifacts are supported, %s is an invocation level artifact", request.Parent))
-	}
+	var failingArt *artifacts.Artifact
+	var failingStream bytestream.ByteStream_ReadClient
+	passingHashes := make(map[int64]struct{})
+	var passingHashesMutex sync.Mutex
 
-	invocation, err := invocations.Read(ctx, invocations.ID(invID), invocations.ExcludeExtendedProperties)
-
-	if err != nil {
-		return nil, errors.Fmt("reading invocation: %w", err)
-	}
-
-	var art *artifacts.Artifact
-	var contentChunk []byte
-	var stream bytestream.ByteStream_ReadClient
-	eof := false
-	passingHashes := map[int64]struct{}{}
-
-	err = parallel.FanOutIn(func(c chan<- func() error) {
+	err := parallel.FanOutIn(func(c chan<- func() error) {
 		c <- func() error {
 			var err error
-			art, err = artifacts.Read(ctx, request.Parent)
+			failingArt, err = artifacts.Read(ctx, request.Name)
 			if err != nil {
 				return err
 			}
-
-			stream, err = s.contentServer.ReadCASBlob(ctx, &bytestream.ReadRequest{
-				ResourceName: artifactcontent.ResourceName(s.contentServer.RBECASInstanceName, art.RBECASHash, art.SizeBytes),
+			failingStream, err = s.contentServer.ReadCASBlob(ctx, &bytestream.ReadRequest{
+				ResourceName: artifactcontent.ResourceName(s.contentServer.RBECASInstanceName, failingArt.RBECASHash, failingArt.SizeBytes),
+				ReadOffset:   startByte,
 			})
-
-			if err != nil {
-				return errors.Fmt("creating a byte read stream: %w", err)
-			}
-
-			// Read the first chunk in parallel with BigQuery.
-			response, err := stream.Recv()
-			if errors.Is(err, io.EOF) {
-				eof = true
-				return nil
-			}
-			if err != nil {
-				return errors.Fmt("reading bytes for artifact: %w", err)
-			}
-			contentChunk = response.Data
-			return nil
+			return errors.Annotate(err, "creating a byte read stream for failing artifact").Err()
 		}
 		c <- func() error {
-			// TODO: get the artifact date and test variant for more accurate comparisons.
-			passingHashes, err = artifacts.FetchPassingHashes(ctx, s.bqClient, invocation.Realm, testID, artifactID, numPassesToCompare)
-			if err != nil {
-				return errors.Fmt("get passing hashes: %w", err)
-			}
-			return err
+			// TODO(mwarton): Add caching for the passing line hashes.
+			return parallel.FanOutIn(func(passArtifacts chan<- func() error) {
+				for _, pResultName := range request.PassingResultNames {
+					passingResultName := pResultName
+					passArtifacts <- func() error {
+						var passingArtifactName string
+						if isInvocationLevelArtifact {
+							if pbutil.IsLegacyTestResultName(passingResultName) {
+								passInvID, _, _, err := pbutil.ParseLegacyTestResultName(passingResultName)
+								if err != nil {
+									return appstatus.BadRequest(errors.Annotate(err, "invalid legacy passing_result_name: %s", passingResultName).Err())
+								}
+								passingArtifactName = pbutil.LegacyInvocationArtifactName(passInvID, artifactID)
+							} else {
+								parts, err := pbutil.ParseTestResultName(passingResultName)
+								if err != nil {
+									return appstatus.BadRequest(errors.Annotate(err, "invalid passing_result_name: %s", passingResultName).Err())
+								}
+								passingArtifactName = pbutil.WorkUnitArtifactName(parts.RootInvocationID, parts.WorkUnitID, artifactID)
+							}
+						} else {
+							passingArtifactName = fmt.Sprintf("%s/artifacts/%s", passingResultName, url.PathEscape(artifactID))
+						}
+
+						art, err := artifacts.Read(ctx, passingArtifactName)
+						if err != nil {
+							return errors.Annotate(err, "reading passing artifact %s", passingArtifactName).Err()
+						}
+						passStream, err := s.contentServer.ReadCASBlob(ctx, &bytestream.ReadRequest{
+							ResourceName: artifactcontent.ResourceName(s.contentServer.RBECASInstanceName, art.RBECASHash, art.SizeBytes),
+						})
+						if err != nil {
+							return errors.Annotate(err, "creating byte read stream for passing artifact %s", passingArtifactName).Err()
+						}
+						err = artifacts.ProcessPassingStream(passStream, passingHashes, &passingHashesMutex)
+						return errors.Annotate(err, "processing stream for passing artifact %s", passingArtifactName).Err()
+					}
+				}
+			})
 		}
 	})
 	if err != nil {
 		return nil, err
 	}
 
-	// TODO(mwarton): Need to handle the edge cases of a line spanning two
-	// chunks. Leaving it for a follow up CL as it should rarely be a problem
-	// because most logs are small.
-	ranges := []*pb.QueryArtifactFailureOnlyLinesResponse_LineRange{}
-	for !eof {
-		chunkRanges, err := artifacts.ToFailureOnlyLineRanges(artifactID, art.ContentType, contentChunk, passingHashes, request.IncludeContent)
-		if err != nil {
-			return nil, errors.Fmt("process lines: %w", err)
-		}
-		// If the first range in the new chunk is a continuation of the last range
-		// in the previous chunk, merge them together.
-		if len(ranges) > 0 && len(chunkRanges) > 0 && ranges[len(ranges)-1].End == chunkRanges[0].Start {
-			ranges[len(ranges)-1].End = chunkRanges[0].End
-			ranges[len(ranges)-1].Lines = append(ranges[len(ranges)-1].Lines, chunkRanges[0].Lines...)
-			ranges = append(ranges, chunkRanges[1:]...)
-		} else {
-			ranges = append(ranges, chunkRanges...)
-		}
-
-		response, err := stream.Recv()
-		if errors.Is(err, io.EOF) {
-			eof = true
-			break
-		}
-		if err != nil {
-			return nil, errors.Fmt("reading bytes for artifact: %w", err)
-		}
-		contentChunk = response.Data
+	pageSize := request.GetPageSize()
+	if pageSize <= 0 {
+		pageSize = defaultFailurePageSize
 	}
-
-	resp := &pb.QueryArtifactFailureOnlyLinesResponse{
-		FailureOnlyLineRanges: ranges,
-	}
-
-	// TODO: implement paging.  For now we will just return everything.
-	return resp, nil
+	return artifacts.ProcessFailingStream(failingStream, passingHashes, request.GetView(), pageSize, startByte, startLine)
 }
 
-func validateQueryArtifactFailureOnlyLinesRequest(req *pb.QueryArtifactFailureOnlyLinesRequest) error {
-	if err := pbutil.ValidateLegacyArtifactName(req.Parent); err != nil {
-		return appstatus.BadRequest(errors.New("parent: invalid artifact name"))
+// CORRECTED validation function.
+func validateCompareArtifactLinesRequest(req *pb.CompareArtifactLinesRequest) error {
+	// An artifact name must be either a valid legacy name OR a valid V2 name.
+	errLegacy := pbutil.ValidateLegacyArtifactName(req.Name)
+	_, errV2 := pbutil.ParseArtifactName(req.Name)
+	if errLegacy != nil && errV2 != nil {
+		// Both parsers failed. Return the legacy error as it's more general.
+		return appstatus.BadRequest(errors.Annotate(errLegacy, "name: invalid legacy artifact name").Err())
+	}
+
+	if len(req.PassingResultNames) == 0 {
+		return appstatus.BadRequest(errors.New("passing_result_names: must provide at least one passing result to compare against"))
+	}
+	for i, name := range req.PassingResultNames {
+		var err error
+		if pbutil.IsLegacyTestResultName(name) {
+			err = pbutil.ValidateLegacyTestResultName(name)
+		} else {
+			err = pbutil.ValidateTestResultName(name)
+		}
+		if err != nil {
+			return appstatus.BadRequest(errors.Annotate(err, "passing_result_names[%d]: invalid test result name", i).Err())
+		}
 	}
 
 	if err := pagination.ValidatePageSize(req.GetPageSize()); err != nil {
-		return appstatus.BadRequest(errors.Fmt("page_size: %w", err))
+		return appstatus.BadRequest(errors.Annotate(err, "page_size").Err())
 	}
-
 	return nil
+}
+
+func encodePageToken(pt *pageToken) (string, error) {
+	b, err := json.Marshal(pt)
+	if err != nil {
+		return "", err
+	}
+	return base64.StdEncoding.EncodeToString(b), nil
+}
+
+func decodePageToken(tok string) (*pageToken, error) {
+	b, err := base64.StdEncoding.DecodeString(tok)
+	if err != nil {
+		return nil, err
+	}
+	pt := &pageToken{}
+	if err := json.Unmarshal(b, pt); err != nil {
+		return nil, err
+	}
+	return pt, nil
 }

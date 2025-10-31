@@ -1,4 +1,4 @@
-// Copyright 2024 The LUCI Authors.
+// Copyright 2025 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -16,135 +16,259 @@ package artifacts
 
 import (
 	"bytes"
-	"context"
+	"encoding/base64"
+	"encoding/json"
+	"io"
 	"regexp"
+	"sync"
+	"unicode/utf8"
 
-	"cloud.google.com/go/bigquery"
+	"google.golang.org/genproto/googleapis/bytestream"
+	"google.golang.org/grpc/codes"
+
 	farm "github.com/leemcloughlin/gofarmhash"
-	"google.golang.org/api/iterator"
-
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/server/auth/realms"
+	"go.chromium.org/luci/grpc/appstatus"
 
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
-// normalizeRegex is a regex to normalize a log line by removing things that are likely to change between test runs, like timestamps, numbers, ip addresses, tmp file names, etc
-var normalizePattern = `(?:(?:(Sat|Sun|Mon|Tue|Wed|Thu|Fri|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|UTC|PDT|PST)[,\s]+))|(?:(?:([A-Fa-f0-9]{1,4}::?){1,7}[A-Fa-f0-9]{1,4}))|(?:(?:([A-Fa-f0-9]{2}[:-]){5}[A-Fa-f0-9]{2}))|(?:(?:https?\:\S*))|(?:(?:\/[user|usr|tmp|dev|home|run|devices|lib|root]+\/\S*))|(?:(?:chromeos\d+-row\d+-\S*|chrome-bot@\S*))|(?:(?:SSID=\S*))|(?:(?:hexdump\(len=.*))|(?:(?:\w{32,}))|(?:(?:0x[A-Fa-f0-9]+|[A-Fa-f0-9x]{8,}|[A-Fa-f0-9]{4,}[\-\_\'\]+|\:[A-Fa-f0-9]{4,}))|(?:(?:(-)?[0-9]+))`
-var normalizeRegex = regexp.MustCompile(normalizePattern)
+const (
+	maxLineLengthBytes = 100 * 1024      // 100 KiB
+	maxContentBytes    = 9 * 1024 * 1024 // 9 MiB
+)
 
-// FetchPassingHashes fetches the content of numPassesToCompare examples of the given log
-// file from passing test results and normalizes and then hashes each line in the same
-// fashion as HashLine.
-//
-// This is currently implemented using BigQuery, and the hashing and normalization is done
-// inside the query for parralellization and to minimize data transfer.
-func FetchPassingHashes(ctx context.Context, client *bigquery.Client, realm string, testID string, artifactID string, numPassesToCompare int) (map[int64]struct{}, error) {
-	project, _ := realms.Split(realm)
-	q := client.Query(`
-	with passes as (
-		SELECT
-		content
-		FROM
-		` + "`internal.text_artifacts`" + `
-		WHERE
-		DATE(partition_time) >= DATE_SUB(CURRENT_DATE(), INTERVAL 1 DAY)
-		AND project = @project
-		AND test_id = @testID
-		AND artifact_id = @artifactID
-		AND test_status = 'PASS'
-		LIMIT @numPassesToCompare)
-		SELECT
-		distinct farm_fingerprint(regexp_replace(line, r'` + normalizePattern + `', '')) as PassingHash
-		FROM
-		UNNEST((
-			SELECT
-			SPLIT(string_agg(content,'\n'), '\n') AS lines
-			FROM
-			passes)) line
-			`)
-	q.Parameters = []bigquery.QueryParameter{
-		{Name: "project", Value: project},
-		{Name: "testID", Value: testID},
-		{Name: "artifactID", Value: artifactID},
-		{Name: "numPassesToCompare", Value: numPassesToCompare},
-	}
-	// Execute the query.
-	it, err := q.Read(ctx)
-	if err != nil {
-		return nil, errors.Fmt("BQ read: %w", err)
-	}
-	// Iterate through the results.
-	passingHashes := map[int64]struct{}{}
-	type hashRow struct {
-		PassingHash int64
-	}
+var (
+	errBinaryFileDetected = appstatus.Errorf(codes.InvalidArgument, "artifact appears to be a binary file (contains lines over %d KB or invalid UTF-8 sequences)", maxLineLengthBytes/1024)
+	normalizePattern      = `(?:(?:(Sat|Sun|Mon|Tue|Wed|Thu|Fri|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|UTC|PDT|PST)[,\s]+))|(?:(?:([A-fa-f0-9]{1,4}::?){1,7}[A-fa-f0-9]{1,4}))|(?:(?:([A-fa-f0-9]{2}[:-]){5}[A-fa-f0-9]{2}))|(?:(?:https?\:\S*))|(?:(?:\/[user|usr|tmp|dev|home|run|devices|lib|root]+\/\S*))|(?:(?:chromeos\d+-row\d+-\S*|chrome-bot@S*))|(?:(?:SSID=\S*))|(?:(?:hexdump\(len=.*))|(?:(?:\w{32,}))|(?:(?:0x[A-fa-f0-9]+|[A-fa-f0-9x]{8,}|[A-fa-f0-9]{4,}[\-\_\'\]+|\:[A-fa-f0-9]{4,}))|(?:(?:(-)?[0-9]+))`
+	normalizeRegex        = regexp.MustCompile(normalizePattern)
+)
+
+// pageToken must be defined here as well for encoding/decoding.
+type pageToken struct {
+	NextByteOffset int64 `json:"b"`
+	NextLineNumber int32 `json:"l"`
+}
+
+// ProcessPassingStream reads a passing artifact's stream to populate a set of line hashes.
+func ProcessPassingStream(stream bytestream.ByteStream_ReadClient, passingHashes map[int64]struct{}, mutex *sync.Mutex) error {
+	var buffer []byte
 	for {
-		var row hashRow
-		err := it.Next(&row)
-		if errors.Is(err, iterator.Done) {
-			break
+		// Read from stream if our buffer doesn't contain a full line.
+		if bytes.IndexByte(buffer, '\n') == -1 {
+			resp, err := stream.Recv()
+			if err != nil {
+				if err == io.EOF {
+					break // Finished reading from stream.
+				}
+				return err // A real error.
+			}
+			buffer = append(buffer, resp.Data...)
 		}
-		if err != nil {
-			return nil, errors.Fmt("fetching BQ row: %w", err)
+
+		// Process all complete lines currently in the buffer.
+		for {
+			newlineIdx := bytes.IndexByte(buffer, '\n')
+			if newlineIdx == -1 {
+				// No more complete lines, need to read more from stream.
+				if len(buffer) > maxLineLengthBytes {
+					return errBinaryFileDetected
+				}
+				break
+			}
+			if newlineIdx > maxLineLengthBytes {
+				return errBinaryFileDetected
+			}
+
+			line := buffer[:newlineIdx]
+			h, hashErr := hashLine(line)
+			if hashErr != nil {
+				return hashErr
+			}
+			mutex.Lock()
+			passingHashes[h] = struct{}{}
+			mutex.Unlock()
+
+			// Consume the line (including newline) from the buffer.
+			buffer = buffer[newlineIdx+1:]
 		}
-		passingHashes[row.PassingHash] = struct{}{}
 	}
-	return passingHashes, nil
+
+	// After the loop, what's left in buffer is the final line (no trailing newline).
+	if len(buffer) > 0 {
+		h, hashErr := hashLine(buffer)
+		if hashErr != nil {
+			return hashErr
+		}
+		mutex.Lock()
+		passingHashes[h] = struct{}{}
+		mutex.Unlock()
+	}
+	return nil
 }
 
-// HashLine calculates a hash for a line of a log file.
-// It first normalizes the line to increase the probablility that it will match in two different test runs (e.g. removing timestamps).
-// It uses the farm.Fingerprint64 hash as it needs to match the hash done in BigQuery above.
-func HashLine(line string) int64 {
-	normalized := normalizeRegex.ReplaceAllString(line, "")
-	return int64(farm.FingerPrint64([]byte(normalized)))
-}
+// ProcessFailingStream reads the failing artifact's stream and compares it to the passing hashes.
+func ProcessFailingStream(stream bytestream.ByteStream_ReadClient, passingHashes map[int64]struct{}, view pb.CompareArtifactLinesRequest_View, pageSize int32, startByte int64, startLine int32) (*pb.CompareArtifactLinesResponse, error) {
+	var buffer []byte
+	var ranges []*pb.CompareArtifactLinesResponse_FailureOnlyRange
+	var currentRangeContent bytes.Buffer
+	var nextPageToken string
+	var totalContentBytesInResponse int64
 
-// ToFailureOnlyLineRanges fetches the content of an artifact and returns only the line ranges that do not
-// hash to one fo the values in passingHashes (using HashLine).
-//
-// This function will optionally include the content of the failure only lines in the ranges.
-func ToFailureOnlyLineRanges(artifactID string, contentType string, content []byte, passingHashes map[int64]struct{}, includeContent bool) ([]*pb.QueryArtifactFailureOnlyLinesResponse_LineRange, error) {
-	isSupported := IsLogSupportedArtifact(artifactID, contentType)
+	currentLine := startLine
+	currentByte := startByte
+	rangeStartLine := int32(-1)
+	rangeStartByte := int64(-1)
+	pageFull := false
 
-	if !isSupported {
-		return nil, errors.New("unsupported file type")
-	}
+processLoop:
+	for {
+		// Read from stream if buffer might not contain a full line.
+		if bytes.IndexByte(buffer, '\n') == -1 {
+			resp, err := stream.Recv()
+			if err != nil {
+				if err == io.EOF {
+					break processLoop // Finished reading stream.
+				}
+				return nil, err // A real error.
+			}
+			buffer = append(buffer, resp.Data...)
+		}
 
-	linesContent := bytes.Split(content, []byte("\n"))
+		// Process all complete lines currently in the buffer.
+		for {
+			newlineIdx := bytes.IndexByte(buffer, '\n')
+			if newlineIdx == -1 {
+				// No more complete lines, need to read more from stream.
+				if len(buffer) > maxLineLengthBytes {
+					return nil, errBinaryFileDetected
+				}
+				break
+			}
+			if newlineIdx > maxLineLengthBytes {
+				return nil, errBinaryFileDetected
+			}
 
-	ranges := []*pb.QueryArtifactFailureOnlyLinesResponse_LineRange{}
-	rangeStart := -1
-	for index, lineContent := range linesContent {
-		lineContentStr := string(lineContent)
-		h := HashLine(lineContentStr)
-		_, present := passingHashes[h]
-		if present && rangeStart != -1 {
-			// end of a range
-			var lines []string
-			if includeContent {
-				for _, line := range linesContent[rangeStart:index] {
-					lines = append(lines, string(line))
+			line := buffer[:newlineIdx]
+			h, hashErr := hashLine(line)
+			if hashErr != nil {
+				return nil, hashErr
+			}
+			_, present := passingHashes[h]
+
+			if !present { // This is a failure-only line.
+				if rangeStartLine == -1 {
+					rangeStartLine = currentLine
+					rangeStartByte = currentByte
+				}
+				if view == pb.CompareArtifactLinesRequest_RANGES_WITH_CONTENT {
+					if totalContentBytesInResponse+int64(len(line))+1 > maxContentBytes {
+						pageFull = true
+						break processLoop
+					}
+					if currentRangeContent.Len() > 0 {
+						currentRangeContent.WriteByte('\n')
+						totalContentBytesInResponse += 1
+					}
+					currentRangeContent.Write(line)
+					totalContentBytesInResponse += int64(len(line))
+				}
+			} else { // This is a passing line.
+				if rangeStartLine != -1 { // Close the open range.
+					r := &pb.CompareArtifactLinesResponse_FailureOnlyRange{
+						StartLine: rangeStartLine, EndLine: currentLine,
+						StartByte: rangeStartByte, EndByte: currentByte,
+					}
+					if view == pb.CompareArtifactLinesRequest_RANGES_WITH_CONTENT {
+						r.Lines = linesFromBytes(currentRangeContent.Bytes())
+					}
+					ranges = append(ranges, r)
+					rangeStartLine, rangeStartByte = -1, -1
+					currentRangeContent.Reset()
+
+					if int32(len(ranges)) >= pageSize {
+						pageFull = true
+						break processLoop
+					}
 				}
 			}
-			ranges = append(ranges, &pb.QueryArtifactFailureOnlyLinesResponse_LineRange{
-				Start: int32(rangeStart),
-				End:   int32(index),
-				Lines: lines,
-			})
-			rangeStart = -1
-		} else if !present && rangeStart == -1 {
-			// start of a range.
-			rangeStart = index
+
+			// Consume line from buffer and advance counters.
+			buffer = buffer[newlineIdx+1:]
+			currentLine++
+			currentByte += int64(len(line)) + 1
 		}
 	}
-	if rangeStart != -1 {
-		ranges = append(ranges, &pb.QueryArtifactFailureOnlyLinesResponse_LineRange{
-			Start: int32(rangeStart),
-			End:   int32(len(linesContent)),
-		})
+
+	// After loop, what's left in buffer is the final line (no trailing newline).
+	if !pageFull && len(buffer) > 0 {
+		line := buffer
+		h, hashErr := hashLine(line)
+		if hashErr != nil {
+			return nil, hashErr
+		}
+		_, present := passingHashes[h]
+		if !present {
+			if rangeStartLine == -1 {
+				rangeStartLine = currentLine
+				rangeStartByte = currentByte
+			}
+			if view == pb.CompareArtifactLinesRequest_RANGES_WITH_CONTENT {
+				if currentRangeContent.Len() > 0 {
+					currentRangeContent.WriteByte('\n')
+				}
+				currentRangeContent.Write(line)
+			}
+		}
+		// This was the last line.
+		currentLine++
+		currentByte += int64(len(line))
 	}
 
-	return ranges, nil
+	// If a range was still open when we finished, close it.
+	if rangeStartLine != -1 && !pageFull {
+		r := &pb.CompareArtifactLinesResponse_FailureOnlyRange{
+			StartLine: rangeStartLine, EndLine: currentLine,
+			StartByte: rangeStartByte, EndByte: currentByte,
+		}
+		if view == pb.CompareArtifactLinesRequest_RANGES_WITH_CONTENT {
+			r.Lines = linesFromBytes(currentRangeContent.Bytes())
+		}
+		ranges = append(ranges, r)
+	}
+
+	// Generate page token if we broke out of the loop because the page was full.
+	if pageFull {
+		var err error
+		nextPageToken, err = encodePageToken(&pageToken{NextByteOffset: currentByte, NextLineNumber: currentLine})
+		if err != nil {
+			return nil, appstatus.Errorf(codes.Internal, "failed to encode next page token: %v", err)
+		}
+	}
+
+	return &pb.CompareArtifactLinesResponse{FailureOnlyRanges: ranges, NextPageToken: nextPageToken}, nil
+}
+
+func hashLine(line []byte) (int64, error) {
+	if !utf8.Valid(line) {
+		return 0, errBinaryFileDetected
+	}
+	normalized := normalizeRegex.ReplaceAllString(string(line), "")
+	return int64(farm.FingerPrint64([]byte(normalized))), nil
+}
+
+func linesFromBytes(b []byte) []string {
+	byteLines := bytes.Split(b, []byte("\n"))
+	lines := make([]string, len(byteLines))
+	for i, l := range byteLines {
+		lines[i] = string(l)
+	}
+	return lines
+}
+
+func encodePageToken(pt *pageToken) (string, error) {
+	b, err := json.Marshal(pt)
+	if err != nil {
+		return "", err
+	}
+	return base64.StdEncoding.EncodeToString(b), nil
 }
