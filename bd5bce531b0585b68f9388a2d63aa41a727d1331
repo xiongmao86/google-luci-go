@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aec163d_1925a633",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-31T04:35:54Z",
+      "side": 1,
+      "message": "Thanks for sharing.\n\nI normally look at https://google.aip.dev/126, but it seems to have the same point in the subtext:\n\u003e - Some languages (including C++) hoist enum values into the parent namespace, which can result in conflicts for enums with the same values in the same proto package. To avoid sharing values, APIs should prefix package-level enum values with the name of the enum.\n\nI think my memory dates back to before this 2023 change to that AIP: https://github.com/aip-dev/google.aip.dev/commit/513054d2e88ee31ff55cf1a285eb056da8334811 \nwhen prefixing was somewhat disliked.\n\nThe old guidance was:\n\n\u003e - other values **should not** be prefixed by the name of the enum itself. This generally requires users to write MyState.MYSTATE_ACTIVE in their code which is unncessarily verbose.\n\u003e   - Note that some languages (including C++) hoist enum values into the parent\n\u003e     namespace, which can result in conflicts for enums with the same values in\n\u003e    the same proto package. To avoid this, multiple enums in the same proto\n\u003e    package **must not** share any values. To avoid sharing values, APIs\n\u003e    **may** prefix enum values with the name of the enum. In this case, they\n\u003e    **must** do so consistently within the enum.\n\nIn any case, good to know the guidance has evolved.\n\nGiven the pain we went through for the last change to this state field, I\u0027d rather not waste another few days doing it all over again.\n\n- it seems unlikely to percolate into callers\n- it is limited to the 3 spots where we replicate work unit state to root invocation state, which is at creation time, update time and finalization time: https://source.chromium.org/search?q\u003dWorkUnitToRootInvocationState\u0026type\u003dcs",
+      "parentUuid": "97d68756_e8d413b5",
+      "range": {
+        "startLine": 146,
+        "startChar": 22,
+        "endLine": 146,
+        "endChar": 58
+      },
+      "revId": "bd5bce531b0585b68f9388a2d63aa41a727d1331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2e0f43b_4025d3b3",
