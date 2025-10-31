@@ -16,6 +16,24 @@
       "message": "I think before the implementation, we need to work on some high level details:\n\n- ACL: Who can trigger this? How will the result be showed (to everyone? To only the one who creates it)?\n- UI: How does the trigger flow be initiated\n- Quota: What if the manual trigger uses up all the resources? How do we ensure the quota is not running out.\nAnd may be other issues.\n\nI think this feature needs a design doc on its own.",
       "revId": "dd66be31c144d6950558de17ebbc68dd889f155a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1741bdc3_a3f5bd80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-10-31T01:19:09Z",
+      "side": 1,
+      "message": "I want to add the rpc just for debugability. It won\u0027t be used by any users and won\u0027t have an user interface.\n\nI noticed that our features won\u0027t be able to be integration tested in dev env until a build failure happens. If I could call the rpc to trigger an analysis, it would allow me to get those signals earlier. Is there any other integration testing approach in LUCI I should be aware of to achive the same purpose?",
+      "parentUuid": "462c2820_c5e80cb3",
+      "revId": "dd66be31c144d6950558de17ebbc68dd889f155a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
