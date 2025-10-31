@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "462c2820_c5e80cb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-31T00:06:36Z",
+      "side": 1,
+      "message": "I think before the implementation, we need to work on some high level details:\n\n- ACL: Who can trigger this? How will the result be showed (to everyone? To only the one who creates it)?\n- UI: How does the trigger flow be initiated\n- Quota: What if the manual trigger uses up all the resources? How do we ensure the quota is not running out.\nAnd may be other issues.\n\nI think this feature needs a design doc on its own.",
+      "revId": "dd66be31c144d6950558de17ebbc68dd889f155a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
