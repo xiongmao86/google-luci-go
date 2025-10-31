@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c63aa7e4_e0346563",
+        "filename": "milo/ui/src/fleet/context/providers.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-31T08:39:38Z",
+      "side": 1,
+      "message": "Any reason for putting this inside the component?\nI initially moved it outsid after reading this https://tanstack.com/query/v4/docs/framework/react/plugins/persistQueryClient#usage-with-react\n\nI suspect that since the dependency array is empty these might be the same",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 63
+      },
+      "revId": "7149eeb9b4ecd45b9823ad05d74f21310358ca7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d61f5446_0bbae43c",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/use_device_dimensions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-31T08:39:38Z",
+      "side": 1,
+      "message": "Nit: if this change fixes a bug it might be good to add a comment to explain why it needs to be memoized.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "7149eeb9b4ecd45b9823ad05d74f21310358ca7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
