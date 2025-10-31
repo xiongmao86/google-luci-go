@@ -16,6 +16,75 @@
       "message": "(friendly ping)",
       "revId": "9605ae09644746a63706dd6a441fd72b1d4497a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "252f6d76_175f9d74",
+        "filename": "cipd/appengine/impl/repo/acl.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-31T00:21:13Z",
+      "side": 1,
+      "message": "this needed to be done once, when the config is loaded into memory in `transform(...)`\n\nAlso multiple regexps can be joined into one there.\n\nThis will require replacing *configpb.Prefix with a go struct \n\n```\nstruct Config {\n  Entry *configpb.Entry\n  Allowed.... *regexp.RegExp\n}\n```",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 26
+      },
+      "revId": "9605ae09644746a63706dd6a441fd72b1d4497a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c93d983a_c0465130",
+        "filename": "cipd/appengine/impl/repo/acl.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-31T00:21:13Z",
+      "side": 1,
+      "message": "document that `cfg` is the config of the leaf prefix being checked (i.e. it is child of all or `metas` or equal to the innermost `meta`)\n\nIdeally `cfg` and `metas` should become part of a single struct that is produced as a single unit and consumed as a single unit, to precent mistakes like in ListPrefix\n\nSomething like\n```\ntype AncestorMetadata struct {\n  Prefix string                  // the leaf prefix being examined, e.g. \"a/b/c\"\n  Config *prefixcfg.Config       // the config of the leaf prefix\n  Meta []*repopb.PrefixMetadata  // metadata of the prefix and all parent prefixes\n}\n```\n\nIt will be used by:\n1. Returned by `impl.meta.GetMetadata(ctx, r.Prefix)`.\n2. Passed to the callback in `impl.meta.VisitMetadata`.\n3. Consumed by ACL checking functions instead of `[]*repopb.PrefixMetadata`.\n\n(This also hints that `impl.meta` should have a reference to prefixcfg.Config so it can require prefix configs when it wants to).",
+      "range": {
+        "startLine": 97,
+        "startChar": 34,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "9605ae09644746a63706dd6a441fd72b1d4497a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd229537_d72dd067",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-31T00:21:13Z",
+      "side": 1,
+      "message": "It should be checking `pfx`, not `r.Prefix`.",
+      "range": {
+        "startLine": 456,
+        "startChar": 2,
+        "endLine": 456,
+        "endChar": 39
+      },
+      "revId": "9605ae09644746a63706dd6a441fd72b1d4497a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
