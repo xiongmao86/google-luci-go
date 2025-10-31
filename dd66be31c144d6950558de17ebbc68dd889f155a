@@ -34,6 +34,24 @@
       "parentUuid": "462c2820_c5e80cb3",
       "revId": "dd66be31c144d6950558de17ebbc68dd889f155a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d9e7a17_b66ed792",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-10-31T04:02:44Z",
+      "side": 1,
+      "message": "Because we are exposing this endpoint, so theoretically anyone can call it. I think at least we should do basic authentication for this endpoint (maybe for now just allowing your team and LUCI Test team).\n\nBut I\u0027ll leave it up to Matthew to make the decision.",
+      "parentUuid": "1741bdc3_a3f5bd80",
+      "revId": "dd66be31c144d6950558de17ebbc68dd889f155a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
