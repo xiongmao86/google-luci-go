@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bfde554_2927bea1",
+        "filename": "resultdb/internal/tasks/finalization_notify.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-31T02:23:17Z",
+      "side": 1,
+      "message": "I would recommend against using the transactional library to help you write to the test results pub/sub, for a couple of reasons:\n\n- It will not scale beyond ~70K results. The tq.Transactional library relies on committing the full pub/sub message into Spanner, so that it can make the call to pub/sub asynchronously (via tq-sweeper tasks) if the bot dies straight after the transaction commits. The Spanner commit size is limited to 100 MiB [1], so we will have a hard limit on the number of results we can publish this way.\n\n- Any data committed to Spanner, even if it is immediately deleted, will be retained 7 days (the Spanner version retention period [2] for ResultDB), so we will pay some cost for the privilege of committing our pub/sub messages to Spanner.  We ingest around 10 TB of results per day, so this is about 70 TB of additional Spanner consumption (7 nodes).\n\n- It will keep the Read/Write transaction open for a long time (querying all results is a lot more work than sending a small message for each work unit). Keeping Read/Write transactions open for a long time (and reading a lot of data) is not great practice, it can create issues with locking and increases the risk the transaction will be retried and that finalizer tasks will overrun.\n\n[1] https://docs.cloud.google.com/spanner/quotas#limits-for\n[2] https://docs.cloud.google.com/spanner/docs/pitr\n\nWhat I would recommend:\n\n- Define a new task queue. In the finalizer, transactionally enqueue a task with the work unit IDs we want to publish results for.\n- From the new task queue handler, query the test results and publish the Pub/sub messages non-transactionally. Ensure the handler batches results deterministically so that if it is re-run, it will send identical pub/sub messages (it will be easier for clients to de-dupe).\n\nThis design will keep the at-least-once delivery guarantee and incorporates a small reliability benefit in that a failure on the pub/sub pusher task queue does not take down the finalizer.",
+      "range": {
+        "startLine": 120,
+        "startChar": 11,
+        "endLine": 120,
+        "endChar": 29
+      },
+      "revId": "4457ddb6d0ff9d2b71fcb31b189e075b733181a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
