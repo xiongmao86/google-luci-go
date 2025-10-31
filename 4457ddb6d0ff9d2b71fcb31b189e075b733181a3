@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d1aa5417_20724fd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-31T05:13:20Z",
+      "side": 1,
+      "message": "Thanks! Added the `return err` back.\n\nI will submit this CL first and then change the publishing pattern with more concrete impl details in a follow-up CL.",
+      "parentUuid": "3b9954c3_d382fcc2",
+      "revId": "4457ddb6d0ff9d2b71fcb31b189e075b733181a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "56a62294_68983703",
         "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2025-10-31T02:36:13Z",
       "side": 1,
       "message": "We should retry this to ensure exactly once-delivery in case of transient (e.g. read) errors... when on a separate task queue (see below) this will be easier as we can simply fail the task and let it retry.",
+      "range": {
+        "startLine": 321,
+        "startChar": 5,
+        "endLine": 322,
+        "endChar": 91
+      },
+      "revId": "4457ddb6d0ff9d2b71fcb31b189e075b733181a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b405dd52_187582a1",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-31T05:13:20Z",
+      "side": 1,
+      "message": "Changed it to \"return err\".",
+      "parentUuid": "56a62294_68983703",
       "range": {
         "startLine": 321,
         "startChar": 5,
@@ -88,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31857bbb_8d5ae732",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-31T05:13:20Z",
+      "side": 1,
+      "message": "Sounds good. Added the `return err` back.",
+      "parentUuid": "2699e4c1_8becdf4f",
+      "range": {
+        "startLine": 330,
+        "startChar": 5,
+        "endLine": 331,
+        "endChar": 104
+      },
+      "revId": "4457ddb6d0ff9d2b71fcb31b189e075b733181a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bfde554_2927bea1",
@@ -101,6 +167,30 @@
       "writtenOn": "2025-10-31T02:23:17Z",
       "side": 1,
       "message": "I would recommend against using the transactional library to help you write to the test results pub/sub, for a couple of reasons:\n\n- It will not scale beyond ~70K results. The tq.Transactional library relies on committing the full pub/sub message into Spanner, so that it can make the call to pub/sub asynchronously (via tq-sweeper tasks) if the bot dies straight after the transaction commits. The Spanner commit size is limited to 100 MiB [1], so we will have a hard limit on the number of results we can publish this way.\n\n- Any data committed to Spanner, even if it is immediately deleted, will be retained 7 days (the Spanner version retention period [2] for ResultDB), so we will pay some cost for the privilege of committing our pub/sub messages to Spanner.  We ingest around 10 TB of results per day, so this is about 70 TB of additional Spanner consumption (7 nodes).\n\n- It will keep the Read/Write transaction open for a long time (querying all results is a lot more work than sending a small message for each work unit). Keeping Read/Write transactions open for a long time (and reading a lot of data) is not great practice, it can create issues with locking and increases the risk the transaction will be retried and that finalizer tasks will overrun.\n\n[1] https://docs.cloud.google.com/spanner/quotas#limits-for\n[2] https://docs.cloud.google.com/spanner/docs/pitr\n\nWhat I would recommend:\n\n- Define a new task queue. In the finalizer, transactionally enqueue a task with the work unit IDs we want to publish results for.\n- From the new task queue handler, query the test results and publish the Pub/sub messages non-transactionally. Ensure the handler batches results deterministically so that if it is re-run, it will send identical pub/sub messages (it will be easier for clients to de-dupe).\n\nThis design will keep the at-least-once delivery guarantee and incorporates a small reliability benefit in that a failure on the pub/sub pusher task queue does not take down the finalizer.",
+      "range": {
+        "startLine": 120,
+        "startChar": 11,
+        "endLine": 120,
+        "endChar": 29
+      },
+      "revId": "4457ddb6d0ff9d2b71fcb31b189e075b733181a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3d569f_77c5074c",
+        "filename": "resultdb/internal/tasks/finalization_notify.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-10-31T05:13:20Z",
+      "side": 1,
+      "message": "This is a good point! Since this CL mainly aims to introduce a boilerplate for publishing, I will address this in a follow-up CL.",
+      "parentUuid": "0bfde554_2927bea1",
       "range": {
         "startLine": 120,
         "startChar": 11,
