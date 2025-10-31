@@ -15,6 +15,7 @@ package finalizer
 
 import (
 	"context"
+	"sort"
 	"testing"
 
 	"cloud.google.com/go/spanner"
@@ -31,8 +32,6 @@ import (
 	"go.chromium.org/luci/resultdb/internal/testutil"
 	"go.chromium.org/luci/resultdb/internal/workunits"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
-
-	"google.golang.org/protobuf/types/known/structpb"
 )
 
 func TestSweepWorkUnitsForFinalization(t *testing.T) {
@@ -119,59 +118,58 @@ func TestSweepWorkUnitsForFinalization(t *testing.T) {
 					}
 					assert.That(t, readWU.FinalizerCandidateTime.Valid, should.Equal(hasFinalizerCandidateTime), truth.LineContext())
 				}
-				// t.Run("all root invocation and work units can be finalized", func(t *ftt.Test) {
-				// 	setupRootInv(pb.RootInvocation_METADATA_FINAL)
-				// 	testutil.MustApply(ctx, t, testutil.CombineMutations(
-				// 		workunits.InsertForTesting(wuroot),
-				// 		workunits.InsertForTesting(wu1),
-				// 		workunits.InsertForTesting(wu2),
-				// 		workunits.InsertForTesting(wu11),
-				// 		workunits.InsertForTesting(wu12),
-				// 		workunits.InsertForTesting(wu121),
-				// 		workunits.InsertForTesting(wu22),
-				// 	)...)
-				// 	sched.Tasks()
+				t.Run("all root invocation and work units can be finalized", func(t *ftt.Test) {
+					setupRootInv(pb.RootInvocation_METADATA_FINAL)
+					testutil.MustApply(ctx, t, testutil.CombineMutations(
+						workunits.InsertForTesting(wuroot),
+						workunits.InsertForTesting(wu1),
+						workunits.InsertForTesting(wu2),
+						workunits.InsertForTesting(wu11),
+						workunits.InsertForTesting(wu12),
+						workunits.InsertForTesting(wu121),
+						workunits.InsertForTesting(wu22),
+					)...)
+					sched.Tasks()
 
-				// 	err := sweepWorkUnitsForFinalization(ctx, rootInvID, seq, opts)
-				// 	assert.Loosely(t, err, should.BeNil)
-				// 	// All work units are finalized.
-				// 	verifyWU(wuroot, pb.WorkUnit_FINALIZED, false)
-				// 	verifyWU(wu1, pb.WorkUnit_FINALIZED, false)
-				// 	verifyWU(wu11, pb.WorkUnit_FINALIZED, false)
-				// 	verifyWU(wu12, pb.WorkUnit_FINALIZED, false)
-				// 	verifyWU(wu121, pb.WorkUnit_FINALIZED, false)
-				// 	verifyWU(wu2, pb.WorkUnit_FINALIZED, false)
-				// 	verifyWU(wu22, pb.WorkUnit_FINALIZED, false)
-				// 	// Assert root invocation is finalized.
-				// 	readRootInv, err := rootinvocations.Read(span.Single(ctx), rootInvID)
-				// 	assert.Loosely(t, err, should.BeNil)
-				// 	assert.That(t, readRootInv.FinalizationState, should.Equal(pb.RootInvocation_FINALIZED))
-				// 	assert.Loosely(t, readRootInv.FinalizeTime.Valid, should.BeTrue)
+					err := sweepWorkUnitsForFinalization(ctx, rootInvID, seq, opts)
+					assert.Loosely(t, err, should.BeNil)
+					// All work units are finalized.
+					verifyWU(wuroot, pb.WorkUnit_FINALIZED, false)
+					verifyWU(wu1, pb.WorkUnit_FINALIZED, false)
+					verifyWU(wu11, pb.WorkUnit_FINALIZED, false)
+					verifyWU(wu12, pb.WorkUnit_FINALIZED, false)
+					verifyWU(wu121, pb.WorkUnit_FINALIZED, false)
+					verifyWU(wu2, pb.WorkUnit_FINALIZED, false)
+					verifyWU(wu22, pb.WorkUnit_FINALIZED, false)
+					// Assert root invocation is finalized.
+					readRootInv, err := rootinvocations.Read(span.Single(ctx), rootInvID)
+					assert.Loosely(t, err, should.BeNil)
+					assert.That(t, readRootInv.FinalizationState, should.Equal(pb.RootInvocation_FINALIZED))
+					assert.Loosely(t, readRootInv.FinalizeTime.Valid, should.BeTrue)
 
-				// 	// Enqueued tasks.
-				// 	payloads := sched.Tasks().Payloads()
-				// 	assert.Loosely(t, payloads, should.HaveLength(4))
-				// 	notifyRootInvCount := 0
-				// 	publishTRCount := 0
-				// 	for _, p := range payloads {
-				// 		switch p.(type) {
-				// 		case *taskspb.NotifyRootInvocationFinalized:
-				// 			notifyRootInvCount++
-				// 		case *taskspb.PublishTestResults:
-				// 			publishTRCount++
-				// 		}
-				// 	}
-				// 	assert.Loosely(t, notifyRootInvCount, should.Equal(1))
-				// 	// TODO(b/372537579): Update the test once the test result
-				// 	// query is implemenated.
-				// 	// 3 layers of work units and each layer triggers a task.
-				// 	assert.Loosely(t, publishTRCount, should.Equal(3))
+					// Enqueued tasks.
+					payloads := sched.Tasks().Payloads()
+					assert.Loosely(t, payloads, should.HaveLength(4)) // 1 NotifyRootInvocationFinalized + 3 PublishTestResultsTask
+					notifyRootInvCount := 0
+					publishTRCount := 0
+					var trTasks []*taskspb.PublishTestResultsTask
+					for _, p := range payloads {
+						switch task := p.(type) {
+						case *taskspb.NotifyRootInvocationFinalized:
+							notifyRootInvCount++
+						case *taskspb.PublishTestResultsTask:
+							publishTRCount++
+							trTasks = append(trTasks, task)
+						}
+					}
+					assert.Loosely(t, notifyRootInvCount, should.Equal(1))
+					assert.Loosely(t, publishTRCount, should.Equal(3))
 
-				// 	// Assert root invocation sweep state was reset
-				// 	taskState, err := rootinvocations.ReadFinalizerTaskState(span.Single(ctx), rootInvID)
-				// 	assert.Loosely(t, err, should.BeNil)
-				// 	assert.Loosely(t, taskState.Pending, should.BeFalse)
-				// })
+					// Assert root invocation sweep state was reset
+					taskState, err := rootinvocations.ReadFinalizerTaskState(span.Single(ctx), rootInvID)
+					assert.Loosely(t, err, should.BeNil)
+					assert.Loosely(t, taskState.Pending, should.BeFalse)
+				})
 
 				t.Run("some work units can't be finalized", func(t *ftt.Test) {
 					setupRootInv(pb.RootInvocation_METADATA_FINAL)
@@ -202,32 +200,30 @@ func TestSweepWorkUnitsForFinalization(t *testing.T) {
 					testutil.MustApply(ctx, t, testutil.CombineMutations(
 						workunits.InsertForTesting(wu21),
 					)...)
-					// 	t.Run("one read", func(t *ftt.Test) {
-					// 		err := sweepWorkUnitsForFinalization(ctx, rootInvID, seq, opts)
-					// 		assert.Loosely(t, err, should.BeNil)
-					// 		// wuroot can't be finalized, and becomes a candidate.
-					// 		verifyWU(wuroot, pb.WorkUnit_FINALIZING, true)
-					// 		// Finalize wu1, wu11, wu12, w121
-					// 		verifyWU(wu1, pb.WorkUnit_FINALIZED, false)
-					// 		verifyWU(wu11, pb.WorkUnit_FINALIZED, false)
-					// 		verifyWU(wu12, pb.WorkUnit_FINALIZED, false)
-					// 		verifyWU(wu121, pb.WorkUnit_FINALIZED, false)
-					// 		// wu2 can't be finalized, candidate time updated.
-					// 		verifyWU(wu2, pb.WorkUnit_FINALIZING, true)
-					// 		verifyWU(wu21, pb.WorkUnit_ACTIVE, false)
-					// 		verifyWU(wu22, pb.WorkUnit_FINALIZED, false)
-					// 		// Root invocation is not finalized.
-					// 		readRootInv, err := rootinvocations.Read(span.Single(ctx), rootInvID)
-					// 		assert.Loosely(t, err, should.BeNil)
-					// 		assert.That(t, readRootInv.FinalizationState, should.Equal(pb.RootInvocation_FINALIZING))
-					// 		// TODO(b/372537579): Update the test once the test result
-					// 		// query is implemenated.
-					// 		assert.Loosely(t, sched.Tasks().Payloads(), should.HaveLength(2))
-					// 		// Assert root invocation sweep state was reset
-					// 		taskState, err := rootinvocations.ReadFinalizerTaskState(span.Single(ctx), rootInvID)
-					// 		assert.Loosely(t, err, should.BeNil)
-					// 		assert.Loosely(t, taskState.Pending, should.BeFalse)
-					// 	})
+					t.Run("one read", func(t *ftt.Test) {
+						err := sweepWorkUnitsForFinalization(ctx, rootInvID, seq, opts)
+						assert.Loosely(t, err, should.BeNil)
+						// wuroot can't be finalized, and becomes a candidate.
+						verifyWU(wuroot, pb.WorkUnit_FINALIZING, true)
+						// Finalize wu1, wu11, wu12, w121
+						verifyWU(wu1, pb.WorkUnit_FINALIZED, false)
+						verifyWU(wu11, pb.WorkUnit_FINALIZED, false)
+						verifyWU(wu12, pb.WorkUnit_FINALIZED, false)
+						verifyWU(wu121, pb.WorkUnit_FINALIZED, false)
+						// wu2 can't be finalized, candidate time updated.
+						verifyWU(wu2, pb.WorkUnit_FINALIZING, true)
+						verifyWU(wu21, pb.WorkUnit_ACTIVE, false)
+						verifyWU(wu22, pb.WorkUnit_FINALIZED, false)
+						// Root invocation is not finalized.
+						readRootInv, err := rootinvocations.Read(span.Single(ctx), rootInvID)
+						assert.Loosely(t, err, should.BeNil)
+						assert.That(t, readRootInv.FinalizationState, should.Equal(pb.RootInvocation_FINALIZING))
+						assert.Loosely(t, sched.Tasks().Payloads(), should.HaveLength(2)) // 2 PublishTestResultsTask
+						// Assert root invocation sweep state was reset
+						taskState, err := rootinvocations.ReadFinalizerTaskState(span.Single(ctx), rootInvID)
+						assert.Loosely(t, err, should.BeNil)
+						assert.Loosely(t, taskState.Pending, should.BeFalse)
+					})
 
 					t.Run("multiple read", func(t *ftt.Test) {
 						opts.readLimitOverride = 2
@@ -250,9 +246,7 @@ func TestSweepWorkUnitsForFinalization(t *testing.T) {
 						readRootInv, err := rootinvocations.Read(span.Single(ctx), rootInvID)
 						assert.Loosely(t, err, should.BeNil)
 						assert.That(t, readRootInv.FinalizationState, should.Equal(pb.RootInvocation_FINALIZING))
-						// TODO(b/372537579): Update the test once the test result
-						// query is implemenated.
-						assert.Loosely(t, sched.Tasks().Payloads(), should.HaveLength(3))
+						assert.Loosely(t, sched.Tasks().Payloads(), should.HaveLength(3)) // 3 PublishTestResultsTask
 						// Assert root invocation sweep state was reset
 						taskState, err := rootinvocations.ReadFinalizerTaskState(span.Single(ctx), rootInvID)
 						assert.Loosely(t, err, should.BeNil)
@@ -512,10 +506,17 @@ func TestPublishTestResults(t *testing.T) {
 		gitilesSources := &pb.Sources{
 			BaseSources: &pb.Sources_GitilesCommit{
 				GitilesCommit: &pb.GitilesCommit{
-					Host:       "test.googlesource.com",
-					Project:    "test/project",
-					Ref:        "refs/heads/main",
+					Host:     "test.googlesource.com",
+					Project:  "test/project",
+					Ref:      "refs/heads/main",
 					CommitHash: "abcdef",
+				},
+			},
+		}
+		androidSources := &pb.Sources{
+			BaseSources: &pb.Sources_SubmittedAndroidBuild{
+				SubmittedAndroidBuild: &pb.SubmittedAndroidBuild{
+					Branch: "git_main",
 				},
 			},
 		}
@@ -533,36 +534,49 @@ func TestPublishTestResults(t *testing.T) {
 			name                 string
 			rootInvBuilder       *rootinvocations.Builder
 			finalizedWUIDs       []workunits.ID
+			expectedTaskCount    int
 			expectedAttributes   map[string]string
-			expectedNotification *pb.TestResultsNotification
 		}{
 			{
-				name:           "StreamingExportState not METADATA_FINAL",
-				rootInvBuilder: rootinvocations.NewBuilder(rootInvID).WithStreamingExportState(pb.RootInvocation_STREAMING_EXPORT_STATE_UNSPECIFIED),
-				finalizedWUIDs: []workunits.ID{wuID1},
+				name:                 "StreamingExportState not METADATA_FINAL",
+				rootInvBuilder:       rootinvocations.NewBuilder(rootInvID).WithStreamingExportState(pb.RootInvocation_STREAMING_EXPORT_STATE_UNSPECIFIED),
+				finalizedWUIDs:       []workunits.ID{wuID1},
+				expectedTaskCount:    0,
 			},
 			{
-				name:               "Android Branch from Properties",
-				rootInvBuilder:     rootinvocations.NewBuilder(rootInvID).WithStreamingExportState(pb.RootInvocation_METADATA_FINAL).WithProperties(androidProperties).WithSources(gitilesSources),
-				finalizedWUIDs:     []workunits.ID{wuID1},
-				expectedAttributes: map[string]string{"branch": "git_main"},
-				expectedNotification: &pb.TestResultsNotification{
-					ResultdbHost:          rdbHost,
-					TestResultsByWorkUnit: []*pb.TestResultsNotification_TestResultsByWorkUnit{{WorkUnitName: wuID1.Name()}},
-					Sources:               gitilesSources},
+				name:                 "No Sources or Properties",
+				rootInvBuilder:       rootinvocations.NewBuilder(rootInvID).WithStreamingExportState(pb.RootInvocation_METADATA_FINAL),
+				finalizedWUIDs:       []workunits.ID{wuID1},
+				expectedTaskCount:    1,
+				expectedAttributes:   map[string]string{},
 			},
 			{
-				name:               "Multiple Work Units",
-				rootInvBuilder:     rootinvocations.NewBuilder(rootInvID).WithStreamingExportState(pb.RootInvocation_METADATA_FINAL).WithProperties(androidProperties).WithSources(gitilesSources),
-				finalizedWUIDs:     []workunits.ID{wuID1, wuID2},
-				expectedAttributes: map[string]string{"branch": "git_main"},
-				expectedNotification: &pb.TestResultsNotification{
-					ResultdbHost: rdbHost,
-					TestResultsByWorkUnit: []*pb.TestResultsNotification_TestResultsByWorkUnit{
-						{WorkUnitName: wuID1.Name()},
-						{WorkUnitName: wuID2.Name()},
-					},
-					Sources: gitilesSources},
+				name:                 "Gitiles Branch",
+				rootInvBuilder:       rootinvocations.NewBuilder(rootInvID).WithStreamingExportState(pb.RootInvocation_METADATA_FINAL).WithSources(gitilesSources),
+				finalizedWUIDs:       []workunits.ID{wuID1},
+				expectedTaskCount:    1,
+				expectedAttributes:   map[string]string{"branch": "refs/heads/main"},
+			},
+			{
+				name:                 "Android Branch from Sources",
+				rootInvBuilder:       rootinvocations.NewBuilder(rootInvID).WithStreamingExportState(pb.RootInvocation_METADATA_FINAL).WithSources(androidSources),
+				finalizedWUIDs:       []workunits.ID{wuID1},
+				expectedTaskCount:    1,
+				expectedAttributes:   map[string]string{"branch": "git_main"},
+			},
+			{
+				name:                 "Android Branch from Properties",
+				rootInvBuilder:       rootinvocations.NewBuilder(rootInvID).WithStreamingExportState(pb.RootInvocation_METADATA_FINAL).WithProperties(androidProperties),
+				finalizedWUIDs:       []workunits.ID{wuID1},
+				expectedTaskCount:    1,
+				expectedAttributes:   map[string]string{"branch": "git_main"},
+			},
+			{
+				name:                 "Multiple Work Units",
+				rootInvBuilder:       rootinvocations.NewBuilder(rootInvID).WithStreamingExportState(pb.RootInvocation_METADATA_FINAL).WithSources(gitilesSources),
+				finalizedWUIDs:       []workunits.ID{wuID1, wuID2},
+				expectedTaskCount:    1,
+				expectedAttributes:   map[string]string{"branch": "refs/heads/main"},
 			},
 		}
 
@@ -578,15 +592,36 @@ func TestPublishTestResults(t *testing.T) {
 				assert.Loosely(t, err, should.BeNil)
 
 				tasks := sched.Tasks()
-				for _, task := range tasks {
-					attrs := task.Message.GetAttributes()
-					delete(attrs, "X-Luci-Tq-Reminder-Id") // Ignore TQ internal attribute
-					assert.Loosely(t, attrs, should.Match(tc.expectedAttributes))
+				assert.Loosely(t, tasks, should.HaveLength(tc.expectedTaskCount))
 
-					payload := task.Payload.(*taskspb.PublishTestResults)
-					// Clear DeduplicationKey as it contains timestamp.                                                              │
-					payload.Message.DeduplicationKey = ""
-					assert.Loosely(t, payload.Message, should.Match(tc.expectedNotification))
+				if tc.expectedTaskCount > 0 {
+					for _, task := range tasks {
+						attrs := task.Message.GetAttributes()
+						delete(attrs, "X-Luci-Tq-Reminder-Id") // Ignore TQ internal attribute
+						assert.Loosely(t, attrs, should.Match(tc.expectedAttributes))
+
+						payload := task.Payload.(*taskspb.PublishTestResults)
+						// Clear DeduplicationKey as it contains timestamp.
+						payload.Message.DeduplicationKey = ""
+
+						var expectedWUs []*pb.TestResultsNotification_TestResultsByWorkUnit
+						for _, wuID := range tc.finalizedWUIDs {
+							expectedWUs = append(expectedWUs, &pb.TestResultsNotification_TestResultsByWorkUnit{WorkUnitName: wuID.Name()})
+						}
+						expectedNotification := &pb.TestResultsNotification{
+							ResultdbHost:          rdbHost,
+							Sources:               tc.rootInvBuilder.Build().Sources,
+							TestResultsByWorkUnit: expectedWUs,
+						}
+
+						if payload.Message.Sources != nil && payload.Message.Sources.GetGitilesCommit() != nil {
+							payload.Message.Sources.GetGitilesCommit().CommitHash = ""
+						}
+						if expectedNotification.Sources != nil && expectedNotification.Sources.GetGitilesCommit() != nil {
+							expectedNotification.Sources.GetGitilesCommit().CommitHash = ""
+						}
+						assert.Loosely(t, payload.Message, should.Resemble(expectedNotification))
+					}
 				}
 			})
 		}
