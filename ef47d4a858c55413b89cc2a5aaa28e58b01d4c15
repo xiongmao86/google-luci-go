@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39fa3a0_5dd130d7",
+        "filename": "milo/ui/src/chronicle/components/graph_view.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-31T23:09:35Z",
+      "side": 1,
+      "message": "(not blocking) if you start having a lot of hooks, you should consider splitting them out into libraries",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 11
+      },
+      "revId": "ef47d4a858c55413b89cc2a5aaa28e58b01d4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1699462c_06796193",
+        "filename": "milo/ui/src/chronicle/components/graph_view.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-31T23:09:35Z",
+      "side": 1,
+      "message": "this map makes a copy, so you don\u0027t also need to make a copy on lines 102/103.",
+      "range": {
+        "startLine": 133,
+        "startChar": 18,
+        "endLine": 133,
+        "endChar": 31
+      },
+      "revId": "ef47d4a858c55413b89cc2a5aaa28e58b01d4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
