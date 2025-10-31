@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15fc9796_62fc38f8",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-10-31T00:46:02Z",
+      "side": 1,
+      "message": "Is this how builders would opt out of notifications long term? If so, this is still a pretty bespoke thing. eg: I don\u0027t think anything else in lucicfg has the concept of \"monitoring rotations\".\n\nI\u0027m not familiar with the plumbing here, but can the builder def not just have a field like \"ignore_from_luci_notify_monitoring\". And in our code we set it to true for builders that aren\u0027t gardened.\n\nOr if for some reason the plumbing can\u0027t support that, how about this gets passed in a list of property names, named like \"luci_notify_monitoring_ignore_prop_list\". If the builder has any of those properties in its props, then it gets ignored. And then we would set \"luci_notify_monitoring_ignore_prop_list\" to include the prop name we set on all gardened builders, ie:\nhttps://screenshot.googleplex.com/9VynxZiJosn9WEk",
+      "range": {
+        "startLine": 251,
+        "startChar": 6,
+        "endLine": 251,
+        "endChar": 58
+      },
+      "revId": "350c5bfcd58b396141b31b2925cd70ec7095064a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
