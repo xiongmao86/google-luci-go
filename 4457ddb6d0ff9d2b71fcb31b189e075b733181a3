@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2699e4c1_8becdf4f",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-31T02:41:37Z",
+      "side": 1,
+      "message": "(Unfortunately, hardly anyone follows up on errors that are logged, we only follow up on tasks that are stuck. Failing the task will let it retry and increases robustness: no stuck tasks means customers will have received 100% of data.)",
+      "parentUuid": "f2e99657_eb28712f",
+      "range": {
+        "startLine": 330,
+        "startChar": 5,
+        "endLine": 331,
+        "endChar": 104
+      },
+      "revId": "4457ddb6d0ff9d2b71fcb31b189e075b733181a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bfde554_2927bea1",
         "filename": "resultdb/internal/tasks/finalization_notify.go",
         "patchSetId": 2
