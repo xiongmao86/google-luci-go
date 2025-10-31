@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a62294_68983703",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-31T02:36:13Z",
+      "side": 1,
+      "message": "We should retry this to ensure exactly once-delivery in case of transient (e.g. read) errors... when on a separate task queue (see below) this will be easier as we can simply fail the task and let it retry.",
+      "range": {
+        "startLine": 321,
+        "startChar": 5,
+        "endLine": 322,
+        "endChar": 91
+      },
+      "revId": "4457ddb6d0ff9d2b71fcb31b189e075b733181a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e99657_eb28712f",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-31T02:36:13Z",
+      "side": 1,
+      "message": "Please put back `return err`, this method only fails if the read fails. A transactional pub/sub push happens asynchronously and only after the transaction commits, it does not return its error here.",
+      "range": {
+        "startLine": 330,
+        "startChar": 5,
+        "endLine": 331,
+        "endChar": 104
+      },
+      "revId": "4457ddb6d0ff9d2b71fcb31b189e075b733181a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bfde554_2927bea1",
