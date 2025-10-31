@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import { QueryKey, useQuery } from '@tanstack/react-query';
+import { useMemo } from 'react';
 
 import { useAuthState } from '@/common/components/auth_state_provider';
 import { PERSIST_INDEXED_DB } from '@/fleet/constants/caching_keys';
@@ -34,13 +35,19 @@ export const useDeviceDimensions = ({ platform }: { platform: Platform }) => {
     PERSIST_INDEXED_DB,
   ];
 
+  const queryFn = useMemo(
+    () =>
+      client.GetDeviceDimensions.query(
+        GetDeviceDimensionsRequest.fromPartial({
+          platform,
+        }),
+      ).queryFn,
+    [client, platform],
+  );
+
   const devicesQuery = useQuery({
     queryKey: queryKey,
-    queryFn: client.GetDeviceDimensions.query(
-      GetDeviceDimensionsRequest.fromPartial({
-        platform,
-      }),
-    ).queryFn,
+    queryFn,
     // GetDeviceDimensions updates infrequently and is somewhat
     // expensive to call, so it's okay to refresh less often.
     staleTime: 1000 * 60 * 5, // 5 minutes
