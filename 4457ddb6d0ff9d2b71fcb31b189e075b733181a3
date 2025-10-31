@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3b9954c3_d382fcc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-31T02:39:10Z",
+      "side": 1,
+      "message": "If it helps you progress, I\u0027m OK for you to commit this in some form and to address the comments async. Nothing should blow up yet as we aren\u0027t reading the test results yet, although it would be good to put the `return err` below `publishFinalizeRootInvocation` back so we don\u0027t forget about it.",
+      "revId": "4457ddb6d0ff9d2b71fcb31b189e075b733181a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "56a62294_68983703",
         "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
         "patchSetId": 2
