@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c672e73_9ed59e41",
+        "filename": "cipd/appengine/impl/repo/acl.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-10-31T00:23:02Z",
+      "side": 1,
+      "message": "\u003e this needed to be done once, when the config is loaded into memory in `transform(...)`\n\u003e \n\u003e Also multiple regexps can be joined into one there.\n\u003e \n\nActually, considering nature of config inheritance, keeping them as a list will be better (a prefix \"a/b/c\" will reuse compiled regexped of \"a/b\" and \"a\").",
+      "parentUuid": "252f6d76_175f9d74",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 26
+      },
+      "revId": "9605ae09644746a63706dd6a441fd72b1d4497a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c93d983a_c0465130",
         "filename": "cipd/appengine/impl/repo/acl.go",
         "patchSetId": 10
