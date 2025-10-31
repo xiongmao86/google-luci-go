@@ -22,6 +22,30 @@
       },
       "revId": "350c5bfcd58b396141b31b2925cd70ec7095064a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a30b8d76_9796715e",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-10-31T00:48:56Z",
+      "side": 1,
+      "message": "Or maybe even in the same way you have \"ignore_buckets\", we add a \"ignore_builders\" field, that we then populate in our starlark based on our own conditions (ie: is on a gardening rotation or not).",
+      "parentUuid": "15fc9796_62fc38f8",
+      "range": {
+        "startLine": 251,
+        "startChar": 6,
+        "endLine": 251,
+        "endChar": 58
+      },
+      "revId": "350c5bfcd58b396141b31b2925cd70ec7095064a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
