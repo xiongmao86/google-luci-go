@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee574e2_9d00bc8b",
+        "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-31T21:29:49Z",
+      "side": 1,
+      "message": "I chose string because I can\u0027t guarantee the proto won\u0027t be extended, so I can\u0027t enumerate the possible values ahead of time.\n\nI\u0027ve changed it to an enum with that warning.",
+      "parentUuid": "86d844eb_ffe5c6ff",
+      "revId": "56b1cba5fe80deb3ddf52c7c1952db45909e29e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "052408fe_508e697d",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ab42e2_99c88b14",
+        "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-31T21:29:49Z",
+      "side": 1,
+      "message": "It\u0027s misnamed; this should just be \"status\". We need to create child checks (on line 100: `getNode(checkId, \u0027CHECK\u0027, \u0027UNKNOWN\u0027);`), but they may not be in the list of nodes (checks/stages) returned by the API.\n\nRenamed to \u0027status\u0027 and changed all usages where it\u0027s not provided by an API call to be \u0027UNKNOWN\u0027 status.",
+      "parentUuid": "052408fe_508e697d",
+      "revId": "56b1cba5fe80deb3ddf52c7c1952db45909e29e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e53812dd_ad94911a",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-10-29T17:02:46Z",
       "side": 1,
       "message": "Should this assert that this is the only assignment (like in the graph view) to ignore planning stages?",
+      "revId": "56b1cba5fe80deb3ddf52c7c1952db45909e29e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d7fe1df_f3071e4f",
+        "filename": "milo/ui/src/chronicle/components/tree_view/build_tree.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1127650
+      },
+      "writtenOn": "2025-10-31T21:29:49Z",
+      "side": 1,
+      "message": "oops, it\u0027s actually not good to assume the first assignment is more important than the rest. I\u0027ve changed this to process all assignments and updated the unit test.",
+      "parentUuid": "e53812dd_ad94911a",
       "revId": "56b1cba5fe80deb3ddf52c7c1952db45909e29e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
