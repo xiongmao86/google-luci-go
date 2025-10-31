@@ -22,6 +22,30 @@
       },
       "revId": "a1485bee3c71d3e3803e9c63e0aafb0f123a6cac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a6a3e8_235d53bf",
+        "filename": "milo/ui/src/chronicle/fake_turboci_graph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 3987854
+      },
+      "writtenOn": "2025-10-31T23:51:31Z",
+      "side": 1,
+      "message": "Removed the random dependencies. Though I wouldn\u0027t say the graph looks any prettier now.",
+      "parentUuid": "5fe18031_fb6bc498",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 69
+      },
+      "revId": "a1485bee3c71d3e3803e9c63e0aafb0f123a6cac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
