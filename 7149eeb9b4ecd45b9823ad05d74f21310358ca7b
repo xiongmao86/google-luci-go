@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d567fd_339469bf",
+        "filename": "milo/ui/src/fleet/context/providers.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-10-31T17:12:14Z",
+      "side": 1,
+      "message": "I changed this back for now. I had moved this in the process of trying a bunch of different things, including experimenting with creating separate persisters per platform and checking if initializing this in the component would help with some of the caching issues. \n\nSince I ended up not opting for per platform persister instances, I believe this change is currently a no op as you suspect as well. I think the way it was before was simpler, so I reverted it.",
+      "parentUuid": "c63aa7e4_e0346563",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 63
+      },
+      "revId": "7149eeb9b4ecd45b9823ad05d74f21310358ca7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d61f5446_0bbae43c",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-31T08:39:38Z",
       "side": 1,
       "message": "Nit: if this change fixes a bug it might be good to add a comment to explain why it needs to be memoized.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "7149eeb9b4ecd45b9823ad05d74f21310358ca7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6689a8c6_d2a8a641",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/use_device_dimensions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-10-31T17:12:14Z",
+      "side": 1,
+      "message": "Thank you! Apologies, I had actually meant to add a patchset removing this change but forgot to confirm it.\n\nI initially made this change to try to fix one of the caching bugs, but it ended up not making a difference, so I removed it.",
+      "parentUuid": "d61f5446_0bbae43c",
       "range": {
         "startLine": 38,
         "startChar": 0,
