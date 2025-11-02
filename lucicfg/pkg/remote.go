@@ -27,6 +27,7 @@ import (
 
 	"go.chromium.org/luci/lucicfg/fileset"
 	"go.chromium.org/luci/lucicfg/pkg/source"
+	"go.chromium.org/luci/lucicfg/pkg/source/gitilessource"
 	"go.chromium.org/luci/lucicfg/pkg/source/gitsource"
 )
 
@@ -106,7 +107,11 @@ func (r *RemoteRepoManager) initLocked() error {
 			if err != nil {
 				return err
 			}
-			cache, err := gitsource.New(dir, r.Options.GitDebug)
+			gsource, err := gitsource.New(dir, r.Options.GitDebug)
+			if err != nil {
+				return err
+			}
+			cache, err := gitilessource.New(dir+"_gitiles", 0, gsource)
 			if err != nil {
 				return err
 			}

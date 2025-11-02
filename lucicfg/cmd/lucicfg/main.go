@@ -12,6 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// These are still not the default in Go 1.26; lucicfg can handle tarballs via
+// archive/tar (for gitilessource package fetching). Enabling the extra setting
+// for zip files also seems prudent.
+//
+//go:debug tarinsecurepath=0
+//go:debug zipinsecurepath=0
+
 // Command lucicfg is CLI for LUCI config generator.
 package main
 
