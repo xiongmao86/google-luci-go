@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56b6af6c_26fee264",
+        "filename": "cipd/appengine/impl/repo/acl.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-11-03T05:41:13Z",
+      "side": 1,
+      "message": "not sure this is a good idea or not :/\n\n```\ntype Entry struct {\n\t*configpb.Prefix\n\tAllowWritersFromRegexp []*regexp.Regexp\n}\n```",
+      "parentUuid": "6c672e73_9ed59e41",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 26
+      },
+      "revId": "9605ae09644746a63706dd6a441fd72b1d4497a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c93d983a_c0465130",
@@ -88,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25076880_465dfe92",
+        "filename": "cipd/appengine/impl/repo/acl.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-11-03T05:41:13Z",
+      "side": 1,
+      "message": "Added the doc.\n\nI think prefix config should be the \"static\" part of the metadata and we could implement the Storage interface to combine both in a separate CL.",
+      "parentUuid": "c93d983a_c0465130",
+      "range": {
+        "startLine": 97,
+        "startChar": 34,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "9605ae09644746a63706dd6a441fd72b1d4497a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd229537_d72dd067",
@@ -101,6 +149,30 @@
       "writtenOn": "2025-10-31T00:21:13Z",
       "side": 1,
       "message": "It should be checking `pfx`, not `r.Prefix`.",
+      "range": {
+        "startLine": 456,
+        "startChar": 2,
+        "endLine": 456,
+        "endChar": 39
+      },
+      "revId": "9605ae09644746a63706dd6a441fd72b1d4497a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "130f01ba_f533ca4b",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-11-03T05:41:13Z",
+      "side": 1,
+      "message": "good catch.",
+      "parentUuid": "bd229537_d72dd067",
       "range": {
         "startLine": 456,
         "startChar": 2,
