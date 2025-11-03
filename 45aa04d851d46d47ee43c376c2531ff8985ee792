@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84fe9f85_c627d081",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T04:11:25Z",
+      "side": 1,
+      "message": "Just a heads up that finalizer queue has historically had relatively few instances and a relatively small pod size. We should monitor and may have to rescale it a bit.",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 92
+      },
+      "revId": "45aa04d851d46d47ee43c376c2531ff8985ee792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "290be857_6043756f",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T04:11:25Z",
+      "side": 1,
+      "message": "This says IDs, but the code is assigning resource names...\n\neither name the collection wuIDs and append wuID.WorkUnitID above, or name this proto field `WorkUnits` or `WorkUnitNames` and put resource names in it.\n\nPutting in raw IDs is probably easier to work with, if we pass resource names we\u0027ll just need to parse them on the other end...",
+      "range": {
+        "startLine": 328,
+        "startChar": 6,
+        "endLine": 328,
+        "endChar": 17
+      },
+      "revId": "45aa04d851d46d47ee43c376c2531ff8985ee792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
