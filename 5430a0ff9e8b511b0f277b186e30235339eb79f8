@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85f2874_4f5c72f2",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/search_analysis_table.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-11-03T23:43:13Z",
+      "side": 1,
+      "message": "This is probably too many fields, it would be better to be more exact since you need so few fields here.",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "5430a0ff9e8b511b0f277b186e30235339eb79f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cb53af4_f015a452",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/search_analysis_table.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-11-03T23:43:13Z",
+      "side": 1,
+      "message": "What if there is more than one?",
+      "range": {
+        "startLine": 64,
+        "startChar": 25,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "5430a0ff9e8b511b0f277b186e30235339eb79f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
