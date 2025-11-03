@@ -18,6 +18,7 @@ import (
 	"cmp"
 	"context"
 	"math/rand"
+	"regexp"
 	"slices"
 	"strings"
 	"sync/atomic"
@@ -70,11 +71,16 @@ type queryable struct {
 	tree *radix.Tree // "<prefix>/" -> resolved *configpb.Prefix
 }
 
-func (qr *queryable) lookup(path string) *configpb.Prefix {
+type Entry struct {
+	*configpb.Prefix
+	AllowWritersFromRegexp []*regexp.Regexp
+}
+
+func (qr *queryable) lookup(path string) *Entry {
 	// Per construction in `transform` we always have a root (as ""). The lookup
 	// will always return something.
 	_, cfg, _ := qr.tree.LongestPrefix(normPath(path))
-	return cfg.(*configpb.Prefix)
+	return cfg.(*Entry)
 }
 
 // NewConfig loads the initial copy of the config from the datastore.
@@ -92,7 +98,7 @@ func NewConfig(ctx context.Context) (*Config, error) {
 //
 // It is a fast local operation and it can't fail. If the prefix doesn't have
 // a config, returns a default one.
-func (c *Config) Lookup(path string) *configpb.Prefix {
+func (c *Config) Lookup(path string) *Entry {
 	return c.queryable().lookup(path)
 }
 
@@ -164,6 +170,11 @@ func validate(c *validation.Context, cfg *configpb.PrefixesConfigFile) {
 				c.Errorf("billing.percent_of_calls_to_bill should be within range [0, 100], got %d", billing.PercentOfCallsToBill)
 			}
 		}
+		for _, re := range entry.AllowWritersFromRegexp {
+			if _, err := regexp.Compile(re); err != nil {
+				c.Errorf("invalid regexp for allowed writer: %s: %s", re, err)
+			}
+		}
 		c.Exit()
 	}
 }
@@ -194,10 +205,18 @@ func transform(cfg *configpb.PrefixesConfigFile, rev string) *queryable {
 		return cmp.Compare(len(a.Path), len(b.Path))
 	})
 	tree := radix.New()
-	for _, entry := range entries {
-		if _, ancestor, ok := tree.LongestPrefix(entry.Path); ok {
-			inheritFromAncestor(entry, ancestor.(*configpb.Prefix))
+	for _, raw := range entries {
+		entry := &Entry{
+			Prefix: raw,
 		}
+		for _, re := range raw.AllowWritersFromRegexp {
+			entry.AllowWritersFromRegexp = append(entry.AllowWritersFromRegexp, regexp.MustCompile(re))
+		}
+
+		if _, ancestor, ok := tree.LongestPrefix(entry.Path); ok {
+			inheritFromAncestor(entry, ancestor.(*Entry))
+		}
+
 		tree.Insert(entry.Path, entry)
 	}
 	return &queryable{rev: rev, tree: tree}
@@ -213,11 +232,14 @@ func normPath(p string) string {
 }
 
 // inheritFromAncestor mutates `entry` by picking values from its parent config.
-func inheritFromAncestor(entry, ancestor *configpb.Prefix) {
+func inheritFromAncestor(entry, ancestor *Entry) {
 	if entry.OwningLuciProject == "" {
 		entry.OwningLuciProject = ancestor.OwningLuciProject
 	}
 	if entry.Billing == nil {
 		entry.Billing = ancestor.Billing
 	}
+
+	entry.Prefix.AllowWritersFromRegexp = append(entry.Prefix.AllowWritersFromRegexp, ancestor.Prefix.AllowWritersFromRegexp...)
+	entry.AllowWritersFromRegexp = append(entry.AllowWritersFromRegexp, ancestor.AllowWritersFromRegexp...)
 }
