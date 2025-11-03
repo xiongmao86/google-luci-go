@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79005318_879fe5b2",
+        "filename": "lucicfg/pkg/remote.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-03T16:36:50Z",
+      "side": 1,
+      "message": "nit: this breaks DiskCache encapsulation (maybe it tracks directories it creates, who knows).\n\nCan we maybe do `filepath.Join(dir, \"_gitiles\")` instead?",
+      "range": {
+        "startLine": 114,
+        "startChar": 35,
+        "endLine": 114,
+        "endChar": 49
+      },
+      "revId": "8e5ad6d8686b2aed46fe87222e4c8a8be3c9ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d8db84_e4f19baa",
+        "filename": "lucicfg/pkg/source/gitilessource/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-03T16:36:50Z",
+      "side": 1,
+      "message": "which can what?",
+      "range": {
+        "startLine": 61,
+        "startChar": 28,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "8e5ad6d8686b2aed46fe87222e4c8a8be3c9ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6aade33_7661604b",
+        "filename": "lucicfg/pkg/source/gitilessource/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-03T16:36:50Z",
+      "side": 1,
+      "message": "this needs to be piped through from outside to be able to pick various auth flags, see cli/base/base.go ConfigService() for an example\n\nWe\u0027ll also need to add gitiles scope to the set of scopes that `luccfg login` etc are requesting by modifying `base.Parameters.AuthOptions` in cmd/lucicfg/main.go",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 60
+      },
+      "revId": "8e5ad6d8686b2aed46fe87222e4c8a8be3c9ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fd7af68_6b20b301",
+        "filename": "lucicfg/pkg/source/gitilessource/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-03T16:36:50Z",
+      "side": 1,
+      "message": "nit: log lines start with capital letter",
+      "range": {
+        "startLine": 73,
+        "startChar": 23,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "8e5ad6d8686b2aed46fe87222e4c8a8be3c9ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6f2ec9c_9f9983a8",
+        "filename": "lucicfg/pkg/source/gitilessource/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-03T16:36:50Z",
+      "side": 1,
+      "message": "I think this should be a more visible log entry. This will be failing by default for chromium devs until they relogin with gerrit scope. If it is debug-level, they\u0027ll basically see things be slow with no clue why.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 39
+      },
+      "revId": "8e5ad6d8686b2aed46fe87222e4c8a8be3c9ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93492547_f1c704d9",
+        "filename": "lucicfg/pkg/source/gitilessource/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-03T16:36:50Z",
+      "side": 1,
+      "message": "nit: `httpClient !\u003d http.DefaultClient`",
+      "range": {
+        "startLine": 78,
+        "startChar": 56,
+        "endLine": 78,
+        "endChar": 63
+      },
+      "revId": "8e5ad6d8686b2aed46fe87222e4c8a8be3c9ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df22cd20_bd7c33e8",
+        "filename": "lucicfg/pkg/source/gitilessource/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-03T16:36:50Z",
+      "side": 1,
+      "message": "I think we should differentiate between e.g. HTTP 403 and HTTP 500. The fallback should happen only on HTTP \u003c500.",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 7
+      },
+      "revId": "8e5ad6d8686b2aed46fe87222e4c8a8be3c9ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8772837_797a5329",
+        "filename": "lucicfg/pkg/source/gitilessource/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-03T16:36:50Z",
+      "side": 1,
+      "message": "there\u0027s a helper for that",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 55
+      },
+      "revId": "8e5ad6d8686b2aed46fe87222e4c8a8be3c9ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2241d3bc_af5ef27d",
+        "filename": "lucicfg/pkg/source/gitilessource/fetcher.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-03T16:36:50Z",
+      "side": 1,
+      "message": "seems pretty long, can be troublesome of Windows",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 76
+      },
+      "revId": "8e5ad6d8686b2aed46fe87222e4c8a8be3c9ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddbc9844_dd9840e4",
+        "filename": "lucicfg/pkg/source/gitilessource/repo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-03T16:36:50Z",
+      "side": 1,
+      "message": "these paths are too long, maybe we can hash everything into a single hash? Or truncate full sha256 hashes.",
+      "range": {
+        "startLine": 62,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 67
+      },
+      "revId": "8e5ad6d8686b2aed46fe87222e4c8a8be3c9ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be54132_f2739fc2",
+        "filename": "lucicfg/pkg/source/gitilessource/repo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-03T16:36:50Z",
+      "side": 1,
+      "message": "this is just OOM waiting to happen",
+      "range": {
+        "startLine": 80,
+        "startChar": 27,
+        "endLine": 80,
+        "endChar": 39
+      },
+      "revId": "8e5ad6d8686b2aed46fe87222e4c8a8be3c9ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a77d8f3d_4799867e",
+        "filename": "lucicfg/pkg/source/gitilessource/repo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-03T16:36:50Z",
+      "side": 1,
+      "message": "I think this can be use in place of os.Stat.",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 47
+      },
+      "revId": "8e5ad6d8686b2aed46fe87222e4c8a8be3c9ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae672ee6_4546e29f",
+        "filename": "lucicfg/pkg/source/gitilessource/repo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-03T16:36:50Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure this will be failing if there are two concurrent extractions that started at the same time (os.Rename will not replace existing non-empty destination directories). I think checking the destination exists on error will be good enough to resolve this problem though.",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 2
+      },
+      "revId": "8e5ad6d8686b2aed46fe87222e4c8a8be3c9ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eaab908_51f94950",
+        "filename": "lucicfg/pkg/source/gitilessource/repo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-03T16:36:50Z",
+      "side": 1,
+      "message": "please propagate context.Context and use the same logging library as the rest of the code",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 12
+      },
+      "revId": "8e5ad6d8686b2aed46fe87222e4c8a8be3c9ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1558b32c_021aaeb3",
+        "filename": "lucicfg/pkg/source/gitilessource/repo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-03T16:36:50Z",
+      "side": 1,
+      "message": "please do \"rename, then delete\" trick, otherwise concurrent readers may see partially deleted repos (or we end up with partially deleted repos if the cleanup is aborted)",
+      "range": {
+        "startLine": 254,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 55
+      },
+      "revId": "8e5ad6d8686b2aed46fe87222e4c8a8be3c9ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
