@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fac63233_c2d21b83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561572
+      },
+      "writtenOn": "2025-11-03T18:04:45Z",
+      "side": 1,
+      "message": "There\u0027s no README at the moment for the `milo/ui/src/crystal_ball/` directory. There\u0027s a README at `milo/ui/src/README.md` that has pointers to docs. The docs should cover everything needed to get the repo running locally (and linting/testing as well). I can add an informational README in a follow up, with just a blurb on what this directory is for. I created b/457446548 to track.",
+      "parentUuid": "474bb5b3_ff196878",
+      "revId": "b598cb932dd3eab8151cdaf96414ef60be3cb9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2fee6693_dae100f7",
         "filename": "milo/ui/src/crystal_ball/components/time_series_chart/time_series_chart.tsx",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2025-11-03T16:53:08Z",
       "side": 1,
       "message": "I like recharts!",
+      "revId": "b598cb932dd3eab8151cdaf96414ef60be3cb9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f013bedf_49e4d3bd",
+        "filename": "milo/ui/src/crystal_ball/components/time_series_chart/time_series_chart.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1561572
+      },
+      "writtenOn": "2025-11-03T18:04:45Z",
+      "side": 1,
+      "message": "Oh good, I haven\u0027t used it before. It\u0027s the existing charting library used in this repo so I figured to continue using it.",
+      "parentUuid": "2fee6693_dae100f7",
       "revId": "b598cb932dd3eab8151cdaf96414ef60be3cb9d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2025-11-03T16:53:08Z",
       "side": 1,
       "message": "nit: add period",
+      "revId": "b598cb932dd3eab8151cdaf96414ef60be3cb9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "745e99aa_2cd76763",
+        "filename": "milo/ui/src/crystal_ball/components/time_series_chart/time_series_chart.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1561572
+      },
+      "writtenOn": "2025-11-03T18:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c499e13_ab6b264c",
       "revId": "b598cb932dd3eab8151cdaf96414ef60be3cb9d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
