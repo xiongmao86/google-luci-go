@@ -366,6 +366,29 @@
       },
       "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d1e9f33_9dd67bbd",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T02:42:54Z",
+      "side": 1,
+      "message": "nit: prefer `passing_results` unless we are worried we might need to add a different passing_results field in future.\n\nBased on https://google.aip.dev/122#fields-representing-another-resource\n\n\u003e Field names should not use the _name suffix unless the field would be ambiguous without it (e.g., crypto_key_name)",
+      "range": {
+        "startLine": 581,
+        "startChar": 18,
+        "endLine": 581,
+        "endChar": 38
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
