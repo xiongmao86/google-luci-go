@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474bb5b3_ff196878",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549484
+      },
+      "writtenOn": "2025-11-03T16:53:08Z",
+      "side": 1,
+      "message": "This particular CL LGTM. Curious if there is a README for the new repo?",
+      "revId": "b598cb932dd3eab8151cdaf96414ef60be3cb9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fee6693_dae100f7",
+        "filename": "milo/ui/src/crystal_ball/components/time_series_chart/time_series_chart.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1549484
+      },
+      "writtenOn": "2025-11-03T16:53:08Z",
+      "side": 1,
+      "message": "I like recharts!",
+      "revId": "b598cb932dd3eab8151cdaf96414ef60be3cb9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c499e13_ab6b264c",
+        "filename": "milo/ui/src/crystal_ball/components/time_series_chart/time_series_chart.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1549484
+      },
+      "writtenOn": "2025-11-03T16:53:08Z",
+      "side": 1,
+      "message": "nit: add period",
+      "revId": "b598cb932dd3eab8151cdaf96414ef60be3cb9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
