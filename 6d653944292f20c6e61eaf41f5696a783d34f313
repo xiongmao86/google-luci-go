@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f45adc1_e214771e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T03:53:58Z",
+      "side": 1,
+      "message": "Yes, it will be needed!",
+      "parentUuid": "e3f8dd1f_c9d5fbd0",
+      "revId": "6d653944292f20c6e61eaf41f5696a783d34f313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbd20512_dcfe4ac2",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-11-03T02:32:33Z",
       "side": 1,
       "message": "Is it better to return an error here?",
+      "range": {
+        "startLine": 146,
+        "startChar": 4,
+        "endLine": 146,
+        "endChar": 9
+      },
+      "revId": "6d653944292f20c6e61eaf41f5696a783d34f313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e76bb4bc_e9582db8",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T03:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbd20512_dcfe4ac2",
       "range": {
         "startLine": 146,
         "startChar": 4,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1112eff1_15bc12e2",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T03:53:58Z",
+      "side": 1,
+      "message": "I\u0027d prefer to keep it for readability, it separates the comment about this if-branch versus a comment about the next conditional.",
+      "parentUuid": "8d2a3f15_3bbaff2b",
+      "revId": "6d653944292f20c6e61eaf41f5696a783d34f313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d46e3e48_0164d396",
@@ -71,6 +131,30 @@
       "writtenOn": "2025-11-03T02:32:33Z",
       "side": 1,
       "message": "nit: move this comment below?",
+      "range": {
+        "startLine": 157,
+        "startChar": 28,
+        "endLine": 157,
+        "endChar": 81
+      },
+      "revId": "6d653944292f20c6e61eaf41f5696a783d34f313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be7f306_d73e55fb",
+        "filename": "resultdb/internal/services/recorder/batch_create_work_units.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T03:53:58Z",
+      "side": 1,
+      "message": "Moved up one line, I think it makes more sense there as it is a comment about the condition.",
+      "parentUuid": "d46e3e48_0164d396",
       "range": {
         "startLine": 157,
         "startChar": 28,
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd8013a_20e8b103",
+        "filename": "resultdb/internal/services/recorder/create_root_invocation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T03:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30d0980b_ca721f91",
+      "range": {
+        "startLine": 186,
+        "startChar": 29,
+        "endLine": 186,
+        "endChar": 73
+      },
+      "revId": "6d653944292f20c6e61eaf41f5696a783d34f313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10756e32_f1c91314",
@@ -117,6 +225,30 @@
       "writtenOn": "2025-11-03T02:32:33Z",
       "side": 1,
       "message": "Is it better to define an enum instead of constants?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "6d653944292f20c6e61eaf41f5696a783d34f313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2aba9c4_5a460b1e",
+        "filename": "resultdb/internal/workunits/module_inheritance_status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T03:53:58Z",
+      "side": 1,
+      "message": "Go doesn\u0027t have a separate language feature for enums like other languages, so this is how you define an enum: https://gobyexample.com/enums\n\nLooks like I was missing the type though -\u003e added.\n\nThis value is not exposed externally (via the Work Units API) so I didn\u0027t define it as an enum in the protocol buffer definition if that is what you are wondering.",
+      "parentUuid": "10756e32_f1c91314",
       "range": {
         "startLine": 19,
         "startChar": 0,
