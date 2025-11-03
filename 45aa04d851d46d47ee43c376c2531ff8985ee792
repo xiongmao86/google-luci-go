@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ed640ac_b69e0566",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-11-03T05:39:10Z",
+      "side": 1,
+      "message": "Thanks for the heads up! Synced offline, I\u0027ll update the config accordingly later.\n\nhttp://cs/h/chromium/infra/infra_superproject/+/main:data/k8s/projects/luci-resultdb/prod/k8s.star\n\nhttp://cs/h/chromium/infra/infra_superproject/+/main:data/k8s/projects/luci-resultdb/resultdb.star?l\u003d504",
+      "parentUuid": "84fe9f85_c627d081",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 92
+      },
+      "revId": "45aa04d851d46d47ee43c376c2531ff8985ee792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "290be857_6043756f",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-11-03T04:11:25Z",
       "side": 1,
       "message": "This says IDs, but the code is assigning resource names...\n\neither name the collection wuIDs and append wuID.WorkUnitID above, or name this proto field `WorkUnits` or `WorkUnitNames` and put resource names in it.\n\nPutting in raw IDs is probably easier to work with, if we pass resource names we\u0027ll just need to parse them on the other end...",
+      "range": {
+        "startLine": 328,
+        "startChar": 6,
+        "endLine": 328,
+        "endChar": 17
+      },
+      "revId": "45aa04d851d46d47ee43c376c2531ff8985ee792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb2c683_34f466a0",
+        "filename": "resultdb/internal/services/finalizer/workunitfinalizer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-11-03T05:39:10Z",
+      "side": 1,
+      "message": "Sounds good. Updated it to use the IDs.",
+      "parentUuid": "290be857_6043756f",
       "range": {
         "startLine": 328,
         "startChar": 6,
