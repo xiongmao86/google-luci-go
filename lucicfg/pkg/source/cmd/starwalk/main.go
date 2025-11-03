@@ -37,6 +37,7 @@ import (
 	"go.chromium.org/luci/common/logging/gologger"
 
 	"go.chromium.org/luci/lucicfg/pkg/source"
+	"go.chromium.org/luci/lucicfg/pkg/source/gitilessource"
 	"go.chromium.org/luci/lucicfg/pkg/source/gitsource"
 )
 
@@ -190,7 +191,12 @@ func main() {
 	ctx = gologger.StdConfig.Use(ctx)
 	ctx = logging.SetLevel(ctx, logging.Debug)
 
-	cache := must(gitsource.New(must(filepath.Abs(*cacheRoot)), *verbose))
+	cacheRootAbs := must(filepath.Abs(*cacheRoot))
+
+	cache := must(gitilessource.New(
+		filepath.Join(cacheRootAbs, "gitiles"), 0,
+		must(gitsource.New(filepath.Join(cacheRootAbs, "git"), *verbose))))
+
 	repo := must(cache.ForRepo(ctx, *remoteUrl))
 
 	if len(pickNewest) > 0 {
