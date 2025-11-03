@@ -77,11 +77,12 @@ func CompileFailureAnalysisToBqRow(ctx context.Context, cfa *model.CompileFailur
 	for _, key := range culpritKeys {
 		culprit, err := datastoreutil.GetSuspect(ctx, key.IntID(), key.Parent())
 		if err != nil {
-			return nil, errors.Annotate(err, "get suspect for key %s", key.String()).Err()
+			// Log the error and continue, so that one bad culprit doesn't fail the whole process
+			logging.Errorf(ctx, "could not get suspect for key %s: %v", key.String(), err)
+			continue
 		}
 		pbCulprits = append(pbCulprits, protoutil.SuspectToCulpritPb(culprit))
 	}
-	result.Culprits = pbCulprits
 
 	ga, err := datastoreutil.GetGenAIAnalysis(ctx, cfa)
 	if err != nil {
