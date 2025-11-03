@@ -1,0 +1,354 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc38262d_f3e272b5",
+        "filename": "resultdb/internal/artifacts/compare_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T02:37:30Z",
+      "side": 1,
+      "message": "If the channel were to get blocked for some reason (perhaps due an early return from the calling method) this goroutine could leak by hanging on the channel write forever.\n\nPer go/go-style/decisions#goroutine-lifetimes, the recommended solution is to take a context.Context and shut down the goroutine if it gets cancelled. See comments below for how this can be done with a `select` statement.",
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4286e853_0d17af03",
+        "filename": "resultdb/internal/artifacts/compare_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T02:37:30Z",
+      "side": 1,
+      "message": "select {\ncase \u003c-ctx.Done():\n\treturn\ncase chunks \u003c- streamChunk{Err: err}:\n}",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 35
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1877598_b339f01e",
+        "filename": "resultdb/internal/artifacts/compare_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T02:37:30Z",
+      "side": 1,
+      "message": "select {\ncase \u003c-ctx.Done():\n\treturn\ncase chunks \u003c- streamChunk{Data: resp.Data}:\n}\n\n(or maybe one could merge both channel writes into one)",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 40
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15da35b_3610d81b",
+        "filename": "resultdb/internal/artifacts/compare_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T02:37:30Z",
+      "side": 1,
+      "message": "nit: it\u0027s idiomatic to return the zero value for the other return values if an error is encountered. Here that would be `nil`. Ditto below.",
+      "range": {
+        "startLine": 84,
+        "startChar": 10,
+        "endLine": 84,
+        "endChar": 16
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "997ca136_1b1e8e0b",
+        "filename": "resultdb/internal/artifacts/compare_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T02:37:30Z",
+      "side": 1,
+      "message": "optional: extract this into a method that takes a stream and calls a callback function once for each line. The callback receives each line, and the line\u0027s number+byte. To stop iteration early, the callback can return a sentinel error (e.g. iterator.Done).\n\nIt can be re-used in ProcessFailingStream below.",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 4
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7918f8a6_f9866c85",
+        "filename": "resultdb/internal/artifacts/compare_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T02:37:30Z",
+      "side": 1,
+      "message": "If the suggested approach to goroutine lifecycle is adopted (pass context down to goroutine), we should check the context is not cancelled right before this method returns, else no error might be returned here even though the goroutine may have exited early and not iterated over the full file.\n\nAlternatively, the goroutine could return an error, this method could wait on it with a wg.Wait(), and the goroutine error could be bubbled up.\n\nIf the suggested refactoring (extracting the loop over `for chunks` into a seperate method that makes a callback) is adopted, this logic can probably live in that method.",
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2ce0072_829e5cca",
+        "filename": "resultdb/internal/artifacts/compare_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T02:37:30Z",
+      "side": 1,
+      "message": "Ditto comments from ProcessPassingStream re:\n1. Idiomatic is to return zero values for other arguments in case of error\n2. Extracting out the loop so that the stream -\u003e lines implementation can be shared with ProcessPassingStream\n3. Returning an error in case of context cancellation, lest the goroutine only returned partial results following a context cancellation. (Could be in method extracted for point 2.)",
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "167d3346_3104f540",
+        "filename": "resultdb/internal/services/resultdb/compare_artifact_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T02:37:30Z",
+      "side": 1,
+      "message": "nit: drop \"invalid \", it is conventional that errors start with just the field path",
+      "range": {
+        "startLine": 63,
+        "startChar": 56,
+        "endLine": 63,
+        "endChar": 64
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7af17e71_9c148c4c",
+        "filename": "resultdb/internal/services/resultdb/compare_artifact_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T02:37:30Z",
+      "side": 1,
+      "message": "errors.Annotate is deprecated and basically non-existent in the the codebase anymore, we should not use it.\n\nThe replacement is: errors.Fmt(\"my annotation: %w\", err) (%w does the wrapping)\n\nditto other uses above and below.",
+      "range": {
+        "startLine": 76,
+        "startChar": 14,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd1131a_6e12f3fe",
+        "filename": "resultdb/internal/services/resultdb/compare_artifact_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T02:37:30Z",
+      "side": 1,
+      "message": "it is not guaranteed the artifact will be in RBE-CAS, should we check and return an error if it is not?\n\nE.g. FailedPrecondition",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 5
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a38d5fc6_c108d789",
+        "filename": "resultdb/internal/services/resultdb/compare_artifact_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T02:37:30Z",
+      "side": 1,
+      "message": "maybe extract this out into a separate helper method?",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 141,
+        "endChar": 63
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1287e45f_3819ddde",
+        "filename": "resultdb/internal/services/resultdb/compare_artifact_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T02:37:30Z",
+      "side": 1,
+      "message": "nit: This error check should be before we use the hashes... (we bail anyway if there is an error?)",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 7
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079e585a_d1494ede",
+        "filename": "resultdb/internal/services/resultdb/compare_artifact_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T02:37:30Z",
+      "side": 1,
+      "message": "Looks like a Gemini comment, clean-up?",
+      "range": {
+        "startLine": 167,
+        "startChar": 3,
+        "endLine": 167,
+        "endChar": 12
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f3743fb_2158a83a",
+        "filename": "resultdb/internal/services/resultdb/compare_artifact_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T02:37:30Z",
+      "side": 1,
+      "message": "optional: Remove \"appstatus.BadRequest(...)\" from all return values in this method and apply it inside CompareArtifactLines, where this method is called:\n\n```go\nif err :\u003d validateCompareArtifactLinesRequest(request); err !\u003d nil {\n\treturn nil, appstatus.BadRequest(err)\n}\n```\n\nit is slightly cleaner and makes it harder to forget to apply it when returning a new error.",
+      "range": {
+        "startLine": 174,
+        "startChar": 9,
+        "endLine": 174,
+        "endChar": 30
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da577ae4_bb141727",
+        "filename": "resultdb/internal/services/resultdb/compare_artifact_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T02:37:30Z",
+      "side": 1,
+      "message": "This will return \"name: invalid legacy artifact name:\" even if the name is a slightly invalid (non-legacy) artifact name.\n\nPrefer to switch on `pbutil.IsLegacyArtifactName(name)` first and then return the error from the relevant validation method. See this example:\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/internal/artifacts/artifact.go;l\u003d119?q\u003dpbutil.IsLegacyArtifactName\u0026type\u003dcs",
+      "range": {
+        "startLine": 169,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 2
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93e83df5_404a04e9",
+        "filename": "resultdb/internal/services/resultdb/compare_artifact_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-03T02:37:30Z",
+      "side": 1,
+      "message": "errors.Annotate is deprecated and basically non-existent in the the codebase anymore, we should not use it.\n\nThe replacement is: `errors.Fmt(\"my annotation: %w\", err)` (%w does the wrapping)\n\nditto other uses above and below.",
+      "range": {
+        "startLine": 188,
+        "startChar": 31,
+        "endLine": 188,
+        "endChar": 48
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
