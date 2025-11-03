@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58ae6122_cc54c544",
+        "filename": "lucicfg/pkg/remote.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-11-03T17:08:19Z",
+      "side": 1,
+      "message": "Ah; I think I should ask DiskCache directly for a different dir for gitiles instead.",
+      "parentUuid": "79005318_879fe5b2",
+      "range": {
+        "startLine": 114,
+        "startChar": 35,
+        "endLine": 114,
+        "endChar": 49
+      },
+      "revId": "8e5ad6d8686b2aed46fe87222e4c8a8be3c9ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1d8db84_e4f19baa",
         "filename": "lucicfg/pkg/source/gitilessource/cache.go",
         "patchSetId": 5
@@ -254,6 +278,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7af1b2a5_991ba859",
+        "filename": "lucicfg/pkg/source/gitilessource/repo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-11-03T17:08:19Z",
+      "side": 1,
+      "message": "This is the current way the current common gitiles client works; This also alarmed me :/",
+      "parentUuid": "1be54132_f2739fc2",
+      "range": {
+        "startLine": 80,
+        "startChar": 27,
+        "endLine": 80,
+        "endChar": 39
+      },
+      "revId": "8e5ad6d8686b2aed46fe87222e4c8a8be3c9ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a77d8f3d_4799867e",
@@ -267,6 +315,30 @@
       "writtenOn": "2025-11-03T16:36:50Z",
       "side": 1,
       "message": "I think this can be use in place of os.Stat.",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 47
+      },
+      "revId": "8e5ad6d8686b2aed46fe87222e4c8a8be3c9ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23a6eaa8_5026a3ef",
+        "filename": "lucicfg/pkg/source/gitilessource/repo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-11-03T17:08:19Z",
+      "side": 1,
+      "message": "Ooh, good idea",
+      "parentUuid": "a77d8f3d_4799867e",
       "range": {
         "startLine": 86,
         "startChar": 2,
@@ -313,6 +385,30 @@
       "writtenOn": "2025-11-03T16:36:50Z",
       "side": 1,
       "message": "please propagate context.Context and use the same logging library as the rest of the code",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 12
+      },
+      "revId": "8e5ad6d8686b2aed46fe87222e4c8a8be3c9ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71bbfc58_965bee24",
+        "filename": "lucicfg/pkg/source/gitilessource/repo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-11-03T17:08:19Z",
+      "side": 1,
+      "message": "bah I forgot to put a TODO on this for myself and missed it; current Shutdown() method didn\u0027t take context",
+      "parentUuid": "1eaab908_51f94950",
       "range": {
         "startLine": 230,
         "startChar": 2,
