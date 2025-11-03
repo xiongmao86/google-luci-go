@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd6676f0_8b1f3d8f",
+        "filename": "lucicfg/pkg/source/gitilessource/cache.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-11-03T22:48:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "963e35ed_d279fb83",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 1
+      },
+      "revId": "7d91c73cef43b3d136bc2395507423abddc81f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b78e9aa_94acc988",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-11-03T21:36:50Z",
       "side": 1,
       "message": "eh, this is error prone, since e.g. \"cloud-platform\" will also work, even though it is not literally \"gerritcodereview\".",
+      "range": {
+        "startLine": 249,
+        "startChar": 1,
+        "endLine": 251,
+        "endChar": 2
+      },
+      "revId": "7d91c73cef43b3d136bc2395507423abddc81f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16a56d4_3eea09a8",
+        "filename": "lucicfg/pkg/source/gitilessource/cache.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-11-03T22:48:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b78e9aa_94acc988",
       "range": {
         "startLine": 249,
         "startChar": 1,
