@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "963e35ed_d279fb83",
+        "filename": "lucicfg/pkg/source/gitilessource/cache.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-03T21:36:50Z",
+      "side": 1,
+      "message": "nit: move these to the top of the file",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 1
+      },
+      "revId": "7d91c73cef43b3d136bc2395507423abddc81f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b78e9aa_94acc988",
+        "filename": "lucicfg/pkg/source/gitilessource/cache.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-03T21:36:50Z",
+      "side": 1,
+      "message": "eh, this is error prone, since e.g. \"cloud-platform\" will also work, even though it is not literally \"gerritcodereview\".",
+      "range": {
+        "startLine": 249,
+        "startChar": 1,
+        "endLine": 251,
+        "endChar": 2
+      },
+      "revId": "7d91c73cef43b3d136bc2395507423abddc81f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
