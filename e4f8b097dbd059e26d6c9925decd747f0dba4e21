@@ -33,6 +33,24 @@
       "message": "There are significant concerns around allowing any header if servers are ever compromised.  Is it possible to instead define fields for the functionality you actually need?",
       "revId": "e4f8b097dbd059e26d6c9925decd747f0dba4e21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9b0e247_fb398a26",
+        "filename": "mailer/api/mailer/mailer.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1118354
+      },
+      "writtenOn": "2025-11-03T15:05:22Z",
+      "side": 1,
+      "message": "We only need the InReplyTo and References headers. Changed to add fields explicitly for those.",
+      "parentUuid": "1652c0da_e86ad9fa",
+      "revId": "e4f8b097dbd059e26d6c9925decd747f0dba4e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
