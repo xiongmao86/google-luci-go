@@ -166,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f5b22c0_37fbdd9e",
+        "filename": "lucicfg/pkg/source/gitilessource/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-03T21:31:08Z",
+      "side": 1,
+      "message": "\u003e Done (though please take a look).\n\u003e \n\u003e Two questions:\n\u003e   * IIUC we only use id tokens w/ configservice because it\u0027s a cloud run API - we wouldn\u0027t want to do that.\n\nThe answer is complicated. For LUCI services, ID tokens are actually a better choice compared to email-scoped OAuth tokens, and they are require by some Cloud Run configurations. But ID tokens are not supported for calling OnePlatform APIs. So there\u0027s no default choice.\n\n\u003e   * I plumbed through auth.Options, but I\u0027m wondering if I should plumb through a GitilesClientFactory type function instead?\n\nPlumbing a factory would probably be nicer. Can also override UserAgent while at it.",
+      "parentUuid": "da9e24e7_5573c6e5",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 60
+      },
+      "revId": "8e5ad6d8686b2aed46fe87222e4c8a8be3c9ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fd7af68_6b20b301",
