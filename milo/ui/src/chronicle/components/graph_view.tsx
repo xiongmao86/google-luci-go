@@ -218,7 +218,7 @@ function Graph() {
         >
           <Background />
           <Controls />
-          <MiniMap />
+          <MiniMap pannable zoomable />
           <ReactFlowPanel position="top-left">
             <Paper
               elevation={2}
