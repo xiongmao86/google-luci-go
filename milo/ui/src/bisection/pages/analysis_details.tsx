@@ -104,7 +104,9 @@ export function AnalysisDetailsPage() {
     ...buildsClient.GetBuild.query(
       GetBuildRequest.fromPartial({
         id: bbid,
-        mask: { fields: BUILD_FIELD_MASK },
+         mask: {
+          fields: ['id', 'steps'],
+        },
       }),
     ),
   });
