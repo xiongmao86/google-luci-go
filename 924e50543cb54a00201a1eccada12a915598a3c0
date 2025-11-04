@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "122e0109_d1276010",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-11-04T18:29:57Z",
+      "side": 1,
+      "message": "nit; I might consider splitting this switch as follows. It may be easier to follow at a glance.\n\n```\nfunc prepExecutionPlan(...) {\n  hasTryjobUpdated :\u003d ...\n  isEnded :\u003d has execution state ended(exeState) || run.isEnded(r.Status)\n    \n  // handling the cases when there are updated tryjobs.\n  if hasTryjobUpdates {\n    switch {\n    case reqmtChanged:\n      ...\n      return\n    case isEnded:\n      ...\n      return\n    default:\n      ...\n      return           \n    }\n  }\n  \n  // handling the cases when there are no updated tryjobs\n  switch {\n  case reqmtChanged \u0026\u0026 ...:\n      ...\n  ...\n}\n```",
+      "range": {
+        "startLine": 185,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 98
+      },
+      "revId": "924e50543cb54a00201a1eccada12a915598a3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
