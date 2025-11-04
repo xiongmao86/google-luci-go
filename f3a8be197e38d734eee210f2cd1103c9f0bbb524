@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1feec1fc_48c5677c",
+        "filename": "milo/ui/src/test_investigation/utils/drawer_tree_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-11-04T05:09:33Z",
+      "side": 1,
+      "message": "nit: maybe this could just return the tree, and the calling function can build the object?",
+      "revId": "f3a8be197e38d734eee210f2cd1103c9f0bbb524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
