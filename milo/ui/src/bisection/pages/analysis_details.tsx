@@ -93,6 +93,22 @@ export function AnalysisDetailsPage() {
     setCurrentTab(newTab);
   };
 
+  const buildsClient = useBuildsClient();
+  const { data: build } = useQuery({
+    ...buildsClient.GetBuild.query(
+      GetBuildRequest.fromPartial({
+        id: bbid,
+         mask: {
+          fields: ['id', 'steps'],
+        },
+      }),
+    ),
+  });
+
+  const failedStepName = build?.steps.find(
+    (s) => s.status === BuildStatus.FAILURE,
+  )?.name;
+
   const client = useAnalysesClient();
   const { isPending, isError, data, error } = useQuery(
     client.QueryAnalysis.query(
