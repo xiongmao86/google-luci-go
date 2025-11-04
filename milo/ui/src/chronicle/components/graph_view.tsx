@@ -215,10 +215,11 @@ function Graph() {
           onNodeClick={onNodeClick}
           onPaneClick={onPaneClick}
           fitView
+          panOnScroll
         >
           <Background />
           <Controls />
-          <MiniMap />
+          <MiniMap pannable zoomable />
           <ReactFlowPanel position="top-left">
             <Paper
               elevation={2}
