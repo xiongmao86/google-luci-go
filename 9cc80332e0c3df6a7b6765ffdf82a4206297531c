@@ -16,6 +16,24 @@
       "message": "(Please use vadimsh@chromium.org here if possible, I unfortunately need my @google.com separate for git admin tasks, so it shows up in auto-complete as well).",
       "revId": "9cc80332e0c3df6a7b6765ffdf82a4206297531c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c223a1f_f61f7b4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4385904
+      },
+      "writtenOn": "2025-11-04T05:21:06Z",
+      "side": 1,
+      "message": "\u003e (Please use vadimsh@chromium.org here if possible, I unfortunately need my @google.com separate for git admin tasks, so it shows up in auto-complete as well).\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4745239/comments/1b2d40ad_962b0c38Copy AI Prompt (experimental)\nHelp me with review\nImprove commit message\nJust patch content\nContext\nContext\n3 lines (default)\nFrom 50beef88390571359190160f2b14d9574975d70c Mon Sep 17 00:00:00 2001\nFrom: Patrick Meiring \u003cmeiring@google.com\u003e\nDate: Thu, 03 Aug 2023 23:59:08 +0000\nSubject: [PATCH] [logdog] Update owners.\n\nBUG\u003dNone\n\nChange-Id: I0cbfb4506091c784790785cf64e1bb7eff17eefe\nReviewed-on: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4745239\nCommit-Queue: Patrick Meiring \u003cmeiring@google.com\u003e\nReviewed-by: Vadim Shtayura \u003cvadimsh@chromium.org\u003e\n---\n\ndiff --git a/logdog/OWNERS b/logdog/OWNERS\nindex b8c2c42..72dc76f 100644\n--- a/logdog/OWNERS\n+++ b/logdog/OWNERS\n@@ -1,2 +1,9 @@\n iannucci@chromium.org\n vadimsh@chromium.org\n+aredulla@google.com\n+beining@google.com\n+mdraz@google.com\n+meiring@google.com\n+mwarton@google.com\n+nqmtuan@google.com\n+weiweilin@google.com\n\nYou can paste this prompt in an AI Model if your project code can be shared with AI. We recommend a thinking model. You can also use it for an AI Agent as context (a reference to a git change).From 50beef88390571359190160f2b14d9574975d70c Mon Sep 17 00:00:00 2001\nFrom: Patrick Meiring \u003cmeiring@google.com\u003e\nDate: Thu, 03 Aug 2023 23:59:08 +0000\nSubject: [PATCH] [logdog] Update owners.\n\nBUG\u003dNone\n\nChange-Id: I0cbfb4506091c784790785cf64e1bb7eff17eefe\nReviewed-on: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4745239\nCommit-Queue: Patrick Meiring \u003cmeiring@google.com\u003e\nReviewed-by: Vadim Shtayura \u003cvadimsh@chromium.org\u003e\n---\n\ndiff --git a/logdog/OWNERS b/logdog/OWNERS\nindex b8c2c42..72dc76f 100644\n--- a/logdog/OWNERS\n+++ b/logdog/OWNERS\n@@ -1,2 +1,9 @@\n iannucci@chromium.org\n vadimsh@chromium.org\n+aredulla@google.com\n+beining@google.com\n+mdraz@google.com\n+meiring@google.com\n+mwarton@google.com\n+nqmtuan@google.com\n+weiweilin@google.com\n\nYou are a Git commit message expert, tasked with improving the quality and clarity of commit messages.\nYour goal is to generate a well-structured and informative commit message based on a provided Git patch. \nThe commit message must adhere to a specific style guide, focusing on conciseness, clarity, and a professional tone.\nYou will use the patch\u0027s diff to understand the changes, summarizing complex diffs and focusing on the intent and impact of the changes.\nYou should paraphrase any provided bug summaries to explain the problem that was fixed.\nYour output must be a single Markdown code block containing only the complete commit message (title and body), \nformatted according to the provided specifications.\n\n# Step by Step Instructions\n\n1. **Analyze the Patch:** Carefully examine the provided `patch` to understand the changes made to the codebase. \nIdentify the key modifications, focusing on their intent and impact. Summarize complex changes concisely.\n\n2. **Review Existing Commit Message:** Read the commit message included in the `patch`. Note its strengths and weaknesses.  \nIdentify areas for improvement in clarity, conciseness, and adherence to the style guide.\n\n3. **Refine the Title:** Craft a concise and informative commit title (under 60 characters) using sentence case and the imperative mood. \nThe title should accurately reflect the primary change implemented in the patch.\n\n4. **Develop the Body:** Write a detailed body for the commit message, explaining the \"what\" and \"why\" of the changes.\n Use the information gathered in Step 1 to describe the intent and impact of the modifications.  \n Structure the body using paragraphs, blank lines, and bullet points as needed for clarity. Wrap lines to approximately 72 characters.\n\n5. **Ensure Style Compliance:** Verify that the commit message (title and body) adheres to all requirements outlined in the provided\n\"Commit Message Requirements\" section.  This includes checking for sentence case, imperative mood, line wrapping, and the exclusion of testing information.\n\n6. **Format the Output:**  Enclose the complete commit message (title and body) within a single Markdown code block.\n Ensure there is one blank line separating the title and the body.\n\n7. **Review and Iterate (Loop Instruction):** Review the complete commit message. Is it clear, concise, and informative? \nDoes it accurately reflect the changes made in the patch and adhere to the style guide? If not, return to Step 3 or Step 4 to make improvements.  If satisfied, proceed to Step 8.\n\n8. **Output the Commit Message:** Output the final, formatted commit message as a single Markdown code block.\n\n\nPatch: \n\"\"\"\nFrom 50beef88390571359190160f2b14d9574975d70c Mon Sep 17 00:00:00 2001\nFrom: Patrick Meiring \u003cmeiring@google.com\u003e\nDate: Thu, 03 Aug 2023 23:59:08 +0000\nSubject: [PATCH] [logdog] Update owners.\n\nBUG\u003dNone\n\nChange-Id: I0cbfb4506091c784790785cf64e1bb7eff17eefe\nReviewed-on: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4745239\nCommit-Queue: Patrick Meiring \u003cmeiring@google.com\u003e\nReviewed-by: Vadim Shtayura \u003cvadimsh@chromium.org\u003e\n---\n\ndiff --git a/logdog/OWNERS b/logdog/OWNERS\nindex b8c2c42..72dc76f 100644\n--- a/logdog/OWNERS\n+++ b/logdog/OWNERS\n@@ -1,2 +1,9 @@\n iannucci@chromium.org\n vadimsh@chromium.org\n+aredulla@google.com\n+beining@google.com\n+mdraz@google.com\n+meiring@google.com\n+mwarton@google.com\n+nqmtuan@google.com\n+weiweilin@google.com\n\n\"\"\"\nIMPORTANT NOTE: Start directly with the output, do not output any delimiters.\nTake a Deep Breath, read the instructions again, read the inputs again. Each instruction is crucial and must be executed with utmost care and attention to detail.\n\nCommit Message:",
+      "parentUuid": "1b2d40ad_962b0c38",
+      "revId": "9cc80332e0c3df6a7b6765ffdf82a4206297531c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
@@ -41,13 +59,13 @@
         "allowOverrideInChildProjects": true
       },
       "applicabilityExpressionResult": {
-        "value": {"expression":{"expressionString":"has:enabled_code-owners"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["has:enabled_code-owners"],"failingAtoms":[]}
+        "value": {"expression":{"expressionString":"has:enabled_code-owners"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["has:enabled_code-owners"],"failingAtoms":[],"atomExplanations":{"value":null}}
       },
       "submittabilityExpressionResult": {
-        "value": {"expression":{"expressionString":"has:approval_code-owners"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["has:approval_code-owners"],"failingAtoms":[]}
+        "value": {"expression":{"expressionString":"has:approval_code-owners"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["has:approval_code-owners"],"failingAtoms":[],"atomExplanations":{"value":null}}
       },
       "overrideExpressionResult": {
-        "value": {"expression":{"expressionString":"label:Owners-Override=+1"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Owners-Override=+1"]}
+        "value": {"expression":{"expressionString":"label:Owners-Override=+1"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Owners-Override=+1"],"atomExplanations":{"value":null}}
       },
       "patchSetCommitId": "9cc80332e0c3df6a7b6765ffdf82a4206297531c",
       "legacy": {
@@ -75,10 +93,10 @@
       },
       "applicabilityExpressionResult": {},
       "submittabilityExpressionResult": {
-        "value": {"expression":{"expressionString":"label:Code-Review=MAX,user=non_uploader -label:Code-Review=MIN"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["label:Code-Review=MAX,user=non_uploader"],"failingAtoms":["label:Code-Review=MIN"]}
+        "value": {"expression":{"expressionString":"label:Code-Review=MAX,user=non_uploader -label:Code-Review=MIN"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["label:Code-Review=MAX,user=non_uploader"],"failingAtoms":["label:Code-Review=MIN"],"atomExplanations":{"value":null}}
       },
       "overrideExpressionResult": {
-        "value": {"expression":{"expressionString":"label:Bot-Commit=+1 AND -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1","label:Code-Review=MIN"]}
+        "value": {"expression":{"expressionString":"label:Bot-Commit=+1 AND -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1","label:Code-Review=MIN"],"atomExplanations":{"value":null}}
       },
       "patchSetCommitId": "9cc80332e0c3df6a7b6765ffdf82a4206297531c",
       "legacy": {
@@ -105,13 +123,13 @@
         "allowOverrideInChildProjects": false
       },
       "applicabilityExpressionResult": {
-        "value": {"expression":{"expressionString":"is:review-enforced_gerrit"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["is:review-enforced_gerrit"],"failingAtoms":[]}
+        "value": {"expression":{"expressionString":"is:review-enforced_gerrit"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["is:review-enforced_gerrit"],"failingAtoms":[],"atomExplanations":{"value":null}}
       },
       "submittabilityExpressionResult": {
-        "value": {"expression":{"expressionString":"is:review-enforcement-satisfied_gerrit"},"status":"NOT_EVALUATED","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":[]}
+        "value": {"expression":{"expressionString":"is:review-enforcement-satisfied_gerrit"},"status":"NOT_EVALUATED","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":[],"atomExplanations":{"value":null}}
       },
       "overrideExpressionResult": {
-        "value": {"expression":{"expressionString":"is:review-enforced_gerrit"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["is:review-enforcement-satisfied_gerrit"]}
+        "value": {"expression":{"expressionString":"is:review-enforced_gerrit"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["is:review-enforcement-satisfied_gerrit"],"atomExplanations":{"value":null}}
       },
       "patchSetCommitId": "9cc80332e0c3df6a7b6765ffdf82a4206297531c",
       "legacy": {
@@ -140,10 +158,10 @@
         "allowOverrideInChildProjects": true
       },
       "applicabilityExpressionResult": {
-        "value": {"expression":{"expressionString":"is:false"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["is:false"]}
+        "value": {"expression":{"expressionString":"is:false"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["is:false"],"atomExplanations":{"value":null}}
       },
       "submittabilityExpressionResult": {
-        "value": {"expression":{"expressionString":"is:true"},"status":"NOT_EVALUATED","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":[]}
+        "value": {"expression":{"expressionString":"is:true"},"status":"NOT_EVALUATED","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":[],"atomExplanations":{"value":null}}
       },
       "overrideExpressionResult": {},
       "patchSetCommitId": "9cc80332e0c3df6a7b6765ffdf82a4206297531c",
