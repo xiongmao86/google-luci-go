@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75440b98_4ab4289f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-11-04T09:50:16Z",
+      "side": 1,
+      "message": "FYI indexed db also has a version field you can specify for these kind of updates. Not sure what is the api for in in idb-keyval",
+      "revId": "538a3bde7203e10a8824cc5adcbea25bbec60a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
