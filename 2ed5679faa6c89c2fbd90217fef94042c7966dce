@@ -22,6 +22,30 @@
       },
       "revId": "2ed5679faa6c89c2fbd90217fef94042c7966dce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32507cd8_5a301254",
+        "filename": "milo/ui/src/bisection/pages/analysis_details.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 4343189
+      },
+      "writtenOn": "2025-11-04T20:48:02Z",
+      "side": 1,
+      "message": "i mess up git so the diff didn\u0027t show last time, now you can see below line 118 it is being used.",
+      "parentUuid": "e957df54_6485a352",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 22
+      },
+      "revId": "2ed5679faa6c89c2fbd90217fef94042c7966dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
