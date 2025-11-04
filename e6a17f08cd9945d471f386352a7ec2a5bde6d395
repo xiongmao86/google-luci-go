@@ -22,6 +22,30 @@
       },
       "revId": "e6a17f08cd9945d471f386352a7ec2a5bde6d395",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b531b4d1_52136069",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2025-11-04T03:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79419610_1ce10dc3",
+      "range": {
+        "startLine": 428,
+        "startChar": 28,
+        "endLine": 428,
+        "endChar": 40
+      },
+      "revId": "e6a17f08cd9945d471f386352a7ec2a5bde6d395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
