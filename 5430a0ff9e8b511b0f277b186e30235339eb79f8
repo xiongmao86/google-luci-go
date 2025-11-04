@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d26f859e_71ae6136",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/search_analysis_table.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 4343189
+      },
+      "writtenOn": "2025-11-04T00:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c85f2874_4f5c72f2",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "5430a0ff9e8b511b0f277b186e30235339eb79f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cb53af4_f015a452",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-11-03T23:43:13Z",
       "side": 1,
       "message": "What if there is more than one?",
+      "range": {
+        "startLine": 64,
+        "startChar": 25,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "5430a0ff9e8b511b0f277b186e30235339eb79f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c63b3d_1681b56e",
+        "filename": "milo/ui/src/bisection/components/analyses_tables/search_analysis_table.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 4343189
+      },
+      "writtenOn": "2025-11-04T00:39:46Z",
+      "side": 1,
+      "message": "we always use the first failed step if there\u0027s \u003e 1 failed ones.",
+      "parentUuid": "3cb53af4_f015a452",
       "range": {
         "startLine": 64,
         "startChar": 25,
