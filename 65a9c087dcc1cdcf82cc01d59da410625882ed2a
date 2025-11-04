@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fbdfa5d_caedb228",
+        "filename": "server/auth/authdb/internal/graph/graph.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-04T23:59:25Z",
+      "side": 1,
+      "message": "Naming it \"AuthGroup\" is IMO both cleaner and will require touching less code.",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 3
+      },
+      "revId": "65a9c087dcc1cdcf82cc01d59da410625882ed2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12799542_8819eff1",
+        "filename": "server/auth/authdb/internal/graph/graph.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-04T23:59:25Z",
+      "side": 1,
+      "message": "I think what this lint is trying to say is that the file is not properly formatted according to \"go fmt\". (all these extra spaces before \"//\" are incorrect).",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 0
+      },
+      "revId": "65a9c087dcc1cdcf82cc01d59da410625882ed2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba89a93_80548ace",
+        "filename": "server/auth/authdb/snapshot.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-04T23:59:25Z",
+      "side": 1,
+      "message": "please group this with the other third party imports (\"go.opentelemetry.io/otel/attribute\" in this case). There is supposed to be a lint that catches this, not sure why it is silent...",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 48
+      },
+      "revId": "65a9c087dcc1cdcf82cc01d59da410625882ed2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c91c483_ae6628b1",
+        "filename": "server/caching/layered/layered.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-11-04T23:59:25Z",
+      "side": 1,
+      "message": "just delete, this is silly",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 80
+      },
+      "revId": "65a9c087dcc1cdcf82cc01d59da410625882ed2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
