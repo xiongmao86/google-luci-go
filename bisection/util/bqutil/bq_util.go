@@ -70,6 +70,7 @@ func CompileFailureAnalysisToBqRow(ctx context.Context, cfa *model.CompileFailur
 	}
 	// TODO(jiameil): Add nthsection result to the result.
 	culpritKeys := cfa.VerifiedCulprits
+	verifiedSuspects := []*model.Suspect{}
 	if len(culpritKeys) == 0 {
 		logging.Errorf(ctx, "no verified culprits for analysis %d: %v", cfa.Id, err)
 	} else {
@@ -78,8 +79,13 @@ func CompileFailureAnalysisToBqRow(ctx context.Context, cfa *model.CompileFailur
 			if key.Kind() != "Suspect" {
 				continue
 			}
-			culprit, err := datastoreutil.GetSuspect(ctx, key.IntID(), key.Parent())
+			suspect := &model.Suspect{
+				Id:             key.IntID(),
+				ParentAnalysis: key.Parent(),
+			}
+			culprit, err := datastoreutil.GetSuspect(ctx, suspect)
 			if err != nil {
+				verifiedSuspects = append(verifiedSuspects, culprit)
 				// Log the error and continue, so that one bad culprit doesn't fail the whole process
 				logging.Errorf(ctx, "could not get suspect for key %s: %v", key.String(), err)
 				continue
@@ -94,7 +100,15 @@ func CompileFailureAnalysisToBqRow(ctx context.Context, cfa *model.CompileFailur
 		return nil, errors.Annotate(err, "get genai result for analysis %d", cfa.Id).Err()
 	}
 	if ga != nil {
-		result.GenaiResult = protoutil.CompileGenAIAnalysisToPb(ga)
+		var genaiSuspect *model.Suspect
+		genaiSuspect, err := datastoreutil.GetSuspectsForGenAIAnalysis(ctx, ga)
+		if err != nil {
+			logging.Errorf(ctx, "could not get suspect for genai analysis %d: %v", ga.Id, err)
+		}
+		result.GenaiResult = protoutil.CompileGenAIAnalysisToPb(ga, genaiSuspect)
+		if genaiSuspect == nil {
+			logging.Infof(ctx, "No GenAI suspect for analysis %d", cfa.Id)
+		}
 	}
 
 	return result, nil
