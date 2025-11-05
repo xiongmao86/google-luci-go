@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d230ae65_5240adcc",
+        "filename": "resultdb/proto/v1/predicate.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-05T03:32:55Z",
+      "side": 1,
+      "message": "nit: delete empty line",
+      "revId": "537e58d7b477ad1f8cc47231688d6dc93129058d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa635ec4_579e8d10",
+        "filename": "resultdb/proto/v1/predicate.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-05T03:32:55Z",
+      "side": 1,
+      "message": "maybe simply: \"If set, filters to ancestors of the specified work unit.\" (tree suggests it might branch many ways, but it is more like a linked list?)",
+      "range": {
+        "startLine": 151,
+        "startChar": 16,
+        "endLine": 151,
+        "endChar": 30
+      },
+      "revId": "537e58d7b477ad1f8cc47231688d6dc93129058d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59e5a413_ce332759",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-05T03:32:55Z",
+      "side": 1,
+      "message": "nit: \"A request message for the QueryWorkUnits RPC.\" (consistency with other messages in this file)",
+      "range": {
+        "startLine": 484,
+        "startChar": 3,
+        "endLine": 484,
+        "endChar": 31
+      },
+      "revId": "537e58d7b477ad1f8cc47231688d6dc93129058d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88bf63a0_0cde4b6d",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-05T03:32:55Z",
+      "side": 1,
+      "message": "nit: delete empty line",
+      "revId": "537e58d7b477ad1f8cc47231688d6dc93129058d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5930363b_81cf8bb7",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-05T03:32:55Z",
+      "side": 1,
+      "message": "update to: \"Resource name of the root invocation to query.\nFormat: rootInvocations/{ROOT_INVOCATION_ID}.\"\n\nand add  `[ (google.api.field_behavior) \u003d REQUIRED ];` (see other examples in file)",
+      "range": {
+        "startLine": 487,
+        "startChar": 5,
+        "endLine": 487,
+        "endChar": 51
+      },
+      "revId": "537e58d7b477ad1f8cc47231688d6dc93129058d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a10b177a_3fc77c5a",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-05T03:32:55Z",
+      "side": 1,
+      "message": "nit: \"A response message for the QueryWorkUnits RPC.\" (local consistency)",
+      "range": {
+        "startLine": 500,
+        "startChar": 3,
+        "endLine": 500,
+        "endChar": 32
+      },
+      "revId": "537e58d7b477ad1f8cc47231688d6dc93129058d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98135206_3b2b17a3",
+        "filename": "resultdb/proto/v1/work_unit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-05T03:32:55Z",
+      "side": 1,
+      "message": "nit: delete empty line.",
+      "revId": "537e58d7b477ad1f8cc47231688d6dc93129058d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
