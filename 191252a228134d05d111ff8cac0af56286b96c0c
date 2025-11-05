@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcbab578_e0961d70",
+        "filename": "lucicfg/pkg/source/gitilessource/fetcher_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-11-05T16:49:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44974bc1_7bb6e846",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "191252a228134d05d111ff8cac0af56286b96c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "475f0d5d_28128120",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-11-05T16:36:32Z",
       "side": 1,
       "message": "del",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 64
+      },
+      "revId": "191252a228134d05d111ff8cac0af56286b96c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3802517_8ceb01e0",
+        "filename": "lucicfg/pkg/source/gitilessource/repo.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-11-05T16:49:16Z",
+      "side": 1,
+      "message": "oops",
+      "parentUuid": "475f0d5d_28128120",
       "range": {
         "startLine": 156,
         "startChar": 2,
