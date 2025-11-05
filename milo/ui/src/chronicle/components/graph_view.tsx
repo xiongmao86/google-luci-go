@@ -39,6 +39,7 @@ import 'reactflow/dist/style.css';
 import { useDeclareTabId } from '@/generic_libs/components/routed_tabs/context';
 
 import { FakeGraphGenerator } from '../fake_turboci_graph';
+import { queryNodes } from '../grpc/turbo_ci_api';
 import { TurboCIGraphBuilder } from '../utils/graph_builder';
 
 import { InspectorPanel } from './inspector_panel/inspector_panel';
@@ -79,6 +80,8 @@ function Graph() {
   const [selectedNodeId, setSelectedNodeId] = useState<string | undefined>(
     undefined,
   );
+
+  queryNodes();
 
   const { layoutedNodes, layoutedEdges } = useMemo(() => {
     // Convert TurboCI Graph to list of nodes and edges that React Flow understands.
