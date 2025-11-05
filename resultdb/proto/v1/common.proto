@@ -351,6 +351,41 @@ message ModuleIdentifier {
   string module_variant_hash = 4;
 }
 
+// Specifies the source code that was tested.
+message Sources {
+  // The base version of code sources checked out.
+  // This is used to plot the test results along source code history in
+  // test history, and for changepoint analysis.
+  oneof base_sources {
+    // A commit from a gitiles repository. Commits are numbered using
+    // goto.google.com/git-numberer.
+    GitilesCommit gitiles_commit = 1;
+
+    // The submitted Android Build ID that describes the base code sources tested.
+    //
+    // In presubmit, where the invocation is testing a pending build (a build ID
+    // starting with "P"), lookup its reference build (which will be a submitted
+    // build) and specify it here. Then specify the cherry-picked changes under
+    // `changelists`.
+    SubmittedAndroidBuild submitted_android_build = 4;
+  }
+
+  // The changelist(s) which were applied upon the base version of sources
+  // checked out. E.g. in presubmit tryjobs.
+  //
+  // At most 10 changelist(s) may be specified here. If there
+  // are more, only include the first 10 and set is_dirty.
+  repeated GerritChange changelists = 2;
+
+  // Whether there were any changes made to the sources, not described above.
+  // For example, a version of a dependency was upgraded before testing (e.g.
+  // in an autoroller recipe).
+  //
+  // Cherry-picking a changelist on top of the base checkout is not considered
+  // making the sources dirty as it is reported separately in `changelists` above.
+  bool is_dirty = 3;
+}
+
 // GitilesCommit specifies the position of the gitiles commit an invocation
 // ran against, in a repository's commit log. More specifically, a ref's commit
 // log.
@@ -415,38 +450,6 @@ message SubmittedAndroidBuild {
   // - An equal number means the same version of sources used in a build.
   // - A smaller number means an earlier version of sources were used in a build.
   int64 build_id = 3;
-}
-
-// Specifies the source code that was tested.
-message Sources {
-  // The base version of code sources checked out.
-  oneof base_sources {
-    // The base version of code sources checked out.
-    GitilesCommit gitiles_commit = 1;
-
-    // The submitted Android Build ID that describes the base code sources tested.
-    //
-    // In presubmit, where the invocation is testing a pending build (a build ID
-    // starting with "P"), lookup its reference build (which will be a submitted
-    // build) and specify it here. Then specify the cherry-picked changes under
-    // `changelists`.
-    SubmittedAndroidBuild submitted_android_build = 4;
-  }
-
-  // The changelist(s) which were applied upon the base version of sources
-  // checked out. E.g. in presubmit tryjobs.
-  //
-  // At most 10 changelist(s) may be specified here. If there
-  // are more, only include the first 10 and set is_dirty.
-  repeated GerritChange changelists = 2;
-
-  // Whether there were any changes made to the sources, not described above.
-  // For example, a version of a dependency was upgraded before testing (e.g.
-  // in an autoroller recipe).
-  //
-  // Cherry-picking a changelist on top of the base checkout is not considered
-  // making the sources dirty as it is reported separately in `changelists` above.
-  bool is_dirty = 3;
 }
 
 // Deprecated: Use GitilesCommit instead.
@@ -535,4 +538,83 @@ enum WorkUnitView {
 
   // Include all fields, including extended_properties.
   WORK_UNIT_VIEW_FULL = 2;
+}
+
+// Represents the process definition of a root invocation.
+message RootInvocationDefinition {
+  // In case of emphemeral/local test runs which are not suitable to be
+  // plotted into a history, this can be left blank.
+  oneof definition {
+    AndroidTestDefinition android_test = 1;
+    BuildbucketBuilderDefinition buildbucket_builder = 2;
+    // In future, other process definitions can be defined here.
+  }
+}
+
+// Represents an Android testing process as a process definition.
+message AndroidTestDefinition {
+  // The name used to identify the set of tests being executed.
+  // Limit 256 bytes of UTF-8.
+  // Required.
+  string name = 1;
+
+  // A list of properties the scheduler uses to differentiate between
+  // configurations with the same name. For example 'cluster_id'
+  // and 'run_target' for ATP.
+  // The current max key length for Android is 13, max value length is 99 (https://screenshot.googleplex.com/9LNpDx8RfTNaRBi)
+  repeated StringPair properties = 2;
+}
+
+// Represents a buildbucket builder as a process definition.
+message BuildbucketBuilderDefinition {
+  // The LUCI Project.
+  string project = 1;
+  // The build bucket, e.g. "try". Unique within project.
+  string bucket = 2;
+  // The builder name, e.g. "linux-rel". Unique within bucket.
+  string builder = 3;
+}
+
+// Represents a set of artifacts produced from source code.
+message BuildDescriptor {
+  oneof definition {
+    AndroidBuildDescriptor android_build = 1;
+    // In future, other build definitions, can be defined here,
+    // such as those based on buildbucket builds or GCS folders.
+  }
+}
+
+// Represents a build from Android Build (go/ab).
+//
+// Except for submitted builds, this will be different from the
+// Source's SubmittedAndroidBuild.
+//
+// For pending builds ("P" builds):
+// - specify the pending build here
+// - specify the pending build's reference build in sources.submitted_android_build,
+//   and the pending build's included changelists in sources.changelists.
+//
+// For local ("L") and external ("E") builds:
+// - specify the local build here
+// - leave sources blank
+message AndroidBuildDescriptor {
+  // The Android Build API data realm.
+  // This is usually `prod`.
+  // Required.
+  string data_realm = 1;
+
+  // The branch. For example, `git_main`.
+  // Limited to 255 bytes.
+  // Required.
+  string branch = 2;
+
+  // The build target. For example, `cf_x86_phone-userdebug`.
+  // Limited to 255 bytes.
+  // Required.
+  string build_target = 3;
+
+  // The build identifier, such as "12345678", "P81983588" or "L17635075".
+  // Limited to 32 bytes.
+  // Required.
+  string build_id = 4;
 }
