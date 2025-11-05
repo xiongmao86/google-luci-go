@@ -63,6 +63,30 @@
       },
       "revId": "350c5bfcd58b396141b31b2925cd70ec7095064a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa37f01_40588a81",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-11-05T04:52:20Z",
+      "side": 1,
+      "message": "@chanli@chromium.org Would luci benefit from having a monitoring rotation integration? I\u0027m only doing this so we can ignore non monitored builders/builders that people don\u0027t really care about if they\u0027re in bad states and don\u0027t want to be spammed with an emails with a single boolean toggle. But if it\u0027s only useful/applies for us then it might be a bad idea.\n\nignore_builders would be a solution here too and could be used for other purposes.",
+      "parentUuid": "a30b8d76_9796715e",
+      "range": {
+        "startLine": 251,
+        "startChar": 6,
+        "endLine": 251,
+        "endChar": 58
+      },
+      "revId": "350c5bfcd58b396141b31b2925cd70ec7095064a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
