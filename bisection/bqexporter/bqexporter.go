@@ -308,10 +308,11 @@ func fetchCompileAnalyses(ctx context.Context) ([]*model.CompileFailureAnalysis,
 				continue
 			}
 			suspect := &model.Suspect{
-				Id: verifiedCulpritKey.IntID(),
+				Id:             verifiedCulpritKey.IntID(),
+				ParentAnalysis: verifiedCulpritKey.Parent(),
 			}
 			if err := datastore.Get(ctx, suspect); err != nil {
-				return nil, errors.Fmt("get suspect %d for analysis %d: %w", suspect.Id, cfa.Id, err)
+				return nil, errors.Fmt("get suspect %s for analysis %d: %w", verifiedCulpritKey.String(), cfa.Id, err)
 			}
 			if !suspect.HasTakenActions {
 				allActionsTaken = false
