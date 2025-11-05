@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5a0106_182e519f",
+        "filename": "client/cmd/git-credential-luci/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2025-11-05T01:21:44Z",
+      "side": 1,
+      "message": "nit: suggest WARNING rather than NOTE",
+      "range": {
+        "startLine": 141,
+        "startChar": 29,
+        "endLine": 141,
+        "endChar": 33
+      },
+      "revId": "419e80fcb4417878208df674be43480bd841aef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
