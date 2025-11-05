@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a75a7c2a_ee9b1226",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-11-05T06:27:09Z",
+      "side": 1,
+      "message": "for discussion: I\u0027m thinking to converge buildbucket with Android here, the Android Test Definition is a pretty general structure similar to a test_id + variant.\n\nBuildbucket builder could encoded put into AndroidTestDefinition as\nname: `buildbucket:{project}/{bucket}/{builder}` with no properties.\n\nThis would appear to meet the need for root invocation history in the UI, which is what this field was designed for.\n\nIf folks need to navigate to find the corresponding build/builder, they can use the (new) producer resource field (not in this CL).",
+      "revId": "e88e281ce14ee830235c88dcb43e1c520983f927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
