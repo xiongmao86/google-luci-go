@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c40447b5_fa0387b0",
+        "filename": "resultdb/internal/artifacts/compare_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-11-05T02:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc38262d_f3e272b5",
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4286e853_0d17af03",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-11-03T02:37:30Z",
       "side": 1,
       "message": "select {\ncase \u003c-ctx.Done():\n\treturn\ncase chunks \u003c- streamChunk{Err: err}:\n}",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 35
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea069b0_b49826a7",
+        "filename": "resultdb/internal/artifacts/compare_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-11-05T02:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4286e853_0d17af03",
       "range": {
         "startLine": 65,
         "startChar": 4,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cef6e3a_3d77b3e5",
+        "filename": "resultdb/internal/artifacts/compare_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-11-05T02:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1877598_b339f01e",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 40
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a15da35b_3610d81b",
@@ -94,6 +160,30 @@
       "writtenOn": "2025-11-03T02:37:30Z",
       "side": 1,
       "message": "nit: it\u0027s idiomatic to return the zero value for the other return values if an error is encountered. Here that would be `nil`. Ditto below.",
+      "range": {
+        "startLine": 84,
+        "startChar": 10,
+        "endLine": 84,
+        "endChar": 16
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "831a0ffc_f3462a0a",
+        "filename": "resultdb/internal/artifacts/compare_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-11-05T02:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a15da35b_3610d81b",
       "range": {
         "startLine": 84,
         "startChar": 10,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b760e5c_f77bb9f4",
+        "filename": "resultdb/internal/artifacts/compare_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-11-05T02:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "997ca136_1b1e8e0b",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 4
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7918f8a6_f9866c85",
@@ -140,6 +254,24 @@
       "writtenOn": "2025-11-03T02:37:30Z",
       "side": 1,
       "message": "If the suggested approach to goroutine lifecycle is adopted (pass context down to goroutine), we should check the context is not cancelled right before this method returns, else no error might be returned here even though the goroutine may have exited early and not iterated over the full file.\n\nAlternatively, the goroutine could return an error, this method could wait on it with a wg.Wait(), and the goroutine error could be bubbled up.\n\nIf the suggested refactoring (extracting the loop over `for chunks` into a seperate method that makes a callback) is adopted, this logic can probably live in that method.",
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "390796e8_a9d451db",
+        "filename": "resultdb/internal/artifacts/compare_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-11-05T02:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7918f8a6_f9866c85",
       "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -161,6 +293,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41277b8d_74d3219d",
+        "filename": "resultdb/internal/artifacts/compare_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-11-05T02:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2ce0072_829e5cca",
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "167d3346_3104f540",
@@ -174,6 +324,30 @@
       "writtenOn": "2025-11-03T02:37:30Z",
       "side": 1,
       "message": "nit: drop \"invalid \", it is conventional that errors start with just the field path",
+      "range": {
+        "startLine": 63,
+        "startChar": 56,
+        "endLine": 63,
+        "endChar": 64
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "445912c6_761bb05e",
+        "filename": "resultdb/internal/services/resultdb/compare_artifact_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-11-05T02:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "167d3346_3104f540",
       "range": {
         "startLine": 63,
         "startChar": 56,
@@ -207,6 +381,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c1174bf_34fd027b",
+        "filename": "resultdb/internal/services/resultdb/compare_artifact_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-11-05T02:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7af17e71_9c148c4c",
+      "range": {
+        "startLine": 76,
+        "startChar": 14,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbd1131a_6e12f3fe",
@@ -220,6 +418,30 @@
       "writtenOn": "2025-11-03T02:37:30Z",
       "side": 1,
       "message": "it is not guaranteed the artifact will be in RBE-CAS, should we check and return an error if it is not?\n\nE.g. FailedPrecondition",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 5
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cdc41ea_26c9423c",
+        "filename": "resultdb/internal/services/resultdb/compare_artifact_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-11-05T02:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbd1131a_6e12f3fe",
       "range": {
         "startLine": 101,
         "startChar": 4,
@@ -253,6 +475,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a4f8088_524cb660",
+        "filename": "resultdb/internal/services/resultdb/compare_artifact_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-11-05T02:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a38d5fc6_c108d789",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 141,
+        "endChar": 63
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1287e45f_3819ddde",
@@ -266,6 +512,30 @@
       "writtenOn": "2025-11-03T02:37:30Z",
       "side": 1,
       "message": "nit: This error check should be before we use the hashes... (we bail anyway if there is an error?)",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 7
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2b1da52_2ad234c2",
+        "filename": "resultdb/internal/services/resultdb/compare_artifact_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-11-05T02:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1287e45f_3819ddde",
       "range": {
         "startLine": 147,
         "startChar": 6,
@@ -299,6 +569,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "271b8618_4e5bc6f8",
+        "filename": "resultdb/internal/services/resultdb/compare_artifact_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-11-05T02:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "079e585a_d1494ede",
+      "range": {
+        "startLine": 167,
+        "startChar": 3,
+        "endLine": 167,
+        "endChar": 12
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f3743fb_2158a83a",
@@ -312,6 +606,30 @@
       "writtenOn": "2025-11-03T02:37:30Z",
       "side": 1,
       "message": "optional: Remove \"appstatus.BadRequest(...)\" from all return values in this method and apply it inside CompareArtifactLines, where this method is called:\n\n```go\nif err :\u003d validateCompareArtifactLinesRequest(request); err !\u003d nil {\n\treturn nil, appstatus.BadRequest(err)\n}\n```\n\nit is slightly cleaner and makes it harder to forget to apply it when returning a new error.",
+      "range": {
+        "startLine": 174,
+        "startChar": 9,
+        "endLine": 174,
+        "endChar": 30
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "397660a2_650b58c4",
+        "filename": "resultdb/internal/services/resultdb/compare_artifact_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-11-05T02:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f3743fb_2158a83a",
       "range": {
         "startLine": 174,
         "startChar": 9,
@@ -345,6 +663,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0070104a_682c3b7b",
+        "filename": "resultdb/internal/services/resultdb/compare_artifact_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-11-05T02:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da577ae4_bb141727",
+      "range": {
+        "startLine": 169,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 2
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93e83df5_404a04e9",
@@ -368,6 +710,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc482c33_2da9e7c2",
+        "filename": "resultdb/internal/services/resultdb/compare_artifact_lines.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-11-05T02:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93e83df5_404a04e9",
+      "range": {
+        "startLine": 188,
+        "startChar": 31,
+        "endLine": 188,
+        "endChar": 48
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d1e9f33_9dd67bbd",
@@ -381,6 +747,30 @@
       "writtenOn": "2025-11-03T02:42:54Z",
       "side": 1,
       "message": "nit: prefer `passing_results` unless we are worried we might need to add a different passing_results field in future.\n\nBased on https://google.aip.dev/122#fields-representing-another-resource\n\n\u003e Field names should not use the _name suffix unless the field would be ambiguous without it (e.g., crypto_key_name)",
+      "range": {
+        "startLine": 581,
+        "startChar": 18,
+        "endLine": 581,
+        "endChar": 38
+      },
+      "revId": "e68a58750c23fd056fc00f686c92020cd79a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ece7fde_3404cd87",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-11-05T02:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d1e9f33_9dd67bbd",
       "range": {
         "startLine": 581,
         "startChar": 18,
